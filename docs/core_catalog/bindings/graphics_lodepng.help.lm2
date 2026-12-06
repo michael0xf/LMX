@@ -1,0 +1,78 @@
+C99Help_graphics_lodepng:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "graphics:lodepng"
+    []char: revision "2026-12-06"
+    []char: adapterFile "image.lm2"
+    []char: nativeFile "native/graphics_lodepng.lmx"
+    []char: methodGuide "help/graphics_lodepng.md#method-capi_40c443e47b01356f"
+    Brief:
+        []char: title "PNG color modes"
+        []char: summary "LodePNG handles PNG compression, decompression and explicit input/output color modes."
+        []char: operation "Eight-bit RGBA has 32 bits per pixel."
+        []char: nativeSymbol "lodepng_get_bpp"
+        []char: cDeclaration "unsigned lodepng_get_bpp ( const LodePNGColorMode * info )"
+        []char: nativeResult "unsigned"
+        []char: resultModel "unsigned"
+        []char: adapterResult "unsigned"
+        []char: version "7b2893e35891"
+        []char: license "zlib"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Цветовые режимы PNG"
+            []char: summary "Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима."
+            []char: operation "RGBA с 8 битами на канал занимает 32 бита на пиксель."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Use a correctly initialized mode and clean up owned palette storage after the fixture."
+    ---
+    Fixture:
+        []char: entry "capi_40c443e47b01356f"
+        []char: adapter "image\\lodepng_get_bpp"
+        []char: call "image\\lodepng_get_bpp"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "info"
+            []char: meaning "Initialized LodePNGColorMode with colortype=LCT_RGBA and bitdepth=8."
+    ---
+    Examples:
+        usage:
+            c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3: info
+            return: unsigned
+            run:
+                return: image\lodepng_get_bpp(info := info)
+    ---
+    Tests:
+        []char: file "graphics_lodepng.help.lm2"
+        []char: entry "C99Help_graphics_lodepng\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_graphics_lodepng\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Eight-bit RGBA has 32 bits per pixel."
+        behavior:
+            c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3: info
+            return: int
+            check:
+                c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3: input00_00 info
+                unsigned: actual00 C99Help_graphics_lodepng\Examples\usage\run(info := input00_00)
+                if: actual00 != (32)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/lodepng/lodepng.cpp"
+            int: line 3050
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "lodepng_get_bpp delegates to color-type channel count times bit depth."
+            []char: sha256 "32cdd7a395b5476a3fe4615305a99066dc4d37aaea6988643cca8b4eccc352cc"
+        upstream000:
+            []char: url "https://codeload.github.com/lvandeve/lodepng/tar.gz/7b2893e35891c0c85bee5595caafaf3c2044b409"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/lvandeve/lodepng"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

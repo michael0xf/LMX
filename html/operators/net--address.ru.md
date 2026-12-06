@@ -12,11 +12,11 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L4310) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
-| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L19968) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
-| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L31) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| Dyad | [Справка](../../docs/core_catalog/bindings/systems_dyad.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L8800) | Асинхронные TCP-соединения, приём и отправка данных через события. |
-| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L9234) | Надёжная передача пакетов по UDP и управление соединениями. |
+| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L2784) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L15240) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L19) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
+| Dyad | [Справка](../../docs/core_catalog/bindings/systems_dyad.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L6133) | Асинхронные TCP-соединения, приём и отправка данных через события. |
+| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L6434) | Надёжная передача пакетов по UDP и управление соединениями. |
 
 <a id="purpose-address"></a>
 ## Адреса и разрешение имён
@@ -35,93 +35,1006 @@
 | `eth_ret`, `ip_ret`, `hwaddrp`, `q`, `ip6addr` | Поиск соседа получает IP-адрес и возвращает найденные адреса через eth_ret/ip_ret или hwaddrp. Q — пакет, который lwIP ставит в очередь, пока выясняет адрес следующего узла. |
 | `dataptr`, `len`, `proto`, `proto_len`, `chksum_len`, `src_addr`, `dest_addr`, `c`, `src`, `dest` | Checksum читает len байтов dataptr либо pbuf; proto и адреса источника src/назначения dest задают pseudo-header, proto_len/chksum_len — полную и проверяемую длину в байтах. Chksum_copy копирует src в dst. ICMP c — код причины, src_addr/dest_addr — адреса сообщения. |
 
-- [`net\acd_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L23757)
-- [`net\ipsubnet_create`](../../docs/core_catalog/bindings/net.lm2#L346) — Построить представление IP-подсети по адресу и необязательной маске или числу битов.
-- [`net\ipsubnet_test`](../../docs/core_catalog/bindings/net.lm2#L357) — Проверить IP-адрес в `apr_sockaddr_t` на принадлежность заранее заданной IP-подсети.
-- [`net\parse_addr_port`](../../docs/core_catalog/bindings/net.lm2#L298) — Разобрать имя узла или IP-адрес с идентификатором области и портом.
-- [`net\sockaddr_equal`](../../docs/core_catalog/bindings/net.lm2#L284) — Проверить эквивалентность IP-адресов двух сокетных адресов APR.
-- [`net\sockaddr_info_copy`](../../docs/core_catalog/bindings/net.lm2#L333) — Скопировать `apr_sockaddr_t` из `src` в `dst` в пуле `p`.
-- [`net\sockaddr_info_get`](../../docs/core_catalog/bindings/net.lm2#L189) — Создать `apr_sockaddr_t` по имени узла, семейству адресов и порту.
-- [`net\sockaddr_ip_get`](../../docs/core_catalog/bindings/net.lm2#L309)
-- [`net\sockaddr_ip_getbuf`](../../docs/core_catalog/bindings/net.lm2#L136) — Записать IP-адрес APR-сокета `sockaddr` в числовой строковой форме в `buf` размером `buflen`.
-- [`net\sockaddr_is_wildcard`](../../docs/core_catalog/bindings/net.lm2#L273) — Проверить, задаёт ли IP-адрес в сокетном адресе APR любой адрес семейства, например `INADDR_ANY` для IPv4.
-- [`net\sockaddr_zone_get`](../../docs/core_catalog/bindings/net.lm2#L382) — Получить зону локального IPv6-адреса канала.
-- [`net\sockaddr_zone_set`](../../docs/core_catalog/bindings/net.lm2#L393) — Задать зону IPv6-адреса локального канала.
-- [`net\socket_addr_get`](../../docs/core_catalog/bindings/net.lm2#L148)
-- [`net\autoip_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L23388)
-- [`net\cn_endpoint_equals`](../../docs/core_catalog/bindings/net.lm2#L4538)
-- [`net\cn_endpoint_init`](../../docs/core_catalog/bindings/net.lm2#L4665)
-- [`net\cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L4318)
-- [`net\dhcp_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L23453)
-- [`net\dns_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L21318)
-- [`net\dns_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L21288)
-- [`net\dns_init`](../../docs/core_catalog/bindings/net.lm2#L24458)
-- [`net\dns_local_addhost`](../../docs/core_catalog/bindings/net.lm2#L23069)
-- [`net\dns_local_iterate`](../../docs/core_catalog/bindings/net.lm2#L20344)
-- [`net\dns_local_lookup`](../../docs/core_catalog/bindings/net.lm2#L21698)
-- [`net\dns_local_removehost`](../../docs/core_catalog/bindings/net.lm2#L23074)
-- [`net\dns_setserver`](../../docs/core_catalog/bindings/net.lm2#L22455)
-- [`net\dns_tmr`](../../docs/core_catalog/bindings/net.lm2#L24460)
-- [`net\dyad_getAddress`](../../docs/core_catalog/bindings/net.lm2#L8972)
-- [`net\enet_address_get_host`](../../docs/core_catalog/bindings/net.lm2#L9402) — Выполнить обратное разрешение имени для поля `host` параметра `address`.
-- [`net\enet_address_get_host_ip`](../../docs/core_catalog/bindings/net.lm2#L9407) — Получить текстовое представление IP-адреса из параметра `address`.
-- [`net\enet_address_set_host`](../../docs/core_catalog/bindings/net.lm2#L9691) — Разрешить имя узла `hostName` и при успехе записать адрес в поле `host` параметра `address`.
-- [`net\enet_address_set_host_ip`](../../docs/core_catalog/bindings/net.lm2#L9696) — Разобрать текстовый IP-адрес из `hostName` и при успехе записать его в поле `host` параметра `address`.
-- [`net\enet_socket_get_address`](../../docs/core_catalog/bindings/net.lm2#L9299)
-- [`net\etharp_find_addr`](../../docs/core_catalog/bindings/net.lm2#L23704)
-- [`net\icmp6_time_exceeded_with_addrs`](../../docs/core_catalog/bindings/net.lm2#L20882)
-- [`net\inet_chksum`](../../docs/core_catalog/bindings/net.lm2#L21869)
-- [`net\inet_chksum_pbuf`](../../docs/core_catalog/bindings/net.lm2#L23880)
-- [`net\inet_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L22226)
-- [`net\inet_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22252)
-- [`net\ip_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L22236)
-- [`net\ip_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22262)
-- [`net\ipaddr_addr`](../../docs/core_catalog/bindings/net.lm2#L22986)
-- [`net\ipaddr_aton`](../../docs/core_catalog/bindings/net.lm2#L23007)
-- [`net\ipaddr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L22696)
-- [`net\ipaddr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L20941)
-- [`net\lwip_chksum_copy`](../../docs/core_catalog/bindings/net.lm2#L21511)
-- [`net\lwip_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L23316)
-- [`net\lwip_gethostbyname_r`](../../docs/core_catalog/bindings/net.lm2#L21304)
-- [`net\lwip_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L20182)
-- [`net\lwip_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L20124)
-- [`net\nd6_get_next_hop_addr_or_queue`](../../docs/core_catalog/bindings/net.lm2#L23793)
-- [`net\netconn_getaddr`](../../docs/core_catalog/bindings/net.lm2#L21033)
-- [`net\netconn_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L23337)
-- [`net\netconn_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L21710)
-- [`net\netif_add_noaddr`](../../docs/core_catalog/bindings/net.lm2#L21210)
-- [`net\netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L23717)
-- [`net\netif_set_ipaddr`](../../docs/core_catalog/bindings/net.lm2#L23691)
-- [`net\netifapi_netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L23722)
-- [`net\udp_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L23870)
+- [`net\acd_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L17694)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\acd_netif_ip_addr_changed(netif := input_netif; old_addr := input_old_addr; new_addr := input_new_addr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [acd.c:516](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/acd.c#L516) · [acd.h:100](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/acd.h#L100)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a0bb2cacd2331a24).
+
+- [`net\ipsubnet_create`](../../docs/core_catalog/bindings/net.lm2#L557)
+
+  Build an ip-subnet representation from an IP address and optional netmask or number-of-bits.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\apr\ipsubnet_create(ipsub := input_ipsub; ipstr := input_ipstr; mask_or_numbits := input_mask_or_numbits; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_network_io.h:819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L819) · [apr_network_io.h:827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L827)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ca6dfa9394dae105).
+
+- [`net\ipsubnet_test`](../../docs/core_catalog/bindings/net.lm2#L76)
+
+  Test the IP address in an apr_sockaddr_t against a pre-built ip-subnet representation.
+
+  **Результат:** non-zero if the socket address is within the subnet, 0 otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  net\apr\ipsubnet_test(ipsub := input_ipsub; sa := input_sa)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_network_io.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L832) · [apr_network_io.h:839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L839)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_401e2c0c4bc33c57).
+
+- [`net\parse_addr_port`](../../docs/core_catalog/bindings/net.lm2#L701)
+
+  Parse hostname/IP address with scope id and port.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\apr\parse_addr_port(addr := input_addr; scope_id := input_scope_id; port := input_port; str := input_str; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_network_io.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L483) · [apr_network_io.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L513)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3560b40ebcad44fd).
+
+- [`net\sockaddr_equal`](../../docs/core_catalog/bindings/net.lm2#L31)
+
+  See if the IP addresses in two APR socket addresses are equivalent. Appropriate logic is present for comparing IPv4-mapped IPv6 addresses with IPv4 addresses.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\apr\sockaddr_equal(addr1 := input_addr1; addr2 := input_addr2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_network_io.h:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L781) · [apr_network_io.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L791)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_58e672ff480f8f50).
+
+- [`net\sockaddr_info_copy`](../../docs/core_catalog/bindings/net.lm2#L588)
+
+  Copy apr_sockaddr_t src to dst on pool p.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\apr\sockaddr_info_copy(dst := input_dst; src := input_src; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_network_io.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L434) · [apr_network_io.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L440)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d80d960e9f0a04e5).
+
+- [`net\sockaddr_info_get`](../../docs/core_catalog/bindings/net.lm2#L614)
+
+  Create apr_sockaddr_t from hostname, address family, and port.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\apr\sockaddr_info_get(sa := input_sa; hostname := input_hostname; family := input_family; port := input_port; flags := input_flags; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_network_io.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L403) · [apr_network_io.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L427)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_96ed36c6d182b4f9).
+
+- [`net\sockaddr_ip_get`](../../docs/core_catalog/bindings/net.lm2#L663)
+
+  Return the IP address (in numeric address string format) in an APR socket address. APR will allocate storage for the IP address string from the pool of the apr_sockaddr_t.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\apr\sockaddr_ip_get(addr := input_addr; sockaddr := input_sockaddr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_network_io.h:763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L763) · [apr_network_io.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L770)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3f1678c992562b53).
+
+- [`net\sockaddr_ip_getbuf`](../../docs/core_catalog/bindings/net.lm2#L509)
+
+  Write the IP address (in numeric address string format) of the APR socket address `sockaddr` into the buffer `buf` (of size `buflen`).
+
+  **Форма вызова:**
+
+  ```lm2
+  net\apr\sockaddr_ip_getbuf(buf := input_buf; buflen := input_buflen; sockaddr := input_sockaddr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_network_io.h:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L773) · [apr_network_io.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L778)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6e3e8e77c218b581).
+
+- [`net\sockaddr_is_wildcard`](../../docs/core_catalog/bindings/net.lm2#L42)
+
+  See if the IP address in an APR socket address refers to the wildcard address for the protocol family (e.g., INADDR_ANY for IPv4).
+
+  **Форма вызова:**
+
+  ```lm2
+  net\apr\sockaddr_is_wildcard(addr := input_addr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_network_io.h:794](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L794) · [apr_network_io.h:802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L802)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_97abe7954c805e0b).
+
+- [`net\sockaddr_zone_get`](../../docs/core_catalog/bindings/net.lm2#L62)
+
+  Retrieve the zone of an IPv6 link-local address object. Both name and id may be NULL, neither are modified if non-NULL in error cases.
+
+  **Результат:** Returns APR_EBADIP for non-IPv6 socket or socket without any zone id
+  set, or other error if the interface could not be mapped to a name.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\apr\sockaddr_zone_get(sa := input_sa; name := input_name; id := input_id; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_network_io.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L455) · [apr_network_io.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L466)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ec8295c4ee12c188).
+
+- [`net\sockaddr_zone_set`](../../docs/core_catalog/bindings/net.lm2#L90)
+
+  Set the zone of an IPv6 link-local address object.
+
+  **Результат:** Returns APR_EBADIP for non-IPv6 socket or an IPv6 address
+  which isn't link-local.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\apr\sockaddr_zone_set(sa := input_sa; zone_id := input_zone_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_network_io.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L444) · [apr_network_io.h:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L451)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_472d2d2a84f1dbdf).
+
+- [`net\socket_addr_get`](../../docs/core_catalog/bindings/net.lm2#L573)
+
+  Return an address associated with a socket; either the address to which the socket is bound locally or the address of the peer to which the socket is connected.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\apr\socket_addr_get(sa := input_sa; which := input_which; sock := input_sock)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_network_io.h:751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L751) · [apr_network_io.h:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L759)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3953c4beeffce1a6).
+
+- [`net\autoip_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L15789)
+
+  check if AutoIP supplied netif->ip_addr
+
+  **Результат:** 1 if AutoIP supplied netif->ip_addr (state BOUND),
+  0 otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\autoip_supplied_address(netif := input_netif)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [autoip.c:356](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/autoip.c#L356) · [autoip.h:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/autoip.h#L77)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0973d5e144689de5).
+
+- [`net\cn_endpoint_equals`](../../docs/core_catalog/bindings/net.lm2#L2804)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\cute_net\cn_endpoint_equals(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cute_net.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L279)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_250538f5fde876c0).
+
+- [`net\cn_endpoint_init`](../../docs/core_catalog/bindings/net.lm2#L3037)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\cute_net\cn_endpoint_init(endpoint := input_endpoint; address_and_port_string := input_address_and_port_string)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cute_net.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L277)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_6d407134d422aa73).
+
+- [`net\cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L2857)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\cute_net\cn_endpoint_to_string(endpoint := input_endpoint; buffer := input_buffer; buffer_size := input_buffer_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cute_net.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L278)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_5fe3b37bea1cc0a4).
+
+- [`net\dhcp_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L15505)
+
+  check if DHCP supplied netif->ip_addr
+
+  **Результат:** 1 if DHCP supplied netif->ip_addr (states BOUND or RENEWING),
+  0 otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\dhcp_supplied_address(netif := input_netif)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dhcp.c:1993](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/dhcp.c#L1993) · [dhcp.h:134](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L134)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_93dbb5f406e9aa92).
+
+- [`net\dns_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L16620)
+
+  **Результат:** a err_t return code.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\dns_gethostbyname(hostname := input_hostname; addr := input_addr; found := input_found; callback_arg := input_callback_arg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dns.c:1528](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/dns.c#L1528) · [dns.h:109](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dns.h#L109)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e4f7865d3416b5a8).
+
+- [`net\dns_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L16642)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\dns_gethostbyname_addrtype(hostname := input_hostname; addr := input_addr; found := input_found; callback_arg := input_callback_arg; dns_addrtype := input_dns_addrtype)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dns.c:1555](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/dns.c#L1555) · [dns.h:111](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dns.h#L111)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5cff9e259752b40c).
+
+- [`net\dns_init`](../../docs/core_catalog/bindings/net.lm2#L20745)
+
+  Initialize the resolver: set up the UDP pcb and configure the default server (if DNS_SERVER_ADDRESS is set).
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\dns_init()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [dns.c:310](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/dns.c#L310) · [dns.h:105](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dns.h#L105)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f83a60215cff8134).
+
+- [`net\dns_local_addhost`](../../docs/core_catalog/bindings/net.lm2#L16540)
+
+  **Результат:** ERR_OK if succeeded or ERR_MEM on memory error
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\dns_local_addhost(hostname := input_hostname; addr := input_addr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dns.c:567](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/dns.c#L567) · [dns.h:121](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dns.h#L121)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c76984ec56aba2ed).
+
+- [`net\dns_local_iterate`](../../docs/core_catalog/bindings/net.lm2#L16440)
+
+  **Результат:** the number of entries in the local host-list
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\dns_local_iterate(iterator_fn := input_iterator_fn; iterator_arg := input_iterator_arg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dns.c:431](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/dns.c#L431) · [dns.h:117](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dns.h#L117)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d73eb5cd155531fe).
+
+- [`net\dns_local_lookup`](../../docs/core_catalog/bindings/net.lm2#L16683)
+
+  **Результат:** ERR_OK if found, ERR_ARG if not found
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\dns_local_lookup(hostname := input_hostname; addr := input_addr; dns_addrtype := input_dns_addrtype)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dns.c:463](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/dns.c#L463) · [dns.h:118](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dns.h#L118)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8a623c2847d3d3d0).
+
+- [`net\dns_local_removehost`](../../docs/core_catalog/bindings/net.lm2#L16552)
+
+  **Результат:** the number of removed entries
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\dns_local_removehost(hostname := input_hostname; addr := input_addr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dns.c:530](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/dns.c#L530) · [dns.h:120](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dns.h#L120)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_61c881fe49451eb9).
+
+- [`net\dns_setserver`](../../docs/core_catalog/bindings/net.lm2#L20007)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\dns_setserver(numdns := input_numdns; dnsserver := input_dnsserver)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dns.c:353](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/dns.c#L353) · [dns.h:107](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dns.h#L107)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c4338fdbe8a7070d).
+
+- [`net\dns_tmr`](../../docs/core_catalog/bindings/net.lm2#L20752)
+
+  The DNS resolver client timer - handle retries and timeouts and should be called every DNS_TMR_INTERVAL milliseconds (every second by default).
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\dns_tmr()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [dns.c:390](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/dns.c#L390) · [dns.h:106](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dns.h#L106)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5c79c682a6d16b91).
+
+- [`net\dyad_getAddress`](../../docs/core_catalog/bindings/net.lm2#L6346)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  static void onLine(dyad_Event *e) {
+    char path[128];
+    if (sscanf(e->data, "GET %127s", path) == 1) {
+      /* Print request */
+      printf("%s %s\n", dyad_getAddress(e->stream), path);
+      /* Send header */
+      dyad_writef(e->stream, "HTTP/1.1 200 OK\r\n\r\n");
+      /* Handle request */
+      if (!strcmp(path, "/")) {
+        dyad_writef(e->stream, "<html><body><pre>"
+                               "<a href='/date'>date</a><br>"
+                               "<a href='/count'>count</a><br>"
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
+
+  Источник: [dyad.h:96](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L96) · [httpserv.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/httpserv.c#L17)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_9017edee0747072a).
+
+- [`net\enet_address_get_host`](../../docs/core_catalog/bindings/net.lm2#L6695)
+
+  Attempts to do a reverse lookup of the host field in the address parameter.
+
+  **Результат:** the null-terminated name of the host in hostName on success
+  0 on success
+  < 0 on failure
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_address_get_host(address := input_address; hostName := input_hostName; nameLength := input_nameLength)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [enet.h:550](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L550) · [enet.h:558](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L558)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_19318b3d400c50b3).
+
+- [`net\enet_address_get_host_ip`](../../docs/core_catalog/bindings/net.lm2#L6704)
+
+  Gives the printable form of the IP address specified in the address parameter.
+
+  **Результат:** the null-terminated name of the host in hostName on success
+  0 on success
+  < 0 on failure
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_address_get_host_ip(address := input_address; hostName := input_hostName; nameLength := input_nameLength)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [enet.h:540](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L540) · [enet.h:548](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L548)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_1eef69c015e6b309).
+
+- [`net\enet_address_set_host`](../../docs/core_catalog/bindings/net.lm2#L6810)
+
+  Attempts to resolve the host named by the parameter hostName and sets the host field in the address parameter if successful.
+
+  **Результат:** 0 on success
+  < 0 on failure
+  the address of the given hostName in address on success
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_address_set_host(address := input_address; hostName := input_hostName)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [enet.h:530](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L530) · [enet.h:538](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L538)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_d6f0944f0ff4b699).
+
+- [`net\enet_address_set_host_ip`](../../docs/core_catalog/bindings/net.lm2#L6819)
+
+  Attempts to parse the printable form of the IP address in the parameter hostName and sets the host field in the address parameter if successful.
+
+  **Результат:** 0 on success
+  < 0 on failure
+  the address of the given hostName in address on success
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_address_set_host_ip(address := input_address; hostName := input_hostName)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [enet.h:520](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L520) · [enet.h:528](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L528)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_23884bc6b11fd201).
+
+- [`net\enet_socket_get_address`](../../docs/core_catalog/bindings/net.lm2#L6616)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_socket_get_address(arg1 := input_arg1; arg2 := input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [enet.h:501](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L501)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_ce0122f343d445d6).
+
+- [`net\etharp_find_addr`](../../docs/core_catalog/bindings/net.lm2#L18078)
+
+  Finds (stable) ethernet/IP address pair from ARP table using interface and IP address index.
+
+  **Результат:** table index if found, -1 otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\etharp_find_addr(netif := input_netif; ipaddr := input_ipaddr; eth_ret := input_eth_ret; ip_ret := input_ip_ret)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [etharp.c:572](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/etharp.c#L572) · [etharp.h:78](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/etharp.h#L78)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c3f08dbfcdbfa5b9).
+
+- [`net\icmp6_time_exceeded_with_addrs`](../../docs/core_catalog/bindings/net.lm2#L18636)
+
+  Send an icmpv6 'time exceeded' packet, with explicit source and destination addresses.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\icmp6_time_exceeded_with_addrs(p := input_p; c := input_c; src_addr := input_src_addr; dest_addr := input_dest_addr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [icmp6.c:257](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/icmp6.c#L257) · [icmp6.h:60](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/icmp6.h#L60)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_76bca386e9de63b9).
+
+- [`net\inet_chksum`](../../docs/core_catalog/bindings/net.lm2#L17027)
+
+  inet_chksum:
+
+  **Результат:** checksum (as u16_t) to be saved directly in the protocol header
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\inet_chksum(dataptr := input_dataptr; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inet_chksum.c:544](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L544) · [inet_chksum.h:74](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L74)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_222715dbd9a83724).
+
+- [`net\inet_chksum_pbuf`](../../docs/core_catalog/bindings/net.lm2#L16010)
+
+  Calculate a checksum over a chain of pbufs (without pseudo-header, much like inet_chksum only pbufs are used).
+
+  **Результат:** checksum (as u16_t) to be saved directly in the protocol header
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\inet_chksum_pbuf(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inet_chksum.c:560](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L560) · [inet_chksum.h:75](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L75)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4b69b2d2b7f21107).
+
+- [`net\inet_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L19018)
+
+  inet_chksum_pseudo:
+
+  **Результат:** checksum (as u16_t) to be saved directly in the protocol header
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\inet_chksum_pseudo(p := input_p; proto := input_proto; proto_len := input_proto_len; src := input_src; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inet_chksum.c:297](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L297) · [inet_chksum.h:81](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L81)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_6821539add3ce2d7).
+
+- [`net\inet_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L19063)
+
+  inet_chksum_pseudo_partial:
+
+  **Результат:** checksum (as u16_t) to be saved directly in the protocol header
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\inet_chksum_pseudo_partial(p := input_p; proto := input_proto; proto_len := input_proto_len; chksum_len := input_chksum_len; src := input_src; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inet_chksum.c:443](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L443) · [inet_chksum.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L83)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9ad56bd0a17e1c4e).
+
+- [`net\ip_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L18977)
+
+  ip_chksum_pseudo:
+
+  **Результат:** checksum (as u16_t) to be saved directly in the protocol header
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\ip_chksum_pseudo(p := input_p; proto := input_proto; proto_len := input_proto_len; src := input_src; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inet_chksum.c:366](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L366) · [inet_chksum.h:95](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L95)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7a55dff495418bef).
+
+- [`net\ip_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L18957)
+
+  ip_chksum_pseudo_partial:
+
+  **Результат:** checksum (as u16_t) to be saved directly in the protocol header
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\ip_chksum_pseudo_partial(p := input_p; proto := input_proto; proto_len := input_proto_len; chksum_len := input_chksum_len; src := input_src; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inet_chksum.c:514](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L514) · [inet_chksum.h:97](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L97)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_6955220926bd153e).
+
+- [`net\ipaddr_addr`](../../docs/core_catalog/bindings/net.lm2#L15280)
+
+  For backwards compatibility
+
+  **Результат:** ip address in network order
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\ipaddr_addr(cp := input_cp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ip4_addr.c:115](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_addr.c#L115) · [ip4_addr.h:210](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_addr.h#L210)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8c66d3294d16a594).
+
+- [`net\ipaddr_aton`](../../docs/core_catalog/bindings/net.lm2#L16655)
+
+  **Результат:** 1 on success, 0 on error
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\ipaddr_aton(cp := input_cp; addr := input_addr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ip.c:113](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ip.c#L113) · [ip_addr.h:265](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip_addr.h#L265)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9a9dfc7aa76bbcda).
+
+- [`net\ipaddr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L15482)
+
+  **Результат:** pointer to a global static (!) buffer that holds the ASCII
+  representation of addr
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\ipaddr_ntoa(addr := input_addr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ip.c:70](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ip.c#L70) · [ip_addr.h:263](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip_addr.h#L263)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_344b542a49ed64dd).
+
+- [`net\ipaddr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L16810)
+
+  **Результат:** either pointer to buf which now holds the ASCII
+  representation of addr or NULL if buf was too small
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\ipaddr_ntoa_r(addr := input_addr; buf := input_buf; buflen := input_buflen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ip.c:91](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ip.c#L91) · [ip_addr.h:264](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip_addr.h#L264)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_09f3c6eb32f33055).
+
+- [`net\lwip_chksum_copy`](../../docs/core_catalog/bindings/net.lm2#L20377)
+
+  Safe but slow: first call MEMCPY, then call LWIP_CHKSUM. For architectures with big caches, data might still be in cache when generating the checksum after copying.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_chksum_copy(dst := input_dst; src := input_src; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inet_chksum.c:598](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L598) · [inet_chksum.h:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L77)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1bf8dd8d9281e989).
+
+- [`net\lwip_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L15298)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_gethostbyname(name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netdb.h:122](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netdb.h#L122)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1d8db589e4f5f93e).
+
+- [`net\lwip_gethostbyname_r`](../../docs/core_catalog/bindings/net.lm2#L16527)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_gethostbyname_r(name := input_name; ret := input_ret; buf := input_buf; buflen := input_buflen; result := input_result; h_errnop := input_h_errnop)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netdb.h:123](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netdb.h#L123)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a3b7790af57db46f).
+
+- [`net\lwip_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L20145)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_inet_ntop(af := input_af; src := input_src; dst := input_dst; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sockets.h:627](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L627)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b7dca365e3fd5af9).
+
+- [`net\lwip_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L20073)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_inet_pton(af := input_af; src := input_src; dst := input_dst)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sockets.h:628](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L628)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a77c357e5dea907a).
+
+- [`net\nd6_get_next_hop_addr_or_queue`](../../docs/core_catalog/bindings/net.lm2#L17917)
+
+  A packet is to be transmitted to a specific IPv6 destination on a specific interface. Check if we can find the hardware address of the next hop to use for the packet. If so, give the hardware address to the caller, which should use it to send the packet right away. Otherwise, enqueue the packet for later transmission while looking up the hardware address, if possible.
+
+  **Результат:** - ERR_OK on success, ERR_RTE if no route was found for the packet,
+  or ERR_MEM if low memory conditions prohibit sending the packet at all.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\nd6_get_next_hop_addr_or_queue(netif := input_netif; q := input_q; ip6addr := input_ip6addr; hwaddrp := input_hwaddrp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nd6.c:2276](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/nd6.c#L2276) · [nd6.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/nd6.h#L73)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7f5410867428691d).
+
+- [`net\netconn_getaddr`](../../docs/core_catalog/bindings/net.lm2#L17609)
+
+  Get the type of a netconn (as enum netconn_type).
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netconn_getaddr(conn := input_conn; addr := input_addr; port := input_port; local := input_local)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [api.h:316](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L316) · [api.h:319](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L319)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ec0679517a7e4df3).
+
+- [`net\netconn_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L16666)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netconn_gethostbyname(name := input_name; addr := input_addr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [api.h:364](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L364)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_339aae79c03bb8cd).
+
+- [`net\netconn_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L16696)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netconn_gethostbyname_addrtype(name := input_name; addr := input_addr; dns_addrtype := input_dns_addrtype)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [api.h:361](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/api.h#L361)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_eaa14f0b84bae02e).
+
+- [`net\netif_add_noaddr`](../../docs/core_catalog/bindings/net.lm2#L18240)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netif_add_noaddr(netif := input_netif; state := input_state; init := input_init; input := input_input)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netif.h:431](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L431)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8f38614b7a99fd66).
+
+- [`net\netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L17788)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netif_set_addr(netif := input_netif; ipaddr := input_ipaddr; netmask := input_netmask; gw := input_gw)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netif.c:670](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/netif.c#L670) · [netif.h:437](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L437)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f65d1973a0cb9b82).
+
+- [`net\netif_set_ipaddr`](../../docs/core_catalog/bindings/net.lm2#L18014)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netif_set_ipaddr(netif := input_netif; ipaddr := input_ipaddr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netif.c:512](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/netif.c#L512) · [netif.h:453](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L453)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9269998fdd5a4e05).
+
+- [`net\netifapi_netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L17774)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netifapi_netif_set_addr(netif := input_netif; ipaddr := input_ipaddr; netmask := input_netmask; gw := input_gw)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netifapi.h:78](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netifapi.h#L78)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_08a0c12a16e9916c).
+
+- [`net\udp_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L15493)
+
+  This function is called from netif.c when address is changed
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\udp_netif_ip_addr_changed(old_addr := input_old_addr; new_addr := input_new_addr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [udp.c:1283](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L1283) · [udp.h:187](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L187)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4392af4e2680d76b).
 
 <a id="example-capi_250538f5fde876c0"></a>
-#### Пример: `net\cn_endpoint_equals`
+#### Шаблон вызова: `net\cn_endpoint_equals`
 
 Сравнение двух одинаковых IPv4 loopback-адресов без открытия сокета.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.cn_endpoint_t: a
+        c.cn_endpoint_t: b
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: net\cute_net\prepared\cn_endpoint_equals(request := activeRequest)
+            return: net\cn_endpoint_equals(a := a; b := b)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `a` | Значение `cn_endpoint_t` с типом `CN_ADDRESS_TYPE_IPV4`, байтами IPv4 `[127, 0, 0, 1]` и портом 4000. |
-| `b` | Отдельное значение `cn_endpoint_t` с теми же типом, байтами адреса и портом 4000. |
+| `a` | A cn_endpoint_t value with type CN_ADDRESS_TYPE_IPV4, IPv4 bytes [127, 0, 0, 1], port 4000. |
+| `b` | A separate cn_endpoint_t value with the same type, address bytes and port 4000. |
 
-В проверке примера ожидается: `1`.
+Проверка ожидает нативный результат: `1`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx#L48) · [Тест на LMX](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx#L64)
+[Пример LMX](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2#L49) · [Проверка LMX](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2#L63)
 
+Статус исполнения проверок: `NOT_RUN`.
 
 ### Разрешение имён
 
@@ -134,14 +1047,126 @@ Examples:
 | `nodename`, `hints`, `res`, `ai` | GetAddrInfo получает имя узла/службы и ограничения hints, возвращает список через res; FreeAddrInfo освобождает этот список ai. |
 | `numdns` | Индекс настроенного DNS-сервера, адрес которого возвращается. |
 
-- [`net\altcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L20607)
-- [`net\gethostname`](../../docs/core_catalog/bindings/net.lm2#L54) — Получить имя текущей машины.
-- [`net\getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L173) — Получить имя узла по `apr_sockaddr_t`.
-- [`net\getservbyname`](../../docs/core_catalog/bindings/net.lm2#L541) — Задать порт службы по `apr_sockaddr_t` и имени службы.
-- [`net\dns_getserver`](../../docs/core_catalog/bindings/net.lm2#L24406)
-- [`net\lwip_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L22706)
-- [`net\lwip_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L23859)
-- [`net\tcp_tcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L20620)
+- [`net\altcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L17258)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\altcp_get_tcp_addrinfo(conn := input_conn; local := input_local; addr := input_addr; port := input_port)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [altcp.h:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp.h#L129)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2020d0728e621c37).
+
+- [`net\gethostname`](../../docs/core_catalog/bindings/net.lm2#L525)
+
+  Get name of the current machine If the buffer was not large enough, an error will be returned.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\apr\gethostname(buf := input_buf; len := input_len; cont := input_cont)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_network_io.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L519) · [apr_network_io.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L527)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5e8566fa2a5ac576).
+
+- [`net\getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L679)
+
+  Look up the host name from an apr_sockaddr_t. Results can vary significantly between platforms when processing wildcard socket addresses.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\apr\getnameinfo(hostname := input_hostname; sa := input_sa; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_network_io.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L471) · [apr_network_io.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L479)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e2d93950766f3614).
+
+- [`net\getservbyname`](../../docs/core_catalog/bindings/net.lm2#L102)
+
+  Given an apr_sockaddr_t and a service name, set the port for the service
+
+  **Форма вызова:**
+
+  ```lm2
+  net\apr\getservbyname(sockaddr := input_sockaddr; servname := input_servname)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_network_io.h:812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L812) · [apr_network_io.h:817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L817)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ff63549b30fa3571).
+
+- [`net\dns_getserver`](../../docs/core_catalog/bindings/net.lm2#L16325)
+
+  **Результат:** IP address of the indexed DNS server or "ip_addr_any" if the DNS
+  server has not been configured.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\dns_getserver(numdns := input_numdns)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dns.c:372](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/dns.c#L372) · [dns.h:108](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dns.h#L108)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4e688b14f5cd2869).
+
+- [`net\lwip_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L15536)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_freeaddrinfo(ai := input_ai)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netdb.h:125](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netdb.h#L125)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c9bfdff3aee62e42).
+
+- [`net\lwip_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L16470)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_getaddrinfo(nodename := input_nodename; servname := input_servname; hints := input_hints; res := input_res)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netdb.h:126](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netdb.h#L126)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1ef9855c36a9876f).
+
+- [`net\tcp_tcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L19495)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\tcp_tcp_get_tcp_addrinfo(pcb := input_pcb; local := input_local; addr := input_addr; port := input_port)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [tcp.h:480](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcp.h#L480)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_215dd4f45f215147).
 
 ### Адреса IPv4
 
@@ -153,38 +1178,125 @@ Examples:
 | `buf`, `buflen` | Выходная строка IPv4 и её ёмкость в байтах, включая завершающий NUL. |
 | `netmask`, `netif` | Netmask — проверяемая маска IPv4; netif задаёт контекст интерфейса для проверки broadcast-адреса. |
 
-- [`net\ip4_addr_isbroadcast_u32`](../../docs/core_catalog/bindings/net.lm2#L22377)
-- [`net\ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/net.lm2#L24345)
-- [`net\ip4addr_aton`](../../docs/core_catalog/bindings/net.lm2#L22997)
-- [`net\ip4addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L22686)
-- [`net\ip4addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L20931)
+- [`net\ip4_addr_isbroadcast_u32`](../../docs/core_catalog/bindings/net.lm2#L19930)
+
+  Determine if an address is a broadcast address on a network interface
+
+  **Результат:** returns non-zero if the address is a broadcast address
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\ip4_addr_isbroadcast_u32(addr := input_addr; netif := input_netif)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ip4_addr.c:50](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_addr.c#L50) · [ip4_addr.h:150](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_addr.h#L150)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b3727d2e819510fd).
+
+- [`net\ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/net.lm2#L16265)
+
+  Checks if a netmask is valid (starting with ones, then only zeros)
+
+  **Результат:** 1 if the netmask is valid, 0 if it is not
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\ip4_addr_netmask_valid(netmask := input_netmask)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ip4_addr.c:87](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_addr.c#L87) · [ip4_addr.h:163](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_addr.h#L163)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d07e10ad3700a329).
+
+- [`net\ip4addr_aton`](../../docs/core_catalog/bindings/net.lm2#L16586)
+
+  Check whether "cp" is a valid ascii representation of an Internet address and convert to a binary address. Returns 1 if the address is valid, 0 if not. This replaces inet_addr, the return value from which cannot distinguish between failure and a local broadcast address.
+
+  **Результат:** 1 if cp could be converted to addr, 0 on failure
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\ip4addr_aton(cp := input_cp; addr := input_addr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ip4_addr.c:133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_addr.c#L133) · [ip4_addr.h:214](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_addr.h#L214)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0810ebfd7bd991e2).
+
+- [`net\ip4addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L15343)
+
+  returns ptr to static buffer; not reentrant!
+
+  **Результат:** pointer to a global static (!) buffer that holds the ASCII
+  representation of addr
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\ip4addr_ntoa(addr := input_addr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ip4_addr.c:260](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_addr.c#L260) · [ip4_addr.h:215](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_addr.h#L215)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_02c15d2561ad512e).
+
+- [`net\ip4addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L16765)
+
+  Same as ip4addr_ntoa, but reentrant since a user-supplied buffer is used.
+
+  **Результат:** either pointer to buf which now holds the ASCII
+  representation of addr or NULL if buf was too small
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\ip4addr_ntoa_r(addr := input_addr; buf := input_buf; buflen := input_buflen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ip4_addr.c:275](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_addr.c#L275) · [ip4_addr.h:217](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_addr.h#L217)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_af029e02368b0c3a).
 
 <a id="example-capi_d07e10ad3700a329"></a>
-#### Пример: `net\ip4_addr_netmask_valid`
+#### Шаблон вызова: `net\ip4_addr_netmask_valid`
 
 Проверка полной IPv4-маски подсети 255.255.255.255.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.u32_t: netmask
+        return: c.u8_t
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: net\lwip\prepared\ip4_addr_netmask_valid(request := activeRequest)
+            return: net\ip4_addr_netmask_valid(netmask := netmask)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `netmask` | `4294967295` — 32-битная маска из единиц; её байты одинаковы при машинном и сетевом порядке байтов. |
+| `netmask` | `4294967295` — The all-ones 32-bit mask; its bytes are identical in host and network order. |
 
-В проверке примера ожидается: `1`.
+Проверка ожидает нативный результат: `1`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx#L46) · [Тест на LMX](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx#L62)
+[Пример LMX](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2#L59)
 
+Статус исполнения проверок: `NOT_RUN`.
 
 ### Адреса IPv6
 
@@ -197,17 +1309,204 @@ Examples:
 | `from_mac_48bit`, `i0`, `i1`, `i2`, `i3` | From_mac_48bit выбирает построение link-local адреса из 48-битного MAC. I0…i3 задают четыре слова IPv6-адреса при установке по частям. |
 | `p`, `proto`, `proto_len`, `chksum_len`, `src` | P содержит проверяемое сообщение; src/dest и proto формируют IPv6 pseudo-header. Proto_len — длина сообщения, chksum_len — проверяемая часть, в байтах. |
 
-- [`net\ip6_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L22231)
-- [`net\ip6_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22257)
-- [`net\ip6_select_source_address`](../../docs/core_catalog/bindings/net.lm2#L23572)
-- [`net\ip6addr_aton`](../../docs/core_catalog/bindings/net.lm2#L23002)
-- [`net\ip6addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L22691)
-- [`net\ip6addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L20936)
-- [`net\netif_add_ip6_address`](../../docs/core_catalog/bindings/net.lm2#L23665)
-- [`net\netif_create_ip6_linklocal_address`](../../docs/core_catalog/bindings/net.lm2#L22118)
-- [`net\netif_get_ip6_addr_match`](../../docs/core_catalog/bindings/net.lm2#L23653)
-- [`net\netif_ip6_addr_set`](../../docs/core_catalog/bindings/net.lm2#L20488)
-- [`net\netif_ip6_addr_set_parts`](../../docs/core_catalog/bindings/net.lm2#L20504)
-- [`net\netif_ip6_addr_set_state`](../../docs/core_catalog/bindings/net.lm2#L20529)
+- [`net\ip6_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L18998)
+
+  Calculates the checksum with IPv6 pseudo header used by TCP and UDP for a pbuf chain. IPv6 addresses are expected to be in network byte order.
+
+  **Результат:** checksum (as u16_t) to be saved directly in the protocol header
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\ip6_chksum_pseudo(p := input_p; proto := input_proto; proto_len := input_proto_len; src := input_src; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inet_chksum.c:331](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L331) · [inet_chksum.h:88](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L88)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e385a4a49b4694fc).
+
+- [`net\ip6_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L19041)
+
+  Calculates the checksum with IPv6 pseudo header used by TCP and UDP for a pbuf chain. IPv6 addresses are expected to be in network byte order. Will only compute for a portion of the payload.
+
+  **Результат:** checksum (as u16_t) to be saved directly in the protocol header
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\ip6_chksum_pseudo_partial(p := input_p; proto := input_proto; proto_len := input_proto_len; chksum_len := input_chksum_len; src := input_src; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inet_chksum.c:477](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L477) · [inet_chksum.h:90](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L90)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ed5b1a38749aa87e).
+
+- [`net\ip6_select_source_address`](../../docs/core_catalog/bindings/net.lm2#L17814)
+
+  **Результат:** the most suitable source address to use, or NULL if no suitable
+  source address is found
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\ip6_select_source_address(netif := input_netif; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ip6.c:257](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6.c#L257) · [ip6.h:61](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6.h#L61)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_30e35ffc503bc459).
+
+- [`net\ip6addr_aton`](../../docs/core_catalog/bindings/net.lm2#L16601)
+
+  Check whether "cp" is a valid ascii representation of an IPv6 address and convert to a binary address. Returns 1 if the address is valid, 0 if not.
+
+  **Результат:** 1 if cp could be converted to addr, 0 on failure
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\ip6addr_aton(cp := input_cp; addr := input_addr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ip6_addr.c:62](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6_addr.c#L62) · [ip6_addr.h:359](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6_addr.h#L359)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ac074ebf4a5a8a4e).
+
+- [`net\ip6addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L15411)
+
+  returns ptr to static buffer; not reentrant!
+
+  **Результат:** pointer to a global static (!) buffer that holds the ASCII
+  representation of addr
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\ip6addr_ntoa(addr := input_addr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ip6_addr.c:209](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6_addr.c#L209) · [ip6_addr.h:360](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6_addr.h#L360)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fbb2e1839d1607d5).
+
+- [`net\ip6addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L16795)
+
+  Same as ipaddr_ntoa, but reentrant since a user-supplied buffer is used.
+
+  **Результат:** either pointer to buf which now holds the ASCII
+  representation of addr or NULL if buf was too small
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\ip6addr_ntoa_r(addr := input_addr; buf := input_buf; buflen := input_buflen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ip6_addr.c:224](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6_addr.c#L224) · [ip6_addr.h:362](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6_addr.h#L362)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_592b33c7fe421852).
+
+- [`net\netif_add_ip6_address`](../../docs/core_catalog/bindings/net.lm2#L17872)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netif_add_ip6_address(netif := input_netif; ip6addr := input_ip6addr; chosen_idx := input_chosen_idx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netif.c:1610](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/netif.c#L1610) · [netif.h:542](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L542)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_158dcf23e8be74fe).
+
+- [`net\netif_create_ip6_linklocal_address`](../../docs/core_catalog/bindings/net.lm2#L18210)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netif_create_ip6_linklocal_address(netif := input_netif; from_mac_48bit := input_from_mac_48bit)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netif.c:1544](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/netif.c#L1544) · [netif.h:541](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L541)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9d7272d93c0cf265).
+
+- [`net\netif_get_ip6_addr_match`](../../docs/core_catalog/bindings/net.lm2#L17847)
+
+  Checks if a specific local address is present on the netif and returns its index. Depending on its state, it may or may not be assigned to the interface (as per RFC terminology).
+
+  **Результат:** >= 0: address found, this is its index
+  -1: address not found on this netif
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netif_get_ip6_addr_match(netif := input_netif; ip6addr := input_ip6addr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netif.c:1505](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/netif.c#L1505) · [netif.h:540](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L540)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7b60527f0073ecca).
+
+- [`net\netif_ip6_addr_set`](../../docs/core_catalog/bindings/net.lm2#L18151)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netif_ip6_addr_set(netif := input_netif; addr_idx := input_addr_idx; addr6 := input_addr6)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netif.c:1359](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/netif.c#L1359) · [netif.h:534](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L534)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_83bfd2befb82d702).
+
+- [`net\netif_ip6_addr_set_parts`](../../docs/core_catalog/bindings/net.lm2#L18171)
+
+  Change an IPv6 address of a network interface (internal version taking 4 * u32_t)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netif_ip6_addr_set_parts(netif := input_netif; addr_idx := input_addr_idx; i0 := input_i0; i1 := input_i1; i2 := input_i2; i3 := input_i3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netif.c:1381](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/netif.c#L1381) · [netif.h:537](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L537)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f165209ce296f021).
+
+- [`net\netif_ip6_addr_set_state`](../../docs/core_catalog/bindings/net.lm2#L18198)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netif_ip6_addr_set_state(netif := input_netif; addr_idx := input_addr_idx; state := input_state)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netif.c:1438](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/netif.c#L1438) · [netif.h:539](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L539)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8a800cd23640b783).
 
 [Все группы операторов](../operators.ru.md) · [Сетевые операции](net.ru.md)

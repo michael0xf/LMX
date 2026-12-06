@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| mdns | [Справка](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L5093) | Поиск служб в локальной сети и обработка пакетов Multicast DNS. |
+| mdns | [Справка](../../docs/core_catalog/bindings/network_extra_mdns.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L3339) | Поиск служб в локальной сети и обработка пакетов Multicast DNS. |
 
 ## Содержание
 
@@ -37,23 +37,263 @@
 | `answer`, `authority`, `authority_count`, `additional`, `additional_count`, `query`, `count` | Answer — основная запись ответа; authority/additional — дополнительные массивы с числом элементов. Multiquery получает массив query и число вопросов count. |
 | `callback`, `user_data`, `string_table` | Callback получает разобранные записи и user_data. String_table хранит позиции уже записанных DNS-имён для сжатия ссылками. |
 
-- [`net\discovery\mdns_answer_add_question_unicast`](../../docs/core_catalog/bindings/net.lm2#L5429)
-- [`net\discovery\mdns_answer_add_record`](../../docs/core_catalog/bindings/net.lm2#L5407)
-- [`net\discovery\mdns_answer_add_record_header`](../../docs/core_catalog/bindings/net.lm2#L5412)
-- [`net\discovery\mdns_answer_add_txt_record`](../../docs/core_catalog/bindings/net.lm2#L5447)
-- [`net\discovery\mdns_answer_multicast_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L5207)
-- [`net\discovery\mdns_multiquery_send`](../../docs/core_catalog/bindings/net.lm2#L5311)
-- [`net\discovery\mdns_query_answer_multicast`](../../docs/core_catalog/bindings/net.lm2#L5235)
-- [`net\discovery\mdns_query_answer_unicast`](../../docs/core_catalog/bindings/net.lm2#L5280)
-- [`net\discovery\mdns_query_recv`](../../docs/core_catalog/bindings/net.lm2#L5167)
-- [`net\discovery\mdns_query_send`](../../docs/core_catalog/bindings/net.lm2#L5121)
-- [`net\discovery\mdns_record_parse_a`](../../docs/core_catalog/bindings/net.lm2#L5518)
-- [`net\discovery\mdns_record_parse_aaaa`](../../docs/core_catalog/bindings/net.lm2#L5523)
-- [`net\discovery\mdns_record_parse_ptr`](../../docs/core_catalog/bindings/net.lm2#L5554)
-- [`net\discovery\mdns_record_parse_srv`](../../docs/core_catalog/bindings/net.lm2#L5559)
-- [`net\discovery\mdns_record_parse_txt`](../../docs/core_catalog/bindings/net.lm2#L5539)
-- [`net\discovery\mdns_record_update_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L5584)
-- [`net\discovery\mdns_records_parse`](../../docs/core_catalog/bindings/net.lm2#L5256)
+- [`net\discovery\mdns_answer_add_question_unicast`](../../docs/core_catalog/bindings/net.lm2#L4055)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_answer_add_question_unicast(buffer := input_buffer; capacity := input_capacity; data := input_data; record_type := input_record_type; name := input_name; name_length := input_name_length; string_table := input_string_table)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:1195](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1195)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_ec2f65bceca4d6f8).
+
+- [`net\discovery\mdns_answer_add_record`](../../docs/core_catalog/bindings/net.lm2#L4024)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_answer_add_record(buffer := input_buffer; capacity := input_capacity; data := input_data; record := input_record; string_table := input_string_table)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:1229](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1229)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_efea4498a780a29f).
+
+- [`net\discovery\mdns_answer_add_record_header`](../../docs/core_catalog/bindings/net.lm2#L4033)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_answer_add_record_header(buffer := input_buffer; capacity := input_capacity; data := input_data; record := input_record; string_table := input_string_table)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:1212](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1212)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_b05b0d71f487e44f).
+
+- [`net\discovery\mdns_answer_add_txt_record`](../../docs/core_catalog/bindings/net.lm2#L4006)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_answer_add_txt_record(buffer := input_buffer; capacity := input_capacity; data := input_data; records := input_records; record_count := input_record_count; rclass := input_rclass; ttl := input_ttl; string_table := input_string_table)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:1299](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1299)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_d7ade5cc4a9564e6).
+
+- [`net\discovery\mdns_answer_multicast_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L3938)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_answer_multicast_rclass_ttl(sock := input_sock; buffer := input_buffer; capacity := input_capacity; answer := input_answer; authority := input_authority; authority_count := input_authority_count; additional := input_additional; additional_count := input_additional_count; rclass := input_rclass; ttl := input_ttl)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:1427](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1427)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_0ab316597d6a7642).
+
+- [`net\discovery\mdns_multiquery_send`](../../docs/core_catalog/bindings/net.lm2#L3636)
+
+  Send a multicast mDNS query on the given socket for the given service names. The supplied buffer will be used to build the query packet and must be 32 bit aligned. The query ID can be set to non-zero to filter responses, however the RFC states that the query ID SHOULD be set to 0 for multicast queries. Each additional service name query consists of a triplet - a record type (mdns_record_type_t), a name string pointer (const char*) and a name length (size_t). The list of variable arguments should be terminated with a record type of 0. The query will request a unicast response if the socket is bound to an ephemeral port, or a multicast response if the socket is bound to mDNS port 5353. Returns the used query ID, or <0 if error.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_multiquery_send(sock := input_sock; query := input_query; count := input_count; buffer := input_buffer; capacity := input_capacity; query_id := input_query_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:245](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L245) · [mdns.h:254](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L254)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_5571ffa97b189815).
+
+- [`net\discovery\mdns_query_answer_multicast`](../../docs/core_catalog/bindings/net.lm2#L3910)
+
+  Send a variable multicast mDNS query answer to any question with variable number of records. Use the top bit of the query class field (MDNS_UNICAST_RESPONSE) in the query recieved to determine if the answer should be sent unicast (bit set) or multicast (bit not set). Buffer must be 32 bit aligned. Returns 0 if success, or <0 if error.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_query_answer_multicast(sock := input_sock; buffer := input_buffer; capacity := input_capacity; answer := input_answer; authority := input_authority; authority_count := input_authority_count; additional := input_additional; additional_count := input_additional_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:278](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L278) · [mdns.h:283](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L283)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_981c2be807c5abac).
+
+- [`net\discovery\mdns_query_answer_unicast`](../../docs/core_catalog/bindings/net.lm2#L3770)
+
+  Send a variable unicast mDNS query answer to any question with variable number of records to the given address. Use the top bit of the query class field (MDNS_UNICAST_RESPONSE) in the query recieved to determine if the answer should be sent unicast (bit set) or multicast (bit not set). Buffer must be 32 bit aligned. The record type and name should match the data from the query recieved. Returns 0 if success, or <0 if error.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_query_answer_unicast(sock := input_sock; address := input_address; address_size := input_address_size; buffer := input_buffer; capacity := input_capacity; query_id := input_query_id; record_type := input_record_type; name := input_name; name_length := input_name_length; answer := input_answer; authority := input_authority; authority_count := input_authority_count; additional := input_additional; additional_count := input_additional_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:266](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L266) · [mdns.h:272](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L272)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_2cc0bd03e586fe76).
+
+- [`net\discovery\mdns_query_recv`](../../docs/core_catalog/bindings/net.lm2#L3853)
+
+  Receive unicast responses to a mDNS query sent with mdns_[multi]query_send, optionally filtering out any responses not matching the given query ID. Set the query ID to 0 to parse all responses, even if it is not matching the query ID set in a specific query. Any data will be piped to the given callback for parsing. Buffer must be 32 bit aligned. Parsing is stopped when callback function returns non-zero. Returns the number of responses parsed.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_query_recv(sock := input_sock; buffer := input_buffer; capacity := input_capacity; callback := input_callback; user_data := input_user_data; query_id := input_query_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:257](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L257) · [mdns.h:263](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L263)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_72f6900ad2547067).
+
+- [`net\discovery\mdns_query_send`](../../docs/core_catalog/bindings/net.lm2#L3796)
+
+  Send a multicast mDNS query on the given socket for the given service name. The supplied buffer will be used to build the query packet and must be 32 bit aligned. The query ID can be set to non-zero to filter responses, however the RFC states that the query ID SHOULD be set to 0 for multicast queries. The query will request a unicast response if the socket is bound to an ephemeral port, or a multicast response if the socket is bound to mDNS port 5353. Returns the used query ID, or <0 if error.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_query_send(sock := input_sock; type := input_type; name := input_name; length := input_length; buffer := input_buffer; capacity := input_capacity; query_id := input_query_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:235](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L235) · [mdns.h:242](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L242)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_780cb7c04ca944dc).
+
+- [`net\discovery\mdns_record_parse_a`](../../docs/core_catalog/bindings/net.lm2#L3538)
+
+  Parse an A record, returns the IPv4 address in the record
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_record_parse_a(buffer := input_buffer; size := input_size; offset := input_offset; length := input_length; addr := input_addr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:314](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L314) · [mdns.h:316](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L316)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_a74f2a5478d19ca2).
+
+- [`net\discovery\mdns_record_parse_aaaa`](../../docs/core_catalog/bindings/net.lm2#L3598)
+
+  Parse an AAAA record, returns the IPv6 address in the record
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_record_parse_aaaa(buffer := input_buffer; size := input_size; offset := input_offset; length := input_length; addr := input_addr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:319](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L319) · [mdns.h:321](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L321)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_200d23e2526dfe95).
+
+- [`net\discovery\mdns_record_parse_ptr`](../../docs/core_catalog/bindings/net.lm2#L3579)
+
+  Parse records functions
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_record_parse_ptr(buffer := input_buffer; size := input_size; offset := input_offset; length := input_length; strbuffer := input_strbuffer; capacity := input_capacity)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:302](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L302) · [mdns.h:306](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L306)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_f136557c653d82f0).
+
+- [`net\discovery\mdns_record_parse_srv`](../../docs/core_catalog/bindings/net.lm2#L3559)
+
+  Parse a SRV record, returns the priority, weight, port and name in the record
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_record_parse_srv(buffer := input_buffer; size := input_size; offset := input_offset; length := input_length; strbuffer := input_strbuffer; capacity := input_capacity)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:309](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L309) · [mdns.h:311](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L311)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_3863965362d81c3a).
+
+- [`net\discovery\mdns_record_parse_txt`](../../docs/core_catalog/bindings/net.lm2#L3519)
+
+  Parse a TXT record, returns the number of key=value records parsed and stores the key-value pairs in the supplied buffer
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_record_parse_txt(buffer := input_buffer; size := input_size; offset := input_offset; length := input_length; records := input_records; capacity := input_capacity)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:324](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L324) · [mdns.h:327](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L327)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_d68661b4cf425fb7).
+
+- [`net\discovery\mdns_record_update_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L4082)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_record_update_rclass_ttl(record := input_record; rclass := input_rclass; ttl := input_ttl)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:1287](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1287)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_bc34ebced1b41a21).
+
+- [`net\discovery\mdns_records_parse`](../../docs/core_catalog/bindings/net.lm2#L3666)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_records_parse(sock := input_sock; from := input_from; addrlen := input_addrlen; buffer := input_buffer; size := input_size; offset := input_offset; type := input_type; query_id := input_query_id; records := input_records; callback := input_callback; user_data := input_user_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:776](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L776)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_899e7ffb87dd17c0).
 
 ### Чтение состояния и параметров
 
@@ -61,7 +301,19 @@
 
 `records` — массив записей ответа, `record_count` — число его элементов; результат сообщает число DNS records, которые формирует этот набор.
 
-- [`net\discovery\mdns_answer_get_record_count`](../../docs/core_catalog/bindings/net.lm2#L5339)
+- [`net\discovery\mdns_answer_get_record_count`](../../docs/core_catalog/bindings/net.lm2#L3441)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_answer_get_record_count(records := input_records; record_count := input_record_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:1349](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1349)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_bc5da6d05ca907af).
 
 <a id="purpose-events"></a>
 ## Соединения, события и параметры
@@ -81,58 +333,351 @@
 | `string_table`, `ref_offset`, `first_length`, `total_length` | String_table хранит позиции DNS-имён; ref_offset задаёт ссылку в пакете. First_length и total_length описывают первую метку и оставшееся имя в байтах. |
 | `val` | Htons/htonl записывает val в сетевом порядке в data; ntohs/ntohl читает число из data. |
 
-- [`net\discovery\mdns_announce_multicast`](../../docs/core_catalog/bindings/net.lm2#L5225)
-- [`net\discovery\mdns_discovery_recv`](../../docs/core_catalog/bindings/net.lm2#L5182)
-- [`net\discovery\mdns_discovery_send`](../../docs/core_catalog/bindings/net.lm2#L5099)
-- [`net\discovery\mdns_goodbye_multicast`](../../docs/core_catalog/bindings/net.lm2#L5230)
-- [`net\discovery\mdns_htonl`](../../docs/core_catalog/bindings/net.lm2#L5596)
-- [`net\discovery\mdns_htons`](../../docs/core_catalog/bindings/net.lm2#L5571)
-- [`net\discovery\mdns_multicast_send`](../../docs/core_catalog/bindings/net.lm2#L5151)
-- [`net\discovery\mdns_ntohl`](../../docs/core_catalog/bindings/net.lm2#L5607)
-- [`net\discovery\mdns_ntohs`](../../docs/core_catalog/bindings/net.lm2#L5612)
-- [`net\discovery\mdns_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L5187)
-- [`net\discovery\mdns_socket_open_ipv4`](../../docs/core_catalog/bindings/net.lm2#L5622)
-- [`net\discovery\mdns_socket_open_ipv6`](../../docs/core_catalog/bindings/net.lm2#L5627)
-- [`net\discovery\mdns_string_equal`](../../docs/core_catalog/bindings/net.lm2#L5478)
-- [`net\discovery\mdns_string_extract`](../../docs/core_catalog/bindings/net.lm2#L5392)
-- [`net\discovery\mdns_string_find`](../../docs/core_catalog/bindings/net.lm2#L5364)
-- [`net\discovery\mdns_string_make`](../../docs/core_catalog/bindings/net.lm2#L5463)
-- [`net\discovery\mdns_string_make_ref`](../../docs/core_catalog/bindings/net.lm2#L5491)
-- [`net\discovery\mdns_string_skip`](../../docs/core_catalog/bindings/net.lm2#L5377)
-- [`net\discovery\mdns_string_table_add`](../../docs/core_catalog/bindings/net.lm2#L5350)
-- [`net\discovery\mdns_string_table_find`](../../docs/core_catalog/bindings/net.lm2#L5327)
-- [`net\discovery\mdns_unicast_send`](../../docs/core_catalog/bindings/net.lm2#L5295)
+- [`net\discovery\mdns_announce_multicast`](../../docs/core_catalog/bindings/net.lm2#L3880)
+
+  Send a variable multicast mDNS announcement (as an unsolicited answer) with variable number of records.Buffer must be 32 bit aligned. Returns 0 if success, or <0 if error. Use this on service startup to announce your instance to the local network.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_announce_multicast(sock := input_sock; buffer := input_buffer; capacity := input_capacity; answer := input_answer; authority := input_authority; authority_count := input_authority_count; additional := input_additional; additional_count := input_additional_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:287](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L287) · [mdns.h:291](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L291)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_a84d9e26160c5561).
+
+- [`net\discovery\mdns_discovery_recv`](../../docs/core_catalog/bindings/net.lm2#L3817)
+
+  Recieve unicast responses to a DNS-SD sent with mdns_discovery_send. Any data will be piped to the given callback for parsing. Buffer must be 32 bit aligned. Parsing is stopped when callback function returns non-zero. Returns the number of responses parsed.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_discovery_recv(sock := input_sock; buffer := input_buffer; capacity := input_capacity; callback := input_callback; user_data := input_user_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:228](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L228) · [mdns.h:232](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L232)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_da7693767397058a).
+
+- [`net\discovery\mdns_discovery_send`](../../docs/core_catalog/bindings/net.lm2#L3404)
+
+  Send a multicast DNS-SD reqeuest on the given socket to discover available services. Returns 0 on success, or <0 if error.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_discovery_send(sock := input_sock)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:223](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L223) · [mdns.h:226](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L226)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_1a17c528ee5ca7a0).
+
+- [`net\discovery\mdns_goodbye_multicast`](../../docs/core_catalog/bindings/net.lm2#L3894)
+
+  Send a variable multicast mDNS announcement. Use this on service end for removing the resource from the local network. The records must be identical to the according announcement.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_goodbye_multicast(sock := input_sock; buffer := input_buffer; capacity := input_capacity; answer := input_answer; authority := input_authority; authority_count := input_authority_count; additional := input_additional; additional_count := input_additional_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:295](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L295) · [mdns.h:298](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L298)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_7d9b2d5a0eda1c06).
+
+- [`net\discovery\mdns_htonl`](../../docs/core_catalog/bindings/net.lm2#L3962)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_htonl(data := input_data; val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:380](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L380)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_bc9e0d8a3104f2cc).
+
+- [`net\discovery\mdns_htons`](../../docs/core_catalog/bindings/net.lm2#L3950)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_htons(data := input_data; val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:373](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L373)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_d424090b5ccc1ee0).
+
+- [`net\discovery\mdns_multicast_send`](../../docs/core_catalog/bindings/net.lm2#L3712)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_multicast_send(sock := input_sock; buffer := input_buffer; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:819](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L819)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_ea92f8e9c5dd89c4).
+
+- [`net\discovery\mdns_ntohl`](../../docs/core_catalog/bindings/net.lm2#L3382)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_ntohl(data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:366](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L366)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_378426872175fead).
+
+- [`net\discovery\mdns_ntohs`](../../docs/core_catalog/bindings/net.lm2#L3373)
+
+  Implementations
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_ntohs(data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:356](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L356) · [mdns.h:359](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L359)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_37a84d2fbf02d1ca).
+
+- [`net\discovery\mdns_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L3829)
+
+  Listen for incoming multicast DNS-SD and mDNS query requests. The socket should have been opened on port MDNS_PORT using one of the mdns open or setup socket functions. Buffer must be 32 bit aligned. Parsing is stopped when callback function returns non-zero. Returns the number of queries parsed.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_socket_listen(sock := input_sock; buffer := input_buffer; capacity := input_capacity; callback := input_callback; user_data := input_user_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:215](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L215) · [mdns.h:220](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L220)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_46072de6decf85ed).
+
+- [`net\discovery\mdns_socket_open_ipv4`](../../docs/core_catalog/bindings/net.lm2#L3362)
+
+  mDNS/DNS-SD public API
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_socket_open_ipv4(saddr := input_saddr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:177](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L177) · [mdns.h:185](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L185)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_1f6234831ce23796).
+
+- [`net\discovery\mdns_socket_open_ipv6`](../../docs/core_catalog/bindings/net.lm2#L3351)
+
+  Open and setup a IPv6 socket for mDNS/DNS-SD. To bind the socket to a specific interface, pass in the appropriate socket address in saddr, otherwise pass a null pointer for in6addr_any. To send one-shot discovery requests and queries pass a null pointer or set 0 as port to assign a random user level ephemeral port. To run discovery service listening for incoming discoveries and queries, you must set MDNS_PORT as port.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_socket_open_ipv6(saddr := input_saddr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:195](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L195) · [mdns.h:201](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L201)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_8717cb23910b640f).
+
+- [`net\discovery\mdns_string_equal`](../../docs/core_catalog/bindings/net.lm2#L3464)
+
+  Compare if two strings are equal. If the strings are equal it returns >0 and the offset variables are updated to the end of the corresponding strings. If the strings are not equal it returns 0 and the offset variables are NOT updated.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_string_equal(buffer_lhs := input_buffer_lhs; size_lhs := input_size_lhs; ofs_lhs := input_ofs_lhs; buffer_rhs := input_buffer_rhs; size_rhs := input_size_rhs; ofs_rhs := input_ofs_rhs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:341](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L341) · [mdns.h:345](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L345)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_8e59e636acd9c41b).
+
+- [`net\discovery\mdns_string_extract`](../../docs/core_catalog/bindings/net.lm2#L3483)
+
+  Internal functions
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_string_extract(buffer := input_buffer; size := input_size; offset := input_offset; str := input_str; capacity := input_capacity)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:330](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L330) · [mdns.h:333](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_642a96e44e5c447d).
+
+- [`net\discovery\mdns_string_find`](../../docs/core_catalog/bindings/net.lm2#L3429)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_string_find(str := input_str; length := input_length; c := input_c; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:339](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L339)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_884a7667dd951244).
+
+- [`net\discovery\mdns_string_make`](../../docs/core_catalog/bindings/net.lm2#L3982)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_string_make(buffer := input_buffer; capacity := input_capacity; data := input_data; name := input_name; length := input_length; string_table := input_string_table)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:349](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L349)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_b09883d699f0366e).
+
+- [`net\discovery\mdns_string_make_ref`](../../docs/core_catalog/bindings/net.lm2#L4069)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_string_make_ref(data := input_data; capacity := input_capacity; ref_offset := input_ref_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:731](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L731)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_bed42eb848210876).
+
+- [`net\discovery\mdns_string_skip`](../../docs/core_catalog/bindings/net.lm2#L3497)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_string_skip(buffer := input_buffer; size := input_size; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:336](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L336)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_32f779f0e904eadb).
+
+- [`net\discovery\mdns_string_table_add`](../../docs/core_catalog/bindings/net.lm2#L4113)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_string_table_add(string_table := input_string_table; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:706](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L706)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_402df844843cc741).
+
+- [`net\discovery\mdns_string_table_find`](../../docs/core_catalog/bindings/net.lm2#L4102)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_string_table_find(string_table := input_string_table; buffer := input_buffer; capacity := input_capacity; str := input_str; first_length := input_first_length; total_length := input_total_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:353](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L353)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_86c71b9670a73bb6).
+
+- [`net\discovery\mdns_unicast_send`](../../docs/core_catalog/bindings/net.lm2#L3730)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_unicast_send(sock := input_sock; address := input_address; address_size := input_address_size; buffer := input_buffer; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:810](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L810)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_934c8b2d08754182).
 
 <a id="example-capi_37a84d2fbf02d1ca"></a>
-#### Пример: `net\discovery\mdns_ntohs`
+#### Шаблон вызова: `net\discovery\mdns_ntohs`
 
 Чтение DNS-байтов 0x12, 0x34 как целого 4660.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_network_extra_mdns_readonly_void_1a744a92d1: data
+        return: c.uint16_t
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: net\discovery\mdns\prepared\mdns_ntohs(request := activeRequest)
+            return: net\discovery\mdns_ntohs(data := data)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_data` | Допустимая доступная для чтения двухбайтовая область со значениями 18 и 52 в этом порядке. Выравнивание указателя по `uint16_t` не требуется. |
+| `data` | An admitted readable two-byte region containing 18 then 52; this pointer need not be aligned to uint16_t. |
 
-Условия примера:
+Условия этого примера:
 
-- Входная область остаётся доступной для чтения на время вызова; функция не сохраняет и не изменяет её.
+- The input region remains readable for the call and is not retained or modified.
 
-В проверке примера ожидается: `4660`.
+Проверка ожидает нативный результат: `4660`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx#L46) · [Тест на LMX](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx#L62)
+[Пример LMX](../../docs/core_catalog/bindings/network_extra_mdns.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/network_extra_mdns.help.lm2#L59)
 
+Статус исполнения проверок: `NOT_RUN`.
 
 ### Чтение состояния и параметров
 
@@ -143,8 +688,33 @@ Examples:
 | `rawdata`, `size`, `offset` | Исходный DNS-пакет, его размер и байтовое смещение следующей метки имени. |
 | `val` | Байт длины/типа метки: is_string_ref проверяет признак сжатой ссылки. |
 
-- [`net\discovery\mdns_get_next_substring`](../../docs/core_catalog/bindings/net.lm2#L5503)
-- [`net\discovery\mdns_is_string_ref`](../../docs/core_catalog/bindings/net.lm2#L5638)
+- [`net\discovery\mdns_get_next_substring`](../../docs/core_catalog/bindings/net.lm2#L3612)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_get_next_substring(rawdata := input_rawdata; size := input_size; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:529](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L529)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_2c56395c37e49ceb).
+
+- [`net\discovery\mdns_is_string_ref`](../../docs/core_catalog/bindings/net.lm2#L3392)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_is_string_ref(val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:524](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L524)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_86bb8d8fb1a9f919).
 
 ### Завершение и освобождение
 
@@ -152,7 +722,21 @@ Examples:
 
 `sock` — mDNS socket, который требуется закрыть.
 
-- [`net\discovery\mdns_socket_close`](../../docs/core_catalog/bindings/net.lm2#L5104)
+- [`net\discovery\mdns_socket_close`](../../docs/core_catalog/bindings/net.lm2#L3413)
+
+  Close a socket opened with mdns_socket_open_ipv4 and mdns_socket_open_ipv6.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_socket_close(sock := input_sock)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:211](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L211) · [mdns.h:213](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L213)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_3fddaf01b5767298).
 
 ### Настройки и обработчики
 
@@ -160,7 +744,36 @@ Examples:
 
 `sock` — открытый socket; `saddr` задаёт локальный IPv4/IPv6 address для настройки mDNS multicast.
 
-- [`net\discovery\mdns_socket_setup_ipv4`](../../docs/core_catalog/bindings/net.lm2#L5133)
-- [`net\discovery\mdns_socket_setup_ipv6`](../../docs/core_catalog/bindings/net.lm2#L5138)
+- [`net\discovery\mdns_socket_setup_ipv4`](../../docs/core_catalog/bindings/net.lm2#L3698)
+
+  Setup an already opened IPv4 socket for mDNS/DNS-SD. To bind the socket to a specific interface, pass in the appropriate socket address in saddr, otherwise pass a null pointer for INADDR_ANY. To send one-shot discovery requests and queries pass a null pointer or set 0 as port to assign a random user level ephemeral port. To run discovery service listening for incoming discoveries and queries, you must set MDNS_PORT as port.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_socket_setup_ipv4(sock := input_sock; saddr := input_saddr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:187](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L187) · [mdns.h:193](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L193)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_f95f9e332768de1b).
+
+- [`net\discovery\mdns_socket_setup_ipv6`](../../docs/core_catalog/bindings/net.lm2#L3682)
+
+  Setup an already opened IPv6 socket for mDNS/DNS-SD. To bind the socket to a specific interface, pass in the appropriate socket address in saddr, otherwise pass a null pointer for in6addr_any. To send one-shot discovery requests and queries pass a null pointer or set 0 as port to assign a random user level ephemeral port. To run discovery service listening for incoming discoveries and queries, you must set MDNS_PORT as port.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\discovery\mdns\mdns_socket_setup_ipv6(sock := input_sock; saddr := input_saddr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mdns.h:203](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L203) · [mdns.h:209](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L209)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_33d90b6d763b00af).
 
 [Все группы операторов](../operators.ru.md)

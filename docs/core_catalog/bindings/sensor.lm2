@@ -1,1191 +1,997 @@
-include: "\"FusionMath.h\""
-include: "\"SDL3/SDL_sensor.h\""
+include: "\"lmx_native/control_extra_fusion.h\""
+include: "\"lmx_native/platform_extra_sdl3.h\""
 
 sensor:
     fusion:
-        context_mixed_ref_BridgeAbi_NativeValue_float:
-            arg_m_arg_s:
-                @: context
-                @BridgeAbi\NativeValue: arg_m
-                float: arg_s
-                return: @BridgeData\CallResult
-                FusionMatrixScale:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_m; arg_s)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionMatrixScale(request := request)
-            ---
-            arg_q_arg_s:
-                @: context
-                @BridgeAbi\NativeValue: arg_q
-                float: arg_s
-                return: @BridgeData\CallResult
-                FusionQuaternionScale:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_q; arg_s)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionQuaternionScale(request := request)
-            ---
-            arg_v_arg_s:
-                @: context
-                @BridgeAbi\NativeValue: arg_v
-                float: arg_s
-                return: @BridgeData\CallResult
-                FusionVectorScale:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_v; arg_s)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionVectorScale(request := request)
-        ---
-        context_mixed_ref_BridgeAbi_Pointer_float:
-            arg_ahrs_arg_heading:
-                @: context
-                @BridgeAbi\Pointer: arg_ahrs
-                float: arg_heading
-                return: @BridgeData\CallResult
-                FusionAhrsSetHeading:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_ahrs; arg_heading)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionAhrsSetHeading(request := request)
-            ---
-            arg_ahrs_arg_samplePeriod:
-                @: context
-                @BridgeAbi\Pointer: arg_ahrs
-                float: arg_samplePeriod
-                return: @BridgeData\CallResult
-                FusionAhrsSetSamplePeriod:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_ahrs; arg_samplePeriod)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionAhrsSetSamplePeriod(request := request)
-        ---
-        context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue:
-            arg_ahrs_arg_quaternion:
-                @: context
-                @BridgeAbi\Pointer: arg_ahrs
-                @BridgeAbi\NativeValue: arg_quaternion
-                return: @BridgeData\CallResult
-                FusionAhrsSetQuaternion:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_ahrs; arg_quaternion)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionAhrsSetQuaternion(request := request)
-            ---
-            arg_bias_arg_gyroscope:
-                @: context
-                @BridgeAbi\Pointer: arg_bias
-                @BridgeAbi\NativeValue: arg_gyroscope
-                return: @BridgeData\CallResult
-                FusionBiasUpdate:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_bias; arg_gyroscope)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionBiasUpdate(request := request)
-            ---
-            arg_bias_arg_offset:
-                @: context
-                @BridgeAbi\Pointer: arg_bias
-                @BridgeAbi\NativeValue: arg_offset
-                return: @BridgeData\CallResult
-                FusionBiasSetOffset:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_bias; arg_offset)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionBiasSetOffset(request := request)
-        ---
-        context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_ref_Br_1bf190ce6358:
-            arg_ahrs_arg_gyroscope_arg_accelerometer_arg_heading:
-                @: context
-                @BridgeAbi\Pointer: arg_ahrs
-                @BridgeAbi\NativeValue: arg_gyroscope
-                @BridgeAbi\NativeValue: arg_accelerometer
-                float: arg_heading
-                return: @BridgeData\CallResult
-                FusionAhrsUpdateExternalHeading:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_ahrs; arg_gyroscope; arg_accelerometer; arg_heading)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
-                    return: sensor\fusion\prepared\FusionAhrsUpdateExternalHeading(request := request)
-        ---
-        context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_ref_Br_b2c04b145f0c:
-            arg_ahrs_arg_gyroscope_arg_accelerometer_arg_magnetometer:
-                @: context
-                @BridgeAbi\Pointer: arg_ahrs
-                @BridgeAbi\NativeValue: arg_gyroscope
-                @BridgeAbi\NativeValue: arg_accelerometer
-                @BridgeAbi\NativeValue: arg_magnetometer
-                return: @BridgeData\CallResult
-                FusionAhrsUpdate:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_ahrs; arg_gyroscope; arg_accelerometer; arg_magnetometer)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
-                    return: sensor\fusion\prepared\FusionAhrsUpdate(request := request)
-        ---
-        context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_ref_BridgeAbi_NativeValue:
-            arg_ahrs_arg_gyroscope_arg_accelerometer:
-                @: context
-                @BridgeAbi\Pointer: arg_ahrs
-                @BridgeAbi\NativeValue: arg_gyroscope
-                @BridgeAbi\NativeValue: arg_accelerometer
-                return: @BridgeData\CallResult
-                FusionAhrsUpdateNoMagnetometer:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_ahrs; arg_gyroscope; arg_accelerometer)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
-                    return: sensor\fusion\prepared\FusionAhrsUpdateNoMagnetometer(request := request)
-        ---
-        context_ref_BridgeAbi_NativeValue:
-            arg_a_arg_b:
-                @: context
-                @BridgeAbi\NativeValue: arg_a
-                @BridgeAbi\NativeValue: arg_b
-                return: @BridgeData\CallResult
-                FusionQuaternionAdd:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_a; arg_b)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionQuaternionAdd(request := request)
-                FusionQuaternionHadamard:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_a; arg_b)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionQuaternionHadamard(request := request)
-                FusionQuaternionProduct:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_a; arg_b)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionQuaternionProduct(request := request)
-                FusionVectorAdd:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_a; arg_b)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionVectorAdd(request := request)
-                FusionVectorCross:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_a; arg_b)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionVectorCross(request := request)
-                FusionVectorDot:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_a; arg_b)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionVectorDot(request := request)
-                FusionVectorEqual:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_a; arg_b)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionVectorEqual(request := request)
-                FusionVectorHadamard:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_a; arg_b)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionVectorHadamard(request := request)
-                FusionVectorSubtract:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_a; arg_b)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionVectorSubtract(request := request)
-            ---
-            arg_accelerometer_arg_magnetometer_arg_convention:
-                @: context
-                @BridgeAbi\NativeValue: arg_accelerometer
-                @BridgeAbi\NativeValue: arg_magnetometer
-                @BridgeAbi\NativeValue: arg_convention
-                return: @BridgeData\CallResult
-                FusionCompass:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_accelerometer; arg_magnetometer; arg_convention)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
-                    return: sensor\fusion\prepared\FusionCompass(request := request)
-            ---
-            arg_alignment:
-                @: context
-                @BridgeAbi\NativeValue: arg_alignment
-                return: @BridgeData\CallResult
-                FusionRemapAlignmentToString:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_alignment)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionRemapAlignmentToString(request := request)
-            ---
-            arg_convention:
-                @: context
-                @BridgeAbi\NativeValue: arg_convention
-                return: @BridgeData\CallResult
-                FusionConventionToString:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_convention)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionConventionToString(request := request)
-            ---
-            arg_m_arg_v:
-                @: context
-                @BridgeAbi\NativeValue: arg_m
-                @BridgeAbi\NativeValue: arg_v
-                return: @BridgeData\CallResult
-                FusionMatrixMultiply:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_m; arg_v)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionMatrixMultiply(request := request)
-            ---
-            arg_q:
-                @: context
-                @BridgeAbi\NativeValue: arg_q
-                return: @BridgeData\CallResult
-                FusionQuaternionNorm:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_q)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionQuaternionNorm(request := request)
-                FusionQuaternionNormSquared:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_q)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionQuaternionNormSquared(request := request)
-                FusionQuaternionNormalise:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_q)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionQuaternionNormalise(request := request)
-                FusionQuaternionSum:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_q)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionQuaternionSum(request := request)
-                FusionQuaternionToEuler:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_q)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionQuaternionToEuler(request := request)
-                FusionQuaternionToMatrix:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_q)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionQuaternionToMatrix(request := request)
-            ---
-            arg_q_arg_v:
-                @: context
-                @BridgeAbi\NativeValue: arg_q
-                @BridgeAbi\NativeValue: arg_v
-                return: @BridgeData\CallResult
-                FusionQuaternionVectorProduct:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_q; arg_v)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionQuaternionVectorProduct(request := request)
-            ---
-            arg_sensor_arg_alignment:
-                @: context
-                @BridgeAbi\NativeValue: arg_sensor
-                @BridgeAbi\NativeValue: arg_alignment
-                return: @BridgeData\CallResult
-                FusionRemap:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_sensor; arg_alignment)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionRemap(request := request)
-            ---
-            arg_uncalibrated_arg_misalignment_arg_sensitivity_arg_offset:
-                @: context
-                @BridgeAbi\NativeValue: arg_uncalibrated
-                @BridgeAbi\NativeValue: arg_misalignment
-                @BridgeAbi\NativeValue: arg_sensitivity
-                @BridgeAbi\NativeValue: arg_offset
-                return: @BridgeData\CallResult
-                FusionModelInertial:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_uncalibrated; arg_misalignment; arg_sensitivity; arg_offset)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
-                    return: sensor\fusion\prepared\FusionModelInertial(request := request)
-            ---
-            arg_uncalibrated_arg_softIronMatrix_arg_hardIronOffset:
-                @: context
-                @BridgeAbi\NativeValue: arg_uncalibrated
-                @BridgeAbi\NativeValue: arg_softIronMatrix
-                @BridgeAbi\NativeValue: arg_hardIronOffset
-                return: @BridgeData\CallResult
-                FusionModelMagnetic:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_uncalibrated; arg_softIronMatrix; arg_hardIronOffset)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
-                    return: sensor\fusion\prepared\FusionModelMagnetic(request := request)
-            ---
-            arg_v:
-                @: context
-                @BridgeAbi\NativeValue: arg_v
-                return: @BridgeData\CallResult
-                FusionVectorIsZero:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_v)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionVectorIsZero(request := request)
-                FusionVectorNorm:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_v)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionVectorNorm(request := request)
-                FusionVectorNormSquared:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_v)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionVectorNormSquared(request := request)
-                FusionVectorNormalise:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_v)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionVectorNormalise(request := request)
-                FusionVectorSum:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_v)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionVectorSum(request := request)
-        ---
-        context_ref_BridgeAbi_Pointer:
-            arg_ahrs:
-                @: context
-                @BridgeAbi\Pointer: arg_ahrs
-                return: @BridgeData\CallResult
-                FusionAhrsGetEarthAcceleration:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_ahrs)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionAhrsGetEarthAcceleration(request := request)
-                FusionAhrsGetFlags:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_ahrs)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionAhrsGetFlags(request := request)
-                FusionAhrsGetGravity:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_ahrs)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionAhrsGetGravity(request := request)
-                FusionAhrsGetInternalStates:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_ahrs)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionAhrsGetInternalStates(request := request)
-                FusionAhrsGetLinearAcceleration:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_ahrs)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionAhrsGetLinearAcceleration(request := request)
-                FusionAhrsGetQuaternion:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_ahrs)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionAhrsGetQuaternion(request := request)
+        c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583:
+            ahrs_to_void:
+                c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583: ahrs
+                # Arguments:
+                #   ahrs (FusionAhrs * const): AHRS structure.
+                # Initialises the AHRS structure.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_c67c71481b79fcca
                 FusionAhrsInitialise:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_ahrs)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionAhrsInitialise(request := request)
+                    c.FusionAhrsInitialise(ahrs)
+                # Arguments:
+                #   ahrs (FusionAhrs * const): AHRS structure.
+                # Restarts the AHRS algorithm.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_7ff3f79cec07aebb
                 FusionAhrsRestart:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_ahrs)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionAhrsRestart(request := request)
+                    c.FusionAhrsRestart(ahrs)
+                # Arguments:
+                #   ahrs (FusionAhrs * const): AHRS structure.
+                # Skips startup. This function is intended to be called before the first algorithm update when the initial
+                # orientation is already known.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_78a42c12935d4572
                 FusionAhrsSkipStartup:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_ahrs)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionAhrsSkipStartup(request := request)
-            ---
-            arg_ahrs_arg_settings:
-                @: context
-                @BridgeAbi\Pointer: arg_ahrs
-                @BridgeAbi\Pointer: arg_settings
-                return: @BridgeData\CallResult
-                FusionAhrsSetSettings:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_ahrs; arg_settings)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionAhrsSetSettings(request := request)
-            ---
-            arg_bias:
-                @: context
-                @BridgeAbi\Pointer: arg_bias
-                return: @BridgeData\CallResult
-                FusionBiasGetOffset:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_bias)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionBiasGetOffset(request := request)
-                FusionBiasInitialise:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_bias)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\fusion\prepared\FusionBiasInitialise(request := request)
-            ---
-            arg_bias_arg_settings:
-                @: context
-                @BridgeAbi\Pointer: arg_bias
-                @BridgeAbi\Pointer: arg_settings
-                return: @BridgeData\CallResult
-                FusionBiasSetSettings:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_bias; arg_settings)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: sensor\fusion\prepared\FusionBiasSetSettings(request := request)
+                    c.FusionAhrsSkipStartup(ahrs)
         ---
-        float:
-            degrees:
-                float: degrees
+        c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d:
+            bias_to_void:
+                c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d: bias
+                # Arguments:
+                #   bias (FusionBias * const): Bias structure.
+                # Initialises the bias structure.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_34fbc5f6932b6c23
+                FusionBiasInitialise:
+                    c.FusionBiasInitialise(bias)
+        ---
+        c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089:
+            ahrs_to_c_FusionAhrsFlags:
+                c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089: ahrs
+                return: c.FusionAhrsFlags
+                # Arguments:
+                #   ahrs (const FusionAhrs * const): AHRS structure.
+                # Returns the flags.
+                # Result: Flags.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_8e43735e0344f0a3
+                FusionAhrsGetFlags:
+                    return: c.FusionAhrsGetFlags(ahrs)
+            ---
+            ahrs_to_c_FusionAhrsInternalStates:
+                c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089: ahrs
+                return: c.FusionAhrsInternalStates
+                # Arguments:
+                #   ahrs (const FusionAhrs * const): AHRS structure.
+                # Returns the internal states.
+                # Result: Internal states.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_31623832b395a578
+                FusionAhrsGetInternalStates:
+                    return: c.FusionAhrsGetInternalStates(ahrs)
+            ---
+            ahrs_to_c_FusionQuaternion:
+                c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089: ahrs
+                return: c.FusionQuaternion
+                # Arguments:
+                #   ahrs (const FusionAhrs * const): AHRS structure.
+                # Returns the quaternion.
+                # Result: Quaternion.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_5e37f6e3b0ff843b
+                FusionAhrsGetQuaternion:
+                    return: c.FusionAhrsGetQuaternion(ahrs)
+            ---
+            ahrs_to_c_FusionVector:
+                c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089: ahrs
+                return: c.FusionVector
+                # Arguments:
+                #   ahrs (const FusionAhrs * const): AHRS structure.
+                # Returns the earth acceleration.
+                # Result: Earth acceleration in g.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_42ea576fdd179681
+                FusionAhrsGetEarthAcceleration:
+                    return: c.FusionAhrsGetEarthAcceleration(ahrs)
+                # Arguments:
+                #   ahrs (const FusionAhrs * const): AHRS structure.
+                # Returns the direction of gravity.
+                # Result: Direction of gravity as a unit vector.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_be1318cb7cc1a833
+                FusionAhrsGetGravity:
+                    return: c.FusionAhrsGetGravity(ahrs)
+                # Arguments:
+                #   ahrs (const FusionAhrs * const): AHRS structure.
+                # Returns the linear acceleration.
+                # Result: Linear acceleration in g.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_3271a64aea65db7a
+                FusionAhrsGetLinearAcceleration:
+                    return: c.FusionAhrsGetLinearAcceleration(ahrs)
+        ---
+        c_lmx_control_extra_fusion_readonly_FusionBias_const_16c3129931:
+            bias_to_c_FusionVector:
+                c.lmx_control_extra_fusion_readonly_FusionBias_const_16c3129931: bias
+                return: c.FusionVector
+                # Arguments:
+                #   bias (const FusionBias * const): Bias structure.
+                # Returns the gyroscope offset.
+                # Result: Gyroscope offset in degrees per second.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_be0112f7c0cc6633
+                FusionBiasGetOffset:
+                    return: c.FusionBiasGetOffset(bias)
+        ---
+        c_lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a:
+            convention_to_c_lmx_control_extra_fusion_readonly_char_4e86193128:
+                c.lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a: convention
+                return: c.lmx_control_extra_fusion_readonly_char_4e86193128
+                # Arguments:
+                #   convention (const FusionConvention): Earth axes convention.
+                # Returns a string representation of the earth axes convention.
+                # Result: String representation of the earth axes convention.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_05764c99e17b0f39
+                FusionConventionToString:
+                    return: c.FusionConventionToString(convention)
+        ---
+        c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882:
+            ab_to_c_FusionQuaternion:
+                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: a
+                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: b
+                return: c.FusionQuaternion
+                # Arguments:
+                #   a (const FusionQuaternion): Quaternion a.
+                #   b (const FusionQuaternion): Quaternion b.
+                # Returns the sum of two quaternions.
+                # Result: Sum of two quaternions.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_b4c472f1e46a1b36
+                FusionQuaternionAdd:
+                    return: c.FusionQuaternionAdd(a; b)
+                # Arguments:
+                #   a (const FusionQuaternion): Quaternion a.
+                #   b (const FusionQuaternion): Quaternion b.
+                # Returns the Hadamard (element-wise) product.
+                # Result: Hadamard (element-wise) product.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_72c8501d62a919ac
+                FusionQuaternionHadamard:
+                    return: c.FusionQuaternionHadamard(a; b)
+                # Arguments:
+                #   a (const FusionQuaternion): Quaternion a.
+                #   b (const FusionQuaternion): Quaternion b.
+                # Returns the quaternion product: a * b.
+                # Result: Quaternion product.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_6ae9c3e734513099
+                FusionQuaternionProduct:
+                    return: c.FusionQuaternionProduct(a; b)
+            ---
+            q_to_c_FusionEuler:
+                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: q
+                return: c.FusionEuler
+                # Arguments:
+                #   q (const FusionQuaternion): Quaternion.
+                # Converts a quaternion to Euler angles.
+                # Result: Euler angles.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_03c4e193bdcaf6ff
+                FusionQuaternionToEuler:
+                    return: c.FusionQuaternionToEuler(q)
+            ---
+            q_to_c_FusionMatrix:
+                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: q
+                return: c.FusionMatrix
+                # Arguments:
+                #   q (const FusionQuaternion): Quaternion.
+                # Converts a quaternion to a rotation matrix.
+                # Result: Rotation matrix.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_e0e0ed3c0b0faf65
+                FusionQuaternionToMatrix:
+                    return: c.FusionQuaternionToMatrix(q)
+            ---
+            q_to_c_FusionQuaternion:
+                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: q
+                return: c.FusionQuaternion
+                # Arguments:
+                #   q (const FusionQuaternion): Quaternion.
+                # Returns the normalised quaternion.
+                # Result: Normalised quaternion.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_57cacfb8e74f78b1
+                FusionQuaternionNormalise:
+                    return: c.FusionQuaternionNormalise(q)
+            ---
+            q_to_float:
+                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: q
                 return: float
+                # Arguments:
+                #   q (const FusionQuaternion): Quaternion.
+                # Returns the quaternion norm.
+                # Result: Quaternion norm.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_201b67b38aa81548
+                FusionQuaternionNorm:
+                    return: c.FusionQuaternionNorm(q)
+                # Arguments:
+                #   q (const FusionQuaternion): Quaternion.
+                # Returns the quaternion norm squared.
+                # Result: Quaternion norm squared.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_75befd6da64c69ed
+                FusionQuaternionNormSquared:
+                    return: c.FusionQuaternionNormSquared(q)
+                # Arguments:
+                #   q (const FusionQuaternion): Quaternion.
+                # Returns the sum of the elements.
+                # Result: Sum of the elements.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_2cf6f6c42310e9ac
+                FusionQuaternionSum:
+                    return: c.FusionQuaternionSum(q)
+        ---
+        c_lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98:
+            alignment_to_c_lmx_control_extra_fusion_readonly_char_4e86193128:
+                c.lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98: alignment
+                return: c.lmx_control_extra_fusion_readonly_char_4e86193128
+                # Arguments:
+                #   alignment (const FusionRemapAlignment): Alignment.
+                # Returns a string representation of the alignment.
+                # Result: String representation of the alignment.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_6b842cf432c65c1e
+                FusionRemapAlignmentToString:
+                    return: c.FusionRemapAlignmentToString(alignment)
+        ---
+        c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5:
+            ab_to_c_FusionVector:
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: a
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: b
+                return: c.FusionVector
+                # Arguments:
+                #   a (const FusionVector): Vector a.
+                #   b (const FusionVector): Vector b.
+                # Returns the sum of two vectors.
+                # Result: Sum of two vectors.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_c7ea014fad2437f9
+                FusionVectorAdd:
+                    return: c.FusionVectorAdd(a; b)
+                # Arguments:
+                #   a (const FusionVector): Vector a.
+                #   b (const FusionVector): Vector b.
+                # Returns the cross product: a cross b.
+                # Result: Cross product.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_7889087a92396a4d
+                FusionVectorCross:
+                    return: c.FusionVectorCross(a; b)
+                # Arguments:
+                #   a (const FusionVector): Vector a.
+                #   b (const FusionVector): Vector b.
+                # Returns the Hadamard (element-wise) product.
+                # Result: Hadamard (element-wise) product.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_20d9d586701c5734
+                FusionVectorHadamard:
+                    return: c.FusionVectorHadamard(a; b)
+                # Arguments:
+                #   a (const FusionVector): Vector a.
+                #   b (const FusionVector): Vector b.
+                # Returns the subtraction of two vectors: a - b.
+                # Result: Subtraction of two vectors.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_76a3850b6af6b646
+                FusionVectorSubtract:
+                    return: c.FusionVectorSubtract(a; b)
+            ---
+            ab_to_c_bool:
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: a
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: b
+                return: c.bool
+                # Arguments:
+                #   a (const FusionVector): Vector a.
+                #   b (const FusionVector): Vector b.
+                # Returns true if the vectors are equal.
+                # Result: True if the vectors are equal.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_44f740c921eef6bc
+                FusionVectorEqual:
+                    return: c.FusionVectorEqual(a; b)
+            ---
+            ab_to_float:
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: a
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: b
+                return: float
+                # Arguments:
+                #   a (const FusionVector): Vector a.
+                #   b (const FusionVector): Vector b.
+                # Returns the dot product.
+                # Result: Dot product.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_b6b28cbf2b9567e5
+                FusionVectorDot:
+                    return: c.FusionVectorDot(a; b)
+            ---
+            v_to_c_FusionVector:
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: v
+                return: c.FusionVector
+                # Arguments:
+                #   v (const FusionVector): Vector.
+                # Returns the normalised vector.
+                # Result: Normalised vector.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_0b84d7006acb1d6e
+                FusionVectorNormalise:
+                    return: c.FusionVectorNormalise(v)
+            ---
+            v_to_c_bool:
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: v
+                return: c.bool
+                # Arguments:
+                #   v (const FusionVector): Vector.
+                # Returns true if the vector is zero.
+                # Result: True if the vector is zero.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_dae2363464d74ddf
+                FusionVectorIsZero:
+                    return: c.FusionVectorIsZero(v)
+            ---
+            v_to_float:
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: v
+                return: float
+                # Arguments:
+                #   v (const FusionVector): Vector.
+                # Returns the vector magnitude.
+                # Result: Vector magnitude.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_a9bea39014c06d51
+                FusionVectorNorm:
+                    return: c.FusionVectorNorm(v)
+                # Arguments:
+                #   v (const FusionVector): Vector.
+                # Returns the vector magnitude squared.
+                # Result: Vector magnitude squared.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_a94df8d27e4f179c
+                FusionVectorNormSquared:
+                    return: c.FusionVectorNormSquared(v)
+                # Arguments:
+                #   v (const FusionVector): Vector.
+                # Returns the sum of the elements.
+                # Result: Sum of the elements.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_c46b4c0d52f40eed
+                FusionVectorSum:
+                    return: c.FusionVectorSum(v)
+        ---
+        c_lmx_control_extra_fusion_readonly_float_b970c677c6:
+            degrees_to_float:
+                c.lmx_control_extra_fusion_readonly_float_b970c677c6: degrees
+                return: float
+                # Arguments:
+                #   degrees (const float): Degrees.
+                # Converts degrees to radians.
+                # Result: Radians.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_dfee8ba25a523c7d
                 FusionDegreesToRadians:
                     return: c.FusionDegreesToRadians(degrees)
             ---
-            radians:
-                float: radians
+            radians_to_float:
+                c.lmx_control_extra_fusion_readonly_float_b970c677c6: radians
                 return: float
+                # Arguments:
+                #   radians (const float): Radians.
+                # Converts radians to degrees.
+                # Result: Degrees.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_35c7a1c25d1d4f6d
                 FusionRadiansToDegrees:
                     return: c.FusionRadiansToDegrees(radians)
             ---
-            value:
-                float: value
+            value_to_float:
+                c.lmx_control_extra_fusion_readonly_float_b970c677c6: value
                 return: float
+                # Arguments:
+                #   value (const float): Value.
+                # Returns the arc sine of a value. Out of range values are clamped to avoid a NaN result.
+                # Result: Arc sine of the value.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_b18000eeb1985988
                 FusionArcSin:
                     return: c.FusionArcSin(value)
             ---
-            x:
-                float: x
+            x_to_float:
+                c.lmx_control_extra_fusion_readonly_float_b970c677c6: x
                 return: float
+                # Arguments:
+                #   x (const float): Operand.
+                # Calculates the reciprocal of the square root. See https://pizer.wordpress.com/2008/10/12/fast-inverse-square-
+                # root/
+                # Result: Reciprocal of the square root of x.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_ec8de1bb8135359f
                 FusionFastInverseSqrt:
                     return: c.FusionFastInverseSqrt(x)
         ---
-        prepared:
-            @BridgeData\CallRequest: request
-            return: @BridgeData\CallResult
-            FusionAhrsGetEarthAcceleration:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_42ea576fdd179681)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionAhrsGetEarthAcceleration_42ea576fdd179681(f)
-                return: BridgeLower\finish(f, s)
-            FusionAhrsGetFlags:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_8e43735e0344f0a3)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionAhrsGetFlags_8e43735e0344f0a3(f)
-                return: BridgeLower\finish(f, s)
-            FusionAhrsGetGravity:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_be1318cb7cc1a833)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionAhrsGetGravity_be1318cb7cc1a833(f)
-                return: BridgeLower\finish(f, s)
-            FusionAhrsGetInternalStates:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_31623832b395a578)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionAhrsGetInternalStates_31623832b395a578(f)
-                return: BridgeLower\finish(f, s)
-            FusionAhrsGetLinearAcceleration:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_3271a64aea65db7a)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionAhrsGetLinearAcceleration_3271a64aea65db7a(f)
-                return: BridgeLower\finish(f, s)
-            FusionAhrsGetQuaternion:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_5e37f6e3b0ff843b)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionAhrsGetQuaternion_5e37f6e3b0ff843b(f)
-                return: BridgeLower\finish(f, s)
-            FusionAhrsInitialise:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_c67c71481b79fcca)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionAhrsInitialise_c67c71481b79fcca(f)
-                return: BridgeLower\finish(f, s)
-            FusionAhrsRestart:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_7ff3f79cec07aebb)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionAhrsRestart_7ff3f79cec07aebb(f)
-                return: BridgeLower\finish(f, s)
-            FusionAhrsSetHeading:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_f5c7bea81bbc53e6)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionAhrsSetHeading_f5c7bea81bbc53e6(f)
-                return: BridgeLower\finish(f, s)
-            FusionAhrsSetQuaternion:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_9fa27daae68e38bf)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionAhrsSetQuaternion_9fa27daae68e38bf(f)
-                return: BridgeLower\finish(f, s)
-            FusionAhrsSetSamplePeriod:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_e44944b8c962200d)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionAhrsSetSamplePeriod_e44944b8c962200d(f)
-                return: BridgeLower\finish(f, s)
-            FusionAhrsSetSettings:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_59fca9fc6c8a3e2f)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionAhrsSetSettings_59fca9fc6c8a3e2f(f)
-                return: BridgeLower\finish(f, s)
-            FusionAhrsSkipStartup:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_78a42c12935d4572)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionAhrsSkipStartup_78a42c12935d4572(f)
-                return: BridgeLower\finish(f, s)
-            FusionAhrsUpdate:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_1cd9124b3ec908f2)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionAhrsUpdate_1cd9124b3ec908f2(f)
-                return: BridgeLower\finish(f, s)
-            FusionAhrsUpdateExternalHeading:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_8c2330c4add6a873)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionAhrsUpdateExternalHeading_8c2330c4add6a873(f)
-                return: BridgeLower\finish(f, s)
-            FusionAhrsUpdateNoMagnetometer:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_54055d5cdb39db85)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionAhrsUpdateNoMagnetometer_54055d5cdb39db85(f)
-                return: BridgeLower\finish(f, s)
-            FusionBiasGetOffset:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_be0112f7c0cc6633)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionBiasGetOffset_be0112f7c0cc6633(f)
-                return: BridgeLower\finish(f, s)
-            FusionBiasInitialise:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_34fbc5f6932b6c23)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionBiasInitialise_34fbc5f6932b6c23(f)
-                return: BridgeLower\finish(f, s)
-            FusionBiasSetOffset:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_9162f777b693ce80)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionBiasSetOffset_9162f777b693ce80(f)
-                return: BridgeLower\finish(f, s)
-            FusionBiasSetSettings:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_dbfb7945985828c5)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionBiasSetSettings_dbfb7945985828c5(f)
-                return: BridgeLower\finish(f, s)
-            FusionBiasUpdate:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_59c9f5d3e31cdfd0)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionBiasUpdate_59c9f5d3e31cdfd0(f)
-                return: BridgeLower\finish(f, s)
-            FusionCompass:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_6a728d8d6d52e9bc)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionCompass_6a728d8d6d52e9bc(f)
-                return: BridgeLower\finish(f, s)
-            FusionConventionToString:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_05764c99e17b0f39)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionConventionToString_05764c99e17b0f39(f)
-                return: BridgeLower\finish(f, s)
-            FusionMatrixMultiply:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_759132bf635fd23f)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionMatrixMultiply_759132bf635fd23f(f)
-                return: BridgeLower\finish(f, s)
-            FusionMatrixScale:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_4d7830d7412f265f)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionMatrixScale_4d7830d7412f265f(f)
-                return: BridgeLower\finish(f, s)
-            FusionModelInertial:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_aa61c5d1e387690f)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionModelInertial_aa61c5d1e387690f(f)
-                return: BridgeLower\finish(f, s)
-            FusionModelMagnetic:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_4771c47c4edbc4f7)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionModelMagnetic_4771c47c4edbc4f7(f)
-                return: BridgeLower\finish(f, s)
-            FusionQuaternionAdd:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_b4c472f1e46a1b36)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionQuaternionAdd_b4c472f1e46a1b36(f)
-                return: BridgeLower\finish(f, s)
-            FusionQuaternionHadamard:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_72c8501d62a919ac)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionQuaternionHadamard_72c8501d62a919ac(f)
-                return: BridgeLower\finish(f, s)
-            FusionQuaternionNorm:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_201b67b38aa81548)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionQuaternionNorm_201b67b38aa81548(f)
-                return: BridgeLower\finish(f, s)
-            FusionQuaternionNormSquared:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_75befd6da64c69ed)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionQuaternionNormSquared_75befd6da64c69ed(f)
-                return: BridgeLower\finish(f, s)
-            FusionQuaternionNormalise:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_57cacfb8e74f78b1)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionQuaternionNormalise_57cacfb8e74f78b1(f)
-                return: BridgeLower\finish(f, s)
-            FusionQuaternionProduct:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_6ae9c3e734513099)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionQuaternionProduct_6ae9c3e734513099(f)
-                return: BridgeLower\finish(f, s)
-            FusionQuaternionScale:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_9555842eeb11ffbf)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionQuaternionScale_9555842eeb11ffbf(f)
-                return: BridgeLower\finish(f, s)
-            FusionQuaternionSum:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_2cf6f6c42310e9ac)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionQuaternionSum_2cf6f6c42310e9ac(f)
-                return: BridgeLower\finish(f, s)
-            FusionQuaternionToEuler:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_03c4e193bdcaf6ff)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionQuaternionToEuler_03c4e193bdcaf6ff(f)
-                return: BridgeLower\finish(f, s)
-            FusionQuaternionToMatrix:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_e0e0ed3c0b0faf65)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionQuaternionToMatrix_e0e0ed3c0b0faf65(f)
-                return: BridgeLower\finish(f, s)
-            FusionQuaternionVectorProduct:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_be35048c3fefb59e)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionQuaternionVectorProduct_be35048c3fefb59e(f)
-                return: BridgeLower\finish(f, s)
-            FusionRemap:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_2f13d24f58d1e3fa)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionRemap_2f13d24f58d1e3fa(f)
-                return: BridgeLower\finish(f, s)
-            FusionRemapAlignmentToString:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_6b842cf432c65c1e)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionRemapAlignmentToString_6b842cf432c65c1e(f)
-                return: BridgeLower\finish(f, s)
-            FusionVectorAdd:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_c7ea014fad2437f9)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionVectorAdd_c7ea014fad2437f9(f)
-                return: BridgeLower\finish(f, s)
-            FusionVectorCross:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_7889087a92396a4d)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionVectorCross_7889087a92396a4d(f)
-                return: BridgeLower\finish(f, s)
-            FusionVectorDot:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_b6b28cbf2b9567e5)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionVectorDot_b6b28cbf2b9567e5(f)
-                return: BridgeLower\finish(f, s)
-            FusionVectorEqual:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_44f740c921eef6bc)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionVectorEqual_44f740c921eef6bc(f)
-                return: BridgeLower\finish(f, s)
-            FusionVectorHadamard:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_20d9d586701c5734)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionVectorHadamard_20d9d586701c5734(f)
-                return: BridgeLower\finish(f, s)
-            FusionVectorIsZero:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_dae2363464d74ddf)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionVectorIsZero_dae2363464d74ddf(f)
-                return: BridgeLower\finish(f, s)
-            FusionVectorNorm:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_a9bea39014c06d51)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionVectorNorm_a9bea39014c06d51(f)
-                return: BridgeLower\finish(f, s)
-            FusionVectorNormSquared:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_a94df8d27e4f179c)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionVectorNormSquared_a94df8d27e4f179c(f)
-                return: BridgeLower\finish(f, s)
-            FusionVectorNormalise:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_0b84d7006acb1d6e)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionVectorNormalise_0b84d7006acb1d6e(f)
-                return: BridgeLower\finish(f, s)
-            FusionVectorScale:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_be8af8241c0f719e)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionVectorScale_be8af8241c0f719e(f)
-                return: BridgeLower\finish(f, s)
-            FusionVectorSubtract:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_76a3850b6af6b646)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionVectorSubtract_76a3850b6af6b646(f)
-                return: BridgeLower\finish(f, s)
-            FusionVectorSum:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_fusion, @C99Catalog_control_extra_fusion\Entries\capi_c46b4c0d52f40eed)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_FusionVectorSum_c46b4c0d52f40eed(f)
-                return: BridgeLower\finish(f, s)
+        mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_0198d92243cd:
+            ahrs_settings_to_void:
+                c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583: ahrs
+                c.lmx_control_extra_fusion_readonly_FusionAhrsSettings_const_71a079b46e: settings
+                # Arguments:
+                #   ahrs (FusionAhrs * const): AHRS structure.
+                #   settings (const FusionAhrsSettings * const): Settings.
+                # Sets the settings.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_59fca9fc6c8a3e2f
+                FusionAhrsSetSettings:
+                    c.FusionAhrsSetSettings(ahrs; settings)
         ---
-        fusion_context_mixed_ref_BridgeAbi_NativeValue_float_arg_m_arg_s :: sensor\fusion\context_mixed_ref_BridgeAbi_NativeValue_float\arg_m_arg_s
-        fusion_context_mixed_ref_BridgeAbi_NativeValue_float_arg_q_arg_s :: sensor\fusion\context_mixed_ref_BridgeAbi_NativeValue_float\arg_q_arg_s
-        fusion_context_mixed_ref_BridgeAbi_NativeValue_float_arg_v_arg_s :: sensor\fusion\context_mixed_ref_BridgeAbi_NativeValue_float\arg_v_arg_s
-        fusion_context_mixed_ref_BridgeAbi_Pointer_float_arg_ahrs_arg_heading :: sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_float\arg_ahrs_arg_heading
-        fusion_context_mixed_ref_BridgeAbi_Pointer_float_arg_ahrs_arg_samplePeriod :: sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_float\arg_ahrs_arg_samplePeriod
-        fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_4bc779ebe037 :: sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_ref_Br_b2c04b145f0c\arg_ahrs_arg_gyroscope_arg_accelerometer_arg_magnetometer
-        fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_6100cf4d13af :: sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_ref_BridgeAbi_NativeValue\arg_ahrs_arg_gyroscope_arg_accelerometer
-        fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_a0b511f2c236 :: sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue\arg_ahrs_arg_quaternion
-        fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_arg_bias_arg_offset :: sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue\arg_bias_arg_offset
-        fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_d1620d093475 :: sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_ref_Br_1bf190ce6358\arg_ahrs_arg_gyroscope_arg_accelerometer_arg_heading
-        fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_e94d73a5df38 :: sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue\arg_bias_arg_gyroscope
-        fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b :: sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b
-        fusion_context_ref_BridgeAbi_NativeValue_arg_accelerometer_arg_magne_b695f787b00f :: sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_accelerometer_arg_magnetometer_arg_convention
-        fusion_context_ref_BridgeAbi_NativeValue_arg_alignment :: sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_alignment
-        fusion_context_ref_BridgeAbi_NativeValue_arg_convention :: sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_convention
-        fusion_context_ref_BridgeAbi_NativeValue_arg_m_arg_v :: sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_m_arg_v
-        fusion_context_ref_BridgeAbi_NativeValue_arg_q :: sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_q
-        fusion_context_ref_BridgeAbi_NativeValue_arg_q_arg_v :: sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_q_arg_v
-        fusion_context_ref_BridgeAbi_NativeValue_arg_sensor_arg_alignment :: sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_sensor_arg_alignment
-        fusion_context_ref_BridgeAbi_NativeValue_arg_uncalibrated_arg_misali_7f535d2c2283 :: sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_uncalibrated_arg_misalignment_arg_sensitivity_arg_offset
-        fusion_context_ref_BridgeAbi_NativeValue_arg_uncalibrated_arg_softIr_1c5c9a524ec7 :: sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_uncalibrated_arg_softIronMatrix_arg_hardIronOffset
-        fusion_context_ref_BridgeAbi_NativeValue_arg_v :: sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_v
-        fusion_context_ref_BridgeAbi_Pointer_arg_ahrs :: sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs
-        fusion_context_ref_BridgeAbi_Pointer_arg_ahrs_arg_settings :: sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs_arg_settings
-        fusion_context_ref_BridgeAbi_Pointer_arg_bias :: sensor\fusion\context_ref_BridgeAbi_Pointer\arg_bias
-        fusion_context_ref_BridgeAbi_Pointer_arg_bias_arg_settings :: sensor\fusion\context_ref_BridgeAbi_Pointer\arg_bias_arg_settings
-        fusion_float_degrees :: sensor\fusion\float\degrees
-        fusion_float_radians :: sensor\fusion\float\radians
-        fusion_float_value :: sensor\fusion\float\value
-        fusion_float_x :: sensor\fusion\float\x
-        @fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsGetEarthAcceleration sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsGetEarthAcceleration
-        @fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsGetFlags sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsGetFlags
-        @fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsGetGravity sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsGetGravity
-        @fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsGetInternalStates sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsGetInternalStates
-        @fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsGetLinearAcceleration sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsGetLinearAcceleration
-        @fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsGetQuaternion sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsGetQuaternion
-        @fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsInitialise sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsInitialise
-        @fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsRestart sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsRestart
-        @fusion_context_mixed_ref_BridgeAbi_Pointer_float_arg_ahrs_arg_heading: FusionAhrsSetHeading sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_float\arg_ahrs_arg_heading\FusionAhrsSetHeading
-        @fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_a0b511f2c236: FusionAhrsSetQuaternion sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue\arg_ahrs_arg_quaternion\FusionAhrsSetQuaternion
-        @fusion_context_mixed_ref_BridgeAbi_Pointer_float_arg_ahrs_arg_samplePeriod: FusionAhrsSetSamplePeriod sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_float\arg_ahrs_arg_samplePeriod\FusionAhrsSetSamplePeriod
-        @fusion_context_ref_BridgeAbi_Pointer_arg_ahrs_arg_settings: FusionAhrsSetSettings sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs_arg_settings\FusionAhrsSetSettings
-        @fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsSkipStartup sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsSkipStartup
-        @fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_4bc779ebe037: FusionAhrsUpdate sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_ref_Br_b2c04b145f0c\arg_ahrs_arg_gyroscope_arg_accelerometer_arg_magnetometer\FusionAhrsUpdate
-        @fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_d1620d093475: FusionAhrsUpdateExternalHeading sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_ref_Br_1bf190ce6358\arg_ahrs_arg_gyroscope_arg_accelerometer_arg_heading\FusionAhrsUpdateExternalHeading
-        @fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_6100cf4d13af: FusionAhrsUpdateNoMagnetometer sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_ref_BridgeAbi_NativeValue\arg_ahrs_arg_gyroscope_arg_accelerometer\FusionAhrsUpdateNoMagnetometer
-        @fusion_float_value: FusionArcSin sensor\fusion\float\value\FusionArcSin
-        @fusion_context_ref_BridgeAbi_Pointer_arg_bias: FusionBiasGetOffset sensor\fusion\context_ref_BridgeAbi_Pointer\arg_bias\FusionBiasGetOffset
-        @fusion_context_ref_BridgeAbi_Pointer_arg_bias: FusionBiasInitialise sensor\fusion\context_ref_BridgeAbi_Pointer\arg_bias\FusionBiasInitialise
-        @fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_arg_bias_arg_offset: FusionBiasSetOffset sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue\arg_bias_arg_offset\FusionBiasSetOffset
-        @fusion_context_ref_BridgeAbi_Pointer_arg_bias_arg_settings: FusionBiasSetSettings sensor\fusion\context_ref_BridgeAbi_Pointer\arg_bias_arg_settings\FusionBiasSetSettings
-        @fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_e94d73a5df38: FusionBiasUpdate sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue\arg_bias_arg_gyroscope\FusionBiasUpdate
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_accelerometer_arg_magne_b695f787b00f: FusionCompass sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_accelerometer_arg_magnetometer_arg_convention\FusionCompass
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_convention: FusionConventionToString sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_convention\FusionConventionToString
-        @fusion_float_degrees: FusionDegreesToRadians sensor\fusion\float\degrees\FusionDegreesToRadians
-        @fusion_float_x: FusionFastInverseSqrt sensor\fusion\float\x\FusionFastInverseSqrt
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_m_arg_v: FusionMatrixMultiply sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_m_arg_v\FusionMatrixMultiply
-        @fusion_context_mixed_ref_BridgeAbi_NativeValue_float_arg_m_arg_s: FusionMatrixScale sensor\fusion\context_mixed_ref_BridgeAbi_NativeValue_float\arg_m_arg_s\FusionMatrixScale
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_uncalibrated_arg_misali_7f535d2c2283: FusionModelInertial sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_uncalibrated_arg_misalignment_arg_sensitivity_arg_offset\FusionModelInertial
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_uncalibrated_arg_softIr_1c5c9a524ec7: FusionModelMagnetic sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_uncalibrated_arg_softIronMatrix_arg_hardIronOffset\FusionModelMagnetic
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionQuaternionAdd sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionQuaternionAdd
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionQuaternionHadamard sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionQuaternionHadamard
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_q: FusionQuaternionNorm sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_q\FusionQuaternionNorm
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_q: FusionQuaternionNormSquared sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_q\FusionQuaternionNormSquared
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_q: FusionQuaternionNormalise sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_q\FusionQuaternionNormalise
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionQuaternionProduct sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionQuaternionProduct
-        @fusion_context_mixed_ref_BridgeAbi_NativeValue_float_arg_q_arg_s: FusionQuaternionScale sensor\fusion\context_mixed_ref_BridgeAbi_NativeValue_float\arg_q_arg_s\FusionQuaternionScale
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_q: FusionQuaternionSum sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_q\FusionQuaternionSum
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_q: FusionQuaternionToEuler sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_q\FusionQuaternionToEuler
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_q: FusionQuaternionToMatrix sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_q\FusionQuaternionToMatrix
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_q_arg_v: FusionQuaternionVectorProduct sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_q_arg_v\FusionQuaternionVectorProduct
-        @fusion_float_radians: FusionRadiansToDegrees sensor\fusion\float\radians\FusionRadiansToDegrees
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_sensor_arg_alignment: FusionRemap sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_sensor_arg_alignment\FusionRemap
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_alignment: FusionRemapAlignmentToString sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_alignment\FusionRemapAlignmentToString
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionVectorAdd sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionVectorAdd
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionVectorCross sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionVectorCross
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionVectorDot sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionVectorDot
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionVectorEqual sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionVectorEqual
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionVectorHadamard sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionVectorHadamard
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_v: FusionVectorIsZero sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_v\FusionVectorIsZero
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_v: FusionVectorNorm sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_v\FusionVectorNorm
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_v: FusionVectorNormSquared sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_v\FusionVectorNormSquared
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_v: FusionVectorNormalise sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_v\FusionVectorNormalise
-        @fusion_context_mixed_ref_BridgeAbi_NativeValue_float_arg_v_arg_s: FusionVectorScale sensor\fusion\context_mixed_ref_BridgeAbi_NativeValue_float\arg_v_arg_s\FusionVectorScale
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionVectorSubtract sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionVectorSubtract
-        @fusion_context_ref_BridgeAbi_NativeValue_arg_v: FusionVectorSum sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_v\FusionVectorSum
-    sdl:
-        context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_Pointer_int:
-            arg_sensor_arg_data_arg_num_values:
-                @: context
-                @BridgeAbi\Pointer: arg_sensor
-                @BridgeAbi\Pointer: arg_data
-                int: arg_num_values
-                return: @BridgeData\CallResult
-                GetSensorData:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_sensor; arg_data; arg_num_values)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
-                    return: sensor\sdl\prepared\GetSensorData(request := request)
+        mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_069e8099acc2:
+            ahrs_gyroscope_accelerometer_magnetometer_to_void:
+                c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583: ahrs
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: gyroscope
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: accelerometer
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: magnetometer
+                # Arguments:
+                #   ahrs (FusionAhrs * const): AHRS structure.
+                #   gyroscope (const FusionVector): Gyroscope in degrees per second.
+                #   accelerometer (const FusionVector): Accelerometer in g.
+                #   magnetometer (const FusionVector): Magnetometer in any calibrated units.
+                # Updates the AHRS algorithm using the gyroscope, accelerometer, and magnetometer.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_1cd9124b3ec908f2
+                FusionAhrsUpdate:
+                    c.FusionAhrsUpdate(ahrs; gyroscope; accelerometer; magnetometer)
         ---
-        context_ref_BridgeAbi_NativeValue:
-            arg_instance_id:
-                @: context
-                @BridgeAbi\NativeValue: arg_instance_id
-                return: @BridgeData\CallResult
-                GetSensorFromID:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_instance_id)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\sdl\prepared\GetSensorFromID(request := request)
-                GetSensorNameForID:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_instance_id)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\sdl\prepared\GetSensorNameForID(request := request)
-                GetSensorNonPortableTypeForID:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_instance_id)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\sdl\prepared\GetSensorNonPortableTypeForID(request := request)
-                GetSensorTypeForID:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_instance_id)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\sdl\prepared\GetSensorTypeForID(request := request)
-                OpenSensor:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_instance_id)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\sdl\prepared\OpenSensor(request := request)
+        mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_31000d37a831:
+            ahrs_gyroscope_accelerometer_heading_to_void:
+                c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583: ahrs
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: gyroscope
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: accelerometer
+                c.lmx_control_extra_fusion_readonly_float_b970c677c6: heading
+                # Arguments:
+                #   ahrs (FusionAhrs * const): AHRS structure.
+                #   gyroscope (const FusionVector): Gyroscope in degrees per second.
+                #   accelerometer (const FusionVector): Accelerometer in g.
+                #   heading (const float): Heading in degrees.
+                # Updates the AHRS algorithm using the gyroscope, accelerometer, and an external measurement of heading.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_8c2330c4add6a873
+                FusionAhrsUpdateExternalHeading:
+                    c.FusionAhrsUpdateExternalHeading(ahrs; gyroscope; accelerometer; heading)
         ---
-        context_ref_BridgeAbi_Pointer:
-            arg_count:
-                @: context
-                @BridgeAbi\Pointer: arg_count
-                return: @BridgeData\CallResult
-                GetSensors:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_count)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\sdl\prepared\GetSensors(request := request)
+        mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_39a5457b0eb9:
+            ahrs_gyroscope_accelerometer_to_void:
+                c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583: ahrs
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: gyroscope
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: accelerometer
+                # Arguments:
+                #   ahrs (FusionAhrs * const): AHRS structure.
+                #   gyroscope (const FusionVector): Gyroscope in degrees per second.
+                #   accelerometer (const FusionVector): Accelerometer in g.
+                # Updates the AHRS algorithm using the gyroscope and accelerometer.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_54055d5cdb39db85
+                FusionAhrsUpdateNoMagnetometer:
+                    c.FusionAhrsUpdateNoMagnetometer(ahrs; gyroscope; accelerometer)
+        ---
+        mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_931870c0d919:
+            ahrs_heading_to_void:
+                c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583: ahrs
+                c.lmx_control_extra_fusion_readonly_float_b970c677c6: heading
+                # Arguments:
+                #   ahrs (FusionAhrs * const): AHRS structure.
+                #   heading (const float): Heading in degrees.
+                # Sets the heading.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_f5c7bea81bbc53e6
+                FusionAhrsSetHeading:
+                    c.FusionAhrsSetHeading(ahrs; heading)
             ---
-            arg_sensor:
-                @: context
-                @BridgeAbi\Pointer: arg_sensor
-                return: @BridgeData\CallResult
-                CloseSensor:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_sensor)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\sdl\prepared\CloseSensor(request := request)
-                GetSensorID:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_sensor)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\sdl\prepared\GetSensorID(request := request)
-                GetSensorName:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_sensor)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\sdl\prepared\GetSensorName(request := request)
-                GetSensorNonPortableType:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_sensor)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\sdl\prepared\GetSensorNonPortableType(request := request)
-                GetSensorProperties:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_sensor)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\sdl\prepared\GetSensorProperties(request := request)
-                GetSensorType:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_sensor)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: sensor\sdl\prepared\GetSensorType(request := request)
+            ahrs_samplePeriod_to_void:
+                c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583: ahrs
+                c.lmx_control_extra_fusion_readonly_float_b970c677c6: samplePeriod
+                # Arguments:
+                #   ahrs (FusionAhrs * const): AHRS structure.
+                #   samplePeriod (const float): Sample period in seconds.
+                # Sets the sample period. The sample period must be approximately equal to the current settings. This function is
+                # intended to be called before each algorithm update to compensate for gyroscope sample clock errors.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_e44944b8c962200d
+                FusionAhrsSetSamplePeriod:
+                    c.FusionAhrsSetSamplePeriod(ahrs; samplePeriod)
+        ---
+        mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_e0405f1c5f4f:
+            ahrs_quaternion_to_void:
+                c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583: ahrs
+                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: quaternion
+                # Arguments:
+                #   ahrs (FusionAhrs * const): AHRS structure.
+                #   quaternion (const FusionQuaternion): Quaternion.
+                # Sets the quaternion.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_9fa27daae68e38bf
+                FusionAhrsSetQuaternion:
+                    c.FusionAhrsSetQuaternion(ahrs; quaternion)
+        ---
+        mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_FusionVector:
+            bias_gyroscope_to_c_FusionVector:
+                c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d: bias
+                c.FusionVector: gyroscope
+                return: c.FusionVector
+                # Arguments:
+                #   bias (FusionBias * const): Bias structure.
+                #   gyroscope (FusionVector): Gyroscope in degrees per second.
+                # Updates the bias algorithm and returns the offset-corrected gyroscope. This function must be called for every
+                # gyroscope sample at the configured sample rate.
+                # Result: Offset-corrected gyroscope in degrees per second.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_59c9f5d3e31cdfd0
+                FusionBiasUpdate:
+                    return: c.FusionBiasUpdate(bias; gyroscope)
+        ---
+        mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_9a99f4f73482:
+            bias_offset_to_void:
+                c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d: bias
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: offset
+                # Arguments:
+                #   bias (FusionBias * const): Bias structure.
+                #   offset (const FusionVector): Gyroscope offset in degrees per second.
+                # Sets the gyroscope offset.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_9162f777b693ce80
+                FusionBiasSetOffset:
+                    c.FusionBiasSetOffset(bias; offset)
+        ---
+        mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_d36a555c0db1:
+            bias_settings_to_void:
+                c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d: bias
+                c.lmx_control_extra_fusion_readonly_FusionBiasSettings_const_959e74f37f: settings
+                # Arguments:
+                #   bias (FusionBias * const): Bias structure.
+                #   settings (const FusionBiasSettings * const): Settings.
+                # Sets the settings.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_dbfb7945985828c5
+                FusionBiasSetSettings:
+                    c.FusionBiasSetSettings(bias; settings)
+        ---
+        mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_2859492b0bd8:
+            mv_to_c_FusionVector:
+                c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a: m
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: v
+                return: c.FusionVector
+                # Arguments:
+                #   m (const FusionMatrix): Matrix.
+                #   v (const FusionVector): Vector.
+                # Returns the multiplication of a matrix and a vector: M * v.
+                # Result: Multiplication of a matrix and a vector.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_759132bf635fd23f
+                FusionMatrixMultiply:
+                    return: c.FusionMatrixMultiply(m; v)
+        ---
+        mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_a6010cd43db1:
+            ms_to_c_FusionMatrix:
+                c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a: m
+                c.lmx_control_extra_fusion_readonly_float_b970c677c6: s
+                return: c.FusionMatrix
+                # Arguments:
+                #   m (const FusionMatrix): Matrix.
+                #   s (const float): Scalar.
+                # Returns a scaled matrix.
+                # Result: Scaled matrix.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_4d7830d7412f265f
+                FusionMatrixScale:
+                    return: c.FusionMatrixScale(m; s)
+        ---
+        mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_259e06f8e057:
+            qv_to_c_FusionQuaternion:
+                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: q
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: v
+                return: c.FusionQuaternion
+                # Arguments:
+                #   q (const FusionQuaternion): Quaternion.
+                #   v (const FusionVector): Vector.
+                # Returns the quaternion-vector product: q * v. The vector is treated as a quaternion with w = 0.
+                # Result: Quaternion-vector product.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_be35048c3fefb59e
+                FusionQuaternionVectorProduct:
+                    return: c.FusionQuaternionVectorProduct(q; v)
+        ---
+        mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_911819c238e6:
+            qs_to_c_FusionQuaternion:
+                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: q
+                c.lmx_control_extra_fusion_readonly_float_b970c677c6: s
+                return: c.FusionQuaternion
+                # Arguments:
+                #   q (const FusionQuaternion): Quaternion.
+                #   s (const float): Scalar.
+                # Returns a scaled quaternion.
+                # Result: Scaled quaternion.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_9555842eeb11ffbf
+                FusionQuaternionScale:
+                    return: c.FusionQuaternionScale(q; s)
+        ---
+        mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_74a307b97dbc:
+            uncalibrated_softIronMatrix_hardIronOffset_to_c_FusionVector:
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: uncalibrated
+                c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a: softIronMatrix
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: hardIronOffset
+                return: c.FusionVector
+                # Arguments:
+                #   uncalibrated (const FusionVector): Uncalibrated magnetometer.
+                #   softIronMatrix (const FusionMatrix): Soft-iron matrix.
+                #   hardIronOffset (const FusionVector): Hard-iron offset.
+                # Magnetometer sensor model.
+                # Result: Calibrated magnetometer.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_4771c47c4edbc4f7
+                FusionModelMagnetic:
+                    return: c.FusionModelMagnetic(uncalibrated; softIronMatrix; hardIronOffset)
+        ---
+        mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_aab83fb5115d:
+            uncalibrated_misalignment_sensitivity_offset_to_c_FusionVector:
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: uncalibrated
+                c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a: misalignment
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: sensitivity
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: offset
+                return: c.FusionVector
+                # Arguments:
+                #   uncalibrated (const FusionVector): Uncalibrated gyroscope or accelerometer.
+                #   misalignment (const FusionMatrix): Misalignment matrix.
+                #   sensitivity (const FusionVector): Sensitivity.
+                #   offset (const FusionVector): Offset.
+                # Gyroscope and accelerometer sensor model.
+                # Result: Calibrated gyroscope or accelerometer.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_aa61c5d1e387690f
+                FusionModelInertial:
+                    return: c.FusionModelInertial(uncalibrated; misalignment; sensitivity; offset)
+        ---
+        mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c840fcbf6110:
+            sensor_alignment_to_c_FusionVector:
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: sensor
+                c.lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98: alignment
+                return: c.FusionVector
+                # Arguments:
+                #   sensor (const FusionVector): Sensor.
+                #   alignment (const FusionRemapAlignment): Alignment.
+                # Remaps the sensor axes to the body frame.
+                # Result: Sensor remapped to the body frame.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_2f13d24f58d1e3fa
+                FusionRemap:
+                    return: c.FusionRemap(sensor; alignment)
+        ---
+        mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c9a29bea8d05:
+            vs_to_c_FusionVector:
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: v
+                c.lmx_control_extra_fusion_readonly_float_b970c677c6: s
+                return: c.FusionVector
+                # Arguments:
+                #   v (const FusionVector): Vector.
+                #   s (const float): Scalar.
+                # Returns a scaled vector.
+                # Result: Scaled vector.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_be8af8241c0f719e
+                FusionVectorScale:
+                    return: c.FusionVectorScale(v; s)
+        ---
+        mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_eb66874b6355:
+            accelerometer_magnetometer_convention_to_float:
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: accelerometer
+                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: magnetometer
+                c.lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a: convention
+                return: float
+                # Arguments:
+                #   accelerometer (const FusionVector): Accelerometer in any calibrated units.
+                #   magnetometer (const FusionVector): Magnetometer in any calibrated units.
+                #   convention (const FusionConvention): Earth axes convention.
+                # Calculates magnetic heading.
+                # Result: Magnetic heading in degrees.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_6a728d8d6d52e9bc
+                FusionCompass:
+                    return: c.FusionCompass(accelerometer; magnetometer; convention)
+        ---
+        fusion_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ahrs_to_void :: sensor\fusion\c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583\ahrs_to_void
+        fusion_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_bias_to_void :: sensor\fusion\c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d\bias_to_void
+        fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_271b59efa65d :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionQuaternion
+        fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_b218a1d5a80d :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionAhrsInternalStates
+        fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_c652fa2f280f :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionAhrsFlags
+        fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_ec68b0523d13 :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionVector
+        fusion_c_lmx_control_extra_fusion_readonly_FusionBias_const_16c31299_b607021ca234 :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionBias_const_16c3129931\bias_to_c_FusionVector
+        fusion_c_lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d_0052d0b95d3a :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a\convention_to_c_lmx_control_extra_fusion_readonly_char_4e86193128
+        fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882_q_to_float :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_float
+        fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_4c2c230d6c9c :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionQuaternion
+        fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_57999972db7d :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\ab_to_c_FusionQuaternion
+        fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_a772b4cd8302 :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionEuler
+        fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_ff323140beb5 :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionMatrix
+        fusion_c_lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f_5d26b0e1ff29 :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98\alignment_to_c_lmx_control_extra_fusion_readonly_char_4e86193128
+        fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector
+        fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_bool :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_bool
+        fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_float :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_float
+        fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_c_FusionVector :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_c_FusionVector
+        fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_c_bool :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_c_bool
+        fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_float :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_float
+        fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_degrees_to_float :: sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\degrees_to_float
+        fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_radians_to_float :: sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\radians_to_float
+        fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_value_to_float :: sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\value_to_float
+        fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_x_to_float :: sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\x_to_float
+        fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_0a64705bd788 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_0198d92243cd\ahrs_settings_to_void
+        fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_0a97f8d4738c :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_31000d37a831\ahrs_gyroscope_accelerometer_heading_to_void
+        fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_28b539f09b26 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_069e8099acc2\ahrs_gyroscope_accelerometer_magnetometer_to_void
+        fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_4e0f1b97f594 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_e0405f1c5f4f\ahrs_quaternion_to_void
+        fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_78ce5382729c :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_931870c0d919\ahrs_samplePeriod_to_void
+        fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ddbe605941f9 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_39a5457b0eb9\ahrs_gyroscope_accelerometer_to_void
+        fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_fc3e3380958a :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_931870c0d919\ahrs_heading_to_void
+        fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_16047e1df92f :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_FusionVector\bias_gyroscope_to_c_FusionVector
+        fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_4df073a4fd9d :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_9a99f4f73482\bias_offset_to_void
+        fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_ce14ce885f65 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_d36a555c0db1\bias_settings_to_void
+        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c3_1150ff3374c8 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_2859492b0bd8\mv_to_c_FusionVector
+        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c3_dc944c7a8ccf :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_a6010cd43db1\ms_to_c_FusionMatrix
+        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b_0dfdf41e885e :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_259e06f8e057\qv_to_c_FusionQuaternion
+        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b_9ce2642d8067 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_911819c238e6\qs_to_c_FusionQuaternion
+        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_1127c7b09c34 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c9a29bea8d05\vs_to_c_FusionVector
+        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_76891e398d3a :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_74a307b97dbc\uncalibrated_softIronMatrix_hardIronOffset_to_c_FusionVector
+        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_a8f39691f6f6 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_aab83fb5115d\uncalibrated_misalignment_sensitivity_offset_to_c_FusionVector
+        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_ac991cab5fc4 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c840fcbf6110\sensor_alignment_to_c_FusionVector
+        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_ebd5bab38b33 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_eb66874b6355\accelerometer_magnetometer_convention_to_float
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_ec68b0523d13: FusionAhrsGetEarthAcceleration sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionVector\FusionAhrsGetEarthAcceleration
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_c652fa2f280f: FusionAhrsGetFlags sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionAhrsFlags\FusionAhrsGetFlags
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_ec68b0523d13: FusionAhrsGetGravity sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionVector\FusionAhrsGetGravity
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_b218a1d5a80d: FusionAhrsGetInternalStates sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionAhrsInternalStates\FusionAhrsGetInternalStates
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_ec68b0523d13: FusionAhrsGetLinearAcceleration sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionVector\FusionAhrsGetLinearAcceleration
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_271b59efa65d: FusionAhrsGetQuaternion sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionQuaternion\FusionAhrsGetQuaternion
+        @fusion_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ahrs_to_void: FusionAhrsInitialise sensor\fusion\c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583\ahrs_to_void\FusionAhrsInitialise
+        @fusion_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ahrs_to_void: FusionAhrsRestart sensor\fusion\c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583\ahrs_to_void\FusionAhrsRestart
+        @fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_fc3e3380958a: FusionAhrsSetHeading sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_931870c0d919\ahrs_heading_to_void\FusionAhrsSetHeading
+        @fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_4e0f1b97f594: FusionAhrsSetQuaternion sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_e0405f1c5f4f\ahrs_quaternion_to_void\FusionAhrsSetQuaternion
+        @fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_78ce5382729c: FusionAhrsSetSamplePeriod sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_931870c0d919\ahrs_samplePeriod_to_void\FusionAhrsSetSamplePeriod
+        @fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_0a64705bd788: FusionAhrsSetSettings sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_0198d92243cd\ahrs_settings_to_void\FusionAhrsSetSettings
+        @fusion_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ahrs_to_void: FusionAhrsSkipStartup sensor\fusion\c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583\ahrs_to_void\FusionAhrsSkipStartup
+        @fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_28b539f09b26: FusionAhrsUpdate sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_069e8099acc2\ahrs_gyroscope_accelerometer_magnetometer_to_void\FusionAhrsUpdate
+        @fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_0a97f8d4738c: FusionAhrsUpdateExternalHeading sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_31000d37a831\ahrs_gyroscope_accelerometer_heading_to_void\FusionAhrsUpdateExternalHeading
+        @fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ddbe605941f9: FusionAhrsUpdateNoMagnetometer sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_39a5457b0eb9\ahrs_gyroscope_accelerometer_to_void\FusionAhrsUpdateNoMagnetometer
+        @fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_value_to_float: FusionArcSin sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\value_to_float\FusionArcSin
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionBias_const_16c31299_b607021ca234: FusionBiasGetOffset sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionBias_const_16c3129931\bias_to_c_FusionVector\FusionBiasGetOffset
+        @fusion_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_bias_to_void: FusionBiasInitialise sensor\fusion\c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d\bias_to_void\FusionBiasInitialise
+        @fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_4df073a4fd9d: FusionBiasSetOffset sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_9a99f4f73482\bias_offset_to_void\FusionBiasSetOffset
+        @fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_ce14ce885f65: FusionBiasSetSettings sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_d36a555c0db1\bias_settings_to_void\FusionBiasSetSettings
+        @fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_16047e1df92f: FusionBiasUpdate sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_FusionVector\bias_gyroscope_to_c_FusionVector\FusionBiasUpdate
+        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_ebd5bab38b33: FusionCompass sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_eb66874b6355\accelerometer_magnetometer_convention_to_float\FusionCompass
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d_0052d0b95d3a: FusionConventionToString sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a\convention_to_c_lmx_control_extra_fusion_readonly_char_4e86193128\FusionConventionToString
+        @fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_degrees_to_float: FusionDegreesToRadians sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\degrees_to_float\FusionDegreesToRadians
+        @fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_x_to_float: FusionFastInverseSqrt sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\x_to_float\FusionFastInverseSqrt
+        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c3_1150ff3374c8: FusionMatrixMultiply sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_2859492b0bd8\mv_to_c_FusionVector\FusionMatrixMultiply
+        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c3_dc944c7a8ccf: FusionMatrixScale sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_a6010cd43db1\ms_to_c_FusionMatrix\FusionMatrixScale
+        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_a8f39691f6f6: FusionModelInertial sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_aab83fb5115d\uncalibrated_misalignment_sensitivity_offset_to_c_FusionVector\FusionModelInertial
+        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_76891e398d3a: FusionModelMagnetic sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_74a307b97dbc\uncalibrated_softIronMatrix_hardIronOffset_to_c_FusionVector\FusionModelMagnetic
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_57999972db7d: FusionQuaternionAdd sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\ab_to_c_FusionQuaternion\FusionQuaternionAdd
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_57999972db7d: FusionQuaternionHadamard sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\ab_to_c_FusionQuaternion\FusionQuaternionHadamard
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882_q_to_float: FusionQuaternionNorm sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_float\FusionQuaternionNorm
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882_q_to_float: FusionQuaternionNormSquared sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_float\FusionQuaternionNormSquared
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_4c2c230d6c9c: FusionQuaternionNormalise sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionQuaternion\FusionQuaternionNormalise
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_57999972db7d: FusionQuaternionProduct sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\ab_to_c_FusionQuaternion\FusionQuaternionProduct
+        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b_9ce2642d8067: FusionQuaternionScale sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_911819c238e6\qs_to_c_FusionQuaternion\FusionQuaternionScale
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882_q_to_float: FusionQuaternionSum sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_float\FusionQuaternionSum
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_a772b4cd8302: FusionQuaternionToEuler sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionEuler\FusionQuaternionToEuler
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_ff323140beb5: FusionQuaternionToMatrix sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionMatrix\FusionQuaternionToMatrix
+        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b_0dfdf41e885e: FusionQuaternionVectorProduct sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_259e06f8e057\qv_to_c_FusionQuaternion\FusionQuaternionVectorProduct
+        @fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_radians_to_float: FusionRadiansToDegrees sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\radians_to_float\FusionRadiansToDegrees
+        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_ac991cab5fc4: FusionRemap sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c840fcbf6110\sensor_alignment_to_c_FusionVector\FusionRemap
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f_5d26b0e1ff29: FusionRemapAlignmentToString sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98\alignment_to_c_lmx_control_extra_fusion_readonly_char_4e86193128\FusionRemapAlignmentToString
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector: FusionVectorAdd sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector\FusionVectorAdd
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector: FusionVectorCross sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector\FusionVectorCross
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_float: FusionVectorDot sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_float\FusionVectorDot
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_bool: FusionVectorEqual sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_bool\FusionVectorEqual
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector: FusionVectorHadamard sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector\FusionVectorHadamard
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_c_bool: FusionVectorIsZero sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_c_bool\FusionVectorIsZero
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_float: FusionVectorNorm sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_float\FusionVectorNorm
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_float: FusionVectorNormSquared sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_float\FusionVectorNormSquared
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_c_FusionVector: FusionVectorNormalise sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_c_FusionVector\FusionVectorNormalise
+        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_1127c7b09c34: FusionVectorScale sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c9a29bea8d05\vs_to_c_FusionVector\FusionVectorScale
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector: FusionVectorSubtract sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector\FusionVectorSubtract
+        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_float: FusionVectorSum sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_float\FusionVectorSum
+    sdl:
+        c_SDL_SensorID:
+            instance_id_to_c_SDL_SensorType:
+                c.SDL_SensorID: instance_id
+                return: c.SDL_SensorType
+                # Arguments:
+                #   instance_id (SDL_SensorID): the sensor instance ID.
+                # Get the type of a sensor.
+                # Result: the SDL_SensorType, or `SDL_SENSOR_INVALID` if `instance_id` is not valid.
+                # Usage and sources: help/platform_extra_sdl3.md#method-capi_00f401ece934abd5
+                GetSensorTypeForID:
+                    return: c.SDL_GetSensorTypeForID(instance_id)
+            ---
+            instance_id_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b:
+                c.SDL_SensorID: instance_id
+                return: c.lmx_platform_extra_sdl3_readonly_char_6221b96c7b
+                # Arguments:
+                #   instance_id (SDL_SensorID): the sensor instance ID.
+                # Get the implementation dependent name of a sensor.
+                # Result: the sensor name, or NULL if `instance_id` is not valid.
+                # Usage and sources: help/platform_extra_sdl3.md#method-capi_8966b99c8352ffa6
+                GetSensorNameForID:
+                    return: c.SDL_GetSensorNameForID(instance_id)
+            ---
+            instance_id_to_int:
+                c.SDL_SensorID: instance_id
+                return: int
+                # Arguments:
+                #   instance_id (SDL_SensorID): the sensor instance ID.
+                # Get the platform dependent type of a sensor.
+                # Result: the sensor platform dependent type, or -1 if `instance_id` is not valid.
+                # Usage and sources: help/platform_extra_sdl3.md#method-capi_79f4dfc052322398
+                GetSensorNonPortableTypeForID:
+                    return: c.SDL_GetSensorNonPortableTypeForID(instance_id)
+            ---
+            instance_id_to_ref_c_SDL_Sensor:
+                c.SDL_SensorID: instance_id
+                return: @c.SDL_Sensor
+                # Arguments:
+                #   instance_id (SDL_SensorID): the sensor instance ID.
+                # Return the SDL_Sensor associated with an instance ID.
+                # Result: an SDL_Sensor object or NULL on failure; call SDL_GetError() for more information.
+                # Usage and sources: help/platform_extra_sdl3.md#method-capi_950165937fc50292
+                GetSensorFromID:
+                    return: c.SDL_GetSensorFromID(instance_id)
+                # Arguments:
+                #   instance_id (SDL_SensorID): the sensor instance ID.
+                # Open a sensor for use.
+                # Result: an SDL_Sensor object or NULL on failure; call SDL_GetError() for more information.
+                # Usage and sources: help/platform_extra_sdl3.md#method-capi_e1136487c5b20fe1
+                OpenSensor:
+                    return: c.SDL_OpenSensor(instance_id)
+        ---
+        mixed_ref_c_SDL_Sensor_ref_float_int:
+            sensor_data_num_values_to_c_bool:
+                @c.SDL_Sensor: sensor
+                @float: data
+                int: num_values
+                return: c.bool
+                # Arguments:
+                #   sensor (SDL_Sensor *): the SDL_Sensor object to query.
+                #   data (float *): a pointer filled with the current sensor state.
+                #   num_values (int): the number of values to write to data.
+                # Get the current state of an opened sensor.
+                # Result: true on success or false on failure; call SDL_GetError() for more information.
+                # Usage and sources: help/platform_extra_sdl3.md#method-capi_35fbd87682928b01
+                GetSensorData:
+                    return: c.SDL_GetSensorData(sensor; data; num_values)
         ---
         none:
             empty_to_void:
+                # Arguments:
+                #   None.
+                # Update the current state of the open sensors.
+                # Usage and sources: help/platform_extra_sdl3.md#method-capi_dffc005f58b07d64
                 UpdateSensors:
                     c.SDL_UpdateSensors()
         ---
-        prepared:
-            @BridgeData\CallRequest: request
-            return: @BridgeData\CallResult
-            CloseSensor:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_6550226b781facf6)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_SDL_CloseSensor_6550226b781facf6(f)
-                return: BridgeLower\finish(f, s)
-            GetSensorData:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_35fbd87682928b01)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_SDL_GetSensorData_35fbd87682928b01(f)
-                return: BridgeLower\finish(f, s)
-            GetSensorFromID:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_950165937fc50292)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_SDL_GetSensorFromID_950165937fc50292(f)
-                return: BridgeLower\finish(f, s)
-            GetSensorID:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_a17c09194c9795fe)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_SDL_GetSensorID_a17c09194c9795fe(f)
-                return: BridgeLower\finish(f, s)
-            GetSensorName:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_4a8f8ae1dc5b9b3f)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_SDL_GetSensorName_4a8f8ae1dc5b9b3f(f)
-                return: BridgeLower\finish(f, s)
-            GetSensorNameForID:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_8966b99c8352ffa6)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_SDL_GetSensorNameForID_8966b99c8352ffa6(f)
-                return: BridgeLower\finish(f, s)
-            GetSensorNonPortableType:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_7b5a7a1707768e01)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_SDL_GetSensorNonPortableType_7b5a7a1707768e01(f)
-                return: BridgeLower\finish(f, s)
-            GetSensorNonPortableTypeForID:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_79f4dfc052322398)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_SDL_GetSensorNonPortableTypeForID_79f4dfc052322398(f)
-                return: BridgeLower\finish(f, s)
-            GetSensorProperties:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_f36eeb82a091742d)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_SDL_GetSensorProperties_f36eeb82a091742d(f)
-                return: BridgeLower\finish(f, s)
-            GetSensorType:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_cc37b95b3eb3c10d)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_SDL_GetSensorType_cc37b95b3eb3c10d(f)
-                return: BridgeLower\finish(f, s)
-            GetSensorTypeForID:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_00f401ece934abd5)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_SDL_GetSensorTypeForID_00f401ece934abd5(f)
-                return: BridgeLower\finish(f, s)
-            GetSensors:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_b052d524ffee5cf5)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_SDL_GetSensors_b052d524ffee5cf5(f)
-                return: BridgeLower\finish(f, s)
-            OpenSensor:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_platform_extra_sdl3, @C99Catalog_platform_extra_sdl3\Entries\capi_e1136487c5b20fe1)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_SDL_OpenSensor_e1136487c5b20fe1(f)
-                return: BridgeLower\finish(f, s)
+        ref_c_SDL_Sensor:
+            sensor_to_c_SDL_PropertiesID:
+                @c.SDL_Sensor: sensor
+                return: c.SDL_PropertiesID
+                # Arguments:
+                #   sensor (SDL_Sensor *): the SDL_Sensor object.
+                # Get the properties associated with a sensor.
+                # Result: a valid property ID on success or 0 on failure; call SDL_GetError() for more information.
+                # Usage and sources: help/platform_extra_sdl3.md#method-capi_f36eeb82a091742d
+                GetSensorProperties:
+                    return: c.SDL_GetSensorProperties(sensor)
+            ---
+            sensor_to_c_SDL_SensorID:
+                @c.SDL_Sensor: sensor
+                return: c.SDL_SensorID
+                # Arguments:
+                #   sensor (SDL_Sensor *): the SDL_Sensor object to inspect.
+                # Get the instance ID of a sensor.
+                # Result: the sensor instance ID, or 0 on failure; call SDL_GetError() for more information.
+                # Usage and sources: help/platform_extra_sdl3.md#method-capi_a17c09194c9795fe
+                GetSensorID:
+                    return: c.SDL_GetSensorID(sensor)
+            ---
+            sensor_to_c_SDL_SensorType:
+                @c.SDL_Sensor: sensor
+                return: c.SDL_SensorType
+                # Arguments:
+                #   sensor (SDL_Sensor *): the SDL_Sensor object to inspect.
+                # Get the type of a sensor.
+                # Result: the SDL_SensorType type, or `SDL_SENSOR_INVALID` if `sensor` is NULL.
+                # Usage and sources: help/platform_extra_sdl3.md#method-capi_cc37b95b3eb3c10d
+                GetSensorType:
+                    return: c.SDL_GetSensorType(sensor)
+            ---
+            sensor_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b:
+                @c.SDL_Sensor: sensor
+                return: c.lmx_platform_extra_sdl3_readonly_char_6221b96c7b
+                # Arguments:
+                #   sensor (SDL_Sensor *): the SDL_Sensor object.
+                # Get the implementation dependent name of a sensor.
+                # Result: the sensor name or NULL on failure; call SDL_GetError() for more information.
+                # Usage and sources: help/platform_extra_sdl3.md#method-capi_4a8f8ae1dc5b9b3f
+                GetSensorName:
+                    return: c.SDL_GetSensorName(sensor)
+            ---
+            sensor_to_int:
+                @c.SDL_Sensor: sensor
+                return: int
+                # Arguments:
+                #   sensor (SDL_Sensor *): the SDL_Sensor object to inspect.
+                # Get the platform dependent type of a sensor.
+                # Result: the sensor platform dependent type, or -1 if `sensor` is NULL.
+                # Usage and sources: help/platform_extra_sdl3.md#method-capi_7b5a7a1707768e01
+                GetSensorNonPortableType:
+                    return: c.SDL_GetSensorNonPortableType(sensor)
+            ---
+            sensor_to_void:
+                @c.SDL_Sensor: sensor
+                # Arguments:
+                #   sensor (SDL_Sensor *): the SDL_Sensor object to close.
+                # Close a sensor previously opened with SDL_OpenSensor().
+                # Usage and sources: help/platform_extra_sdl3.md#method-capi_6550226b781facf6
+                CloseSensor:
+                    c.SDL_CloseSensor(sensor)
         ---
-        SDL_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_Pointer_int_ar_99e7e440262d :: sensor\sdl\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_Pointer_int\arg_sensor_arg_data_arg_num_values
-        SDL_context_ref_BridgeAbi_NativeValue_arg_instance_id :: sensor\sdl\context_ref_BridgeAbi_NativeValue\arg_instance_id
-        SDL_context_ref_BridgeAbi_Pointer_arg_count :: sensor\sdl\context_ref_BridgeAbi_Pointer\arg_count
-        SDL_context_ref_BridgeAbi_Pointer_arg_sensor :: sensor\sdl\context_ref_BridgeAbi_Pointer\arg_sensor
+        ref_int:
+            count_to_ref_c_SDL_SensorID:
+                @int: count
+                return: @c.SDL_SensorID
+                # Arguments:
+                #   count (int *): a pointer filled in with the number of sensors returned, may be NULL.
+                # Get a list of currently connected sensors.
+                # Result: a 0 terminated array of sensor instance IDs or NULL on failure; call SDL_GetError() for more
+                # information. This should be freed with SDL_free() when it is no longer needed.
+                # Usage and sources: help/platform_extra_sdl3.md#method-capi_b052d524ffee5cf5
+                GetSensors:
+                    return: c.SDL_GetSensors(count)
+        ---
+        SDL_c_SDL_SensorID_instance_id_to_c_SDL_SensorType :: sensor\sdl\c_SDL_SensorID\instance_id_to_c_SDL_SensorType
+        SDL_c_SDL_SensorID_instance_id_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b :: sensor\sdl\c_SDL_SensorID\instance_id_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b
+        SDL_c_SDL_SensorID_instance_id_to_int :: sensor\sdl\c_SDL_SensorID\instance_id_to_int
+        SDL_c_SDL_SensorID_instance_id_to_ref_c_SDL_Sensor :: sensor\sdl\c_SDL_SensorID\instance_id_to_ref_c_SDL_Sensor
+        SDL_mixed_ref_c_SDL_Sensor_ref_float_int_sensor_data_num_values_to_c_bool :: sensor\sdl\mixed_ref_c_SDL_Sensor_ref_float_int\sensor_data_num_values_to_c_bool
         SDL_none_empty_to_void :: sensor\sdl\none\empty_to_void
-        @SDL_context_ref_BridgeAbi_Pointer_arg_sensor: CloseSensor sensor\sdl\context_ref_BridgeAbi_Pointer\arg_sensor\CloseSensor
-        @SDL_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_Pointer_int_ar_99e7e440262d: GetSensorData sensor\sdl\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_Pointer_int\arg_sensor_arg_data_arg_num_values\GetSensorData
-        @SDL_context_ref_BridgeAbi_NativeValue_arg_instance_id: GetSensorFromID sensor\sdl\context_ref_BridgeAbi_NativeValue\arg_instance_id\GetSensorFromID
-        @SDL_context_ref_BridgeAbi_Pointer_arg_sensor: GetSensorID sensor\sdl\context_ref_BridgeAbi_Pointer\arg_sensor\GetSensorID
-        @SDL_context_ref_BridgeAbi_Pointer_arg_sensor: GetSensorName sensor\sdl\context_ref_BridgeAbi_Pointer\arg_sensor\GetSensorName
-        @SDL_context_ref_BridgeAbi_NativeValue_arg_instance_id: GetSensorNameForID sensor\sdl\context_ref_BridgeAbi_NativeValue\arg_instance_id\GetSensorNameForID
-        @SDL_context_ref_BridgeAbi_Pointer_arg_sensor: GetSensorNonPortableType sensor\sdl\context_ref_BridgeAbi_Pointer\arg_sensor\GetSensorNonPortableType
-        @SDL_context_ref_BridgeAbi_NativeValue_arg_instance_id: GetSensorNonPortableTypeForID sensor\sdl\context_ref_BridgeAbi_NativeValue\arg_instance_id\GetSensorNonPortableTypeForID
-        @SDL_context_ref_BridgeAbi_Pointer_arg_sensor: GetSensorProperties sensor\sdl\context_ref_BridgeAbi_Pointer\arg_sensor\GetSensorProperties
-        @SDL_context_ref_BridgeAbi_Pointer_arg_sensor: GetSensorType sensor\sdl\context_ref_BridgeAbi_Pointer\arg_sensor\GetSensorType
-        @SDL_context_ref_BridgeAbi_NativeValue_arg_instance_id: GetSensorTypeForID sensor\sdl\context_ref_BridgeAbi_NativeValue\arg_instance_id\GetSensorTypeForID
-        @SDL_context_ref_BridgeAbi_Pointer_arg_count: GetSensors sensor\sdl\context_ref_BridgeAbi_Pointer\arg_count\GetSensors
-        @SDL_context_ref_BridgeAbi_NativeValue_arg_instance_id: OpenSensor sensor\sdl\context_ref_BridgeAbi_NativeValue\arg_instance_id\OpenSensor
+        SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_PropertiesID :: sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_PropertiesID
+        SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_SensorID :: sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_SensorID
+        SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_SensorType :: sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_SensorType
+        SDL_ref_c_SDL_Sensor_sensor_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b :: sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b
+        SDL_ref_c_SDL_Sensor_sensor_to_int :: sensor\sdl\ref_c_SDL_Sensor\sensor_to_int
+        SDL_ref_c_SDL_Sensor_sensor_to_void :: sensor\sdl\ref_c_SDL_Sensor\sensor_to_void
+        SDL_ref_int_count_to_ref_c_SDL_SensorID :: sensor\sdl\ref_int\count_to_ref_c_SDL_SensorID
+        @SDL_ref_c_SDL_Sensor_sensor_to_void: CloseSensor sensor\sdl\ref_c_SDL_Sensor\sensor_to_void\CloseSensor
+        @SDL_mixed_ref_c_SDL_Sensor_ref_float_int_sensor_data_num_values_to_c_bool: GetSensorData sensor\sdl\mixed_ref_c_SDL_Sensor_ref_float_int\sensor_data_num_values_to_c_bool\GetSensorData
+        @SDL_c_SDL_SensorID_instance_id_to_ref_c_SDL_Sensor: GetSensorFromID sensor\sdl\c_SDL_SensorID\instance_id_to_ref_c_SDL_Sensor\GetSensorFromID
+        @SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_SensorID: GetSensorID sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_SensorID\GetSensorID
+        @SDL_ref_c_SDL_Sensor_sensor_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b: GetSensorName sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b\GetSensorName
+        @SDL_c_SDL_SensorID_instance_id_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b: GetSensorNameForID sensor\sdl\c_SDL_SensorID\instance_id_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b\GetSensorNameForID
+        @SDL_ref_c_SDL_Sensor_sensor_to_int: GetSensorNonPortableType sensor\sdl\ref_c_SDL_Sensor\sensor_to_int\GetSensorNonPortableType
+        @SDL_c_SDL_SensorID_instance_id_to_int: GetSensorNonPortableTypeForID sensor\sdl\c_SDL_SensorID\instance_id_to_int\GetSensorNonPortableTypeForID
+        @SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_PropertiesID: GetSensorProperties sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_PropertiesID\GetSensorProperties
+        @SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_SensorType: GetSensorType sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_SensorType\GetSensorType
+        @SDL_c_SDL_SensorID_instance_id_to_c_SDL_SensorType: GetSensorTypeForID sensor\sdl\c_SDL_SensorID\instance_id_to_c_SDL_SensorType\GetSensorTypeForID
+        @SDL_ref_int_count_to_ref_c_SDL_SensorID: GetSensors sensor\sdl\ref_int\count_to_ref_c_SDL_SensorID\GetSensors
+        @SDL_c_SDL_SensorID_instance_id_to_ref_c_SDL_Sensor: OpenSensor sensor\sdl\c_SDL_SensorID\instance_id_to_ref_c_SDL_Sensor\OpenSensor
         @SDL_none_empty_to_void: UpdateSensors sensor\sdl\none\empty_to_void\UpdateSensors
-    @sensor\sdl\SDL_context_ref_BridgeAbi_Pointer_arg_sensor: CloseSensor sensor\sdl\context_ref_BridgeAbi_Pointer\arg_sensor\CloseSensor
-    @sensor\fusion\fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsGetEarthAcceleration sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsGetEarthAcceleration
-    @sensor\fusion\fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsGetFlags sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsGetFlags
-    @sensor\fusion\fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsGetGravity sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsGetGravity
-    @sensor\fusion\fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsGetInternalStates sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsGetInternalStates
-    @sensor\fusion\fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsGetLinearAcceleration sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsGetLinearAcceleration
-    @sensor\fusion\fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsGetQuaternion sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsGetQuaternion
-    @sensor\fusion\fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsInitialise sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsInitialise
-    @sensor\fusion\fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsRestart sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsRestart
-    @sensor\fusion\fusion_context_mixed_ref_BridgeAbi_Pointer_float_arg_ahrs_arg_heading: FusionAhrsSetHeading sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_float\arg_ahrs_arg_heading\FusionAhrsSetHeading
-    @sensor\fusion\fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_a0b511f2c236: FusionAhrsSetQuaternion sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue\arg_ahrs_arg_quaternion\FusionAhrsSetQuaternion
-    @sensor\fusion\fusion_context_mixed_ref_BridgeAbi_Pointer_float_arg_ahrs_arg_samplePeriod: FusionAhrsSetSamplePeriod sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_float\arg_ahrs_arg_samplePeriod\FusionAhrsSetSamplePeriod
-    @sensor\fusion\fusion_context_ref_BridgeAbi_Pointer_arg_ahrs_arg_settings: FusionAhrsSetSettings sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs_arg_settings\FusionAhrsSetSettings
-    @sensor\fusion\fusion_context_ref_BridgeAbi_Pointer_arg_ahrs: FusionAhrsSkipStartup sensor\fusion\context_ref_BridgeAbi_Pointer\arg_ahrs\FusionAhrsSkipStartup
-    @sensor\fusion\fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_4bc779ebe037: FusionAhrsUpdate sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_ref_Br_b2c04b145f0c\arg_ahrs_arg_gyroscope_arg_accelerometer_arg_magnetometer\FusionAhrsUpdate
-    @sensor\fusion\fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_d1620d093475: FusionAhrsUpdateExternalHeading sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_ref_Br_1bf190ce6358\arg_ahrs_arg_gyroscope_arg_accelerometer_arg_heading\FusionAhrsUpdateExternalHeading
-    @sensor\fusion\fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_6100cf4d13af: FusionAhrsUpdateNoMagnetometer sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_ref_BridgeAbi_NativeValue\arg_ahrs_arg_gyroscope_arg_accelerometer\FusionAhrsUpdateNoMagnetometer
-    @sensor\fusion\fusion_float_value: FusionArcSin sensor\fusion\float\value\FusionArcSin
-    @sensor\fusion\fusion_context_ref_BridgeAbi_Pointer_arg_bias: FusionBiasGetOffset sensor\fusion\context_ref_BridgeAbi_Pointer\arg_bias\FusionBiasGetOffset
-    @sensor\fusion\fusion_context_ref_BridgeAbi_Pointer_arg_bias: FusionBiasInitialise sensor\fusion\context_ref_BridgeAbi_Pointer\arg_bias\FusionBiasInitialise
-    @sensor\fusion\fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_arg_bias_arg_offset: FusionBiasSetOffset sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue\arg_bias_arg_offset\FusionBiasSetOffset
-    @sensor\fusion\fusion_context_ref_BridgeAbi_Pointer_arg_bias_arg_settings: FusionBiasSetSettings sensor\fusion\context_ref_BridgeAbi_Pointer\arg_bias_arg_settings\FusionBiasSetSettings
-    @sensor\fusion\fusion_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue_e94d73a5df38: FusionBiasUpdate sensor\fusion\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_NativeValue\arg_bias_arg_gyroscope\FusionBiasUpdate
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_accelerometer_arg_magne_b695f787b00f: FusionCompass sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_accelerometer_arg_magnetometer_arg_convention\FusionCompass
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_convention: FusionConventionToString sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_convention\FusionConventionToString
-    @sensor\fusion\fusion_float_degrees: FusionDegreesToRadians sensor\fusion\float\degrees\FusionDegreesToRadians
-    @sensor\fusion\fusion_float_x: FusionFastInverseSqrt sensor\fusion\float\x\FusionFastInverseSqrt
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_m_arg_v: FusionMatrixMultiply sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_m_arg_v\FusionMatrixMultiply
-    @sensor\fusion\fusion_context_mixed_ref_BridgeAbi_NativeValue_float_arg_m_arg_s: FusionMatrixScale sensor\fusion\context_mixed_ref_BridgeAbi_NativeValue_float\arg_m_arg_s\FusionMatrixScale
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_uncalibrated_arg_misali_7f535d2c2283: FusionModelInertial sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_uncalibrated_arg_misalignment_arg_sensitivity_arg_offset\FusionModelInertial
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_uncalibrated_arg_softIr_1c5c9a524ec7: FusionModelMagnetic sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_uncalibrated_arg_softIronMatrix_arg_hardIronOffset\FusionModelMagnetic
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionQuaternionAdd sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionQuaternionAdd
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionQuaternionHadamard sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionQuaternionHadamard
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_q: FusionQuaternionNorm sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_q\FusionQuaternionNorm
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_q: FusionQuaternionNormSquared sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_q\FusionQuaternionNormSquared
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_q: FusionQuaternionNormalise sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_q\FusionQuaternionNormalise
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionQuaternionProduct sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionQuaternionProduct
-    @sensor\fusion\fusion_context_mixed_ref_BridgeAbi_NativeValue_float_arg_q_arg_s: FusionQuaternionScale sensor\fusion\context_mixed_ref_BridgeAbi_NativeValue_float\arg_q_arg_s\FusionQuaternionScale
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_q: FusionQuaternionSum sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_q\FusionQuaternionSum
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_q: FusionQuaternionToEuler sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_q\FusionQuaternionToEuler
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_q: FusionQuaternionToMatrix sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_q\FusionQuaternionToMatrix
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_q_arg_v: FusionQuaternionVectorProduct sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_q_arg_v\FusionQuaternionVectorProduct
-    @sensor\fusion\fusion_float_radians: FusionRadiansToDegrees sensor\fusion\float\radians\FusionRadiansToDegrees
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_sensor_arg_alignment: FusionRemap sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_sensor_arg_alignment\FusionRemap
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_alignment: FusionRemapAlignmentToString sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_alignment\FusionRemapAlignmentToString
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionVectorAdd sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionVectorAdd
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionVectorCross sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionVectorCross
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionVectorDot sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionVectorDot
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionVectorEqual sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionVectorEqual
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionVectorHadamard sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionVectorHadamard
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_v: FusionVectorIsZero sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_v\FusionVectorIsZero
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_v: FusionVectorNorm sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_v\FusionVectorNorm
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_v: FusionVectorNormSquared sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_v\FusionVectorNormSquared
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_v: FusionVectorNormalise sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_v\FusionVectorNormalise
-    @sensor\fusion\fusion_context_mixed_ref_BridgeAbi_NativeValue_float_arg_v_arg_s: FusionVectorScale sensor\fusion\context_mixed_ref_BridgeAbi_NativeValue_float\arg_v_arg_s\FusionVectorScale
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_a_arg_b: FusionVectorSubtract sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_a_arg_b\FusionVectorSubtract
-    @sensor\fusion\fusion_context_ref_BridgeAbi_NativeValue_arg_v: FusionVectorSum sensor\fusion\context_ref_BridgeAbi_NativeValue\arg_v\FusionVectorSum
-    @sensor\sdl\SDL_context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_Pointer_int_ar_99e7e440262d: GetSensorData sensor\sdl\context_mixed_ref_BridgeAbi_Pointer_ref_BridgeAbi_Pointer_int\arg_sensor_arg_data_arg_num_values\GetSensorData
-    @sensor\sdl\SDL_context_ref_BridgeAbi_NativeValue_arg_instance_id: GetSensorFromID sensor\sdl\context_ref_BridgeAbi_NativeValue\arg_instance_id\GetSensorFromID
-    @sensor\sdl\SDL_context_ref_BridgeAbi_Pointer_arg_sensor: GetSensorID sensor\sdl\context_ref_BridgeAbi_Pointer\arg_sensor\GetSensorID
-    @sensor\sdl\SDL_context_ref_BridgeAbi_Pointer_arg_sensor: GetSensorName sensor\sdl\context_ref_BridgeAbi_Pointer\arg_sensor\GetSensorName
-    @sensor\sdl\SDL_context_ref_BridgeAbi_NativeValue_arg_instance_id: GetSensorNameForID sensor\sdl\context_ref_BridgeAbi_NativeValue\arg_instance_id\GetSensorNameForID
-    @sensor\sdl\SDL_context_ref_BridgeAbi_Pointer_arg_sensor: GetSensorNonPortableType sensor\sdl\context_ref_BridgeAbi_Pointer\arg_sensor\GetSensorNonPortableType
-    @sensor\sdl\SDL_context_ref_BridgeAbi_NativeValue_arg_instance_id: GetSensorNonPortableTypeForID sensor\sdl\context_ref_BridgeAbi_NativeValue\arg_instance_id\GetSensorNonPortableTypeForID
-    @sensor\sdl\SDL_context_ref_BridgeAbi_Pointer_arg_sensor: GetSensorProperties sensor\sdl\context_ref_BridgeAbi_Pointer\arg_sensor\GetSensorProperties
-    @sensor\sdl\SDL_context_ref_BridgeAbi_Pointer_arg_sensor: GetSensorType sensor\sdl\context_ref_BridgeAbi_Pointer\arg_sensor\GetSensorType
-    @sensor\sdl\SDL_context_ref_BridgeAbi_NativeValue_arg_instance_id: GetSensorTypeForID sensor\sdl\context_ref_BridgeAbi_NativeValue\arg_instance_id\GetSensorTypeForID
-    @sensor\sdl\SDL_context_ref_BridgeAbi_Pointer_arg_count: GetSensors sensor\sdl\context_ref_BridgeAbi_Pointer\arg_count\GetSensors
-    @sensor\sdl\SDL_context_ref_BridgeAbi_NativeValue_arg_instance_id: OpenSensor sensor\sdl\context_ref_BridgeAbi_NativeValue\arg_instance_id\OpenSensor
+    @sensor\sdl\SDL_ref_c_SDL_Sensor_sensor_to_void: CloseSensor sensor\sdl\ref_c_SDL_Sensor\sensor_to_void\CloseSensor
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_ec68b0523d13: FusionAhrsGetEarthAcceleration sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionVector\FusionAhrsGetEarthAcceleration
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_c652fa2f280f: FusionAhrsGetFlags sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionAhrsFlags\FusionAhrsGetFlags
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_ec68b0523d13: FusionAhrsGetGravity sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionVector\FusionAhrsGetGravity
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_b218a1d5a80d: FusionAhrsGetInternalStates sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionAhrsInternalStates\FusionAhrsGetInternalStates
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_ec68b0523d13: FusionAhrsGetLinearAcceleration sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionVector\FusionAhrsGetLinearAcceleration
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_271b59efa65d: FusionAhrsGetQuaternion sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionQuaternion\FusionAhrsGetQuaternion
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ahrs_to_void: FusionAhrsInitialise sensor\fusion\c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583\ahrs_to_void\FusionAhrsInitialise
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ahrs_to_void: FusionAhrsRestart sensor\fusion\c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583\ahrs_to_void\FusionAhrsRestart
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_fc3e3380958a: FusionAhrsSetHeading sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_931870c0d919\ahrs_heading_to_void\FusionAhrsSetHeading
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_4e0f1b97f594: FusionAhrsSetQuaternion sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_e0405f1c5f4f\ahrs_quaternion_to_void\FusionAhrsSetQuaternion
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_78ce5382729c: FusionAhrsSetSamplePeriod sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_931870c0d919\ahrs_samplePeriod_to_void\FusionAhrsSetSamplePeriod
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_0a64705bd788: FusionAhrsSetSettings sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_0198d92243cd\ahrs_settings_to_void\FusionAhrsSetSettings
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ahrs_to_void: FusionAhrsSkipStartup sensor\fusion\c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583\ahrs_to_void\FusionAhrsSkipStartup
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_28b539f09b26: FusionAhrsUpdate sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_069e8099acc2\ahrs_gyroscope_accelerometer_magnetometer_to_void\FusionAhrsUpdate
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_0a97f8d4738c: FusionAhrsUpdateExternalHeading sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_31000d37a831\ahrs_gyroscope_accelerometer_heading_to_void\FusionAhrsUpdateExternalHeading
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ddbe605941f9: FusionAhrsUpdateNoMagnetometer sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_39a5457b0eb9\ahrs_gyroscope_accelerometer_to_void\FusionAhrsUpdateNoMagnetometer
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_value_to_float: FusionArcSin sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\value_to_float\FusionArcSin
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionBias_const_16c31299_b607021ca234: FusionBiasGetOffset sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionBias_const_16c3129931\bias_to_c_FusionVector\FusionBiasGetOffset
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_bias_to_void: FusionBiasInitialise sensor\fusion\c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d\bias_to_void\FusionBiasInitialise
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_4df073a4fd9d: FusionBiasSetOffset sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_9a99f4f73482\bias_offset_to_void\FusionBiasSetOffset
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_ce14ce885f65: FusionBiasSetSettings sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_d36a555c0db1\bias_settings_to_void\FusionBiasSetSettings
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_16047e1df92f: FusionBiasUpdate sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_FusionVector\bias_gyroscope_to_c_FusionVector\FusionBiasUpdate
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_ebd5bab38b33: FusionCompass sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_eb66874b6355\accelerometer_magnetometer_convention_to_float\FusionCompass
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d_0052d0b95d3a: FusionConventionToString sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a\convention_to_c_lmx_control_extra_fusion_readonly_char_4e86193128\FusionConventionToString
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_degrees_to_float: FusionDegreesToRadians sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\degrees_to_float\FusionDegreesToRadians
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_x_to_float: FusionFastInverseSqrt sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\x_to_float\FusionFastInverseSqrt
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c3_1150ff3374c8: FusionMatrixMultiply sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_2859492b0bd8\mv_to_c_FusionVector\FusionMatrixMultiply
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c3_dc944c7a8ccf: FusionMatrixScale sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_a6010cd43db1\ms_to_c_FusionMatrix\FusionMatrixScale
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_a8f39691f6f6: FusionModelInertial sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_aab83fb5115d\uncalibrated_misalignment_sensitivity_offset_to_c_FusionVector\FusionModelInertial
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_76891e398d3a: FusionModelMagnetic sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_74a307b97dbc\uncalibrated_softIronMatrix_hardIronOffset_to_c_FusionVector\FusionModelMagnetic
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_57999972db7d: FusionQuaternionAdd sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\ab_to_c_FusionQuaternion\FusionQuaternionAdd
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_57999972db7d: FusionQuaternionHadamard sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\ab_to_c_FusionQuaternion\FusionQuaternionHadamard
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882_q_to_float: FusionQuaternionNorm sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_float\FusionQuaternionNorm
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882_q_to_float: FusionQuaternionNormSquared sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_float\FusionQuaternionNormSquared
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_4c2c230d6c9c: FusionQuaternionNormalise sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionQuaternion\FusionQuaternionNormalise
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_57999972db7d: FusionQuaternionProduct sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\ab_to_c_FusionQuaternion\FusionQuaternionProduct
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b_9ce2642d8067: FusionQuaternionScale sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_911819c238e6\qs_to_c_FusionQuaternion\FusionQuaternionScale
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882_q_to_float: FusionQuaternionSum sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_float\FusionQuaternionSum
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_a772b4cd8302: FusionQuaternionToEuler sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionEuler\FusionQuaternionToEuler
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_ff323140beb5: FusionQuaternionToMatrix sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionMatrix\FusionQuaternionToMatrix
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b_0dfdf41e885e: FusionQuaternionVectorProduct sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_259e06f8e057\qv_to_c_FusionQuaternion\FusionQuaternionVectorProduct
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_radians_to_float: FusionRadiansToDegrees sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\radians_to_float\FusionRadiansToDegrees
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_ac991cab5fc4: FusionRemap sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c840fcbf6110\sensor_alignment_to_c_FusionVector\FusionRemap
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f_5d26b0e1ff29: FusionRemapAlignmentToString sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98\alignment_to_c_lmx_control_extra_fusion_readonly_char_4e86193128\FusionRemapAlignmentToString
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector: FusionVectorAdd sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector\FusionVectorAdd
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector: FusionVectorCross sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector\FusionVectorCross
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_float: FusionVectorDot sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_float\FusionVectorDot
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_bool: FusionVectorEqual sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_bool\FusionVectorEqual
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector: FusionVectorHadamard sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector\FusionVectorHadamard
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_c_bool: FusionVectorIsZero sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_c_bool\FusionVectorIsZero
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_float: FusionVectorNorm sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_float\FusionVectorNorm
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_float: FusionVectorNormSquared sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_float\FusionVectorNormSquared
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_c_FusionVector: FusionVectorNormalise sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_c_FusionVector\FusionVectorNormalise
+    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_1127c7b09c34: FusionVectorScale sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c9a29bea8d05\vs_to_c_FusionVector\FusionVectorScale
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector: FusionVectorSubtract sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector\FusionVectorSubtract
+    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_float: FusionVectorSum sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_float\FusionVectorSum
+    @sensor\sdl\SDL_mixed_ref_c_SDL_Sensor_ref_float_int_sensor_data_num_values_to_c_bool: GetSensorData sensor\sdl\mixed_ref_c_SDL_Sensor_ref_float_int\sensor_data_num_values_to_c_bool\GetSensorData
+    @sensor\sdl\SDL_c_SDL_SensorID_instance_id_to_ref_c_SDL_Sensor: GetSensorFromID sensor\sdl\c_SDL_SensorID\instance_id_to_ref_c_SDL_Sensor\GetSensorFromID
+    @sensor\sdl\SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_SensorID: GetSensorID sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_SensorID\GetSensorID
+    @sensor\sdl\SDL_ref_c_SDL_Sensor_sensor_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b: GetSensorName sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b\GetSensorName
+    @sensor\sdl\SDL_c_SDL_SensorID_instance_id_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b: GetSensorNameForID sensor\sdl\c_SDL_SensorID\instance_id_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b\GetSensorNameForID
+    @sensor\sdl\SDL_ref_c_SDL_Sensor_sensor_to_int: GetSensorNonPortableType sensor\sdl\ref_c_SDL_Sensor\sensor_to_int\GetSensorNonPortableType
+    @sensor\sdl\SDL_c_SDL_SensorID_instance_id_to_int: GetSensorNonPortableTypeForID sensor\sdl\c_SDL_SensorID\instance_id_to_int\GetSensorNonPortableTypeForID
+    @sensor\sdl\SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_PropertiesID: GetSensorProperties sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_PropertiesID\GetSensorProperties
+    @sensor\sdl\SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_SensorType: GetSensorType sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_SensorType\GetSensorType
+    @sensor\sdl\SDL_c_SDL_SensorID_instance_id_to_c_SDL_SensorType: GetSensorTypeForID sensor\sdl\c_SDL_SensorID\instance_id_to_c_SDL_SensorType\GetSensorTypeForID
+    @sensor\sdl\SDL_ref_int_count_to_ref_c_SDL_SensorID: GetSensors sensor\sdl\ref_int\count_to_ref_c_SDL_SensorID\GetSensors
+    @sensor\sdl\SDL_c_SDL_SensorID_instance_id_to_ref_c_SDL_Sensor: OpenSensor sensor\sdl\c_SDL_SensorID\instance_id_to_ref_c_SDL_Sensor\OpenSensor
     @sensor\sdl\SDL_none_empty_to_void: UpdateSensors sensor\sdl\none\empty_to_void\UpdateSensors

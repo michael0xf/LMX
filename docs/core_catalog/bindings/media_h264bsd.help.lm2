@@ -1,0 +1,86 @@
+C99Help_media_h264bsd:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "media:h264bsd"
+    []char: revision "2026-12-06"
+    []char: adapterFile "video.lm2"
+    []char: nativeFile "native/media_h264bsd.lmx"
+    []char: methodGuide "help/media_h264bsd.md#method-capi_d95083c99fbd0633"
+    Brief:
+        []char: title "H.264 leading-zero codes"
+        []char: summary "Decode H.264 bitstreams and use the scalar code-word utilities in the retained non-NEON profile."
+        []char: operation "The right-aligned eight-bit code word 00000001 has seven leading zeros."
+        []char: nativeSymbol "h264bsdCountLeadingZeros"
+        []char: cDeclaration "u32 h264bsdCountLeadingZeros ( u32 value , u32 length )"
+        []char: nativeResult "u32"
+        []char: resultModel "c.u32"
+        []char: adapterResult "c.u32"
+        []char: version "42bcb5d753ad86d84903354bf3c68423c28adb7b"
+        []char: license "Apache-2.0 AND MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Ведущие нули кодов H.264"
+            []char: summary "Декодирование H.264 и скалярные операции кодовых слов в профиле без NEON."
+            []char: operation "Восьмибитное кодовое слово 00000001, выровненное вправо, содержит семь ведущих нулей."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Select the non-H264DEC_NEON signature with both value and length; the NEON configuration has a different declaration."
+    ---
+    Fixture:
+        []char: entry "capi_d95083c99fbd0633"
+        []char: adapter "video\\h264bsdCountLeadingZeros"
+        []char: call "video\\h264bsdCountLeadingZeros"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "value"
+            []char: meaning "Right-aligned code word."
+            []char: valueNotation "1"
+        argument01:
+            []char: name "length"
+            []char: meaning "Number of meaningful bits."
+            []char: valueNotation "8"
+    ---
+    Examples:
+        usage:
+            c.u32: value
+            c.u32: length
+            return: c.u32
+            run:
+                return: video\h264bsdCountLeadingZeros(value := value; length := length)
+    ---
+    Tests:
+        []char: file "media_h264bsd.help.lm2"
+        []char: entry "C99Help_media_h264bsd\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_media_h264bsd\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "The right-aligned eight-bit code word 00000001 has seven leading zeros."
+        behavior:
+            c.u32: value
+            c.u32: length
+            return: int
+            check:
+                c.u32: input00_00 value
+                c.u32: input00_01 length
+                c.u32: actual00 C99Help_media_h264bsd\Examples\usage\run(value := input00_00; length := input00_01)
+                if: actual00 != (7)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.c"
+            int: line 63
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The code word is right-aligned; the scalar implementation scans from bit length-1 toward the low bit."
+            []char: sha256 "578a80cee954b2ebf03a315034051986455ebe25633671284e1e2a32f0950878"
+        upstream000:
+            []char: url "https://codeload.github.com/oneam/h264bsd/tar.gz/42bcb5d753ad86d84903354bf3c68423c28adb7b"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/oneam/h264bsd"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

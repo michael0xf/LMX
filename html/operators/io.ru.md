@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/io.lm2#L4363) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/io.lm2#L3681) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Связанные группы
 
@@ -38,22 +38,309 @@
 | `value` | Выход для одного числа. Суффикс U/S задаёт знак, число — разрядность, BE/LE — порядок байтов входа. |
 | `queue`, `userdata` | Queue получает результат асинхронной операции вместе с userdata; выходной буфер сохраняют до завершения операции. |
 
-- [`io\ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4530) — Начать асинхронное чтение.
-- [`io\ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4548) — Прочитать данные из источника.
-- [`io\ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4744)
-- [`io\ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4749)
-- [`io\ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4754)
-- [`io\ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4759)
-- [`io\ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4764)
-- [`io\ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4769)
-- [`io\ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4774)
-- [`io\ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4779)
-- [`io\ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4784)
-- [`io\ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4789)
-- [`io\ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4794)
-- [`io\ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4799)
-- [`io\ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4804)
-- [`io\ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4809)
+- [`io\ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3868)
+
+  Start an async read.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\ReadAsyncIO(asyncio := input_asyncio; ptr := input_ptr; offset := input_offset; size := input_size; queue := input_queue; userdata := input_userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_asyncio.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L243) · [SDL_asyncio.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L279)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_11cc620499327d45).
+
+- [`io\ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4125)
+
+  Read from a data source.
+
+  **Результат:** the number of bytes read, or 0 on end of file or other failure;
+  call SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\ReadIO(context := input_context; ptr := input_ptr; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L576) · [SDL_iostream.h:604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L604)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dedba7e0bab4929f).
+
+- [`io\ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4139)
+
+  Use this function to read 16 bits of big-endian data from an SDL_IOStream and return in native format.
+
+  **Результат:** true on successful read or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\ReadS16BE(src := input_src; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L906) · [SDL_iostream.h:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L927)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fd037440135c9859).
+
+- [`io\ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4147)
+
+  Use this function to read 16 bits of little-endian data from an SDL_IOStream and return in native format.
+
+  **Результат:** true on successful read or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\ReadS16LE(src := input_src; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L860) · [SDL_iostream.h:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L881)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d68c60bf8f91db9c).
+
+- [`io\ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4161)
+
+  Use this function to read 32 bits of big-endian data from an SDL_IOStream and return in native format.
+
+  **Результат:** true on successful read or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\ReadS32BE(src := input_src; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L998) · [SDL_iostream.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1019)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c720c815ef896f8).
+
+- [`io\ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4169)
+
+  Use this function to read 32 bits of little-endian data from an SDL_IOStream and return in native format.
+
+  **Результат:** true on successful read or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\ReadS32LE(src := input_src; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:952](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L952) · [SDL_iostream.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L973)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_86b992e9f88aa2de).
+
+- [`io\ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4183)
+
+  Use this function to read 64 bits of big-endian data from an SDL_IOStream and return in native format.
+
+  **Результат:** true on successful read or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\ReadS64BE(src := input_src; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1090) · [SDL_iostream.h:1111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1111)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c1f3ddc584bb9621).
+
+- [`io\ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4191)
+
+  Use this function to read 64 bits of little-endian data from an SDL_IOStream and return in native format.
+
+  **Результат:** true on successful read or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\ReadS64LE(src := input_src; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1044) · [SDL_iostream.h:1065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1065)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_649f94bfa68e4eac).
+
+- [`io\ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4205)
+
+  Use this function to read a signed byte from an SDL_IOStream.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\ReadS8(src := input_src; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L818) · [SDL_iostream.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L835)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_88633d986700ea3c).
+
+- [`io\ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4219)
+
+  Use this function to read 16 bits of big-endian data from an SDL_IOStream and return in native format.
+
+  **Результат:** true on successful read or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\ReadU16BE(src := input_src; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L883) · [SDL_iostream.h:904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L904)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94624282ec7bc239).
+
+- [`io\ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4227)
+
+  Use this function to read 16 bits of little-endian data from an SDL_IOStream and return in native format.
+
+  **Результат:** true on successful read or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\ReadU16LE(src := input_src; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L837) · [SDL_iostream.h:858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L858)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4bbed713f68a7d61).
+
+- [`io\ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4241)
+
+  Use this function to read 32 bits of big-endian data from an SDL_IOStream and return in native format.
+
+  **Результат:** true on successful read or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\ReadU32BE(src := input_src; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L975) · [SDL_iostream.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L996)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8c0d467cfcd67a76).
+
+- [`io\ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4249)
+
+  Use this function to read 32 bits of little-endian data from an SDL_IOStream and return in native format.
+
+  **Результат:** true on successful read or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\ReadU32LE(src := input_src; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L929) · [SDL_iostream.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L950)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_37193cbd9f7fc12c).
+
+- [`io\ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4263)
+
+  Use this function to read 64 bits of big-endian data from an SDL_IOStream and return in native format.
+
+  **Результат:** true on successful read or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\ReadU64BE(src := input_src; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1067) · [SDL_iostream.h:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1088)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_43b21d739d06e989).
+
+- [`io\ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4271)
+
+  Use this function to read 64 bits of little-endian data from an SDL_IOStream and return in native format.
+
+  **Результат:** true on successful read or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\ReadU64LE(src := input_src; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1021) · [SDL_iostream.h:1042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1042)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2caa22f9a1394211).
+
+- [`io\ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4285)
+
+  Use this function to read a byte from an SDL_IOStream.
+
+  **Результат:** true on success or false on failure or EOF; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\ReadU8(src := input_src; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.c:1539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/io/SDL_iostream.c#L1539) · [SDL_iostream.h:799](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L799)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6ecd003aa03a96df).
 
 <a id="purpose-writing"></a>
 ## Запись
@@ -67,23 +354,328 @@
 | `value` | Записываемое число передаётся значением; U/S, разрядность и BE/LE в имени выбирают его двоичное представление. |
 | `queue`, `userdata` | Queue получает результат и userdata. Буфер ptr сохраняют до завершения асинхронной записи. |
 
-- [`io\FlushIO`](../../docs/core_catalog/bindings/io.lm2#L4637)
-- [`io\WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4535) — Начать асинхронную запись.
-- [`io\WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4553) — Записать данные в поток `SDL_IOStream`.
-- [`io\WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4384)
-- [`io\WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4389)
-- [`io\WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4394)
-- [`io\WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4399)
-- [`io\WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4404)
-- [`io\WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4409)
-- [`io\WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4414)
-- [`io\WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4419)
-- [`io\WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4424)
-- [`io\WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4429)
-- [`io\WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4434)
-- [`io\WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4439)
-- [`io\WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4444)
-- [`io\WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4449)
+- [`io\FlushIO`](../../docs/core_catalog/bindings/io.lm2#L4411)
+
+  Flush any buffered data in the stream.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\FlushIO(context := input_context)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L683) · [SDL_iostream.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L701)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ab739bef53a8ca6).
+
+- [`io\WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3880)
+
+  Start an async write.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\WriteAsyncIO(asyncio := input_asyncio; ptr := input_ptr; offset := input_offset; size := input_size; queue := input_queue; userdata := input_userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_asyncio.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L281) · [SDL_asyncio.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L316)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_52b4af241f4bee64).
+
+- [`io\WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4090)
+
+  Write to an SDL_IOStream data stream.
+
+  **Результат:** the number of bytes written, which will be less than `size` on
+  failure; call SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\WriteIO(context := input_context; ptr := input_ptr; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L606) · [SDL_iostream.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L640)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a7a2c024a8dd7a77).
+
+- [`io\WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L3894)
+
+  Use this function to write 16 bits in native format to an SDL_IOStream as big-endian data.
+
+  **Результат:** true on successful write or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\WriteS16BE(dst := input_dst; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1205) · [SDL_iostream.h:1221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1221)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8518e7b86c48efd8).
+
+- [`io\WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L3902)
+
+  Use this function to write 16 bits in native format to an SDL_IOStream as little-endian data.
+
+  **Результат:** true on successful write or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\WriteS16LE(dst := input_dst; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1168) · [SDL_iostream.h:1185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1185)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87fa3289010eeea2).
+
+- [`io\WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L3916)
+
+  Use this function to write 32 bits in native format to an SDL_IOStream as big-endian data.
+
+  **Результат:** true on successful write or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\WriteS32BE(dst := input_dst; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1279) · [SDL_iostream.h:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1295)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_46c12011a1ad195d).
+
+- [`io\WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L3924)
+
+  Use this function to write 32 bits in native format to an SDL_IOStream as little-endian data.
+
+  **Результат:** true on successful write or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\WriteS32LE(dst := input_dst; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1242) · [SDL_iostream.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1259)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b53546b00ac1af6).
+
+- [`io\WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L3938)
+
+  Use this function to write 64 bits in native format to an SDL_IOStream as big-endian data.
+
+  **Результат:** true on successful write or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\WriteS64BE(dst := input_dst; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1353) · [SDL_iostream.h:1369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1369)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7afe0cb5cb3b31f8).
+
+- [`io\WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L3946)
+
+  Use this function to write 64 bits in native format to an SDL_IOStream as little-endian data.
+
+  **Результат:** true on successful write or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\WriteS64LE(dst := input_dst; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1316) · [SDL_iostream.h:1333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_80c80556ccff45f8).
+
+- [`io\WriteS8`](../../docs/core_catalog/bindings/io.lm2#L3977)
+
+  Use this function to write a signed byte to an SDL_IOStream.
+
+  **Результат:** true on successful write or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\WriteS8(dst := input_dst; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1135) · [SDL_iostream.h:1147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1147)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c919777218a34b19).
+
+- [`io\WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L3991)
+
+  Use this function to write 16 bits in native format to an SDL_IOStream as big-endian data.
+
+  **Результат:** true on successful write or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\WriteU16BE(dst := input_dst; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1187) · [SDL_iostream.h:1203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1203)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_454dd80b3b660f6c).
+
+- [`io\WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L3999)
+
+  Use this function to write 16 bits in native format to an SDL_IOStream as little-endian data.
+
+  **Результат:** true on successful write or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\WriteU16LE(dst := input_dst; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1149) · [SDL_iostream.h:1166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1166)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3099b9412f0c01f5).
+
+- [`io\WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4013)
+
+  Use this function to write 32 bits in native format to an SDL_IOStream as big-endian data.
+
+  **Результат:** true on successful write or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\WriteU32BE(dst := input_dst; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1261) · [SDL_iostream.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1277)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f65ea4d2c6d3d241).
+
+- [`io\WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4021)
+
+  Use this function to write 32 bits in native format to an SDL_IOStream as little-endian data.
+
+  **Результат:** true on successful write or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\WriteU32LE(dst := input_dst; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1223) · [SDL_iostream.h:1240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1240)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57eb469431f940ad).
+
+- [`io\WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4035)
+
+  Use this function to write 64 bits in native format to an SDL_IOStream as big-endian data.
+
+  **Результат:** true on successful write or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\WriteU64BE(dst := input_dst; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1335) · [SDL_iostream.h:1351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1351)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e6010b3f05944bf7).
+
+- [`io\WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4043)
+
+  Use this function to write 64 bits in native format to an SDL_IOStream as little-endian data.
+
+  **Результат:** true on successful write or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\WriteU64LE(dst := input_dst; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1297) · [SDL_iostream.h:1314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1314)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90d504700062861e).
+
+- [`io\WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4057)
+
+  Use this function to write a byte to an SDL_IOStream.
+
+  **Результат:** true on successful write or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\WriteU8(dst := input_dst; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:1121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1121) · [SDL_iostream.h:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1133)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76f33f7d79d038c0).
 
 <a id="purpose-devices"></a>
 ## Открытие, устройства и параметры
@@ -97,13 +689,140 @@
 | `offset`, `whence` | SeekIO перемещает позицию на offset байтов относительно начала, текущей позиции или конца, выбранных whence. |
 | `flush`, `queue` | CloseAsyncIO отправляет результат закрытия в queue; flush включает сброс данных на постоянное хранение перед закрытием. |
 
-- [`io\CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4372) — Закрыть объект асинхронного ввода-вывода и освободить его ресурсы.
-- [`io\CloseIO`](../../docs/core_catalog/bindings/io.lm2#L4632) — Закрыть и освободить структуру `SDL_IOStream`.
-- [`io\GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4622) — Получить размер потока данных `SDL_AsyncIO`.
-- [`io\GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L4647)
-- [`io\OpenIO`](../../docs/core_catalog/bindings/io.lm2#L4707) — Создать пользовательский `SDL_IOStream`.
-- [`io\SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4462)
-- [`io\TellIO`](../../docs/core_catalog/bindings/io.lm2#L4657)
+- [`io\CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3846)
+
+  Close and free any allocated resources for an async I/O object.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\CloseAsyncIO(asyncio := input_asyncio; flush := input_flush; queue := input_queue; userdata := input_userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_asyncio.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L318) · [SDL_asyncio.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L365)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad3e9ba91043c221).
+
+- [`io\CloseIO`](../../docs/core_catalog/bindings/io.lm2#L4404)
+
+  Close and free an allocated SDL_IOStream structure.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\CloseIO(context := input_context)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L448) · [SDL_iostream.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L478)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2891f35ac4ebef56).
+
+- [`io\GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4335)
+
+  Use this function to get the size of the data stream in an SDL_AsyncIO.
+
+  **Результат:** the size of the data stream in the SDL_IOStream on success or a
+  negative error code on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\GetAsyncIOSize(asyncio := input_asyncio)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_asyncio.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L226) · [SDL_asyncio.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L241)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_36eb2ae2a864f6af).
+
+- [`io\GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L4386)
+
+  Use this function to get the size of the data stream in an SDL_IOStream.
+
+  **Результат:** the size of the data stream in the SDL_IOStream on success or a
+  negative error code on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\GetIOSize(context := input_context)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L513) · [SDL_iostream.h:525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L525)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f9582f3383d9db7d).
+
+- [`io\OpenIO`](../../docs/core_catalog/bindings/io.lm2#L3724)
+
+  Create a custom SDL_IOStream.
+
+  **Результат:** a pointer to the allocated memory on success or NULL on failure;
+  call SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\OpenIO(iface := input_iface; userdata := input_userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L419) · [SDL_iostream.h:446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L446)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d90f2b80ca07355).
+
+- [`io\SeekIO`](../../docs/core_catalog/bindings/io.lm2#L3963)
+
+  Seek within an SDL_IOStream data stream.
+
+  **Результат:** the final offset in the data stream after the seek or -1 on
+  failure; call SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\SeekIO(context := input_context; offset := input_offset; whence := input_whence)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L527) · [SDL_iostream.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L554)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fee001105d4a0842).
+
+- [`io\TellIO`](../../docs/core_catalog/bindings/io.lm2#L4393)
+
+  Determine the current read/write offset in an SDL_IOStream data stream.
+
+  **Результат:** the current offset in the stream, or -1 if the information can not
+  be determined.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\TellIO(context := input_context)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L556) · [SDL_iostream.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L574)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a2ff8a689e6ec3a1).
 
 <a id="purpose-async"></a>
 ## Асинхронные операции и результаты
@@ -123,20 +842,261 @@
 | `datasize`, `data` | В SaveFile data и datasize задают входные байты и их число. В LoadFile datasize — выходной указатель, получающий длину нового буфера. |
 | `queue`, `userdata`, `outcome`, `timeoutMS` | Очередь получает асинхронные операции; outcome принимает результат ожидания, включая userdata. TimeoutMS задаёт миллисекунды; -1 — ожидание без предела. SignalAsyncIOQueue прерывает ожидание. |
 
-- [`io\AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4679) — Создать `SDL_AsyncIO` для чтения и/или записи именованного файла.
-- [`io\IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4591) — Подготовить буфер памяти только для чтения к использованию через `SDL_IOStream`.
-- [`io\IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4611) — Создать `SDL_IOStream` на динамически выделенной памяти.
-- [`io\IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4684) — Создать `SDL_IOStream` для чтения и/или записи именованного файла.
-- [`io\IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4596) — Подготовить буфер памяти для чтения и записи к использованию через `SDL_IOStream`.
-- [`io\IOprintf`](../../docs/core_catalog/bindings/io.lm2#L4488)
-- [`io\IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4514)
-- [`io\LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4668) — Загрузить все данные файла по пути.
-- [`io\LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4696) — Асинхронно загрузить все данные файла по пути.
-- [`io\LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4475)
-- [`io\SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4565) — Сохранить все данные в файл по заданному пути.
-- [`io\SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4579)
-- [`io\SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4722) — Разбудить потоки, ожидающие в `SDL_WaitAsyncIOResult()`.
-- [`io\WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4501)
+- [`io\AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L3694)
+
+  Use this function to create a new SDL_AsyncIO object for reading from and/or writing to a named file.
+
+  **Результат:** a pointer to the SDL_AsyncIO structure that is created or NULL on
+  failure; call SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\AsyncIOFromFile(file := input_file; mode := input_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_asyncio.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L185) · [SDL_asyncio.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L224)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57c4c4a7748c39e1).
+
+- [`io\IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L3784)
+
+  Use this function to prepare a read-only memory buffer for use with SDL_IOStream.
+
+  **Результат:** a pointer to a new SDL_IOStream structure or NULL on failure; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\IOFromConstMem(mem := input_mem; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L336) · [SDL_iostream.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L381)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_17c9c5cb28f93785).
+
+- [`io\IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4322)
+
+  Use this function to create an SDL_IOStream that is backed by dynamically allocated memory.
+
+  **Результат:** a pointer to a new SDL_IOStream structure or NULL on failure; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\IOFromDynamicMem()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_iostream.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L383) · [SDL_iostream.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L411)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9318dfcf68c9ca56).
+
+- [`io\IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L3708)
+
+  Use this function to create a new SDL_IOStream structure for reading from and/or writing to a named file.
+
+  **Результат:** a pointer to the SDL_IOStream structure that is created or NULL on
+  failure; call SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\IOFromFile(file := input_file; mode := input_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L192) · [SDL_iostream.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L278)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32e1add7349b3f3d).
+
+- [`io\IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L3798)
+
+  Use this function to prepare a read-write memory buffer for use with SDL_IOStream.
+
+  **Результат:** a pointer to a new SDL_IOStream structure or NULL on failure; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\IOFromMem(mem := input_mem; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L285) · [SDL_iostream.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L330)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42dcd98a93f814d5).
+
+- [`io\IOprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5abb5d2c85545e9f)
+
+  Print to an SDL_IOStream data stream.
+
+  **Результат:** the number of bytes written or 0 on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [SDL_iostream.h:642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L642) · [SDL_iostream.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L661)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5abb5d2c85545e9f).
+
+- [`io\IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4073)
+
+  Print to an SDL_IOStream data stream.
+
+  **Результат:** the number of bytes written or 0 on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\IOvprintf(context := input_context; fmt := input_fmt; ap := input_ap)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L663) · [SDL_iostream.h:681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L681)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e52326aac0c4136).
+
+- [`io\LoadFile`](../../docs/core_catalog/bindings/io.lm2#L3770)
+
+  Load all the data from a file path.
+
+  **Результат:** the data or NULL on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\LoadFile(file := input_file; datasize := input_datasize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L729) · [SDL_iostream.h:750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L750)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d06c86e278006736).
+
+- [`io\LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L3756)
+
+  Load all the data from a file path, asynchronously.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\LoadFileAsync(file := input_file; queue := input_queue; userdata := input_userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_asyncio.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L510) · [SDL_asyncio.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L542)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_427e13d6d7ec9b70).
+
+- [`io\LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4301)
+
+  Load all the data from an SDL data stream.
+
+  **Результат:** the data or NULL on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\LoadFile_IO(src := input_src; datasize := input_datasize; closeio := input_closeio)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.c:1248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/io/SDL_iostream.c#L1248) · [SDL_iostream.h:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L703)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9f5f4773057cae72).
+
+- [`io\SaveFile`](../../docs/core_catalog/bindings/io.lm2#L3740)
+
+  Save all the data into a file path.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\SaveFile(file := input_file; data := input_data; datasize := input_datasize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L773) · [SDL_iostream.h:790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L790)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e68a64e18b96cb39).
+
+- [`io\SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4108)
+
+  Save all the data into an SDL data stream.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\SaveFile_IO(src := input_src; data := input_data; datasize := input_datasize; closeio := input_closeio)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L752) · [SDL_iostream.h:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L771)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f3bde34c37628f5b).
+
+- [`io\SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4351)
+
+  Wake up any threads that are blocking in SDL_WaitAsyncIOResult().
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\SignalAsyncIOQueue(queue := input_queue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_asyncio.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L486) · [SDL_asyncio.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L508)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_340ba8b975637818).
+
+- [`io\WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L3828)
+
+  Block until an async I/O task queue has a completed task.
+
+  **Результат:** true if task has completed, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\WaitAsyncIOResult(queue := input_queue; outcome := input_outcome; timeoutMS := input_timeoutMS)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_asyncio.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L442) · [SDL_asyncio.h:484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L484)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cdfb6343e805a832).
 
 ### Подготовка и сброс состояния
 
@@ -144,7 +1104,24 @@
 
 Без аргументов. Создаёт очередь AsyncIO для отправки операций и получения их результатов.
 
-- [`io\CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4606) — Создать очередь задач для отслеживания нескольких операций ввода-вывода.
+- [`io\CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4312)
+
+  Create a task queue for tracking multiple I/O operations.
+
+  **Результат:** a new task queue object or NULL if there was an error; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\CreateAsyncIOQueue()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_asyncio.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L367) · [SDL_asyncio.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L384)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbc4643890281145).
 
 ### Завершение и освобождение
 
@@ -152,7 +1129,21 @@
 
 Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyncIOQueue освобождает её.
 
-- [`io\DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4717) — Удалить ранее созданную очередь асинхронных задач ввода-вывода.
+- [`io\DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4345)
+
+  Destroy a previously-created async I/O task queue.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\DestroyAsyncIOQueue(queue := input_queue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_asyncio.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L386) · [SDL_asyncio.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L414)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_48f81222c30eb0b6).
 
 ### Чтение состояния и параметров
 
@@ -163,9 +1154,60 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 | `context` | IOStream, у которого запрашиваются свойства или состояние последней операции. |
 | `queue`, `outcome` | GetAsyncIOResult без ожидания извлекает готовый результат из queue и записывает его в outcome; результат bool сообщает, получен ли он. |
 
-- [`io\GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4733)
-- [`io\GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L4642)
-- [`io\GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L4652)
+- [`io\GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L3812)
+
+  Query an async I/O task queue for completed tasks.
+
+  **Результат:** true if a task has completed, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\GetAsyncIOResult(queue := input_queue; outcome := input_outcome)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_asyncio.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L416) · [SDL_asyncio.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L440)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_518a57dd33e01ea1).
+
+- [`io\GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L4374)
+
+  Get the properties associated with an SDL_IOStream.
+
+  **Результат:** a valid property ID on success or 0 on failure; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\GetIOProperties(context := input_context)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L480) · [SDL_iostream.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L491)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1bc748c494dd7282).
+
+- [`io\GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L4363)
+
+  Query the stream status of an SDL_IOStream.
+
+  **Результат:** an SDL_IOStatus enum with the current state.
+
+  **Форма вызова:**
+
+  ```lm2
+  io\sdl\GetIOStatus(context := input_context)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_iostream.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L493) · [SDL_iostream.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L511)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da3536255ef7cc1f).
 
 <a id="base-output"></a>
 ## Вывод и диагностика

@@ -12,9 +12,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2027) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L9314) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
-| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L23176) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L1744) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L8992) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L23393) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
 
 <a id="purpose-key-exchange"></a>
 ## Согласование ключей
@@ -31,43 +31,527 @@
 
 Буферы key/nonce/`mac` имеют размеры своего семейства. Низкоуровневая padded-форма box/open использует нулевой префикс по ZEROBYTES/BOXZEROBYTES; easy и detached получают сообщение без этого префикса.
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L4332)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5109)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2239)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2469)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L3316)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3157)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4449)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5111)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L5113)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L5115)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2260)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2499)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L3341)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3241)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5117)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_seal`](../../docs/core_catalog/bindings/crypto.lm2#L3023)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L3290)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5119)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5121)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4496)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5123)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L3321)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3162)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L4337)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5125)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L5127)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4454)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5129)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L5131)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L5133)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L3346)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3246)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5135)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5137)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4501)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5139)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L5141)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3196)
+
+  -- Precomputation interface --
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenm(k := input_k; pk := input_pk; sk := input_sk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L94) · [crypto_box_curve25519xchacha20poly1305.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L97)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_41dcaa3eab80c653).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6457)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenmbytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L30)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2c67e4ab2f235cfc).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3418)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached(c := input_c; mac := input_mac; m := input_m; mlen := input_mlen; n := input_n; pk := input_pk; sk := input_sk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L75)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d45aa3c512685a1d).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4125)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached_afternm(c := input_c; mac := input_mac; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L119)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3d799db22ce972c0).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L3005)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy(c := input_c; m := input_m; mlen := input_mlen; n := input_n; pk := input_pk; sk := input_sk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L57)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_be437771e8fa0d5b).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2626)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy_afternm(c := input_c; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L103)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_63030973f7b3de83).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1825)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_keypair(pk := input_pk; sk := input_sk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L52)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e226c1c08335c0cc).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6462)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_macbytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L38)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8a7ec65a5ae04e80).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6467)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_messagebytes_max()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L43)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8ca7ac853c782db8).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6472)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_noncebytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L34)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_aba21e1f9fc78f1e).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4377)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached(m := input_m; c := input_c; mac := input_mac; clen := input_clen; n := input_n; pk := input_pk; sk := input_sk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L85)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1e706948ccd5dcc2).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3144)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached_afternm(m := input_m; c := input_c; mac := input_mac; clen := input_clen; n := input_n; k := input_k)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L128)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2ff4f378d382be1a).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L3044)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy(m := input_m; c := input_c; clen := input_clen; n := input_n; pk := input_pk; sk := input_sk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L66)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2c86433b427f9950).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2769)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy_afternm(m := input_m; c := input_c; clen := input_clen; n := input_n; k := input_k)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L111)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_03dd7d2e601bd5bb).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6477)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_publickeybytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L22)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_33736fcbab0ae76f).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_seal`](../../docs/core_catalog/bindings/crypto.lm2#L3643)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal(c := input_c; m := input_m; mlen := input_mlen; pk := input_pk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L146)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_659a4df01dede12b).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L2849)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal_open(m := input_m; c := input_c; clen := input_clen; pk := input_pk; sk := input_sk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L153)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a43699e8e2c3c758).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6482)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_sealbytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L143)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d43b81ae49224387).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6487)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_secretkeybytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L26)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7a05c2d4f2428c4d).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4415)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seed_keypair(pk := input_pk; sk := input_sk; seed := input_seed)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L46)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f0918f49e4a3f42c).
+
+- [`crypto\crypto_box_curve25519xchacha20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6492)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seedbytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_box_curve25519xchacha20poly1305.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L18)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b9bdc843978416e5).
+
+- [`crypto\crypto_box_curve25519xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L3015)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305(c := input_c; m := input_m; mlen := input_mlen; n := input_n; pk := input_pk; sk := input_sk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xsalsa20poly1305.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L75)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_80fa07e9c5887cac).
+
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2635)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_afternm(c := input_c; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xsalsa20poly1305.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L93)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2d54e27c6bb58565).
+
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3203)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenm(k := input_k; pk := input_pk; sk := input_sk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xsalsa20poly1305.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L57)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3366708b2ccf973a).
+
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6497)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenmbytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_box_curve25519xsalsa20poly1305.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L29)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_40484ea358fb6f45).
+
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6503)
+
+  -- NaCl compatibility interface ; Requires padding --
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_box_curve25519xsalsa20poly1305.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L62) · [crypto_box_curve25519xsalsa20poly1305.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L66)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d6adce4a84795977).
+
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1831)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_keypair(pk := input_pk; sk := input_sk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xsalsa20poly1305.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L52)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b97195cdce7d0e58).
+
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6508)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_macbytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_box_curve25519xsalsa20poly1305.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L37)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_28b74d98f44e99ff).
+
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6513)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_messagebytes_max()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_box_curve25519xsalsa20poly1305.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L43)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_90af8c1dcbe8bebd).
+
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6518)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_noncebytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_box_curve25519xsalsa20poly1305.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L33)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0118b0c7ceb0d399).
+
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L3054)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open(m := input_m; c := input_c; clen := input_clen; n := input_n; pk := input_pk; sk := input_sk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xsalsa20poly1305.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L84)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f5b760a9e7fbb651).
+
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2778)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open_afternm(m := input_m; c := input_c; clen := input_clen; n := input_n; k := input_k)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xsalsa20poly1305.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L101)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e63569c31022dede).
+
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6523)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_publickeybytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_box_curve25519xsalsa20poly1305.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L21)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a24c0e4da2500fc0).
+
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6528)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_secretkeybytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_box_curve25519xsalsa20poly1305.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L25)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ba4499e170d8b35a).
+
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4422)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seed_keypair(pk := input_pk; sk := input_sk; seed := input_seed)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_box_curve25519xsalsa20poly1305.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L46)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c231c86d93785601).
+
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6533)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seedbytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_box_curve25519xsalsa20poly1305.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L17)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_488be996e0cb2de9).
+
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6538)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_zerobytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_box_curve25519xsalsa20poly1305.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L72)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9da792742a5c7c2c).
 
 ### Ключи направлений сеанса
 
@@ -79,15 +563,131 @@
 | `client_pk`, `client_sk`, `server_pk`, `server_sk` | Client/server session keys получает свою пару и открытый ключ другой стороны. |
 | `rx`, `tx` | Выходные ключи приёма и передачи: client `rx` соответствует server `tx`, client `tx` — server `rx`. Размеры ключей возвращают size-функции семейства. |
 
-- [`crypto\crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L4222)
-- [`crypto\crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4171)
-- [`crypto\crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L3793)
-- [`crypto\crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5355)
-- [`crypto\crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5357)
-- [`crypto\crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4193)
-- [`crypto\crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5359)
-- [`crypto\crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L4236)
-- [`crypto\crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L5361)
+- [`crypto\crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L5053)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_kx_client_session_keys(rx := input_rx; tx := input_tx; client_pk := input_client_pk; client_sk := input_client_sk; server_pk := input_server_pk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_kx.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L47)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_71772a08077e8b9b).
+
+- [`crypto\crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5021)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_kx_keypair(pk := input_pk; sk := input_sk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_kx.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L42)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7d50767ae7769312).
+
+- [`crypto\crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6090)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_kx_primitive()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_kx.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L33)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_151cc178675cf2b8).
+
+- [`crypto\crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7075)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_kx_publickeybytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_kx.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L17)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8748a7d48209f00e).
+
+- [`crypto\crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7080)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_kx_secretkeybytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_kx.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L21)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0b776d79e737ce07).
+
+- [`crypto\crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5035)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_kx_seed_keypair(pk := input_pk; sk := input_sk; seed := input_seed)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_kx.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L36)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ea00f13feea4d622).
+
+- [`crypto\crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7085)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_kx_seedbytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_kx.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L25)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2e9791bb3578b8af).
+
+- [`crypto\crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L5070)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_kx_server_session_keys(rx := input_rx; tx := input_tx; server_pk := input_server_pk; server_sk := input_server_sk; client_pk := input_client_pk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_kx.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L55)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_cfdebc6301b469e8).
+
+- [`crypto\crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7090)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_kx_sessionkeybytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_kx.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L29)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_36e6b0a8f6c1d4d3).
 
 ### Получение общего секрета
 
@@ -104,52 +704,920 @@
 | `alg`, `key`, `peer_key`, `peer_key_length`, `output_length` | В PSA `alg` выбирает алгоритм, `peer_key` содержит открытый ключ другой стороны длиной `peer_key_length` байт, `output_length` получает размер секрета. В ECDH `key` — импортируемая пара ключей Mbed TLS. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\crypto_scalarmult`](../../docs/core_catalog/bindings/crypto.lm2#L4589)
-- [`crypto\crypto_scalarmult_base`](../../docs/core_catalog/bindings/crypto.lm2#L4557)
-- [`crypto\crypto_scalarmult_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L5499)
-- [`crypto\crypto_scalarmult_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L4594)
-- [`crypto\crypto_scalarmult_curve25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L4562)
-- [`crypto\crypto_scalarmult_curve25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L5501)
-- [`crypto\crypto_scalarmult_curve25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5503)
-- [`crypto\crypto_scalarmult_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L3828)
-- [`crypto\crypto_scalarmult_ristretto255`](../../docs/core_catalog/bindings/crypto.lm2#L4609)
-- [`crypto\crypto_scalarmult_ristretto255_base`](../../docs/core_catalog/bindings/crypto.lm2#L4577)
-- [`crypto\crypto_scalarmult_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L5509)
-- [`crypto\crypto_scalarmult_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5511)
-- [`crypto\crypto_scalarmult_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L5513)
-- [`crypto\crypto_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L23745)
-- [`crypto\crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L23693)
-- [`crypto\crypto_x25519_dirty_small`](../../docs/core_catalog/bindings/crypto.lm2#L23698)
-- [`crypto\crypto_x25519_inverse`](../../docs/core_catalog/bindings/crypto.lm2#L23625)
-- [`crypto\crypto_x25519_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L23720)
-- [`crypto\mbedtls_dhm_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L12212)
-- [`crypto\mbedtls_dhm_free`](../../docs/core_catalog/bindings/crypto.lm2#L14996) — Освободить и очистить компоненты контекста DHM.
-- [`crypto\mbedtls_dhm_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L15001) — Получить размер простого модуля в битах.
-- [`crypto\mbedtls_dhm_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L15006) — Получить размер простого модуля в байтах.
-- [`crypto\mbedtls_dhm_get_value`](../../docs/core_catalog/bindings/crypto.lm2#L10728) — Скопировать параметр ключа DHM.
-- [`crypto\mbedtls_dhm_init`](../../docs/core_catalog/bindings/crypto.lm2#L15011) — Инициализировать контекст DHM.
-- [`crypto\mbedtls_dhm_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L9832) — Создать пару ключей DHM и экспортировать открытую часть с параметрами DHM в формате сообщения TLS `ServerKeyExchange`.
-- [`crypto\mbedtls_dhm_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L9881)
-- [`crypto\mbedtls_dhm_parse_dhm`](../../docs/core_catalog/bindings/crypto.lm2#L11856) — Разобрать параметры DHM в формате PEM или DER.
-- [`crypto\mbedtls_dhm_parse_dhmfile`](../../docs/core_catalog/bindings/crypto.lm2#L15612) — Загрузить и разобрать параметры DHM из файла.
-- [`crypto\mbedtls_dhm_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15533) — Разобрать параметры DHM в сообщении TLS `ServerKeyExchange`: модуль, генератор и открытый ключ.
-- [`crypto\mbedtls_dhm_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L11712)
-- [`crypto\mbedtls_dhm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L16608) — Выполнить самопроверку DHM.
-- [`crypto\mbedtls_dhm_set_group`](../../docs/core_catalog/bindings/crypto.lm2#L15386) — Задать простой модуль и генератор.
-- [`crypto\mbedtls_ecdh_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L11421)
-- [`crypto\mbedtls_ecdh_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L14441) — Проверить пригодность группы для ECDH.
-- [`crypto\mbedtls_ecdh_compute_shared`](../../docs/core_catalog/bindings/crypto.lm2#L11369) — Вычислить общий секрет.
-- [`crypto\mbedtls_ecdh_enable_restart`](../../docs/core_catalog/bindings/crypto.lm2#L15016) — Включить для контекста возможность приостановить и возобновить вычисления EC; по умолчанию она выключена.
-- [`crypto\mbedtls_ecdh_free`](../../docs/core_catalog/bindings/crypto.lm2#L15021) — Освободить контекст.
-- [`crypto\mbedtls_ecdh_gen_public`](../../docs/core_catalog/bindings/crypto.lm2#L11285)
-- [`crypto\mbedtls_ecdh_get_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L15026) — Получить группу ECP для заданного контекста.
-- [`crypto\mbedtls_ecdh_get_params`](../../docs/core_catalog/bindings/crypto.lm2#L10921) — Подготовить контекст ECDH на основе ключа EC.
-- [`crypto\mbedtls_ecdh_init`](../../docs/core_catalog/bindings/crypto.lm2#L15031) — Инициализировать контекст ECDH.
-- [`crypto\mbedtls_ecdh_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L11426) — Создать пару ключей EC и экспортировать её в формате сообщения TLS `ServerKeyExchange`.
-- [`crypto\mbedtls_ecdh_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L11431) — Создать открытый ключ и экспортировать его как содержимое TLS `ClientKeyExchange`.
-- [`crypto\mbedtls_ecdh_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15398) — Разобрать параметры ECDHE в сообщении TLS `ServerKeyExchange`.
-- [`crypto\mbedtls_ecdh_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L11639) — Разобрать и обработать содержимое ECDHE сообщения TLS `ClientKeyExchange`.
-- [`crypto\mbedtls_ecdh_setup`](../../docs/core_catalog/bindings/crypto.lm2#L10444) — Подготовить контекст ECDH по заданным сведениям.
-- [`crypto\psa_raw_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L13978)
+- [`crypto\crypto_scalarmult`](../../docs/core_catalog/bindings/crypto.lm2#L3217)
+
+  NOTE: Do not use the result of this function directly for key exchange.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_scalarmult(q := input_q; n := input_n; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_scalarmult.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult.h#L29) · [crypto_scalarmult.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult.h#L38)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5c4ccb01e98572c3).
+
+- [`crypto\crypto_scalarmult_base`](../../docs/core_catalog/bindings/crypto.lm2#L3557)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_scalarmult_base(q := input_q; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_scalarmult.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult.h#L26)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4dbe1b778c7fc29e).
+
+- [`crypto\crypto_scalarmult_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7435)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_scalarmult_bytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_scalarmult.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult.h#L15)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9e9209d0ac8436cc).
+
+- [`crypto\crypto_scalarmult_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3225)
+
+  NOTE: Do not use the result of this function directly for key exchange.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_scalarmult_curve25519(q := input_q; n := input_n; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_scalarmult_curve25519.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_curve25519.h#L20) · [crypto_scalarmult_curve25519.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_curve25519.h#L29)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_81ff33abd79bf195).
+
+- [`crypto\crypto_scalarmult_curve25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3563)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_scalarmult_curve25519_base(q := input_q; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_scalarmult_curve25519.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_curve25519.h#L34)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_906ae1f67710f387).
+
+- [`crypto\crypto_scalarmult_curve25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7440)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_scalarmult_curve25519_bytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_scalarmult_curve25519.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_curve25519.h#L14)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_03d04b6964d23d99).
+
+- [`crypto\crypto_scalarmult_curve25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7445)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_scalarmult_curve25519_scalarbytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_scalarmult_curve25519.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_curve25519.h#L18)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d4107c57c416e135).
+
+- [`crypto\crypto_scalarmult_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6125)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_scalarmult_primitive()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_scalarmult.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult.h#L23)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_260a04dcca335ace).
+
+- [`crypto\crypto_scalarmult_ristretto255`](../../docs/core_catalog/bindings/crypto.lm2#L3248)
+
+  NOTE: Do not use the result of this function directly for key exchange.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_scalarmult_ristretto255(q := input_q; n := input_n; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_scalarmult_ristretto255.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ristretto255.h#L21) · [crypto_scalarmult_ristretto255.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ristretto255.h#L30)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_eb11abe146ab3a3b).
+
+- [`crypto\crypto_scalarmult_ristretto255_base`](../../docs/core_catalog/bindings/crypto.lm2#L3581)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_scalarmult_ristretto255_base(q := input_q; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_scalarmult_ristretto255.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ristretto255.h#L35)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6b794fc5e2f7d5ea).
+
+- [`crypto\crypto_scalarmult_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7460)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_scalarmult_ristretto255_bytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_scalarmult_ristretto255.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ristretto255.h#L15)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_33e7500d6061f8f0).
+
+- [`crypto\crypto_scalarmult_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7465)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_scalarmult_ristretto255_scalarbytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_scalarmult_ristretto255.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ristretto255.h#L19)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d7da76e9c4f5ec47).
+
+- [`crypto\crypto_scalarmult_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7470)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_scalarmult_scalarbytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_scalarmult.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult.h#L19)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1ca5b40ff9e44101).
+
+- [`crypto\crypto_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L23643)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\monocypher\crypto_x25519(raw_shared_secret := input_raw_shared_secret; your_secret_key := input_your_secret_key; their_public_key := input_their_public_key)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [monocypher.h:194](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L194)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_fcbcd438516c5b1d).
+
+- [`crypto\crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L23566)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\monocypher\crypto_x25519_dirty_fast(pk := input_pk; sk := input_sk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [monocypher.h:212](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L212)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_1016e58fc612ff24).
+
+- [`crypto\crypto_x25519_dirty_small`](../../docs/core_catalog/bindings/crypto.lm2#L23573)
+
+  "Dirty" versions of x25519_public_key(). Use with crypto_elligator_rev(). Leaks 3 bits of the private key.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\monocypher\crypto_x25519_dirty_small(pk := input_pk; sk := input_sk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [monocypher.h:208](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L208) · [monocypher.h:211](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L211)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_bff702dac6edc445).
+
+- [`crypto\crypto_x25519_inverse`](../../docs/core_catalog/bindings/crypto.lm2#L23631)
+
+  scalar "division" Used for OPRF. Be aware that exponential blinding is less secure than Diffie-Hellman key exchange.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\monocypher\crypto_x25519_inverse(blind_salt := input_blind_salt; private_key := input_private_key; curve_point := input_curve_point)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [monocypher.h:201](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L201) · [monocypher.h:204](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L204)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_9b94762901977381).
+
+- [`crypto\crypto_x25519_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L23594)
+
+  Key exchange (X-25519) ----------------------
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\monocypher\crypto_x25519_public_key(public_key := input_public_key; secret_key := input_secret_key)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [monocypher.h:187](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L187) · [monocypher.h:192](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L192)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_ed05323c05397ef7).
+
+- [`crypto\mbedtls_dhm_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15756)
+
+  This function derives and exports the shared secret (G^Y)^X mod `P.`
+
+  **Результат:** `0` on success.
+  An `MBEDTLS_ERR_DHM_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_dhm_calc_secret(ctx := input_ctx; output := input_output; output_size := input_output_size; olen := input_olen; f_rng := input_f_rng; p_rng := input_p_rng)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dhm.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L256) · [dhm.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L282)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e74bea513a26805d).
+
+- [`crypto\mbedtls_dhm_free`](../../docs/core_catalog/bindings/crypto.lm2#L21113)
+
+  This function frees and clears the components of a DHM context.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_dhm_free(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dhm.c:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L443) · [dhm.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L323)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4150a3f29ff2ca5b).
+
+- [`crypto\mbedtls_dhm_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9300)
+
+  This function returns the size of the prime modulus in bits.
+
+  **Результат:** The size of the prime modulus in bits,
+  i.e. the number n such that 2^(n-1) <= P < 2^n.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_dhm_get_bitlen(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dhm.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L287) · [dhm.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L295)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_29eb9ccde53fa04a).
+
+- [`crypto\mbedtls_dhm_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L9307)
+
+  This function returns the size of the prime modulus in bytes.
+
+  **Результат:** The size of the prime modulus in bytes,
+  i.e. the number n such that 2^(8*(n-1)) <= P < 2^(8*n).
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_dhm_get_len(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dhm.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L297) · [dhm.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L305)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2638bc299427e9e9).
+
+- [`crypto\mbedtls_dhm_get_value`](../../docs/core_catalog/bindings/crypto.lm2#L10666)
+
+  This function copies a parameter of a DHM key.
+
+  **Результат:** `0` on success.
+  #MBEDTLS_ERR_DHM_BAD_INPUT_DATA if `param` is invalid.
+  An `MBEDTLS_ERR_MPI_XXX` error code if the copy fails.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_dhm_get_value(ctx := input_ctx; param := input_param; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dhm.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L307) · [dhm.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L319)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cffe5b006fa3aff3).
+
+- [`crypto\mbedtls_dhm_init`](../../docs/core_catalog/bindings/crypto.lm2#L21119)
+
+  This function initializes the DHM context.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_dhm_init(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dhm.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L119) · [dhm.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L124)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b63c0c380273ab07).
+
+- [`crypto\mbedtls_dhm_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L15829)
+
+  This function generates a DHM key pair and exports its public part together with the DHM parameters in the format used in a TLS ServerKeyExchange handshake message.
+
+  **Результат:** `0` on success.
+  An `MBEDTLS_ERR_DHM_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_dhm_make_params(ctx := input_ctx; x_size := input_x_size; output := input_output; olen := input_olen; f_rng := input_f_rng; p_rng := input_p_rng)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dhm.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L152) · [dhm.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L184)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_64ff9a5aa4ed23eb).
+
+- [`crypto\mbedtls_dhm_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L15801)
+
+  This function creates a DHM key pair and exports the raw public key in big-endian format.
+
+  **Результат:** `0` on success.
+  An `MBEDTLS_ERR_DHM_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_dhm_make_public(ctx := input_ctx; x_size := input_x_size; output := input_output; olen := input_olen; f_rng := input_f_rng; p_rng := input_p_rng)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dhm.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L227) · [dhm.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L251)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c729e349bc4d3a09).
+
+- [`crypto\mbedtls_dhm_parse_dhm`](../../docs/core_catalog/bindings/crypto.lm2#L15731)
+
+  This function parses DHM parameters in PEM or DER format.
+
+  **Результат:** `0` on success.
+  An `MBEDTLS_ERR_DHM_XXX` or `MBEDTLS_ERR_PEM_XXX` error
+  code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_dhm_parse_dhm(dhm := input_dhm; dhmin := input_dhmin; dhminlen := input_dhminlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dhm.c:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L467) · [dhm.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L334)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ca194a05a3571706).
+
+- [`crypto\mbedtls_dhm_parse_dhmfile`](../../docs/core_catalog/bindings/crypto.lm2#L15682)
+
+  This function loads and parses DHM parameters from a file.
+
+  **Результат:** `0` on success.
+  An `MBEDTLS_ERR_DHM_XXX` or `MBEDTLS_ERR_PEM_XXX`
+  error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_dhm_parse_dhmfile(dhm := input_dhm; path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dhm.c:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L612) · [dhm.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L352)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6d8681b7abe988ce).
+
+- [`crypto\mbedtls_dhm_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15776)
+
+  This function parses the DHM parameters in a TLS ServerKeyExchange handshake message (DHM modulus, generator, and public key).
+
+  **Результат:** `0` on success.
+  An `MBEDTLS_ERR_DHM_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_dhm_read_params(ctx := input_ctx; p := input_p; end := input_end)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dhm.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L144) · [dhm.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L126)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3e60ad086d4ab218).
+
+- [`crypto\mbedtls_dhm_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L15716)
+
+  This function imports the raw public value of the peer.
+
+  **Результат:** `0` on success.
+  An `MBEDTLS_ERR_DHM_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_dhm_read_public(ctx := input_ctx; input := input_input; ilen := input_ilen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dhm.c:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L287) · [dhm.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L208)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_32fbaee02b6b64c1).
+
+- [`crypto\mbedtls_dhm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10168)
+
+  The DMH checkup routine.
+
+  **Результат:** `0` on success.
+  `1` on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_dhm_self_test(verbose := input_verbose)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dhm.c:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L663) · [dhm.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L370)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_58e3839c231bff56).
+
+- [`crypto\mbedtls_dhm_set_group`](../../docs/core_catalog/bindings/crypto.lm2#L15698)
+
+  This function sets the prime modulus and generator.
+
+  **Результат:** `0` if successful.
+  An `MBEDTLS_ERR_DHM_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_dhm_set_group(ctx := input_ctx; P := input_P; G := input_G)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dhm.c:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L270) · [dhm.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L189)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_901c14c73b41455c).
+
+- [`crypto\mbedtls_ecdh_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15923)
+
+  This function derives and exports the shared secret.
+
+  **Результат:** `0` on success.
+  #MBEDTLS_ERR_ECP_IN_PROGRESS if maximum number of
+  operations was reached: see `mbedtls_ecp_set_max_ops`().
+  Another `MBEDTLS_ERR_ECP_XXX` error code on failure.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+   * Calculate secrets
+   */
+  mbedtls_printf("  . Calculate secrets...");
+  fflush(stdout);
+
+  ret = mbedtls_ecdh_calc_secret(&ctx_cli, &cli_olen, secret_cli,
+                                 sizeof(secret_cli),
+                                 mbedtls_ctr_drbg_random, &ctr_drbg);
+  if (ret != 0) {
+      mbedtls_printf(" failed\n  ! mbedtls_ecdh_calc_secret returned %d\n",
+                     ret);
+      goto exit;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [ecdh.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L400) · [ecdh.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L430)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_14b251e8ddaccc1e).
+
+- [`crypto\mbedtls_ecdh_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L9852)
+
+  Check whether a given group can be used for ECDH.
+
+  **Результат:** `1` if the group can be used, `0` otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdh_can_do(gid := input_gid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ecdh.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L157) · [ecdh.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L164)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_582cf1f3dee3d645).
+
+- [`crypto\mbedtls_ecdh_compute_shared`](../../docs/core_catalog/bindings/crypto.lm2#L16532)
+
+  This function computes the shared secret.
+
+  **Результат:** `0` on success.
+  Another `MBEDTLS_ERR_ECP_XXX` or
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdh_compute_shared(grp := input_grp; z := input_z; Q := input_Q; d := input_d; f_rng := input_f_rng; p_rng := input_p_rng)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ecdh.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L195) · [ecdh.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L226)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e25ab38ec7f7425e).
+
+- [`crypto\mbedtls_ecdh_enable_restart`](../../docs/core_catalog/bindings/crypto.lm2#L21140)
+
+  This function enables restartable EC computations for this context. (Default: disabled.)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdh_enable_restart(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ecdh.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L230) · [ecdh.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L436)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cc8592c6ead0a671).
+
+- [`crypto\mbedtls_ecdh_free`](../../docs/core_catalog/bindings/crypto.lm2#L21147)
+
+  This function frees a context.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+      exit_code = MBEDTLS_EXIT_SUCCESS;
+
+  exit:
+
+      mbedtls_ecdh_free(&ctx_srv);
+      mbedtls_ecdh_free(&ctx_cli);
+      mbedtls_ctr_drbg_free(&ctr_drbg);
+      mbedtls_entropy_free(&entropy);
+
+      mbedtls_exit(exit_code);
+  }
+  #endif /* MBEDTLS_ECDH_C && MBEDTLS_ECP_DP_CURVE25519_ENABLED &&
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [ecdh.c:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L239) · [ecdh.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L257)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5f8f34bb3228620f).
+
+- [`crypto\mbedtls_ecdh_gen_public`](../../docs/core_catalog/bindings/crypto.lm2#L16553)
+
+  This function generates an ECDH keypair on an elliptic curve.
+
+  **Результат:** `0` on success.
+  Another `MBEDTLS_ERR_ECP_XXX` or
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdh_gen_public(grp := input_grp; d := input_d; Q := input_Q; f_rng := input_f_rng; p_rng := input_p_rng)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ecdh.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L166) · [ecdh.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L191)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_563e67105ec47fa3).
+
+- [`crypto\mbedtls_ecdh_get_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L21131)
+
+  Return the ECP group for provided context.
+
+  **Результат:** The `mbedtls_ecp_group_id` of the context.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdh_get_grp_id(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ecdh.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L144) · [ecdh.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_39acbbee270091b4).
+
+- [`crypto\mbedtls_ecdh_get_params`](../../docs/core_catalog/bindings/crypto.lm2#L15846)
+
+  This function sets up an ECDH context from an EC key.
+
+  **Результат:** `0` on success.
+  Another `MBEDTLS_ERR_ECP_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdh_get_params(ctx := input_ctx; key := input_key; side := input_side)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ecdh.c:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L442) · [ecdh.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L324)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9367fcc276d43c0d).
+
+- [`crypto\mbedtls_ecdh_init`](../../docs/core_catalog/bindings/crypto.lm2#L21153)
+
+  This function initializes an ECDH context.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  const unsigned char *p_cli_to_srv = cli_to_srv;
+
+  ((void) argc);
+  ((void) argv);
+
+  mbedtls_ecdh_init(&ctx_cli);
+  mbedtls_ecdh_init(&ctx_srv);
+  mbedtls_ctr_drbg_init(&ctr_drbg);
+
+  /*
+   * Initialize random number generation
+   */
+  mbedtls_printf("  . Seed the random number generator...");
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [ecdh.c:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L156) · [ecdh.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L231)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_66f46bf339fab42f).
+
+- [`crypto\mbedtls_ecdh_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L15938)
+
+  This function generates an EC key pair and exports its in the format used in a TLS ServerKeyExchange handshake message.
+
+  **Результат:** `0` on success.
+  #MBEDTLS_ERR_ECP_IN_PROGRESS if maximum number of
+  operations was reached: see `mbedtls_ecp_set_max_ops`().
+  Another `MBEDTLS_ERR_ECP_XXX` error code on failure.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  if (ret != 0) {
+      mbedtls_printf(" failed\n  ! mbedtls_ecdh_setup returned %d\n", ret);
+      goto exit;
+  }
+
+  ret = mbedtls_ecdh_make_params(&ctx_cli, &cli_olen, cli_to_srv,
+                                 sizeof(cli_to_srv),
+                                 mbedtls_ctr_drbg_random, &ctr_drbg);
+  if (ret != 0) {
+      mbedtls_printf(" failed\n  ! mbedtls_ecdh_make_params returned %d\n",
+                     ret);
+      goto exit;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [ecdh.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L266) · [ecdh.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L291)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7b107838cfcb980e).
+
+- [`crypto\mbedtls_ecdh_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L15952)
+
+  This function generates a public key and exports it as a TLS ClientKeyExchange payload.
+
+  **Результат:** `0` on success.
+  #MBEDTLS_ERR_ECP_IN_PROGRESS if maximum number of
+  operations was reached: see `mbedtls_ecp_set_max_ops`().
+  Another `MBEDTLS_ERR_ECP_XXX` error code on failure.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      mbedtls_printf(" failed\n  ! mbedtls_ecdh_read_params returned %d\n",
+                     ret);
+      goto exit;
+  }
+
+  ret = mbedtls_ecdh_make_public(&ctx_srv, &srv_olen, srv_to_cli,
+                                 sizeof(srv_to_cli),
+                                 mbedtls_ctr_drbg_random, &ctr_drbg);
+  if (ret != 0) {
+      mbedtls_printf(" failed\n  ! mbedtls_ecdh_make_public returned %d\n",
+                     ret);
+      goto exit;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [ecdh.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L347) · [ecdh.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L373)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1dc4b62ebccfc4c0).
+
+- [`crypto\mbedtls_ecdh_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15865)
+
+  This function parses the ECDHE parameters in a TLS ServerKeyExchange handshake message.
+
+  **Результат:** `0` on success.
+  An `MBEDTLS_ERR_ECP_XXX` error code on failure.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+   * Server: initialize context and generate keypair
+   */
+  mbedtls_printf("  . Server: read params, generate public key...");
+  fflush(stdout);
+
+  ret = mbedtls_ecdh_read_params(&ctx_srv, &p_cli_to_srv,
+                                 p_cli_to_srv + sizeof(cli_to_srv));
+  if (ret != 0) {
+      mbedtls_printf(" failed\n  ! mbedtls_ecdh_read_params returned %d\n",
+                     ret);
+      goto exit;
+  }
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [ecdh.c:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L378) · [ecdh.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L296)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fb2140df2921c02b).
+
+- [`crypto\mbedtls_ecdh_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L15883)
+
+  This function parses and processes the ECDHE payload of a TLS ClientKeyExchange message.
+
+  **Результат:** `0` on success.
+  An `MBEDTLS_ERR_ECP_XXX` error code on failure.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+   * Client: read public key
+   */
+  mbedtls_printf("  . Client: read public key...");
+  fflush(stdout);
+
+  ret = mbedtls_ecdh_read_public(&ctx_cli, srv_to_cli,
+                                 sizeof(srv_to_cli));
+  if (ret != 0) {
+      mbedtls_printf(" failed\n  ! mbedtls_ecdh_read_public returned %d\n",
+                     ret);
+      goto exit;
+  }
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [ecdh.c:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L586) · [ecdh.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L378)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e5a70c8e6e17be6a).
+
+- [`crypto\mbedtls_ecdh_setup`](../../docs/core_catalog/bindings/crypto.lm2#L15897)
+
+  This function sets up the ECDH context with the information given.
+
+  **Результат:** `0` on success.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+   * Client: initialize context and generate keypair
+   */
+  mbedtls_printf("  . Set up client context, generate EC key pair...");
+  fflush(stdout);
+
+  ret = mbedtls_ecdh_setup(&ctx_cli, MBEDTLS_ECP_DP_CURVE25519);
+  if (ret != 0) {
+      mbedtls_printf(" failed\n  ! mbedtls_ecdh_setup returned %d\n", ret);
+      goto exit;
+  }
+
+  ret = mbedtls_ecdh_make_params(&ctx_cli, &cli_olen, cli_to_srv,
+                                 sizeof(cli_to_srv),
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [ecdh.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L190) · [ecdh.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L238)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d99a70451a69ccac).
+
+- [`crypto\psa_raw_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L13758)
+
+  Perform a key agreement and return the raw shared secret.
+
+  **Результат:** #PSA_SUCCESS
+  Success.
+  #PSA_ERROR_INVALID_HANDLE \emptydescription
+  #PSA_ERROR_NOT_PERMITTED \emptydescription
+  #PSA_ERROR_INVALID_ARGUMENT
+  #PSA_ERROR_BUFFER_TOO_SMALL
+  #PSA_ERROR_NOT_SUPPORTED
+  #PSA_ERROR_INSUFFICIENT_MEMORY \emptydescription
+  #PSA_ERROR_COMMUNICATION_FAILURE \emptydescription
+  #PSA_ERROR_HARDWARE_FAILURE \emptydescription
+  #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
+  #PSA_ERROR_STORAGE_FAILURE \emptydescription
+  #PSA_ERROR_BAD_STATE
+  The library has not been previously initialized by psa_crypto_init().
+  It is implementation-dependent whether a failure to initialize
+  results in this error code.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\psa_raw_key_agreement(alg := input_alg; private_key := input_private_key; peer_key := input_peer_key; peer_key_length := input_peer_key_length; output := input_output; output_size := input_output_size; output_length := input_output_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto.h:4108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4108) · [crypto.h:4158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4158)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6ebc04b77f0e46f9).
 
 [Все группы операторов](../operators.ru.md) · [Криптография](crypto.ru.md)

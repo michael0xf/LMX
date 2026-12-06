@@ -12,10 +12,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L2139) | Память, строки, контейнеры, файлы и системные службы. |
-| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L16) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L1683) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L7492) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L1564) | Память, строки, контейнеры, файлы и системные службы. |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L14) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L1377) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5428) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Связанные группы
 
@@ -51,18 +51,194 @@
 | `callback`, `userdata`, `wait_complete` | Функция для главного потока и её данные; `wait_complete` задаёт ожидание завершения вызова. |
 | `name`, `style`, `hInst` | Имя класса окна Windows, флаги его стиля и дескриптор экземпляра приложения для RegisterApp. |
 
-- [`os\AppEvent`](../../docs/core_catalog/bindings/os.lm2#L8163) — Задать реализуемую приложением точку обработки событий для `SDL_MAIN_USE_CALLBACKS`.
-- [`os\AppInit`](../../docs/core_catalog/bindings/os.lm2#L7811) — Задать реализуемую приложением начальную точку входа для `SDL_MAIN_USE_CALLBACKS`.
-- [`os\AppIterate`](../../docs/core_catalog/bindings/os.lm2#L8152) — Задать реализуемую приложением точку выполнения итерации для `SDL_MAIN_USE_CALLBACKS`.
-- [`os\AppQuit`](../../docs/core_catalog/bindings/os.lm2#L7853) — Задать реализуемую приложением точку завершения для `SDL_MAIN_USE_CALLBACKS`.
-- [`os\EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7547) — Предоставить SDL точку входа для `SDL_MAIN_USE_CALLBACKS`.
-- [`os\IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L8068)
-- [`os\RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7866) — Зарегистрировать класс окон Win32 для SDL.
-- [`os\RunApp`](../../docs/core_catalog/bindings/os.lm2#L7561) — Запустить приложение SDL через `mainFunction`, при необходимости выполнив до вызова инициализацию для платформы, а после возврата — очистку.
-- [`os\RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7679) — Вызвать функцию в главном потоке при обработке событий.
-- [`os\SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L8370) — Подготовить инициализацию через `SDL_Init()`, когда точкой входа служит не `SDL_main()`.
-- [`os\UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L8372) — Отменить регистрацию класса окон Win32, выполненную через `SDL_RegisterApp`.
-- [`os\main`](../../docs/core_catalog/bindings/os.lm2#L7531) — Задать реализуемую приложением функцию входа в программу.
+- [`os\AppEvent`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16433e8a99b7f38b)
+
+  App-implemented event entry point for SDL_MAIN_USE_CALLBACKS apps.
+
+  **Результат:** SDL_APP_FAILURE to terminate with an error, SDL_APP_SUCCESS to
+  terminate with success, SDL_APP_CONTINUE to continue.
+
+  **Форма вызова:** application/port-owned hook requires an explicit owner implementation
+
+  Источник: [load-bitmaps.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L60) · [SDL_main.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L398)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16433e8a99b7f38b).
+
+- [`os\AppInit`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1777e9ffd18d1ac6)
+
+  App-implemented initial entry point for SDL_MAIN_USE_CALLBACKS apps.
+
+  **Результат:** SDL_APP_FAILURE to terminate with an error, SDL_APP_SUCCESS to
+  terminate with success, SDL_APP_CONTINUE to continue.
+
+  **Форма вызова:** application/port-owned hook requires an explicit owner implementation
+
+  Источник: [load-bitmaps.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L26) · [SDL_main.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L298)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1777e9ffd18d1ac6).
+
+- [`os\AppIterate`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f7223a500a4c7b4)
+
+  App-implemented iteration entry point for SDL_MAIN_USE_CALLBACKS apps.
+
+  **Результат:** SDL_APP_FAILURE to terminate with an error, SDL_APP_SUCCESS to
+  terminate with success, SDL_APP_CONTINUE to continue.
+
+  **Форма вызова:** application/port-owned hook requires an explicit owner implementation
+
+  Источник: [load-bitmaps.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L70) · [SDL_main.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L347)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f7223a500a4c7b4).
+
+- [`os\AppQuit`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ebd2fb37871bcc9c)
+
+  App-implemented deinit entry point for SDL_MAIN_USE_CALLBACKS apps.
+
+  **Форма вызова:** application/port-owned hook requires an explicit owner implementation
+
+  Источник: [load-bitmaps.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L113) · [SDL_main.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L447)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ebd2fb37871bcc9c).
+
+- [`os\EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L5945)
+
+  An entry point for SDL's use in SDL_MAIN_USE_CALLBACKS.
+
+  **Результат:** standard Unix main return value.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\EnterAppMainCallbacks(argc := input_argc; argv := input_argv; appinit := input_appinit; appiter := input_appiter; appevent := input_appevent; appquit := input_appquit)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_main.h:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L584) · [SDL_main.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L609)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d2a983008b88633a).
+
+- [`os\IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L6220)
+
+  Return whether this is the main thread.
+
+  **Результат:** true if this thread is the main thread, or false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\IsMainThread()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_init.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L312) · [SDL_init.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L330)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d101cc35c238a113).
+
+- [`os\RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L5828)
+
+  Register a win32 window class for SDL's use.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\RegisterApp(name := input_name; style := input_style; hInst := input_hInst)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_main.h:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L614) · [SDL_main.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L641)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f2c3d41a0b2497a3).
+
+- [`os\RunApp`](../../docs/core_catalog/bindings/os.lm2#L5969)
+
+  Initializes and launches an SDL application, by doing platform-specific initialization before calling your mainFunction and cleanups after it returns, if that is needed for a specific platform, otherwise it just calls mainFunction.
+
+  **Результат:** the return value from mainFunction: 0 on success, otherwise
+  failure; SDL_GetError() might have more information on the
+  failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\RunApp(argc := input_argc; argv := input_argv; mainFunction := input_mainFunction; reserved := input_reserved)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_sysmain_runapp.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/main/windows/SDL_sysmain_runapp.c#L28) · [SDL_main.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L551)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58b8860345fb186f).
+
+- [`os\RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L5682)
+
+  Call a function on the main thread during event processing.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\RunOnMainThread(callback := input_callback; userdata := input_userdata; wait_complete := input_wait_complete)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_init.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L343) · [SDL_init.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L367)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_47a3c881b263302a).
+
+- [`os\SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L6448)
+
+  Circumvent failure of SDL_Init() when not using SDL_main() as an entry point.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SetMainReady()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_main.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L534) · [SDL_main.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L549)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3e399e4afaaea0e0).
+
+- [`os\UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L6454)
+
+  Deregister the win32 window class from an SDL_RegisterApp call.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\UnregisterApp()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_windowsevents.c:2862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/windows/SDL_windowsevents.c#L2862) · [SDL_main.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L643)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_39150ed3c0075b9f).
+
+- [`os\main`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_293475c79c20503d)
+
+  An app-supplied function for program entry.
+
+  **Результат:** an ANSI-C main return code; generally 0 is considered successful
+  program completion, and small non-zero values are considered
+  errors.
+
+  **Форма вызова:** application/port-owned hook requires an explicit owner implementation
+
+  Источник: [SDL_main.h:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L501) · [SDL_main.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L532)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_293475c79c20503d).
 
 ### Окружение и свойства приложения
 
@@ -74,22 +250,287 @@
 | `name`, `envvar`, `value`, `overwrite` | Имя выбирает переменную; setter записывает `value`, `overwrite` разрешает замену. APR env_get записывает найденное значение через выходной `value`. |
 | `pool` | APR `pool` владеет возвращённой копией строкового значения. |
 
-- [`os\CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7508) — Создать набор переменных окружения.
-- [`os\DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L8184) — Уничтожить набор переменных окружения.
-- [`os\GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7968) — Получить окружение процесса.
-- [`os\GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L8200) — Получить значение переменной окружения.
-- [`os\GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L8189) — Получить все переменные окружения.
-- [`os\SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7906) — Задать значение переменной окружения.
-- [`os\UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L8205) — Удалить переменную окружения.
-- [`os\getenv`](../../docs/core_catalog/bindings/os.lm2#L8251) — Получить значение переменной окружения.
-- [`os\getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L8256) — Получить значение переменной окружения.
-- [`os\setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7879) — Задать значение переменной окружения.
-- [`os\unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L8261) — Удалить переменную окружения.
-- [`os\env_delete`](../../docs/core_catalog/bindings/os.lm2#L469) — Удалить переменную окружения.
-- [`os\env_get`](../../docs/core_catalog/bindings/os.lm2#L903) — Получить значение переменной окружения.
-- [`os\env_set`](../../docs/core_catalog/bindings/os.lm2#L481) — Задать значение переменной окружения.
-- [`os\set_env`](../../docs/core_catalog/bindings/os.lm2#L2802)
-- [`os\unset_env`](../../docs/core_catalog/bindings/os.lm2#L2791)
+- [`os\CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L5509)
+
+  Create a set of environment variables
+
+  **Результат:** a pointer to the new environment or NULL on failure; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\CreateEnvironment(populated := input_populated)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:1675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1675) · [SDL_stdinc.h:1695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1695)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_49e2d8e9e0cf1f7a).
+
+- [`os\DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6477)
+
+  Destroy a set of environment variables.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\DestroyEnvironment(env := input_env)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:1783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1783) · [SDL_stdinc.h:1795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1795)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b176b03917fb8f2).
+
+- [`os\GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6358)
+
+  Get the process environment.
+
+  **Результат:** a pointer to the environment for the process or NULL on failure;
+  call SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetEnvironment()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_stdinc.h:1652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1652) · [SDL_stdinc.h:1673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1673)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0dd8ca0d8e317684).
+
+- [`os\GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5996)
+
+  Get the value of a variable in the environment.
+
+  **Результат:** a pointer to the value of the variable or NULL if it can't be
+  found.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetEnvironmentVariable(env := input_env; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:1697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1697) · [SDL_stdinc.h:1715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1715)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ac6eab9fd1974fe).
+
+- [`os\GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L6468)
+
+  Get all variables in the environment.
+
+  **Результат:** a NULL terminated array of pointers to environment variables in
+  the form "variable=value" or NULL on failure; call SDL_GetError()
+  for more information. This is a single allocation that should be
+  freed with SDL_free() when it is no longer needed.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetEnvironmentVariables(env := input_env)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:1717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1717) · [SDL_stdinc.h:1736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1736)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7e2f2a62dfd4e5bf).
+
+- [`os\SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L6015)
+
+  Set the value of a variable in the environment.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SetEnvironmentVariable(env := input_env; name := input_name; value := input_value; overwrite := input_overwrite)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:1738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1738) · [SDL_stdinc.h:1760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1760)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae736995ea2c6229).
+
+- [`os\UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5983)
+
+  Clear a variable from the environment.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\UnsetEnvironmentVariable(env := input_env; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:1762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1762) · [SDL_stdinc.h:1781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1781)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2cd888fe531c9cf6).
+
+- [`os\getenv`](../../docs/core_catalog/bindings/os.lm2#L5564)
+
+  Get the value of a variable in the environment.
+
+  **Результат:** a pointer to the value of the variable or NULL if it can't be
+  found.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\getenv(name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:1797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1797) · [SDL_stdinc.h:1812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1812)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da1d10744d2ccfef).
+
+- [`os\getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5571)
+
+  Get the value of a variable in the environment.
+
+  **Результат:** a pointer to the value of the variable or NULL if it can't be
+  found.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\getenv_unsafe(name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:1814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1814) · [SDL_stdinc.h:1836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1836)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f72c3a1b39c910a).
+
+- [`os\setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5859)
+
+  Set the value of a variable in the environment.
+
+  **Результат:** 0 on success, -1 on error.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\setenv_unsafe(name := input_name; value := input_value; overwrite := input_overwrite)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:1838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1838) · [SDL_stdinc.h:1854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1854)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5793bd5f4d36ffd).
+
+- [`os\unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5582)
+
+  Clear a variable from the environment.
+
+  **Результат:** 0 on success, -1 on error.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\unsetenv_unsafe(name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_getenv.c:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/stdlib/SDL_getenv.c#L479) · [SDL_stdinc.h:1856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1856)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6dfc0e14e44717b5).
+
+- [`os\env_delete`](../../docs/core_catalog/bindings/os.lm2#L164)
+
+  Delete a variable from the environment
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\env_delete(envvar := input_envvar; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_env.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_env.h#L54) · [apr_env.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_env.h#L59)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_07eebfbbe25f6baf).
+
+- [`os\env_get`](../../docs/core_catalog/bindings/os.lm2#L1073)
+
+  Get the value of an environment variable
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\env_get(value := input_value; envvar := input_envvar; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_env.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_env.h#L36) · [apr_env.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_env.h#L42)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ba986ba3495420e2).
+
+- [`os\env_set`](../../docs/core_catalog/bindings/os.lm2#L137)
+
+  Set the value of an environment variable
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\env_set(envvar := input_envvar; value := input_value; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_env.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_env.h#L45) · [apr_env.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_env.h#L51)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a171191e79501ac3).
+
+- [`os\set_env`](../../docs/core_catalog/bindings/os.lm2#L1659)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\set_env(name := input_name; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2150](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2150)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f56591458d7bf7d7).
+
+- [`os\unset_env`](../../docs/core_catalog/bindings/os.lm2#L1649)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\unset_env(name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2151](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2151)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_2d35e76072c95fdd).
 
 ### Платформа и возможности процессора
 
@@ -97,8 +538,41 @@
 
 Аргументов нет: `SDL_GDKSuspendComplete` сообщает системе о завершении подготовки к suspend; `SDL_GetAndroidJNIEnv` возвращает JNI environment текущего потока.
 
-- [`os\GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L8346) — Уведомить через callback приложения, что приостановку можно продолжить.
-- [`os\GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7958) — Получить окружение Java Native Interface текущего потока Android.
+- [`os\GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L6376)
+
+  Callback from the application to let the suspend continue.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GDKSuspendComplete()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_main.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L664) · [SDL_main.h:688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L688)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2291481e9710e35a).
+
+- [`os\GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L6347)
+
+  Get the Android Java Native Interface Environment of the current thread.
+
+  **Результат:** a pointer to Java native interface object (JNIEnv) to which the
+  current thread is attached, or NULL on failure; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetAndroidJNIEnv()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_android.c:2815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/core/android/SDL_android.c#L2815) · [SDL_system.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L306)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f213fa675fa533a2).
 
 ### Создание и завершение процессов
 
@@ -109,11 +583,83 @@
 | `ospmutex`, `pmutex`, `mech`, `cont`, `register_cleanup` | APR преобразует системный межпроцессный mutex и APR mutex; `mech` задаёт механизм, `cont` — pool, `register_cleanup` — регистрацию очистки. |
 | `dll`, `proc_name` | GB `dll` handle и имя экспортируемой функции; результат — адрес найденной функции. |
 
-- [`os\os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L553) — Преобразовать mutex процессов из типа APR в тип ОС.
-- [`os\os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L565) — Преобразовать mutex процессов из типа APR в тип ОС и получить используемый APR механизм.
-- [`os\os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L604) — Преобразовать mutex процессов из типа ОС в тип APR.
-- [`os\os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L273) — Преобразовать mutex процессов из типа ОС в тип APR с указанным механизмом.
-- [`os\dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2210)
+- [`os\os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L289)
+
+  Convert the proc mutex from apr type to os specific type
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_proc_mutex_get(ospmutex := input_ospmutex; pmutex := input_pmutex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L250) · [apr_portable.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L255)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f73beff92e8eee36).
+
+- [`os\os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L305)
+
+  Convert the proc mutex from apr type to os specific type, also providing the mechanism used by the apr mutex. Allows for disambiguation for platforms with multiple mechanisms available.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_proc_mutex_get_ex(ospmutex := input_ospmutex; pmutex := input_pmutex; mech := input_mech)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L258) · [apr_portable.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L267)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_103e1f21caace1ff).
+
+- [`os\os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L918)
+
+  Convert the proc mutex from os specific type to apr type
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_proc_mutex_put(pmutex := input_pmutex; ospmutex := input_ospmutex; cont := input_cont)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L431) · [apr_portable.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L437)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_380e841a4697e681).
+
+- [`os\os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L903)
+
+  Convert the proc mutex from os specific type to apr type, using the specified mechanism. Allows for disambiguation for platforms with multiple mechanisms available.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_proc_mutex_put_ex(pmutex := input_pmutex; ospmutex := input_ospmutex; mech := input_mech; register_cleanup := input_register_cleanup; cont := input_cont)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L441) · [apr_portable.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L453)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_daf00ada496a008e).
+
+- [`os\dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L1826)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\dll_proc_address(dll := input_dll; proc_name := input_proc_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2109](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2109)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b34e3a65d224ff34).
 
 ### Побайтовые и низкоуровневые операции
 
@@ -121,7 +667,19 @@
 
 `code` — код завершения процесса, передаваемый `gb_exit`.
 
-- [`os\exit`](../../docs/core_catalog/bindings/os.lm2#L2637)
+- [`os\exit`](../../docs/core_catalog/bindings/os.lm2#L1700)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\exit(code := input_code)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2148](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2148)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_67bdb86ff98eddd6).
 
 <a id="purpose-libraries"></a>
 ## Динамические модули
@@ -134,15 +692,155 @@
 | `dso`, `res_handle`, `ressym`, `symname`, `aprdso`, `thedso` | Выходы получают module/symbol; get/put преобразует APR `dso` `handle` в native `handle` и обратно. |
 | `buf`, `bufsize` | `dso_error` записывает текст ошибки в буфер указанной ёмкость в байтах. |
 
-- [`os\LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L8226) — Найти адрес функции по имени в разделяемом объекте.
-- [`os\LoadObject`](../../docs/core_catalog/bindings/os.lm2#L8318) — Динамически загрузить разделяемый объект.
-- [`os\UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L8215) — Выгрузить разделяемый объект из памяти.
-- [`os\dso_error`](../../docs/core_catalog/bindings/os.lm2#L212) — Получить дополнительные сведения об ошибке функции DSO.
-- [`os\dso_load`](../../docs/core_catalog/bindings/os.lm2#L641) — Загрузить динамическую библиотеку DSO.
-- [`os\dso_sym`](../../docs/core_catalog/bindings/os.lm2#L653) — Загрузить символ по дескриптору DSO.
-- [`os\dso_unload`](../../docs/core_catalog/bindings/os.lm2#L515) — Закрыть динамически загруженную библиотеку DSO.
-- [`os\os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L458) — Преобразовать дескриптор DSO из типа APR в тип ОС.
-- [`os\os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L114) — Преобразовать дескриптор DSO из типа ОС в тип APR.
+- [`os\LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L6041)
+
+  Look up the address of the named function in a shared object.
+
+  **Результат:** a pointer to the function or NULL on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\LoadFunction(handle := input_handle; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_loadso.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_loadso.h#L95) · [SDL_loadso.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_loadso.h#L121)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aee954a28fa03a60).
+
+- [`os\LoadObject`](../../docs/core_catalog/bindings/os.lm2#L5612)
+
+  Dynamically load a shared object.
+
+  **Результат:** an opaque pointer to the object handle or NULL on failure; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\LoadObject(sofile := input_sofile)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_sysloadso.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/loadso/dlopen/SDL_sysloadso.c#L26) · [SDL_loadso.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_loadso.h#L79)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ab0e88c4c9760931).
+
+- [`os\UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L6487)
+
+  Unload a shared object from memory.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\UnloadObject(handle := input_handle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_loadso.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_loadso.h#L123) · [SDL_loadso.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_loadso.h#L137)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fb453615a28982ad).
+
+- [`os\dso_error`](../../docs/core_catalog/bindings/os.lm2#L222)
+
+  Report more information when a DSO function fails.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\dso_error(dso := input_dso; buf := input_buf; bufsize := input_bufsize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_dso.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L78) · [apr_dso.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L84)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_67188f2b45dcc57e).
+
+- [`os\dso_load`](../../docs/core_catalog/bindings/os.lm2#L778)
+
+  Load a DSO library. We aught to provide an alternative to RTLD_GLOBAL, which is the only supported method of loading DSOs today.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\dso_load(res_handle := input_res_handle; path := input_path; ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_dso.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L51) · [apr_dso.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L59)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ff55f1bc0152a70c).
+
+- [`os\dso_sym`](../../docs/core_catalog/bindings/os.lm2#L207)
+
+  Load a symbol from a DSO handle.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\dso_sym(ressym := input_ressym; handle := input_handle; symname := input_symname)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_dso.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L68) · [apr_dso.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L74)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_536eed7b2f3a1871).
+
+- [`os\dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1134)
+
+  Close a DSO library.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\dso_unload(handle := input_handle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_dso.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L62) · [apr_dso.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L66)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6bb665cf0f04d669).
+
+- [`os\os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L250)
+
+  convert the apr dso handle into an os specific one
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_dso_handle_get(dso := input_dso; aprdso := input_aprdso)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L508) · [apr_portable.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L513)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a73adf254f0a530a).
+
+- [`os\os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L762)
+
+  convert the dso handle from os specific to apr
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_dso_handle_put(dso := input_dso; thedso := input_thedso; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L498) · [apr_portable.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L504)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e5f269d6ae4657e4).
 
 <a id="purpose-platform"></a>
 ## Сведения о платформе
@@ -163,59 +861,905 @@
 | `str`, `index`, `left_motor`, `right_motor`, `x`, `y` | Clipboard/`title` получает строку; controller vibration выбирает `index` и силы моторов, позиционирование — координаты. |
 | `fullscreen_desktop`, `show`, `varargs` | `fullscreen_desktop` выбирает полноэкранный режим рабочего стола; `show` управляет видимостью курсора. `varargs` передаёт значения для строки формата заголовка окна. |
 
-- [`os\GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L7933) — Получить Java-экземпляр класса Activity приложения Android.
-- [`os\GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7938) — Получить путь к кешу данных приложения Android.
-- [`os\GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7943) — Получить путь к внешнему хранилищу приложения Android.
-- [`os\GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7948) — Получить текущее состояние внешнего хранилища приложения Android.
-- [`os\GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7953) — Получить путь к внутреннему хранилищу приложения Android.
-- [`os\GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L8327) — Получить уровень API Android текущего устройства.
-- [`os\GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L8329) — Определить размер строки кеша L1 процессора.
-- [`os\GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7740) — Получить индексы адаптера и выхода DXGI для указанного дисплея.
-- [`os\GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L8094) — Получить индекс адаптера D3D9 для указанного дисплея.
-- [`os\GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L8297) — Получить ссылку на дескриптор пользователя GDK по умолчанию.
-- [`os\GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L8287) — Получить ссылку на дескриптор глобальной очереди асинхронных задач GDK, при необходимости инициализировав её.
-- [`os\GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L8308) — Получить текущие сведения об электропитании.
-- [`os\GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7978) — Получить редакцию кода библиотеки SDL, с которой скомпонована программа.
-- [`os\GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L8342) — Получить выравнивание, необходимое системе для выделения памяти SIMD.
-- [`os\GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L8333) — Получить размер страницы памяти.
-- [`os\GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L8335) — Получить объём оперативной памяти системы.
-- [`os\GetVersion`](../../docs/core_catalog/bindings/os.lm2#L8337) — Получить версию SDL, с которой скомпонована программа.
-- [`os\HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7988) — Проверить поддержку ARM SIMD (ARMv6) процессором.
-- [`os\HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7993) — Проверить поддержку AVX процессором.
-- [`os\HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7998) — Проверить поддержку AVX2 процессором.
-- [`os\HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L8003) — Проверить поддержку базового набора AVX-512F процессором.
-- [`os\HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L8008) — Проверить поддержку AltiVec процессором.
-- [`os\HasLASX`](../../docs/core_catalog/bindings/os.lm2#L8013) — Проверить поддержку LASX (LOONGARCH SIMD) процессором.
-- [`os\HasLSX`](../../docs/core_catalog/bindings/os.lm2#L8018) — Проверить поддержку LSX (LOONGARCH SIMD) процессором.
-- [`os\HasMMX`](../../docs/core_catalog/bindings/os.lm2#L8023) — Проверить поддержку MMX процессором.
-- [`os\HasNEON`](../../docs/core_catalog/bindings/os.lm2#L8028) — Проверить поддержку NEON (ARM SIMD) процессором.
-- [`os\HasSSE`](../../docs/core_catalog/bindings/os.lm2#L8033) — Проверить поддержку SSE процессором.
-- [`os\HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L8038) — Проверить поддержку SSE2 процессором.
-- [`os\HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L8043) — Проверить поддержку SSE3 процессором.
-- [`os\HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L8048) — Проверить поддержку SSE4.1 процессором.
-- [`os\HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L8053) — Проверить поддержку SSE4.2 процессором.
-- [`os\RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7841) — Асинхронно запросить разрешения во время выполнения.
-- [`os\SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L8368) — Выполнить системное действие кнопки «Назад» Android.
-- [`os\SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7691) — Отправить пользовательскую команду в `SDLActivity`.
-- [`os\ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7784) — Показать всплывающее уведомление Android.
-- [`os\platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2812)
-- [`os\platform_display`](../../docs/core_catalog/bindings/os.lm2#L2817)
-- [`os\platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2426)
-- [`os\platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2822)
-- [`os\platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2827)
-- [`os\platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2555)
-- [`os\platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2570)
-- [`os\platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2832)
-- [`os\platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2858)
-- [`os\platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2356)
-- [`os\platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2489)
-- [`os\platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2494)
-- [`os\platform_set_window_title`](../../docs/core_catalog/bindings/os.lm2#L2507)
-- [`os\platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2448)
-- [`os\platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2837)
-- [`os\platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2842)
-- [`os\platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2437)
-- [`os\platform_update`](../../docs/core_catalog/bindings/os.lm2#L2847)
+- [`os\GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L6339)
+
+  Retrieve the Java instance of the Android activity class.
+
+  **Результат:** the jobject representing the instance of the Activity class of the
+  Android application, or NULL on failure; call SDL_GetError() for
+  more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetAndroidActivity()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L328) · [SDL_system.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L351)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_61c08d1b0022821a).
+
+- [`os\GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L6252)
+
+  Get the path used for caching data for this Android application.
+
+  **Результат:** the path used for caches for this application on success or NULL
+  on failure; call SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetAndroidCachePath()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L502) · [SDL_system.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L522)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16df6890f201f682).
+
+- [`os\GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6260)
+
+  Get the path used for external storage for this Android application.
+
+  **Результат:** the path used for external storage for this application on success
+  or NULL on failure; call SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetAndroidExternalStoragePath()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L478) · [SDL_system.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L500)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56a1ce6be78b67ac).
+
+- [`os\GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L6091)
+
+  Get the current state of external storage for this Android application.
+
+  **Результат:** the current state of external storage, or 0 if external storage is
+  currently unavailable.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetAndroidExternalStorageState()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L461) · [SDL_system.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L476)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f94d0851df334f41).
+
+- [`os\GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6267)
+
+  Get the path used for internal storage for this Android application.
+
+  **Результат:** the path used for internal storage or NULL on failure; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetAndroidInternalStoragePath()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L438) · [SDL_system.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L459)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d605b5595ddb91a5).
+
+- [`os\GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L6292)
+
+  Query Android API level of the current device.
+
+  **Результат:** the Android API level.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetAndroidSDKVersion()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L353) · [SDL_system.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L389)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e21c7bd64425c08b).
+
+- [`os\GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L6299)
+
+  Determine the L1 cache line size of the CPU.
+
+  **Результат:** the L1 cache line size of the CPU, in bytes.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetCPUCacheLineSize()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L75) · [SDL_cpuinfo.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L87)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_13df3323a48f3c3b).
+
+- [`os\GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L5640)
+
+  Get the DXGI Adapter and Output indices for the specified display.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetDXGIOutputInfo(displayID := input_displayID; adapterIndex := input_adapterIndex; outputIndex := input_outputIndex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_system.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L116) · [SDL_system.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L131)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_766ba448b566e769).
+
+- [`os\GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L5438)
+
+  Get the D3D9 adapter index that matches the specified display.
+
+  **Результат:** the D3D9 adapter index on success or -1 on failure; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetDirect3D9AdapterIndex(displayID := input_displayID)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_system.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L102) · [SDL_system.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L114)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7fee4d8f55ef52d7).
+
+- [`os\GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L6511)
+
+  Gets a reference to the default user handle for GDK.
+
+  **Результат:** true if success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetGDKDefaultUser(outUserHandle := input_outUserHandle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_system.h:817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L817) · [SDL_system.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L830)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6b3390127801f7d6).
+
+- [`os\GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L6499)
+
+  Gets a reference to the global async task queue handle for GDK, initializing if needed.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetGDKTaskQueue(outTaskQueue := input_outTaskQueue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_system.h:801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L801) · [SDL_system.h:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L815)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_872e7e2f3583dcaf).
+
+- [`os\GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L6528)
+
+  Get the current power supply details.
+
+  **Результат:** the current battery state or `SDL_POWERSTATE_ERROR` on failure;
+  call SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetPowerInfo(seconds := input_seconds; percent := input_percent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_power.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_power.h#L66) · [SDL_power.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_power.h#L100)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4664260aa60f8771).
+
+- [`os\GetRevision`](../../docs/core_catalog/bindings/os.lm2#L6282)
+
+  Get the code revision of the SDL library that is linked against your program.
+
+  **Результат:** an arbitrary string, uniquely identifying the exact revision of
+  the SDL library in use.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetRevision()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL.c:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/SDL.c#L754) · [SDL_version.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_version.h#L162)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f6a0b123543054c1).
+
+- [`os\GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L6368)
+
+  Report the alignment this system needs for SIMD allocations.
+
+  **Результат:** the alignment in bytes needed for available, known SIMD
+  instructions.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetSIMDAlignment()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L323) · [SDL_cpuinfo.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L345)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_748e7ae9415dcbdb).
+
+- [`os\GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L6314)
+
+  Report the size of a page of memory.
+
+  **Результат:** the size of a single page of memory, in bytes, or 0 if SDL can't
+  determine this information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetSystemPageSize()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L347) · [SDL_cpuinfo.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L366)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da41d10165d3f622).
+
+- [`os\GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L6321)
+
+  Get the amount of RAM configured in the system.
+
+  **Результат:** the amount of RAM configured in the system in MiB.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetSystemRAM()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L312) · [SDL_cpuinfo.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L321)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_622efd5d67b10966).
+
+- [`os\GetVersion`](../../docs/core_catalog/bindings/os.lm2#L6328)
+
+  Get the version of SDL that is linked against your program.
+
+  **Результат:** the version of the linked library.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetVersion()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL.c:748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/SDL.c#L748) · [SDL_version.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_version.h#L142)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a394e04aaf5c17f8).
+
+- [`os\HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L6108)
+
+  Determine whether the CPU has ARM SIMD (ARMv6) features.
+
+  **Результат:** true if the CPU has ARM SIMD features or false if not.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\HasARMSIMD()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L254) · [SDL_cpuinfo.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L269)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8288bd332e40020).
+
+- [`os\HasAVX`](../../docs/core_catalog/bindings/os.lm2#L6115)
+
+  Determine whether the CPU has AVX features.
+
+  **Результат:** true if the CPU has AVX features or false if not.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\HasAVX()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L206) · [SDL_cpuinfo.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L220)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0ce97b6961d18ee4).
+
+- [`os\HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L6122)
+
+  Determine whether the CPU has AVX2 features.
+
+  **Результат:** true if the CPU has AVX2 features or false if not.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\HasAVX2()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L222) · [SDL_cpuinfo.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L236)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c4cd3c9c99491684).
+
+- [`os\HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L6129)
+
+  Determine whether the CPU has AVX-512F (foundation) features.
+
+  **Результат:** true if the CPU has AVX-512F features or false if not.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\HasAVX512F()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L238) · [SDL_cpuinfo.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L252)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f31c629140eaff62).
+
+- [`os\HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L6136)
+
+  Determine whether the CPU has AltiVec features.
+
+  **Результат:** true if the CPU has AltiVec features or false if not.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\HasAltiVec()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L89) · [SDL_cpuinfo.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L101)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_06308db5aacdc075).
+
+- [`os\HasLASX`](../../docs/core_catalog/bindings/os.lm2#L6143)
+
+  Determine whether the CPU has LASX (LOONGARCH SIMD) features.
+
+  **Результат:** true if the CPU has LOONGARCH LASX features or false if not.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\HasLASX()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L298) · [SDL_cpuinfo.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L310)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81b9c5c9f3911665).
+
+- [`os\HasLSX`](../../docs/core_catalog/bindings/os.lm2#L6150)
+
+  Determine whether the CPU has LSX (LOONGARCH SIMD) features.
+
+  **Результат:** true if the CPU has LOONGARCH LSX features or false if not.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\HasLSX()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L284) · [SDL_cpuinfo.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L296)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2f52d67ce6ce55f2).
+
+- [`os\HasMMX`](../../docs/core_catalog/bindings/os.lm2#L6157)
+
+  Determine whether the CPU has MMX features.
+
+  **Результат:** true if the CPU has MMX features or false if not.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\HasMMX()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L103) · [SDL_cpuinfo.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L114)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af61232b51f75aec).
+
+- [`os\HasNEON`](../../docs/core_catalog/bindings/os.lm2#L6164)
+
+  Determine whether the CPU has NEON (ARM SIMD) features.
+
+  **Результат:** true if the CPU has ARM NEON features or false if not.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\HasNEON()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L271) · [SDL_cpuinfo.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L282)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c7a434ef3ee9b3a7).
+
+- [`os\HasSSE`](../../docs/core_catalog/bindings/os.lm2#L6171)
+
+  Determine whether the CPU has SSE features.
+
+  **Результат:** true if the CPU has SSE features or false if not.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\HasSSE()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L116) · [SDL_cpuinfo.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L132)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_849460993c8712d6).
+
+- [`os\HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L6178)
+
+  Determine whether the CPU has SSE2 features.
+
+  **Результат:** true if the CPU has SSE2 features or false if not.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\HasSSE2()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L134) · [SDL_cpuinfo.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L150)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8dd9654c9a5ba5c0).
+
+- [`os\HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L6185)
+
+  Determine whether the CPU has SSE3 features.
+
+  **Результат:** true if the CPU has SSE3 features or false if not.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\HasSSE3()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L152) · [SDL_cpuinfo.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L168)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e210b56211613350).
+
+- [`os\HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L6192)
+
+  Determine whether the CPU has SSE4.1 features.
+
+  **Результат:** true if the CPU has SSE4.1 features or false if not.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\HasSSE41()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L170) · [SDL_cpuinfo.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L186)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b36cb2a1ebb24604).
+
+- [`os\HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L6199)
+
+  Determine whether the CPU has SSE4.2 features.
+
+  **Результат:** true if the CPU has SSE4.2 features or false if not.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\HasSSE42()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L188) · [SDL_cpuinfo.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L204)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b1c9112d034f75dc).
+
+- [`os\RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L5810)
+
+  Request permissions at runtime, asynchronously.
+
+  **Результат:** true if the request was submitted, false if there was an error
+  submitting. The result of the request is only ever reported
+  through the callback, not this return value.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\RequestAndroidPermission(permission := input_permission; cb := input_cb; userdata := input_userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_system.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L537) · [SDL_system.h:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L571)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e1f257b8e07dad10).
+
+- [`os\SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L6442)
+
+  Trigger the Android system back button behavior.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SendAndroidBackButton()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L413) · [SDL_system.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L420)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3cf603e2f92d3ea1).
+
+- [`os\SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L5750)
+
+  Send a user command to SDLActivity.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SendAndroidMessage(command := input_command; param := input_param)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_android.c:2681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/core/android/SDL_android.c#L2681) · [SDL_system.h:601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L601)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_415bdc74e890f9a8).
+
+- [`os\ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L5895)
+
+  Shows an Android toast notification.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\ShowAndroidToast(message := input_message; duration := input_duration; gravity := input_gravity; xoffset := input_xoffset; yoffset := input_yoffset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_system.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L573) · [SDL_system.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L599)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7fa76b7e944582bf).
+
+- [`os\platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2323)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\platform_destroy(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2509](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2509)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0d4a2f4786c8cdf0).
+
+- [`os\platform_display`](../../docs/core_catalog/bindings/os.lm2#L2328)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\platform_display(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2508](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2508)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_5adbdc155d45539d).
+
+- [`os\platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2084)
+
+  Handle UTF-8
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\platform_get_clipboard_text(p := input_p; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:10014](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L10014) · [gb.h:2515](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2515)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0dcd4905f95fa95e).
+
+- [`os\platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2315)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\platform_has_clipboard_text(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2513](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2513)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ecee9bcf31fe155c).
+
+- [`os\platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2333)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\platform_hide_window(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2522](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2522)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_05c319c8dcc5b1b0).
+
+- [`os\platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2158)
+
+  OpenGL Rendering
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\platform_init_with_opengl(p := input_p; window_title := input_window_title; width := input_width; height := input_height; window_flags := input_window_flags; major := input_major; minor := input_minor; core := input_core; compatible := input_compatible)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2505](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2505) · [gb.h:2506](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2506)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e1e5e145624e3aff).
+
+- [`os\platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2177)
+
+  Software rendering
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\platform_init_with_software(p := input_p; window_title := input_window_title; width := input_width; height := input_height; window_flags := input_window_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:10277](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L10277) · [gb.h:2504](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2504)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_299576d7081d5a85).
+
+- [`os\platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2338)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\platform_make_opengl_context_current(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2520](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2520)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3b97dd718d6d266b).
+
+- [`os\platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2131)
+
+  Handle UTF-8
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\platform_set_clipboard_text(p := input_p; str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:9984](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L9984) · [gb.h:2514](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2514)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7b3588b522889912).
+
+- [`os\platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2119)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\platform_set_controller_vibration(p := input_p; index := input_index; left_motor := input_left_motor; right_motor := input_right_motor)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2512](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2512)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_833929bf47192154).
+
+- [`os\platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2097)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\platform_set_mouse_position(p := input_p; x := input_x; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2511](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2511)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_13336cf50bb88b40).
+
+- [`os\platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2104)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\platform_set_window_position(p := input_p; x := input_x; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2516](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2516)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_007076a433fbd023).
+
+- [`os\platform_set_window_title`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_29a693d83677efb4)
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [gb.h:2517](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2517)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_29a693d83677efb4).
+
+- [`os\platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2071)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\platform_show_cursor(p := input_p; show := input_show)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2510](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2510)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b67185914bb0e4df).
+
+- [`os\platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2343)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\platform_show_window(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2521](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2521)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fc741f192c32e0be).
+
+- [`os\platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2348)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\platform_toggle_borderless(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2519](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2519)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_bfb2f70c631f4e8f).
+
+- [`os\platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2061)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\platform_toggle_fullscreen(p := input_p; fullscreen_desktop := input_fullscreen_desktop)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2518](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2518)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_de498578b9c924c3).
+
+- [`os\platform_update`](../../docs/core_catalog/bindings/os.lm2#L2353)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\platform_update(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2507](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2507)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9c77a3832a86e40d).
 
 ### Побайтовые и низкоуровневые операции
 
@@ -227,20 +1771,249 @@
 | `callback`, `userdata`, `window`, `interval`, `callbackParam`, `enabled` | Платформенные hooks получают `callback` и пользовательскими данными; iOS animation `callback` связан с `window` и интервалом кадров. `enabled` управляет iOS event pump. |
 | `pvsn`, `x` | APR version записывает версию в `pvsn`; `gb_is_power_of_two` проверяет целое `x`. |
 
-- [`os\GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7983) — Получить сведения о среде песочницы приложения, если она есть.
-- [`os\IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L8058) — Проверить, работает ли приложение на Chromebook.
-- [`os\IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L8063) — Проверить, работает ли приложение на док-станции Samsung DeX.
-- [`os\IsTV`](../../docs/core_catalog/bindings/os.lm2#L8073) — Проверить, является ли текущее устройство телевизором.
-- [`os\IsTablet`](../../docs/core_catalog/bindings/os.lm2#L8078) — Проверить, является ли текущее устройство планшетом.
-- [`os\SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7702) — Задать значение UNIX `nice` для потока.
-- [`os\SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7715) — Задать приоритет планирования потока, отличный от уровня `nice`, и политику планирования.
-- [`os\SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7661) — Задать callback для каждого сообщения Windows, вызываемый перед `TranslateMessage()`.
-- [`os\SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7666) — Задать callback для каждого события X11.
-- [`os\SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7798)
-- [`os\SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7498) — Включить или выключить обработку очереди событий SDL в Apple iOS.
-- [`os\version`](../../docs/core_catalog/bindings/os.lm2#L629)
-- [`os\apu_version`](../../docs/core_catalog/bindings/os.lm2#L1862)
-- [`os\is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2626)
+- [`os\GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L6081)
+
+  Get the application sandbox environment, if any.
+
+  **Результат:** the application sandbox environment or SDL_SANDBOX_NONE if the
+  application is not running in a sandbox environment.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetSandbox()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L659) · [SDL_system.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L667)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b9bbc068ab7ab25c).
+
+- [`os\IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L6206)
+
+  Query if the application is running on a Chromebook.
+
+  **Результат:** true if this is a Chromebook, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\IsChromebook()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L391) · [SDL_system.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L400)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1f058ab29f4766e2).
+
+- [`os\IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L6213)
+
+  Query if the application is running on a Samsung DeX docking station.
+
+  **Результат:** true if this is a DeX docking station, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\IsDeXMode()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L402) · [SDL_system.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L411)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76784b9def00f934).
+
+- [`os\IsTV`](../../docs/core_catalog/bindings/os.lm2#L6227)
+
+  Query if the current device is a TV.
+
+  **Результат:** true if the device is a TV, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\IsTV()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L632) · [SDL_system.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L643)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c68521cf3f51f5a1).
+
+- [`os\IsTablet`](../../docs/core_catalog/bindings/os.lm2#L6234)
+
+  Query if the current device is a tablet.
+
+  **Результат:** true if the device is a tablet, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\IsTablet()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L619) · [SDL_system.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L630)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dcee8ef3fee32b93).
+
+- [`os\SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L5720)
+
+  Sets the UNIX nice value for a thread.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SetLinuxThreadPriority(threadID := input_threadID; priority := input_priority)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_system.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L183) · [SDL_system.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L197)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9938693bf1dfef49).
+
+- [`os\SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L5736)
+
+  Sets the priority (not nice level) and scheduling policy for a thread.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SetLinuxThreadPriorityAndPolicy(threadID := input_threadID; sdlPriority := input_sdlPriority; schedPolicy := input_schedPolicy)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_threadprio.c:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/core/linux/SDL_threadprio.c#L283) · [SDL_system.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L199)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1cbfd36e1d121c19).
+
+- [`os\SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L5694)
+
+  Set a callback for every Windows message, run before TranslateMessage().
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SetWindowsMessageHook(callback := input_callback; userdata := input_userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_system.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L80) · [SDL_system.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L96)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_83f66e1603a9542d).
+
+- [`os\SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L5706)
+
+  Set a callback for every X11 event.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SetX11EventHook(callback := input_callback; userdata := input_userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_system.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L165) · [SDL_system.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L178)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_65fc7bb5ef3d0535).
+
+- [`os\SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L6059)
+
+  Use this function to set the animation callback on Apple iOS.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SetiOSAnimationCallback(window := input_window; interval := input_interval; callback := input_callback; callbackParam := input_callbackParam)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_system.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L242) · [SDL_system.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L281)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a1cc519a8f1a1150).
+
+- [`os\SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L5498)
+
+  Use this function to enable or disable the SDL event pump on Apple iOS.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SetiOSEventPump(enabled := input_enabled)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_system.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L283) · [SDL_system.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L296)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3fc968127ce5882a).
+
+- [`os\version`](../../docs/core_catalog/bindings/os.lm2#L1207)
+
+  Return APR's version information information in a numeric form.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\version(pvsn := input_pvsn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_version.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_version.h#L146) · [apr_version.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_version.h#L152)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4bfc5ebc665dab20).
+
+- [`os\apu_version`](../../docs/core_catalog/bindings/os.lm2#L1535)
+
+  Return APR-util's version information information in a numeric form.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr_util\apu_version(pvsn := input_pvsn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apu_version.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apu_version.h#L121) · [apu_version.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apu_version.h#L127)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e32c57226c3109ba).
+
+- [`os\is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L1630)
+
+  /////////////////////////////////////////////////////////////
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\is_power_of_two(x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:792](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L792) · [gb.h:799](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L799)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9969bf89bc7a0aef).
 
 ### Подготовка и сброс состояния
 
@@ -248,8 +2021,40 @@
 
 `flags` — битовая маска SDL_INIT_*; выбранные подсистемы инициализируются или завершаются.
 
-- [`os\InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L8109) — Инициализировать библиотеку SDL.
-- [`os\QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L8114) — Завершить работу указанных подсистем SDL.
+- [`os\InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5469)
+
+  Compatibility function to initialize the SDL library.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\InitSubSystem(flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_init.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L240) · [SDL_init.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L257)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_409294002a7c55de).
+
+- [`os\QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5478)
+
+  Shut down specific SDL subsystems.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\QuitSubSystem(flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_init.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L259) · [SDL_init.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L274)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a6031578eaa41546).
 
 ### Цикл жизни приложения
 
@@ -257,13 +2062,117 @@
 
 Аргументов нет: каждая функция сообщает SDL о названном в её имени событии жизненного цикла приложения.
 
-- [`os\OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L8348) — Сообщить об `onApplicationDidChangeStatusBarOrientation` из приложения iOS с внешней обработкой событий.
-- [`os\OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L8350) — Сообщить об `onApplicationDidEnterBackground` из приложения iOS с внешней обработкой событий.
-- [`os\OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L8352) — Сообщить об `onApplicationDidBecomeActive` из приложения iOS с внешней обработкой событий.
-- [`os\OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L8354) — Сообщить об `onApplicationDidReceiveMemoryWarning` из приложения iOS с внешней обработкой событий.
-- [`os\OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L8356) — Сообщить об `onApplicationWillResignActive` из приложения iOS с внешней обработкой событий.
-- [`os\OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L8358) — Сообщить об `onApplicationWillEnterForeground` из приложения iOS с внешней обработкой событий.
-- [`os\OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L8360) — Сообщить об `onApplicationWillTerminate` из приложения iOS с внешней обработкой событий.
+- [`os\OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L6382)
+
+  Let iOS apps with external event handling report onApplicationDidChangeStatusBarOrientation.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\OnApplicationDidChangeStatusBarOrientation()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L776) · [SDL_system.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L791)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_487aa4fa878cacea).
+
+- [`os\OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6388)
+
+  Let iOS apps with external event handling report onApplicationDidEnterBackground.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\OnApplicationDidEnterBackground()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L723) · [SDL_system.h:738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L738)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b05faf77ff165a92).
+
+- [`os\OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6394)
+
+  Let iOS apps with external event handling report onApplicationDidBecomeActive.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\OnApplicationDidEnterForeground()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L757) · [SDL_system.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L772)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57ce2af1b08dd481).
+
+- [`os\OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L6400)
+
+  Let iOS apps with external event handling report onApplicationDidReceiveMemoryWarning.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\OnApplicationDidReceiveMemoryWarning()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L689) · [SDL_system.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L704)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d4df74aee44a6ae).
+
+- [`os\OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6406)
+
+  Let iOS apps with external event handling report onApplicationWillResignActive.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\OnApplicationWillEnterBackground()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L706) · [SDL_system.h:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L721)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff0e31513d1acad6).
+
+- [`os\OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6412)
+
+  Let iOS apps with external event handling report onApplicationWillEnterForeground.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\OnApplicationWillEnterForeground()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_system.h:740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L740) · [SDL_system.h:755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L755)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3c2415525a8f0f03).
+
+- [`os\OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L6418)
+
+  Let iOS apps with external event handling report onApplicationWillTerminate.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\OnApplicationWillTerminate()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_video.c:6210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_video.c#L6210) · [SDL_system.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L672)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a167feae4a3dd4e2).
 
 ### Символы, строки и преобразования
 
@@ -271,8 +2180,37 @@
 
 Аргументов нет: результат — строка версии APR или APR-util.
 
-- [`os\version_string`](../../docs/core_catalog/bindings/os.lm2#L342)
-- [`os\apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1774)
+- [`os\version_string`](../../docs/core_catalog/bindings/os.lm2#L1103)
+
+  Return APR's version information as a string.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\version_string()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [apr_version.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_version.h#L154) · [apr_version.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_version.h#L155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_593dc0c95709b738).
+
+- [`os\apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1511)
+
+  Return APU's version information as a string.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr_util\apu_version_string()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [apu_version.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apu_version.h#L129) · [apu_version.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apu_version.h#L130)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ba740464e3b6fd1d).
 
 <a id="purpose-timing"></a>
 ## Время, задержки и планирование
@@ -285,15 +2223,146 @@
 | `ostime`, `aprtime`, `cont` | APR native-time get/put преобразует системное время и время APR; `cont` владеет созданным представлением. |
 | `ms` | `gb_sleep_ms` задаёт задержку в миллисекундах; yield и utc_time_now вызываются без аргументов. |
 
-- [`os\SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7892) — Задать `hint` с указанным приоритетом.
-- [`os\os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L587) — Получить календарные компоненты времени в формате платформы.
-- [`os\os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L406) — Преобразовать календарные компоненты времени в формат APR.
-- [`os\os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L592) — Получить числовое значение времени в формате платформы.
-- [`os\os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L411) — Преобразовать числовое значение времени в формат APR.
-- [`os\sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L2697)
-- [`os\utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2600)
-- [`os\yield`](../../docs/core_catalog/bindings/os.lm2#L2610)
-- [`os\yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2615)
+- [`os\SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L5875)
+
+  Set a hint with a specific priority.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SetHintWithPriority(name := input_name; value := input_value; priority := input_priority)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_hints.h:4862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4862) · [SDL_hints.h:4883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4883)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c56436fd822f9f31).
+
+- [`os\os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L856)
+
+  Get the exploded time in the platforms native format.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_exp_time_get(ostime := input_ostime; aprtime := input_aprtime)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L271) · [apr_portable.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L276)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2e1c40dc84105770).
+
+- [`os\os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L667)
+
+  Put the exploded time in the APR format.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_exp_time_put(aprtime := input_aprtime; ostime := input_ostime; cont := input_cont)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L469) · [apr_portable.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L475)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2646947f72102820).
+
+- [`os\os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L869)
+
+  Get the imploded time in the platforms native format.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_imp_time_get(ostime := input_ostime; aprtime := input_aprtime)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L279) · [apr_portable.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L284)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a016da5902164ea8).
+
+- [`os\os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L682)
+
+  Put the imploded time in the APR format.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_imp_time_put(aprtime := input_aprtime; ostime := input_ostime; cont := input_cont)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L459) · [apr_portable.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L465)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1069d2a0e99e7c16).
+
+- [`os\sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L1717)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\sleep_ms(ms := input_ms)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2121](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2121)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8e3e40488a5ab0b2).
+
+- [`os\utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2251)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\utc_time_now()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [gb.h:2120](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2120)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_21eb697661654123).
+
+- [`os\yield`](../../docs/core_catalog/bindings/os.lm2#L2273)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\yield()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [gb.h:2149](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2149)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_477df23ada38cdb7).
+
+- [`os\yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2279)
+
+  Fences
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\yield_thread()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [gb.h:913](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L913) · [gb.h:914](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L914)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b8d5d5bcb3d52dc2).
 
 <a id="purpose-hooks"></a>
 ## Сигналы, события и callback
@@ -306,22 +2375,273 @@
 | `fmt`, `varargs`, `ap`, `statcode`, `buf`, `bufsize` | SetError форматирует текст ошибки; `apr_strerror` преобразует `statcode` в строку с заданной ёмкость в байтах. |
 | `szName`, `szHookName`, `pfn`, `nOrder`, `aszPre`, `aszSucc`, `aHooks` | APR hooks регистрируются по имени с функцией, порядком и зависимостями before/after; `aHooks` задаёт сортируемый набор. |
 
-- [`os\AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7824) — Добавить функцию наблюдения за указанным `hint`.
-- [`os\GetHint`](../../docs/core_catalog/bindings/os.lm2#L8241) — Получить значение `hint`.
-- [`os\GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7752) — Получить булево значение параметра `hint`.
-- [`os\RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7829) — Удалить функцию наблюдения за указанным `hint`.
-- [`os\ResetHint`](../../docs/core_catalog/bindings/os.lm2#L8246) — Сбросить `hint` к значению по умолчанию.
-- [`os\ResetHints`](../../docs/core_catalog/bindings/os.lm2#L8364) — Сбросить все `hint` к значениям по умолчанию.
-- [`os\SetError`](../../docs/core_catalog/bindings/os.lm2#L7769) — Задать сообщение об ошибке SDL для текущего потока.
-- [`os\SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7918) — Задать сообщение об ошибке SDL для текущего потока.
-- [`os\SetHint`](../../docs/core_catalog/bindings/os.lm2#L8277) — Задать `hint` с обычным приоритетом.
-- [`os\hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1900) — Вывести все сведения о текущем обработчике.
-- [`os\hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1779) — Удалить все зарегистрированные функции.
-- [`os\hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1784) — Упорядочить все функции, зарегистрированные для указанного обработчика.
-- [`os\hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1873) — Зарегистрировать обработчик для последующего упорядочивания.
-- [`os\optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1705)
-- [`os\optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1888)
-- [`os\strerror`](../../docs/core_catalog/bindings/os.lm2#L24)
+- [`os\AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5780)
+
+  Add a function to watch a particular hint.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\AddHintCallback(name := input_name; callback := input_callback; userdata := input_userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_hints.h:4996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4996) · [SDL_hints.h:5015](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L5015)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_22cae20e06e2905e).
+
+- [`os\GetHint`](../../docs/core_catalog/bindings/os.lm2#L5557)
+
+  Get the value of a hint.
+
+  **Результат:** the string value of a hint or NULL if the hint isn't set.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetHint(name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_hints.h:4942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4942) · [SDL_hints.h:4955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4955)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94be8a349b936058).
+
+- [`os\GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L5842)
+
+  Get the boolean value of a hint variable.
+
+  **Результат:** the boolean value of a hint or the provided default value if the
+  hint does not exist.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetHintBoolean(name := input_name; default_value := input_default_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_hints.h:4957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4957) · [SDL_hints.h:4972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4972)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a023738841552e12).
+
+- [`os\RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5793)
+
+  Remove a function watching a particular hint.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\RemoveHintCallback(name := input_name; callback := input_callback; userdata := input_userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_hints.h:5017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L5017) · [SDL_hints.h:5031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L5031)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_10db4ea264fc1277).
+
+- [`os\ResetHint`](../../docs/core_catalog/bindings/os.lm2#L5538)
+
+  Reset a hint to the default value.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\ResetHint(name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_hints.h:4907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4907) · [SDL_hints.h:4925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4925)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32657fa205e68ea7).
+
+- [`os\ResetHints`](../../docs/core_catalog/bindings/os.lm2#L6430)
+
+  Reset all hints to the default values.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\ResetHints()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_hints.h:4927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4927) · [SDL_hints.h:4940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4940)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d02cc445f8f2bc4).
+
+- [`os\SetError`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4eb1dada236a9155)
+
+  Set the SDL error message for the current thread.
+
+  **Результат:** false.
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [SDL_error.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L62) · [SDL_error.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L89)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4eb1dada236a9155).
+
+- [`os\SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L5764)
+
+  Set the SDL error message for the current thread.
+
+  **Результат:** false.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SetErrorV(fmt := input_fmt; ap := input_ap)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_error.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L91) · [SDL_error.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L108)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b7b6140197a0c24).
+
+- [`os\SetHint`](../../docs/core_catalog/bindings/os.lm2#L5601)
+
+  Set a hint with normal priority.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SetHint(name := input_name; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_hints.h:4885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4885) · [SDL_hints.h:4905](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4905)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_61d44efcce78c66a).
+
+- [`os\hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1452)
+
+  Print all of the information about the current hook. This is used for debugging purposes.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr_util\hook_debug_show(szName := input_szName; aszPre := input_aszPre; aszSucc := input_aszSucc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_hooks.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_hooks.h#L337) · [apr_hooks.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_hooks.h#L344)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f2798b17fcef3bf4).
+
+- [`os\hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1519)
+
+  Remove all currently registered functions.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr_util\hook_deregister_all()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [apr_hooks.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_hooks.h#L348) · [apr_hooks.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_hooks.h#L351)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_bad3f18a02484903).
+
+- [`os\hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1525)
+
+  Sort all of the registered functions for a given hook.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr_util\hook_sort_all()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [apr_hooks.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_hooks.h#L332) · [apr_hooks.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_hooks.h#L335)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3f57e94f41348b69).
+
+- [`os\hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1475)
+
+  Register a hook function to be sorted.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr_util\hook_sort_register(szHookName := input_szHookName; aHooks := input_aHooks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_hooks.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_hooks.h#L325) · [apr_hooks.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_hooks.h#L330)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_140d5b89a8157590).
+
+- [`os\optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1438)
+
+  Function to implement the APR_OPTIONAL_HOOK Macro
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr_util\optional_hook_add(szName := input_szName; pfn := input_pfn; aszPre := input_aszPre; aszSucc := input_aszSucc; nOrder := input_nOrder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_optional_hooks.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_optional_hooks.h#L35) · [apr_optional_hooks.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_optional_hooks.h#L48)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_9e37ab8e8043b221).
+
+- [`os\optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1386)
+
+  **Результат:** the hook structure for a given hook
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr_util\optional_hook_get(szName := input_szName)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_optional_hooks.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_optional_hooks.h#L69) · [apr_optional_hooks.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_optional_hooks.h#L74)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_46f0e26ed0b5aefd).
+
+- [`os\strerror`](../../docs/core_catalog/bindings/os.lm2#L122)
+
+  Return a human readable string describing the specified error.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\strerror(statcode := input_statcode; buf := input_buf; bufsize := input_bufsize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_errno.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_errno.h#L46) · [apr_errno.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_errno.h#L52)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fcd46e3fceb303d0).
 
 <a id="purpose-initialization"></a>
 ## Инициализация и завершение
@@ -334,9 +2654,57 @@
 
 `appname`, `appversion`, `appidentifier` задают основные metadata приложения. Для отдельного свойства `name` выбирает ключ, `value` задаёт значение; операция чтения возвращает сохранённую строку.
 
-- [`os\GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L8236) — Получить метаданные приложения.
-- [`os\SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L8142) — Задать основные метаданные приложения.
-- [`os\SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L8272) — Задать метаданные приложения набором свойств.
+- [`os\GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5550)
+
+  Get metadata about your app.
+
+  **Результат:** the current value of the metadata property, or the default if it
+  is not set, NULL for properties with no default.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetAppMetadataProperty(name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_init.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L479) · [SDL_init.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L500)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7dd0ba0b89583c9f).
+
+- [`os\SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L5527)
+
+  Specify basic metadata about your app.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SetAppMetadata(appname := input_appname; appversion := input_appversion; appidentifier := input_appidentifier)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/SDL.c#L121) · [SDL_init.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L369)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00cb291fde5be83f).
+
+- [`os\SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5593)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SetAppMetadataProperty(name := input_name; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_init.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L469)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_186b0da8a461c7ac).
 
 ### Подготовка и сброс состояния
 
@@ -347,16 +2715,167 @@
 | `flags`, `argc`, `argv`, `env` | SDL `flags` выбирает подсистемы; APR app init получает `argv`/environment и обновляет параметры согласно платформенному startup. |
 | `a`, `core`, `thread` | GB affinity `a` хранит топологию CPU; `core`/`thread` выбирает доступный аппаратный поток для привязки. |
 
-- [`os\Init`](../../docs/core_catalog/bindings/os.lm2#L8104) — Инициализировать библиотеку SDL.
-- [`os\Quit`](../../docs/core_catalog/bindings/os.lm2#L8362) — Завершить работу всех инициализированных подсистем.
-- [`os\WasInit`](../../docs/core_catalog/bindings/os.lm2#L8119) — Получить маску указанных подсистем, которые сейчас инициализированы.
-- [`os\app_initialize`](../../docs/core_catalog/bindings/os.lm2#L423) — Подготовить нормализованные `argc`, `argv` и при необходимости `env` с учётом особенностей платформы: служб Win32, кодовых страниц и сигналов.
-- [`os\initialize`](../../docs/core_catalog/bindings/os.lm2#L322) — Инициализировать внутренние структуры данных APR.
-- [`os\terminate`](../../docs/core_catalog/bindings/os.lm2#L332) — Освободить внутренние структуры APR, которые не освобождаются автоматически. После работы с APR нужно вызвать `apr_terminate` по одному разу на каждый вызов `apr_initialize()` или `apr_app_initialize()`.
-- [`os\terminate2`](../../docs/core_catalog/bindings/os.lm2#L337) — Освободить внутренние структуры APR, которые не освобождаются автоматически, как в `apr_terminate()`; после работы с APR нужно вызвать `apr_terminate()` или `apr_terminate2`.
-- [`os\affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2750)
-- [`os\affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2369)
-- [`os\affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2272)
+- [`os\Init`](../../docs/core_catalog/bindings/os.lm2#L5462)
+
+  Initialize the SDL library.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\Init(flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_init.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L181) · [SDL_init.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L238)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2aa61475695e0c60).
+
+- [`os\Quit`](../../docs/core_catalog/bindings/os.lm2#L6424)
+
+  Clean up all initialized subsystems.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\Quit()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_init.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L292) · [SDL_init.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L310)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_67dc2ab451e17925).
+
+- [`os\WasInit`](../../docs/core_catalog/bindings/os.lm2#L5451)
+
+  Get a mask of the specified subsystems which are currently initialized.
+
+  **Результат:** a mask of all initialized subsystems if `flags` is 0, otherwise it
+  returns the initialization status of the specified subsystems.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\WasInit(flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_init.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L276) · [SDL_init.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L290)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2714e745a6ad9e07).
+
+- [`os\app_initialize`](../../docs/core_catalog/bindings/os.lm2#L732)
+
+  Set up an application with normalized argc, argv (and optionally env) in order to deal with platform-specific oddities, such as Win32 services, code pages and signals. This must be the first function called for any APR program. See apr_initialize() if this is a library consumer of apr. Otherwise, this call is identical to apr_initialize(), and must be closed with a call to apr_terminate() at the end of program execution.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\app_initialize(argc := input_argc; argv := input_argv; env := input_env)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_general.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L186) · [apr_general.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L198)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fce9271aefbeb732).
+
+- [`os\initialize`](../../docs/core_catalog/bindings/os.lm2#L1094)
+
+  Setup any APR internal data structures. This MUST be the first function called for any APR library. It is safe to call apr_initialize several times as long as apr_terminate() is called the same number of times. See apr_app_initialize() if this is an application, rather than a library consumer of apr.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\initialize()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [apr_general.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L177) · [apr_general.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L184)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ec6699cedc87f849).
+
+- [`os\terminate`](../../docs/core_catalog/bindings/os.lm2#L1114)
+
+  Tear down any APR internal data structures which aren't torn down automatically. apr_terminate must be called once for every call to apr_initialize() or apr_app_initialize(). An APR program must call this function at termination once it has stopped using APR services. The APR developers suggest using atexit(apr_terminate) to ensure this is called. When using APR from a language other than C that has problems with the calling convention, use apr_terminate2() instead.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\terminate()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [apr_general.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L202) · [apr_general.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L213)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e088ee009e819d70).
+
+- [`os\terminate2`](../../docs/core_catalog/bindings/os.lm2#L1123)
+
+  Tear down any APR internal data structures which aren't torn down automatically, same as apr_terminate() An APR program must call either the apr_terminate() or apr_terminate2 function once it it has finished using APR services. The APR developers suggest using `atexit`(apr_terminate) to ensure this is done. apr_terminate2 exists to allow non-c language apps to tear down apr, while apr_terminate() is recommended from c language applications.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\terminate2()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [apr_general.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L215) · [apr_general.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L224)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0e010497c34f7c33).
+
+- [`os\affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2295)
+
+  IMPORTANT TODO(bill): This gbAffinity stuff for linux needs be improved a lot! NOTE(zangent): I have to read /proc/cpuinfo to get the number of threads per core.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\affinity_init(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:5081](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L5081) · [gb.h:1049](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1049)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_1322e1ba75833e44).
+
+- [`os\affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2039)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\affinity_set(a := input_a; core := input_core; thread := input_thread)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1051](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1051)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d5eef3bb6c109d34).
+
+- [`os\affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2025)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\affinity_thread_count_for_core(a := input_a; core := input_core)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1052](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1052)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3fc1e303bcbf1768).
 
 ### Каталоги LDAP
 
@@ -370,13 +2889,75 @@
 | `cert_auth_file`, `cert_file_type` | Файл доверенного CA и тип/формат сертификата для настройки TLS. |
 | `result_err` | Выходное описание результата или ошибки, выделяемое из `pool`. |
 
-- [`os\ldap_get_option`](../../docs/core_catalog/bindings/os.lm2#L1734) — Получить параметр LDAP в APR.
-- [`os\ldap_info`](../../docs/core_catalog/bindings/os.lm2#L1834) — Получить сведения о LDAP в APR.
-- [`os\ldap_init`](../../docs/core_catalog/bindings/os.lm2#L1764) — Инициализировать LDAP в APR.
-- [`os\ldap_rebind_init`](../../docs/core_catalog/bindings/os.lm2#L1810) — Инициализировать блокировку повторной привязки LDAP в APR.
-- [`os\ldap_set_option`](../../docs/core_catalog/bindings/os.lm2#L1720) — Задать параметр LDAP в APR.
-- [`os\ldap_ssl_deinit`](../../docs/core_catalog/bindings/os.lm2#L1789) — Завершить работу SSL для LDAP в APR.
-- [`os\ldap_ssl_init`](../../docs/core_catalog/bindings/os.lm2#L1748)
+- [`os\ldap_get_option`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4aaa1548f62a4f22)
+
+  APR LDAP get option function
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+
+  Источник: [apr_ldap_option.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L205) · [apr_ldap_option.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L217)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4aaa1548f62a4f22).
+
+- [`os\ldap_info`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4b413b6d75915493)
+
+  APR LDAP info function
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+
+  Источник: [apr_ldap_init.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L146) · [apr_ldap_init.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L154)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4b413b6d75915493).
+
+- [`os\ldap_init`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_48c47bb17372a2ab)
+
+  APR LDAP initialise function
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+
+  Источник: [apr_ldap_init.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L105) · [apr_ldap_init.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L139)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_48c47bb17372a2ab).
+
+- [`os\ldap_rebind_init`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4d00e96a31030c5e)
+
+  APR LDAP initialize rebind lock
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+
+  Источник: [apr_ldap_rebind.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L45) · [apr_ldap_rebind.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L51)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4d00e96a31030c5e).
+
+- [`os\ldap_set_option`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2d6016c025484b8a)
+
+  APR LDAP set option function
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+
+  Источник: [apr_ldap_option.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L223) · [apr_ldap_option.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L239)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2d6016c025484b8a).
+
+- [`os\ldap_ssl_deinit`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_91fcfa5753909a00)
+
+  APR LDAP SSL De-Initialise function
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+
+  Источник: [apr_ldap_init.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L94) · [apr_ldap_init.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L103)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_91fcfa5753909a00).
+
+- [`os\ldap_ssl_init`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7a3cacdf1c29c9b0)
+
+  APR LDAP SSL Initialise function
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+
+  Источник: [apr_ldap_init.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L66) · [apr_ldap_init.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L89)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7a3cacdf1c29c9b0).
 
 ### Упорядоченное хранение и поиск
 
@@ -387,10 +2968,69 @@ Skip list хранит элементы в заданном порядке ср�
 | `sl`, `p`, `to` | `sl` — skiplist; init создаёт её в pool `p`, preheight задаётся целым `to`. |
 | `XXX1`, `XXX2`, `myfree` | `XXX1`/`XXX2` — comparator-функции APR для порядка элементов и поиска; `myfree` вызывается для освобождаемого элемента. |
 
-- [`os\skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L61) — Удалить каждый элемент списка с пропусками.
-- [`os\skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L777) — Создать новый список с пропусками.
-- [`os\skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L89) — Задать функции сравнения для поиска в списке с пропусками.
-- [`os\skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L36) — Задать максимальную высоту списка с пропусками.
+- [`os\skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L393)
+
+  Remove each element from the skip list.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_destroy(sl := input_sl; myfree := input_myfree)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L312) · [apr_skiplist.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L317)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a05e3436021b76ad).
+
+- [`os\skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L949)
+
+  Allocate a new skip list Unlike most APR functions, a pool is optional. If no pool is provided, the C standard library heap functions will be used instead.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_init(sl := input_sl; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L90) · [apr_skiplist.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L97)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_21ca28a32df250ae).
+
+- [`os\skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L368)
+
+  Set the comparison functions to be used for searching the skip list. If existing comparison functions are being replaced, the index will be replaced during this call. That is a potentially expensive operation.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_set_compare(sl := input_sl; XXX1 := input_XXX1; XXX2 := input_XXX2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L99) · [apr_skiplist.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L109)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d4d62e9ce62635d9).
+
+- [`os\skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L414)
+
+  Set a predefined maximum height for the skip list. When a preheight is used, the height of each inserted element is computed randomly up to this preheight instead of the current skip list's height plus one used by the default implementation. Using a preheight can probably ensure more fairness with long living elements (since with an adaptative height, former elements may have been created with a low height, hence a longest path to reach them while the skip list grows). On the other hand, the default behaviour (preheight <= 0) with a growing and decreasing maximum height is more adaptative/suitable for short living values.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_set_preheight(sl := input_sl; to := input_to)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L352) · [apr_skiplist.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L366)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b22f932a198d4d51).
 
 ### Символы, строки и преобразования
 
@@ -398,7 +3038,19 @@ Skip list хранит элементы в заданном порядке ср�
 
 `a` — gbAffinity, ресурсы которого освобождает `gb_affinity_destroy`.
 
-- [`os\affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2745)
+- [`os\affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2288)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\affinity_destroy(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1050](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1050)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_2f9649307cb2c4d9).
 
 ### Побайтовые и низкоуровневые операции
 
@@ -406,7 +3058,19 @@ Skip list хранит элементы в заданном порядке ср�
 
 `mask` — 64-битное целое; результат — количество единичных битов.
 
-- [`os\count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L2677)
+- [`os\count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L1736)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\count_set_bits(mask := input_mask)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2157](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2157)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_4d253ce1e719ffe9).
 
 ### Выделение и изменение размера
 
@@ -414,7 +3078,19 @@ Skip list хранит элементы в заданном порядке ср�
 
 `s` — gbScratchMemory; `start` и `size` задают внешнюю область памяти и её длину в байтах для scratch allocator.
 
-- [`os\scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2520)
+- [`os\scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2202)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\scratch_memory_init(s := input_s; start := input_start; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1283](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1283)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_383a53f98977704b).
 
 ### Платформа и возможности процессора
 
@@ -422,8 +3098,33 @@ Skip list хранит элементы в заданном порядке ср�
 
 `modes` — выходной массив gbVideoMode, `max_mode_count` — его ёмкость в элементах. `get_fullscreen_modes` возвращает число записанных режимов; get_desktop вызывается без аргументов и возвращает текущий режим.
 
-- [`os\video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2605)
-- [`os\video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2294)
+- [`os\video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2237)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\video_mode_get_desktop()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [gb.h:2497](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2497)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8279e7a9a52a15c4).
+
+- [`os\video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2214)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\video_mode_get_fullscreen_modes(modes := input_modes; max_mode_count := input_max_mode_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2498](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2498)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_977c0a6eaee9a684).
 
 <a id="purpose-support"></a>
 ## Системные вспомогательные операции
@@ -439,28 +3140,323 @@ Skip list хранит элементы в заданном порядке ср�
 | `category`, `priority`, `fmt`, `varargs`, `ap` | Log получает категорию, уровень и строку формата с аргументами; SetLogPriority задаёт фильтр сообщений категории. |
 | `prefix`, `callback`, `userdata` | `prefix` задаёт строку уровня; `callback`/`userdata` устанавливает либо получает функцию вывода журнала. |
 
-- [`os\Log`](../../docs/core_catalog/bindings/os.lm2#L7764) — Записать сообщение с категорией `SDL_LOG_CATEGORY_APPLICATION` и приоритетом `SDL_LOG_PRIORITY_INFO`.
-- [`os\LogCritical`](../../docs/core_catalog/bindings/os.lm2#L7614) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_CRITICAL`.
-- [`os\LogDebug`](../../docs/core_catalog/bindings/os.lm2#L7619) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_DEBUG`.
-- [`os\LogInfo`](../../docs/core_catalog/bindings/os.lm2#L7629) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_INFO`.
-- [`os\LogMessage`](../../docs/core_catalog/bindings/os.lm2#L7587) — Записать сообщение с указанными категорией и приоритетом.
-- [`os\LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7601) — Записать сообщение с указанными категорией и приоритетом.
-- [`os\LogTrace`](../../docs/core_catalog/bindings/os.lm2#L7634) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_TRACE`.
-- [`os\LogVerbose`](../../docs/core_catalog/bindings/os.lm2#L7639) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_VERBOSE`.
-- [`os\LogWarn`](../../docs/core_catalog/bindings/os.lm2#L7644) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_WARN`.
-- [`os\GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L8331) — Получить число доступных логических ядер процессора.
-- [`os\GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7519) — Получить приоритет указанной категории журнала.
-- [`os\SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7573) — Задать приоритет указанной категории журнала.
-- [`os\SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7727) — Задать префикс сообщений журнала указанного приоритета.
-- [`os\ClearError`](../../docs/core_catalog/bindings/os.lm2#L7928) — Очистить предыдущее сообщение об ошибке этого потока.
-- [`os\GetError`](../../docs/core_catalog/bindings/os.lm2#L7973) — Получить сообщение о последней ошибке текущего потока.
-- [`os\LogError`](../../docs/core_catalog/bindings/os.lm2#L7624) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_ERROR`.
-- [`os\OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L8083) — Установить ошибку выделения памяти.
-- [`os\GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7963) — Получить функцию вывода журнала по умолчанию.
-- [`os\GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L8174) — Получить текущую функцию вывода журнала.
-- [`os\ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L8366) — Сбросить все приоритеты к значениям по умолчанию.
-- [`os\SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7656) — Заменить функцию вывода журнала по умолчанию своей функцией.
-- [`os\SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L8129) — Задать приоритет всех категорий журнала.
+- [`os\Log`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_03319629d92a113e)
+
+  Log a message with SDL_LOG_CATEGORY_APPLICATION and SDL_LOG_PRIORITY_INFO.
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [SDL_log.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L227) · [SDL_log.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L248)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_03319629d92a113e).
+
+- [`os\LogCritical`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbe0efbfd7bde1a3)
+
+  Log a message with SDL_LOG_PRIORITY_CRITICAL.
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [SDL_log.h:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L393) · [SDL_log.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L415)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbe0efbfd7bde1a3).
+
+- [`os\LogDebug`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a7c83708eee6fea1)
+
+  Log a message with SDL_LOG_PRIORITY_DEBUG.
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [SDL_log.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L297) · [SDL_log.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L319)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a7c83708eee6fea1).
+
+- [`os\LogInfo`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b17672d9fdc60ce9)
+
+  Log a message with SDL_LOG_PRIORITY_INFO.
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [SDL_log.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L321) · [SDL_log.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L343)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b17672d9fdc60ce9).
+
+- [`os\LogMessage`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a2aaec18f6532e8)
+
+  Log a message with the specified category and priority.
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [SDL_log.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L417) · [SDL_log.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L440)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a2aaec18f6532e8).
+
+- [`os\LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L5923)
+
+  Log a message with the specified category and priority.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\LogMessageV(category := input_category; priority := input_priority; fmt := input_fmt; ap := input_ap)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_log.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L444) · [SDL_log.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L466)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_07e152253befec32).
+
+- [`os\LogTrace`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_acd777fbb0962b24)
+
+  Log a message with SDL_LOG_PRIORITY_TRACE.
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [SDL_log.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L250) · [SDL_log.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L272)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_acd777fbb0962b24).
+
+- [`os\LogVerbose`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_93c5a19e10c5e37e)
+
+  Log a message with SDL_LOG_PRIORITY_VERBOSE.
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [SDL_log.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L274) · [SDL_log.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L295)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_93c5a19e10c5e37e).
+
+- [`os\LogWarn`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79b174b0ec5c4b5b)
+
+  Log a message with SDL_LOG_PRIORITY_WARN.
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [SDL_log.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L345) · [SDL_log.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L367)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79b174b0ec5c4b5b).
+
+- [`os\GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L6307)
+
+  Get the number of logical CPU cores available.
+
+  **Результат:** the total number of logical CPU cores. On CPUs that include
+  technologies such as hyperthreading, the number of logical cores
+  may be more than the number of physical cores.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetNumLogicalCPUCores()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_cpuinfo.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L62) · [SDL_cpuinfo.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L73)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d9cdddf02e8d36c).
+
+- [`os\GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5624)
+
+  Get the priority of a particular log category.
+
+  **Результат:** the SDL_LogPriority for the requested category.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetLogPriority(category := input_category)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_log.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L174) · [SDL_log.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L186)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ab35f1945c1cf10).
+
+- [`os\SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5907)
+
+  Set the priority of a particular log category.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SetLogPriority(category := input_category; priority := input_priority)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_log.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L158) · [SDL_log.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L172)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c9a339abddbdc0d).
+
+- [`os\SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L5666)
+
+  Set the text prepended to log messages of a given priority.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SetLogPriorityPrefix(priority := input_priority; prefix := input_prefix)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_log.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L202) · [SDL_log.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L225)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae4227a432913277).
+
+- [`os\ClearError`](../../docs/core_catalog/bindings/os.lm2#L6101)
+
+  Clear any previous error message for this thread.
+
+  **Результат:** true.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\ClearError()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_error.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L160) · [SDL_error.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L172)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee181ac0f24ca426).
+
+- [`os\GetError`](../../docs/core_catalog/bindings/os.lm2#L6275)
+
+  Retrieve a message about the last error that occurred on the current thread.
+
+  **Результат:** a message with information about the specific error that occurred,
+  or an empty string if there hasn't been an error message set since
+  the last call to SDL_ClearError().
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetError()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_error.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L123) · [SDL_error.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L158)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58a362bedd3f6501).
+
+- [`os\LogError`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e03aba7bf5e45f79)
+
+  Log a message with SDL_LOG_PRIORITY_ERROR.
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [SDL_log.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L369) · [SDL_log.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L391)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e03aba7bf5e45f79).
+
+- [`os\OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L6241)
+
+  Set an error indicating that memory allocation failed.
+
+  **Результат:** false.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\OutOfMemory()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_error.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L110) · [SDL_error.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L121)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0751845f66631d7a).
+
+- [`os\GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6070)
+
+  Get the default log output function.
+
+  **Результат:** the default log output callback. It should be called with NULL for
+  the userdata argument.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetDefaultLogOutputFunction()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_log.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L487) · [SDL_log.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L500)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_98b82d2ba78262eb).
+
+- [`os\GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6027)
+
+  Get the current log output function.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\GetLogOutputFunction(callback := input_callback; userdata := input_userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_log.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L502) · [SDL_log.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L517)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c49dc98dcd21b67e).
+
+- [`os\ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6436)
+
+  Reset all priorities to default.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\ResetLogPriorities()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_log.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L188) · [SDL_log.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L200)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d24cc31ddcd3450).
+
+- [`os\SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L5652)
+
+  Replace the default log output function with one of your own.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SetLogOutputFunction(callback := input_callback; userdata := input_userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_log.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L519) · [SDL_log.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L532)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4b05f6f68c14bc14).
+
+- [`os\SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L5488)
+
+  Set the priority of all log categories.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\sdl\SetLogPriorities(priority := input_priority)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_log.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L144) · [SDL_log.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L156)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1e94b0f8a8ae2ac9).
 
 ### Побайтовые и низкоуровневые операции
 
@@ -475,34 +3471,405 @@ Skip list хранит элементы в заданном порядке ср�
 | `i`, `is_down`, `prefix`, `condition`, `file`, `line`, `msg`, `varargs` | Endian swap получает целое `i`; key_state_update — новый признак нажатия. Assert handler получает условие, место и сообщение. |
 | `vm` | Описание области виртуальной памяти gb для очистки или сокращения. `lead_size` и `size` задают отступ сохраняемой области и её размер в байтах. |
 
-- [`os\dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1690)
-- [`os\dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1883)
-- [`os\generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L101)
-- [`os\align_forward`](../../docs/core_catalog/bindings/os.lm2#L2305)
-- [`os\assert_handler`](../../docs/core_catalog/bindings/os.lm2#L2536)
-- [`os\binary_search`](../../docs/core_catalog/bindings/os.lm2#L2414)
-- [`os\default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2225)
-- [`os\dll_load`](../../docs/core_catalog/bindings/os.lm2#L2781)
-- [`os\dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2647)
-- [`os\endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2657)
-- [`os\endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2662)
-- [`os\endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L2667)
-- [`os\key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2459)
-- [`os\lfence`](../../docs/core_catalog/bindings/os.lm2#L2580)
-- [`os\mfence`](../../docs/core_catalog/bindings/os.lm2#L2585)
-- [`os\pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2316)
-- [`os\pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2321)
-- [`os\pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2771)
-- [`os\pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2326)
-- [`os\pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2331)
-- [`os\rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2590)
-- [`os\reverse`](../../docs/core_catalog/bindings/os.lm2#L2381)
-- [`os\sfence`](../../docs/core_catalog/bindings/os.lm2#L2595)
-- [`os\shuffle`](../../docs/core_catalog/bindings/os.lm2#L2386)
-- [`os\vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2722)
-- [`os\vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2198)
-- [`os\zero_size`](../../docs/core_catalog/bindings/os.lm2#L2342)
-- [`os\memchr`](../../docs/core_catalog/bindings/os.lm2#L49)
+- [`os\dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1463)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr_util\dynamic_fn_register(szName := input_szName; pfn := input_pfn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_optional.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_optional.h#L60) · [apr_optional.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_optional.h#L61)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f8d951be2bf15aaa).
+
+- [`os\dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1396)
+
+  Private function! DO NOT USE!
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr_util\dynamic_fn_retrieve(szName := input_szName)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_optional.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_optional.h#L75) · [apr_optional.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_optional.h#L78)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_574657af30eabda2).
+
+- [`os\generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L192)
+
+  Generate random bytes.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\generate_random_bytes(buf := input_buf; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_general.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L236) · [apr_general.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L241)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_83f41cb3509e3af4).
+
+- [`os\align_forward`](../../docs/core_catalog/bindings/os.lm2#L1966)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\align_forward(ptr := input_ptr; alignment := input_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:801](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L801)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8d481e00ef323b37).
+
+- [`os\assert_handler`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a1413e0e84d174cd)
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [gb.h:788](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L788)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a1413e0e84d174cd).
+
+- [`os\binary_search`](../../docs/core_catalog/bindings/os.lm2#L1908)
+
+  Returns index or -1 if not found
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\binary_search(base := input_base; count := input_count; size := input_size; key := input_key; compare_proc := input_compare_proc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1336](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1336) · [gb.h:1338](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b1663dc2275477d1).
+
+- [`os\default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L1814)
+
+  Use this if you don't need a "fancy" resize allocation
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\default_resize_align(a := input_a; ptr := input_ptr; old_size := input_old_size; new_size := input_new_size; alignment := input_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1137](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1137) · [gb.h:1138](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1138)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_2c2bc6dfc6efea98).
+
+- [`os\dll_load`](../../docs/core_catalog/bindings/os.lm2#L1641)
+
+  /////////////////////////////////////////////////////////////
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\dll_load(filepath := input_filepath)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:8649](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L8649) · [gb.h:2107](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2107)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d88fd549525bfec7).
+
+- [`os\dll_unload`](../../docs/core_catalog/bindings/os.lm2#L1571)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\dll_unload(dll := input_dll)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2108](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2108)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_12a355d78bdb9ef9).
+
+- [`os\endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L1691)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\endian_swap16(i := input_i)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2153](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2153)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8d61f29f29effb59).
+
+- [`os\endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L1709)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\endian_swap32(i := input_i)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2154](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2154)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d8fdf168ab829d34).
+
+- [`os\endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L1727)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\endian_swap64(i := input_i)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2155](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a8093d770ed9a73c).
+
+- [`os\key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2050)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\key_state_update(s := input_s; is_down := input_is_down)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2314](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2314)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9b5564f03bb198ed).
+
+- [`os\lfence`](../../docs/core_catalog/bindings/os.lm2#L2258)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\lfence()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [gb.h:917](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L917)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_acc12f29d47aa774).
+
+- [`os\mfence`](../../docs/core_catalog/bindings/os.lm2#L2263)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\mfence()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [gb.h:915](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L915)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_5efe38b7599bceb1).
+
+- [`os\pointer_add`](../../docs/core_catalog/bindings/os.lm2#L1977)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\pointer_add(ptr := input_ptr; bytes := input_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:803](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L803)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7563bd2cbe8228e9).
+
+- [`os\pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L1883)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\pointer_add_const(ptr := input_ptr; bytes := input_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:805](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L805)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b47bbfd09d3e424e).
+
+- [`os\pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L1681)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\pointer_diff(begin := input_begin; end := input_end)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:807](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L807)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_af22a50486b74cda).
+
+- [`os\pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L1983)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\pointer_sub(ptr := input_ptr; bytes := input_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:804](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L804)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ea1650053f0e0ef6).
+
+- [`os\pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L1889)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\pointer_sub_const(ptr := input_ptr; bytes := input_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:806](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L806)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_4fdb629e8e8feb63).
+
+- [`os\rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2246)
+
+  /////////////////////////////////////////////////////////////
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\rdtsc()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [gb.h:2112](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2112) · [gb.h:2118](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2118)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7dd6c36530deb284).
+
+- [`os\reverse`](../../docs/core_catalog/bindings/os.lm2#L2006)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\reverse(base := input_base; count := input_count; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1344](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1344)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9b13fd7ff7d20219).
+
+- [`os\sfence`](../../docs/core_catalog/bindings/os.lm2#L2268)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\sfence()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [gb.h:916](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L916)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_127fa273d07a6247).
+
+- [`os\shuffle`](../../docs/core_catalog/bindings/os.lm2#L2013)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\shuffle(base := input_base; count := input_count; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1341](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1341)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_faa3772da35ebc34).
+
+- [`os\vm_purge`](../../docs/core_catalog/bindings/os.lm2#L1605)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\vm_purge(vm := input_vm)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1072](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1072)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0fcf26c63f7e15d9).
+
+- [`os\vm_trim`](../../docs/core_catalog/bindings/os.lm2#L1840)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\vm_trim(vm := input_vm; lead_size := input_lead_size; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1071](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1071)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ac87d128fbbf118d).
+
+- [`os\zero_size`](../../docs/core_catalog/bindings/os.lm2#L1993)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\zero_size(ptr := input_ptr; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:810](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L810)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_6fdf7cd6b4b47109).
+
+- [`os\memchr`](../../docs/core_catalog/bindings/os.lm2#L179)
+
+  Helper macro for APR_STRINGIFY
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\memchr(s := input_s; c := input_c; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_general.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L158) · [apr_general.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L167)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2d197b9d1cdc1d36).
 
 ### Пользователи и группы
 
@@ -514,14 +3881,139 @@ Skip list хранит элементы в заданном порядке ср�
 | `dirname`, `p` | `dirname` получает домашний каталог указанного пользователя; выходные строки выделяются из APR pool `p`. |
 | `left`, `right` | Два идентификатора одного вида для сравнения. |
 
-- [`os\gid_compare`](../../docs/core_catalog/bindings/os.lm2#L354)
-- [`os\gid_get`](../../docs/core_catalog/bindings/os.lm2#L505) — Получить `groupid` по имени группы.
-- [`os\gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L126) — Получить имя группы по `groupid`.
-- [`os\uid_compare`](../../docs/core_catalog/bindings/os.lm2#L359)
-- [`os\uid_current`](../../docs/core_catalog/bindings/os.lm2#L868) — Получить `userid` и `groupid` вызывающего процесса.
-- [`os\uid_get`](../../docs/core_catalog/bindings/os.lm2#L881) — Получить `userid` и `groupid` по имени пользователя.
-- [`os\uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L447) — Получить домашний каталог указанного пользователя.
-- [`os\uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L138) — Получить имя пользователя по `userid`.
+- [`os\gid_compare`](../../docs/core_catalog/bindings/os.lm2#L27)
+
+  Compare two group identifiers for equality. This function is available only if APR_HAS_USER is defined.
+
+  **Результат:** APR_SUCCESS if the apr_gid_t structures identify the same group,
+  APR_EMISMATCH if not, APR_BADARG if an apr_gid_t is invalid.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\gid_compare(left := input_left; right := input_right)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_user.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_user.h#L136) · [apr_user.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_user.h#L145)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_af828884b3263df4).
+
+- [`os\gid_get`](../../docs/core_catalog/bindings/os.lm2#L237)
+
+  Get the groupid for a specified group name This function is available only if APR_HAS_USER is defined.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\gid_get(groupid := input_groupid; groupname := input_groupname; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_user.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_user.h#L126) · [apr_user.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_user.h#L133)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4bed8b3e6db7ab4d).
+
+- [`os\gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1029)
+
+  Get the group name for a specified groupid This function is available only if APR_HAS_USER is defined.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\gid_name_get(groupname := input_groupname; groupid := input_groupid; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_user.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_user.h#L116) · [apr_user.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_user.h#L123)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dac79a01a564236f).
+
+- [`os\uid_compare`](../../docs/core_catalog/bindings/os.lm2#L56)
+
+  Compare two user identifiers for equality. This function is available only if APR_HAS_USER is defined.
+
+  **Результат:** APR_SUCCESS if the apr_uid_t structures identify the same user,
+  APR_EMISMATCH if not, APR_BADARG if an apr_uid_t is invalid.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\uid_compare(left := input_left; right := input_right)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_user.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_user.h#L102) · [apr_user.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_user.h#L111)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_54bf12fa39f833ac).
+
+- [`os\uid_current`](../../docs/core_catalog/bindings/os.lm2#L715)
+
+  Get the userid (and groupid) of the calling process This function is available only if APR_HAS_USER is defined.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\uid_current(userid := input_userid; groupid := input_groupid; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_user.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_user.h#L59) · [apr_user.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_user.h#L66)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9c32122c6786e730).
+
+- [`os\uid_get`](../../docs/core_catalog/bindings/os.lm2#L700)
+
+  Get the userid (and groupid) for the specified username This function is available only if APR_HAS_USER is defined.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\uid_get(userid := input_userid; groupid := input_groupid; username := input_username; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_user.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_user.h#L80) · [apr_user.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_user.h#L88)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_16bfe2587ea0333e).
+
+- [`os\uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1059)
+
+  Get the home directory for the named user This function is available only if APR_HAS_USER is defined.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\uid_homepath_get(dirname := input_dirname; username := input_username; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_user.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_user.h#L91) · [apr_user.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_user.h#L98)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_66f78dd68d01cb06).
+
+- [`os\uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1044)
+
+  Get the user name for a specified userid This function is available only if APR_HAS_USER is defined.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\uid_name_get(username := input_username; userid := input_userid; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_user.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_user.h#L70) · [apr_user.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_user.h#L77)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3dca7d36c50bc847).
 
 ### Каталоги LDAP
 
@@ -533,13 +4025,105 @@ Skip list хранит элементы в заданном порядке ср�
 | `ld`, `bindDN`, `bindPW` | Соединение LDAP и имя/пароль для повторного подключения при переходе по referral. |
 | `pool`, `result_err` | APR `pool` для создаваемых данных и выходное описание результата/ошибки. |
 
-- [`os\ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1910) — Проверить, является ли URL адресом LDAP: `ldap://`.
-- [`os\ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1915) — Проверить, является ли URL адресом LDAP через сокет: `ldapi://`.
-- [`os\ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1920) — Проверить, является ли URL адресом LDAP через SSL: `ldaps://`.
-- [`os\ldap_rebind_add`](../../docs/core_catalog/bindings/os.lm2#L1823) — Добавить запись повторной привязки LDAP через `rebind_add` в APR.
-- [`os\ldap_rebind_remove`](../../docs/core_catalog/bindings/os.lm2#L1800) — Удалить запись повторной привязки LDAP через `rebind_remove` в APR.
-- [`os\ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1847) — Разобрать URL LDAP.
-- [`os\ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1852) — Разобрать URL LDAP.
+- [`os\ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1406)
+
+  Is this URL an ldap url? ldap://
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr_util\ldap_is_ldap_url(url := input_url)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_ldap_url.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_url.h#L70) · [apr_ldap_url.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_url.h#L74)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_efbec99ade192405).
+
+- [`os\ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1412)
+
+  Is this URL an ldap socket url? ldapi://
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr_util\ldap_is_ldapi_url(url := input_url)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_ldap_url.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_url.h#L82) · [apr_ldap_url.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_url.h#L86)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3ed1f46050fa5750).
+
+- [`os\ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1418)
+
+  Is this URL an SSL ldap url? ldaps://
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr_util\ldap_is_ldaps_url(url := input_url)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_ldap_url.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_url.h#L76) · [apr_ldap_url.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_url.h#L80)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_02b19af014b32af1).
+
+- [`os\ldap_rebind_add`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2024a8a47aa497c8)
+
+  APR LDAP rebind_add function
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+
+  Источник: [apr_ldap_rebind.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L54) · [apr_ldap_rebind.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L75)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2024a8a47aa497c8).
+
+- [`os\ldap_rebind_remove`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e1f4fa297c19e7b4)
+
+  APR LDAP rebind_remove function
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+
+  Источник: [apr_ldap_rebind.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L80) · [apr_ldap_rebind.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L91)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e1f4fa297c19e7b4).
+
+- [`os\ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1492)
+
+  Parse an LDAP URL.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr_util\ldap_url_parse(pool := input_pool; url_in := input_url_in; ludpp := input_ludpp; result_err := input_result_err)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_ldap_url.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_url.h#L100) · [apr_ldap_url.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_url.h#L107)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f9a39d891d8398ac).
+
+- [`os\ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1501)
+
+  Parse an LDAP URL.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr_util\ldap_url_parse_ext(pool := input_pool; url_in := input_url_in; ludpp := input_ludpp; result_err := input_result_err)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_ldap_url.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_url.h#L88) · [apr_ldap_url.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_url.h#L95)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_bec7663d376d29b6).
 
 ### Платформенные дескрипторы
 
@@ -552,27 +4136,341 @@ Skip list хранит элементы в заданном порядке ср�
 | `pool`, `cont`, `flags`, `register_cleanup` | `pool` владеет обёрткой; `flags` задаёт `file` режим, `register_cleanup` — очистку при завершении `pool`. |
 | `tid1`, `tid2`, `uuid_data` | `thread_equal` сравнивает два системных ID потока; `uuid_data` принимает 16-байтовый UUID. |
 
-- [`os\os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L614) — Получить имя системной кодировки по умолчанию.
-- [`os\os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L812) — Преобразовать каталог из типа APR в тип ОС.
-- [`os\os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L435) — Преобразовать каталог из типа ОС в тип APR.
-- [`os\os_file_get`](../../docs/core_catalog/bindings/os.lm2#L823) — Преобразовать файл из типа APR в тип ОС.
-- [`os\os_file_put`](../../docs/core_catalog/bindings/os.lm2#L287)
-- [`os\os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L548)
-- [`os\os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L619) — Получить имя кодировки текущей локали.
-- [`os\os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L493) — Преобразовать файл из типа ОС в тип APR.
-- [`os\os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L152) — Преобразовать файл из типа ОС в тип APR.
-- [`os\os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L576) — Преобразовать общую память из типа APR в тип ОС.
-- [`os\os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L665) — Преобразовать общую память из типа ОС в тип APR.
-- [`os\os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L845) — Преобразовать сокет из типа APR в тип ОС.
-- [`os\os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L394) — Создать сокет из существующего дескриптора, локального и удалённого адресов.
-- [`os\os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L789) — Преобразовать сокет из типа ОС в тип APR.
-- [`os\os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L327) — Получить идентификатор потока.
-- [`os\os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L370) — Сравнить два идентификатора потоков.
-- [`os\os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L856) — Преобразовать поток из типа APR в тип ОС.
-- [`os\os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L801) — Преобразовать поток из типа ОС в тип APR.
-- [`os\os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L834)
-- [`os\os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L537)
-- [`os\os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L891)
+- [`os\os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1145)
+
+  Get the name of the system default character set.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_default_encoding(pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L528) · [apr_portable.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L532)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4bcb529e3576d5b1).
+
+- [`os\os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L843)
+
+  convert the dir from apr type to os specific type.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_dir_get(thedir := input_thedir; dir := input_dir)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L234) · [apr_portable.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L239)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_da2abbbe615049f4).
+
+- [`os\os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L747)
+
+  convert the dir from os specific type to apr type.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_dir_put(dir := input_dir; thedir := input_thedir; cont := input_cont)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L392) · [apr_portable.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L398)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_21b2a10c25aad6b2).
+
+- [`os\os_file_get`](../../docs/core_catalog/bindings/os.lm2#L264)
+
+  convert the file from apr type to os specific type. On Unix, it is only possible to get a file descriptor from an apr file type.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_file_get(thefile := input_thefile; file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L224) · [apr_portable.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L231)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_63495d02455c9e5a).
+
+- [`os\os_file_put`](../../docs/core_catalog/bindings/os.lm2#L796)
+
+  convert the file from os specific type to apr type. On Unix, it is only possible to put a file descriptor into an apr file type.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_file_put(file := input_file; thefile := input_thefile; flags := input_flags; cont := input_cont)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L352) · [apr_portable.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L361)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7dc2d0b9efe37212).
+
+- [`os\os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L276)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_global_mutex_get(ospmutex := input_ospmutex; pmutex := input_pmutex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L219)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ca489cd225ebd756).
+
+- [`os\os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1152)
+
+  Get the name of the current locale character set. Defers to apr_os_default_encoding() if the current locale's data can't be retrieved on this system.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_locale_encoding(pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L535) · [apr_portable.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L541)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a3844acb91487cb2).
+
+- [`os\os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L830)
+
+  convert the file from os specific type to apr type. On Unix, it is only possible to put a file descriptor into an apr file type.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_pipe_put(file := input_file; thefile := input_thefile; cont := input_cont)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L365) · [apr_portable.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L373)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_70414c2b6a6f2fd4).
+
+- [`os\os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L814)
+
+  convert the file from os specific type to apr type. On Unix, it is only possible to put a file descriptor into an apr file type.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_pipe_put_ex(file := input_file; thefile := input_thefile; register_cleanup := input_register_cleanup; cont := input_cont)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L377) · [apr_portable.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L387)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1ce656e6b232e2fc).
+
+- [`os\os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L318)
+
+  convert the shm from apr type to os specific type.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_shm_get(osshm := input_osshm; shm := input_shm)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L287) · [apr_portable.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L292)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_79b6ac03ba25b738).
+
+- [`os\os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L935)
+
+  convert the shared memory from os specific type to apr type. On fork()ed architectures, this is typically nothing more than the memory block mapped. On non-fork architectures, this is typically some internal handle to pass the mapping from process to process.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_shm_put(shm := input_shm; osshm := input_osshm; cont := input_cont)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L479) · [apr_portable.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L488)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b3088b1c0338e653).
+
+- [`os\os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L331)
+
+  Convert the socket from an apr type to an OS specific socket
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_sock_get(thesock := input_thesock; sock := input_sock)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L242) · [apr_portable.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L247)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2d6b9c56693173de).
+
+- [`os\os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L966)
+
+  Create a socket from an existing descriptor and local and remote socket addresses. If you only know the descriptor/handle or if it isn't really a true socket, use apr_os_sock_put() instead.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_sock_make(apr_sock := input_apr_sock; os_sock_info := input_os_sock_info; cont := input_cont)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L417) · [apr_portable.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L427)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0f878120e3651d19).
+
+- [`os\os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L984)
+
+  Convert a socket from the os specific type to the APR type. If sock points to NULL, a socket will be created from the pool provided. If **sock does not point to NULL, the structure pointed to by sock will be reused and updated with the given socket. If it is a true socket, it is best to call apr_os_sock_make() and provide APR with more information about the socket.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_sock_put(sock := input_sock; thesock := input_thesock; cont := input_cont)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L402) · [apr_portable.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L413)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_addce4698f2509eb).
+
+- [`os\os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1083)
+
+  Get the thread ID
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_thread_current()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [apr_portable.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L335) · [apr_portable.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c986fd177943dca4).
+
+- [`os\os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L41)
+
+  Compare two thread id's
+
+  **Результат:** non-zero if the two threads are equal, zero otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_thread_equal(tid1 := input_tid1; tid2 := input_tid2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L340) · [apr_portable.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L346)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fe3003a3f58e26b1).
+
+- [`os\os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L882)
+
+  convert the thread to os specific type from apr type.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_thread_get(thethd := input_thethd; thd := input_thd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L300) · [apr_portable.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L305)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_56457c4e03d0c586).
+
+- [`os\os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L999)
+
+  convert the thread from os specific type to apr type.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_thread_put(thd := input_thd; thethd := input_thethd; cont := input_cont)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L316) · [apr_portable.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L322)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7e833a27ba316837).
+
+- [`os\os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L344)
+
+  convert the thread private memory key to os specific type from an apr type.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_threadkey_get(thekey := input_thekey; key := input_key)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L308) · [apr_portable.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L313)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3aebe013c1f5ae7c).
+
+- [`os\os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1014)
+
+  convert the thread private memory key from os specific type to apr type.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_threadkey_put(key := input_key; thekey := input_thekey; cont := input_cont)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L326) · [apr_portable.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L332)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_49cdbfa2a44f2147).
+
+- [`os\os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L107)
+
+  Private: apr-util's apr_uuid module when supported by the platform
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\os_uuid_get(uuid_data := input_uuid_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_portable.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L521) · [apr_portable.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L524)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_07485b534ce4c6c1).
 
 ### Упорядоченное хранение и поиск
 
@@ -587,33 +4485,437 @@ Skip list хранит элементы в заданном порядке ср�
 | `mem`, `size` | Блок памяти и размер в байтах для выделения/освобождения через skip list. |
 | `sl1`, `sl2` | Два списка для merge: элементы переходят в `sl1`, `sl2` становится пустым. |
 
-- [`os\skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L717) — Добавить элемент в список с пропусками с текущей функцией сравнения, разрешая дубликаты.
-- [`os\skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L165) — Добавить элемент в список с пропусками с указанной функцией сравнения, разрешая дубликаты.
-- [`os\skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L84) — Задать функции сравнения для индексации и перестроить индекс.
-- [`os\skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L312) — Выделить память тем же способом, что и список с пропусками.
-- [`os\skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L525)
-- [`os\skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L734)
-- [`os\skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L258)
-- [`os\skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L766) — Освободить память тем же способом, что и список с пропусками.
-- [`os\skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L675)
-- [`os\skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L680)
-- [`os\skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L722) — Вставить элемент в список с пропусками с текущей функцией сравнения, если такого элемента ещё нет.
-- [`os\skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L170) — Вставить элемент в список с пропусками с указанной функцией сравнения, если такого элемента ещё нет.
-- [`os\skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L739)
-- [`os\skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L245)
-- [`os\skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L706) — Объединить два списка с пропусками.
-- [`os\skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L750)
-- [`os\skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L685)
-- [`os\skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L66)
-- [`os\skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L690)
-- [`os\skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L755)
-- [`os\skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L182)
-- [`os\skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L71) — Удалить все элементы списка с пропусками.
-- [`os\skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L226)
-- [`os\skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L199) — Удалить узел из списка с пропусками.
-- [`os\skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L187) — Добавить элемент в список с пропусками с текущей функцией сравнения, удаляя существующие дубликаты.
-- [`os\skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L231) — Добавить элемент в список с пропусками с указанной функцией сравнения, удаляя существующие дубликаты.
-- [`os\skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L695)
+- [`os\skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L428)
+
+  Add an element into the skip list using the existing comparison function allowing for duplicates. If no comparison function has been set for the skip list, the element will not be inserted and NULL will be returned.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_add(sl := input_sl; data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L233) · [apr_skiplist.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L241)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fc2536677cfcbb5d).
+
+- [`os\skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L465)
+
+  Add an element into the skip list using the specified comparison function allowing for duplicates.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_add_compare(sl := input_sl; data := input_data; comp := input_comp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L223) · [apr_skiplist.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L230)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_df2b4e2888d2fcb5).
+
+- [`os\skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L359)
+
+  Set the indexing functions to the specified comparison functions and rebuild the index. If an index already exists, it will not be replaced and the comparison functions will not be changed.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_add_index(sl := input_sl; XXX1 := input_XXX1; XXX2 := input_XXX2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L112) · [apr_skiplist.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L122)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0bac282c926a8a72).
+
+- [`os\skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L652)
+
+  Allocate memory using the same mechanism as the skip list. If a pool was provided to apr_skiplist_init(), memory will be allocated from the pool or from a free list maintained with the skip list. Otherwise, memory will be allocated using the C standard library heap functions.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_alloc(sl := input_sl; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L67) · [apr_skiplist.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L76)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_24e99b44c16298b5).
+
+- [`os\skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1197)
+
+  Return the element of the skip list node
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_element(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L197) · [apr_skiplist.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L201)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ee80e28f8c4b5c15).
+
+- [`os\skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L559)
+
+  Return the next matching element in the skip list using the current comparison function.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_find(sl := input_sl; data := input_data; iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L145) · [apr_skiplist.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L153)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f869fdb583a2d3b1).
+
+- [`os\skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L600)
+
+  Return the next matching element in the skip list using the specified comparison function.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_find_compare(sl := input_sl; data := input_data; iter := input_iter; func := input_func)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L131) · [apr_skiplist.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L140)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_817768bcb84df6eb).
+
+- [`os\skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L450)
+
+  Free memory using the same mechanism as the skip list. If a pool was provided to apr_skiplist_init(), memory will be added to a free list maintained with the skip list and be available to operations on the skip list or to other calls to apr_skiplist_alloc(). Otherwise, memory will be freed using the C standard library heap functions.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_free(sl := input_sl; mem := input_mem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L78) · [apr_skiplist.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L88)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cb8814c0e4c1d123).
+
+- [`os\skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1186)
+
+  Return the list maintained by the skip list abstraction.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_getlist(sl := input_sl)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L125) · [apr_skiplist.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L129)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5e3d2b0d4304015e).
+
+- [`os\skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L67)
+
+  Return the height of the list (number of skip paths), in O(1).
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_height(sl := input_sl)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L340) · [apr_skiplist.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L344)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5c8b710c41614701).
+
+- [`os\skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L436)
+
+  Insert an element into the skip list using the existing comparison function if it does not already exist. If no comparison function has been set for the skip list, the element will not be inserted and NULL will be returned.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_insert(sl := input_sl; data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L213) · [apr_skiplist.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L221)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6a9b950114caf5c0).
+
+- [`os\skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L473)
+
+  Insert an element into the skip list using the specified comparison function if it does not already exist.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_insert_compare(sl := input_sl; data := input_data; comp := input_comp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L203) · [apr_skiplist.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L210)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_620e1ef06441c747).
+
+- [`os\skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L567)
+
+  Return the last matching element in the skip list using the current comparison function.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_last(sl := input_sl; data := input_data; iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L168) · [apr_skiplist.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L176)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_92d72ea72b5439b8).
+
+- [`os\skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L584)
+
+  Return the last matching element in the skip list using the specified comparison function.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_last_compare(sl := input_sl; data := input_data; iter := input_iter; comp := input_comp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L155) · [apr_skiplist.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L164)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_80a7b3bf158061a3).
+
+- [`os\skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1165)
+
+  Merge two skip lists. XXX SEMANTICS
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_merge(sl1 := input_sl1; sl2 := input_sl2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L368) · [apr_skiplist.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L373)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_64102e55fd811d81).
+
+- [`os\skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L629)
+
+  Return the next element in the skip list. If iter points to a NULL value on entry, NULL will be returned.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_next(sl := input_sl; iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L179) · [apr_skiplist.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L186)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f648c139ab3a4f71).
+
+- [`os\skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1176)
+
+  Return the first element in the skip list, leaving the element in the skip list. NULL will be returned if there are no elements
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_peek(sl := input_sl)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L327) · [apr_skiplist.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L332)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_51fba7ba690bfc8a).
+
+- [`os\skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L382)
+
+  Return the first element in the skip list, removing the element from the skip list. NULL will be returned if there are no elements
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_pop(sl := input_sl; myfree := input_myfree)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L319) · [apr_skiplist.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L325)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_043797c40684c978).
+
+- [`os\skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L73)
+
+  Return the predefined maximum height of the skip list.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_preheight(sl := input_sl)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L346) · [apr_skiplist.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L350)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2c93d4ebb5b045b7).
+
+- [`os\skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L637)
+
+  Return the previous element in the skip list. If iter points to a NULL value on entry, NULL will be returned.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_previous(sl := input_sl; iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L188) · [apr_skiplist.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L195)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fe42934ba09fcd6c).
+
+- [`os\skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L491)
+
+  Remove an element from the skip list using the existing comparison function for locating the element. In the case of duplicates, the 1st entry will be removed. If the element is not found, 0 will be returned. Otherwise, the heightXXX will be returned. If no comparison function has been set for the skip list, the element will not be removed and 0 will be returned.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_remove(sl := input_sl; data := input_data; myfree := input_myfree)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L292) · [apr_skiplist.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L303)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2c834201de754cbc).
+
+- [`os\skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L400)
+
+  Remove all elements from the skip list.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_remove_all(sl := input_sl; myfree := input_myfree)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L305) · [apr_skiplist.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L310)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c00c04170f05d87a).
+
+- [`os\skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L526)
+
+  Remove an element from the skip list using the specified comparison function for locating the element. In the case of duplicates, the 1st entry will be removed. If the element is not found, 0 will be returned. Otherwise, the heightXXX will be returned.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_remove_compare(sl := input_sl; data := input_data; myfree := input_myfree; comp := input_comp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L279) · [apr_skiplist.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L289)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_50c47cb3e95e2f9a).
+
+- [`os\skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L615)
+
+  Remove a node from the skip list.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_remove_node(sl := input_sl; iter := input_iter; myfree := input_myfree)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L269) · [apr_skiplist.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L275)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_801e2b4b717d26fa).
+
+- [`os\skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L507)
+
+  Add an element into the skip list using the existing comparison function removing the existing duplicates. If no comparison function has been set for the skip list, the element will not be inserted, none will be replaced, and NULL will be returned.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_replace(sl := input_sl; data := input_data; myfree := input_myfree)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L257) · [apr_skiplist.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L266)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7ffec6ccde8ab614).
+
+- [`os\skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L544)
+
+  Add an element into the skip list using the specified comparison function removing the existing duplicates. If no comparison function has been set for the skip list, the element will not be inserted, none will be replaced, and NULL will be returned.
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_replace_compare(sl := input_sl; data := input_data; myfree := input_myfree; comp := input_comp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L243) · [apr_skiplist.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L253)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b18dff08a1e78bca).
+
+- [`os\skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L83)
+
+  Return the size of the list (number of elements), in O(1).
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\skiplist_size(sl := input_sl)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_skiplist.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L334) · [apr_skiplist.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_skiplist.h#L338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_22aaadfb0d4800eb).
 
 ### Символы, строки и преобразования
 
@@ -625,54 +4927,279 @@ Skip list хранит элементы в заданном порядке ср�
 | `buffer`, `len` | UCS-2 → UTF-8 пишет `buffer` с заданной ёмкость в байтах `len`. |
 | `a`, `b`, `n` | Case-insensitive compare получает две строки; `n` ограничивает сравнение первыми `n` байтами. |
 
-- [`os\char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2255)
-- [`os\char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2145)
-- [`os\char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2150)
-- [`os\char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2155)
-- [`os\char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2160)
-- [`os\char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2165)
-- [`os\char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2260)
-- [`os\char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2170)
-- [`os\char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2175)
-- [`os\digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2180)
-- [`os\hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2185)
-- [`os\i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2238)
-- [`os\u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2243)
-- [`os\ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2399)
-- [`os\ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2889)
-- [`os\strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L382)
-- [`os\strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L300)
+- [`os\char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L1865)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\char_first_occurence(str := input_str; c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1381](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1381)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0a3ec27a5f0de4c9).
+
+- [`os\char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L1761)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\char_is_alpha(c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1357](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1357)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_79d4dc89deacd6e8).
+
+- [`os\char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L1766)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\char_is_alphanumeric(c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1358](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1358)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b9545684c2539ab4).
+
+- [`os\char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L1771)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\char_is_digit(c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1355](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1355)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_90e1c678f2d290b2).
+
+- [`os\char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L1776)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\char_is_hex_digit(c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1356](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1356)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8d0622a2860cb52c).
+
+- [`os\char_is_space`](../../docs/core_catalog/bindings/os.lm2#L1781)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\char_is_space(c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1354](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1354)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_753a3e0d92b56f2c).
+
+- [`os\char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L1871)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\char_last_occurence(str := input_str; c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1382](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1382)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fe1614ca8209e761).
+
+- [`os\char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L1747)
+
+  /////////////////////////////////////////////////////////////
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\char_to_lower(c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1346](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1346) · [gb.h:1352](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1352)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c74dca6e262e96e0).
+
+- [`os\char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L1752)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\char_to_upper(c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1353](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1353)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_44b76cc98929ab3d).
+
+- [`os\digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1790)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\digit_to_int(c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1359](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1359)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_897f8836c285c580).
+
+- [`os\hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1795)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\hex_digit_to_int(c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1360](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1360)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_be538fc6bd3a4758).
+
+- [`os\i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1853)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\i64_to_str(value := input_value; string := input_string; base := input_base)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1392](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1392)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_390abbf68a7bc06a).
+
+- [`os\u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1921)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\u64_to_str(value := input_value; string := input_string; base := input_base)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1393](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1393)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fd31bd3085212627).
+
+- [`os\ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2228)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\ucs2_to_utf8(buffer := input_buffer; len := input_len; str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1408](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1408)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e830254c2dc3628b).
+
+- [`os\ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L1669)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\ucs2_to_utf8_buf(str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1410](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1410)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_17c6a93c9c3793df).
+
+- [`os\strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L96)
+
+  A couple of prototypes for functions in case some platform doesn't have it
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\strcasecmp(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_cpystrn.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/strings/apr_cpystrn.c#L246) · [apr_general.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L121)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bb9748c98bd1db26).
+
+- [`os\strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L151)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\apr\strncasecmp(a := input_a; b := input_b; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_general.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L133)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2fdef6af28758033).
 
 <a id="example-capi_c74dca6e262e96e0"></a>
-#### Пример: `os\char_to_lower`
+#### Шаблон вызова: `os\char_to_lower`
 
 Преобразование ASCII-буквы A в код строчной буквы.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        char: c
+        return: char
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: os\gb\prepared\char_to_lower(request := activeRequest)
+            return: os\char_to_lower(c := c)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `c` | `65` — Нативное значение `char` 65, ASCII `A`. |
+| `c` | `65` — The native char value 65, ASCII A. |
 
-Условия примера:
+Условия этого примера:
 
-- Пример использует исполняемый набор символов ASCII поддерживаемого профиля сборки.
+- This fixture uses the ASCII execution character set of the supported build profile.
 
-В проверке примера ожидается: `97`.
+Проверка ожидает нативный результат: `97`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx#L47) · [Тест на LMX](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx#L63)
+[Пример LMX](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L60)
 
+Статус исполнения проверок: `NOT_RUN`.
 
 ### Выделение и изменение размера
 
@@ -684,13 +5211,105 @@ Examples:
 | `allocator_data`, `type`, `size`, `alignment`, `old_memory`, `old_size`, `flags` | Allocator callback получает тип операции, размер и выравнивание в байтах и прежний участок для resize. |
 | `addr`, `vm`, `ptr` | `vm` alloc/free получает желаемый адрес/описание отображения; scratch is_in_use проверяет принадлежность `ptr` активной scratch allocation. |
 
-- [`os\scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2868)
-- [`os\scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2476)
-- [`os\scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2879)
-- [`os\temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2760)
-- [`os\temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2707)
-- [`os\vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2283)
-- [`os\vm_free`](../../docs/core_catalog/bindings/os.lm2#L2717)
+- [`os\scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2364)
+
+  Allocation Types: alloc, free, free_all, resize
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\scratch_allocator(s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1287](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1287) · [gb.h:1288](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1288)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9ae8f54c876bbf9a).
+
+- [`os\scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L1943)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\scratch_allocator_proc(allocator_data := input_allocator_data; type := input_type; size := input_size; alignment := input_alignment; old_memory := input_old_memory; old_size := input_old_size; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1289](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1289)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_816fd9b4a53d7376).
+
+- [`os\scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2189)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\scratch_memory_is_in_use(s := input_s; ptr := input_ptr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1284](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1284)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_32dfc451a0b98b17).
+
+- [`os\temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2305)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\temp_arena_memory_begin(arena := input_arena)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1187](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1187)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f14fc4a2feff298c).
+
+- [`os\temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L1580)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\temp_arena_memory_end(tmp_mem := input_tmp_mem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1188](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1188)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_10f36c3774c9eb99).
+
+- [`os\vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L1955)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\vm_alloc(addr := input_addr; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1069](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1069)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_afb4501447584fdf).
+
+- [`os\vm_free`](../../docs/core_catalog/bindings/os.lm2#L1600)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\vm_free(vm := input_vm)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1070](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1070)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f2960eb1fea78028).
 
 ### Платформа и возможности процессора
 
@@ -701,7 +5320,32 @@ Examples:
 | `width`, `height`, `bits_per_pixel` | Размеры в пикселях и число битов на пиксель формируют значение gbVideoMode. |
 | `mode` | Готовое gbVideoMode передаётся проверке доступности выбранного режима. |
 
-- [`os\video_mode`](../../docs/core_catalog/bindings/os.lm2#L2734)
-- [`os\video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2687)
+- [`os\video_mode`](../../docs/core_catalog/bindings/os.lm2#L1619)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\video_mode(width := input_width; height := input_height; bits_per_pixel := input_bits_per_pixel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2495](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2495)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d43d557636583d92).
+
+- [`os\video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L1590)
+
+  **Форма вызова:**
+
+  ```lm2
+  os\gb\video_mode_is_valid(mode := input_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2496](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2496)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c9110a952cdb67a9).
 
 [Все группы операторов](../operators.ru.md)

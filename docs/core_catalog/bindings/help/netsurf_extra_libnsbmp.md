@@ -1,0 +1,310 @@
+# netsurf_extra:libnsbmp — method reference
+
+Pinned source version: `0.1.7`. License: MIT.
+
+Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+
+<a id="method-capi_8759baff11e227d5"></a>
+## `bmp_analyse`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `bmp` | `bmp_image *` | the BMP image to analyse. |
+| `size` | `size_t` | The size of data in cdata. |
+| `data` | `uint8_t *` | The bitmap source data. |
+
+```c
+bmp_result bmp_analyse ( bmp_image * bmp , size_t size , uint8_t * data )
+```
+
+Analyse a BMP prior to decoding.
+
+This will scan the data provided and perform checks to ensure the data is a
+valid BMP and prepare the bitmap image structure ready for decode.
+
+This function must be called and resturn BMP_OK before bmp_decode() as it
+prepares the bmp internal state for the decode process.
+
+exported interface documented in libnsbmp.h
+
+**Result:** BMP_OK on success or error code on faliure.
+
+**Call shape:**
+
+```lm2
+image\libnsbmp\bmp_analyse(bmp := input_bmp; size := input_size; data := input_data)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [libnsbmp.c:1238](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1238) · [libnsbmp.h:161](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L161) · [libnsbmp.h:175](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L175)
+
+
+<a id="method-capi_34ba4595c35d5d30"></a>
+## `bmp_create`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `bmp` | `bmp_image *` | The Bitmap to initialise |
+| `callbacks` | `bmp_bitmap_callback_vt *` | The callbacks the library will call on operations. |
+
+```c
+bmp_result bmp_create ( bmp_image * bmp , bmp_bitmap_callback_vt * callbacks )
+```
+
+Initialises bitmap ready for analysing the bitmap.
+
+exported interface documented in libnsbmp.h
+
+**Result:** BMP_OK on success or appropriate error code.
+
+**Call shape:**
+
+```lm2
+image\libnsbmp\bmp_create(bmp := input_bmp; callbacks := input_callbacks)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [libnsbmp.c:1213](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1213) · [libnsbmp.h:142](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L142) · [libnsbmp.h:149](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L149)
+
+
+<a id="method-capi_61e3e1c3a25bfd45"></a>
+## `bmp_decode`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `bmp` | `bmp_image *` | the BMP image to decode |
+
+```c
+bmp_result bmp_decode ( bmp_image * bmp )
+```
+
+Decode a BMP
+
+This function decodes the BMP data such that bmp->bitmap is a valid
+image. The state of bmp->decoded is set to TRUE on exit such that it
+can easily be identified which BMPs are in a fully decoded state.
+
+exported interface documented in libnsbmp.h
+
+**Result:** BMP_OK on success
+
+**Call shape:**
+
+```lm2
+image\libnsbmp\bmp_decode(bmp := input_bmp)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [libnsbmp.c:1275](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1275) · [libnsbmp.h:192](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L192) · [libnsbmp.h:202](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L202)
+
+
+<a id="method-capi_a70ae5a64bd1bfb3"></a>
+## `bmp_decode_trans`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `bmp` | `bmp_image *` | the BMP image to decode |
+| `transparent_colour` | `uint32_t` | Parameter of the source C declaration. |
+
+```c
+bmp_result bmp_decode_trans ( bmp_image * bmp , uint32_t transparent_colour )
+```
+
+Decode a BMP using "limited transparency"
+
+Bitmaps do not have native transparency support.  However, there is a
+"trick" that is used in some instances in which the first pixel of the
+bitmap becomes the "transparency index".  The decoding application can
+replace this index with whatever background colour it chooses to
+create the illusion of transparency.
+
+When to use transparency is at the discretion of the decoding
+application.
+
+exported interface documented in libnsbmp.h
+
+**Result:** BMP_OK on success
+
+**Call shape:**
+
+```lm2
+image\libnsbmp\bmp_decode_trans(bmp := input_bmp; transparent_colour := input_transparent_colour)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [libnsbmp.c:1342](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1342) · [libnsbmp.h:204](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L204) · [libnsbmp.h:220](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L220)
+
+
+<a id="method-capi_ddb85dd0680666f7"></a>
+## `bmp_finalise`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `bmp` | `bmp_image *` | the BMP image to finalise. |
+
+```c
+void bmp_finalise ( bmp_image * bmp )
+```
+
+Finalise a BMP prior to destruction.
+
+exported interface documented in libnsbmp.h
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+image\libnsbmp\bmp_finalise(bmp := input_bmp)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [libnsbmp.c:1377](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1377) · [libnsbmp.h:234](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L234) · [libnsbmp.h:239](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L239)
+
+
+<a id="method-capi_2baf7620b7ee73b3"></a>
+## `ico_analyse`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ico` | `ico_collection *` | the ICO image to analyse |
+| `size` | `size_t` | The size of data in cdata. |
+| `data` | `uint8_t *` | The bitmap source data. |
+
+```c
+bmp_result ico_analyse ( ico_collection * ico , size_t size , uint8_t * data )
+```
+
+Analyse an ICO prior to decoding.
+
+This function will scan the data provided and perform checks to ensure the
+data is a valid ICO.
+
+This function must be called before ico_find().
+
+exported interface documented in libnsbmp.h
+
+**Result:** BMP_OK on success
+
+**Call shape:**
+
+```lm2
+image\libnsbmp\ico_analyse(ico := input_ico; size := input_size; data := input_data)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [libnsbmp.c:1260](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1260) · [libnsbmp.h:177](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L177) · [libnsbmp.h:190](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L190)
+
+
+<a id="method-capi_f46fc262fa2a4665"></a>
+## `ico_collection_create`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ico` | `ico_collection *` | Parameter of the source C declaration. |
+| `callbacks` | `bmp_bitmap_callback_vt *` | The callbacks the library will call on operations. |
+
+```c
+bmp_result ico_collection_create ( ico_collection * ico , bmp_bitmap_callback_vt * callbacks )
+```
+
+Initialises icon ready for analysing the icon
+
+exported interface documented in libnsbmp.h
+
+**Result:** BMP_OK on success or appropriate error code.
+
+**Call shape:**
+
+```lm2
+image\libnsbmp\ico_collection_create(ico := input_ico; callbacks := input_callbacks)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [libnsbmp.c:1225](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1225) · [libnsbmp.h:151](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L151) · [libnsbmp.h:158](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L158)
+
+
+<a id="method-capi_84657458d9a27d69"></a>
+## `ico_finalise`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ico` | `ico_collection *` | the ICO image to finalise, |
+
+```c
+void ico_finalise ( ico_collection * ico )
+```
+
+Finalise an ICO prior to destruction.
+
+exported interface documented in libnsbmp.h
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+image\libnsbmp\ico_finalise(ico := input_ico)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [libnsbmp.c:1389](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1389) · [libnsbmp.h:241](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L241) · [libnsbmp.h:246](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L246)
+
+
+<a id="method-capi_f7586062245cbde5"></a>
+## `ico_find`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ico` | `ico_collection *` | the ICO collection to examine |
+| `width` | `uint16_t` | the preferred width (0 to use ICO header width) |
+| `height` | `uint16_t` | the preferred height (0 to use ICO header height) |
+
+```c
+bmp_image * ico_find ( ico_collection * ico , uint16_t width , uint16_t height )
+```
+
+Finds the closest BMP within an ICO collection
+
+This function finds the BMP with dimensions as close to a specified set
+as possible from the images in the collection.
+
+exported interface documented in libnsbmp.h
+
+**Native result:** `bmp_image *`.
+
+**Call shape:**
+
+```lm2
+image\libnsbmp\ico_find(ico := input_ico; width := input_width; height := input_height)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [libnsbmp.c:1351](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1351) · [libnsbmp.h:222](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L222) · [libnsbmp.h:232](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L232)

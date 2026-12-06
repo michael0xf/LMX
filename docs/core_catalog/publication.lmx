@@ -1,10 +1,10 @@
 # Actual source aliases are in bindings/*.lm2; native acceptance remains per entry.
 C99PublicationPlan:
-    []char: source "catalog/*.lmx"
+    []char: source "bindings/source/catalog/*.lmx"
     []char: bindings "bindings/*.lm2"
     []char: index "bindings/index.json.gz"
-    []char: defaults "default_bindings.lmx"
+    []char: defaults "bindings/defaults.lmx"
     []char: libraryPath "package + library + operation; names are ordinary DATA"
-    []char: bodyPath "adapter_plans Entries.binding; identical complete DATA is shared"
-    []char: preparedPath "adapter_plans Entries.preparedBinding; explicit BridgeLower lifecycle"
+    []char: bodyPath "bindings/index.json.gz entries.body_path; identical complete native DATA is shared"
+    []char: nativeDeclarations "bindings/native/*.lmx"
     []char: status "source aliases generated; native admission per entry; runtime NOT_RUN"

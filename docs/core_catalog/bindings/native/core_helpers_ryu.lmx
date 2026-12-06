@@ -1,0 +1,172 @@
+C99Native_core_helpers_ryu:
+    []char: component "core_helpers:ryu"
+    Types:
+    Entries:
+        capi_11025e2f6345f24a:
+            []char: symbol "d2exp"
+            []char: header "ryu/ryu.h"
+            []char: signature "char * d2exp ( double d , uint32_t precision )"
+            []char: source "third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 40
+            Conditions:
+                []char: item0 "ifndef RYU_H"
+            Targets:
+                []char: item0 "LMX::ryu"
+        capi_77ce8f061c5aaffe:
+            []char: symbol "d2exp_buffered"
+            []char: header "ryu/ryu.h"
+            []char: signature "void d2exp_buffered ( double d , uint32_t precision , char * result )"
+            []char: source "third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 39
+            Conditions:
+                []char: item0 "ifndef RYU_H"
+            Targets:
+                []char: item0 "LMX::ryu"
+        capi_cdbcbe22a8a84fae:
+            []char: symbol "d2exp_buffered_n"
+            []char: header "ryu/ryu.h"
+            []char: signature "int d2exp_buffered_n ( double d , uint32_t precision , char * result )"
+            []char: source "third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 38
+            Conditions:
+                []char: item0 "ifndef RYU_H"
+            Targets:
+                []char: item0 "LMX::ryu"
+        capi_b5fb26a82ffe72f5:
+            []char: symbol "d2fixed"
+            []char: header "ryu/ryu.h"
+            []char: signature "char * d2fixed ( double d , uint32_t precision )"
+            []char: source "third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 36
+            Conditions:
+                []char: item0 "ifndef RYU_H"
+            Targets:
+                []char: item0 "LMX::ryu"
+        capi_72fc51554d93895d:
+            []char: symbol "d2fixed_buffered"
+            []char: header "ryu/ryu.h"
+            []char: signature "void d2fixed_buffered ( double d , uint32_t precision , char * result )"
+            []char: source "third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 35
+            Conditions:
+                []char: item0 "ifndef RYU_H"
+            Targets:
+                []char: item0 "LMX::ryu"
+        capi_186a896bcd88ac05:
+            []char: symbol "d2fixed_buffered_n"
+            []char: header "ryu/ryu.h"
+            []char: signature "int d2fixed_buffered_n ( double d , uint32_t precision , char * result )"
+            []char: source "third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 34
+            Conditions:
+                []char: item0 "ifndef RYU_H"
+            Targets:
+                []char: item0 "LMX::ryu"
+        capi_fd0a3185c5797f11:
+            []char: symbol "d2s"
+            []char: header "ryu/ryu.h"
+            []char: signature "char * d2s ( double f )"
+            []char: source "third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 28
+            Conditions:
+                []char: item0 "ifndef RYU_H"
+            Targets:
+                []char: item0 "LMX::ryu"
+        capi_ff5cc0f5708b61df:
+            []char: symbol "d2s_buffered"
+            []char: header "ryu/ryu.h"
+            []char: signature "void d2s_buffered ( double f , char * result )"
+            []char: source "third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 27
+            Conditions:
+                []char: item0 "ifndef RYU_H"
+            Targets:
+                []char: item0 "LMX::ryu"
+        capi_03546f11cfae0158:
+            []char: symbol "d2s_buffered_n"
+            []char: header "ryu/ryu.h"
+            []char: signature "int d2s_buffered_n ( double f , char * result )"
+            []char: source "third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 26
+            Conditions:
+                []char: item0 "ifndef RYU_H"
+            Targets:
+                []char: item0 "LMX::ryu"
+        capi_21c07d03e1e746aa:
+            []char: symbol "f2s"
+            []char: header "ryu/ryu.h"
+            []char: signature "char * f2s ( float f )"
+            []char: source "third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 32
+            Conditions:
+                []char: item0 "ifndef RYU_H"
+            Targets:
+                []char: item0 "LMX::ryu"
+        capi_8caf7ed9e43a3908:
+            []char: symbol "f2s_buffered"
+            []char: header "ryu/ryu.h"
+            []char: signature "void f2s_buffered ( float f , char * result )"
+            []char: source "third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 31
+            Conditions:
+                []char: item0 "ifndef RYU_H"
+            Targets:
+                []char: item0 "LMX::ryu"
+        capi_f03718d55ca214de:
+            []char: symbol "f2s_buffered_n"
+            []char: header "ryu/ryu.h"
+            []char: signature "int f2s_buffered_n ( float f , char * result )"
+            []char: source "third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 30
+            Conditions:
+                []char: item0 "ifndef RYU_H"
+            Targets:
+                []char: item0 "LMX::ryu"

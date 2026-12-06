@@ -12,7 +12,7 @@ Streaming processing operates on a sequence of samples. A filter, synchronizer o
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4636) | Streaming filters, modulation, resampling and signal-processing primitives. |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L3835) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 ## Operations by purpose
 
@@ -54,55 +54,789 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 | `_rxx` | Destination for the computed autocorrelation value. |
 | `_i`, `_v`, `_bit`, `num_bits` | Bit index, value to write or number of bits generated per step. |
 
-- [`audio\dsp\autocorr_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L20937) — Create auto-correlator object with a particular window length and delay
-- [`audio\dsp\autocorr_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L15569) — Destroy auto-correlator object, freeing internal memory
-- [`audio\dsp\autocorr_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L9038) — Compute single auto-correlation output
-- [`audio\dsp\autocorr_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L9263) — Compute auto-correlation on block of samples; the input and output arrays may have the same pointer
-- [`audio\dsp\autocorr_cccf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L15574)
-- [`audio\dsp\autocorr_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L15579) — Print auto-correlator parameters to stdout
-- [`audio\dsp\autocorr_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L19828) — Push sample into auto-correlator object
-- [`audio\dsp\autocorr_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L15584) — Reset auto-correlator object's internals
-- [`audio\dsp\autocorr_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L9911) — Write block of samples to auto-correlator object
-- [`audio\dsp\autocorr_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L20942) — Create auto-correlator object with a particular window length and delay
-- [`audio\dsp\autocorr_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L15589) — Destroy auto-correlator object, freeing internal memory
-- [`audio\dsp\autocorr_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L7997) — Compute single auto-correlation output
-- [`audio\dsp\autocorr_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L8667) — Compute auto-correlation on block of samples; the input and output arrays may have the same pointer
-- [`audio\dsp\autocorr_rrrf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L15594)
-- [`audio\dsp\autocorr_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L15599) — Print auto-correlator parameters to stdout
-- [`audio\dsp\autocorr_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L6479) — Push sample into auto-correlator object
-- [`audio\dsp\autocorr_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L15604) — Reset auto-correlator object's internals
-- [`audio\dsp\autocorr_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L8918) — Write block of samples to auto-correlator object
-- [`audio\dsp\bsequence_accumulate`](../../docs/core_catalog/bindings/audio.lm2#L14989) — accumulate the 1's in a binary sequence
-- [`audio\dsp\bsequence_add`](../../docs/core_catalog/bindings/audio.lm2#L15037) — compute the binary addition of two bit sequences
-- [`audio\dsp\bsequence_circshift`](../../docs/core_catalog/bindings/audio.lm2#L14994)
-- [`audio\dsp\bsequence_correlate`](../../docs/core_catalog/bindings/audio.lm2#L15025) — Correlate two binary sequences together
-- [`audio\dsp\bsequence_create`](../../docs/core_catalog/bindings/audio.lm2#L21019) — Create a binary sequence of a specific length (number of bits)
-- [`audio\dsp\bsequence_create_ccodes`](../../docs/core_catalog/bindings/audio.lm2#L14979) — initialize two sequences to complementary codes. sequences must be of length at least 8 and a power of 2 (e.g. 8, 16, 32, 64,...)
-- [`audio\dsp\bsequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L14999) — Free memory in a binary sequence
-- [`audio\dsp\bsequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L15004) — Gen length of binary sequence object (number of bits)
-- [`audio\dsp\bsequence_index`](../../docs/core_catalog/bindings/audio.lm2#L10058) — Gen bit value of binary sequence indexed a particular bit
-- [`audio\dsp\bsequence_init`](../../docs/core_catalog/bindings/audio.lm2#L7688) — initialize sequence on external array
-- [`audio\dsp\bsequence_init_msequence`](../../docs/core_catalog/bindings/audio.lm2#L15053) — Initialize a bsequence object on an msequence object
-- [`audio\dsp\bsequence_mul`](../../docs/core_catalog/bindings/audio.lm2#L15042) — compute the binary multiplication of two bit sequences
-- [`audio\dsp\bsequence_print`](../../docs/core_catalog/bindings/audio.lm2#L15009) — Print sequence to the screen
-- [`audio\dsp\bsequence_push`](../../docs/core_catalog/bindings/audio.lm2#L10047) — Push bit into to back of a binary sequence
-- [`audio\dsp\bsequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L15014) — Clear binary sequence (set to 0's)
-- [`audio\dsp\msequence_advance`](../../docs/core_catalog/bindings/audio.lm2#L15183) — Advance msequence on shift register, returning output bit
-- [`audio\dsp\msequence_copy`](../../docs/core_catalog/bindings/audio.lm2#L20055) — Copy maximal-length sequence (m-sequence) object
-- [`audio\dsp\msequence_create`](../../docs/core_catalog/bindings/audio.lm2#L20624) — Create a maximal-length sequence (m-sequence) object with an internal shift register length of _m bits.
-- [`audio\dsp\msequence_create_default`](../../docs/core_catalog/bindings/audio.lm2#L20607) — Creates a default maximal-length sequence
-- [`audio\dsp\msequence_create_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L20404) — create a maximal-length sequence (m-sequence) object from a generator polynomial
-- [`audio\dsp\msequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L15143) — Destroy an msequence object, freeing all internal memory
-- [`audio\dsp\msequence_generate_symbol`](../../docs/core_catalog/bindings/audio.lm2#L10101) — Generate pseudo-random symbol from shift register by advancing _bps bits and returning compacted symbol
-- [`audio\dsp\msequence_genpoly_period`](../../docs/core_catalog/bindings/audio.lm2#L20409) — Measure the period of a generator polynomial
-- [`audio\dsp\msequence_get_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L15188) — Get the generator polynomial, g
-- [`audio\dsp\msequence_get_genpoly_length`](../../docs/core_catalog/bindings/audio.lm2#L15193) — Get the length of the generator polynomial, g (m)
-- [`audio\dsp\msequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L15198) — Get the length of the sequence (n=2^m-1)
-- [`audio\dsp\msequence_get_state`](../../docs/core_catalog/bindings/audio.lm2#L15203) — Get the internal state of the sequence
-- [`audio\dsp\msequence_measure_period`](../../docs/core_catalog/bindings/audio.lm2#L15208) — Measure the period the shift register (should be 2^m-1 with a proper generator polynomial)
-- [`audio\dsp\msequence_print`](../../docs/core_catalog/bindings/audio.lm2#L15148) — Prints the sequence's internal state to the screen
-- [`audio\dsp\msequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L15213) — Reset msequence shift register to original state, typically '1'
-- [`audio\dsp\msequence_set_state`](../../docs/core_catalog/bindings/audio.lm2#L10090) — Set the internal state of the sequence
+- [`audio\dsp\autocorr_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L30715)
+
+  Create auto-correlator object with a particular window length and delay
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_cccf_create(_window_size := input__window_size; _delay := input__delay)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3226](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3226) · [liquid.h:3276](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3276)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d55af417e4557818).
+
+- [`audio\dsp\autocorr_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4245)
+
+  Destroy auto-correlator object, freeing internal memory
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_cccf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3233](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3233) · [liquid.h:3276](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3276)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b120c337118e6120).
+
+- [`audio\dsp\autocorr_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12513)
+
+  Compute single auto-correlation output
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_cccf_execute(_q := input__q; _rxx := input__rxx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3256](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3256) · [liquid.h:3276](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3276)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6524f7186e3b7eef).
+
+- [`audio\dsp\autocorr_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12545)
+
+  Compute auto-correlation on block of samples; the input and output arrays may have the same pointer
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_cccf_execute_block(_q := input__q; _x := input__x; _n := input__n; _rxx := input__rxx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3262](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3262) · [liquid.h:3276](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3276)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_234b03e7d24bdb49).
+
+- [`audio\dsp\autocorr_cccf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L4235)
+
+  return sum of squares of buffered samples
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_cccf_get_energy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3273](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3273) · [liquid.h:3276](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3276)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7067d3fce0a8a074).
+
+- [`audio\dsp\autocorr_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L4251)
+
+  Print auto-correlator parameters to stdout
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_cccf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3239](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3239) · [liquid.h:3276](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3276)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c23cf02aca7f329d).
+
+- [`audio\dsp\autocorr_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L12500)
+
+  Push sample into auto-correlator object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_cccf_push(_q := input__q; _x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3242](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3242) · [liquid.h:3276](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3276)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eed4bfcc20f5648b).
+
+- [`audio\dsp\autocorr_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4257)
+
+  Reset auto-correlator object's internals
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_cccf_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3236](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3236) · [liquid.h:3276](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3276)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4e5c39def9669700).
+
+- [`audio\dsp\autocorr_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L12528)
+
+  Write block of samples to auto-correlator object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_cccf_write(_q := input__q; _x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3248](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3248) · [liquid.h:3276](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3276)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_27b8b85d9de0d87c).
+
+- [`audio\dsp\autocorr_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L30727)
+
+  Create auto-correlator object with a particular window length and delay
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_rrrf_create(_window_size := input__window_size; _delay := input__delay)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3226](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3226) · [liquid.h:3281](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3281)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_00b0cd878bb9aab1).
+
+- [`audio\dsp\autocorr_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4278)
+
+  Destroy auto-correlator object, freeing internal memory
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_rrrf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3233](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3233) · [liquid.h:3281](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3281)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eed3c43798e7a742).
+
+- [`audio\dsp\autocorr_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12571)
+
+  Compute single auto-correlation output
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_rrrf_execute(_q := input__q; _rxx := input__rxx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3256](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3256) · [liquid.h:3281](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3281)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_33eaee734354cb88).
+
+- [`audio\dsp\autocorr_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12603)
+
+  Compute auto-correlation on block of samples; the input and output arrays may have the same pointer
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _rxx := input__rxx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3262](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3262) · [liquid.h:3281](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3281)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0b72bf5697079140).
+
+- [`audio\dsp\autocorr_rrrf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L4268)
+
+  return sum of squares of buffered samples
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_rrrf_get_energy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3273](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3273) · [liquid.h:3281](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3281)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3bc5fc55847bba6e).
+
+- [`audio\dsp\autocorr_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L4284)
+
+  Print auto-correlator parameters to stdout
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_rrrf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3239](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3239) · [liquid.h:3281](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3281)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6e44e108269145a5).
+
+- [`audio\dsp\autocorr_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L12558)
+
+  Push sample into auto-correlator object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_rrrf_push(_q := input__q; _x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3242](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3242) · [liquid.h:3281](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3281)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3a5b9737394cfe9d).
+
+- [`audio\dsp\autocorr_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4290)
+
+  Reset auto-correlator object's internals
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_rrrf_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3236](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3236) · [liquid.h:3281](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3281)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9df71cbca23bbdac).
+
+- [`audio\dsp\autocorr_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L12586)
+
+  Write block of samples to auto-correlator object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\autocorr_rrrf_write(_q := input__q; _x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:3248](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3248) · [liquid.h:3281](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3281)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_83ac4a5f7a8d6fc4).
+
+- [`audio\dsp\bsequence_accumulate`](../../docs/core_catalog/bindings/audio.lm2#L4447)
+
+  accumulate the 1's in a binary sequence
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bsequence_accumulate(_bs := input__bs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bsequence.c:256](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L256) · [liquid.h:10609](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10609)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e1c554187fecd9f2).
+
+- [`audio\dsp\bsequence_add`](../../docs/core_catalog/bindings/audio.lm2#L4389)
+
+  compute the binary addition of two bit sequences
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bsequence_add(_bs1 := input__bs1; _bs2 := input__bs2; _bs3 := input__bs3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bsequence.c:212](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L212) · [liquid.h:10603](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10603)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c4cfb909ca1d41ea).
+
+- [`audio\dsp\bsequence_circshift`](../../docs/core_catalog/bindings/audio.lm2#L4419)
+
+  circular shift (left)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bsequence_circshift(_bs := input__bs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bsequence.c:174](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L174) · [liquid.h:10597](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10597)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5d9c4bd6555d4662).
+
+- [`audio\dsp\bsequence_correlate`](../../docs/core_catalog/bindings/audio.lm2#L4409)
+
+  Correlate two binary sequences together
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bsequence_correlate(_bs1 := input__bs1; _bs2 := input__bs2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bsequence.c:185](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L185) · [liquid.h:10600](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10600)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1cf2ae0af5169bd1).
+
+- [`audio\dsp\bsequence_create`](../../docs/core_catalog/bindings/audio.lm2#L30813)
+
+  Create a binary sequence of a specific length (number of bits)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bsequence_create(num_bits := input_num_bits)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bsequence.c:45](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L45) · [liquid.h:10577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10577)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a2aca2d24ad77ce1).
+
+- [`audio\dsp\bsequence_create_ccodes`](../../docs/core_catalog/bindings/audio.lm2#L4375)
+
+  Complementary codes
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bsequence_create_ccodes(_a := input__a; _b := input__b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bsequence.c:291](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L291) · [liquid.h:10618](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10618)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_be62df859125b8d3).
+
+- [`audio\dsp\bsequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4425)
+
+  Free memory in a binary sequence
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bsequence_destroy(_bs := input__bs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bsequence.c:81](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L81) · [liquid.h:10580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10580)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4da9587544a653fa).
+
+- [`audio\dsp\bsequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L4453)
+
+  Gen length of binary sequence object (number of bits)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bsequence_get_length(_bs := input__bs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bsequence.c:268](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L268) · [liquid.h:10612](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10612)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4c69b4b0a0cd079b).
+
+- [`audio\dsp\bsequence_index`](../../docs/core_catalog/bindings/audio.lm2#L12772)
+
+  Gen bit value of binary sequence indexed a particular bit
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bsequence_index(_bs := input__bs; _i := input__i)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bsequence.c:274](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L274) · [liquid.h:10615](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10615)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2418e77c616362a1).
+
+- [`audio\dsp\bsequence_init`](../../docs/core_catalog/bindings/audio.lm2#L12734)
+
+  initialize sequence on external array
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bsequence_init(_bs := input__bs; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bsequence.c:95](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L95) · [liquid.h:10586](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10586)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_345b1fcda6e4e9b5).
+
+- [`audio\dsp\bsequence_init_msequence`](../../docs/core_catalog/bindings/audio.lm2#L12747)
+
+  Initialize a bsequence object on an msequence object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bsequence_init_msequence(_bs := input__bs; _ms := input__ms)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [msequence.c:198](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L198) · [liquid.h:10701](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10701)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ae8a9119ba2c2c25).
+
+- [`audio\dsp\bsequence_mul`](../../docs/core_catalog/bindings/audio.lm2#L4397)
+
+  compute the binary multiplication of two bit sequences
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bsequence_mul(_bs1 := input__bs1; _bs2 := input__bs2; _bs3 := input__bs3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bsequence.c:234](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L234) · [liquid.h:10606](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10606)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cb80916913c4eecd).
+
+- [`audio\dsp\bsequence_print`](../../docs/core_catalog/bindings/audio.lm2#L4431)
+
+  Print sequence to the screen
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bsequence_print(_bs := input__bs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bsequence.c:116](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L116) · [liquid.h:10590](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10590)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9a942f614e417184).
+
+- [`audio\dsp\bsequence_push`](../../docs/core_catalog/bindings/audio.lm2#L12760)
+
+  Push bit into to back of a binary sequence
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bsequence_push(_bs := input__bs; _bit := input__bit)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bsequence.c:146](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L146) · [liquid.h:10593](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10593)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_872e375916b77270).
+
+- [`audio\dsp\bsequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L4437)
+
+  Clear binary sequence (set to 0's)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bsequence_reset(_bs := input__bs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:10583](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10583) · [liquid.h:10584](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10584)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a50047106dfe1819).
+
+- [`audio\dsp\msequence_advance`](../../docs/core_catalog/bindings/audio.lm2#L8239)
+
+  Advance msequence on shift register, returning output bit
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\msequence_advance(_ms := input__ms)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [msequence.c:162](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L162) · [liquid.h:10688](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10688)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8d9f9b25fed9cc90).
+
+- [`audio\dsp\msequence_copy`](../../docs/core_catalog/bindings/audio.lm2#L8279)
+
+  Copy maximal-length sequence (m-sequence) object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\msequence_copy(q_orig := input_q_orig)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [msequence.c:74](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L74) · [liquid.h:10673](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10673)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cb072beb04219c47).
+
+- [`audio\dsp\msequence_create`](../../docs/core_catalog/bindings/audio.lm2#L30204)
+
+  Create a maximal-length sequence (m-sequence) object with an internal shift register length of _m bits.
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\msequence_create(_m := input__m; _g := input__g; _a := input__a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [msequence.c:46](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L46) · [liquid.h:10664](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10664)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_edd1ed5da4836521).
+
+- [`audio\dsp\msequence_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30250)
+
+  Creates a default maximal-length sequence
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\msequence_create_default(_m := input__m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [msequence.c:104](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L104) · [liquid.h:10679](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10679)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2b96ab5786b33c45).
+
+- [`audio\dsp\msequence_create_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L29947)
+
+  create a maximal-length sequence (m-sequence) object from a generator polynomial
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\msequence_create_genpoly(_g := input__g)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [msequence.c:87](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L87) · [liquid.h:10676](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10676)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ca85b03af5b2cc32).
+
+- [`audio\dsp\msequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8213)
+
+  Destroy an msequence object, freeing all internal memory
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\msequence_destroy(_m := input__m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [msequence.c:147](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L147) · [liquid.h:10682](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10682)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8903546f590f25e0).
+
+- [`audio\dsp\msequence_generate_symbol`](../../docs/core_catalog/bindings/audio.lm2#L18854)
+
+  Generate pseudo-random symbol from shift register by advancing _bps bits and returning compacted symbol
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\msequence_generate_symbol(_ms := input__ms; _bps := input__bps)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [msequence.c:176](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L176) · [liquid.h:10691](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10691)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_60a99df51a6d3bcc).
+
+- [`audio\dsp\msequence_genpoly_period`](../../docs/core_catalog/bindings/audio.lm2#L29901)
+
+  Measure the period of a generator polynomial
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\msequence_genpoly_period(_g := input__g)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [msequence.c:267](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L267) · [liquid.h:10726](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10726)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5fccf46c449a3b08).
+
+- [`audio\dsp\msequence_get_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L8245)
+
+  Get the generator polynomial, g
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\msequence_get_genpoly(_ms := input__ms)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [msequence.c:225](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L225) · [liquid.h:10713](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10713)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_570c540fcc44253b).
+
+- [`audio\dsp\msequence_get_genpoly_length`](../../docs/core_catalog/bindings/audio.lm2#L8251)
+
+  Get the length of the generator polynomial, g (m)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\msequence_get_genpoly_length(_ms := input__ms)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [msequence.c:213](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L213) · [liquid.h:10707](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10707)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4329d30780ada9e5).
+
+- [`audio\dsp\msequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L8257)
+
+  Get the length of the sequence (n=2^m-1)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\msequence_get_length(_ms := input__ms)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [msequence.c:219](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L219) · [liquid.h:10710](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10710)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f524f7873d76bcd2).
+
+- [`audio\dsp\msequence_get_state`](../../docs/core_catalog/bindings/audio.lm2#L8263)
+
+  Get the internal state of the sequence
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\msequence_get_state(_ms := input__ms)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [msequence.c:231](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L231) · [liquid.h:10716](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10716)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d2dd82ce96e4b584).
+
+- [`audio\dsp\msequence_measure_period`](../../docs/core_catalog/bindings/audio.lm2#L8269)
+
+  Measure the period the shift register (should be 2^m-1 with a proper generator polynomial)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\msequence_measure_period(_ms := input__ms)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [msequence.c:248](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L248) · [liquid.h:10723](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10723)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e96d58c59441ebd2).
+
+- [`audio\dsp\msequence_print`](../../docs/core_catalog/bindings/audio.lm2#L8219)
+
+  Prints the sequence's internal state to the screen
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\msequence_print(_m := input__m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [msequence.c:154](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L154) · [liquid.h:10685](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10685)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_98f515fdcce012d6).
+
+- [`audio\dsp\msequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L8229)
+
+  Reset msequence shift register to original state, typically '1'
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\msequence_reset(_ms := input__ms)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [msequence.c:191](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L191) · [liquid.h:10698](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10698)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2b415475fe461694).
+
+- [`audio\dsp\msequence_set_state`](../../docs/core_catalog/bindings/audio.lm2#L18842)
+
+  Set the internal state of the sequence
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\msequence_set_state(_ms := input__ms; _a := input__a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [msequence.c:237](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L237) · [liquid.h:10719](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10719)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2f7936029a06b6e5).
 
 <a id="purpose-windows"></a>
 ## Window functions
@@ -116,46 +850,631 @@ A window function gives a sample's weight within a finite block. Spectral analys
 | `_beta`, `_as`, `_t`, `_dt`, `_arg`, `_type` | Selected window parameters: shape, attenuation in dB or fractional offset; `_type` selects the window family. |
 | `_v`, `_n` | For a `window` object, samples being appended and their count; reading returns the current contiguous window region. |
 
-- [`audio\dsp\blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L20441)
-- [`audio\dsp\blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L20446)
-- [`audio\dsp\flattop`](../../docs/core_catalog/bindings/audio.lm2#L20451)
-- [`audio\dsp\hann`](../../docs/core_catalog/bindings/audio.lm2#L20461)
-- [`audio\dsp\kaiser`](../../docs/core_catalog/bindings/audio.lm2#L14408)
-- [`audio\dsp\kaiser_beta_As`](../../docs/core_catalog/bindings/audio.lm2#L4712)
-- [`audio\dsp\kbd`](../../docs/core_catalog/bindings/audio.lm2#L14295)
-- [`audio\dsp\kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L13740)
-- [`audio\dsp\liquid_blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L20466)
-- [`audio\dsp\liquid_blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L20471) — 7th order Blackman-harris window
-- [`audio\dsp\liquid_flattop`](../../docs/core_catalog/bindings/audio.lm2#L20476)
-- [`audio\dsp\liquid_hann`](../../docs/core_catalog/bindings/audio.lm2#L20486)
-- [`audio\dsp\liquid_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L14300)
-- [`audio\dsp\liquid_kbd`](../../docs/core_catalog/bindings/audio.lm2#L14305) — Kaiser-Bessel derived window (single sample)
-- [`audio\dsp\liquid_kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L13745) — Kaiser-Bessel derived window (full window)
-- [`audio\dsp\liquid_rcostaper_window`](../../docs/core_catalog/bindings/audio.lm2#L20515)
-- [`audio\dsp\liquid_rcostaper_windowf`](../../docs/core_catalog/bindings/audio.lm2#L20520)
-- [`audio\dsp\liquid_windowf`](../../docs/core_catalog/bindings/audio.lm2#L10815) — generic window function given type
-- [`audio\dsp\windowcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L19614) — Copy object including all internal objects and state
-- [`audio\dsp\windowcf_create`](../../docs/core_catalog/bindings/audio.lm2#L20741) — Create window buffer object of a fixed length.
-- [`audio\dsp\windowcf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L19619) — Print window object to stdout (with extra information)
-- [`audio\dsp\windowcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L19624) — Destroy window object, freeing all internally memory
-- [`audio\dsp\windowcf_index`](../../docs/core_catalog/bindings/audio.lm2#L10583) — Index single element in buffer at a particular index This retrieves the \(i^{th}\) sample in the window, storing the output value in _v.
-- [`audio\dsp\windowcf_print`](../../docs/core_catalog/bindings/audio.lm2#L19629) — Print window object to stdout
-- [`audio\dsp\windowcf_push`](../../docs/core_catalog/bindings/audio.lm2#L19812) — Shifts a single sample into the right side of the window, pushing the oldest (left-most) sample out of the end.
-- [`audio\dsp\windowcf_read`](../../docs/core_catalog/bindings/audio.lm2#L9115) — Read the contents of the window by returning a pointer to the aligned internal memory array.
-- [`audio\dsp\windowcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L10222) — Recreate window buffer object with new length.
-- [`audio\dsp\windowcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L19634) — Reset window object (initialize to zeros)
-- [`audio\dsp\windowcf_write`](../../docs/core_catalog/bindings/audio.lm2#L9889) — Write array of elements onto window buffer Effectively, this is equivalent to pushing each sample one at a time, but executes much faster.
-- [`audio\dsp\windowf_copy`](../../docs/core_catalog/bindings/audio.lm2#L19639) — Copy object including all internal objects and state
-- [`audio\dsp\windowf_create`](../../docs/core_catalog/bindings/audio.lm2#L20746) — Create window buffer object of a fixed length.
-- [`audio\dsp\windowf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L19644) — Print window object to stdout (with extra information)
-- [`audio\dsp\windowf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L19649) — Destroy window object, freeing all internally memory
-- [`audio\dsp\windowf_index`](../../docs/core_catalog/bindings/audio.lm2#L10479) — Index single element in buffer at a particular index This retrieves the \(i^{th}\) sample in the window, storing the output value in _v.
-- [`audio\dsp\windowf_print`](../../docs/core_catalog/bindings/audio.lm2#L19654) — Print window object to stdout
-- [`audio\dsp\windowf_push`](../../docs/core_catalog/bindings/audio.lm2#L6452) — Shifts a single sample into the right side of the window, pushing the oldest (left-most) sample out of the end.
-- [`audio\dsp\windowf_read`](../../docs/core_catalog/bindings/audio.lm2#L8130) — Read the contents of the window by returning a pointer to the aligned internal memory array.
-- [`audio\dsp\windowf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L10227) — Recreate window buffer object with new length.
-- [`audio\dsp\windowf_reset`](../../docs/core_catalog/bindings/audio.lm2#L19659) — Reset window object (initialize to zeros)
-- [`audio\dsp\windowf_write`](../../docs/core_catalog/bindings/audio.lm2#L8896) — Write array of elements onto window buffer Effectively, this is equivalent to pushing each sample one at a time, but executes much faster.
+- [`audio\dsp\blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30000)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\blackmanharris(_i := input__i; _wlen := input__wlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:7979](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7979)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eb3a8fb5c02aba7f).
+
+- [`audio\dsp\blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30006)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\blackmanharris7(_i := input__i; _wlen := input__wlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:7980](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7980)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3bf9eb5810615c0d).
+
+- [`audio\dsp\flattop`](../../docs/core_catalog/bindings/audio.lm2#L30012)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flattop(_i := input__i; _wlen := input__wlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:7981](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7981)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d69d076b56c60874).
+
+- [`audio\dsp\hann`](../../docs/core_catalog/bindings/audio.lm2#L30024)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\hann(_i := input__i; _wlen := input__wlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:7978](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7978)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8311e57dfc27fa6a).
+
+- [`audio\dsp\kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28843)
+
+  shim to support legacy APIs (backwards compatible with 1.3.2)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\kaiser(_i := input__i; _wlen := input__wlen; _beta := input__beta; _dt := input__dt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [windows.c:372](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L372) · [liquid.h:7975](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7975)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7e41c2983bac8fae).
+
+- [`audio\dsp\kaiser_beta_As`](../../docs/core_catalog/bindings/audio.lm2#L11524)
+
+  returns the Kaiser window beta factor give the filter's target stop-band attenuation (As) [Vaidyanathan:1993]
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\kaiser_beta_As(_as := input__as)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [firdes.c:245](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/firdes.c#L245) · [liquid.h:2646](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2646)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_313e5472dee0cf67).
+
+- [`audio\dsp\kbd`](../../docs/core_catalog/bindings/audio.lm2#L28619)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\kbd(_i := input__i; _wlen := input__wlen; _beta := input__beta)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:7984](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7984)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3dce0343f807f168).
+
+- [`audio\dsp\kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L27871)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\kbd_window(_wlen := input__wlen; _beta := input__beta; _w := input__w)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:7985](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7985)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_005937bc3daca490).
+
+- [`audio\dsp\liquid_blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30031)
+
+  Blackman-harris window
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_blackmanharris(_i := input__i; _wlen := input__wlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [windows.c:261](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L261) · [liquid.h:7925](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7925)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7b89ee57c14b8326).
+
+- [`audio\dsp\liquid_blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30038)
+
+  7th order Blackman-harris window
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_blackmanharris7(_i := input__i; _wlen := input__wlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [windows.c:282](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L282) · [liquid.h:7931](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7931)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e3018c00f2f56e4).
+
+- [`audio\dsp\liquid_flattop`](../../docs/core_catalog/bindings/audio.lm2#L30045)
+
+  Flat-top window
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_flattop(_i := input__i; _wlen := input__wlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [windows.c:305](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L305) · [liquid.h:7937](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7937)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3ac2f5c0bd0fdbfa).
+
+- [`audio\dsp\liquid_hann`](../../docs/core_catalog/bindings/audio.lm2#L30059)
+
+  Hann window
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_hann(_i := input__i; _wlen := input__wlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [windows.c:246](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L246) · [liquid.h:7919](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7919)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_66ff91e28b43f5fa).
+
+- [`audio\dsp\liquid_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28627)
+
+  Kaiser window
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_kaiser(_i := input__i; _wlen := input__wlen; _beta := input__beta)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [windows.c:208](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L208) · [liquid.h:7905](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7905)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_28ed69cd01c37fa4).
+
+- [`audio\dsp\liquid_kbd`](../../docs/core_catalog/bindings/audio.lm2#L28635)
+
+  Kaiser-Bessel derived window (single sample)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_kbd(_i := input__i; _wlen := input__wlen; _beta := input__beta)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [windows.c:126](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L126) · [liquid.h:7959](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7959)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ea969a4b633a897a).
+
+- [`audio\dsp\liquid_kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L27879)
+
+  Kaiser-Bessel derived window (full window)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_kbd_window(_wlen := input__wlen; _beta := input__beta; _w := input__w)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [windows.c:166](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L166) · [liquid.h:7967](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7967)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ce3d526a88122cc1).
+
+- [`audio\dsp\liquid_rcostaper_window`](../../docs/core_catalog/bindings/audio.lm2#L29982)
+
+  raised-cosine tapering window
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_rcostaper_window(_i := input__i; _wlen := input__wlen; _t := input__t)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [windows.c:347](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L347) · [liquid.h:7951](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7951)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9fe5ac896236178b).
+
+- [`audio\dsp\liquid_rcostaper_windowf`](../../docs/core_catalog/bindings/audio.lm2#L29989)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_rcostaper_windowf(_i := input__i; _wlen := input__wlen; _t := input__t)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:7983](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7983)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a73a7a2079c2249d).
+
+- [`audio\dsp\liquid_windowf`](../../docs/core_catalog/bindings/audio.lm2#L18299)
+
+  generic window function given type
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_windowf(_type := input__type; _i := input__i; _wlen := input__wlen; _arg := input__arg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [windows.c:99](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L99) · [liquid.h:7895](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7895)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c16c9b23c32b919b).
+
+- [`audio\dsp\windowcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L11352)
+
+  Copy object including all internal objects and state
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowcf_copy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1016](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1016) · [liquid.h:1077](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1077)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_465eb8ef106cadda).
+
+- [`audio\dsp\windowcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30414)
+
+  Create window buffer object of a fixed length. Samples may be pushed into the buffer which retains the most recent \(n\) samples.
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowcf_create(_n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1000](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1000) · [liquid.h:1077](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1077)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2d4c55e1092d3d54).
+
+- [`audio\dsp\windowcf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L11362)
+
+  Print window object to stdout (with extra information)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowcf_debug_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1025](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1025) · [liquid.h:1077](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1077)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b0f654a821973ae2).
+
+- [`audio\dsp\windowcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11368)
+
+  Destroy window object, freeing all internally memory
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowcf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1019](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1019) · [liquid.h:1077](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1077)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f5c9844e148632a8).
+
+- [`audio\dsp\windowcf_index`](../../docs/core_catalog/bindings/audio.lm2#L22621)
+
+  Index single element in buffer at a particular index This retrieves the \(i^{th}\) sample in the window, storing the output value in _v. This is equivalent to first invoking read() and then indexing on the resulting pointer; however the result is obtained much faster. Therefore setting the index to 0 returns the oldest value in the window.
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowcf_index(_q := input__q; _i := input__i; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1042](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1042) · [liquid.h:1077](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1077)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_107158e809a9f75b).
+
+- [`audio\dsp\windowcf_print`](../../docs/core_catalog/bindings/audio.lm2#L11374)
+
+  Print window object to stdout
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowcf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1022](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1022) · [liquid.h:1077](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1077)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_59cb0ce8ea06dd1b).
+
+- [`audio\dsp\windowcf_push`](../../docs/core_catalog/bindings/audio.lm2#L22556)
+
+  Shifts a single sample into the right side of the window, pushing the oldest (left-most) sample out of the end. Unlike stacks, the window object has no equivalent "pop" method, as values are retained in memory until they are overwritten.
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowcf_push(_q := input__q; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1056](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1056) · [liquid.h:1077](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1077)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e6f3374e4880e8eb).
+
+- [`audio\dsp\windowcf_read`](../../docs/core_catalog/bindings/audio.lm2#L22588)
+
+  Read the contents of the window by returning a pointer to the aligned internal memory array. This method guarantees that the elements are linearized. This method should only be used for reading; writing values to the buffer has unspecified results. Note that the returned pointer is only valid until another operation is performed on the window buffer object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowcf_read(_q := input__q; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1031](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1031) · [liquid.h:1077](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1077)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd69544e334406be).
+
+- [`audio\dsp\windowcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22604)
+
+  Recreate window buffer object with new length. This extends an existing window's size, similar to the standard C library's realloc() to n samples. If the size of the new window is larger than the old one, the newest values are retained at the beginning of the buffer and the oldest values are truncated. If the size of the new window is smaller than the old one, the oldest values are truncated.
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowcf_recreate(_q := input__q; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1005](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1005) · [liquid.h:1077](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1077)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fe0d37441b360750).
+
+- [`audio\dsp\windowcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11380)
+
+  Reset window object (initialize to zeros)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowcf_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1028](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1028) · [liquid.h:1077](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1077)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eb6c9513d35cef7a).
+
+- [`audio\dsp\windowcf_write`](../../docs/core_catalog/bindings/audio.lm2#L22572)
+
+  Write array of elements onto window buffer Effectively, this is equivalent to pushing each sample one at a time, but executes much faster.
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowcf_write(_q := input__q; _v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1065](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1065) · [liquid.h:1077](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1077)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b7e1592a8081c4ce).
+
+- [`audio\dsp\windowf_copy`](../../docs/core_catalog/bindings/audio.lm2#L11391)
+
+  Copy object including all internal objects and state
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowf_copy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1016](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1016) · [liquid.h:1076](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1076)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f7307e5747981c38).
+
+- [`audio\dsp\windowf_create`](../../docs/core_catalog/bindings/audio.lm2#L30425)
+
+  Create window buffer object of a fixed length. Samples may be pushed into the buffer which retains the most recent \(n\) samples.
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowf_create(_n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1000](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1000) · [liquid.h:1076](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1076)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2c253cdcfb146c30).
+
+- [`audio\dsp\windowf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L11401)
+
+  Print window object to stdout (with extra information)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowf_debug_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1025](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1025) · [liquid.h:1076](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1076)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ada47e1d15eec0a1).
+
+- [`audio\dsp\windowf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11407)
+
+  Destroy window object, freeing all internally memory
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1019](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1019) · [liquid.h:1076](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1076)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6390e58f362d99a1).
+
+- [`audio\dsp\windowf_index`](../../docs/core_catalog/bindings/audio.lm2#L22701)
+
+  Index single element in buffer at a particular index This retrieves the \(i^{th}\) sample in the window, storing the output value in _v. This is equivalent to first invoking read() and then indexing on the resulting pointer; however the result is obtained much faster. Therefore setting the index to 0 returns the oldest value in the window.
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowf_index(_q := input__q; _i := input__i; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1042](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1042) · [liquid.h:1076](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1076)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_493792db2ce4af84).
+
+- [`audio\dsp\windowf_print`](../../docs/core_catalog/bindings/audio.lm2#L11413)
+
+  Print window object to stdout
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1022](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1022) · [liquid.h:1076](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1076)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a55d5aa1f273a090).
+
+- [`audio\dsp\windowf_push`](../../docs/core_catalog/bindings/audio.lm2#L22636)
+
+  Shifts a single sample into the right side of the window, pushing the oldest (left-most) sample out of the end. Unlike stacks, the window object has no equivalent "pop" method, as values are retained in memory until they are overwritten.
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowf_push(_q := input__q; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1056](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1056) · [liquid.h:1076](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1076)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_34b07a4ff4ddc440).
+
+- [`audio\dsp\windowf_read`](../../docs/core_catalog/bindings/audio.lm2#L22668)
+
+  Read the contents of the window by returning a pointer to the aligned internal memory array. This method guarantees that the elements are linearized. This method should only be used for reading; writing values to the buffer has unspecified results. Note that the returned pointer is only valid until another operation is performed on the window buffer object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowf_read(_q := input__q; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1031](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1031) · [liquid.h:1076](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1076)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_132c602f7695bac3).
+
+- [`audio\dsp\windowf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22684)
+
+  Recreate window buffer object with new length. This extends an existing window's size, similar to the standard C library's realloc() to n samples. If the size of the new window is larger than the old one, the newest values are retained at the beginning of the buffer and the oldest values are truncated. If the size of the new window is smaller than the old one, the oldest values are truncated.
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowf_recreate(_q := input__q; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1005](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1005) · [liquid.h:1076](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1076)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aeac64505bcaefac).
+
+- [`audio\dsp\windowf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11419)
+
+  Reset window object (initialize to zeros)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowf_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1028](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1028) · [liquid.h:1076](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1076)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_94b8a8c999e12f17).
+
+- [`audio\dsp\windowf_write`](../../docs/core_catalog/bindings/audio.lm2#L22652)
+
+  Write array of elements onto window buffer Effectively, this is equivalent to pushing each sample one at a time, but executes much faster.
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\windowf_write(_q := input__q; _v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1065](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1065) · [liquid.h:1076](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1076)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e8898e9e6d7be45d).
 
 <a id="purpose-quantization"></a>
 ## Quantization and sample conversion
@@ -167,25 +1486,307 @@ A window function gives a sample's weight within a finite block. Spectral analys
 | `_x`, `_s` | In `execute_adc`, `_x` is the input sample and `_s` the output code; `execute_dac` reverses their roles. |
 | `_data`, `_audio`, `_audio_sample`, `_bit` | Data/audio sample or bit for the selected quantized-signal conversion. |
 
-- [`audio\dsp\cvsd_create`](../../docs/core_catalog/bindings/audio.lm2#L13589) — Create cvsd object for encoding/decoding audio signal
-- [`audio\dsp\cvsd_decode`](../../docs/core_catalog/bindings/audio.lm2#L9998) — Decode a single sample from input bit, returning the output sample value
-- [`audio\dsp\cvsd_decode8`](../../docs/core_catalog/bindings/audio.lm2#L10022) — Decode eight samples at a time
-- [`audio\dsp\cvsd_destroy`](../../docs/core_catalog/bindings/audio.lm2#L15899) — Destroy cvsd object, freeing all internal memory
-- [`audio\dsp\cvsd_encode`](../../docs/core_catalog/bindings/audio.lm2#L5672) — Encode a single sample, returning a single bit for encoding
-- [`audio\dsp\cvsd_encode8`](../../docs/core_catalog/bindings/audio.lm2#L8436) — Encode eight samples at a time
-- [`audio\dsp\cvsd_print`](../../docs/core_catalog/bindings/audio.lm2#L15904) — Print cvsd object parameters to stdout
-- [`audio\dsp\quantize_adc`](../../docs/core_catalog/bindings/audio.lm2#L5171) — inline quantizer: 'analog' signal in [-1, 1]
-- [`audio\dsp\quantize_dac`](../../docs/core_catalog/bindings/audio.lm2#L20926)
-- [`audio\dsp\quantizercf_create`](../../docs/core_catalog/bindings/audio.lm2#L6997) — Create quantizer object given compander type, input range, and the number of bits to represent the output
-- [`audio\dsp\quantizercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18474) — Destroy object, freeing all internally-allocated memory.
-- [`audio\dsp\quantizercf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L7642) — Execute quantizer as analog-to-digital converter, accepting input sample and returning digitized output bits
-- [`audio\dsp\quantizercf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L10624) — Execute quantizer as digital-to-analog converter, accepting input bits and returning representation of original input sample
-- [`audio\dsp\quantizercf_print`](../../docs/core_catalog/bindings/audio.lm2#L18479) — Print object properties to stdout, including compander type and number of bits per sample
-- [`audio\dsp\quantizerf_create`](../../docs/core_catalog/bindings/audio.lm2#L7002) — Create quantizer object given compander type, input range, and the number of bits to represent the output
-- [`audio\dsp\quantizerf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18484) — Destroy object, freeing all internally-allocated memory.
-- [`audio\dsp\quantizerf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L6761) — Execute quantizer as analog-to-digital converter, accepting input sample and returning digitized output bits
-- [`audio\dsp\quantizerf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L10503) — Execute quantizer as digital-to-analog converter, accepting input bits and returning representation of original input sample
-- [`audio\dsp\quantizerf_print`](../../docs/core_catalog/bindings/audio.lm2#L18489) — Print object properties to stdout, including compander type and number of bits per sample
+- [`audio\dsp\cvsd_create`](../../docs/core_catalog/bindings/audio.lm2#L27621)
+
+  Create cvsd object for encoding/decoding audio signal NOTE: _alpha must be in [0,1]
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\cvsd_create(_num_bits := input__num_bits; _zeta := input__zeta; _alpha := input__alpha)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cvsd.c:54](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/audio/src/cvsd.c#L54) · [liquid.h:846](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L846)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b44d065e87b4a16e).
+
+- [`audio\dsp\cvsd_decode`](../../docs/core_catalog/bindings/audio.lm2#L13227)
+
+  Decode a single sample from input bit, returning the output sample value
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\cvsd_decode(_q := input__q; _bit := input__bit)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cvsd.c:163](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/audio/src/cvsd.c#L163) · [liquid.h:864](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L864)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a785fd842ae5a578).
+
+- [`audio\dsp\cvsd_decode8`](../../docs/core_catalog/bindings/audio.lm2#L13242)
+
+  Decode eight samples at a time
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\cvsd_decode8(_q := input__q; _data := input__data; _audio := input__audio)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cvsd.c:217](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/audio/src/cvsd.c#L217) · [liquid.h:875](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L875)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_64b630ffb16e784b).
+
+- [`audio\dsp\cvsd_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4926)
+
+  Destroy cvsd object, freeing all internal memory
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\cvsd_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cvsd.c:98](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/audio/src/cvsd.c#L98) · [liquid.h:855](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L855)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4b0c728c7b968a08).
+
+- [`audio\dsp\cvsd_encode`](../../docs/core_catalog/bindings/audio.lm2#L13255)
+
+  Encode a single sample, returning a single bit for encoding
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\cvsd_encode(_q := input__q; _audio_sample := input__audio_sample)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cvsd.c:123](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/audio/src/cvsd.c#L123) · [liquid.h:861](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L861)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aff1a61fdb8195de).
+
+- [`audio\dsp\cvsd_encode8`](../../docs/core_catalog/bindings/audio.lm2#L13270)
+
+  Encode eight samples at a time
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\cvsd_encode8(_q := input__q; _audio := input__audio; _data := input__data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cvsd.c:200](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/audio/src/cvsd.c#L200) · [liquid.h:867](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L867)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ae2e097d106efa5f).
+
+- [`audio\dsp\cvsd_print`](../../docs/core_catalog/bindings/audio.lm2#L4932)
+
+  Print cvsd object parameters to stdout
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\cvsd_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cvsd.c:112](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/audio/src/cvsd.c#L112) · [liquid.h:858](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L858)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5138e99ac123546b).
+
+- [`audio\dsp\quantize_adc`](../../docs/core_catalog/bindings/audio.lm2#L22812)
+
+  float compress_alaw(float _x, float _a); float expand_alaw(float _x, float _a);
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\quantize_adc(_x := input__x; _num_bits := input__num_bits)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quantizer.inline.c:36](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/quantization/src/quantizer.inline.c#L36) · [liquid.h:10411](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10411)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_792b1eb71ed21003).
+
+- [`audio\dsp\quantize_dac`](../../docs/core_catalog/bindings/audio.lm2#L30703)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\quantize_dac(_s := input__s; _num_bits := input__num_bits)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:10416](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10416)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_78a28ca27cfd2593).
+
+- [`audio\dsp\quantizercf_create`](../../docs/core_catalog/bindings/audio.lm2#L17934)
+
+  Create quantizer object given compander type, input range, and the number of bits to represent the output
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\quantizercf_create(_ctype := input__ctype; _range := input__range; _num_bits := input__num_bits)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:10438](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10438) · [liquid.h:10473](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10473)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f2bb665c353985e5).
+
+- [`audio\dsp\quantizercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9569)
+
+  Destroy object, freeing all internally-allocated memory.
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\quantizercf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:10447](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10447) · [liquid.h:10473](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10473)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ad196a9c5e68be53).
+
+- [`audio\dsp\quantizercf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L20265)
+
+  Execute quantizer as analog-to-digital converter, accepting input sample and returning digitized output bits
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\quantizercf_execute_adc(_q := input__q; _x := input__x; _s := input__s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:10454](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10454) · [liquid.h:10473](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10473)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d8e4c27b4efff8e5).
+
+- [`audio\dsp\quantizercf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L20281)
+
+  Execute quantizer as digital-to-analog converter, accepting input bits and returning representation of original input sample
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\quantizercf_execute_dac(_q := input__q; _s := input__s; _x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:10463](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10463) · [liquid.h:10473](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10473)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_40b04d00627a0058).
+
+- [`audio\dsp\quantizercf_print`](../../docs/core_catalog/bindings/audio.lm2#L9575)
+
+  Print object properties to stdout, including compander type and number of bits per sample
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\quantizercf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:10450](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10450) · [liquid.h:10473](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10473)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2cf6c0486f243a75).
+
+- [`audio\dsp\quantizerf_create`](../../docs/core_catalog/bindings/audio.lm2#L17948)
+
+  Create quantizer object given compander type, input range, and the number of bits to represent the output
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\quantizerf_create(_ctype := input__ctype; _range := input__range; _num_bits := input__num_bits)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:10438](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10438) · [liquid.h:10472](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10472)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a7c180848f4fb88d).
+
+- [`audio\dsp\quantizerf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9586)
+
+  Destroy object, freeing all internally-allocated memory.
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\quantizerf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:10447](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10447) · [liquid.h:10472](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10472)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_dab0ec4179bf2509).
+
+- [`audio\dsp\quantizerf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L20296)
+
+  Execute quantizer as analog-to-digital converter, accepting input sample and returning digitized output bits
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\quantizerf_execute_adc(_q := input__q; _x := input__x; _s := input__s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:10454](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10454) · [liquid.h:10472](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10472)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4ca7d321d948976e).
+
+- [`audio\dsp\quantizerf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L20312)
+
+  Execute quantizer as digital-to-analog converter, accepting input bits and returning representation of original input sample
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\quantizerf_execute_dac(_q := input__q; _s := input__s; _x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:10463](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10463) · [liquid.h:10472](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10472)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b9df16c71d21087d).
+
+- [`audio\dsp\quantizerf_print`](../../docs/core_catalog/bindings/audio.lm2#L9592)
+
+  Print object properties to stdout, including compander type and number of bits per sample
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\quantizerf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:10450](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10450) · [liquid.h:10472](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10472)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aa0bcb9aaef519e5).
 
 <a id="purpose-utilities"></a>
 ## Options, memory and diagnostics
@@ -197,55 +1798,451 @@ A window function gives a sample's weight within a finite block. Spectral analys
 | `_size`, `_alignment`, `_p` | Allocation byte size, alignment and pointer being freed. |
 | `_code`, `_file`, `_line`, `_format`, `varargs` | Diagnostic code, source location and message format/arguments. |
 
-- [`audio\dsp\liquid_aligned_alloc`](../../docs/core_catalog/bindings/audio.lm2#L20253) — portable aligned memory allocation
-- [`audio\dsp\liquid_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L20124)
-- [`audio\dsp\liquid_build_info_print`](../../docs/core_catalog/bindings/audio.lm2#L14882)
-- [`audio\dsp\liquid_error_config_fl`](../../docs/core_catalog/bindings/audio.lm2#L10911) — report error specifically for invalid object configuration
-- [`audio\dsp\liquid_error_fl`](../../docs/core_catalog/bindings/audio.lm2#L5239)
-- [`audio\dsp\liquid_error_info`](../../docs/core_catalog/bindings/audio.lm2#L15098)
-- [`audio\dsp\liquid_get_cpuinfo`](../../docs/core_catalog/bindings/audio.lm2#L15108) — check which instruction extensions are supported on this system
-- [`audio\dsp\liquid_getopt_str2crc`](../../docs/core_catalog/bindings/audio.lm2#L20179)
-- [`audio\dsp\liquid_getopt_str2fec`](../../docs/core_catalog/bindings/audio.lm2#L20184)
-- [`audio\dsp\liquid_getopt_str2firfilt`](../../docs/core_catalog/bindings/audio.lm2#L20189)
-- [`audio\dsp\liquid_getopt_str2mod`](../../docs/core_catalog/bindings/audio.lm2#L20194)
-- [`audio\dsp\liquid_getopt_str2window`](../../docs/core_catalog/bindings/audio.lm2#L20199)
-- [`audio\dsp\liquid_keywords_subset`](../../docs/core_catalog/bindings/audio.lm2#L20094) — determine if all requested keywords are present in the existing keywords
-- [`audio\dsp\liquid_libversion`](../../docs/core_catalog/bindings/audio.lm2#L14892)
-- [`audio\dsp\liquid_libversion_number`](../../docs/core_catalog/bindings/audio.lm2#L14897)
-- [`audio\dsp\liquid_malloc_copy`](../../docs/core_catalog/bindings/audio.lm2#L11874) — allocate memory and copy from original location
-- [`audio\dsp\liquid_print_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L20998) — Print string of bits to stdout
-- [`audio\dsp\liquid_print_crc_schemes`](../../docs/core_catalog/bindings/audio.lm2#L14907) — Print compact list of existing and available CRC schemes
-- [`audio\dsp\liquid_print_fec_schemes`](../../docs/core_catalog/bindings/audio.lm2#L14912) — Print compact list of existing and available FEC schemes
-- [`audio\dsp\liquid_print_modulation_schemes`](../../docs/core_catalog/bindings/audio.lm2#L14917) — Print compact list of existing and available modulation schemes
-- [`audio\dsp\liquid_print_windows`](../../docs/core_catalog/bindings/audio.lm2#L14922) — Print compact list of existing and available windowing functions
-- [`audio\dsp\liquid_runtime_detect`](../../docs/core_catalog/bindings/audio.lm2#L20114) — detect best runtime hardware acceleration mode
-- [`audio\dsp\liquid_runtime_supported`](../../docs/core_catalog/bindings/audio.lm2#L17594) — check which instruction extensions are supported on this system
-- [`audio\dsp\liquid_tic`](../../docs/core_catalog/bindings/audio.lm2#L14927)
-- [`audio\dsp\liquid_timer_create`](../../docs/core_catalog/bindings/audio.lm2#L5065) — create and start timer
-- [`audio\dsp\liquid_timer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L17599)
-- [`audio\dsp\liquid_timer_tic`](../../docs/core_catalog/bindings/audio.lm2#L17604)
-- [`audio\dsp\liquid_timer_toc`](../../docs/core_catalog/bindings/audio.lm2#L17609) — retrieve runtime in seconds since last tic
-- [`audio\dsp\liquid_toc`](../../docs/core_catalog/bindings/audio.lm2#L17614)
+- [`audio\dsp\liquid_aligned_alloc`](../../docs/core_catalog/bindings/audio.lm2#L29784)
+
+  portable aligned memory allocation
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_aligned_alloc(_alignment := input__alignment; _size := input__size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [memory.c:40](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/memory.c#L40) · [liquid.h:10740](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10740)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_29fd1e2eec982197).
+
+- [`audio\dsp\liquid_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L29631)
+
+  portable aligned free
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_aligned_free(_p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [memory.c:55](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/memory.c#L55) · [liquid.h:10745](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10745)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_04aa5d8e0cf8611b).
+
+- [`audio\dsp\liquid_build_info_print`](../../docs/core_catalog/bindings/audio.lm2#L29607)
+
+  print build information
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_build_info_print()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [liquid.h:181](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L181) · [liquid.h:182](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L182)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f548c4c9e6f2b416).
+
+- [`audio\dsp\liquid_error_config_fl`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e8936449879d684b)
+
+  report error specifically for invalid object configuration
+
+  **Call form:** variadic arguments require a finite typed specialization
+
+  Source: [liquid.h:229](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L229) · [liquid.h:230](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L230)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e8936449879d684b).
+
+- [`audio\dsp\liquid_error_fl`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ffe894e6a5086b0d)
+
+  report error
+
+  **Call form:** variadic arguments require a finite typed specialization
+
+  Source: [liquid.h:226](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L226) · [liquid.h:227](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L227)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ffe894e6a5086b0d).
+
+- [`audio\dsp\liquid_error_info`](../../docs/core_catalog/bindings/audio.lm2#L7759)
+
+  get error string given code
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_error_info(_code := input__code)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [error.c:110](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/error.c#L110) · [liquid.h:304](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L304)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5176a04e68d7e141).
+
+- [`audio\dsp\liquid_get_cpuinfo`](../../docs/core_catalog/bindings/audio.lm2#L7748)
+
+  check which instruction extensions are supported on this system
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_get_cpuinfo(_cpu := input__cpu)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [runtime.c:172](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/runtime.c#L172) · [liquid.h:126](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L126)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e6fd8e4f83909686).
+
+- [`audio\dsp\liquid_getopt_str2crc`](../../docs/core_catalog/bindings/audio.lm2#L7930)
+
+  returns crc_scheme based on input string
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_getopt_str2crc(_str := input__str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1714](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1714) · [liquid.h:1715](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1715)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_06f6879c86d27293).
+
+- [`audio\dsp\liquid_getopt_str2fec`](../../docs/core_catalog/bindings/audio.lm2#L7940)
+
+  returns fec_scheme based on input string
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_getopt_str2fec(_str := input__str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1805](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1805) · [liquid.h:1806](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1806)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_374a0fbe4225cd5f).
+
+- [`audio\dsp\liquid_getopt_str2firfilt`](../../docs/core_catalog/bindings/audio.lm2#L7970)
+
+  returns filter type based on input string
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_getopt_str2firfilt(_str := input__str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [firdes.c:718](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/firdes.c#L718) · [liquid.h:2624](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2624)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_93ff9a21a6c7f69b).
+
+- [`audio\dsp\liquid_getopt_str2mod`](../../docs/core_catalog/bindings/audio.lm2#L7960)
+
+  returns modulation_scheme based on input string
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_getopt_str2mod(_str := input__str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:8804](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8804) · [liquid.h:8805](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8805)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e0ffe68b567a356).
+
+- [`audio\dsp\liquid_getopt_str2window`](../../docs/core_catalog/bindings/audio.lm2#L7950)
+
+  returns window type based on input string
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_getopt_str2window(_str := input__str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [windows.c:84](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L84) · [liquid.h:7892](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7892)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ab01adc107849e19).
+
+- [`audio\dsp\liquid_keywords_subset`](../../docs/core_catalog/bindings/audio.lm2#L7920)
+
+  determine if all requested keywords are present in the existing keywords returns true if every non-empty keyword in _requested also appears in _existing as an exact, comma-delimited token match; an empty _requested is considered a subset of any _existing (returns true)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_keywords_subset(_existing := input__existing; _requested := input__requested)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [utility.c:75](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/utility.c#L75) · [liquid.h:11008](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11008)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_144760aa3d4c9f93).
+
+- [`audio\dsp\liquid_libversion`](../../docs/core_catalog/bindings/audio.lm2#L29569)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_libversion()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [liquid.h:86](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L86)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9fc631ae4c8fdf35).
+
+- [`audio\dsp\liquid_libversion_number`](../../docs/core_catalog/bindings/audio.lm2#L29620)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_libversion_number()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [liquid.h:87](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L87)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_39a0f53f6dcd0327).
+
+- [`audio\dsp\liquid_malloc_copy`](../../docs/core_catalog/bindings/audio.lm2#L23626)
+
+  MODULE : utility
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_malloc_copy(_orig := input__orig; _num := input__num; _size := input__size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [memory.c:27](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/memory.c#L27) · [liquid.h:10730](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10730)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_920efc106c646f53).
+
+- [`audio\dsp\liquid_print_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L30791)
+
+  Print string of bits to stdout
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_print_bitstring(_x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [byte_utilities.c:150](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/byte_utilities.c#L150) · [liquid.h:10981](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10981)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2d8fc3344c86ae3e).
+
+- [`audio\dsp\liquid_print_crc_schemes`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_97f9520b3698b835)
+
+  Print compact list of existing and available CRC schemes
+
+  **Call form:** C99 f() does not establish the argument contract
+
+  Source: [liquid.h:1711](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1711) · [liquid.h:1712](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1712)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_97f9520b3698b835).
+
+- [`audio\dsp\liquid_print_fec_schemes`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b43fe4f35a5fc51d)
+
+  Print compact list of existing and available FEC schemes
+
+  **Call form:** C99 f() does not establish the argument contract
+
+  Source: [liquid.h:1802](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1802) · [liquid.h:1803](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1803)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b43fe4f35a5fc51d).
+
+- [`audio\dsp\liquid_print_modulation_schemes`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b9fbf0659f08df5b)
+
+  Print compact list of existing and available modulation schemes
+
+  **Call form:** C99 f() does not establish the argument contract
+
+  Source: [liquid.h:8801](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8801) · [liquid.h:8802](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8802)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b9fbf0659f08df5b).
+
+- [`audio\dsp\liquid_print_windows`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_03b36de7089a5633)
+
+  Print compact list of existing and available windowing functions
+
+  **Call form:** C99 f() does not establish the argument contract
+
+  Source: [liquid.h:7889](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7889) · [liquid.h:7890](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7890)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_03b36de7089a5633).
+
+- [`audio\dsp\liquid_runtime_detect`](../../docs/core_catalog/bindings/audio.lm2#L7996)
+
+  detect best runtime hardware acceleration mode to NULL for generic build-time version. For example, the CPU might support AVX2, but the algorithm might not have an implementation for AVX2 in which case liquid_runtime_detect() would return the next best option.
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_runtime_detect(_impl := input__impl)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [runtime.c:220](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/runtime.c#L220) · [liquid.h:217](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L217)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f0e9746d1f39795c).
+
+- [`audio\dsp\liquid_runtime_supported`](../../docs/core_catalog/bindings/audio.lm2#L7872)
+
+  check which instruction extensions are supported on this system
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_runtime_supported(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [runtime.c:208](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/runtime.c#L208) · [liquid.h:141](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L141)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7e358a2814e932dc).
+
+- [`audio\dsp\liquid_tic`](../../docs/core_catalog/bindings/audio.lm2#L29561)
+
+  compact: create and start timer
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_tic()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [liquid.h:615](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L615) · [liquid.h:616](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L616)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fb045e148ee9af88).
+
+- [`audio\dsp\liquid_timer_create`](../../docs/core_catalog/bindings/audio.lm2#L12001)
+
+  create and start timer
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_timer_create(_type := input__type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [timer.c:44](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/timer.c#L44) · [liquid.h:602](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L602)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9ac6bae01b813280).
+
+- [`audio\dsp\liquid_timer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7899)
+
+  destroy timer
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_timer_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [timer.c:67](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/timer.c#L67) · [liquid.h:605](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L605)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2b14c62558156b08).
+
+- [`audio\dsp\liquid_timer_tic`](../../docs/core_catalog/bindings/audio.lm2#L7905)
+
+  reset timer
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_timer_tic(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [timer.c:74](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/timer.c#L74) · [liquid.h:608](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L608)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_efa312288cbc95f5).
+
+- [`audio\dsp\liquid_timer_toc`](../../docs/core_catalog/bindings/audio.lm2#L7883)
+
+  retrieve runtime in seconds since last tic
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_timer_toc(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [timer.c:88](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/timer.c#L88) · [liquid.h:611](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L611)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e9ba38850d22c294).
+
+- [`audio\dsp\liquid_toc`](../../docs/core_catalog/bindings/audio.lm2#L7889)
+
+  compact: destroy timer and retrieve runtime in seconds
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_toc(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [timer.c:123](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/timer.c#L123) · [liquid.h:618](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L618)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1c6b3882aa7736e0).
 
 <a id="example-capi_39a0f53f6dcd0327"></a>
 ### Example: `audio\dsp\liquid_libversion_number`
 
 Read the pinned runtime version number encoded as major<<16 | minor<<8 | patch.
 
-```lmx
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: audio\dsp\liquid_dsp\prepared\liquid_libversion_number(request := activeRequest)
+            return: audio\dsp\liquid_libversion_number()
 ```
 
-The example check expects: `67587`.
+With these initialized values, the call in CODE is:
 
-[LMX example](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx#L43) · [LMX test](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx#L59)
+```lm2
+C99Help_acoustic_liquid_dsp\Examples\usage\run()
+```
 
+The check expects the native result: `67587`.
 
-[All operator groups](../operators.en.md)
+[LMX example](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2#L40) · [LMX test](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2#L52)
+
+Test execution status: `NOT_RUN`.

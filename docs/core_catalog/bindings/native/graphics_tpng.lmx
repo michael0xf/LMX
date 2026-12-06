@@ -1,0 +1,23 @@
+C99Native_graphics_tpng:
+    []char: component "graphics:tpng"
+    Types:
+        lmx_graphics_tpng_readonly_uint8_t_6b56843431:
+            []char: source "const uint8_t *"
+            []char: role "parameter"
+    Entries:
+        capi_fccffc9fb2add23b:
+            []char: symbol "tpng_get_rgba"
+            []char: header "tpng.h"
+            []char: signature "uint8_t * tpng_get_rgba ( const uint8_t * rawData , uint32_t rawSize , uint32_t * w , uint32_t * h )"
+            []char: source "third_party/lmx_c99_compact/vendor/tpng/tpng.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint8_t *"
+            size_t: line 45
+            Aliases:
+                []char: item0 "lmx_graphics_tpng_readonly_uint8_t_6b56843431"
+            Conditions:
+                []char: item0 "ifndef TPNG_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::tpng"

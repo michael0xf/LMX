@@ -1,0 +1,215 @@
+C99Native_documents_gumbo:
+    []char: component "documents:gumbo"
+    Types:
+        lmx_documents_gumbo_readonly_GumboOptions_95e5be4ac0:
+            []char: source "const GumboOptions *"
+            []char: role "parameter"
+        lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408:
+            []char: source "const GumboStringPiece *"
+            []char: role "parameter"
+        lmx_documents_gumbo_readonly_GumboVector_8e434446de:
+            []char: source "const GumboVector *"
+            []char: role "parameter"
+        lmx_documents_gumbo_readonly_char_7819ec8617:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_documents_gumbo_readonly_char_c9efee4f16:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_documents_gumbo_readonly_void_5b3434fd67:
+            []char: source "const void *"
+            []char: role "parameter"
+    Entries:
+        capi_be734616003b04fd:
+            []char: symbol "gumbo_destroy_output"
+            []char: header "gumbo.h"
+            []char: signature "void gumbo_destroy_output ( const GumboOptions * options , GumboOutput * output )"
+            []char: source "third_party/lmx_c99_compact/vendor/gumbo/src/gumbo.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 665
+            Aliases:
+                []char: item0 "lmx_documents_gumbo_readonly_GumboOptions_95e5be4ac0"
+            Conditions:
+                []char: item0 "ifndef GUMBO_GUMBO_H_"
+            Targets:
+                []char: item0 "LMX::gumbo"
+        capi_ae6679635bb5e163:
+            []char: symbol "gumbo_get_attribute"
+            []char: header "gumbo.h"
+            []char: signature "GumboAttribute * gumbo_get_attribute ( const GumboVector * attrs , const char * name )"
+            []char: source "third_party/lmx_c99_compact/vendor/gumbo/src/gumbo.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "GumboAttribute *"
+            size_t: line 285
+            Aliases:
+                []char: item0 "lmx_documents_gumbo_readonly_GumboVector_8e434446de"
+                []char: item1 "lmx_documents_gumbo_readonly_char_c9efee4f16"
+            Conditions:
+                []char: item0 "ifndef GUMBO_GUMBO_H_"
+            Targets:
+                []char: item0 "LMX::gumbo"
+        capi_dd70a688154d68a9:
+            []char: symbol "gumbo_normalize_svg_tagname"
+            []char: header "gumbo.h"
+            []char: signature "const char * gumbo_normalize_svg_tagname ( const GumboStringPiece * tagname )"
+            []char: source "third_party/lmx_c99_compact/vendor/gumbo/src/gumbo.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 198
+            Aliases:
+                []char: item0 "lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408"
+                []char: item1 "lmx_documents_gumbo_readonly_char_7819ec8617"
+            Conditions:
+                []char: item0 "ifndef GUMBO_GUMBO_H_"
+            Targets:
+                []char: item0 "LMX::gumbo"
+        capi_0e1e4b31c44256f7:
+            []char: symbol "gumbo_normalized_tagname"
+            []char: header "gumbo.h"
+            []char: signature "const char * gumbo_normalized_tagname ( GumboTag tag )"
+            []char: source "third_party/lmx_c99_compact/vendor/gumbo/src/gumbo.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 172
+            Aliases:
+                []char: item0 "lmx_documents_gumbo_readonly_char_7819ec8617"
+            Conditions:
+                []char: item0 "ifndef GUMBO_GUMBO_H_"
+            Targets:
+                []char: item0 "LMX::gumbo"
+        capi_c9ebbb232ddc24bc:
+            []char: symbol "gumbo_parse"
+            []char: header "gumbo.h"
+            []char: signature "GumboOutput * gumbo_parse ( const char * buffer )"
+            []char: source "third_party/lmx_c99_compact/vendor/gumbo/src/gumbo.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "GumboOutput *"
+            size_t: line 655
+            Aliases:
+                []char: item0 "lmx_documents_gumbo_readonly_char_c9efee4f16"
+            Conditions:
+                []char: item0 "ifndef GUMBO_GUMBO_H_"
+            Targets:
+                []char: item0 "LMX::gumbo"
+        capi_53d532c4109be566:
+            []char: symbol "gumbo_parse_with_options"
+            []char: header "gumbo.h"
+            []char: signature "GumboOutput * gumbo_parse_with_options ( const GumboOptions * options , const char * buffer , size_t buffer_length )"
+            []char: source "third_party/lmx_c99_compact/vendor/gumbo/src/gumbo.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "GumboOutput *"
+            size_t: line 661
+            Aliases:
+                []char: item0 "lmx_documents_gumbo_readonly_GumboOptions_95e5be4ac0"
+                []char: item1 "lmx_documents_gumbo_readonly_char_c9efee4f16"
+            Conditions:
+                []char: item0 "ifndef GUMBO_GUMBO_H_"
+            Targets:
+                []char: item0 "LMX::gumbo"
+        capi_cafcbfab56552dae:
+            []char: symbol "gumbo_string_equals"
+            []char: header "gumbo.h"
+            []char: signature "bool gumbo_string_equals ( const GumboStringPiece * str1 , const GumboStringPiece * str2 )"
+            []char: source "third_party/lmx_c99_compact/vendor/gumbo/src/gumbo.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 103
+            Aliases:
+                []char: item0 "lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408"
+            Conditions:
+                []char: item0 "ifndef GUMBO_GUMBO_H_"
+            Targets:
+                []char: item0 "LMX::gumbo"
+        capi_b28737df7f011191:
+            []char: symbol "gumbo_string_equals_ignore_case"
+            []char: header "gumbo.h"
+            []char: signature "bool gumbo_string_equals_ignore_case ( const GumboStringPiece * str1 , const GumboStringPiece * str2 )"
+            []char: source "third_party/lmx_c99_compact/vendor/gumbo/src/gumbo.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 110
+            Aliases:
+                []char: item0 "lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408"
+            Conditions:
+                []char: item0 "ifndef GUMBO_GUMBO_H_"
+            Targets:
+                []char: item0 "LMX::gumbo"
+        capi_1e16ec3fea535930:
+            []char: symbol "gumbo_tag_enum"
+            []char: header "gumbo.h"
+            []char: signature "GumboTag gumbo_tag_enum ( const char * tagname )"
+            []char: source "third_party/lmx_c99_compact/vendor/gumbo/src/gumbo.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "GumboTag"
+            size_t: line 204
+            Aliases:
+                []char: item0 "lmx_documents_gumbo_readonly_char_c9efee4f16"
+            Conditions:
+                []char: item0 "ifndef GUMBO_GUMBO_H_"
+            Targets:
+                []char: item0 "LMX::gumbo"
+        capi_7888b70b8f37675f:
+            []char: symbol "gumbo_tag_from_original_text"
+            []char: header "gumbo.h"
+            []char: signature "void gumbo_tag_from_original_text ( GumboStringPiece * text )"
+            []char: source "third_party/lmx_c99_compact/vendor/gumbo/src/gumbo.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 184
+            Conditions:
+                []char: item0 "ifndef GUMBO_GUMBO_H_"
+            Targets:
+                []char: item0 "LMX::gumbo"
+        capi_b63b50c074d02711:
+            []char: symbol "gumbo_tagn_enum"
+            []char: header "gumbo.h"
+            []char: signature "GumboTag gumbo_tagn_enum ( const char * tagname , unsigned int length )"
+            []char: source "third_party/lmx_c99_compact/vendor/gumbo/src/gumbo.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "GumboTag"
+            size_t: line 205
+            Aliases:
+                []char: item0 "lmx_documents_gumbo_readonly_char_c9efee4f16"
+            Conditions:
+                []char: item0 "ifndef GUMBO_GUMBO_H_"
+            Targets:
+                []char: item0 "LMX::gumbo"
+        capi_2671948aec07e0bd:
+            []char: symbol "gumbo_vector_index_of"
+            []char: header "gumbo.h"
+            []char: signature "int gumbo_vector_index_of ( GumboVector * vector , const void * element )"
+            []char: source "third_party/lmx_c99_compact/vendor/gumbo/src/gumbo.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 142
+            Aliases:
+                []char: item0 "lmx_documents_gumbo_readonly_void_5b3434fd67"
+            Conditions:
+                []char: item0 "ifndef GUMBO_GUMBO_H_"
+            Targets:
+                []char: item0 "LMX::gumbo"

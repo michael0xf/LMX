@@ -97,7 +97,7 @@ def update_reference(path, before, after):
 
 def generated_sizes(root):
     result = {name: sum(p.stat().st_size for p in (root / name).rglob('*') if p.is_file())
-              for name in ('catalog', 'bindings', 'reference', 'c_shims', 'adapter_plans')}
+              for name in ('bindings/source/catalog', 'bindings', 'reference', 'c_shims', 'bindings/source/plans')}
     result['catalog_index.json.gz'] = (root / 'catalog_index.json.gz').stat().st_size
     return result
 
@@ -152,7 +152,7 @@ def finalize_manifest(project, root):
         'platform_extra:sdl3': ('profile_availability', 'selected_profile', 'availability_notes'),
     }
     for cid, fields in fields_by_component.items():
-        path = root / 'catalog' / (catalog.ident(cid) + '.lmx')
+        path = root / 'bindings/source/catalog' / (catalog.ident(cid) + '.lmx')
         info = component_info(path)
         source = by_id[cid]
         payload = lambda: ''.join(line for line in path.read_text().splitlines(keepends=True)
@@ -180,8 +180,8 @@ def finalize_manifest(project, root):
                                    'static_check': result})
     adapters.generate_bindings_only(root)
     allowed.update(p.relative_to(root).as_posix() for p in (root / 'bindings').glob('*.lm2'))
-    allowed.update({'bindings/index.json.gz', 'default_bindings.lmx', 'validation/grouped_bindings_20261205.json'})
-    schema = root / 'catalog/schema.lmx'
+    allowed.update({'bindings/index.json.gz', 'bindings/defaults.lmx', 'bindings/verification/generation.json'})
+    schema = root / 'bindings/source/catalog/schema.lmx'
     text = schema.read_text()
     text, count = re.subn(r'^    \[\]char: sourceManifestSha256 .*$',
                          '    []char: sourceManifestSha256 ' + catalog.q(manifest_hash), text, count=1, flags=re.M)
@@ -197,8 +197,8 @@ def finalize_manifest(project, root):
     for name in profile_outputs:
         receipt['output_sha256'][name] = digest(root / name)
     receipt['output_sha256'] = {name: digest(root / name) for name in receipt['output_sha256']}
-    receipt['output_sha256']['catalog/schema.lmx'] = digest(schema)
-    receipt['output_sha256']['catalog/databases_mongo_c_driver.lmx'] = digest(root / 'catalog/databases_mongo_c_driver.lmx')
+    receipt['output_sha256']['bindings/source/catalog/schema.lmx'] = digest(schema)
+    receipt['output_sha256']['bindings/source/catalog/databases_mongo_c_driver.lmx'] = digest(root / 'bindings/source/catalog/databases_mongo_c_driver.lmx')
     summary_file = root / 'catalog_summary.json'
     summary = json.loads(summary_file.read_text())
     summary['source_manifest_sha256'] = manifest_hash
@@ -221,14 +221,14 @@ def migrate(project, root, removed, manifest_receipts):
         if (project / PREFIX / path).exists():
             raise ValueError('Explicitly removed source still exists: ' + path)
     snapshot = {p.relative_to(root).as_posix(): digest(p)
-                for name, suffix in (('catalog', '.lmx'), ('bindings', '.lm3'), ('adapter_plans', '.lmx'), ('reference', '.md'))
+                for name, suffix in (('bindings/source/catalog', '.lmx'), ('bindings', '.lm3'), ('bindings/source/plans', '.lmx'), ('reference', '.md'))
                 for p in (root / name).glob('*' + suffix)}
     summary_file = root / 'catalog_summary.json'
     summary = json.loads(summary_file.read_text())
     old_summary = copy.deepcopy(summary)
     removed_entries, changes, changed_components, metadata_changes, old_plans, new_plans = [], [], {}, [], [], []
-    allowed = {'catalog/schema.lmx'}
-    for path in sorted((root / 'catalog').glob('*.lmx')):
+    allowed = {'bindings/source/catalog/schema.lmx'}
+    for path in sorted((root / 'bindings/source/catalog').glob('*.lmx')):
         if path.name == 'schema.lmx':
             continue
         text = path.read_text()
@@ -259,7 +259,7 @@ def migrate(project, root, removed, manifest_receipts):
                 allowed.add(path.relative_to(root).as_posix())
             continue
         drop_ids = {e['id'] for e in dropped}
-        plan_path = root / 'adapter_plans' / (component.ci + '.lmx')
+        plan_path = root / 'bindings/source/plans' / (component.ci + '.lmx')
         before_plans = list(adapters._read_component(plan_path))
         if [p['id'] for p in before_plans] != list(component.entries):
             raise ValueError('Original typed plans differ from the canonical entry list')
@@ -292,7 +292,7 @@ def migrate(project, root, removed, manifest_receipts):
         old_plans += before_plans; new_plans += kept_plans
     if not changes and not metadata_changes:
         return {'status': 'NO_PENDING_CATALOGUE_REFERENCES', 'removed_sources_checked': len(removed)}
-    schema = root / 'catalog/schema.lmx'
+    schema = root / 'bindings/source/catalog/schema.lmx'
     coverage = catalog.read_source_coverage(root)
     retained_coverage = [h for h in coverage if source_path(h['path']) not in removed]
     text = schema.read_text().split('\nC99SourceCoverage:\n', 1)[0]
@@ -321,7 +321,7 @@ def migrate(project, root, removed, manifest_receipts):
         raise ValueError('Removal intersects publication exception identities')
     lines = {}
     for change in changed_components.values():
-        file = root / 'catalog' / (change['component'].ci + '.lmx')
+        file = root / 'bindings/source/catalog' / (change['component'].ci + '.lmx')
         for number, line in enumerate(file.read_text().splitlines(), 1):
             match = re.match(r'        @: (capi_[A-Za-z0-9_]+) ', line)
             if match:

@@ -1,0 +1,138 @@
+C99Help_embeddings_static_embeddings:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "embeddings:static_embeddings"
+    []char: revision "2026-12-06"
+    []char: adapterFile "ml.lm2"
+    []char: nativeFile "native/embeddings_static_embeddings.lmx"
+    []char: methodGuide "help/embeddings_static_embeddings.md#method-capi_1366d11eaa6d7b12"
+    Brief:
+        []char: title "Token-ID mean pooling"
+        []char: summary "Pool rows from a caller-owned row-major float table, optionally normalizing the mean; this is neither a tokenizer nor a model downloader."
+        []char: operation "Pool IDs [0, 1] from rows [1, 0] and [0, 1] without normalization, yielding [0.5, 0.5]."
+        []char: nativeSymbol "lmx_static_embeddings_encode_ids"
+        []char: cDeclaration "lmx_embedding_status lmx_static_embeddings_encode_ids ( const lmx_embedding_table * table , const uint32_t * ids , size_t token_count , int normalize , float * output , size_t output_count )"
+        []char: nativeResult "lmx_embedding_status"
+        []char: resultModel "c.lmx_embedding_status"
+        []char: adapterResult "c.lmx_embedding_status"
+        []char: version "1.0.0-lmx"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Усреднение строк по ID токенов"
+            []char: summary "Усреднение строк таблицы float вызывающего с построчным хранением и необязательной нормализацией. Токенизация и загрузка модели выполняются отдельно."
+            []char: operation "Усреднение строк [1, 0] и [0, 1] по ID [0, 1] без нормализации даёт [0.5, 0.5]."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "All table, ID and output storage remains live until completion; output must not overlap inputs."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_1366d11eaa6d7b12"
+        []char: adapter "ml\\embedding\\lmx_static_embeddings_encode_ids"
+        []char: call "ml\\embedding\\lmx_static_embeddings_encode_ids"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "table"
+            []char: meaning "lmx_embedding_table with values [1, 0, 0, 1], value_count=4, vocabulary_size=2 and dimensions=2."
+        argument01:
+            []char: name "ids"
+            []char: meaning "Two uint32_t elements [0, 1]."
+        argument02:
+            []char: name "token_count"
+            []char: meaning "Number of token IDs."
+            []char: valueNotation "2"
+        argument03:
+            []char: name "normalize"
+            []char: meaning "Keep the arithmetic mean without L2 normalization."
+            []char: valueNotation "0"
+        argument04:
+            []char: name "output"
+            []char: meaning "Writable non-overlapping buffer for two native floats."
+        argument05:
+            []char: name "output_count"
+            []char: meaning "Output capacity in float elements."
+            []char: valueNotation "2"
+    ---
+    Contracts:
+        ObserveFirstMean :: (c.lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e: input0; c.lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e: input1; size_t: input2; int: input3; @float: input4; size_t: input5; c.lmx_embedding_status: nativeResult; return: float)
+        ObserveSecondMean :: (c.lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e: input0; c.lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e: input1; size_t: input2; int: input3; @float: input4; size_t: input5; c.lmx_embedding_status: nativeResult; return: float)
+    ---
+    Examples:
+        usage:
+            c.lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e: table
+            c.lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e: ids
+            size_t: token_count
+            int: normalize
+            @float: output
+            size_t: output_count
+            return: c.lmx_embedding_status
+            run:
+                return: ml\embedding\lmx_static_embeddings_encode_ids(table := table; ids := ids; token_count := token_count; normalize := normalize; output := output; output_count := output_count)
+    ---
+    Tests:
+        []char: file "embeddings_static_embeddings.help.lm2"
+        []char: entry "C99Help_embeddings_static_embeddings\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_embeddings_static_embeddings\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Pool IDs [0, 1] from rows [1, 0] and [0, 1] without normalization, yielding [0.5, 0.5]."
+        observationFirstMean:
+            []char: argument "observeFirstMean"
+            []char: meaning "Read output[0] through an admitted float-buffer observer."
+            []char: resultType "float"
+            []char: expected "0.5"
+        observationSecondMean:
+            []char: argument "observeSecondMean"
+            []char: meaning "Read output[1] through an admitted float-buffer observer."
+            []char: resultType "float"
+            []char: expected "0.5"
+        behavior:
+            c.lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e: table
+            c.lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e: ids
+            size_t: token_count
+            int: normalize
+            @float: output
+            size_t: output_count
+            @C99Help_embeddings_static_embeddings\Contracts\ObserveFirstMean: observeFirstMean
+            @C99Help_embeddings_static_embeddings\Contracts\ObserveSecondMean: observeSecondMean
+            return: int
+            check:
+                throws: copy(@observeFirstMean\throws) copy(@observeSecondMean\throws)
+                @C99Help_embeddings_static_embeddings\Contracts\ObserveFirstMean: savedFirstMean observeFirstMean
+                @C99Help_embeddings_static_embeddings\Contracts\ObserveSecondMean: savedSecondMean observeSecondMean
+                c.lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e: input00_00 table
+                c.lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e: input00_01 ids
+                size_t: input00_02 token_count
+                int: input00_03 normalize
+                @float: input00_04 output
+                size_t: input00_05 output_count
+                c.lmx_embedding_status: actual00 C99Help_embeddings_static_embeddings\Examples\usage\run(table := input00_00; ids := input00_01; token_count := input00_02; normalize := input00_03; output := input00_04; output_count := input00_05)
+                if: actual00 != (0)
+                    return: 0
+                float: observed0FirstMean savedFirstMean(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; input5 := input00_05; nativeResult := actual00)
+                if: observed0FirstMean != (0.5)
+                    return: 0
+                float: observed0SecondMean savedSecondMean(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; input5 := input00_05; nativeResult := actual00)
+                if: observed0SecondMean != (0.5)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h"
+            int: line 19
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "LMX_EMBEDDING_OK is enum value 0; ownership and shape requirements follow."
+            []char: sha256 "b15946d1746e0543fe7183a1ecfe012e8433d8335fb06945632174a30031838a"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/extensions/embeddings/src/lmx_static_embeddings.c"
+            int: line 34
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The selected row values are summed per dimension and divided by token_count."
+            []char: sha256 "edff9060c3fe1ae53ca786539e1cd3a253f23590179980f3ed05cbd764a80b63"

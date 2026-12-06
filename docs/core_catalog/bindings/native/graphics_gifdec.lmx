@@ -1,0 +1,98 @@
+C99Native_graphics_gifdec:
+    []char: component "graphics:gifdec"
+    Types:
+        lmx_graphics_gifdec_readonly_char_f527171bd6:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_graphics_gifdec_uint8_t_3_e57197659a:
+            []char: source "uint8_t [ 3 ]"
+            []char: role "parameter"
+    Entries:
+        capi_4de055fe79192dc9:
+            []char: symbol "gd_close_gif"
+            []char: header "gifdec.h"
+            []char: signature "void gd_close_gif ( gd_GIF * gif )"
+            []char: source "third_party/lmx_c99_compact/vendor/gifdec/gifdec.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 50
+            Conditions:
+                []char: item0 "ifndef GIFDEC_H"
+            Targets:
+                []char: item0 "LMX::gifdec"
+        capi_d4936fc32c91ea9e:
+            []char: symbol "gd_get_frame"
+            []char: header "gifdec.h"
+            []char: signature "int gd_get_frame ( gd_GIF * gif )"
+            []char: source "third_party/lmx_c99_compact/vendor/gifdec/gifdec.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 46
+            Conditions:
+                []char: item0 "ifndef GIFDEC_H"
+            Targets:
+                []char: item0 "LMX::gifdec"
+        capi_f3edcc8f2606fd75:
+            []char: symbol "gd_is_bgcolor"
+            []char: header "gifdec.h"
+            []char: signature "int gd_is_bgcolor ( gd_GIF * gif , uint8_t color [ 3 ] )"
+            []char: source "third_party/lmx_c99_compact/vendor/gifdec/gifdec.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 48
+            Aliases:
+                []char: item0 "lmx_graphics_gifdec_uint8_t_3_e57197659a"
+            Conditions:
+                []char: item0 "ifndef GIFDEC_H"
+            Targets:
+                []char: item0 "LMX::gifdec"
+        capi_3f53eb9c0fa1f275:
+            []char: symbol "gd_open_gif"
+            []char: header "gifdec.h"
+            []char: signature "gd_GIF * gd_open_gif ( const char * fname )"
+            []char: source "third_party/lmx_c99_compact/vendor/gifdec/gifdec.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "gd_GIF *"
+            size_t: line 45
+            Aliases:
+                []char: item0 "lmx_graphics_gifdec_readonly_char_f527171bd6"
+            Conditions:
+                []char: item0 "ifndef GIFDEC_H"
+            Targets:
+                []char: item0 "LMX::gifdec"
+        capi_7201a249ce2ea2f3:
+            []char: symbol "gd_render_frame"
+            []char: header "gifdec.h"
+            []char: signature "void gd_render_frame ( gd_GIF * gif , uint8_t * buffer )"
+            []char: source "third_party/lmx_c99_compact/vendor/gifdec/gifdec.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 47
+            Conditions:
+                []char: item0 "ifndef GIFDEC_H"
+            Targets:
+                []char: item0 "LMX::gifdec"
+        capi_873df9178571cf2c:
+            []char: symbol "gd_rewind"
+            []char: header "gifdec.h"
+            []char: signature "void gd_rewind ( gd_GIF * gif )"
+            []char: source "third_party/lmx_c99_compact/vendor/gifdec/gifdec.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 49
+            Conditions:
+                []char: item0 "ifndef GIFDEC_H"
+            Targets:
+                []char: item0 "LMX::gifdec"

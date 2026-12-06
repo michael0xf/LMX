@@ -1,0 +1,110 @@
+C99Help_scientific_formats_netcdf:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "scientific_formats:netcdf"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/scientific_formats_netcdf.lmx"
+    []char: methodGuide "help/scientific_formats_netcdf.md#method-capi_f5aee3a7923cf9c6"
+    Brief:
+        []char: title "NetCDF: missing-variable lookup"
+        []char: summary "Scientific array datasets use integer IDs for files, dimensions and named variables. Native errors are returned as signed status codes."
+        []char: operation "Look up a name that is absent from a valid empty dataset and check NC_ENOTVAR."
+        []char: nativeSymbol "nc_inq_varid"
+        []char: cDeclaration "EXTERNL int nc_inq_varid ( int ncid , const char * name , int * varidp )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "4.10.1"
+        []char: license "UCAR/Unidata permissive AND MIT AND Unicode-DFS-2015 AND Zlib AND bzip2-1.0.6 (retained embedded C components)"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char: upstreamNote00 "Dataset handles are released with nc_close, including failures after a successful open or create."
+        []char: upstreamNote01 "Keep format and build-profile capabilities explicit; a declared API may depend on optional compiled support."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "NetCDF — поиск отсутствующей переменной"
+            []char: summary "Научные наборы массивов используют целочисленные ID файлов, размерностей и именованных переменных. Нативные ошибки возвращаются знаковыми кодами состояния."
+            []char: operation "Поиск отсутствующего имени в корректном пустом наборе данных с проверкой NC_ENOTVAR."
+            []char: upstreamNote00 "Дескрипторы наборов данных освобождаются через nc_close, в том числе при ошибках после успешного открытия или создания."
+            []char: upstreamNote01 "Учитывайте формат и возможности профиля сборки: объявленный API может зависеть от поддержки дополнительных компонентов при компиляции."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Use a fresh diskless dataset where supported, or an isolated temporary dataset; verify creation before the lookup."
+        []char: condition01 "Keep the dataset open through the native call and close it with nc_close after the test."
+    ---
+    Fixture:
+        []char: entry "capi_f5aee3a7923cf9c6"
+        []char: adapter "document\\netcdf\\nc_inq_varid"
+        []char: call "document\\netcdf\\nc_inq_varid"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "ncid"
+            []char: meaning "An open, fixture-owned NetCDF dataset containing no variables."
+        argument01:
+            []char: name "name"
+            []char: meaning "A readable NUL-terminated string named missing_variable."
+        argument02:
+            []char: name "varidp"
+            []char: meaning "A writable native int output slot; do not consume its value when the status is NC_ENOTVAR."
+    ---
+    Examples:
+        usage:
+            int: ncid
+            c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1: name
+            @int: varidp
+            return: int
+            run:
+                return: document\netcdf\nc_inq_varid(ncid := ncid; name := name; varidp := varidp)
+    ---
+    Tests:
+        []char: file "scientific_formats_netcdf.help.lm2"
+        []char: entry "C99Help_scientific_formats_netcdf\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_scientific_formats_netcdf\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Look up a name that is absent from a valid empty dataset and check NC_ENOTVAR."
+        behavior:
+            int: ncid
+            c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1: name
+            @int: varidp
+            return: int
+            check:
+                int: input00_00 ncid
+                c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1: input00_01 name
+                @int: input00_02 varidp
+                int: actual00 C99Help_scientific_formats_netcdf\Examples\usage\run(ncid := input00_00; name := input00_01; varidp := input00_02)
+                if: actual00 != (-49)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h"
+            int: line 1250
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for nc_inq_varid."
+            []char: sha256 "2bff59e03bcb5a724e1d085ee237061d1afccbf478bfa42e01009eb7de147e3a"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h"
+            int: line 471
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Defines NC_ENOTVAR as -49."
+            []char: sha256 "2bff59e03bcb5a724e1d085ee237061d1afccbf478bfa42e01009eb7de147e3a"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c"
+            int: line 60
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Dispatches the variable-name lookup for the validated dataset."
+            []char: sha256 "b198dde08160b7a4bed3152435f00fd6b6d7facafbe1ce8e33ef9e07d1187d8d"
+        upstream000:
+            []char: url "https://docs.unidata.ucar.edu/netcdf-c/current/group__datasets.html"
+            []char: review "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream001:
+            []char: url "https://github.com/Unidata/netcdf-c/tree/v4.10.1"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://docs.unidata.ucar.edu/netcdf-c/current/"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

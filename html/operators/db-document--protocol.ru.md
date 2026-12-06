@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| MongoDB C Driver | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L915) | Построение BSON-документов и клиентский API MongoDB. |
+| MongoDB C Driver | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L769) | Построение BSON-документов и клиентский API MongoDB. |
 
 <a id="purpose-protocol"></a>
 ## Протокол и сетевые потоки
@@ -25,21 +25,245 @@
 | `data`, `length`, `data_end` | Байты сообщения или BSON-последовательности с явной длиной/границей. Компрессированный payload хранится отдельно от размера исходного сообщения. |
 | `op_code`, `message_length`, `request_id`, `response_to` | Поля заголовка и секций RPC: тип операции, длина, идентификаторы запроса/ответа, флаги и индекс нужной секции. |
 
-- [`db\document\mcd_rpc_header_get_message_length`](../../docs/core_catalog/bindings/db.lm2#L7085)
-- [`db\document\mcd_rpc_header_get_op_code`](../../docs/core_catalog/bindings/db.lm2#L7090)
-- [`db\document\mcd_rpc_header_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L7095)
-- [`db\document\mcd_rpc_header_get_response_to`](../../docs/core_catalog/bindings/db.lm2#L7100)
-- [`db\document\mcd_rpc_header_set_message_length`](../../docs/core_catalog/bindings/db.lm2#L1511)
-- [`db\document\mcd_rpc_header_set_op_code`](../../docs/core_catalog/bindings/db.lm2#L1560)
-- [`db\document\mcd_rpc_header_set_request_id`](../../docs/core_catalog/bindings/db.lm2#L1582)
-- [`db\document\mcd_rpc_header_set_response_to`](../../docs/core_catalog/bindings/db.lm2#L1604)
-- [`db\document\mcd_rpc_message_destroy`](../../docs/core_catalog/bindings/db.lm2#L7105)
-- [`db\document\mcd_rpc_message_from_data`](../../docs/core_catalog/bindings/db.lm2#L2325)
-- [`db\document\mcd_rpc_message_from_data_in_place`](../../docs/core_catalog/bindings/db.lm2#L2938)
-- [`db\document\mcd_rpc_message_new`](../../docs/core_catalog/bindings/db.lm2#L3224)
-- [`db\document\mcd_rpc_message_reset`](../../docs/core_catalog/bindings/db.lm2#L7110)
-- [`db\document\mcd_rpc_message_set_length`](../../docs/core_catalog/bindings/db.lm2#L1637)
-- [`db\document\mcd_rpc_message_to_iovecs`](../../docs/core_catalog/bindings/db.lm2#L7301)
+- [`db\document\mcd_rpc_header_get_message_length`](../../docs/core_catalog/bindings/db.lm2#L1022)
+
+  Get the msgHeader.messageLength field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_header_get_message_length(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:144](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L144) · [mcd-rpc.h:146](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L146)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9d335bcc48452874).
+
+- [`db\document\mcd_rpc_header_get_op_code`](../../docs/core_catalog/bindings/db.lm2#L1028)
+
+  Get the msgHeader.opCode field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_header_get_op_code(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:156](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L156) · [mcd-rpc.h:160](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L160)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8c28ffc060025f44).
+
+- [`db\document\mcd_rpc_header_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L1034)
+
+  Get the msgHeader.requestId field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_header_get_request_id(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:148](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L148) · [mcd-rpc.h:150](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L150)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b6925fe5e7056540).
+
+- [`db\document\mcd_rpc_header_get_response_to`](../../docs/core_catalog/bindings/db.lm2#L1040)
+
+  Get the msgHeader.responseTo field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_header_get_response_to(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:152](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L152) · [mcd-rpc.h:154](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L154)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b2dbcd58b7798553).
+
+- [`db\document\mcd_rpc_header_set_message_length`](../../docs/core_catalog/bindings/db.lm2#L4300)
+
+  Set the msgHeader.messageLength field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_header_set_message_length(rpc := input_rpc; message_length := input_message_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:162](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L162) · [mcd-rpc.h:166](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L166)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_74085047935bf3f0).
+
+- [`db\document\mcd_rpc_header_set_op_code`](../../docs/core_catalog/bindings/db.lm2#L4355)
+
+  Set the msgHeader.opCode field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_header_set_op_code(rpc := input_rpc; op_code := input_op_code)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:180](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L180) · [mcd-rpc.h:186](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L186)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_953e059d7c6e6d15).
+
+- [`db\document\mcd_rpc_header_set_request_id`](../../docs/core_catalog/bindings/db.lm2#L4379)
+
+  Set the msgHeader.requestId field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_header_set_request_id(rpc := input_rpc; request_id := input_request_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L168) · [mcd-rpc.h:172](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L172)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3153448baa82d22a).
+
+- [`db\document\mcd_rpc_header_set_response_to`](../../docs/core_catalog/bindings/db.lm2#L4403)
+
+  Set the msgHeader.responseTo field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_header_set_response_to(rpc := input_rpc; response_to := input_response_to)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L174) · [mcd-rpc.h:178](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L178)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c9efb365e613ea63).
+
+- [`db\document\mcd_rpc_message_destroy`](../../docs/core_catalog/bindings/db.lm2#L9682)
+
+  Destroy the given RPC message object.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_message_destroy(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:131](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L131) · [mcd-rpc.h:133](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L133)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_df1f6deaee02a757).
+
+- [`db\document\mcd_rpc_message_from_data`](../../docs/core_catalog/bindings/db.lm2#L3955)
+
+  Convert the given array of bytes into an RPC message object. The RPC message object must be freed by `mcd_rpc_message_destroy`.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_message_from_data(data := input_data; length := input_length; data_end := input_data_end)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:84](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L84) · [mcd-rpc.h:96](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L96)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8862386962221155).
+
+- [`db\document\mcd_rpc_message_from_data_in_place`](../../docs/core_catalog/bindings/db.lm2#L4476)
+
+  The in-place version of `mcd_rpc_message_from_data`.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_message_from_data_in_place(rpc := input_rpc; data := input_data; length := input_length; data_end := input_data_end)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:98](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L98) · [mcd-rpc.h:104](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L104)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5de83f5890a6eb80).
+
+- [`db\document\mcd_rpc_message_new`](../../docs/core_catalog/bindings/db.lm2#L9317)
+
+  Return an RPC message object in an initialized state whose fields will be set manually. The return value must be freed by `mcd_rpc_message_destroy`.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_message_new()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [mcd-rpc.h:126](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L126) · [mcd-rpc.h:129](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L129)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d6524081d4ae553a).
+
+- [`db\document\mcd_rpc_message_reset`](../../docs/core_catalog/bindings/db.lm2#L9688)
+
+  Restore the given RPC message object to an initialized state.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_message_reset(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:135](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L135) · [mcd-rpc.h:137](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L137)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1a5dc86266cdb730).
+
+- [`db\document\mcd_rpc_message_set_length`](../../docs/core_catalog/bindings/db.lm2#L4439)
+
+  Set the message length for the given RPC message object. Expected to be used in conjunction with the return values of setters.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_message_set_length(rpc := input_rpc; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:139](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L139) · [mcd-rpc.h:142](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L142)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2ba7b666dc1612ed).
+
+- [`db\document\mcd_rpc_message_to_iovecs`](../../docs/core_catalog/bindings/db.lm2#L4677)
+
+  Convert the given RPC message object into an array of iovec structures, putting the RPC message object in an iovecs state. The return value must be freed by `bson_free`.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_message_to_iovecs(rpc := input_rpc; count := input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:106](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L106) · [mcd-rpc.h:124](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L124)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1a49cfd854724cad).
 
 ### Поля протокольных операций
 
@@ -49,58 +273,837 @@
 | `documents`, `documents_len`, `length`, `body`, `document_sequence`, `document_sequence_length`, `compressed_message`, `compressed_message_length` | Байты сообщения или BSON-последовательности с явной длиной/границей. Компрессированный payload хранится отдельно от размера исходного сообщения. |
 | `index`, `flags`, `flag_bits`, `kind`, `section_count`, `number_returned`, `starting_from`, `checksum` | Поля заголовка и секций RPC: тип операции, длина, идентификаторы запроса/ответа, флаги и индекс нужной секции. |
 
-- [`db\document\mcd_rpc_op_compressed_get_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L7115)
-- [`db\document\mcd_rpc_op_compressed_get_compressed_message_length`](../../docs/core_catalog/bindings/db.lm2#L7120)
-- [`db\document\mcd_rpc_op_compressed_get_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L7125)
-- [`db\document\mcd_rpc_op_compressed_get_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L7130)
-- [`db\document\mcd_rpc_op_compressed_get_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L7135)
-- [`db\document\mcd_rpc_op_compressed_set_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L2572)
-- [`db\document\mcd_rpc_op_compressed_set_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L3197)
-- [`db\document\mcd_rpc_op_compressed_set_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L1571)
-- [`db\document\mcd_rpc_op_compressed_set_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L1626)
-- [`db\document\mcd_rpc_op_delete_get_flags`](../../docs/core_catalog/bindings/db.lm2#L7140)
-- [`db\document\mcd_rpc_op_delete_get_selector`](../../docs/core_catalog/bindings/db.lm2#L7150)
-- [`db\document\mcd_rpc_op_delete_set_flags`](../../docs/core_catalog/bindings/db.lm2#L1485)
-- [`db\document\mcd_rpc_op_delete_set_selector`](../../docs/core_catalog/bindings/db.lm2#L7365)
-- [`db\document\mcd_rpc_op_get_more_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L7165)
-- [`db\document\mcd_rpc_op_get_more_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L1533)
-- [`db\document\mcd_rpc_op_insert_get_documents`](../../docs/core_catalog/bindings/db.lm2#L7170)
-- [`db\document\mcd_rpc_op_insert_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L7175)
-- [`db\document\mcd_rpc_op_insert_get_flags`](../../docs/core_catalog/bindings/db.lm2#L7180)
-- [`db\document\mcd_rpc_op_insert_set_documents`](../../docs/core_catalog/bindings/db.lm2#L2584)
-- [`db\document\mcd_rpc_op_insert_set_flags`](../../docs/core_catalog/bindings/db.lm2#L1490)
-- [`db\document\mcd_rpc_op_msg_get_checksum`](../../docs/core_catalog/bindings/db.lm2#L7200)
-- [`db\document\mcd_rpc_op_msg_get_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L7205)
-- [`db\document\mcd_rpc_op_msg_get_sections_count`](../../docs/core_catalog/bindings/db.lm2#L7210)
-- [`db\document\mcd_rpc_op_msg_section_get_body`](../../docs/core_catalog/bindings/db.lm2#L2064)
-- [`db\document\mcd_rpc_op_msg_section_get_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L2069)
-- [`db\document\mcd_rpc_op_msg_section_get_document_sequence_length`](../../docs/core_catalog/bindings/db.lm2#L2074)
-- [`db\document\mcd_rpc_op_msg_section_get_identifier`](../../docs/core_catalog/bindings/db.lm2#L2079)
-- [`db\document\mcd_rpc_op_msg_section_get_kind`](../../docs/core_catalog/bindings/db.lm2#L2084)
-- [`db\document\mcd_rpc_op_msg_section_get_length`](../../docs/core_catalog/bindings/db.lm2#L2089)
-- [`db\document\mcd_rpc_op_msg_section_set_body`](../../docs/core_catalog/bindings/db.lm2#L2337)
-- [`db\document\mcd_rpc_op_msg_section_set_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L2195)
-- [`db\document\mcd_rpc_op_msg_section_set_identifier`](../../docs/core_catalog/bindings/db.lm2#L2349)
-- [`db\document\mcd_rpc_op_msg_section_set_kind`](../../docs/core_catalog/bindings/db.lm2#L2374)
-- [`db\document\mcd_rpc_op_msg_section_set_length`](../../docs/core_catalog/bindings/db.lm2#L2124)
-- [`db\document\mcd_rpc_op_msg_set_checksum`](../../docs/core_catalog/bindings/db.lm2#L3101)
-- [`db\document\mcd_rpc_op_msg_set_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L3112)
-- [`db\document\mcd_rpc_op_msg_set_sections_count`](../../docs/core_catalog/bindings/db.lm2#L2100)
-- [`db\document\mcd_rpc_op_reply_get_documents`](../../docs/core_catalog/bindings/db.lm2#L7250)
-- [`db\document\mcd_rpc_op_reply_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L7255)
-- [`db\document\mcd_rpc_op_reply_get_number_returned`](../../docs/core_catalog/bindings/db.lm2#L7260)
-- [`db\document\mcd_rpc_op_reply_get_response_flags`](../../docs/core_catalog/bindings/db.lm2#L7265)
-- [`db\document\mcd_rpc_op_reply_get_starting_from`](../../docs/core_catalog/bindings/db.lm2#L7270)
-- [`db\document\mcd_rpc_op_reply_set_documents`](../../docs/core_catalog/bindings/db.lm2#L2589)
-- [`db\document\mcd_rpc_op_reply_set_number_returned`](../../docs/core_catalog/bindings/db.lm2#L1522)
-- [`db\document\mcd_rpc_op_reply_set_response_flags`](../../docs/core_catalog/bindings/db.lm2#L1593)
-- [`db\document\mcd_rpc_op_reply_set_starting_from`](../../docs/core_catalog/bindings/db.lm2#L1615)
-- [`db\document\mcd_rpc_op_update_get_flags`](../../docs/core_catalog/bindings/db.lm2#L7275)
-- [`db\document\mcd_rpc_op_update_get_selector`](../../docs/core_catalog/bindings/db.lm2#L7285)
-- [`db\document\mcd_rpc_op_update_get_update`](../../docs/core_catalog/bindings/db.lm2#L7290)
-- [`db\document\mcd_rpc_op_update_set_flags`](../../docs/core_catalog/bindings/db.lm2#L1500)
-- [`db\document\mcd_rpc_op_update_set_selector`](../../docs/core_catalog/bindings/db.lm2#L7370)
-- [`db\document\mcd_rpc_op_update_set_update`](../../docs/core_catalog/bindings/db.lm2#L7381)
+- [`db\document\mcd_rpc_op_compressed_get_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L1198)
+
+  Get the OP_COMPRESSED compressedMessage field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L209) · [mcd-rpc.h:213](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L213)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8567c6972d2e0ad0).
+
+- [`db\document\mcd_rpc_op_compressed_get_compressed_message_length`](../../docs/core_catalog/bindings/db.lm2#L1270)
+
+  Get the length of the OP_COMPRESSED compressedMessage field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message_length(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:215](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L215) · [mcd-rpc.h:219](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L219)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a5025e5a724541a5).
+
+- [`db\document\mcd_rpc_op_compressed_get_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L1260)
+
+  Get the OP_COMPRESSED compressorId field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressor_id(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:203](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L203) · [mcd-rpc.h:207](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L207)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6e2127204b6c1eb4).
+
+- [`db\document\mcd_rpc_op_compressed_get_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L1046)
+
+  Get the OP_COMPRESSED originalOpcode field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_compressed_get_original_opcode(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L189) · [mcd-rpc.h:195](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L195)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_eb0c3aa4bf82b688).
+
+- [`db\document\mcd_rpc_op_compressed_get_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L1052)
+
+  Get the OP_COMPRESSED uncompressedSize field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_compressed_get_uncompressed_size(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L197) · [mcd-rpc.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L201)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7bc1c0f8d9d9ec77).
+
+- [`db\document\mcd_rpc_op_compressed_set_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L4547)
+
+  Set the OP_COMPRESSED compressedMessage field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressed_message(rpc := input_rpc; compressed_message := input_compressed_message; compressed_message_length := input_compressed_message_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:239](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L239) · [mcd-rpc.h:243](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L243)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6307eddbd24914f0).
+
+- [`db\document\mcd_rpc_op_compressed_set_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L4663)
+
+  Set the OP_COMPRESSED compressorId field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressor_id(rpc := input_rpc; compressor_id := input_compressor_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:233](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L233) · [mcd-rpc.h:237](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L237)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ac7c282ae40d5bc1).
+
+- [`db\document\mcd_rpc_op_compressed_set_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L4367)
+
+  Set the OP_COMPRESSED originalOpcode field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_compressed_set_original_opcode(rpc := input_rpc; original_opcode := input_original_opcode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:221](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L221) · [mcd-rpc.h:225](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L225)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a6c800eefc3d8486).
+
+- [`db\document\mcd_rpc_op_compressed_set_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L4427)
+
+  Set the OP_COMPRESSED uncompressedSize field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_compressed_set_uncompressed_size(rpc := input_rpc; uncompressed_size := input_uncompressed_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:227](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L227) · [mcd-rpc.h:231](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L231)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8c8bc8debbf707be).
+
+- [`db\document\mcd_rpc_op_delete_get_flags`](../../docs/core_catalog/bindings/db.lm2#L1058)
+
+  Get the OP_DELETE flags field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_delete_get_flags(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:685](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L685) · [mcd-rpc.h:689](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L689)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fdd9c3fe25bfad07).
+
+- [`db\document\mcd_rpc_op_delete_get_selector`](../../docs/core_catalog/bindings/db.lm2#L1204)
+
+  Get the OP_DELETE selector field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_delete_get_selector(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:691](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L691) · [mcd-rpc.h:695](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L695)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f5e6727df1217596).
+
+- [`db\document\mcd_rpc_op_delete_set_flags`](../../docs/core_catalog/bindings/db.lm2#L4267)
+
+  Set the OP_DELETE flags field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_delete_set_flags(rpc := input_rpc; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:703](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L703) · [mcd-rpc.h:707](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L707)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_eeabcaad3fada0e8).
+
+- [`db\document\mcd_rpc_op_delete_set_selector`](../../docs/core_catalog/bindings/db.lm2#L4606)
+
+  Set the OP_DELETE selector field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_delete_set_selector(rpc := input_rpc; selector := input_selector)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:709](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L709) · [mcd-rpc.h:713](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L713)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e8af4fafe6b3ea9d).
+
+- [`db\document\mcd_rpc_op_get_more_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L1064)
+
+  Get the OP_GET_MORE numberToReturn field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_get_more_get_number_to_return(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:648](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L648) · [mcd-rpc.h:652](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L652)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d0c6b98f3bd60a10).
+
+- [`db\document\mcd_rpc_op_get_more_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L4324)
+
+  Set the OP_GET_MORE numberToReturn field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_get_more_set_number_to_return(rpc := input_rpc; number_to_return := input_number_to_return)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:666](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L666) · [mcd-rpc.h:670](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L670)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_193c275ade91b400).
+
+- [`db\document\mcd_rpc_op_insert_get_documents`](../../docs/core_catalog/bindings/db.lm2#L1210)
+
+  Get a pointer to the beginning of the OP_INSERT documents array.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:530](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L530) · [mcd-rpc.h:534](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L534)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fc28d2abc1e4609c).
+
+- [`db\document\mcd_rpc_op_insert_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L1276)
+
+  Get the length of the OP_INSERT documents array.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents_len(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:536](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L536) · [mcd-rpc.h:542](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L542)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8d6a4ef4c18438a1).
+
+- [`db\document\mcd_rpc_op_insert_get_flags`](../../docs/core_catalog/bindings/db.lm2#L1070)
+
+  Get the OP_INSERT flags field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_insert_get_flags(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:518](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L518) · [mcd-rpc.h:522](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L522)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f02b955386543a87).
+
+- [`db\document\mcd_rpc_op_insert_set_documents`](../../docs/core_catalog/bindings/db.lm2#L4561)
+
+  Set the OP_INSERT documents array.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_insert_set_documents(rpc := input_rpc; documents := input_documents; documents_len := input_documents_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:556](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L556) · [mcd-rpc.h:562](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L562)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bd90bdfdf1f4763f).
+
+- [`db\document\mcd_rpc_op_insert_set_flags`](../../docs/core_catalog/bindings/db.lm2#L4274)
+
+  Set the OP_INSERT flags field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_insert_set_flags(rpc := input_rpc; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:544](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L544) · [mcd-rpc.h:548](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L548)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c69c64131b6fbd4f).
+
+- [`db\document\mcd_rpc_op_msg_get_checksum`](../../docs/core_catalog/bindings/db.lm2#L1188)
+
+  Get the OP_MSG checksum field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_msg_get_checksum(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:369](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L369) · [mcd-rpc.h:375](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L375)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7356ce29d073f9cf).
+
+- [`db\document\mcd_rpc_op_msg_get_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L1250)
+
+  Get the OP_MSG flagBits field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_msg_get_flag_bits(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:357](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L357) · [mcd-rpc.h:361](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L361)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_46aafd756982ddba).
+
+- [`db\document\mcd_rpc_op_msg_get_sections_count`](../../docs/core_catalog/bindings/db.lm2#L1282)
+
+  Get the number of sections in the OP_MSG sections array.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:363](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L363) · [mcd-rpc.h:367](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L367)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_45ffb66debdd6411).
+
+- [`db\document\mcd_rpc_op_msg_section_get_body`](../../docs/core_catalog/bindings/db.lm2#L3373)
+
+  Get a pointer to the beginning of the single BSON object of the OP_MSG body section at the given index.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_body(rpc := input_rpc; index := input_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:274](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L274) · [mcd-rpc.h:281](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L281)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ab9df2accc42a0e3).
+
+- [`db\document\mcd_rpc_op_msg_section_get_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L3381)
+
+  Get a pointer to the beginning of the document sequence of the OP_MSG document sequence section at the given index.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence(rpc := input_rpc; index := input_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:283](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L283) · [mcd-rpc.h:290](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L290)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0c245fe2bbc40d05).
+
+- [`db\document\mcd_rpc_op_msg_section_get_document_sequence_length`](../../docs/core_catalog/bindings/db.lm2#L3405)
+
+  Get the length of the document sequence of the OP_MSG document sequence section at the given index.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence_length(rpc := input_rpc; index := input_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:292](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L292) · [mcd-rpc.h:301](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L301)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f6ad89c881658dad).
+
+- [`db\document\mcd_rpc_op_msg_section_get_identifier`](../../docs/core_catalog/bindings/db.lm2#L3361)
+
+  Get the document sequence identifier of the OP_MSG document sequence section at the given index.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_identifier(rpc := input_rpc; index := input_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:265](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L265) · [mcd-rpc.h:272](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L272)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9e7025ec7e151e73).
+
+- [`db\document\mcd_rpc_op_msg_section_get_kind`](../../docs/core_catalog/bindings/db.lm2#L3393)
+
+  Get the kind byte for the OP_MSG section at the given index.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_kind(rpc := input_rpc; index := input_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:248](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L248) · [mcd-rpc.h:253](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L253)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_df246187cc8a0e9f).
+
+- [`db\document\mcd_rpc_op_msg_section_get_length`](../../docs/core_catalog/bindings/db.lm2#L3349)
+
+  Get the length of the OP_MSG section at the given index.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_length(rpc := input_rpc; index := input_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:255](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L255) · [mcd-rpc.h:263](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L263)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b5d4644142f8f2b5).
+
+- [`db\document\mcd_rpc_op_msg_section_set_body`](../../docs/core_catalog/bindings/db.lm2#L4751)
+
+  Set the BSON object for the OP_MSG body section at the given index.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_body(rpc := input_rpc; index := input_index; body := input_body)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:330](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L330) · [mcd-rpc.h:339](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L339)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_36b596fc2d4c0738).
+
+- [`db\document\mcd_rpc_op_msg_section_set_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L4736)
+
+  Set the document sequence for the OP_MSG document sequence section at the given index.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_document_sequence(rpc := input_rpc; index := input_index; document_sequence := input_document_sequence; document_sequence_length := input_document_sequence_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:341](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L341) · [mcd-rpc.h:351](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L351)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_15ad42c5f81826a5).
+
+- [`db\document\mcd_rpc_op_msg_section_set_identifier`](../../docs/core_catalog/bindings/db.lm2#L4719)
+
+  Set the document sequence identifier of the OP_MSG document sequence section at the given index.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_identifier(rpc := input_rpc; index := input_index; identifier := input_identifier)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:321](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L321) · [mcd-rpc.h:328](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L328)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_93e59fd8fbe0fb78).
+
+- [`db\document\mcd_rpc_op_msg_section_set_kind`](../../docs/core_catalog/bindings/db.lm2#L4766)
+
+  Set the kind byte for the OP_MSG section at the given index.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_kind(rpc := input_rpc; index := input_index; kind := input_kind)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:303](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L303) · [mcd-rpc.h:308](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L308)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c94e609ab60334b3).
+
+- [`db\document\mcd_rpc_op_msg_section_set_length`](../../docs/core_catalog/bindings/db.lm2#L4704)
+
+  Set the length of the OP_MSG document sequence section at the given index.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_length(rpc := input_rpc; index := input_index; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:310](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L310) · [mcd-rpc.h:319](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L319)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_491073dd0c358ae3).
+
+- [`db\document\mcd_rpc_op_msg_set_checksum`](../../docs/core_catalog/bindings/db.lm2#L4638)
+
+  Set the OP_MSG checksum field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_msg_set_checksum(rpc := input_rpc; checksum := input_checksum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:389](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L389) · [mcd-rpc.h:393](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L393)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_303cfd512de544a7).
+
+- [`db\document\mcd_rpc_op_msg_set_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L4650)
+
+  Set the OP_MSG flagBits field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_msg_set_flag_bits(rpc := input_rpc; flag_bits := input_flag_bits)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:377](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L377) · [mcd-rpc.h:381](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L381)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4d2809e7294c99d6).
+
+- [`db\document\mcd_rpc_op_msg_set_sections_count`](../../docs/core_catalog/bindings/db.lm2#L4689)
+
+  Set the number of sections in the OP_MSG section array.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_msg_set_sections_count(rpc := input_rpc; section_count := input_section_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:383](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L383) · [mcd-rpc.h:387](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L387)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f77f604e78b45c7d).
+
+- [`db\document\mcd_rpc_op_reply_get_documents`](../../docs/core_catalog/bindings/db.lm2#L1228)
+
+  Get a pointer to the beginning of the OP_REPLY documents array.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:420](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L420) · [mcd-rpc.h:426](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L426)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_509a57a35bc6f932).
+
+- [`db\document\mcd_rpc_op_reply_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L1288)
+
+  Get the length of the OP_REPLY documents array.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents_len(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:428](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L428) · [mcd-rpc.h:434](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L434)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b7599a0d9799cb1a).
+
+- [`db\document\mcd_rpc_op_reply_get_number_returned`](../../docs/core_catalog/bindings/db.lm2#L1100)
+
+  Get the OP_REPLY numberReturned field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_reply_get_number_returned(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:414](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L414) · [mcd-rpc.h:418](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L418)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ba0623de858e6c48).
+
+- [`db\document\mcd_rpc_op_reply_get_response_flags`](../../docs/core_catalog/bindings/db.lm2#L1106)
+
+  Get the OP_REPLY responseFlags field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_reply_get_response_flags(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:396](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L396) · [mcd-rpc.h:400](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L400)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cb2aef9e3bedbaa3).
+
+- [`db\document\mcd_rpc_op_reply_get_starting_from`](../../docs/core_catalog/bindings/db.lm2#L1112)
+
+  Get the OP_REPLY startingFrom field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_reply_get_starting_from(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:408](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L408) · [mcd-rpc.h:412](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L412)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a7ffe1799db08df0).
+
+- [`db\document\mcd_rpc_op_reply_set_documents`](../../docs/core_catalog/bindings/db.lm2#L4569)
+
+  Set the OP_REPLY documents field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_reply_set_documents(rpc := input_rpc; documents := input_documents; documents_len := input_documents_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:460](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L460) · [mcd-rpc.h:466](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L466)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0901af67c4cc6d94).
+
+- [`db\document\mcd_rpc_op_reply_set_number_returned`](../../docs/core_catalog/bindings/db.lm2#L4312)
+
+  Set the OP_REPLY numberReturned field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_reply_set_number_returned(rpc := input_rpc; number_returned := input_number_returned)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:454](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L454) · [mcd-rpc.h:458](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L458)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f6397ca7ca96cfba).
+
+- [`db\document\mcd_rpc_op_reply_set_response_flags`](../../docs/core_catalog/bindings/db.lm2#L4391)
+
+  Set the OP_REPLY responseFlags field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_reply_set_response_flags(rpc := input_rpc; response_flags := input_response_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:436](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L436) · [mcd-rpc.h:440](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L440)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fbb33686292842de).
+
+- [`db\document\mcd_rpc_op_reply_set_starting_from`](../../docs/core_catalog/bindings/db.lm2#L4415)
+
+  Set the OP_REPLY startingFrom field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_reply_set_starting_from(rpc := input_rpc; starting_from := input_starting_from)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L448) · [mcd-rpc.h:452](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L452)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_054b4703a6003627).
+
+- [`db\document\mcd_rpc_op_update_get_flags`](../../docs/core_catalog/bindings/db.lm2#L1118)
+
+  Get the OP_UPDATE flags field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_update_get_flags(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:475](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L475) · [mcd-rpc.h:479](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L479)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c63c1ce6af420225).
+
+- [`db\document\mcd_rpc_op_update_get_selector`](../../docs/core_catalog/bindings/db.lm2#L1234)
+
+  Get the OP_UPDATE selector field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_update_get_selector(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:481](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L481) · [mcd-rpc.h:485](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L485)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_537fef85174662dd).
+
+- [`db\document\mcd_rpc_op_update_get_update`](../../docs/core_catalog/bindings/db.lm2#L1240)
+
+  Get the OP_UPDATE update field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_update_get_update(rpc := input_rpc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:487](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L487) · [mcd-rpc.h:491](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L491)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c0ca6d7e4694bb4c).
+
+- [`db\document\mcd_rpc_op_update_set_flags`](../../docs/core_catalog/bindings/db.lm2#L4288)
+
+  Set the OP_UPDATE flags field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_update_set_flags(rpc := input_rpc; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:499](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L499) · [mcd-rpc.h:503](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L503)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_905adad63c0e71b7).
+
+- [`db\document\mcd_rpc_op_update_set_selector`](../../docs/core_catalog/bindings/db.lm2#L4613)
+
+  Set the OP_UPDATE selector field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_update_set_selector(rpc := input_rpc; selector := input_selector)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:505](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L505) · [mcd-rpc.h:509](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L509)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fc03a319a7940979).
+
+- [`db\document\mcd_rpc_op_update_set_update`](../../docs/core_catalog/bindings/db.lm2#L4625)
+
+  Set the OP_UPDATE update field.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mcd_rpc_op_update_set_update(rpc := input_rpc; update := input_update)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mcd-rpc.h:511](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L511) · [mcd-rpc.h:515](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L515)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ba5445b5c846da3f).
 
 ### Сокеты и адреса
 
@@ -112,26 +1115,285 @@
 | `expire_at`, `buf`, `buflen`, `iov`, `iovcnt`, `timeoutms` | Буфер/массив буферов, объём передачи и срок ожидания. Имена с msec/ms задают миллисекунды; expire_at — абсолютный срок по контракту сокетного API. |
 | `level`, `optname`, `optval`, `optlen` | Уровень и имя настройки сокета, значение и его размер; initiator создаёт поток с переданным user_data, events выбирает ожидаемые события. |
 
-- [`db\document\mongoc_client_set_sockettimeoutms`](../../docs/core_catalog/bindings/db.lm2#L1342)
-- [`db\document\mongoc_socket_accept`](../../docs/core_catalog/bindings/db.lm2#L1758)
-- [`db\document\mongoc_socket_bind`](../../docs/core_catalog/bindings/db.lm2#L2601)
-- [`db\document\mongoc_socket_check_closed`](../../docs/core_catalog/bindings/db.lm2#L7930)
-- [`db\document\mongoc_socket_close`](../../docs/core_catalog/bindings/db.lm2#L7967)
-- [`db\document\mongoc_socket_connect`](../../docs/core_catalog/bindings/db.lm2#L2642)
-- [`db\document\mongoc_socket_destroy`](../../docs/core_catalog/bindings/db.lm2#L7935)
-- [`db\document\mongoc_socket_errno`](../../docs/core_catalog/bindings/db.lm2#L7940)
-- [`db\document\mongoc_socket_getnameinfo`](../../docs/core_catalog/bindings/db.lm2#L7945)
-- [`db\document\mongoc_socket_getsockname`](../../docs/core_catalog/bindings/db.lm2#L7957)
-- [`db\document\mongoc_socket_inet_ntop`](../../docs/core_catalog/bindings/db.lm2#L2560)
-- [`db\document\mongoc_socket_listen`](../../docs/core_catalog/bindings/db.lm2#L3209)
-- [`db\document\mongoc_socket_new`](../../docs/core_catalog/bindings/db.lm2#L966)
-- [`db\document\mongoc_socket_poll`](../../docs/core_catalog/bindings/db.lm2#L2136)
-- [`db\document\mongoc_socket_recv`](../../docs/core_catalog/bindings/db.lm2#L2953)
-- [`db\document\mongoc_socket_send`](../../docs/core_catalog/bindings/db.lm2#L2655)
-- [`db\document\mongoc_socket_sendv`](../../docs/core_catalog/bindings/db.lm2#L2668)
-- [`db\document\mongoc_socket_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L1835)
-- [`db\document\mongoc_stream_socket_get_socket`](../../docs/core_catalog/bindings/db.lm2#L8073)
-- [`db\document\mongoc_stream_socket_new`](../../docs/core_catalog/bindings/db.lm2#L7972)
+- [`db\document\mongoc_client_set_sockettimeoutms`](../../docs/core_catalog/bindings/db.lm2#L6533)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_client_set_sockettimeoutms(client := input_client; timeoutms := input_timeoutms)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-client.h:115](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L115)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_256da4c7fa4f0bed).
+
+- [`db\document\mongoc_socket_accept`](../../docs/core_catalog/bindings/db.lm2#L8534)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_socket_accept(sock := input_sock; expire_at := input_expire_at)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-socket.h:63](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L63)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_14ef4ae79714c700).
+
+- [`db\document\mongoc_socket_bind`](../../docs/core_catalog/bindings/db.lm2#L8580)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_socket_bind(sock := input_sock; addr := input_addr; addrlen := input_addrlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-socket.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L65)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_373a5604f9fdd8bb).
+
+- [`db\document\mongoc_socket_check_closed`](../../docs/core_catalog/bindings/db.lm2#L10333)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_socket_check_closed(sock := input_sock)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-socket.h:91](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L91)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f1318cc6d8a1348d).
+
+- [`db\document\mongoc_socket_close`](../../docs/core_catalog/bindings/db.lm2#L10368)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_socket_close(socket := input_socket)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-socket.h:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L67)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f398889238e31a09).
+
+- [`db\document\mongoc_socket_connect`](../../docs/core_catalog/bindings/db.lm2#L8550)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_socket_connect(sock := input_sock; addr := input_addr; addrlen := input_addrlen; expire_at := input_expire_at)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-socket.h:69](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L69)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a0da628b8187a3e0).
+
+- [`db\document\mongoc_socket_destroy`](../../docs/core_catalog/bindings/db.lm2#L10359)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_socket_destroy(sock := input_sock)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-socket.h:73](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L73)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_76b0c6453a0845f3).
+
+- [`db\document\mongoc_socket_errno`](../../docs/core_catalog/bindings/db.lm2#L10342)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_socket_errno(sock := input_sock)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-socket.h:75](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L75)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3a8ee6d7f888d645).
+
+- [`db\document\mongoc_socket_getnameinfo`](../../docs/core_catalog/bindings/db.lm2#L10351)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_socket_getnameinfo(sock := input_sock)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-socket.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L71)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0b25d3a543f254ba).
+
+- [`db\document\mongoc_socket_getsockname`](../../docs/core_catalog/bindings/db.lm2#L8594)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_socket_getsockname(sock := input_sock; addr := input_addr; addrlen := input_addrlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-socket.h:77](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L77)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ec28b4a52c8c2216).
+
+- [`db\document\mongoc_socket_inet_ntop`](../../docs/core_catalog/bindings/db.lm2#L3982)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_socket_inet_ntop(rp := input_rp; buf := input_buf; buflen := input_buflen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-socket.h:93](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L93)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_708cea12f2e8657c).
+
+- [`db\document\mongoc_socket_listen`](../../docs/core_catalog/bindings/db.lm2#L8658)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_socket_listen(sock := input_sock; backlog := input_backlog)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-socket.h:79](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L79)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d8fb372e75dcc5b4).
+
+- [`db\document\mongoc_socket_new`](../../docs/core_catalog/bindings/db.lm2#L3142)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_socket_new(domain := input_domain; type := input_type; protocol := input_protocol)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-socket.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L81)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fc5ac73e84445caa).
+
+- [`db\document\mongoc_socket_poll`](../../docs/core_catalog/bindings/db.lm2#L8522)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_socket_poll(sds := input_sds; nsds := input_nsds; timeout := input_timeout)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-socket.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L95)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b20f3530cb438d0d).
+
+- [`db\document\mongoc_socket_recv`](../../docs/core_catalog/bindings/db.lm2#L8630)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_socket_recv(sock := input_sock; buf := input_buf; buflen := input_buflen; flags := input_flags; expire_at := input_expire_at)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-socket.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L83)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a6bb2f853cc2f4d2).
+
+- [`db\document\mongoc_socket_send`](../../docs/core_catalog/bindings/db.lm2#L8566)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_socket_send(sock := input_sock; buf := input_buf; buflen := input_buflen; expire_at := input_expire_at)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-socket.h:87](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L87)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_54f7d12408bb2999).
+
+- [`db\document\mongoc_socket_sendv`](../../docs/core_catalog/bindings/db.lm2#L8646)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_socket_sendv(sock := input_sock; iov := input_iov; iovcnt := input_iovcnt; expire_at := input_expire_at)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-socket.h:89](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L89)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_749190dce0ad60ba).
+
+- [`db\document\mongoc_socket_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L8612)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_socket_setsockopt(sock := input_sock; level := input_level; optname := input_optname; optval := input_optval; optlen := input_optlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-socket.h:85](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-socket.h#L85)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d852689b28afac91).
+
+- [`db\document\mongoc_stream_socket_get_socket`](../../docs/core_catalog/bindings/db.lm2#L10397)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_socket_get_socket(stream := input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream-socket.h:36](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-socket.h#L36)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_beb268dd898aabae).
+
+- [`db\document\mongoc_stream_socket_new`](../../docs/core_catalog/bindings/db.lm2#L10377)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_socket_new(socket := input_socket)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream-socket.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-socket.h#L34)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_58b5b487470c1ad6).
 
 ### Потоки байтов и конфигурация обмена
 
@@ -144,33 +1406,409 @@
 | `timeout_msec`, `buf`, `count`, `iov`, `iovcnt`, `min_bytes`, `timeout_ms` | Буфер/массив буферов, объём передачи и срок ожидания. Имена с msec/ms задают миллисекунды; expire_at — абсолютный срок по контракту сокетного API. |
 | `level`, `optname`, `optval`, `optlen`, `initiator`, `user_data`, `events` | Уровень и имя настройки сокета, значение и его размер; initiator создаёт поток с переданным user_data, events выбирает ожидаемые события. |
 
-- [`db\document\mongoc_client_get_handshake_description`](../../docs/core_catalog/bindings/db.lm2#L3137)
-- [`db\document\mongoc_client_set_stream_initiator`](../../docs/core_catalog/bindings/db.lm2#L1945)
-- [`db\document\mongoc_handshake_data_append`](../../docs/core_catalog/bindings/db.lm2#L5475)
-- [`db\document\mongoc_stream_buffered_new`](../../docs/core_catalog/bindings/db.lm2#L1998)
-- [`db\document\mongoc_stream_check_closed`](../../docs/core_catalog/bindings/db.lm2#L8028)
-- [`db\document\mongoc_stream_close`](../../docs/core_catalog/bindings/db.lm2#L8033)
-- [`db\document\mongoc_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L8038)
-- [`db\document\mongoc_stream_failed`](../../docs/core_catalog/bindings/db.lm2#L8043)
-- [`db\document\mongoc_stream_file_get_fd`](../../docs/core_catalog/bindings/db.lm2#L8048)
-- [`db\document\mongoc_stream_file_new`](../../docs/core_catalog/bindings/db.lm2#L976)
-- [`db\document\mongoc_stream_file_new_for_path`](../../docs/core_catalog/bindings/db.lm2#L1820)
-- [`db\document\mongoc_stream_flush`](../../docs/core_catalog/bindings/db.lm2#L8053)
-- [`db\document\mongoc_stream_get_base_stream`](../../docs/core_catalog/bindings/db.lm2#L8058)
-- [`db\document\mongoc_stream_get_tls_stream`](../../docs/core_catalog/bindings/db.lm2#L8063)
-- [`db\document\mongoc_stream_poll`](../../docs/core_catalog/bindings/db.lm2#L2148) — Опросить набор потоков.
-- [`db\document\mongoc_stream_read`](../../docs/core_catalog/bindings/db.lm2#L2897)
-- [`db\document\mongoc_stream_readv`](../../docs/core_catalog/bindings/db.lm2#L2911)
-- [`db\document\mongoc_stream_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L1849)
-- [`db\document\mongoc_stream_should_retry`](../../docs/core_catalog/bindings/db.lm2#L8068)
-- [`db\document\mongoc_stream_timed_out`](../../docs/core_catalog/bindings/db.lm2#L8078)
-- [`db\document\mongoc_stream_tls_handshake`](../../docs/core_catalog/bindings/db.lm2#L2474)
-- [`db\document\mongoc_stream_tls_handshake_block`](../../docs/core_catalog/bindings/db.lm2#L2488)
-- [`db\document\mongoc_stream_tls_new_with_hostname`](../../docs/core_catalog/bindings/db.lm2#L2720)
-- [`db\document\mongoc_stream_tls_openssl_new`](../../docs/core_catalog/bindings/db.lm2#L2725)
-- [`db\document\mongoc_stream_tls_secure_channel_new`](../../docs/core_catalog/bindings/db.lm2#L2730)
-- [`db\document\mongoc_stream_tls_secure_transport_new`](../../docs/core_catalog/bindings/db.lm2#L2735)
-- [`db\document\mongoc_stream_write`](../../docs/core_catalog/bindings/db.lm2#L2615)
-- [`db\document\mongoc_stream_writev`](../../docs/core_catalog/bindings/db.lm2#L2628)
+- [`db\document\mongoc_client_get_handshake_description`](../../docs/core_catalog/bindings/db.lm2#L6927)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_client_get_handshake_description(client := input_client; server_id := input_server_id; opts := input_opts; error := input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-client.h:277](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L277)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_757cf63add125718).
+
+- [`db\document\mongoc_client_set_stream_initiator`](../../docs/core_catalog/bindings/db.lm2#L6886)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_client_set_stream_initiator(client := input_client; initiator := input_initiator; user_data := input_user_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-client.h:121](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L121)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f56d9c528973eacb).
+
+- [`db\document\mongoc_handshake_data_append`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_be90ed8e12fcbce7)
+
+  Set some values in our global handshake struct. These values will be sent to the server as part of the initial connection handshake (hello). If this function is called more than once, or after we've connected to a mongod, then it will do nothing and return false. It will return true if it successfully sets the values.
+
+  **Форма вызова:** the extracted source declaration is unresolved
+
+  Источник: [mongoc-handshake.c:882](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-handshake.c#L882) · [mongoc-handshake.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-handshake.h#L32)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_be90ed8e12fcbce7).
+
+- [`db\document\mongoc_stream_buffered_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_05035cc02f2de152)
+
+  **Форма вызова:** the extracted source declaration is unresolved
+
+  Источник: [mongoc-stream-buffered.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-buffered.h#L32)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_05035cc02f2de152).
+
+- [`db\document\mongoc_stream_check_closed`](../../docs/core_catalog/bindings/db.lm2#L10426)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_check_closed(stream := input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L81)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_45b83623a749cb91).
+
+- [`db\document\mongoc_stream_close`](../../docs/core_catalog/bindings/db.lm2#L10447)
+
+  mongoc_stream_close:
+
+  **Результат:** 0 on success, -1 on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_close(stream := input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream.c:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L48) · [mongoc-stream.h:62](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L62)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_007c555a6672ac0a).
+
+- [`db\document\mongoc_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L10464)
+
+  mongoc_stream_destroy:
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_destroy(stream := input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream.c:100](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L100) · [mongoc-stream.h:64](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L64)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9858a54ecd60c858).
+
+- [`db\document\mongoc_stream_failed`](../../docs/core_catalog/bindings/db.lm2#L10472)
+
+  mongoc_stream_failed:
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_failed(stream := input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream.c:73](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L73) · [mongoc-stream.h:66](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L66)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b1445432eb2e2514).
+
+- [`db\document\mongoc_stream_file_get_fd`](../../docs/core_catalog/bindings/db.lm2#L10387)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_file_get_fd(stream := input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream-file.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-file.h#L37)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9b36b478530fd412).
+
+- [`db\document\mongoc_stream_file_new`](../../docs/core_catalog/bindings/db.lm2#L3151)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_file_new(fd := input_fd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream-file.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-file.h#L33)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_315802806209df26).
+
+- [`db\document\mongoc_stream_file_new_for_path`](../../docs/core_catalog/bindings/db.lm2#L3275)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_file_new_for_path(path := input_path; flags := input_flags; mode := input_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream-file.h:35](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-file.h#L35)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_39b284c1c6723f47).
+
+- [`db\document\mongoc_stream_flush`](../../docs/core_catalog/bindings/db.lm2#L10454)
+
+  mongoc_stream_flush:
+
+  **Результат:** 0 on success, -1 on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_flush(stream := input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream.c:124](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L124) · [mongoc-stream.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L68)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_96ed72cf085d70a2).
+
+- [`db\document\mongoc_stream_get_base_stream`](../../docs/core_catalog/bindings/db.lm2#L10407)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_get_base_stream(stream := input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream.h:58](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L58)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_81dff6b6e4744a91).
+
+- [`db\document\mongoc_stream_get_tls_stream`](../../docs/core_catalog/bindings/db.lm2#L10412)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_get_tls_stream(stream := input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream.h:60](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L60)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_dd208adee074b314).
+
+- [`db\document\mongoc_stream_poll`](../../docs/core_catalog/bindings/db.lm2#L8672)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_poll(streams := input_streams; nstreams := input_nstreams; timeout_ms := input_timeout_ms)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream.h:96](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L96)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_638f5fb1c7eaf09b).
+
+- [`db\document\mongoc_stream_read`](../../docs/core_catalog/bindings/db.lm2#L8783)
+
+  mongoc_stream_read:
+
+  **Результат:** -1 on failure, otherwise the number of bytes read.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_read(stream := input_stream; buf := input_buf; count := input_count; min_bytes := input_min_bytes; timeout_msec := input_timeout_msec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream.c:243](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L243) · [mongoc-stream.h:77](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L77)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c44f81b93fff1c36).
+
+- [`db\document\mongoc_stream_readv`](../../docs/core_catalog/bindings/db.lm2#L8835)
+
+  mongoc_stream_readv:
+
+  **Результат:** the number of bytes read or -1 on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_readv(stream := input_stream; iov := input_iov; iovcnt := input_iovcnt; min_bytes := input_min_bytes; timeout_msec := input_timeout_msec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream.c:206](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L206) · [mongoc-stream.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L74)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c1f77bd7e501e69f).
+
+- [`db\document\mongoc_stream_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L8742)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_setsockopt(stream := input_stream; level := input_level; optname := input_optname; optval := input_optval; optlen := input_optlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream.h:79](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L79)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fcc7826f50bd2fc3).
+
+- [`db\document\mongoc_stream_should_retry`](../../docs/core_catalog/bindings/db.lm2#L10431)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_should_retry(stream := input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream.h:85](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L85)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bd5edff7af94fea6).
+
+- [`db\document\mongoc_stream_timed_out`](../../docs/core_catalog/bindings/db.lm2#L10436)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_timed_out(stream := input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L83)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7f7e6e7d75228f1c).
+
+- [`db\document\mongoc_stream_tls_handshake`](../../docs/core_catalog/bindings/db.lm2#L8707)
+
+  mongoc_stream_tls_handshake:
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_tls_handshake(stream := input_stream; host := input_host; timeout_msec := input_timeout_msec; events := input_events; error := input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream-tls.c:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.c#L55) · [mongoc-stream-tls.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.h#L34)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e4c0f0934d894425).
+
+- [`db\document\mongoc_stream_tls_handshake_block`](../../docs/core_catalog/bindings/db.lm2#L8688)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_tls_handshake_block(stream := input_stream; host := input_host; timeout_msec := input_timeout_msec; error := input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream-tls.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.h#L38)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d8204866ae1e07ee).
+
+- [`db\document\mongoc_stream_tls_new_with_hostname`](../../docs/core_catalog/bindings/db.lm2#L8724)
+
+  mongoc_stream_tls_new_with_hostname creates a TLS stream.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_tls_new_with_hostname(base_stream := input_base_stream; host := input_host; opt := input_opt; client := input_client)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream-tls.c:130](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.c#L130) · [mongoc-stream-tls.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.h#L41)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_26ab5e748308fd26).
+
+- [`db\document\mongoc_stream_tls_openssl_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e1e21fa4cfa3d9d6)
+
+  --------------------------------------------------------------------------
+
+  **Результат:** NULL on failure, otherwise a mongoc_stream_t.
+
+  Side effects:
+  None.
+
+  --------------------------------------------------------------------------
+
+  **Форма вызова:** the extracted source declaration is unresolved
+
+  Источник: [mongoc-stream-tls-openssl.c:811](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls-openssl.c#L811) · [mongoc-stream-tls-openssl.h:30](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls-openssl.h#L30)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e1e21fa4cfa3d9d6).
+
+- [`db\document\mongoc_stream_tls_secure_channel_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d5f856518647a711)
+
+  **Форма вызова:** the extracted source declaration is unresolved
+
+  Источник: [mongoc-stream-tls-secure-channel.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls-secure-channel.h#L33)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d5f856518647a711).
+
+- [`db\document\mongoc_stream_tls_secure_transport_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_164493795b1450b5)
+
+  **Форма вызова:** the extracted source declaration is unresolved
+
+  Источник: [mongoc-stream-tls-secure-transport.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls-secure-transport.h#L33)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_164493795b1450b5).
+
+- [`db\document\mongoc_stream_write`](../../docs/core_catalog/bindings/db.lm2#L8761)
+
+  mongoc_stream_write:
+
+  **Результат:** -1 on failure, otherwise the number of bytes written.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_write(stream := input_stream; buf := input_buf; count := input_count; timeout_msec := input_timeout_msec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream.c:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L174) · [mongoc-stream.h:72](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L72)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_575286f2fe6c729f).
+
+- [`db\document\mongoc_stream_writev`](../../docs/core_catalog/bindings/db.lm2#L8813)
+
+  mongoc_stream_writev:
+
+  **Результат:** the number of bytes written, or -1 upon failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_stream_writev(stream := input_stream; iov := input_iov; iovcnt := input_iovcnt; timeout_msec := input_timeout_msec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mongoc-stream.c:140](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.c#L140) · [mongoc-stream.h:70](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream.h#L70)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_11a88e7f389e0b8f).
 
 [Все группы операторов](../operators.ru.md) · [Документные базы данных](db-document.ru.md)

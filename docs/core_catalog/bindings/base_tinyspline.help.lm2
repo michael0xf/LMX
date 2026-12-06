@@ -1,0 +1,78 @@
+C99Help_base_tinyspline:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "base:tinyspline"
+    []char: revision "2026-12-06"
+    []char: adapterFile "math.lm2"
+    []char: nativeFile "native/base_tinyspline.lmx"
+    []char: methodGuide "help/base_tinyspline.md#method-capi_b9568333041150bd"
+    Brief:
+        []char: title "TinySpline B-splines"
+        []char: summary "B-spline construction, evaluation and knot/control-point operations. Spline and evaluation result objects have explicit init/free lifetimes."
+        []char: operation "Read the degree of a prepared cubic spline."
+        []char: nativeSymbol "ts_bspline_degree"
+        []char: cDeclaration "size_t TINYSPLINE_API ts_bspline_degree ( const tsBSpline * spline )"
+        []char: nativeResult "size_t"
+        []char: resultModel "size_t"
+        []char: adapterResult "size_t"
+        []char: version "0.6.0"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "TinySpline — B-сплайны"
+            []char: summary "Построение и вычисление B-сплайнов, операции с узлами и контрольными точками. Сплайны и результаты вычислений имеют явные операции init/free."
+            []char: operation "Чтение степени подготовленного кубического сплайна."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Construct the valid spline with ts_bspline_new and retain it through the query; free it with ts_bspline_free afterward."
+    ---
+    Fixture:
+        []char: entry "capi_b9568333041150bd"
+        []char: adapter "math\\spline\\ts_bspline_degree"
+        []char: call "math\\spline\\ts_bspline_degree"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "spline"
+            []char: meaning "A successfully constructed tsBSpline with 4 control points, dimension 2, degree 3 and clamped knots."
+    ---
+    Examples:
+        usage:
+            c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578: spline
+            return: size_t
+            run:
+                return: math\spline\ts_bspline_degree(spline := spline)
+    ---
+    Tests:
+        []char: file "base_tinyspline.help.lm2"
+        []char: entry "C99Help_base_tinyspline\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_base_tinyspline\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Read the degree of a prepared cubic spline."
+        behavior:
+            c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578: spline
+            return: int
+            check:
+                c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578: input00_00 spline
+                size_t: actual00 C99Help_base_tinyspline\Examples\usage\run(spline := input00_00)
+                if: actual00 != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.c"
+            int: line 165
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Degree accessor returns the stored pImpl->deg."
+            []char: sha256 "39d5e8ee19e378dab0c5b17c4d67e3c7eb8948c1b1354f8bd5e52fee9532617e"
+        upstream000:
+            []char: url "https://codeload.github.com/msteinbeck/tinyspline/tar.gz/v0.6.0"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/msteinbeck/tinyspline"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

@@ -1,0 +1,77 @@
+C99Help_media_dr_wav:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "media:dr_wav"
+    []char: revision "2026-12-06"
+    []char: adapterFile "audio.lm2"
+    []char: nativeFile "native/media_dr_wav.lmx"
+    []char: methodGuide "help/media_dr_wav.md#method-capi_019ad58396e9b129"
+    Brief:
+        []char: title "Little-endian WAV samples"
+        []char: summary "Read and write WAV audio and convert packed sample bytes independently of host byte order."
+        []char: operation "Convert bytes [52,18] to signed sample 4660 (0x1234)."
+        []char: nativeSymbol "drwav_bytes_to_s16"
+        []char: cDeclaration "DRWAV_API drwav_int16 drwav_bytes_to_s16 ( const drwav_uint8 * data )"
+        []char: nativeResult "drwav_int16"
+        []char: resultModel "c.drwav_int16"
+        []char: adapterResult "c.drwav_int16"
+        []char: version "0.14.7"
+        []char: license "Unlicense OR MIT-0"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Отсчёты WAV little-endian"
+            []char: summary "Чтение и запись WAV и преобразование упакованных отсчётов независимо от порядка байтов платформы."
+            []char: operation "Преобразование байтов [52,18] в знаковый отсчёт 4660 (0x1234)."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        []char: entry "capi_019ad58396e9b129"
+        []char: adapter "audio\\drwav_bytes_to_s16"
+        []char: call "audio\\drwav_bytes_to_s16"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "data"
+            []char: meaning "Two readable uint8_t bytes [52,18], least significant byte first."
+    ---
+    Examples:
+        usage:
+            c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5: data
+            return: c.drwav_int16
+            run:
+                return: audio\drwav_bytes_to_s16(data := data)
+    ---
+    Tests:
+        []char: file "media_dr_wav.help.lm2"
+        []char: entry "C99Help_media_dr_wav\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_media_dr_wav\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Convert bytes [52,18] to signed sample 4660 (0x1234)."
+        behavior:
+            c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5: data
+            return: int
+            check:
+                c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5: input00_00 data
+                c.drwav_int16: actual00 C99Help_media_dr_wav\Examples\usage\run(data := input00_00)
+                if: actual00 != (4660)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            int: line 8579
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The unsigned conversion assembles data[0] | data[1]<<8; the signed helper converts that 16-bit result."
+            []char: sha256 "b36c32661cfbbfb1cc0beb19f7a9d2567065e5a297f64172dcebfff59885f37b"
+        upstream000:
+            []char: url "https://codeload.github.com/mackron/dr_libs/tar.gz/e381981afa52800b9a3864df548353ff67252fbc"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/mackron/dr_libs"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

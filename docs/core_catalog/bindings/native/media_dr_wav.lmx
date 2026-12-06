@@ -1,0 +1,1622 @@
+C99Native_media_dr_wav:
+    []char: component "media:dr_wav"
+    Types:
+        lmx_media_dr_wav_readonly_char_103d081e5d:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_media_dr_wav_readonly_char_3a716e89db:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_media_dr_wav_readonly_double_229eb338aa:
+            []char: source "const double *"
+            []char: role "parameter"
+        lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6:
+            []char: source "const drwav_allocation_callbacks *"
+            []char: role "parameter"
+        lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed:
+            []char: source "const drwav_data_format *"
+            []char: role "parameter"
+        lmx_media_dr_wav_readonly_drwav_fmt_02574b1a9e:
+            []char: source "const drwav_fmt *"
+            []char: role "parameter"
+        lmx_media_dr_wav_readonly_drwav_int16_9250b515d7:
+            []char: source "const drwav_int16 *"
+            []char: role "parameter"
+        lmx_media_dr_wav_readonly_drwav_int32_c8f796e693:
+            []char: source "const drwav_int32 *"
+            []char: role "parameter"
+        lmx_media_dr_wav_readonly_drwav_uint8_16_cc7e42d058:
+            []char: source "const drwav_uint8 [ 16 ]"
+            []char: role "parameter"
+        lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5:
+            []char: source "const drwav_uint8 *"
+            []char: role "parameter"
+        lmx_media_dr_wav_readonly_float_965ace7e6a:
+            []char: source "const float *"
+            []char: role "parameter"
+        lmx_media_dr_wav_readonly_void_6a23e8ab77:
+            []char: source "const void *"
+            []char: role "parameter"
+        lmx_media_dr_wav_readonly_wchar_t_e58d349567:
+            []char: source "const wchar_t *"
+            []char: role "parameter"
+        lmx_media_dr_wav_unsigned_int_6c0c25d573:
+            []char: source "unsigned int *"
+            []char: role "parameter"
+    Entries:
+        capi_50ba181697b2e286:
+            []char: symbol "drwav_alaw_to_f32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_alaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1194
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_ab16f5d45c205097:
+            []char: symbol "drwav_alaw_to_s16"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_alaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1159
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_f88f3b8907790d75:
+            []char: symbol "drwav_alaw_to_s32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_alaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1229
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_a879fc2356f232b2:
+            []char: symbol "drwav_bytes_to_f32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API float drwav_bytes_to_f32 ( const drwav_uint8 * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 1337
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_019ad58396e9b129:
+            []char: symbol "drwav_bytes_to_s16"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_int16 drwav_bytes_to_s16 ( const drwav_uint8 * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_int16"
+            size_t: line 1332
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_d3ac8e0380cf3b81:
+            []char: symbol "drwav_bytes_to_s32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_int32 drwav_bytes_to_s32 ( const drwav_uint8 * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_int32"
+            size_t: line 1334
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_282be5d5b487e620:
+            []char: symbol "drwav_bytes_to_s64"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_int64 drwav_bytes_to_s64 ( const drwav_uint8 * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_int64"
+            size_t: line 1336
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_2a94760335a88863:
+            []char: symbol "drwav_bytes_to_u16"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint16 drwav_bytes_to_u16 ( const drwav_uint8 * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint16"
+            size_t: line 1331
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_b21078314434359a:
+            []char: symbol "drwav_bytes_to_u32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint32 drwav_bytes_to_u32 ( const drwav_uint8 * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint32"
+            size_t: line 1333
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_a30e011ce2be5874:
+            []char: symbol "drwav_bytes_to_u64"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint64 drwav_bytes_to_u64 ( const drwav_uint8 * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint64"
+            size_t: line 1335
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_5cb3d4533bf79bda:
+            []char: symbol "drwav_f32_to_s16"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_f32_to_s16 ( drwav_int16 * pOut , const float * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1153
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_float_965ace7e6a"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_57774f7e9170ec67:
+            []char: symbol "drwav_f32_to_s32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_f32_to_s32 ( drwav_int32 * pOut , const float * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1223
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_float_965ace7e6a"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_489b6061adc0fe7f:
+            []char: symbol "drwav_f64_to_f32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_f64_to_f32 ( float * pOut , const double * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1191
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_double_229eb338aa"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_68c40252bc7395a7:
+            []char: symbol "drwav_f64_to_s16"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_f64_to_s16 ( drwav_int16 * pOut , const double * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1156
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_double_229eb338aa"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_d1769036ef2fabe2:
+            []char: symbol "drwav_f64_to_s32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_f64_to_s32 ( drwav_int32 * pOut , const double * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1226
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_double_229eb338aa"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_889c7ea4839bccac:
+            []char: symbol "drwav_fmt_get_format"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint16 drwav_fmt_get_format ( const drwav_fmt * pFMT )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint16"
+            size_t: line 381
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_fmt_02574b1a9e"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_001fdb51ec9c13d9:
+            []char: symbol "drwav_fourcc_equal"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_fourcc_equal ( const drwav_uint8 * a , const char * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1343
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+                []char: item1 "lmx_media_dr_wav_readonly_char_3a716e89db"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_4a4b1f85831acf7e:
+            []char: symbol "drwav_free"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_free ( void * p , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1328
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_68d4c98938a7aa04:
+            []char: symbol "drwav_get_cursor_in_pcm_frames"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_result drwav_get_cursor_in_pcm_frames ( drwav * pWav , drwav_uint64 * pCursor )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_result"
+            size_t: line 1100
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_f215a85078f5a346:
+            []char: symbol "drwav_get_length_in_pcm_frames"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_result drwav_get_length_in_pcm_frames ( drwav * pWav , drwav_uint64 * pLength )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_result"
+            size_t: line 1105
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_38e735d69d31ee59:
+            []char: symbol "drwav_guid_equal"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_guid_equal ( const drwav_uint8 a [ 16 ] , const drwav_uint8 b [ 16 ] )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1340
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_16_cc7e42d058"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_bf92eed806b5b001:
+            []char: symbol "drwav_init"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init ( drwav * pWav , drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 996
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_664a01799b441110:
+            []char: symbol "drwav_init_ex"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_ex ( drwav * pWav , drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , drwav_chunk_proc onChunk , void * pReadSeekTellUserData , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 997
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_1d78958808f43284:
+            []char: symbol "drwav_init_file"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_file ( drwav * pWav , const char * filename , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1247
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_char_3a716e89db"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_bdb4ba251bae1f39:
+            []char: symbol "drwav_init_file_ex"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_file_ex ( drwav * pWav , const char * filename , drwav_chunk_proc onChunk , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1248
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_char_3a716e89db"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_0dbcb2b914e434eb:
+            []char: symbol "drwav_init_file_ex_w"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_file_ex_w ( drwav * pWav , const wchar_t * filename , drwav_chunk_proc onChunk , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1250
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_wchar_t_e58d349567"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_ae6952e90e5b4c19:
+            []char: symbol "drwav_init_file_w"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_file_w ( drwav * pWav , const wchar_t * filename , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1249
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_wchar_t_e58d349567"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_2f4312725931e61f:
+            []char: symbol "drwav_init_file_with_metadata"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_file_with_metadata ( drwav * pWav , const char * filename , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1251
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_char_3a716e89db"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_bc9efb2203fd2538:
+            []char: symbol "drwav_init_file_with_metadata_w"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_file_with_metadata_w ( drwav * pWav , const wchar_t * filename , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1252
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_wchar_t_e58d349567"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_db60c6ab041f16ff:
+            []char: symbol "drwav_init_file_write"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_file_write ( drwav * pWav , const char * filename , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1262
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_char_3a716e89db"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed"
+                []char: item2 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_ac9ae8dcf2e64baf:
+            []char: symbol "drwav_init_file_write_sequential"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_file_write_sequential ( drwav * pWav , const char * filename , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1263
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_char_3a716e89db"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed"
+                []char: item2 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_12e57dc248a5d080:
+            []char: symbol "drwav_init_file_write_sequential_pcm_frames"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames ( drwav * pWav , const char * filename , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1264
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_char_3a716e89db"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed"
+                []char: item2 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_1d82ea451ad3ce6c:
+            []char: symbol "drwav_init_file_write_sequential_pcm_frames_w"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames_w ( drwav * pWav , const wchar_t * filename , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1267
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_wchar_t_e58d349567"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed"
+                []char: item2 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_25c77a1b7346429d:
+            []char: symbol "drwav_init_file_write_sequential_w"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_file_write_sequential_w ( drwav * pWav , const wchar_t * filename , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1266
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_wchar_t_e58d349567"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed"
+                []char: item2 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_0b03cdc1bd25015b:
+            []char: symbol "drwav_init_file_write_w"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_file_write_w ( drwav * pWav , const wchar_t * filename , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1265
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_wchar_t_e58d349567"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed"
+                []char: item2 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_6ed06742887fccb8:
+            []char: symbol "drwav_init_memory"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_memory ( drwav * pWav , const void * data , size_t dataSize , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1278
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_void_6a23e8ab77"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_9bb5d557a237e455:
+            []char: symbol "drwav_init_memory_ex"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_memory_ex ( drwav * pWav , const void * data , size_t dataSize , drwav_chunk_proc onChunk , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1279
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_void_6a23e8ab77"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_f3e6635e89d45395:
+            []char: symbol "drwav_init_memory_with_metadata"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_memory_with_metadata ( drwav * pWav , const void * data , size_t dataSize , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1280
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_void_6a23e8ab77"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_f98514bfe0f9373f:
+            []char: symbol "drwav_init_memory_write"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_memory_write ( drwav * pWav , void * * ppData , size_t * pDataSize , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1290
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_73d71d2acb2d9525:
+            []char: symbol "drwav_init_memory_write_sequential"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_memory_write_sequential ( drwav * pWav , void * * ppData , size_t * pDataSize , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1291
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_7ab3db6729362b0e:
+            []char: symbol "drwav_init_memory_write_sequential_pcm_frames"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_memory_write_sequential_pcm_frames ( drwav * pWav , void * * ppData , size_t * pDataSize , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1292
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_a4d5473131f1a8f2:
+            []char: symbol "drwav_init_with_metadata"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_with_metadata ( drwav * pWav , drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 998
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_1f882198d69d8dd6:
+            []char: symbol "drwav_init_write"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_write ( drwav * pWav , const drwav_data_format * pFormat , drwav_write_proc onWrite , drwav_seek_proc onSeek , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1020
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_4a9606290c578405:
+            []char: symbol "drwav_init_write_sequential"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_write_sequential ( drwav * pWav , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , drwav_write_proc onWrite , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1021
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_5d348bbd54e12a2c:
+            []char: symbol "drwav_init_write_sequential_pcm_frames"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_write_sequential_pcm_frames ( drwav * pWav , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , drwav_write_proc onWrite , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1022
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_645be2f8bc53cf30:
+            []char: symbol "drwav_init_write_with_metadata"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_init_write_with_metadata ( drwav * pWav , const drwav_data_format * pFormat , drwav_write_proc onWrite , drwav_seek_proc onSeek , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks , drwav_metadata * pMetadata , drwav_uint32 metadataCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1023
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_d109876f7a7ed32f:
+            []char: symbol "drwav_mulaw_to_f32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_mulaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1197
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_76893a747d24d299:
+            []char: symbol "drwav_mulaw_to_s16"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_mulaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1162
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_aa01665184b3d8e7:
+            []char: symbol "drwav_mulaw_to_s32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_mulaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1232
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_f5fcd4760cf15ddf:
+            []char: symbol "drwav_open_and_read_pcm_frames_f32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API float * drwav_open_and_read_pcm_frames_f32 ( drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float *"
+            size_t: line 1302
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_unsigned_int_6c0c25d573"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_77ff4621b798a080:
+            []char: symbol "drwav_open_and_read_pcm_frames_s16"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_int16 * drwav_open_and_read_pcm_frames_s16 ( drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_int16 *"
+            size_t: line 1301
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_unsigned_int_6c0c25d573"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_167eb6d7fe93afa5:
+            []char: symbol "drwav_open_and_read_pcm_frames_s32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_int32 * drwav_open_and_read_pcm_frames_s32 ( drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_int32 *"
+            size_t: line 1303
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_unsigned_int_6c0c25d573"
+                []char: item1 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_f35251402823d34b:
+            []char: symbol "drwav_open_file_and_read_pcm_frames_f32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32 ( const char * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float *"
+            size_t: line 1311
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_char_3a716e89db"
+                []char: item1 "lmx_media_dr_wav_unsigned_int_6c0c25d573"
+                []char: item2 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+                []char: item2 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_ca17a62c788ce4c2:
+            []char: symbol "drwav_open_file_and_read_pcm_frames_f32_w"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32_w ( const wchar_t * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float *"
+            size_t: line 1314
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_wchar_t_e58d349567"
+                []char: item1 "lmx_media_dr_wav_unsigned_int_6c0c25d573"
+                []char: item2 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+                []char: item2 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_74821280f041fba7:
+            []char: symbol "drwav_open_file_and_read_pcm_frames_s16"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16 ( const char * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_int16 *"
+            size_t: line 1310
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_char_3a716e89db"
+                []char: item1 "lmx_media_dr_wav_unsigned_int_6c0c25d573"
+                []char: item2 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+                []char: item2 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_c1af2b5ae0c356ca:
+            []char: symbol "drwav_open_file_and_read_pcm_frames_s16_w"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16_w ( const wchar_t * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_int16 *"
+            size_t: line 1313
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_wchar_t_e58d349567"
+                []char: item1 "lmx_media_dr_wav_unsigned_int_6c0c25d573"
+                []char: item2 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+                []char: item2 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_6052c3db8740cc7b:
+            []char: symbol "drwav_open_file_and_read_pcm_frames_s32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32 ( const char * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_int32 *"
+            size_t: line 1312
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_char_3a716e89db"
+                []char: item1 "lmx_media_dr_wav_unsigned_int_6c0c25d573"
+                []char: item2 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+                []char: item2 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_eed503c64fe737a3:
+            []char: symbol "drwav_open_file_and_read_pcm_frames_s32_w"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32_w ( const wchar_t * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_int32 *"
+            size_t: line 1315
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_wchar_t_e58d349567"
+                []char: item1 "lmx_media_dr_wav_unsigned_int_6c0c25d573"
+                []char: item2 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+                []char: item2 "ifndef DR_WAV_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_0c84cea94cae767c:
+            []char: symbol "drwav_open_memory_and_read_pcm_frames_f32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API float * drwav_open_memory_and_read_pcm_frames_f32 ( const void * data , size_t dataSize , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float *"
+            size_t: line 1323
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_void_6a23e8ab77"
+                []char: item1 "lmx_media_dr_wav_unsigned_int_6c0c25d573"
+                []char: item2 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_117d7d0a27773e19:
+            []char: symbol "drwav_open_memory_and_read_pcm_frames_s16"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_int16 * drwav_open_memory_and_read_pcm_frames_s16 ( const void * data , size_t dataSize , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_int16 *"
+            size_t: line 1322
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_void_6a23e8ab77"
+                []char: item1 "lmx_media_dr_wav_unsigned_int_6c0c25d573"
+                []char: item2 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_913fb1d9b85f4ca0:
+            []char: symbol "drwav_open_memory_and_read_pcm_frames_s32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_int32 * drwav_open_memory_and_read_pcm_frames_s32 ( const void * data , size_t dataSize , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_int32 *"
+            size_t: line 1324
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_void_6a23e8ab77"
+                []char: item1 "lmx_media_dr_wav_unsigned_int_6c0c25d573"
+                []char: item2 "lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_3a67d69966095e3f:
+            []char: symbol "drwav_read_pcm_frames"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint64 drwav_read_pcm_frames ( drwav * pWav , drwav_uint64 framesToRead , void * pBufferOut )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint64"
+            size_t: line 1086
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_ddb265b12d242270:
+            []char: symbol "drwav_read_pcm_frames_be"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint64 drwav_read_pcm_frames_be ( drwav * pWav , drwav_uint64 framesToRead , void * pBufferOut )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint64"
+            size_t: line 1088
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_22fbebefbef5e9eb:
+            []char: symbol "drwav_read_pcm_frames_f32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32 ( drwav * pWav , drwav_uint64 framesToRead , float * pBufferOut )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint64"
+            size_t: line 1174
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_12f5ed0e72f48cf0:
+            []char: symbol "drwav_read_pcm_frames_f32be"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32be ( drwav * pWav , drwav_uint64 framesToRead , float * pBufferOut )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint64"
+            size_t: line 1176
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_90046c70917c294d:
+            []char: symbol "drwav_read_pcm_frames_f32le"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32le ( drwav * pWav , drwav_uint64 framesToRead , float * pBufferOut )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint64"
+            size_t: line 1175
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_85c25c75e85248bb:
+            []char: symbol "drwav_read_pcm_frames_le"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint64 drwav_read_pcm_frames_le ( drwav * pWav , drwav_uint64 framesToRead , void * pBufferOut )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint64"
+            size_t: line 1087
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_320367d21209cd34:
+            []char: symbol "drwav_read_pcm_frames_s16"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16 ( drwav * pWav , drwav_uint64 framesToRead , drwav_int16 * pBufferOut )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint64"
+            size_t: line 1139
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_eea3e89123a29b8f:
+            []char: symbol "drwav_read_pcm_frames_s16be"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16be ( drwav * pWav , drwav_uint64 framesToRead , drwav_int16 * pBufferOut )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint64"
+            size_t: line 1141
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_6fd5eea3255302be:
+            []char: symbol "drwav_read_pcm_frames_s16le"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16le ( drwav * pWav , drwav_uint64 framesToRead , drwav_int16 * pBufferOut )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint64"
+            size_t: line 1140
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_9752ad971985c899:
+            []char: symbol "drwav_read_pcm_frames_s32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32 ( drwav * pWav , drwav_uint64 framesToRead , drwav_int32 * pBufferOut )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint64"
+            size_t: line 1209
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_db39b5f2ce2827fb:
+            []char: symbol "drwav_read_pcm_frames_s32be"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32be ( drwav * pWav , drwav_uint64 framesToRead , drwav_int32 * pBufferOut )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint64"
+            size_t: line 1211
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_6fe3860e12a2027f:
+            []char: symbol "drwav_read_pcm_frames_s32le"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32le ( drwav * pWav , drwav_uint64 framesToRead , drwav_int32 * pBufferOut )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint64"
+            size_t: line 1210
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_9fc407beecafe0c6:
+            []char: symbol "drwav_read_raw"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API size_t drwav_read_raw ( drwav * pWav , size_t bytesToRead , void * pBufferOut )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1070
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_ce6ed1c6f5da1a71:
+            []char: symbol "drwav_s16_to_f32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_s16_to_f32 ( float * pOut , const drwav_int16 * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1182
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_int16_9250b515d7"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_ff26cbd7a1b69c77:
+            []char: symbol "drwav_s16_to_s32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_s16_to_s32 ( drwav_int32 * pOut , const drwav_int16 * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1217
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_int16_9250b515d7"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_d58252c9ef3ae40e:
+            []char: symbol "drwav_s24_to_f32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_s24_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1185
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_9ad4e033e44ef42a:
+            []char: symbol "drwav_s24_to_s16"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_s24_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1147
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_bd1512e94bf85461:
+            []char: symbol "drwav_s24_to_s32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_s24_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1220
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_5455c8aeab8280ee:
+            []char: symbol "drwav_s32_to_f32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_s32_to_f32 ( float * pOut , const drwav_int32 * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1188
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_int32_c8f796e693"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_10f3c5c600bbb7b1:
+            []char: symbol "drwav_s32_to_s16"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_s32_to_s16 ( drwav_int16 * pOut , const drwav_int32 * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1150
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_int32_c8f796e693"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_820ca0f0465b43c5:
+            []char: symbol "drwav_seek_to_pcm_frame"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_bool32 drwav_seek_to_pcm_frame ( drwav * pWav , drwav_uint64 targetFrameIndex )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_bool32"
+            size_t: line 1095
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_4871cdaee08a9380:
+            []char: symbol "drwav_take_ownership_of_metadata"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_metadata * drwav_take_ownership_of_metadata ( drwav * pWav )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_metadata *"
+            size_t: line 1047
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_e05e581e04562fc8:
+            []char: symbol "drwav_target_write_size_bytes"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint64 drwav_target_write_size_bytes ( const drwav_data_format * pFormat , drwav_uint64 totalFrameCount , drwav_metadata * pMetadata , drwav_uint32 metadataCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint64"
+            size_t: line 1038
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_f698380d4dca2a05:
+            []char: symbol "drwav_u8_to_f32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_u8_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1179
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_409274b761970e24:
+            []char: symbol "drwav_u8_to_s16"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_u8_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1144
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_678a7efe1fc214b3:
+            []char: symbol "drwav_u8_to_s32"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_u8_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1214
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+                []char: item1 "ifndef DR_WAV_NO_CONVERSION_API"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_ca3865903a08d756:
+            []char: symbol "drwav_uninit"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_result drwav_uninit ( drwav * pWav )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_result"
+            size_t: line 1054
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_4fc665aa28ce59d9:
+            []char: symbol "drwav_version"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API void drwav_version ( drwav_uint32 * pMajor , drwav_uint32 * pMinor , drwav_uint32 * pRevision )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 294
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_79e3a0ca719132df:
+            []char: symbol "drwav_version_string"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API const char * drwav_version_string ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 295
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_char_103d081e5d"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_0e5eff81e939f0e6:
+            []char: symbol "drwav_write_pcm_frames"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint64 drwav_write_pcm_frames ( drwav * pWav , drwav_uint64 framesToWrite , const void * pData )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint64"
+            size_t: line 1123
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_void_6a23e8ab77"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_938b48c63c9d3c39:
+            []char: symbol "drwav_write_pcm_frames_be"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint64 drwav_write_pcm_frames_be ( drwav * pWav , drwav_uint64 framesToWrite , const void * pData )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint64"
+            size_t: line 1125
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_void_6a23e8ab77"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_1ca2b78155888432:
+            []char: symbol "drwav_write_pcm_frames_le"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API drwav_uint64 drwav_write_pcm_frames_le ( drwav * pWav , drwav_uint64 framesToWrite , const void * pData )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "drwav_uint64"
+            size_t: line 1124
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_void_6a23e8ab77"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"
+        capi_235f8ad2d7519af8:
+            []char: symbol "drwav_write_raw"
+            []char: header "dr_wav.h"
+            []char: signature "DRWAV_API size_t drwav_write_raw ( drwav * pWav , size_t bytesToWrite , const void * pData )"
+            []char: source "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1113
+            Aliases:
+                []char: item0 "lmx_media_dr_wav_readonly_void_6a23e8ab77"
+            Conditions:
+                []char: item0 "ifndef dr_wav_h"
+            Targets:
+                []char: item0 "LMX::dr_wav"

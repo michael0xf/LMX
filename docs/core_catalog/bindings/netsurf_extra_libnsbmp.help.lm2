@@ -1,0 +1,122 @@
+C99Help_netsurf_extra_libnsbmp:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "netsurf_extra:libnsbmp"
+    []char: revision "2026-12-06"
+    []char: adapterFile "image.lm2"
+    []char: nativeFile "native/netsurf_extra_libnsbmp.lmx"
+    []char: methodGuide "help/netsurf_extra_libnsbmp.md#method-capi_f7586062245cbde5"
+    Brief:
+        []char: title "ICO image selection"
+        []char: summary "Analyze BMP and ICO data, select the closest icon size and decode through caller-supplied bitmap callbacks."
+        []char: operation "Select the exact 32 by 32 image from an analyzed ICO containing 16 by 16 and 32 by 32 images."
+        []char: nativeSymbol "ico_find"
+        []char: cDeclaration "bmp_image * ico_find ( ico_collection * ico , uint16_t width , uint16_t height )"
+        []char: nativeResult "bmp_image *"
+        []char: resultModel "@c.bmp_image"
+        []char: adapterResult "@c.bmp_image"
+        []char: version "0.1.7"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Выбор изображения ICO"
+            []char: summary "Анализ BMP и ICO, выбор ближайшего размера значка и декодирование через предоставленные приложением обработчики растровых изображений."
+            []char: operation "Выбор точного размера 32 × 32 из разобранного ICO с изображениями 16 × 16 и 32 × 32."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "The returned bmp_image is borrowed from the collection; keep the ICO bytes and collection live and finalize the collection afterwards."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_f7586062245cbde5"
+        []char: adapter "image\\ico_find"
+        []char: call "image\\ico_find"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "ico"
+            []char: meaning "Live ico_collection initialized with valid bitmap callbacks and successfully analyzed with ico_analyse on a complete two-image 16x16/32x32 ICO fixture."
+        argument01:
+            []char: name "width"
+            []char: meaning "Requested icon width."
+            []char: valueNotation "32"
+        argument02:
+            []char: name "height"
+            []char: meaning "Requested icon height."
+            []char: valueNotation "32"
+    ---
+    Contracts:
+        ObserveSelectedWidth :: (@c.ico_collection: input0; c.uint16_t: input1; c.uint16_t: input2; @c.bmp_image: nativeResult; return: int)
+        ObserveSelectedHeight :: (@c.ico_collection: input0; c.uint16_t: input1; c.uint16_t: input2; @c.bmp_image: nativeResult; return: int)
+    ---
+    Examples:
+        usage:
+            @c.ico_collection: ico
+            c.uint16_t: width
+            c.uint16_t: height
+            return: @c.bmp_image
+            run:
+                return: image\ico_find(ico := ico; width := width; height := height)
+    ---
+    Tests:
+        []char: file "netsurf_extra_libnsbmp.help.lm2"
+        []char: entry "C99Help_netsurf_extra_libnsbmp\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_netsurf_extra_libnsbmp\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Select the exact 32 by 32 image from an analyzed ICO containing 16 by 16 and 32 by 32 images."
+        observationSelectedWidth:
+            []char: argument "observeSelectedWidth"
+            []char: meaning "Project the selected bmp_image.width through its admitted layout."
+            []char: resultType "int"
+            []char: expected "32"
+        observationSelectedHeight:
+            []char: argument "observeSelectedHeight"
+            []char: meaning "Project the selected bmp_image.height through its admitted layout."
+            []char: resultType "int"
+            []char: expected "32"
+        behavior:
+            @c.ico_collection: ico
+            c.uint16_t: width
+            c.uint16_t: height
+            @C99Help_netsurf_extra_libnsbmp\Contracts\ObserveSelectedWidth: observeSelectedWidth
+            @C99Help_netsurf_extra_libnsbmp\Contracts\ObserveSelectedHeight: observeSelectedHeight
+            return: int
+            check:
+                throws: copy(@observeSelectedWidth\throws) copy(@observeSelectedHeight\throws)
+                @C99Help_netsurf_extra_libnsbmp\Contracts\ObserveSelectedWidth: savedSelectedWidth observeSelectedWidth
+                @C99Help_netsurf_extra_libnsbmp\Contracts\ObserveSelectedHeight: savedSelectedHeight observeSelectedHeight
+                @c.ico_collection: input00_00 ico
+                c.uint16_t: input00_01 width
+                c.uint16_t: input00_02 height
+                @c.bmp_image: actual00 C99Help_netsurf_extra_libnsbmp\Examples\usage\run(ico := input00_00; width := input00_01; height := input00_02)
+                if: actual00 = 0
+                    return: 0
+                int: observed0SelectedWidth savedSelectedWidth(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                if: observed0SelectedWidth != (32)
+                    return: 0
+                int: observed0SelectedHeight savedSelectedHeight(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                if: observed0SelectedHeight != (32)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libnsbmp/include/libnsbmp.h"
+            int: line 177
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "ico_analyse must precede ico_find."
+            []char: sha256 "42a35ee5f063f81e6a7884920c357d8f8efd0d9aeb2a56d98330425cd043f89f"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libnsbmp/src/libnsbmp.c"
+            int: line 1352
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "An exact width and height match is returned before the nearest-size fallback."
+            []char: sha256 "9ca745b40b54355403506bd4e14355cce528761124d6c6f708fb47ba71e9b850"
+        upstream000:
+            []char: url "https://github.com/netsurf-browser/libnsbmp/tree/3406e7e0bfb5a8edc73af1cd4ae39553907514fb"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

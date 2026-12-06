@@ -1,16 +1,8 @@
-# mallocPointerType describes json_malloc_t*, freePointerType json_free_t*
-# in one selected Jansson ABI. These are admitted Type records, not guessed
-# names, raw addresses, typedef-independent casts or new primitive types.
+# json_get_alloc_funcs writes function-pointer values into these native cells.
+# Its arguments are cell addresses; json_set_alloc_funcs takes their values.
 JanssonAllocatorCells:
-    @: context
-    @BridgeAbi\Type: mallocPointerType
-    @BridgeAbi\Type: freePointerType
-    @BridgeData\ScalarCell: mallocCell
-    @BridgeData\ScalarCell: freeCell
-    return: @BridgeData\CallResult
+    c.json_malloc_t: malloc_fn 0
+    c.json_free_t: free_fn 0
     read:
-        throws: BridgeAbiError BridgeLowerError
-        @BridgeAbi\Pointer: mallocSlot BridgeCallbackCellMake\make(nativeType := mallocPointerType; cell := mallocCell; direction := "out")
-        @BridgeAbi\Pointer: freeSlot BridgeCallbackCellMake\make(nativeType := freePointerType; cell := freeCell; direction := "out")
         @C99Signatures_acoustic_jansson\Facades\json_get_alloc_funcs: getAllocators document\json\get_alloc_funcs
-        return: getAllocators(context := context; arg_malloc_fn := mallocSlot; arg_free_fn := freeSlot)
+        getAllocators(malloc_fn := @malloc_fn; free_fn := @free_fn)

@@ -12,7 +12,7 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LMX Static Embeddings | [Help](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L248) | Averaging vectors from a table with optional L2 normalization. |
+| LMX Static Embeddings | [Help](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L179) | Averaging vectors from a table with optional L2 normalization. |
 
 <a id="purpose-utilities"></a>
 ## Mean vector and operation result
@@ -27,26 +27,58 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 | `output`, `output_count` | Buffer of at least `dimensions` float elements; capacity is an element count. |
 | `status` | Result code to obtain its textual description. |
 
-- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L270)
-- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L259)
+- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L187)
+
+  **Call shape:**
+
+  ```lm2
+  ml\embedding\static_embeddings\lmx_embedding_status_string(status := input_status)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lmx_static_embeddings.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L47)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.md#method-capi_2d81a5a9e0f0d3cc).
+
+- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L208)
+
+  Arithmetic mean of the rows selected by ids, optionally L2-normalized.
+
+  **Call shape:**
+
+  ```lm2
+  ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(table := input_table; ids := input_ids; token_count := input_token_count; normalize := input_normalize; output := input_output; output_count := input_output_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lmx_static_embeddings.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L27) · [lmx_static_embeddings.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L42)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.md#method-capi_1366d11eaa6d7b12).
 
 <a id="example-capi_1366d11eaa6d7b12"></a>
-### Example: `ml\embedding\lmx_static_embeddings_encode_ids`
+### Call template: `ml\embedding\lmx_static_embeddings_encode_ids`
 
 Pool IDs [0, 1] from rows [1, 0] and [0, 1] without normalization, yielding [0.5, 0.5].
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e: table
+        c.lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e: ids
+        size_t: token_count
+        int: normalize
+        @float: output
+        size_t: output_count
+        return: c.lmx_embedding_status
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: ml\embedding\static_embeddings\prepared\lmx_static_embeddings_encode_ids(request := activeRequest)
+            return: ml\embedding\lmx_static_embeddings_encode_ids(table := table; ids := ids; token_count := token_count; normalize := normalize; output := output; output_count := output_count)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
@@ -59,12 +91,17 @@ The prepared request contains these native arguments:
 
 Conditions of this example:
 
-- Admit the lmx_embedding_status enum through an explicit typed projection; the saved plan exposes NativeValue.
 - All table, ID and output storage remains live until completion; output must not overlap inputs.
 
-The example check expects: `0`.
+The check expects the native result: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx#L72) · [LMX test](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx#L103)
+The check observes the result and output data:
 
+| Observation | Expected |
+| --- | --- |
+| Read output[0] through an admitted float-buffer observer. | `0.5` |
+| Read output[1] through an admitted float-buffer observer. | `0.5` |
 
-[All operator groups](../operators.en.md)
+[LMX example](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2#L75) · [LMX test](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2#L105)
+
+Test execution status: `NOT_RUN`.

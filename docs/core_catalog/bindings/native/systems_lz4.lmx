@@ -1,0 +1,1829 @@
+C99Native_systems_lz4:
+    []char: component "systems:lz4"
+    Types:
+        lmx_systems_lz4_long_long_e9bc290f7d:
+            []char: source "long long"
+            []char: role "parameter"
+        lmx_systems_lz4_readonly_LZ4F_CDict_97cae1542b:
+            []char: source "const LZ4F_CDict *"
+            []char: role "parameter"
+        lmx_systems_lz4_readonly_LZ4F_cctx_fc696979a0:
+            []char: source "const LZ4F_cctx *"
+            []char: role "parameter"
+        lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70:
+            []char: source "const LZ4F_compressOptions_t *"
+            []char: role "parameter"
+        lmx_systems_lz4_readonly_LZ4F_dctx_f8cadd6325:
+            []char: source "const LZ4F_dctx *"
+            []char: role "parameter"
+        lmx_systems_lz4_readonly_LZ4F_decompressOptions_t_07a8bd894d:
+            []char: source "const LZ4F_decompressOptions_t *"
+            []char: role "parameter"
+        lmx_systems_lz4_readonly_LZ4F_frameInfo_t_cf9edede7c:
+            []char: source "const LZ4F_frameInfo_t *"
+            []char: role "parameter"
+        lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa:
+            []char: source "const LZ4F_preferences_t *"
+            []char: role "parameter"
+        lmx_systems_lz4_readonly_LZ4_readFile_t_54def92650:
+            []char: source "const LZ4_readFile_t *"
+            []char: role "parameter"
+        lmx_systems_lz4_readonly_LZ4_streamHC_t_ff50910668:
+            []char: source "const LZ4_streamHC_t *"
+            []char: role "parameter"
+        lmx_systems_lz4_readonly_LZ4_stream_t_1cb33a9f19:
+            []char: source "const LZ4_stream_t *"
+            []char: role "parameter"
+        lmx_systems_lz4_readonly_XXH32_canonical_t_60f849018d:
+            []char: source "const XXH32_canonical_t *"
+            []char: role "parameter"
+        lmx_systems_lz4_readonly_XXH32_state_t_2031e1bb90:
+            []char: source "const XXH32_state_t *"
+            []char: role "parameter"
+        lmx_systems_lz4_readonly_XXH64_canonical_t_70ede369da:
+            []char: source "const XXH64_canonical_t *"
+            []char: role "parameter"
+        lmx_systems_lz4_readonly_XXH64_state_t_6a8f7deb85:
+            []char: source "const XXH64_state_t *"
+            []char: role "parameter"
+        lmx_systems_lz4_readonly_char_5ec2c94ef9:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_systems_lz4_readonly_char_e9cad6c7d9:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_systems_lz4_readonly_void_53c762c6dd:
+            []char: source "const void *"
+            []char: role "parameter"
+        lmx_systems_lz4_unsigned_long_long_11da1ec8e9:
+            []char: source "unsigned long long"
+            []char: role "parameter"
+        lmx_systems_lz4_unsigned_long_long_177a572eed:
+            []char: source "unsigned long long"
+            []char: role "result"
+    Entries:
+        capi_90399fc52058e896:
+            []char: symbol "LZ4F_cctx_size"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_STATIC_API size_t LZ4F_cctx_size ( const LZ4F_cctx * cctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 905
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_LZ4F_cctx_fc696979a0"
+            Conditions:
+                []char: item0 "if defined(LZ4F_STATIC_LINKING_ONLY) && !defined(LZ4F_H_STATIC_09782039843)"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_2e464b35b2defd0e:
+            []char: symbol "LZ4F_compressBegin"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API size_t LZ4F_compressBegin ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_preferences_t * prefsPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 386
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa"
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_6e734cddaa8451e5:
+            []char: symbol "LZ4F_compressBegin_usingCDict"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API size_t LZ4F_compressBegin_usingCDict ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_CDict * cdict , const LZ4F_preferences_t * prefsPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 740
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_LZ4F_CDict_97cae1542b"
+                []char: item1 "lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa"
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_bf973f07b73f3eb5:
+            []char: symbol "LZ4F_compressBegin_usingDict"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API size_t LZ4F_compressBegin_usingDict ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * dictBuffer , size_t dictSize , const LZ4F_preferences_t * prefsPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 672
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_void_53c762c6dd"
+                []char: item1 "lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa"
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_6d7e0d1c4c02c5e9:
+            []char: symbol "LZ4F_compressBound"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API size_t LZ4F_compressBound ( size_t srcSize , const LZ4F_preferences_t * prefsPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 412
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa"
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_956619cc8a84e6e8:
+            []char: symbol "LZ4F_compressEnd"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API size_t LZ4F_compressEnd ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_compressOptions_t * cOptPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 466
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70"
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_4c9e983d4377eba2:
+            []char: symbol "LZ4F_compressFrame"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API size_t LZ4F_compressFrame ( void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_preferences_t * preferencesPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 284
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_void_53c762c6dd"
+                []char: item1 "lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa"
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_edec6f0d099544d1:
+            []char: symbol "LZ4F_compressFrameBound"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API size_t LZ4F_compressFrameBound ( size_t srcSize , const LZ4F_preferences_t * preferencesPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 294
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa"
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_315fd6294166b280:
+            []char: symbol "LZ4F_compressFrame_usingCDict"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API size_t LZ4F_compressFrame_usingCDict ( LZ4F_cctx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const LZ4F_CDict * cdict , const LZ4F_preferences_t * preferencesPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 725
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_void_53c762c6dd"
+                []char: item1 "lmx_systems_lz4_readonly_LZ4F_CDict_97cae1542b"
+                []char: item2 "lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa"
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_5b4eef8c2c74fc46:
+            []char: symbol "LZ4F_compressUpdate"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API size_t LZ4F_compressUpdate ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_compressOptions_t * cOptPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 429
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_void_53c762c6dd"
+                []char: item1 "lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70"
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_519ff7bfd8138dc3:
+            []char: symbol "LZ4F_compressionLevel_max"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API int LZ4F_compressionLevel_max ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 300
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_3f7c1ab22daa31ba:
+            []char: symbol "LZ4F_createCDict"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API LZ4F_CDict * LZ4F_createCDict ( const void * dictBuffer , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4F_CDict *"
+            size_t: line 708
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_void_53c762c6dd"
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_2189444d6c02c9db:
+            []char: symbol "LZ4F_createCDict_advanced"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_STATIC_API LZ4F_CDict * LZ4F_createCDict_advanced ( LZ4F_CustomMem customMem , const void * dictBuffer , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4F_CDict *"
+            size_t: line 900
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_void_53c762c6dd"
+            Conditions:
+                []char: item0 "if defined(LZ4F_STATIC_LINKING_ONLY) && !defined(LZ4F_H_STATIC_09782039843)"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_5f4bfc960aab214d:
+            []char: symbol "LZ4F_createCompressionContext"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API LZ4F_errorCode_t LZ4F_createCompressionContext ( LZ4F_cctx * * cctxPtr , unsigned version )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4F_errorCode_t"
+            size_t: line 354
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_cc52dedfe58be919:
+            []char: symbol "LZ4F_createCompressionContext_advanced"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_STATIC_API LZ4F_cctx * LZ4F_createCompressionContext_advanced ( LZ4F_CustomMem customMem , unsigned version )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4F_cctx *"
+            size_t: line 898
+            Conditions:
+                []char: item0 "if defined(LZ4F_STATIC_LINKING_ONLY) && !defined(LZ4F_H_STATIC_09782039843)"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_8b2d0118f6b5ca8a:
+            []char: symbol "LZ4F_createDecompressionContext"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API LZ4F_errorCode_t LZ4F_createDecompressionContext ( LZ4F_dctx * * dctxPtr , unsigned version )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4F_errorCode_t"
+            size_t: line 500
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_1576e5d628e1ea65:
+            []char: symbol "LZ4F_createDecompressionContext_advanced"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_STATIC_API LZ4F_dctx * LZ4F_createDecompressionContext_advanced ( LZ4F_CustomMem customMem , unsigned version )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4F_dctx *"
+            size_t: line 899
+            Conditions:
+                []char: item0 "if defined(LZ4F_STATIC_LINKING_ONLY) && !defined(LZ4F_H_STATIC_09782039843)"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_19025645f5c9748a:
+            []char: symbol "LZ4F_dctx_size"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_STATIC_API size_t LZ4F_dctx_size ( const LZ4F_dctx * dctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 906
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_LZ4F_dctx_f8cadd6325"
+            Conditions:
+                []char: item0 "if defined(LZ4F_STATIC_LINKING_ONLY) && !defined(LZ4F_H_STATIC_09782039843)"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_682724a25a80e59f:
+            []char: symbol "LZ4F_decompress"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API size_t LZ4F_decompress ( LZ4F_dctx * dctx , void * dstBuffer , size_t * dstSizePtr , const void * srcBuffer , size_t * srcSizePtr , const LZ4F_decompressOptions_t * dOptPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 625
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_void_53c762c6dd"
+                []char: item1 "lmx_systems_lz4_readonly_LZ4F_decompressOptions_t_07a8bd894d"
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_06a5c94488ccffbb:
+            []char: symbol "LZ4F_decompress_usingDict"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API size_t LZ4F_decompress_usingDict ( LZ4F_dctx * dctxPtr , void * dstBuffer , size_t * dstSizePtr , const void * srcBuffer , size_t * srcSizePtr , const void * dict , size_t dictSize , const LZ4F_decompressOptions_t * decompressOptionsPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 682
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_void_53c762c6dd"
+                []char: item1 "lmx_systems_lz4_readonly_LZ4F_decompressOptions_t_07a8bd894d"
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_ec3c95732054f619:
+            []char: symbol "LZ4F_flush"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API size_t LZ4F_flush ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_compressOptions_t * cOptPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 448
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70"
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_87a1ab23603124d8:
+            []char: symbol "LZ4F_freeCDict"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API void LZ4F_freeCDict ( LZ4F_CDict * CDict )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 709
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_f5c52f591f5cb304:
+            []char: symbol "LZ4F_freeCompressionContext"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeCompressionContext ( LZ4F_cctx * cctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4F_errorCode_t"
+            size_t: line 355
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_350600653c9f475d:
+            []char: symbol "LZ4F_freeDecompressionContext"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeDecompressionContext ( LZ4F_dctx * dctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4F_errorCode_t"
+            size_t: line 501
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_b5fdfcd9b267dfe1:
+            []char: symbol "LZ4F_getBlockSize"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_STATIC_API size_t LZ4F_getBlockSize ( LZ4F_blockSizeID_t blockSizeID )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 826
+            Conditions:
+                []char: item0 "if defined(LZ4F_STATIC_LINKING_ONLY) && !defined(LZ4F_H_STATIC_09782039843)"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_9d8371761afd7873:
+            []char: symbol "LZ4F_getErrorCode"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_STATIC_API LZ4F_errorCodes LZ4F_getErrorCode ( size_t functionResult )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4F_errorCodes"
+            size_t: line 815
+            Conditions:
+                []char: item0 "if defined(LZ4F_STATIC_LINKING_ONLY) && !defined(LZ4F_H_STATIC_09782039843)"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_d0700752777414d1:
+            []char: symbol "LZ4F_getErrorName"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API const char * LZ4F_getErrorName ( LZ4F_errorCode_t code )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 120
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_e9cad6c7d9"
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_81734c5f1e7c9f60:
+            []char: symbol "LZ4F_getFrameInfo"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API size_t LZ4F_getFrameInfo ( LZ4F_dctx * dctx , LZ4F_frameInfo_t * frameInfoPtr , const void * srcBuffer , size_t * srcSizePtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 567
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_void_53c762c6dd"
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_4feb96acae0c09df:
+            []char: symbol "LZ4F_getMaxNbWorkers"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_STATIC_API unsigned LZ4F_getMaxNbWorkers ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned"
+            size_t: line 833
+            Conditions:
+                []char: item0 "if defined(LZ4F_STATIC_LINKING_ONLY) && !defined(LZ4F_H_STATIC_09782039843)"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_6c992c810a9d4bf8:
+            []char: symbol "LZ4F_getVersion"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API unsigned LZ4F_getVersion ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned"
+            size_t: line 337
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_f89a1e927bcd6da3:
+            []char: symbol "LZ4F_headerSize"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API size_t LZ4F_headerSize ( const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 521
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_void_53c762c6dd"
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_961ebc4ec0dc51a1:
+            []char: symbol "LZ4F_isError"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API unsigned LZ4F_isError ( LZ4F_errorCode_t code )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned"
+            size_t: line 119
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_be6f4b92f91ba64e:
+            []char: symbol "LZ4F_read"
+            []char: header "lz4file.h"
+            []char: signature "LZ4FLIB_STATIC_API size_t LZ4F_read ( LZ4_readFile_t * lz4fRead , void * buf , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4file.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 83
+            Conditions:
+                []char: item0 "ifndef LZ4FILE_H"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_67cb41926cdfbb18:
+            []char: symbol "LZ4F_readClose"
+            []char: header "lz4file.h"
+            []char: signature "LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readClose ( LZ4_readFile_t * lz4fRead )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4file.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4F_errorCode_t"
+            size_t: line 108
+            Conditions:
+                []char: item0 "ifndef LZ4FILE_H"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_32e69b164d929bb7:
+            []char: symbol "LZ4F_readOpen"
+            []char: header "lz4file.h"
+            []char: signature "LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen ( LZ4_readFile_t * * lz4fRead , FILE * fp )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4file.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4F_errorCode_t"
+            size_t: line 66
+            Conditions:
+                []char: item0 "ifndef LZ4FILE_H"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_027bf0813a7a4eb3:
+            []char: symbol "LZ4F_readOpen_advanced"
+            []char: header "lz4file.h"
+            []char: signature "LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen_advanced ( LZ4_readFile_t * * lz4fRead , FILE * fp , LZ4F_CustomMem customMem )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4file.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4F_errorCode_t"
+            size_t: line 72
+            Conditions:
+                []char: item0 "ifndef LZ4FILE_H"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_832e0ca9a0a112cb:
+            []char: symbol "LZ4F_resetDecompressionContext"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_API void LZ4F_resetDecompressionContext ( LZ4F_dctx * dctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 636
+            Conditions:
+                []char: item0 "ifndef LZ4F_H_09782039843"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_50eaa9b6efe028c6:
+            []char: symbol "LZ4F_resumeFrame"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4FLIB_STATIC_API size_t LZ4F_resumeFrame ( LZ4F_dctx * dctx , const LZ4F_frameInfo_t * frameInfo , unsigned long long decodedPos , const void * dict , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 870
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_LZ4F_frameInfo_t_cf9edede7c"
+                []char: item1 "lmx_systems_lz4_unsigned_long_long_11da1ec8e9"
+                []char: item2 "lmx_systems_lz4_readonly_void_53c762c6dd"
+            Conditions:
+                []char: item0 "if defined(LZ4F_STATIC_LINKING_ONLY) && !defined(LZ4F_H_STATIC_09782039843)"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_66bf90bcd786c72d:
+            []char: symbol "LZ4F_seek"
+            []char: header "lz4file.h"
+            []char: signature "LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_seek ( LZ4_readFile_t * lz4fRead , long long offset , int origin )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4file.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4F_errorCode_t"
+            size_t: line 97
+            Aliases:
+                []char: item0 "lmx_systems_lz4_long_long_e9bc290f7d"
+            Conditions:
+                []char: item0 "ifndef LZ4FILE_H"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_c34335bc4eeab175:
+            []char: symbol "LZ4F_tell"
+            []char: header "lz4file.h"
+            []char: signature "LZ4FLIB_STATIC_API unsigned long long LZ4F_tell ( const LZ4_readFile_t * lz4fRead )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4file.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned long long"
+            size_t: line 102
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_LZ4_readFile_t_54def92650"
+                []char: item1 "lmx_systems_lz4_unsigned_long_long_177a572eed"
+            Conditions:
+                []char: item0 "ifndef LZ4FILE_H"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_cdd2c47964ea3cd7:
+            []char: symbol "LZ4F_uncompressedUpdate"
+            []char: header "lz4frame.h"
+            []char: signature "LZ4F_DEPRECATED ( \"use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompressed instead\" ) LZ4FLIB_STATIC_API size_t LZ4F_uncompressedUpdate ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_compressOptions_t * cOptPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4frame.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4F_DEPRECATED ( \"use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompressed instead\" ) size_t"
+            size_t: line 841
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_void_53c762c6dd"
+                []char: item1 "lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70"
+            Conditions:
+                []char: item0 "if defined(LZ4F_STATIC_LINKING_ONLY) && !defined(LZ4F_H_STATIC_09782039843)"
+            Targets:
+                []char: item0 "LMX::lz4"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_f695ee67bdc6b0ed:
+            []char: symbol "LZ4F_write"
+            []char: header "lz4file.h"
+            []char: signature "LZ4FLIB_STATIC_API size_t LZ4F_write ( LZ4_writeFile_t * lz4fWrite , const void * buf , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4file.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 142
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_void_53c762c6dd"
+            Conditions:
+                []char: item0 "ifndef LZ4FILE_H"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_ca77e4e57f45a637:
+            []char: symbol "LZ4F_writeClose"
+            []char: header "lz4file.h"
+            []char: signature "LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeClose ( LZ4_writeFile_t * lz4fWrite )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4file.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4F_errorCode_t"
+            size_t: line 151
+            Conditions:
+                []char: item0 "ifndef LZ4FILE_H"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_9f7c9d1543b4b367:
+            []char: symbol "LZ4F_writeOpen"
+            []char: header "lz4file.h"
+            []char: signature "LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen ( LZ4_writeFile_t * * lz4fWrite , FILE * fp , const LZ4F_preferences_t * prefsPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4file.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4F_errorCode_t"
+            size_t: line 127
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa"
+            Conditions:
+                []char: item0 "ifndef LZ4FILE_H"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_01133ac1c3853fb0:
+            []char: symbol "LZ4F_writeOpen_advanced"
+            []char: header "lz4file.h"
+            []char: signature "LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen_advanced ( LZ4_writeFile_t * * lz4fWrite , FILE * fp , const LZ4F_preferences_t * prefsPtr , LZ4F_CustomMem customMem )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4file.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4F_errorCode_t"
+            size_t: line 133
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa"
+            Conditions:
+                []char: item0 "ifndef LZ4FILE_H"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_827d28a166c98c79:
+            []char: symbol "LZ4_attach_HC_dictionary"
+            []char: header "lz4hc.h"
+            []char: signature "LZ4LIB_API void LZ4_attach_HC_dictionary ( LZ4_streamHC_t * working_stream , const LZ4_streamHC_t * dictionary_stream )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 216
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_LZ4_streamHC_t_ff50910668"
+            Conditions:
+                []char: item0 "ifndef LZ4_HC_H_19834876238432"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_dffbd32229c9d603:
+            []char: symbol "LZ4_attach_dictionary"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API void LZ4_attach_dictionary ( LZ4_stream_t * workingStream , const LZ4_stream_t * dictionaryStream )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 424
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_LZ4_stream_t_1cb33a9f19"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_0ee85d15bc2c0093:
+            []char: symbol "LZ4_compressBound"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_compressBound ( int inputSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 233
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_5cf766a8517df0ea:
+            []char: symbol "LZ4_compress_HC"
+            []char: header "lz4hc.h"
+            []char: signature "LZ4LIB_API int LZ4_compress_HC ( const char * src , char * dst , int srcSize , int dstCapacity , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 69
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_HC_H_19834876238432"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_a4504e2aa87b25fe:
+            []char: symbol "LZ4_compress_HC_continue"
+            []char: header "lz4hc.h"
+            []char: signature "LZ4LIB_API int LZ4_compress_HC_continue ( LZ4_streamHC_t * streamHCPtr , const char * src , char * dst , int srcSize , int maxDstSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 163
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_HC_H_19834876238432"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_2ecfc1ead01a8e0b:
+            []char: symbol "LZ4_compress_HC_continue_destSize"
+            []char: header "lz4hc.h"
+            []char: signature "LZ4LIB_API int LZ4_compress_HC_continue_destSize ( LZ4_streamHC_t * LZ4_streamHCPtr , const char * src , char * dst , int * srcSizePtr , int targetDstSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 177
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_HC_H_19834876238432"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_1da1619925921289:
+            []char: symbol "LZ4_compress_HC_destSize"
+            []char: header "lz4hc.h"
+            []char: signature "LZ4LIB_API int LZ4_compress_HC_destSize ( void * stateHC , const char * src , char * dst , int * srcSizePtr , int targetDstSize , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 94
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_HC_H_19834876238432"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_c15dbbceb7724a9e:
+            []char: symbol "LZ4_compress_HC_extStateHC"
+            []char: header "lz4hc.h"
+            []char: signature "LZ4LIB_API int LZ4_compress_HC_extStateHC ( void * stateHC , const char * src , char * dst , int srcSize , int maxDstSize , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 83
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_HC_H_19834876238432"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_45470915828328f6:
+            []char: symbol "LZ4_compress_HC_extStateHC_fastReset"
+            []char: header "lz4hc.h"
+            []char: signature "LZ4LIB_STATIC_API int LZ4_compress_HC_extStateHC_fastReset ( void * state , const char * src , char * dst , int srcSize , int dstCapacity , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 391
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifdef LZ4_HC_STATIC_LINKING_ONLY   /* protection macro */"
+                []char: item1 "ifndef LZ4_HC_SLO_098092834"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_0ca034a42c30754a:
+            []char: symbol "LZ4_compress_default"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_compress_default ( const char * src , char * dst , int srcSize , int dstCapacity )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 195
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_d81facf8a6b1433c:
+            []char: symbol "LZ4_compress_destSize"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_compress_destSize ( const char * src , char * dst , int * srcSizePtr , int targetDstSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 281
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_8515a2519fe9eb72:
+            []char: symbol "LZ4_compress_destSize_extState"
+            []char: header "lz4.h"
+            []char: signature "int LZ4_compress_destSize_extState ( void * state , const char * src , char * dst , int * srcSizePtr , int targetDstSize , int acceleration )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 634
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifdef LZ4_STATIC_LINKING_ONLY"
+                []char: item1 "ifndef LZ4_STATIC_3504398509"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_b1e0a8d65957c079:
+            []char: symbol "LZ4_compress_fast"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_compress_fast ( const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 243
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_cc10d850e9ac99a4:
+            []char: symbol "LZ4_compress_fast_continue"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_compress_fast_continue ( LZ4_stream_t * streamPtr , const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 450
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_88d9eb840c3b84e6:
+            []char: symbol "LZ4_compress_fast_extState"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_compress_fast_extState ( void * state , const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 253
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_96bf5921acdc9697:
+            []char: symbol "LZ4_compress_fast_extState_fastReset"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_STATIC_API int LZ4_compress_fast_extState_fastReset ( void * state , const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 628
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifdef LZ4_STATIC_LINKING_ONLY"
+                []char: item1 "ifndef LZ4_STATIC_3504398509"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_3ba7b90f4e0e1228:
+            []char: symbol "LZ4_createStream"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API LZ4_stream_t * LZ4_createStream ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4_stream_t *"
+            size_t: line 340
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+                []char: item1 "if !defined(RC_INVOKED) /* https://docs.microsoft.com/en-us/windows/win32/menurc/predefined-macros */"
+                []char: item2 "if !defined(LZ4_STATIC_LINKING_ONLY_DISABLE_MEMORY_ALLOCATION)"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_439c57dd8c21b6ec:
+            []char: symbol "LZ4_createStreamDecode"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API LZ4_streamDecode_t * LZ4_createStreamDecode ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4_streamDecode_t *"
+            size_t: line 474
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+                []char: item1 "if !defined(RC_INVOKED) /* https://docs.microsoft.com/en-us/windows/win32/menurc/predefined-macros */"
+                []char: item2 "if !defined(LZ4_STATIC_LINKING_ONLY_DISABLE_MEMORY_ALLOCATION)"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_67b9f928e1b7b43e:
+            []char: symbol "LZ4_createStreamHC"
+            []char: header "lz4hc.h"
+            []char: signature "LZ4LIB_API LZ4_streamHC_t * LZ4_createStreamHC ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4_streamHC_t *"
+            size_t: line 112
+            Conditions:
+                []char: item0 "ifndef LZ4_HC_H_19834876238432"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_f34b805dd3ae6eeb:
+            []char: symbol "LZ4_decoderRingBufferSize"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_decoderRingBufferSize ( int maxBlockSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 499
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_20884cc781464c6c:
+            []char: symbol "LZ4_decompress_fast"
+            []char: header "lz4.h"
+            []char: signature "LZ4_DEPRECATED ( \"This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial() instead\" ) LZ4LIB_API int LZ4_decompress_fast ( const char * src , char * dst , int originalSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4_DEPRECATED ( \"This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial() instead\" ) int"
+            size_t: line 852
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_98237428734687"
+            Targets:
+                []char: item0 "LMX::lz4"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_03c649b8bd70e8f7:
+            []char: symbol "LZ4_decompress_fast_continue"
+            []char: header "lz4.h"
+            []char: signature "LZ4_DEPRECATED ( \"This function is deprecated and unsafe. Consider migrating towards LZ4_decompress_safe_continue() instead. \" \"Note that the contract will change (requires block's compressed size, instead of decompressed size)\" ) LZ4LIB_API int LZ4_decompress_fast_continue ( LZ4_streamDecode_t * LZ4_streamDecode , const char * src , char * dst , int originalSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4_DEPRECATED ( \"This function is deprecated and unsafe. Consider migrating towards LZ4_decompress_safe_continue() instead. \" \"Note that the contract will change (requires block's compressed size, instead of decompressed size)\" ) int"
+            size_t: line 855
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_98237428734687"
+            Targets:
+                []char: item0 "LMX::lz4"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_413c69d70ce27de1:
+            []char: symbol "LZ4_decompress_fast_usingDict"
+            []char: header "lz4.h"
+            []char: signature "LZ4_DEPRECATED ( \"This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial_usingDict() instead\" ) LZ4LIB_API int LZ4_decompress_fast_usingDict ( const char * src , char * dst , int originalSize , const char * dictStart , int dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4_DEPRECATED ( \"This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial_usingDict() instead\" ) int"
+            size_t: line 857
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_98237428734687"
+            Targets:
+                []char: item0 "LMX::lz4"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_2624c67b655554ba:
+            []char: symbol "LZ4_decompress_safe"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_decompress_safe ( const char * src , char * dst , int compressedSize , int dstCapacity )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 215
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_b7771acf889e315b:
+            []char: symbol "LZ4_decompress_safe_continue"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_decompress_safe_continue ( LZ4_streamDecode_t * LZ4_streamDecode , const char * src , char * dst , int srcSize , int dstCapacity )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 541
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_7805f144f9e885f8:
+            []char: symbol "LZ4_decompress_safe_partial"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_decompress_safe_partial ( const char * src , char * dst , int srcSize , int targetOutputSize , int dstCapacity )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 317
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_fdb66a6865f2b666:
+            []char: symbol "LZ4_decompress_safe_partial_usingDict"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_decompress_safe_partial_usingDict ( const char * src , char * dst , int compressedSize , int targetOutputSize , int maxOutputSize , const char * dictStart , int dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 566
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_be7ef5ae67e767e7:
+            []char: symbol "LZ4_decompress_safe_usingDict"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_decompress_safe_usingDict ( const char * src , char * dst , int srcSize , int dstCapacity , const char * dictStart , int dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 555
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_191e3f77f1311bfb:
+            []char: symbol "LZ4_favorDecompressionSpeed"
+            []char: header "lz4hc.h"
+            []char: signature "LZ4LIB_STATIC_API void LZ4_favorDecompressionSpeed ( LZ4_streamHC_t * LZ4_streamHCPtr , int favor )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 347
+            Conditions:
+                []char: item0 "ifdef LZ4_HC_STATIC_LINKING_ONLY   /* protection macro */"
+                []char: item1 "ifndef LZ4_HC_SLO_098092834"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_44ea28d740122cb9:
+            []char: symbol "LZ4_freeStream"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_freeStream ( LZ4_stream_t * streamPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 341
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+                []char: item1 "if !defined(RC_INVOKED) /* https://docs.microsoft.com/en-us/windows/win32/menurc/predefined-macros */"
+                []char: item2 "if !defined(LZ4_STATIC_LINKING_ONLY_DISABLE_MEMORY_ALLOCATION)"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_6d91a69eb6b9cacf:
+            []char: symbol "LZ4_freeStreamDecode"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_freeStreamDecode ( LZ4_streamDecode_t * LZ4_stream )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 475
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+                []char: item1 "if !defined(RC_INVOKED) /* https://docs.microsoft.com/en-us/windows/win32/menurc/predefined-macros */"
+                []char: item2 "if !defined(LZ4_STATIC_LINKING_ONLY_DISABLE_MEMORY_ALLOCATION)"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_f4a4e9f9feb23246:
+            []char: symbol "LZ4_freeStreamHC"
+            []char: header "lz4hc.h"
+            []char: signature "LZ4LIB_API int LZ4_freeStreamHC ( LZ4_streamHC_t * streamHCPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 113
+            Conditions:
+                []char: item0 "ifndef LZ4_HC_H_19834876238432"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_4d134e20d5a29623:
+            []char: symbol "LZ4_initStream"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API LZ4_stream_t * LZ4_initStream ( void * stateBuffer , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4_stream_t *"
+            size_t: line 766
+            Conditions:
+                []char: item0 "ifndef LZ4_H_98237428734687"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_2ca520f16aa82984:
+            []char: symbol "LZ4_initStreamHC"
+            []char: header "lz4hc.h"
+            []char: signature "LZ4LIB_API LZ4_streamHC_t * LZ4_initStreamHC ( void * buffer , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4_streamHC_t *"
+            size_t: line 285
+            Conditions:
+                []char: item0 "ifndef LZ4_HC_H_19834876238432"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_b474b88fc128f4f6:
+            []char: symbol "LZ4_loadDict"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_loadDict ( LZ4_stream_t * streamPtr , const char * dictionary , int dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 380
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_b136e0761dcffdad:
+            []char: symbol "LZ4_loadDictHC"
+            []char: header "lz4hc.h"
+            []char: signature "LZ4LIB_API int LZ4_loadDictHC ( LZ4_streamHC_t * streamHCPtr , const char * dictionary , int dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 161
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_HC_H_19834876238432"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_21664c960e7bcfe3:
+            []char: symbol "LZ4_loadDictSlow"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_loadDictSlow ( LZ4_stream_t * streamPtr , const char * dictionary , int dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 389
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_4a91aca907d594e4:
+            []char: symbol "LZ4_resetStream"
+            []char: header "lz4.h"
+            []char: signature "LZ4_DEPRECATED ( \"use LZ4_initStream(s, sizeof(*s)) instead\" ) LZ4LIB_API void LZ4_resetStream ( LZ4_stream_t * streamPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4_DEPRECATED ( \"use LZ4_initStream(s, sizeof(*s)) instead\" ) void"
+            size_t: line 863
+            Conditions:
+                []char: item0 "ifndef LZ4_H_98237428734687"
+            Targets:
+                []char: item0 "LMX::lz4"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_61605422b5ff3e24:
+            []char: symbol "LZ4_resetStreamHC"
+            []char: header "lz4hc.h"
+            []char: signature "LZ4_DEPRECATED ( \"use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fast(s, level) instead\" ) LZ4LIB_API void LZ4_resetStreamHC ( LZ4_streamHC_t * streamHCPtr , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "LZ4_DEPRECATED ( \"use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fast(s, level) instead\" ) void"
+            size_t: line 304
+            Conditions:
+                []char: item0 "ifndef LZ4_HC_H_19834876238432"
+            Targets:
+                []char: item0 "LMX::lz4"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_d6d68f9b9b0081ca:
+            []char: symbol "LZ4_resetStreamHC_fast"
+            []char: header "lz4hc.h"
+            []char: signature "LZ4LIB_API void LZ4_resetStreamHC_fast ( LZ4_streamHC_t * streamHCPtr , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 160
+            Conditions:
+                []char: item0 "ifndef LZ4_HC_H_19834876238432"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_c044169c122a1ba6:
+            []char: symbol "LZ4_resetStream_fast"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API void LZ4_resetStream_fast ( LZ4_stream_t * streamPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 367
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_245644ee0e8808fc:
+            []char: symbol "LZ4_saveDict"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_saveDict ( LZ4_stream_t * streamPtr , char * safeBuffer , int maxDictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 459
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_6a54d0b127fd9d33:
+            []char: symbol "LZ4_saveDictHC"
+            []char: header "lz4hc.h"
+            []char: signature "LZ4LIB_API int LZ4_saveDictHC ( LZ4_streamHC_t * streamHCPtr , char * safeBuffer , int maxDictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 188
+            Conditions:
+                []char: item0 "ifndef LZ4_HC_H_19834876238432"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_b22312df03c82294:
+            []char: symbol "LZ4_setCompressionLevel"
+            []char: header "lz4hc.h"
+            []char: signature "LZ4LIB_STATIC_API void LZ4_setCompressionLevel ( LZ4_streamHC_t * LZ4_streamHCPtr , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 338
+            Conditions:
+                []char: item0 "ifdef LZ4_HC_STATIC_LINKING_ONLY   /* protection macro */"
+                []char: item1 "ifndef LZ4_HC_SLO_098092834"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_33fee554de88eff4:
+            []char: symbol "LZ4_setStreamDecode"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_setStreamDecode ( LZ4_streamDecode_t * LZ4_streamDecode , const char * dictionary , int dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 486
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_5ec2c94ef9"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_a3e61d7d0c1b5b30:
+            []char: symbol "LZ4_sizeofState"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_sizeofState ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 252
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_1622b4c3fd922208:
+            []char: symbol "LZ4_sizeofStateHC"
+            []char: header "lz4hc.h"
+            []char: signature "LZ4LIB_API int LZ4_sizeofStateHC ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 82
+            Conditions:
+                []char: item0 "ifndef LZ4_HC_H_19834876238432"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_f872f19f87a72ee1:
+            []char: symbol "LZ4_versionNumber"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API int LZ4_versionNumber ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 146
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_0e8e0a9aaf11a490:
+            []char: symbol "LZ4_versionString"
+            []char: header "lz4.h"
+            []char: signature "LZ4LIB_API const char * LZ4_versionString ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 147
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_char_e9cad6c7d9"
+            Conditions:
+                []char: item0 "ifndef LZ4_H_2983827168210"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_333a3dcb43470d1b:
+            []char: symbol "XXH32"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API XXH32_hash_t XXH32 ( const void * input , size_t length , unsigned int seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH32_hash_t"
+            size_t: line 169
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_void_53c762c6dd"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_74b63ddd20e0abce:
+            []char: symbol "XXH32_canonicalFromHash"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_hash_t hash )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 205
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_839cae9e58b5db87:
+            []char: symbol "XXH32_copyState"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_state_t * src_state )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 175
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_XXH32_state_t_2031e1bb90"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_2bc8cd91c141b3fd:
+            []char: symbol "XXH32_createState"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API XXH32_state_t * XXH32_createState ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH32_state_t *"
+            size_t: line 173
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_020d9f7dd118c06e:
+            []char: symbol "XXH32_digest"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API XXH32_hash_t XXH32_digest ( const XXH32_state_t * statePtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH32_hash_t"
+            size_t: line 179
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_XXH32_state_t_2031e1bb90"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_83575a233cf6f418:
+            []char: symbol "XXH32_freeState"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 174
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_e2a6119f38bb68b7:
+            []char: symbol "XXH32_hashFromCanonical"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API XXH32_hash_t XXH32_hashFromCanonical ( const XXH32_canonical_t * src )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH32_hash_t"
+            size_t: line 206
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_XXH32_canonical_t_60f849018d"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_a0f7e7b9b288a477:
+            []char: symbol "XXH32_reset"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH32_reset ( XXH32_state_t * statePtr , unsigned int seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 177
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_4ad88edf4fda95e9:
+            []char: symbol "XXH32_update"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH32_update ( XXH32_state_t * statePtr , const void * input , size_t length )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 178
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_void_53c762c6dd"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_13faa360c257c582:
+            []char: symbol "XXH64"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API XXH64_hash_t XXH64 ( const void * input , size_t length , unsigned long long seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH64_hash_t"
+            size_t: line 226
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_void_53c762c6dd"
+                []char: item1 "lmx_systems_lz4_unsigned_long_long_11da1ec8e9"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_4850cb63b001141c:
+            []char: symbol "XXH64_canonicalFromHash"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH64_canonical_t * dst , XXH64_hash_t hash )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 240
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_eb9459af6144c1f8:
+            []char: symbol "XXH64_copyState"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API void XXH64_copyState ( XXH64_state_t * dst_state , const XXH64_state_t * src_state )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 232
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_XXH64_state_t_6a8f7deb85"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_a45be822702e4ae1:
+            []char: symbol "XXH64_createState"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API XXH64_state_t * XXH64_createState ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH64_state_t *"
+            size_t: line 230
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_c568af6e247c2597:
+            []char: symbol "XXH64_digest"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API XXH64_hash_t XXH64_digest ( const XXH64_state_t * statePtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH64_hash_t"
+            size_t: line 236
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_XXH64_state_t_6a8f7deb85"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_e62966bfeb11cfe7:
+            []char: symbol "XXH64_freeState"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 231
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_6dc86d289022441e:
+            []char: symbol "XXH64_hashFromCanonical"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API XXH64_hash_t XXH64_hashFromCanonical ( const XXH64_canonical_t * src )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH64_hash_t"
+            size_t: line 241
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_XXH64_canonical_t_70ede369da"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_882563d7a1ae60e3:
+            []char: symbol "XXH64_reset"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH64_reset ( XXH64_state_t * statePtr , unsigned long long seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 234
+            Aliases:
+                []char: item0 "lmx_systems_lz4_unsigned_long_long_11da1ec8e9"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_2d6bc3e529cc381f:
+            []char: symbol "XXH64_update"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH64_update ( XXH64_state_t * statePtr , const void * input , size_t length )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 235
+            Aliases:
+                []char: item0 "lmx_systems_lz4_readonly_void_53c762c6dd"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::lz4"
+        capi_06f3187ba047c0ca:
+            []char: symbol "XXH_versionNumber"
+            []char: header "xxhash.h"
+            []char: signature "XXH_PUBLIC_API unsigned XXH_versionNumber ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/lz4/lib/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned"
+            size_t: line 156
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+            Targets:
+                []char: item0 "LMX::lz4"

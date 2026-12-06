@@ -1,0 +1,55 @@
+C99Native_sqlite_vec_sqlite_vec:
+    []char: component "sqlite_vec:sqlite_vec"
+    Types:
+        lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2:
+            []char: source "const sqlite3_api_routines *"
+            []char: role "parameter"
+    Entries:
+        capi_ed587c8c4b279f1f:
+            []char: symbol "sqlite3_vec_init"
+            []char: header "sqlite-vec.h"
+            []char: signature "SQLITE_VEC_API int sqlite3_vec_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )"
+            []char: source "third_party/lmx_c99_compact/vendor/sqlite_vec_amalgamation/sqlite-vec.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 34
+            Aliases:
+                []char: item0 "lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2"
+            Conditions:
+                []char: item0 "ifndef SQLITE_VEC_H"
+            Targets:
+                []char: item0 "LMX::sqlite_vec"
+        capi_5cbd69000ecd14bb:
+            []char: symbol "sqlite3_vec_numpy_init"
+            []char: header "sqlite-vec.h"
+            []char: signature "SQLITE_VEC_API int sqlite3_vec_numpy_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )"
+            []char: source "third_party/lmx_c99_compact/vendor/sqlite_vec_amalgamation/sqlite-vec.c"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            []char: prototype "SQLITE_VEC_API int sqlite3_vec_numpy_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )"
+            size_t: line 10149
+            Aliases:
+                []char: item0 "lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2"
+            Conditions:
+                []char: item0 "ifndef SQLITE_VEC_OMIT_FS"
+            Targets:
+                []char: item0 "LMX::sqlite_vec"
+        capi_76a7ef813c7b5a8c:
+            []char: symbol "sqlite3_vec_static_blobs_init"
+            []char: header "sqlite-vec.h"
+            []char: signature "SQLITE_VEC_API int sqlite3_vec_static_blobs_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )"
+            []char: source "third_party/lmx_c99_compact/vendor/sqlite_vec_amalgamation/sqlite-vec.c"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            []char: prototype "SQLITE_VEC_API int sqlite3_vec_static_blobs_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )"
+            size_t: line 10167
+            Aliases:
+                []char: item0 "lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2"
+            Targets:
+                []char: item0 "LMX::sqlite_vec"

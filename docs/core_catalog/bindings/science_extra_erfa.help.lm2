@@ -1,0 +1,80 @@
+C99Help_science_extra_erfa:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "science_extra:erfa"
+    []char: revision "2026-12-06"
+    []char: adapterFile "astro.lm2"
+    []char: nativeFile "native/science_extra_erfa.lmx"
+    []char: methodGuide "help/science_extra_erfa.md#method-capi_d75e5c4f7bf302fb"
+    Brief:
+        []char: title "ERFA: normalize a radian angle"
+        []char: summary "Astronomical reference algorithms, including normalization of angles into standard ranges."
+        []char: operation "Normalize -0.1 radians into the interval from zero inclusive to 2*pi exclusive."
+        []char: nativeSymbol "eraAnp"
+        []char: cDeclaration "double eraAnp ( double a )"
+        []char: nativeResult "double"
+        []char: resultModel "double"
+        []char: adapterResult "double"
+        []char: version "2.0.1"
+        []char: license "BSD-3-Clause (ERFA/SOFA-derived notice retained)"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "ERFA — нормализация угла"
+            []char: summary "Астрономические эталонные алгоритмы, включая приведение углов к стандартным диапазонам."
+            []char: operation "Приведение -0.1 радиана к диапазону [0, 2*pi)."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        []char: entry "capi_d75e5c4f7bf302fb"
+        []char: adapter "astro\\eraAnp"
+        []char: call "astro\\eraAnp"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            double: a -0.1
+            return: double
+            run:
+                return: astro\eraAnp(a := a)
+    ---
+    Tests:
+        []char: file "science_extra_erfa.help.lm2"
+        []char: entry "C99Help_science_extra_erfa\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_science_extra_erfa\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Normalize -0.1 radians into the interval from zero inclusive to 2*pi exclusive."
+        behavior:
+            return: int
+            check:
+                double: input00_00 -0.1
+                double: actual00 C99Help_science_extra_erfa\Examples\usage\run(a := input00_00)
+                if: actual00 < (6.183185307179587) - (0.00000000000001)
+                    return: 0
+                if: (actual00 <= (6.183185307179587) + (0.00000000000001)) = 0
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+            int: line 446
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for eraAnp."
+            []char: sha256 "9549553b95ca2fbbcdcabcc69d82fb3cdd376c28b03c2793200138ff55727088"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/erfa/src/anp.c"
+            int: line 4
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Takes fmod(a,2*pi), then adds 2*pi only for a negative remainder."
+            []char: sha256 "41f132914547ce4137edf024bc809fd7dfed3e0f5ff5b38f22313c884e8978e3"
+        upstream000:
+            []char: url "https://github.com/liberfa/erfa"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://codeload.github.com/liberfa/erfa/tar.gz/refs/tags/v2.0.1"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

@@ -1,4 +1,4 @@
-# LMX library help format, version 1
+# LMX library help format, version 2
 
 The form uses ordinary LMX structures, arrays, `::` signatures and DATA/CODE
 methods. Reading the help as a graph preserves its example and test bodies as
@@ -8,13 +8,17 @@ data.
 
 The root key is `C99Help_<slug>`, where `<slug>` is the exact component ID with
 characters outside `A–Z`, `a–z`, `0–9` and `_` replaced by `_`. The filename is
-`bindings/<slug>.help.lmx`. Adapters share package trees in
+`bindings/<slug>.help.lm2`. Adapters share package trees in
 `bindings/<package>.lm2`; `adapterFile` selects the file containing this topic's
 operation. A component can provide operations in several package files.
 
-Ready root fields include `int: formatVersion 1` and string fields `language`,
-`component`, `revision`, `adapterFile`, `catalogFile`, `plansFile` and
-`signaturesFile`. `language` identifies the language of the original `Brief`
+The `.lm2` source supplies the L2 role for exact native `c.*` type names in
+example DATA, signatures and CODE locals. The graph needs no additional `L2:`
+wrapper. The navigation index and any source-only companion remain ordinary
+`.lmx` data files.
+
+Ready root fields include `int: formatVersion 2` and string fields `language`,
+`component`, `revision`, `adapterFile`, `nativeFile` and `methodGuide`. `language` identifies the language of the original `Brief`
 and the other prose sections. All file links are relative to the topic file. Versions and
 licenses come from the retained source manifest, rather than being inferred
 from current upstream releases.
@@ -27,9 +31,9 @@ Its titles use the original `Brief` language.
 ## Brief and fixture
 
 `Brief` stores the library summary and the selected operation. `nativeResult`
-and `resultModel` preserve the catalog description; `adapterResult` is the
-actual exposed result type. A direct facade's real DATA header takes precedence
-when its declaration is more precise than generic scanner metadata.
+records the source C type; `resultModel` and `adapterResult` record the exact
+native type used by the generated adapter DATA. Its header, parameters and
+result must agree with the native binding index.
 
 ### Brief translations
 
@@ -65,7 +69,7 @@ The data supports future language selection: compare tags without regard to
 case, try the requested tag, then successively less specific tags (`pt-BR` →
 `pt`), and finally use the original `Brief`. The source reader displays every
 block as written. Existing paths through `Brief` remain valid; the additional
-container is compatible with `formatVersion 1`.
+container remains compatible with the original translation representation.
 
 In `help/library_topics.json`, `brief_languages` lists all languages, including
 the original `language`. Each topic has `brief_translations` entries for every
@@ -80,16 +84,17 @@ and validation use the declared languages without language-specific branches.
 `Requirements` records native-profile restrictions and initialization/lifetime
 conditions. `Fixture.entry` retains the exact `capi_...` catalog ID as metadata.
 `Fixture.adapter` identifies the public callable alias, and `Fixture.call`
-records the route used by the example. Direct examples call that public alias;
-prepared examples call `package\library\prepared\method` with a `CallRequest`.
+records the public route used by the example. The example forwards its native
+inputs explicitly because its own DATA and the adapter DATA are separate.
+Lexical sharing within a common DATA does not establish caller-scope capture.
 `Fixture.argumentNN` records a native argument name and its meaning. An optional
 `valueNotation` string is explanatory fixture notation; it is not executed.
 Actual literal direct-call arguments occur in the LMX method bodies.
 
-A prepared fixture is deliberately explicit. Supplying a correctly typed
-reference alone does not establish native ownership, initialization, ABI,
-extent or operation-specific admission. None of the help metadata changes the
-existing bridge contract.
+A fixture establishes native ownership, initialization, extent and the
+selected header/build profile. It retains input storage and resources through
+the call and performs the documented cleanup. The method reference supplies
+source-derived per-operation details after its Arguments block.
 
 ## Example and behavioral check
 
@@ -139,8 +144,7 @@ validation or execution.
 
 A check must call the selected adapter through the example, then compare a
 concrete operation-specific result. Merely finding a signature, reading help
-metadata, checking a checksum or observing `CallResult.ok` is not a behavioral
-test. A void operation needs observable output assertions. A status-return
+metadata or checking source-file checksums is not a behavioral test. A void operation needs observable output assertions. A status-return
 operation that primarily produces output should check that output as well.
 
 Supported assertions in the generator are exact scalar equality, a finite
@@ -155,10 +159,13 @@ execution status and remains `NOT_RUN` for this delivery.
 ## Observation contracts
 
 When native output cannot be read as the declared primitive return, `Contracts`
-contains ordinary named signatures. An observation accepts
-`@BridgeData\CallResult: outcome` and returns its exact declared scalar or
-`[]u8` shape. The test requires the selected functions explicitly, saves them
-in CODE locals and copies their real `throws` contracts.
+contains ordinary named signatures. Each signature takes `input0`, `input1`,
+and so on in the exact native parameter types, followed by `nativeResult` in
+the exact native result type for a non-void operation. It returns its declared
+scalar or `[]u8` shape. The test saves the selected observer references and
+input values in CODE locals before the native call and copies the observers'
+real `throws` contracts. The call supplies those snapshots and the actual
+native result to each observation after the operation completes.
 
 Observation metadata identifies the argument, meaning, result type and expected
 value. Providers must inspect the real operation and retain the proper owners;
@@ -188,3 +195,36 @@ links. No component in the present delivery reaches this limit.
 
 The index is a separate navigation graph and does not count toward an
 individual component's help limit.
+
+## Per-method references
+
+`bindings/help/<slug>.md` contains one stable `method-<capi-id>` section for
+every published candidate. Arguments come first, followed by the exact C
+signature, available source description, result, notes and usage. An
+unspecified C99 `f()` prototype is marked unspecified; a variadic declaration
+retains its variable-argument condition. An unknown result is recorded as
+unknown.
+
+`bindings/help/index.json.gz` is the generated search/index projection;
+`coverage.json` counts source descriptions, documented parameters, original
+upstream excerpts and written examples separately from call shapes. Exact
+header/implementation locations and hashes accompany the claims. The
+implementation fallback accepts only a definition with its own adjacent
+comment and the same ordered C parameter types. Parameter descriptions follow
+their positions when the header and definition use different formal names.
+Declaration type/export lines remain part of the same declaration; a prior
+statement or body boundary prevents comment association. The bounded macro
+case checks the exact invocation, name-mangling macro and `##` concatenator
+before attributing a generated declaration's source comment.
+
+The
+reviewed supplements and public-primary-source URLs are stored in
+`bindings/method_help_sources.json`. Its explicit `source_revision` pins links
+to the retained primary files; generation checks those files against that
+Git revision. A new project commit alone does not change the generated help.
+A changed primary file requires review and an updated source pin. Upstream
+example files with a different hash from their source manifest are recorded
+in `coverage.json` under `evidence_issues` and are not presented as original
+upstream examples. Upstream excerpts retain their source
+license and link to the complete program, including initialization and
+cleanup. Every example's execution status is explicit.

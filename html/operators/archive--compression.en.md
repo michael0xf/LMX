@@ -10,12 +10,12 @@ Group: `archive`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L3111) | LZMA/LZMA2 coding, archive primitives and checksums. |
-| Zstandard | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L13821) | Fast lossless compression with one-shot and streaming contexts. |
-| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L12116) | DEFLATE/zlib compression with checksums and streaming state. |
-| heatshrink | [Help](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L14) | Streaming compression for constrained systems uses sink, poll and finish states rather than assuming one input call produces all output. |
-| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L1010) | Fast lossless block compression. |
-| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8374) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
+| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L2748) | LZMA/LZMA2 coding, archive primitives and checksums. |
+| Zstandard | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L11280) | Fast lossless compression with one-shot and streaming contexts. |
+| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L9878) | DEFLATE/zlib compression with checksums and streaming state. |
+| heatshrink | [Help](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L12) | Streaming compression for constrained systems uses sink, poll and finish states rather than assuming one input call produces all output. |
+| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L838) | Fast lossless block compression. |
+| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L6768) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
 
 <a id="purpose-compression"></a>
 ## Compression
@@ -32,12 +32,91 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `data`, `numBlocks`, `state`, `delta`, `size` | AES transforms `data` in place; `numBlocks` counts 16-byte blocks. Delta also transforms `data` in place: `size` is the byte count, `delta` is the backward distance and `state` retains history between chunks. |
 | `p` | BCJ2 state holds its input and output stream positions. `Init` prepares the state; `Encode` or `Decode` processes available data. |
 
-- [`archive\AesCbc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4178)
-- [`archive\AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L4183)
-- [`archive\Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4259)
-- [`archive\Bcj2Enc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4919) — at exit: p->State < BCJ2_NUM_STREAMS : we need more buffer space for output stream (bufs[p->State] == lims[p->State]) p->State == BCJ2_ENC_STATE_ORIG : we need more data in input src stream (src == srcLim) p->State == BCJ2_ENC_STATE_FINISHED : after fully encoded stream
-- [`archive\Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L4924)
-- [`archive\Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4462)
+- [`archive\AesCbc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5106)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\AesCbc_Encode(ivAes := input_ivAes; data := input_data; numBlocks := input_numBlocks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Aes.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L47)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6c112a4d19b29c3e).
+
+- [`archive\AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L5113)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\AesCbc_Encode_HW(ivAes := input_ivAes; data := input_data; numBlocks := input_numBlocks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Aes.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L51)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_27a1ccc3c5d43a84).
+
+- [`archive\Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5071)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Aes_SetKey_Enc(aes := input_aes; key := input_key; keySize := input_keySize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Aes.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L24)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d846925604349a1c).
+
+- [`archive\Bcj2Enc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5421)
+
+  at exit: p->State < BCJ2_NUM_STREAMS : we need more buffer space for output stream (bufs[p->State] == lims[p->State]) p->State == BCJ2_ENC_STATE_ORIG : we need more data in input src stream (src == srcLim) p->State == BCJ2_ENC_STATE_FINISHED : after fully encoded stream
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Bcj2Enc_Encode(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Bcj2.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L294) · [Bcj2.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L302)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_8059e7128a56d11b).
+
+- [`archive\Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L5426)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Bcj2Enc_Init(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Bcj2.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L291)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_df1b693f0808e2ca).
+
+- [`archive\Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4003)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Delta_Encode(state := input_state; delta := input_delta; data := input_data; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Delta.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Delta.h#L14)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bc446e375607c66a).
 
 ### Size bounds and parameters
 
@@ -53,51 +132,651 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `properties`, `size` | `LzmaEnc_WriteProperties` writes format properties to `properties`; `size` supplies capacity and then receives the written size. |
 | `good_length`, `max_lazy`, `nice_length`, `max_chain` | `deflateTune` match-length and search limits. `max_chain` limits the number of chain entries examined. |
 
-- [`archive\LZ4F_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L1830)
-- [`archive\LZ4F_compressFrameBound`](../../docs/core_catalog/bindings/archive.lm2#L1819) — Returns the maximum possible compressed size with LZ4F_compressFrame() given srcSize and preferences. `preferencesPtr` is optional.
-- [`archive\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L2152) — Provides the maximum size that LZ4 compression may output in a "worst case" scenario (input data not compressible) This function is primarily useful for memory allocation purposes (destination buffer size).
-- [`archive\compress_HC_continue_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1447) — v1.9.0+ Similar to LZ4_compress_HC_continue(), but will read as much data as possible from `src` to fit into `targetDstSize` budget.
-- [`archive\compress_HC_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1463) — v1.9.0+ Will compress as much data as possible from `src` to fit into `targetDstSize` budget.
-- [`archive\compress_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1323) — Reverse the logic : compresses as much data as possible from 'src' buffer into already allocated buffer 'dst', of size >= 'dstCapacity'.
-- [`archive\compress_destSize_extState`](../../docs/core_catalog/bindings/archive.lm2#L1478) — introduced in v1.10.0 Same as LZ4_compress_destSize(), but using an externally allocated state.
-- [`archive\Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5004)
-- [`archive\Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L5009)
-- [`archive\Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4711)
-- [`archive\Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3198)
-- [`archive\Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L4673)
-- [`archive\LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L5486)
-- [`archive\LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5019)
-- [`archive\LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L5024)
-- [`archive\LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L4678)
-- [`archive\LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4716)
-- [`archive\LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3203)
-- [`archive\LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L3284)
-- [`archive\XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4721)
-- [`archive\XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3208)
-- [`archive\XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5254)
-- [`archive\XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5259)
-- [`archive\Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L5304)
-- [`archive\CCtxParams_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14071) — Same as ZSTD_registerSequenceProducer(), but operates on ZSTD_CCtx_params.
-- [`archive\zstd\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L16767)
-- [`archive\findFrameCompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14699)
-- [`archive\sequenceBound`](../../docs/core_catalog/bindings/archive.lm2#L16769) — `srcSize` : size of the input buffer
-- [`archive\compressBound_z`](../../docs/core_catalog/bindings/archive.lm2#L12853) — compressBound() returns an upper bound on the compressed size after compress() or compress2() on sourceLen bytes.
-- [`archive\deflateBound_z`](../../docs/core_catalog/bindings/archive.lm2#L12920) — deflateBound() returns an upper bound on the compressed size after deflation of sourceLen bytes.
-- [`archive\deflateParams`](../../docs/core_catalog/bindings/archive.lm2#L12254) — Dynamically update the compression level and compression strategy.
-- [`archive\deflateTune`](../../docs/core_catalog/bindings/archive.lm2#L12269) — Fine tune deflate's internal compression parameters.
-- [`archive\miniz\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L9762)
-- [`archive\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8489)
-- [`archive\mz_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L9767) — mz_compressBound() returns a (very) conservative upper bound on the amount of data that could be generated by calling mz_compress().
-- [`archive\mz_deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8494) — mz_deflateBound() returns a (very) conservative upper bound on the amount of data that could be generated by deflate(), assuming flush is set to only MZ_NO_FLUSH or MZ_FINISH.
-- [`archive\zlib\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L12989)
-- [`archive\zlib\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L12525)
+- [`archive\LZ4F_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L2293)
+
+  Provides minimum dstCapacity required to guarantee success of LZ4F_compressUpdate(), given a srcSize and preferences, for a worst case scenario. Smaller capacities are allowed, but then the operation may fail. When srcSize==0, LZ4F_compressBound() provides a dstCapacity for LZ4F_flush() and LZ4F_compressEnd() instead : in single-threaded mode, their output remains strictly below it, so that a single invocation completes them ; with nbWorkers >= 1, each invocation emits at least one job, see LZ4F_preferences_t.nbWorkers. Note that the result is only valid for a single invocation of LZ4F_compressUpdate(). When invoking LZ4F_compressUpdate() multiple times, if the output buffer is gradually filled up instead of emptied and re-used from its start, one must check if there is enough remaining capacity before each invocation, using LZ4F_compressBound().
+
+  **Result:** is always the same for a srcSize and prefsPtr.
+  prefsPtr is optional : when NULL is provided, preferences will be set to cover worst case scenario.
+  tech details :
+  if automatic flushing is not enabled, counts (srcSize / blockSize + 1) blocks, stored uncompressed :
+  internal buffer might already be filled by up to (blockSize-1) bytes, emitted as a separate partial block
+  when switching between compressed and uncompressed input, or remaining from an incomplete LZ4F_flush().
+  With nbWorkers >= 1 (and no autoFlush), jobs replace blocks : it counts ceil(srcSize / jobSize) jobs (1 job if srcSize == 0),
+  see LZ4F_preferences_t.nbWorkers.
+  It also includes frame footer (ending + checksum), since it might be generated by LZ4F_compressEnd().
+  doesn't include frame header, as it was already generated by LZ4F_compressBegin().
+
+  minimum capacity of dstBuffer for a given srcSize to handle worst case scenario.
+  LZ4F_preferences_t structure is optional : if NULL, preferences will be set to cover worst case scenario.
+  This function cannot fail.
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_compressBound(srcSize := input_srcSize; prefsPtr := input_prefsPtr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4frame.c:1123](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L1123) · [lz4frame.h:390](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L390)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6d7e0d1c4c02c5e9).
+
+- [`archive\LZ4F_compressFrameBound`](../../docs/core_catalog/bindings/archive.lm2#L2269)
+
+  Returns the maximum possible compressed size with LZ4F_compressFrame() given srcSize and preferences. `preferencesPtr` is optional. It can be replaced by NULL, in which case, the function will assume default preferences. Note : this result is only usable with LZ4F_compressFrame(). It may also be relevant to LZ4F_compressUpdate() _only if_ no flush() operation is ever performed.
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_compressFrameBound(srcSize := input_srcSize; preferencesPtr := input_preferencesPtr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4frame.h:288](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L288) · [lz4frame.h:294](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L294)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_edec6f0d099544d1).
+
+- [`archive\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L957)
+
+  Provides the maximum size that LZ4 compression may output in a "worst case" scenario (input data not compressible) This function is primarily useful for memory allocation purposes (destination buffer size). Macro LZ4_COMPRESSBOUND() is also provided for compilation-time evaluation (stack memory allocation for example). Note that LZ4_compress_default() compresses faster when dstCapacity is >= LZ4_compressBound(srcSize)
+
+  **Result:** maximum output size in a "worst case" scenario
+  or 0, if input size is incorrect (too large or negative)
+
+  **LMX example:**
+
+  ```lm2
+  archive\lz4\compressBound(0)
+  ```
+
+  Source-grounded example from the component help. Expected result: 16. Execution: NOT_RUN.
+
+  Source: [lz4.h:224](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L224) · [lz4.h:233](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L233)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_0ee85d15bc2c0093).
+
+- [`archive\compress_HC_continue_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1885)
+
+  v1.9.0+ Similar to LZ4_compress_HC_continue(), but will read as much data as possible from `src` to fit into `targetDstSize` budget. Result is provided into 2 parts :
+
+  **Result:** : the number of bytes written into 'dst' (necessarily <= targetDstSize)
+  or 0 if compression fails.
+  `srcSizePtr` : on success, *srcSizePtr will be updated to indicate how much bytes were read from `src`.
+  Note that this function may not consume the entire input.
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\compress_HC_continue_destSize(LZ4_streamHCPtr := input_LZ4_streamHCPtr; src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4hc.h:167](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L167) · [lz4hc.h:177](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L177)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2ecfc1ead01a8e0b).
+
+- [`archive\compress_HC_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1373)
+
+  v1.9.0+ Will compress as much data as possible from `src` to fit into `targetDstSize` budget. Result is provided in 2 parts :
+
+  **Result:** : the number of bytes written into 'dst' (necessarily <= targetDstSize)
+  or 0 if compression fails.
+  `srcSizePtr` : on success, *srcSizePtr is updated to indicate how much bytes were read from `src`
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\compress_HC_destSize(stateHC := input_stateHC; src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize; compressionLevel := input_compressionLevel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4hc.c:1638](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1638) · [lz4hc.h:86](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L86)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_1da1619925921289).
+
+- [`archive\compress_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1212)
+
+  Reverse the logic : compresses as much data as possible from 'src' buffer into already allocated buffer 'dst', of size >= 'dstCapacity'. This function either compresses the entire 'src' content into 'dst' if it's large enough, or fill 'dst' buffer completely with as much data as possible from 'src'. note: acceleration parameter is fixed to "default".
+
+  **Result:** : Nb bytes written into 'dst' (necessarily <= dstCapacity)
+  or 0 if compression fails.
+
+  Note : 'targetDstSize' must be >= 1, because it's the smallest valid lz4 payload.
+
+  Note 2:from v1.8.2 to v1.9.1, this function had a bug (fixed in v1.9.2+):
+  the produced compressed content could, in rare circumstances,
+  require to be decompressed into a destination buffer
+  larger by at least 1 byte than decompressesSize.
+  If an application uses `LZ4_compress_destSize()`,
+  it's highly recommended to update liblz4 to v1.9.2 or better.
+  If this can't be done or ensured,
+  the receiving decompression function should provide
+  a dstCapacity which is > decompressedSize, by at least 1 byte.
+  See https://github.com/lz4/lz4/issues/859 for details
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\compress_destSize(src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4.h:255](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L255) · [lz4.h:281](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L281)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_d81facf8a6b1433c).
+
+- [`archive\compress_destSize_extState`](../../docs/core_catalog/bindings/archive.lm2#L1394)
+
+  introduced in v1.10.0 Same as LZ4_compress_destSize(), but using an externally allocated state. Also: exposes @acceleration
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\compress_destSize_extState(state := input_state; src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize; acceleration := input_acceleration)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4.h:630](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L630) · [lz4.h:634](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L634)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_8515a2519fe9eb72).
+
+- [`archive\Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5559)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Lzma2EncProps_Init(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Lzma2Enc.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L24)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e2b0589698563d9d).
+
+- [`archive\Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L5564)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Lzma2EncProps_Normalize(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Lzma2Enc.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L25)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_51f8e6813c822bd5).
+
+- [`archive\Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3072)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Lzma2Enc_SetDataSize(p := input_p; expectedDataSiize := input_expectedDataSiize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Lzma2Enc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L47)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_151d319bdff3ecf1).
+
+- [`archive\Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3084)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Lzma2Enc_SetProps(p := input_p; props := input_props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Lzma2Enc.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L46)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ca29934f029a232d).
+
+- [`archive\Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L2765)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Lzma2Enc_WriteProperties(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Lzma2Enc.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L48)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ebd4f68894271d78).
+
+- [`archive\LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L2914)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LzmaEncProps_GetDictSize(props2 := input_props2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [LzmaEnc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L43)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_aa6ea01878db3f15).
+
+- [`archive\LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5582)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LzmaEncProps_Init(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [LzmaEnc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L41)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_34172ad2da898484).
+
+- [`archive\LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L5587)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LzmaEncProps_Normalize(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [LzmaEnc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L42)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d33cd1e66e3ff8dd).
+
+- [`archive\LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L2783)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LzmaEnc_IsWriteEndMark(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [LzmaEnc.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L69)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b51c9756c01df2e8).
+
+- [`archive\LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3128)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LzmaEnc_SetDataSize(p := input_p; expectedDataSiize := input_expectedDataSiize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [LzmaEnc.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L67)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_00806b834bf773df).
+
+- [`archive\LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3140)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LzmaEnc_SetProps(p := input_p; props := input_props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [LzmaEnc.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L66)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_edbef6ce52337374).
+
+- [`archive\LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L3154)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LzmaEnc_WriteProperties(p := input_p; properties := input_properties; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [LzmaEnc.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L68)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e44bc8909a8ba438).
+
+- [`archive\XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3234)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\XzEnc_SetDataSize(p := input_p; expectedDataSiize := input_expectedDataSiize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [XzEnc.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L52)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5eae06bea828ca52).
+
+- [`archive\XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3246)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\XzEnc_SetProps(p := input_p; props := input_props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [XzEnc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L51)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d0a72de0f62d9f8f).
+
+- [`archive\XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5961)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\XzFilterProps_Init(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [XzEnc.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L26)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_96735bd0cda0115f).
+
+- [`archive\XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5970)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\XzProps_Init(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [XzEnc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L43)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a35956fddf606937).
+
+- [`archive\Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L2924)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Xz_GetPackSize(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Xz.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L131)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b39f2d9f97fe21f0).
+
+- [`archive\CCtxParams_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L12535)
+
+  Same as ZSTD_registerSequenceProducer(), but operates on ZSTD_CCtx_params. This is used for accurate size estimation with ZSTD_estimateCCtxSize_usingCCtxParams(), which is needed when creating a ZSTD_CCtx with ZSTD_initStaticCCtx().
+
+  **Call shape:**
+
+  ```lm2
+  archive\zstd\CCtxParams_registerSequenceProducer(params := input_params; sequenceProducerState := input_sequenceProducerState; sequenceProducer := input_sequenceProducer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zstd.h:3038](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3038) · [zstd.h:3048](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3048)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ec358fa1f7ee7801).
+
+- [`archive\zstd\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L13570)
+
+  < maximum compressed size in worst case single-pass scenario
+
+  **Upstream usage excerpt:**
+
+  ```c
+
+  static void compress_orDie(const char* fname, const char* oname)
+  {
+      size_t fSize;
+      void* const fBuff = mallocAndLoadFile_orDie(fname, &fSize);
+      size_t const cBuffSize = ZSTD_compressBound(fSize);
+      void* const cBuff = malloc_orDie(cBuffSize);
+
+      /* Compress.
+       * If you are doing many compressions, you may want to reuse the context.
+       * See the multiple_simple_compression.c example.
+       */
+      size_t const cSize = ZSTD_compress(cBuff, cBuffSize, fBuff, fSize, 1);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
+
+  Source: [zstd.h:272](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L272) · [zstd.h:272](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L272)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c8501e55fe98b393).
+
+- [`archive\findFrameCompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L11744)
+
+  Requires v1.4.0+ `src` should point to the start of a ZSTD frame or skippable frame. `srcSize` must be >= first frame size
+
+  **Result:** : the compressed size of the first frame starting at `src`,
+  suitable to pass as `srcSize` to `ZSTD_decompress` or similar,
+  or an error code if input is invalid
+  Note 1: this method is called _find*() because it's not enough to read the header,
+  it may have to scan through the frame's content, to reach its end.
+  Note 2: this method also works with Skippable Frames. In which case,
+  it returns the size of the complete skippable frame,
+  which is always equal to its content size + 8 bytes for headers.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zstd\findFrameCompressedSize(src := input_src; srcSize := input_srcSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zstd.h:216](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L216) · [zstd.h:227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L227)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_aa79a7c76921c349).
+
+- [`archive\sequenceBound`](../../docs/core_catalog/bindings/archive.lm2#L13578)
+
+  `srcSize` : size of the input buffer
+
+  **Result:** : upper-bound for the number of sequences that can be generated
+  from a buffer of srcSize bytes
+
+  note : returns number of sequences - to get bytes, multiply by sizeof(ZSTD_Sequence).
+
+  **Call shape:**
+
+  ```lm2
+  archive\zstd\sequenceBound(srcSize := input_srcSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zstd.h:1656](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1656) · [zstd.h:1663](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1663)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_7dbefc9b47df67de).
+
+- [`archive\compressBound_z`](../../docs/core_catalog/bindings/archive.lm2#L10062)
+
+  =========================================================================== If the default memLevel or windowBits for deflateInit() is changed, then this function needs to be updated.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\compressBound_z(sourceLen := input_sourceLen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [compress.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/compress.c#L87) · [zlib.h:1312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1312)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c30b04673b66d467).
+
+- [`archive\deflateBound_z`](../../docs/core_catalog/bindings/archive.lm2#L10654)
+
+  ========================================================================= For the default windowBits of 15 and memLevel of 8, this function returns a close to exact, as well as small, upper bound on the compressed size. This is an expansion of ~0.03%, plus a small constant.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\deflateBound_z(strm := input_strm; sourceLen := input_sourceLen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [deflate.c:851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/deflate.c#L851) · [zlib.h:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L771)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_e2879a1aa3425556).
+
+- [`archive\deflateParams`](../../docs/core_catalog/bindings/archive.lm2#L10815)
+
+  This function is equivalent to deflateEnd followed by deflateInit, but does not free and reallocate the internal compression state. The stream will leave the compression level and any other attributes that may have been set unchanged. total_in, total_out, adler, and msg are initialized.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\deflateParams(strm := input_strm; level := input_level; strategy := input_strategy)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L705) · [zlib.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L715)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_dac5e153fedd9bb1).
+
+- [`archive\deflateTune`](../../docs/core_catalog/bindings/archive.lm2#L10837)
+
+  Dynamically update the compression level and compression strategy. The interpretation of level and strategy is as in deflateInit2(). This can be used to switch between compression and straight copy of the input data, or to switch to a different kind of input data requiring a different strategy. If the compression approach (which is a function of the level) or the strategy is changed, and if there have been any deflate() calls since the state was initialized or reset, then the input available so far is compressed with the old level and strategy using deflate(strm, Z_BLOCK). There are three approaches for the compression levels 0, 1..3, and 4..9 respectively. The new level and strategy will take effect at the next call of deflate().
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\deflateTune(strm := input_strm; good_length := input_good_length; max_lazy := input_max_lazy; nice_length := input_nice_length; max_chain := input_max_chain)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L718) · [zlib.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L753)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_6a181ca348b0264d).
+
+- [`archive\miniz\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L6839)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\compressBound(source_len := input_source_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:534](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L534)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_176c324ae8a006ed).
+
+- [`archive\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L7213)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\deflateBound(pStream := input_pStream; source_len := input_source_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:522](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L522)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d3d8d8ba3bad46b9).
+
+- [`archive\mz_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L6846)
+
+  mz_compressBound() returns a (very) conservative upper bound on the amount of data that could be generated by calling mz_compress().
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_compressBound(source_len := input_source_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:405](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L405) · [miniz.h:406](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L406)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f3b4f0cf04ba26ce).
+
+- [`archive\mz_deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L7221)
+
+  mz_deflateBound() returns a (very) conservative upper bound on the amount of data that could be generated by deflate(), assuming flush is set to only MZ_NO_FLUSH or MZ_FINISH.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_deflateBound(pStream := input_pStream; source_len := input_source_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:397](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L397) · [miniz.h:398](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L398)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_05b18431bedbddd3).
+
+- [`archive\zlib\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L10030)
+
+  Compresses the source buffer into the destination buffer. The level parameter has the same meaning as in deflateInit. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least the value returned by compressBound(sourceLen). Upon exit, destLen is the actual size of the compressed data.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\compressBound(sourceLen := input_sourceLen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1298) · [zlib.h:1311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1311)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c96172ff21b7735e).
+
+- [`archive\zlib\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L10639)
+
+  Fine tune deflate's internal compression parameters. This should only be used by someone who understands the algorithm used by zlib's deflate for searching for the best matching string, and even then only by the most fanatic optimizer trying to squeeze out the last compressed bit for their specific input data. Read the deflate.c source code for the meaning of the max_lazy, good_length, nice_length, and max_chain parameters.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\deflateBound(strm := input_strm; sourceLen := input_sourceLen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L758) · [zlib.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L770)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_2f397ebbe75c4840).
 
 <a id="example-capi_0ee85d15bc2c0093"></a>
 #### Example: `archive\compressBound`
 
 Size a destination buffer before compressing a ten-byte input block.
 
-```lmx
+```lm2
 Examples:
     usage:
         int: inputSize 10
@@ -106,15 +785,23 @@ Examples:
             return: archive\compressBound(inputSize := inputSize)
 ```
 
+With these initialized values, the call in CODE is:
+
+```lm2
+C99Help_systems_lz4\Examples\usage\run()
+```
+
 Conditions of this example:
 
 - A positive compressBound result is a safe destination capacity for this raw block API; it is not the compressed byte count or the size of an LZ4 frame.
 
-The example check expects: `26`.
+The check expects the native result: `26`.
 
-[LMX example](../../docs/core_catalog/bindings/systems_lz4.help.lmx#L46) · [LMX test](../../docs/core_catalog/bindings/systems_lz4.help.lmx#L60)
+[LMX example](../../docs/core_catalog/bindings/systems_lz4.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/systems_lz4.help.lm2#L58)
 
-The help tests cover these input values:
+Test execution status: `NOT_RUN`.
+
+The source checks cover these cases:
 
 | Arguments | Result |
 | --- | --- |
@@ -123,30 +810,32 @@ The help tests cover these input values:
 | `inputSize := 257` | `274` |
 
 <a id="example-capi_c96172ff21b7735e"></a>
-#### Example: `archive\zlib\compressBound`
+#### Call template: `archive\zlib\compressBound`
 
 Compute the conservative output capacity for 100 source bytes.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.uLong: sourceLen
+        return: c.uLong
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: archive\zlib\prepared\compressBound(request := activeRequest)
+            return: archive\zlib\compressBound(sourceLen := sourceLen)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
 | `sourceLen` | `100` — The source length in bytes. |
 
-The example check expects: `113`.
+The check expects the native result: `113`.
 
-[LMX example](../../docs/core_catalog/bindings/base_zlib.help.lmx#L50) · [LMX test](../../docs/core_catalog/bindings/base_zlib.help.lmx#L66)
+[LMX example](../../docs/core_catalog/bindings/base_zlib.help.lm2#L50) · [LMX test](../../docs/core_catalog/bindings/base_zlib.help.lm2#L63)
+
+Test execution status: `NOT_RUN`.
 
 ### Creating, resetting and releasing contexts
 
@@ -161,33 +850,417 @@ The example check expects: `113`.
 | `cctxPtr`, `version`, `stream_size` | `cctxPtr` receives a new LZ4F context; `version` supplies `LZ4F_VERSION`. For zlib, `version` is the `ZLIB_VERSION` string and `stream_size` is the size of `z_stream`. |
 | `d`, `pComp`, `flags` | `d`/`pComp` is miniz tdefl state; `flags` configures encoding in `tdefl_init`. |
 
-- [`archive\LZ4F_createCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L1774) — The first thing to do is to create a compressionContext object, which will keep track of operation state during streaming compression.
-- [`archive\LZ4F_createCompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1030)
-- [`archive\LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L1912)
-- [`archive\compress_HC_extStateHC_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L1417) — A variant of LZ4_compress_HC_extStateHC().
-- [`archive\compress_fast_extState_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L1402) — A variant of LZ4_compress_fast_extState().
-- [`archive\Lzma2Enc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4612)
-- [`archive\Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4668)
-- [`archive\LzmaEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4601)
-- [`archive\LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4700)
-- [`archive\XzEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4617)
-- [`archive\XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4688)
-- [`archive\deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8435)
-- [`archive\deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8472)
-- [`archive\deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12287)
-- [`archive\deflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12301)
-- [`archive\deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L12724)
-- [`archive\heatshrink_encoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L128)
-- [`archive\heatshrink_encoder_free`](../../docs/core_catalog/bindings/archive.lm2#L111)
-- [`archive\heatshrink_encoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L116)
-- [`archive\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9518)
-- [`archive\mz_deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8440)
-- [`archive\mz_deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8477)
-- [`archive\mz_deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9543)
-- [`archive\tdefl_compressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9487)
-- [`archive\tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L9605)
-- [`archive\tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L8540)
-- [`archive\zlib\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L12868) — This function is equivalent to deflateEnd followed by deflateInit, but does not free and reallocate the internal compression state.
+- [`archive\LZ4F_createCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2169)
+
+  The first thing to do is to create a compressionContext object, which will keep track of operation state during streaming compression. This is achieved using LZ4F_createCompressionContext(), which takes as argument a version, and a pointer to LZ4F_cctx*, to write the resulting pointer into. provided MUST be LZ4F_VERSION. It is intended to track potential version mismatch, notably when using DLL. The function provides a pointer to a fully allocated LZ4F_cctx object. MUST be != NULL. If @return != zero, context creation failed. A created compression context can be employed multiple times for consecutive streaming operations. Once all streaming compression jobs are completed, the state object can be released using LZ4F_freeCompressionContext(). Note1 : LZ4F_freeCompressionContext() is always successful. Its return value can be ignored. Note2 : LZ4F_freeCompressionContext() works fine with NULL input pointers (do nothing).
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_createCompressionContext(cctxPtr := input_cctxPtr; version := input_version)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4frame.c:776](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L776) · [lz4frame.h:339](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L339)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_5f4bfc960aab214d).
+
+- [`archive\LZ4F_createCompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1000)
+
+  -********************************* Advanced compression functions *********************************
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_createCompressionContext_advanced(customMem := input_customMem; version := input_version)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4frame.c:758](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L758) · [lz4frame.h:898](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L898)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_cc52dedfe58be919).
+
+- [`archive\LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2423)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_freeCompressionContext(cctx := input_cctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4frame.h:355](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L355)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_f5c52f591f5cb304).
+
+- [`archive\compress_HC_extStateHC_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L1349)
+
+  A variant of LZ4_compress_HC_extStateHC().
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\compress_HC_extStateHC_fastReset(state := input_state; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; compressionLevel := input_compressionLevel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4hc.c:1598](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1598) · [lz4hc.h:380](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L380)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_45470915828328f6).
+
+- [`archive\compress_fast_extState_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L1329)
+
+  A variant of LZ4_compress_fast_extState().
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\compress_fast_extState_fastReset(state := input_state; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4.c:1560](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1560) · [lz4.h:618](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L618)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_96bf5921acdc9697).
+
+- [`archive\Lzma2Enc_Create`](../../docs/core_catalog/bindings/archive.lm2#L2844)
+
+  Z7_DECLARE_HANDLE(CLzma2EncHandle)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Lzma2Enc_Create(alloc := input_alloc; allocBig := input_allocBig)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Lzma2Enc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L42) · [Lzma2Enc.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L44)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_756b24afadc650b9).
+
+- [`archive\Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2773)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Lzma2Enc_Destroy(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Lzma2Enc.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L45)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c0d11dec3f9aa958).
+
+- [`archive\LzmaEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L2889)
+
+  Z7_DECLARE_HANDLE(CLzmaEncHandle)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LzmaEnc_Create(alloc := input_alloc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [LzmaEnc.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L61) · [LzmaEnc.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L63)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_94339ddec32d49c6).
+
+- [`archive\LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3117)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LzmaEnc_Destroy(p := input_p; alloc := input_alloc; allocBig := input_allocBig)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [LzmaEnc.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L64)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_932e9d642a4e8b86).
+
+- [`archive\XzEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L2856)
+
+  Z7_DECLARE_HANDLE(CXzEncHandle)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\XzEnc_Create(alloc := input_alloc; allocBig := input_allocBig)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [XzEnc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L47) · [XzEnc.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L49)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e4e67b2a14f85836).
+
+- [`archive\XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2801)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\XzEnc_Destroy(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [XzEnc.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L50)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_838816b18ad119c8).
+
+- [`archive\deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L7267)
+
+  Compatiblity with zlib API. See called functions for documentation
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\deflateInit(pStream := input_pStream; level := input_level)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:501](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L501) · [miniz.h:502](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L502)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3ee4f2b0d810cc13).
+
+- [`archive\deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7313)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\deflateInit2(pStream := input_pStream; level := input_level; method := input_method; window_bits := input_window_bits; mem_level := input_mem_level; strategy := input_strategy)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:506](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L506)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_4e91f329c21442f9).
+
+- [`archive\deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L10861)
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\deflateInit2_(strm := input_strm; level := input_level; method := input_method; windowBits := input_windowBits; memLevel := input_memLevel; strategy := input_strategy; version := input_version; stream_size := input_stream_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:1917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1917)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c302209dfbb81ea5).
+
+- [`archive\deflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L10737)
+
+  deflateInit and inflateInit are macros to allow checking the zlib version and the compiler's view of z_stream:
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\deflateInit_(strm := input_strm; level := input_level; version := input_version; stream_size := input_stream_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:1910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1910) · [zlib.h:1913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1913)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_db085480176c5ee7).
+
+- [`archive\deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L10081)
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\deflateResetKeep(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:2051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2051)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_d4317138babdac47).
+
+- [`archive\heatshrink_encoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L23)
+
+  Allocate a new encoder struct and its buffers. Returns NULL on error.
+
+  **Call shape:**
+
+  ```lm2
+  archive\heatshrink\heatshrink_encoder_alloc(window_sz2 := input_window_sz2; lookahead_sz2 := input_lookahead_sz2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [heatshrink_encoder.h:81](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L81) · [heatshrink_encoder.h:83](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L83)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_fd628a7f774b29bc).
+
+- [`archive\heatshrink_encoder_free`](../../docs/core_catalog/bindings/archive.lm2#L158)
+
+  Free an encoder.
+
+  **Call shape:**
+
+  ```lm2
+  archive\heatshrink\heatshrink_encoder_free(hse := input_hse)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [heatshrink_encoder.h:86](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L86) · [heatshrink_encoder.h:87](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L87)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_8d6e64b00066c6c1).
+
+- [`archive\heatshrink_encoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L164)
+
+  Reset an encoder.
+
+  **Call shape:**
+
+  ```lm2
+  archive\heatshrink\heatshrink_encoder_reset(hse := input_hse)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [heatshrink_encoder.h:90](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L90) · [heatshrink_encoder.h:91](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L91)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_4f059dbaf5fcefb3).
+
+- [`archive\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6781)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\deflateReset(pStream := input_pStream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:510](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L510)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_9d26dff42507450a).
+
+- [`archive\mz_deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L7274)
+
+  MZ_MEM_ERROR on out of memory.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_deflateInit(pStream := input_pStream; level := input_level)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:366](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L366) · [miniz.h:367](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L367)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_8b160baf0bceddbb).
+
+- [`archive\mz_deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7324)
+
+  mem_level must be between [1, 9] (it's checked but ignored by miniz.c)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_deflateInit2(pStream := input_pStream; level := input_level; method := input_method; window_bits := input_window_bits; mem_level := input_mem_level; strategy := input_strategy)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:373](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L373) · [miniz.h:374](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L374)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_09a1b5e3c4e812f4).
+
+- [`archive\mz_deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6810)
+
+  Quickly resets a compressor without having to reallocate anything. Same as calling mz_deflateEnd() followed by mz_deflateInit()/mz_deflateInit2().
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_deflateReset(pStream := input_pStream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:376](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L376) · [miniz.h:377](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L377)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_98558f4f5728cb97).
+
+- [`archive\tdefl_compressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L8350)
+
+  structure size and allocation mechanism.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\tdefl_compressor_alloc()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [miniz_tdef.h:190](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L190) · [miniz_tdef.h:191](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L191)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3322e95e25579dd6).
+
+- [`archive\tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L8545)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\tdefl_compressor_free(pComp := input_pComp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_tdef.h:192](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L192)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ee4ddda6c61f487b).
+
+- [`archive\tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L8307)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\tdefl_init(d := input_d; pPut_buf_func := input_pPut_buf_func; pPut_buf_user := input_pPut_buf_user; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_tdef.h:168](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L168) · [miniz_tdef.h:169](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L169)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_50d50212ecf3a801).
+
+- [`archive\zlib\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10149)
+
+  Sets the destination stream as a complete copy of the source stream.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\deflateReset(strm := input_strm)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L686) · [zlib.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L704)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0199d8daa46d846b).
 
 ### Dictionaries and prepared states
 
@@ -201,18 +1274,201 @@ The example check expects: `113`.
 | `sequenceProducer`, `sequenceProducerState` | The Zstandard callback produces literal/match sequences; the accompanying parameter supplies its user state. |
 | `cdict`, `fParams`, `pledgedSrcSize` | `cdict` is a prepared compression dictionary. `fParams` configures the Zstandard frame; `pledgedSrcSize` supplies the pledged total input byte count. |
 
-- [`archive\LZ4F_compressBegin_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1553)
-- [`archive\LZ4F_compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1618)
-- [`archive\LZ4F_compressFrame_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1570)
-- [`archive\compressBegin_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L15219)
-- [`archive\compressBegin_usingCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14099)
-- [`archive\compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14226)
-- [`archive\compress_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L14464) — Compression using a digested Dictionary.
-- [`archive\compress_usingCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14318)
-- [`archive\compress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14373) — Compression at an explicit compression level using a Dictionary.
-- [`archive\registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14059) — Instruct zstd to use a block-level external sequence producer function.
-- [`archive\deflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12465)
-- [`archive\deflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12508) — Initializes the compression dictionary from the given byte sequence without producing any compressed output.
+- [`archive\LZ4F_compressBegin_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1466)
+
+  stable since v1.10 Inits streaming dictionary compression, and writes the frame header into dstBuffer. Success is guaranteed when @dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes (see LZ4F_compressBegin()). is optional : one may provide NULL as argument, note however that it's the only way to insert a @dictID in the frame header. must outlive the compression session.
+
+  **Result:** : number of bytes written into dstBuffer for the header,
+  or an error code, which can be tested using LZ4F_isError().
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_compressBegin_usingCDict(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; cdict := input_cdict; prefsPtr := input_prefsPtr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4frame.h:731](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L731) · [lz4frame.h:740](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L740)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6e734cddaa8451e5).
+
+- [`archive\LZ4F_compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1614)
+
+  stable since v1.10 Inits dictionary compression streaming, and writes the frame header into dstBuffer. Success is guaranteed when @dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes (see LZ4F_compressBegin()). is optional : one may provide NULL as argument, however, it's the only way to provide dictID in the frame header. must outlive the compression session.
+
+  **Result:** : number of bytes written into dstBuffer for the header,
+  or an error code (which can be tested using LZ4F_isError())
+  With independent blocks, each block uses the dictionary, as with a CDict (LZ4F_compressBegin_usingCDict()),
+  also with linked blocks when nbWorkers >= 1 (multi-threaded compression).
+  Linked blocks with nbWorkers == 0 employ the dictionary as history, preceding the first block.
+  The dictionary is digested at each frame start, for its compression level : faster than LZ4F_createCDict(),
+  but less thoroughly at fast levels (frames can be slightly larger than with a CDict, or smaller at level 2).
+  To compress multiple frames, prefer a CDict.
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_compressBegin_usingDict(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; dictBuffer := input_dictBuffer; dictSize := input_dictSize; prefsPtr := input_prefsPtr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4frame.h:656](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L656) · [lz4frame.h:672](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L672)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_bf973f07b73f3eb5).
+
+- [`archive\LZ4F_compressFrame_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1556)
+
+  stable since v1.10 Compress an entire srcBuffer into a valid LZ4 frame using a digested Dictionary. must point to a context created by LZ4F_createCompressionContext(). If @cdict==NULL, compress without a dictionary. Success is guaranteed when @dstCapacity >= LZ4F_compressFrameBound(srcSize, preferencesPtr). A smaller @dstCapacity is allowed : compression is attempted, and fails with LZ4F_ERROR_dstCapacity_tooSmall if the frame doesn't fit. The LZ4F_preferences_t structure is optional : one may provide NULL as argument, but it's not recommended, as it's the only way to provide @dictID in the frame header.
+
+  **Result:** : number of bytes written into dstBuffer.
+  or an error code if it fails (can be tested using LZ4F_isError())
+  Note: for larger inputs generating multiple independent blocks,
+  this entry point uses the dictionary for each block.
+
+  : number of bytes written into dstBuffer,
+  or an error code if it fails (can be tested using LZ4F_isError())
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_compressFrame_usingCDict(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; cdict := input_cdict; preferencesPtr := input_preferencesPtr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4frame.c:570](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L570) · [lz4frame.h:711](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L711)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_315fd6294166b280).
+
+- [`archive\compressBegin_usingCDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bbbbd21d58448763)
+
+  < note: fails if cdict==NULL
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [zstd.h:3104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3104) · [zstd.h:3104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3104)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bbbbd21d58448763).
+
+- [`archive\compressBegin_usingCDict_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c233b9717fb39d2c)
+
+  compression parameters are already set within cdict. pledgedSrcSize must be correct. If srcSize is not known, use macro ZSTD_CONTENTSIZE_UNKNOWN
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [zstd.h:3117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3117) · [zstd.h:3117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3117)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c233b9717fb39d2c).
+
+- [`archive\compressBegin_usingDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0186d65c5b0142f6)
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [zstd.h:3102](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3102)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0186d65c5b0142f6).
+
+- [`archive\compress_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L12681)
+
+  Compression using a digested Dictionary. Recommended when same dictionary is used multiple times. Note : compression level is _decided at dictionary creation time_, and frame parameters are hardcoded (dictID=yes, contentSize=yes, checksum=no)
+
+  **Upstream usage excerpt:**
+
+  ```c
+   * advanced API: ZSTD_CCtx_setParameter(), ZSTD_CCtx_refCDict(),
+   * and ZSTD_compress2().
+   */
+  ZSTD_CCtx* const cctx = ZSTD_createCCtx();
+  CHECK(cctx != NULL, "ZSTD_createCCtx() failed!");
+  size_t const cSize = ZSTD_compress_usingCDict(cctx, cBuff, cBuffSize, fBuff, fSize, cdict);
+  CHECK_ZSTD(cSize);
+
+  saveFile_orDie(oname, cBuff, cSize);
+
+  /* success */
+  printf("%25s : %6u -> %7u - %s \n", fname, (unsigned)fSize, (unsigned)cSize, oname);
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
+
+  Source: [zstd.h:1042](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1042) · [zstd.h:1047](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1047)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6769cf30a5489526).
+
+- [`archive\compress_usingCDict_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_21ea11cd55880e80)
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [zstd.h:2079](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2079)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_21ea11cd55880e80).
+
+- [`archive\compress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L12658)
+
+  Compression at an explicit compression level using a Dictionary. A dictionary can be any arbitrary data segment (also called a prefix), or a buffer with specified information (see zdict.h). Note : This function loads the dictionary, resulting in significant startup delay. It's intended for a dictionary used only once. Note 2 : When `dict == NULL || dictSize < 8` no dictionary is used.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zstd\compress_usingDict(ctx := input_ctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; dict := input_dict; dictSize := input_dictSize; compressionLevel := input_compressionLevel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zstd.h:990](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L990) · [zstd.h:997](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L997)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_7a8d2bfc173590cd).
+
+- [`archive\registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L12549)
+
+  Instruct zstd to use a block-level external sequence producer function.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zstd\registerSequenceProducer(cctx := input_cctx; sequenceProducerState := input_sequenceProducerState; sequenceProducer := input_sequenceProducer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zstd.h:3012](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3012) · [zstd.h:3032](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3032)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0204a01127fc15e3).
+
+- [`archive\deflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10879)
+
+  Initializes the compression dictionary from the given byte sequence without producing any compressed output. When using the zlib format, this function must be called immediately after deflateInit, deflateInit2 or deflateReset, and before any call of deflate. When doing raw deflate, this function must be called either before any call of deflate, or immediately after the completion of a deflate block, i.e. after all input has been consumed and all output has been delivered when using any of the flush options Z_BLOCK, Z_PARTIAL_FLUSH, Z_SYNC_FLUSH, or Z_FULL_FLUSH. The compressor and decompressor must use exactly the same dictionary (see inflateSetDictionary).
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\deflateGetDictionary(strm := input_strm; dictionary := input_dictionary; dictLength := input_dictLength)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L621) · [zlib.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L662)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_d8ae9843d9ba0e0a).
+
+- [`archive\deflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10601)
+
+  ZEXTERN int ZEXPORT deflateInit2(z_streamp strm, int level, int method, int windowBits, int memLevel, int strategy);
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\deflateSetDictionary(strm := input_strm; dictionary := input_dictionary; dictLength := input_dictLength)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L542) · [zlib.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L618)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0c48af9d462f9377).
 
 ### Processing successive chunks
 
@@ -229,30 +1485,394 @@ The example check expects: `113`.
 | `pending`, `head` | `deflatePending` writes pending bytes to `pending` and remaining bits to `bits`. `deflateUsed` writes the number of used bits in the last byte. `head` supplies the gzip header to write. |
 | `cOptPtr`, `pledgedSrcSize` | `cOptPtr` configures the LZ4F chunk; `pledgedSrcSize` is the pledged total Zstandard stream size in bytes. |
 
-- [`archive\LZ4F_compressBegin`](../../docs/core_catalog/bindings/archive.lm2#L1602) — will write the frame header into dstBuffer.
-- [`archive\LZ4F_compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L1584) — To properly finish an LZ4 frame, invoke LZ4F_compressEnd().
-- [`archive\LZ4F_compressUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1633) — LZ4F_compressUpdate() can be called repetitively to compress as much data as necessary.
-- [`archive\LZ4F_uncompressedUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1638)
-- [`archive\compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L1352)
-- [`archive\compress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L1432) — Compress 'src' content using data from previously compressed blocks, for better compression ratio. 'dst' buffer must be already allocated.
-- [`archive\compressBegin`](../../docs/core_catalog/bindings/archive.lm2#L13870)
-- [`archive\compressBegin_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14510)
-- [`archive\compressContinue`](../../docs/core_catalog/bindings/archive.lm2#L14549)
-- [`archive\compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L14554)
-- [`archive\compressStream`](../../docs/core_catalog/bindings/archive.lm2#L15411) — Alternative for ZSTD_compressStream2(zcs, output, input, ZSTD_e_continue).
-- [`archive\compressStream2`](../../docs/core_catalog/bindings/archive.lm2#L14085)
-- [`archive\compressStream2_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L14448) — Same as ZSTD_compressStream2(), but using only integral types as arguments.
-- [`archive\deflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L12788) — Sets the destination stream as a complete copy of the source stream.
-- [`archive\deflatePending`](../../docs/core_catalog/bindings/archive.lm2#L12482) — deflatePending() returns the number of bytes and bits of output that have been generated, but not yet provided in the available output.
-- [`archive\deflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12237) — deflatePrime() inserts bits in the deflate output stream.
-- [`archive\deflateSetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12904) — deflateSetHeader() provides gzip header information for when a gzip stream is requested by deflateInit2(). deflateSetHeader() may be called after deflateInit2() or deflateReset() and before the first call of deflate().
-- [`archive\deflateUsed`](../../docs/core_catalog/bindings/archive.lm2#L12414) — deflateUsed() returns in *bits the most recent number of deflate bits used in the last byte when flushing to a byte boundary.
-- [`archive\heatshrink_encoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L106)
-- [`archive\heatshrink_encoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L62)
-- [`archive\heatshrink_encoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L49)
-- [`archive\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9513)
-- [`archive\mz_deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9538)
-- [`archive\zlib\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L12863) — All dynamically allocated data structures for this stream are freed.
+- [`archive\LZ4F_compressBegin`](../../docs/core_catalog/bindings/archive.lm2#L1526)
+
+  will write the frame header into dstBuffer. Success is guaranteed when dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes. Actual header size is between LZ4F_HEADER_SIZE_MIN and LZ4F_HEADER_SIZE_MAX, depending on preferences, and only this size is required. Arguments are validated first : rejecting them (ex: dstCapacity too small) doesn't modify `cctx`, so that a frame in progress continues. Other failures (ex: allocation) invalidate it (see LZ4F_compressUpdate()). `prefsPtr` is optional : NULL can be provided to set all preferences to default.
+
+  **Result:** : number of bytes written into dstBuffer for the header
+  or an error code (which can be tested using LZ4F_isError())
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_compressBegin(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; prefsPtr := input_prefsPtr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4frame.h:375](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L375) · [lz4frame.h:386](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L386)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2e464b35b2defd0e).
+
+- [`archive\LZ4F_compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L1488)
+
+  To properly finish an LZ4 frame, invoke LZ4F_compressEnd(). It will flush whatever data remained within `cctx` (like LZ4_flush()) and properly finalize the frame, with an endMark and a checksum. Each invocation fills dstBuffer, or completes the frame (v1.11.0+) : while it returns dstCapacity, output may remain : invoke LZ4F_compressEnd() again, with any dstCapacity. In single-threaded mode, a single invocation completes the frame when dstCapacity >= LZ4F_compressBound(0, prefsPtr). Until completion, only LZ4F_compressEnd() can continue the frame (LZ4F_compressBegin() abandons it). `cOptPtr` is optional : NULL can be provided, in which case all options will be set to default.
+
+  **Result:** : nb of bytes written into dstBuffer,
+  or an error code if it fails (which can be tested using LZ4F_isError())
+  dstCapacity == 0 is rejected (LZ4F_ERROR_dstCapacity_tooSmall), without modifying the frame.
+  Once completed, or after an error, `cctx` is available again for another compression task.
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_compressEnd(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; cOptPtr := input_cOptPtr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4frame.c:2645](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2645) · [lz4frame.h:452](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L452)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_956619cc8a84e6e8).
+
+- [`archive\LZ4F_compressUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1584)
+
+  LZ4F_compressUpdate() can be called repetitively to compress as much data as necessary. Success is guaranteed when dstCapacity >= LZ4F_compressBound(srcSize, prefsPtr). A smaller dstCapacity is allowed : compression is attempted, and fails with LZ4F_ERROR_dstCapacity_tooSmall if the output doesn't fit. After an error, the frame is invalidated : it can't be continued, and subsequent operations fail, until a new frame is started with LZ4F_compressBegin(). With cOptPtr->uncompressed == 1 (v1.11.0+), src is stored as uncompressed blocks instead. A switch between compressed and uncompressed input first flushes buffered data, as a separate block. With linked blocks, in single-threaded mode, blocks compressed after uncompressed input don't reference anything before them (compression ratio can be slightly lower). `cOptPtr` is optional : NULL can be provided, in which case all options are set to default.
+
+  **Result:** : number of bytes written into `dstBuffer` (it can be zero, meaning input data was just buffered).
+  or an error code if it fails (which can be tested using LZ4F_isError())
+
+  : the number of bytes written into dstBuffer. It can be zero, meaning input data was just buffered.
+  or an error code if it fails (which can be tested using LZ4F_isError())
+  After an error, the frame is invalidated, and must be restarted with LZ4F_compressBegin().
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_compressUpdate(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; srcBuffer := input_srcBuffer; srcSize := input_srcSize; cOptPtr := input_cOptPtr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4frame.c:2523](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2523) · [lz4frame.h:414](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L414)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_5b4eef8c2c74fc46).
+
+- [`archive\LZ4F_uncompressedUpdate`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_cdd2c47964ea3cd7)
+
+  deprecated LZ4F_compressUpdate() with option uncompressed.
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [lz4frame.c:2551](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2551) · [lz4frame.h:841](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L841)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_cdd2c47964ea3cd7).
+
+- [`archive\compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L1862)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\compress_HC_continue(streamHCPtr := input_streamHCPtr; src := input_src; dst := input_dst; srcSize := input_srcSize; maxDstSize := input_maxDstSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4hc.h:163](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L163)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_a4504e2aa87b25fe).
+
+- [`archive\compress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L2017)
+
+  Compress 'src' content using data from previously compressed blocks, for better compression ratio. 'dst' buffer must be already allocated. If dstCapacity >= LZ4_compressBound(srcSize), compression is guaranteed to succeed, and runs faster.
+
+  **Result:** : size of compressed block
+  or 0 if there is an error (typically, cannot fit into 'dst').
+
+  Note 1 : Each invocation to LZ4_compress_fast_continue() generates a new block.
+  Each block has precise boundaries.
+  Each block must be decompressed separately, calling LZ4_decompress_*() with relevant metadata.
+  It's not possible to append blocks together and expect a single invocation of LZ4_decompress_*() to decompress them together.
+
+  Note 2 : The previous 64KB of source data is __assumed__ to remain present, unmodified, at same address in memory !
+
+  Note 3 : When input is structured as a double-buffer, each buffer can have any size, including < 64 KB.
+  Make sure that buffers are separated, by at least one byte.
+  This construction ensures that each block only depends on previous block.
+
+  Note 4 : If input buffer is a ring-buffer, it can have any size, including < 64 KB.
+
+  Note 5 : After an error, the stream status is undefined (invalid), it can only be reset or freed.
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\compress_fast_continue(streamPtr := input_streamPtr; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4.c:1848](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1848) · [lz4.h:427](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L427)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_cc10d850e9ac99a4).
+
+- [`archive\compressBegin`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e7c80db3af5ed6a9)
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [zstd.h:3100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3100)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e7c80db3af5ed6a9).
+
+- [`archive\compressBegin_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ed54e9830079d9da)
+
+  < pledgedSrcSize : If srcSize is not known at init time, use ZSTD_CONTENTSIZE_UNKNOWN
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [zstd.h:3114](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3114) · [zstd.h:3114](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3114)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ed54e9830079d9da).
+
+- [`archive\compressContinue`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5ce93dc50fcf0be6)
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [zstd.h:3107](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3107)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5ce93dc50fcf0be6).
+
+- [`archive\compressEnd`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_f1da51615ff14a8d)
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [zstd.h:3109](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3109)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_f1da51615ff14a8d).
+
+- [`archive\compressStream`](../../docs/core_catalog/bindings/archive.lm2#L12812)
+
+  Alternative for ZSTD_compressStream2(zcs, output, input, ZSTD_e_continue). NOTE: The return value is different. ZSTD_compressStream() returns a hint for the next read size (if non-zero and not an error). ZSTD_compressStream2() returns the minimum nb of bytes left to flush (if non-zero and not an error).
+
+  **Call shape:**
+
+  ```lm2
+  archive\zstd\compressStream(zcs := input_zcs; output := input_output; input := input_input)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zstd.h:893](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L893) · [zstd.h:899](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L899)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_3f70e5f5fba5fa85).
+
+- [`archive\compressStream2`](../../docs/core_catalog/bindings/archive.lm2#L12750)
+
+  Requires v1.4.0+ Behaves about the same as ZSTD_compressStream, with additional control on end directive. - Compression parameters are pushed into CCtx before starting compression, using ZSTD_CCtx_set*() - Compression parameters cannot be changed once compression is started (save a list of exceptions in multi-threading mode) - output->pos must be <= dstCapacity, input->pos must be <= srcSize - output->pos and input->pos will be updated. They are guaranteed to remain below their respective limit. - endOp must be a valid directive - When nbWorkers==0 (default), function is blocking : it completes its job before returning to caller. - When nbWorkers>=1, function is non-blocking : it copies a portion of input, distributes jobs to internal worker threads, flush to output whatever is available, and then immediately returns, just indicating that there is some data remaining to be flushed. The function nonetheless guarantees forward progress : it will return only after it reads or write at least 1+ byte. - Exception : if the first call requests a ZSTD_e_end directive and provides enough dstCapacity, the function delegates to ZSTD_compress2() which is always blocking. - @return provides a minimum amount of data remaining to be flushed from internal buffers or an error code, which can be tested using ZSTD_isError(). if @return != 0, flush is not fully completed, there is still some data left within internal buffers. This is useful for ZSTD_e_flush, since in this case more flushes are necessary to empty all buffers. For ZSTD_e_end, @return == 0 when internal buffers are fully flushed and frame is completed. - after a ZSTD_e_end directive, if internal buffer is not fully flushed (@return != 0), only ZSTD_e_end or ZSTD_e_flush operations are allowed. Before starting a new compression job, or changing compression parameters, it is required to fully flush internal buffers. - note: if an operation ends with an error, it may leave @cctx in an undefined state. Therefore, it's UB to invoke ZSTD_compressStream2() of ZSTD_compressStream() on such a state. In order to be re-employed after an error, a state must be reset, which can be done explicitly (ZSTD_CCtx_reset()), or is sometimes implied by methods starting a new compression job (ZSTD_initCStream(), ZSTD_compressCCtx())
+
+  **Upstream usage excerpt:**
+
+  ```c
+  do {
+      /* Compress into the output buffer and write all of the output to
+       * the file so we can reuse the buffer next iteration.
+       */
+      ZSTD_outBuffer output = { buffOut, buffOutSize, 0 };
+      size_t const remaining = ZSTD_compressStream2(cctx, &output , &input, mode);
+      CHECK_ZSTD(remaining);
+      fwrite_orDie(buffOut, output.pos, fout);
+      /* If we're on the last chunk we're finished when zstd returns 0,
+       * which means its consumed all the input AND finished the frame.
+       * Otherwise, we're finished when we've consumed all the input.
+       */
+      finished = lastChunk ? (remaining == 0) : (input.pos == input.size);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
+
+  Source: [zstd.h:826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L826) · [zstd.h:853](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L853)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9f378ce5eb81d8eb).
+
+- [`archive\compressStream2_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L12730)
+
+  Same as ZSTD_compressStream2(), but using only integral types as arguments. This variant might be helpful for binders from dynamic languages which have troubles handling structures containing memory pointers.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zstd\compressStream2_simpleArgs(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; dstPos := input_dstPos; src := input_src; srcSize := input_srcSize; srcPos := input_srcPos; endOp := input_endOp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zstd.h:2501](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2501) · [zstd.h:2507](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2507)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_1324394bcea9a01a).
+
+- [`archive\deflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L10110)
+
+  Returns the sliding dictionary being maintained by deflate. dictLength is set to the number of bytes in the dictionary, and that many bytes are copied to dictionary. dictionary must have enough space, where 32768 bytes is always enough. If deflateGetDictionary() is called with dictionary equal to Z_NULL, then only the dictionary length is returned, and nothing is copied. Similarly, if dictLength is Z_NULL, then it is not set.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\deflateCopy(dest := input_dest; source := input_source)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [deflate.c:1331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/deflate.c#L1331) · [zlib.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L665)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_e82eb228d2f5d3e6).
+
+- [`archive\deflatePending`](../../docs/core_catalog/bindings/archive.lm2#L10922)
+
+  deflateBound() returns an upper bound on the compressed size after deflation of sourceLen bytes. It must be called after deflateInit() or deflateInit2(), and after deflateSetHeader() or deflateSetDictionary(), if used. This would be used to allocate an output buffer for deflation in a single pass, and so would be called before deflate(). If that first deflate() call is provided the sourceLen input bytes, an output buffer allocated to the size returned by deflateBound(), and the flush value Z_FINISH, then deflate() is guaranteed to return Z_STREAM_END. Note that it is possible for the compressed size to be larger than the value returned by deflateBound() if flush options other than Z_FINISH or Z_NO_FLUSH are used.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\deflatePending(strm := input_strm; pending := input_pending; bits := input_bits)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L772) · [zlib.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L788)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c9b9bfdb872fe6a4).
+
+- [`archive\deflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L10789)
+
+  deflateUsed() returns in *bits the most recent number of deflate bits used in the last byte when flushing to a byte boundary. The result is in 1..8, or 0 if there has not yet been a flush. This helps determine the location of the last bit of a deflate stream.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\deflatePrime(strm := input_strm; bits := input_bits; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L808) · [zlib.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L818)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_5b4cc48e2fc4e58c).
+
+- [`archive\deflateSetHeader`](../../docs/core_catalog/bindings/archive.lm2#L10555)
+
+  deflatePrime() inserts bits in the deflate output stream. The intent is that this function is used to start off the deflate output with the bits leftover from a previous deflate stream when appending to it. As such, this function can only be used for raw deflate, and must be used before the first deflate() call after a deflateInit2() or deflateReset(). bits must be less than or equal to 16, and that many of the least significant bits of value will be inserted in the output.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\deflateSetHeader(strm := input_strm; head := input_head)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L821) · [zlib.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L835)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_b5680217daa75adf).
+
+- [`archive\deflateUsed`](../../docs/core_catalog/bindings/archive.lm2#L10905)
+
+  deflatePending() returns the number of bytes and bits of output that have been generated, but not yet provided in the available output. The bytes not provided would be due to the available output space having been consumed. The number of bits of output not provided are between 0 and 7, where they await more bits to join them in order to fill out a full byte. If pending or bits are Z_NULL, then those values are not set.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\deflateUsed(strm := input_strm; bits := input_bits)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L791) · [zlib.h:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L806)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_892497a51e2ef979).
+
+- [`archive\heatshrink_encoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L149)
+
+  Notify the encoder that the input stream is finished. If the return value is HSER_FINISH_MORE, there is still more output, so call heatshrink_encoder_poll and repeat.
+
+  **Call shape:**
+
+  ```lm2
+  archive\heatshrink\heatshrink_encoder_finish(hse := input_hse)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [heatshrink_encoder.h:104](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L104) · [heatshrink_encoder.h:107](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L107)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_b8588be1a24e967b).
+
+- [`archive\heatshrink_encoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L110)
+
+  Poll for output from the encoder, copying at most OUT_BUF_SIZE bytes into OUT_BUF (setting *OUTPUT_SIZE to the actual amount copied).
+
+  **Call shape:**
+
+  ```lm2
+  archive\heatshrink\heatshrink_encoder_poll(hse := input_hse; out_buf := input_out_buf; out_buf_size := input_out_buf_size; output_size := input_output_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [heatshrink_encoder.h:99](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L99) · [heatshrink_encoder.h:101](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L101)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_856c4373ec4ffde1).
+
+- [`archive\heatshrink_encoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L93)
+
+  Sink up to SIZE bytes from IN_BUF into the encoder. INPUT_SIZE is set to the number of bytes actually sunk (in case a buffer was filled.).
+
+  **Call shape:**
+
+  ```lm2
+  archive\heatshrink\heatshrink_encoder_sink(hse := input_hse; in_buf := input_in_buf; size := input_size; input_size := input_input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [heatshrink_encoder.h:93](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L93) · [heatshrink_encoder.h:96](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L96)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_658a875594e807c2).
+
+- [`archive\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6776)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\deflateEnd(pStream := input_pStream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:518](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L518)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_39dd0fd99208c9a9).
+
+- [`archive\mz_deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6803)
+
+  MZ_STREAM_ERROR if the stream is bogus.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_deflateEnd(pStream := input_pStream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:394](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L394) · [miniz.h:395](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L395)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_fd55cfad963f3f8e).
+
+- [`archive\zlib\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L10143)
+
+  deflate compresses as much data as possible, and stops when the input buffer becomes empty or the output buffer becomes full. It may introduce some output latency (reading input without producing any output) except when forced to flush.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\deflateEnd(strm := input_strm)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L255) · [zlib.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L367)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_1ffcad38347ab4e5).
 
 ### Processing a complete block
 
@@ -271,63 +1891,890 @@ The example check expects: `113`.
 | `data`, `size`, `pc`, `state` | `z7_BranchConv*` filters transform instructions in `data` in place: `size` is bytes and `pc` the starting address. The X86 variant carries state between chunks in `state`. |
 | `writeEndMark`, `filterMode`, `lc`, `lp`, `pb`, `fb`, `numThreads` | LZMA settings: end marker, x86 filter, literal/position context bits, fast-match search length and thread count. |
 
-- [`archive\LZ4F_compressFrame`](../../docs/core_catalog/bindings/archive.lm2#L1713) — Compress srcBuffer content into an LZ4-compressed frame.
-- [`archive\LZ4F_compressionLevel_max`](../../docs/core_catalog/bindings/archive.lm2#L2164)
-- [`archive\compress_HC`](../../docs/core_catalog/bindings/archive.lm2#L1238) — Compress data from `src` into `dst`, using the powerful but slower "HC" algorithm. `dst` must be already allocated.
-- [`archive\compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L1382)
-- [`archive\compress_default`](../../docs/core_catalog/bindings/archive.lm2#L1192) — Compresses 'srcSize' bytes from buffer 'src' into already allocated 'dst' buffer of size 'dstCapacity'.
-- [`archive\compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1224) — Same as LZ4_compress_default(), but allows selection of "acceleration" factor.
-- [`archive\compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L1397)
-- [`archive\setCompressionLevel`](../../docs/core_catalog/bindings/archive.lm2#L1047) — v1.8.0+ (experimental) It's possible to change compression level between successive invocations of LZ4_compress_HC_continue*() for dynamic adaptation.
-- [`archive\Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L3170)
-- [`archive\Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4047)
-- [`archive\LzmaCompress`](../../docs/core_catalog/bindings/archive.lm2#L4014)
-- [`archive\LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4749)
-- [`archive\LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L3257)
-- [`archive\LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L4068)
-- [`archive\XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4734)
-- [`archive\Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3132)
-- [`archive\Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L4653)
-- [`archive\zstd\compress`](../../docs/core_catalog/bindings/archive.lm2#L14967) — Compresses `src` content as a single zstd compressed frame into already allocated `dst`.
-- [`archive\zstd\compress2`](../../docs/core_catalog/bindings/archive.lm2#L14539) — Behave the same as ZSTD_compressCCtx(), but compression parameters are set using the advanced API. (note that this entry point doesn't even expose a compression level parameter).
-- [`archive\compressBlock`](../../docs/core_catalog/bindings/archive.lm2#L14544)
-- [`archive\compressCCtx`](../../docs/core_catalog/bindings/archive.lm2#L14495) — Same as ZSTD_compress(), using an explicit ZSTD_CCtx.
-- [`archive\compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L14256) — Compress an array of ZSTD_Sequence, associated with @src buffer, into dst. @src contains the entire input (not just the literals).
-- [`archive\compressSequencesAndLiterals`](../../docs/core_catalog/bindings/archive.lm2#L14355) — This is a variant of ZSTD_compressSequences() which, instead of receiving (src,srcSize) as input parameter, receives (literals,litSize), aka all the literals, already extracted and laid out into a single continuous buffer.
-- [`archive\compress_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14336)
-- [`archive\generateSequences`](../../docs/core_catalog/bindings/archive.lm2#L14592)
-- [`archive\compress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12605) — Compresses the source buffer into the destination buffer.
-- [`archive\compress_z`](../../docs/core_catalog/bindings/archive.lm2#L12570) — Compresses the source buffer into the destination buffer. sourceLen is the byte length of the source buffer.
-- [`archive\compress`](../../docs/core_catalog/bindings/archive.lm2#L8632)
-- [`archive\compress2`](../../docs/core_catalog/bindings/archive.lm2#L8710)
-- [`archive\deflate`](../../docs/core_catalog/bindings/archive.lm2#L8409)
-- [`archive\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L8647)
-- [`archive\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9633)
-- [`archive\mz_compress`](../../docs/core_catalog/bindings/archive.lm2#L8637)
-- [`archive\mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L8715)
-- [`archive\mz_deflate`](../../docs/core_catalog/bindings/archive.lm2#L8419)
-- [`archive\mz_uncompress`](../../docs/core_catalog/bindings/archive.lm2#L8642)
-- [`archive\mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9628)
-- [`archive\tdefl_compress`](../../docs/core_catalog/bindings/archive.lm2#L8922)
-- [`archive\tdefl_compress_buffer`](../../docs/core_catalog/bindings/archive.lm2#L8973) — tdefl_compress_buffer() always consumes the entire input buffer.
-- [`archive\tdefl_compress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9132)
-- [`archive\tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9152)
-- [`archive\tdefl_compress_mem_to_output`](../../docs/core_catalog/bindings/archive.lm2#L9118)
-- [`archive\tdefl_get_prev_return_status`](../../docs/core_catalog/bindings/archive.lm2#L9574)
-- [`archive\uncompress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12955) — Same as uncompress, except that sourceLen is a pointer, where the length of the source is *sourceLen.
-- [`archive\uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L12575) — Decompresses the source buffer into the destination buffer. sourceLen is the byte length of the source buffer.
-- [`archive\z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3801)
-- [`archive\z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3840)
-- [`archive\z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3850)
-- [`archive\z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3860)
-- [`archive\z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3870)
-- [`archive\z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3880)
-- [`archive\z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3890)
-- [`archive\z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3900)
-- [`archive\zlib\compress`](../../docs/core_catalog/bindings/archive.lm2#L12551)
-- [`archive\zlib\compress2`](../../docs/core_catalog/bindings/archive.lm2#L12590)
-- [`archive\zlib\deflate`](../../docs/core_catalog/bindings/archive.lm2#L12196) — deflate compresses as much data as possible, and stops when the input buffer becomes empty or the output buffer becomes full.
-- [`archive\zlib\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L12556)
-- [`archive\zlib\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L12950)
+- [`archive\LZ4F_compressFrame`](../../docs/core_catalog/bindings/archive.lm2#L1443)
+
+  Compress srcBuffer content into an LZ4-compressed frame. It's a one shot operation, all input content is consumed, and all output is generated.
+
+  **Result:** : number of bytes written into dstBuffer.
+  or an error code if it fails (can be tested using LZ4F_isError())
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_compressFrame(dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; srcBuffer := input_srcBuffer; srcSize := input_srcSize; preferencesPtr := input_preferencesPtr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4frame.c:641](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L641) · [lz4frame.h:264](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L264)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4c9e983d4377eba2).
+
+- [`archive\LZ4F_compressionLevel_max`](../../docs/core_catalog/bindings/archive.lm2#L2312)
+
+  **Result:** maximum allowed compression level (currently: 12)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_compressionLevel_max()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [lz4frame.h:297](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L297) · [lz4frame.h:300](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L300)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_519ff7bfd8138dc3).
+
+- [`archive\compress_HC`](../../docs/core_catalog/bindings/archive.lm2#L1153)
+
+  Compress data from `src` into `dst`, using the powerful but slower "HC" algorithm. `dst` must be already allocated. Compression is guaranteed to succeed if `dstCapacity >= LZ4_compressBound(srcSize)` (see "lz4.h") Max supported `srcSize` value is LZ4_MAX_INPUT_SIZE (see "lz4.h") `compressionLevel` : any value between 1 and LZ4HC_CLEVEL_MAX will work. Levels 1 and 2 are identical : the fastest HC mode (since v1.10.0). Levels 3 to 9 trade speed for ratio (LZ4HC_CLEVEL_DEFAULT is 9). Levels from LZ4HC_CLEVEL_OPT_MIN (10) use the optimal parser, the slowest. Values < 1 select LZ4HC_CLEVEL_DEFAULT. Values > LZ4HC_CLEVEL_MAX behave the same as LZ4HC_CLEVEL_MAX.
+
+  **Result:** : the number of bytes written into 'dst'
+  or 0 if compression fails.
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\compress_HC(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; compressionLevel := input_compressionLevel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4hc.h:55](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L55) · [lz4hc.h:69](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L69)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_5cf766a8517df0ea).
+
+- [`archive\compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L1299)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\compress_HC_extStateHC(stateHC := input_stateHC; src := input_src; dst := input_dst; srcSize := input_srcSize; maxDstSize := input_maxDstSize; compressionLevel := input_compressionLevel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4hc.h:83](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L83)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_c15dbbceb7724a9e).
+
+- [`archive\compress_default`](../../docs/core_catalog/bindings/archive.lm2#L1062)
+
+  Compresses 'srcSize' bytes from buffer 'src' into already allocated 'dst' buffer of size 'dstCapacity'. Compression is guaranteed to succeed if 'dstCapacity' >= LZ4_compressBound(srcSize). It also runs faster, so it's a recommended setting. If the function cannot compress 'src' into a more limited 'dst' budget, compression stops *immediately*, and the function result is zero. In which case, 'dst' content is undefined (invalid).
+
+  **Result:** : the number of bytes written into buffer 'dst' (necessarily <= dstCapacity)
+  or 0 if compression fails
+  Note : This function is protected against buffer overflow scenarios (never writes outside 'dst' buffer, nor read outside 'source' buffer).
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\compress_default(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L181) · [lz4.h:195](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L195)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_0ca034a42c30754a).
+
+- [`archive\compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1132)
+
+  Same as LZ4_compress_default(), but allows selection of "acceleration" factor. The larger the acceleration value, the faster the algorithm, but also the lesser the compression. It's a trade-off. It can be fine tuned, with each successive value providing roughly +~3% to speed. An acceleration value of "1" is the same as regular LZ4_compress_default() Values <= 0 will be replaced by LZ4_ACCELERATION_DEFAULT (currently == 1, see LZ4_STATIC_LINKING_ONLY section). Values > LZ4_ACCELERATION_MAX will be replaced by LZ4_ACCELERATION_MAX (currently == 65537, see LZ4_STATIC_LINKING_ONLY section).
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\compress_fast(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4.h:235](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L235) · [lz4.h:243](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L243)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b1e0a8d65957c079).
+
+- [`archive\compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L1318)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\compress_fast_extState(state := input_state; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4.h:253](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L253)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_88d9eb840c3b84e6).
+
+- [`archive\setCompressionLevel`](../../docs/core_catalog/bindings/archive.lm2#L1898)
+
+  v1.8.0+ (experimental) It's possible to change compression level between successive invocations of LZ4_compress_HC_continue*() for dynamic adaptation.
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\setCompressionLevel(LZ4_streamHCPtr := input_LZ4_streamHCPtr; compressionLevel := input_compressionLevel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4hc.h:333](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L333) · [lz4hc.h:338](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L338)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b22312df03c82294).
+
+- [`archive\Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L3061)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Lzma2Enc_Encode2(p := input_p; outStream := input_outStream; outBuf := input_outBuf; outBufSize := input_outBufSize; inStream := input_inStream; inData := input_inData; inDataSize := input_inDataSize; progress := input_progress)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Lzma2Enc.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L49)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bbff482c048867b0).
+
+- [`archive\Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3980)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Lzma86_Encode(dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; level := input_level; dictSize := input_dictSize; filterMode := input_filterMode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Lzma86.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L71)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_85de16af4b40dca2).
+
+- [`archive\LzmaCompress`](../../docs/core_catalog/bindings/archive.lm2#L3696)
+
+  LzmaCompress ------------
+
+  **Result:** SZ_OK               - OK
+  SZ_ERROR_MEM        - Memory allocation error
+  SZ_ERROR_PARAM      - Incorrect paramater
+  SZ_ERROR_OUTPUT_EOF - output buffer overflow
+  SZ_ERROR_THREAD     - errors in multithreading functions (only for Mt version)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LzmaCompress(dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; outProps := input_outProps; outPropsSize := input_outPropsSize; level := input_level; dictSize := input_dictSize; lc := input_lc; lp := input_lp; pb := input_pb; fb := input_fb; numThreads := input_numThreads)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [LzmaLib.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L28) · [LzmaLib.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L103)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_dbb5fe3d0f1a2708).
+
+- [`archive\LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3104)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LzmaEnc_Encode(p := input_p; outStream := input_outStream; inStream := input_inStream; progress := input_progress; alloc := input_alloc; allocBig := input_allocBig)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [LzmaEnc.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L71)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3c868520d8d317e5).
+
+- [`archive\LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L3180)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LzmaEnc_MemEncode(p := input_p; dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; writeEndMark := input_writeEndMark; progress := input_progress; alloc := input_alloc; allocBig := input_allocBig)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [LzmaEnc.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L73)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_20ac83f2ab6dd867).
+
+- [`archive\LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L3958)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LzmaEncode(dest := input_dest; destLen := input_destLen; src := input_src; srcLen := input_srcLen; props := input_props; propsEncoded := input_propsEncoded; propsSize := input_propsSize; writeEndMark := input_writeEndMark; progress := input_progress; alloc := input_alloc; allocBig := input_allocBig)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [LzmaEnc.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L79)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_93b2bea978caf310).
+
+- [`archive\XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3223)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\XzEnc_Encode(p := input_p; outStream := input_outStream; inStream := input_inStream; progress := input_progress)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [XzEnc.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L53)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_180a177dbb38e2f1).
+
+- [`archive\Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3348)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Xz_Encode(outStream := input_outStream; inStream := input_inStream; props := input_props; progress := input_progress)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [XzEnc.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L55)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_31b9667a45821fde).
+
+- [`archive\Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L2831)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Xz_EncodeEmpty(outStream := input_outStream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [XzEnc.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L58)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c69014159b831da0).
+
+- [`archive\zstd\compress`](../../docs/core_catalog/bindings/archive.lm2#L12197)
+
+  Compresses `src` content as a single zstd compressed frame into already allocated `dst`. NOTE: Providing `dstCapacity >= ZSTD_compressBound(srcSize)` guarantees that zstd will have enough space to successfully compress the data.
+
+  **Result:** : compressed size written into `dst` (<= `dstCapacity),
+  or an error code if it fails (which can be tested using ZSTD_isError()).
+
+  **Upstream usage excerpt:**
+
+  ```c
+
+  /* Compress.
+   * If you are doing many compressions, you may want to reuse the context.
+   * See the multiple_simple_compression.c example.
+   */
+  size_t const cSize = ZSTD_compress(cBuff, cBuffSize, fBuff, fSize, 1);
+  CHECK_ZSTD(cSize);
+
+  saveFile_orDie(oname, cBuff, cSize);
+
+  /* success */
+  printf("%25s : %6u -> %7u - %s \n", fname, (unsigned)fSize, (unsigned)cSize, oname);
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
+
+  Source: [zstd.h:154](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L154) · [zstd.h:160](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L160)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_401975d9a2ff1e21).
+
+- [`archive\zstd\compress2`](../../docs/core_catalog/bindings/archive.lm2#L12704)
+
+  Behave the same as ZSTD_compressCCtx(), but compression parameters are set using the advanced API. (note that this entry point doesn't even expose a compression level parameter). ZSTD_compress2() always starts a new frame. Should cctx hold data from a previously unfinished frame, everything about it is forgotten. - Compression parameters are pushed into CCtx before starting compression, using ZSTD_CCtx_set*() - The function is always blocking, returns when compression is completed. NOTE: Providing `dstCapacity >= ZSTD_compressBound(srcSize)` guarantees that zstd will have enough space to successfully compress the data, though it is possible it fails for other reasons.
+
+  **Result:** : compressed size written into `dst` (<= `dstCapacity),
+  or an error code if it fails (which can be tested using ZSTD_isError()).
+
+  **Call shape:**
+
+  ```lm2
+  archive\zstd\compress2(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zstd.h:637](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L637) · [zstd.h:649](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L649)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_3168cdfe9fad46f0).
+
+- [`archive\compressBlock`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_fa9b04f6f2324929)
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [zstd.h:3285](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3285)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_fa9b04f6f2324929).
+
+- [`archive\compressCCtx`](../../docs/core_catalog/bindings/archive.lm2#L12630)
+
+  Same as ZSTD_compress(), using an explicit ZSTD_CCtx. Important : in order to mirror `ZSTD_compress()` behavior, this function compresses at the requested compression level, __ignoring any other advanced parameter__ . If any advanced parameter was set using the advanced API, they will all be reset. Only @compressionLevel remains.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zstd\compressCCtx(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; compressionLevel := input_compressionLevel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zstd.h:306](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L306) · [zstd.h:314](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L314)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4d2b4f8b1c29abc9).
+
+- [`archive\compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L12576)
+
+  Compress an array of ZSTD_Sequence, associated with @src buffer, into dst. contains the entire input (not just the literals). If @srcSize > sum(sequence.length), the remaining bytes are considered all literals If a dictionary is included, then the cctx should reference the dict (see: ZSTD_CCtx_refCDict(), ZSTD_CCtx_loadDictionary(), etc.). The entire source is compressed into a single frame.
+
+  **Result:** : final compressed size, or a ZSTD error code.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zstd\compressSequences(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; inSeqs := input_inSeqs; inSeqsSize := input_inSeqsSize; src := input_src; srcSize := input_srcSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zstd.h:1712](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1712) · [zstd.h:1749](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1749)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6f432648a70fbf44).
+
+- [`archive\compressSequencesAndLiterals`](../../docs/core_catalog/bindings/archive.lm2#L12607)
+
+  This is a variant of ZSTD_compressSequences() which, instead of receiving (src,srcSize) as input parameter, receives (literals,litSize), aka all the literals, already extracted and laid out into a single continuous buffer. This can be useful if the process generating the sequences also happens to generate the buffer of literals, thus skipping an extraction + caching stage. It's a speed optimization, useful when the right conditions are met, but it also features the following limitations: - Only supports explicit delimiter mode - Currently does not support Sequences validation (so input Sequences are trusted) - Not compatible with frame checksum, which must be disabled - If any block is incompressible, will fail and return an error - @litSize must be == sum of all @.litLength fields in @inSeqs. Any discrepancy will generate an error. - @litBufCapacity is the size of the underlying buffer into which literals are written, starting at address @literals. must be at least 8 bytes larger than @litSize. - @decompressedSize must be correct, and correspond to the sum of all Sequences. Any discrepancy will generate an error. - Each block must regenerate at most ZSTD_BLOCKSIZE_MAX bytes, or less with a smaller window or ZSTD_c_maxBlockSize. A larger block will generate an error.
+
+  **Result:** : final compressed size, or a ZSTD error code.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zstd\compressSequencesAndLiterals(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; inSeqs := input_inSeqs; nbSequences := input_nbSequences; literals := input_literals; litSize := input_litSize; litBufCapacity := input_litBufCapacity; decompressedSize := input_decompressedSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zstd.h:1755](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1755) · [zstd.h:1776](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1776)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_35a5ef2b5d261329).
+
+- [`archive\compress_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c95e85baefd4e85b)
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [zstd.h:2067](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2067)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c95e85baefd4e85b).
+
+- [`archive\generateSequences`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_90803b6c8419d2ee)
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [zstd.h:1695](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1695)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_90803b6c8419d2ee).
+
+- [`archive\compress2_z`](../../docs/core_catalog/bindings/archive.lm2#L11062)
+
+  =========================================================================== Compresses the source buffer into the destination buffer. The level parameter has the same meaning as in deflateInit. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least 0.1% larger than sourceLen plus 12 bytes. Upon exit, destLen is the actual size of the compressed buffer.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\compress2_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen; level := input_level)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [compress.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/compress.c#L11) · [zlib.h:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1295)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_8efb72d423249d2d).
+
+- [`archive\compress_z`](../../docs/core_catalog/bindings/archive.lm2#L11078)
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\compress_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1277)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_a9a44b5bf4e2afda).
+
+- [`archive\compress`](../../docs/core_catalog/bindings/archive.lm2#L7175)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\compress(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:526](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L526)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_bc952607fe3b0677).
+
+- [`archive\compress2`](../../docs/core_catalog/bindings/archive.lm2#L7150)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\compress2(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len; level := input_level)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:530](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L530)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_a4ba37a309eadc2d).
+
+- [`archive\deflate`](../../docs/core_catalog/bindings/archive.lm2#L7233)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\deflate(pStream := input_pStream; flush := input_flush)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:514](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L514)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c49669106104b040).
+
+- [`archive\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L7201)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\uncompress(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:567](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L567)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_604230d50754f693).
+
+- [`archive\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L7132)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\uncompress2(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; pSource_len := input_pSource_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:572](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L572)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_33dafdf976016d37).
+
+- [`archive\mz_compress`](../../docs/core_catalog/bindings/archive.lm2#L7184)
+
+  Returns MZ_OK on success, or one of the error codes from mz_deflate() on failure.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_compress(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:401](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L401) · [miniz.h:402](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L402)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_72023918e9f80a10).
+
+- [`archive\mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L7159)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_compress2(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len; level := input_level)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:403](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L403)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_555c2ee30d704c4f).
+
+- [`archive\mz_deflate`](../../docs/core_catalog/bindings/archive.lm2#L7247)
+
+  MZ_BUF_ERROR if no forward progress is possible because the input and/or output buffers are empty. (Fill up the input buffer or free up some output space and try again.)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_deflate(pStream := input_pStream; flush := input_flush)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:388](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L388) · [miniz.h:389](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L389)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_40d79121165e2875).
+
+- [`archive\mz_uncompress`](../../docs/core_catalog/bindings/archive.lm2#L7193)
+
+  Returns MZ_OK on success, or one of the error codes from mz_inflate() on failure.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_uncompress(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:442](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L442) · [miniz.h:443](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L443)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_a6632eacde0ce3b4).
+
+- [`archive\mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L7124)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_uncompress2(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; pSource_len := input_pSource_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz.h:444](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L444)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_7b92bb30ed781088).
+
+- [`archive\tdefl_compress`](../../docs/core_catalog/bindings/archive.lm2#L8274)
+
+  Compresses a block of data, consuming as much of the specified input buffer as possible, and writing as much compressed data to the specified output buffer as possible.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\tdefl_compress(d := input_d; pIn_buf := input_pIn_buf; pIn_buf_size := input_pIn_buf_size; pOut_buf := input_pOut_buf; pOut_buf_size := input_pOut_buf_size; flush := input_flush)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_tdef.h:171](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L171) · [miniz_tdef.h:172](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L172)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0b5571d1266fa001).
+
+- [`archive\tdefl_compress_buffer`](../../docs/core_catalog/bindings/archive.lm2#L8291)
+
+  tdefl_compress_buffer() always consumes the entire input buffer.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\tdefl_compress_buffer(d := input_d; pIn_buf := input_pIn_buf; in_buf_size := input_in_buf_size; flush := input_flush)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_tdef.h:175](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L175) · [miniz_tdef.h:176](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L176)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d0fc3ca227724ffa).
+
+- [`archive\tdefl_compress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L7099)
+
+  The caller must free() the returned block when it's no longer needed.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\tdefl_compress_mem_to_heap(pSrc_buf := input_pSrc_buf; src_buf_len := input_src_buf_len; pOut_len := input_pOut_len; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_tdef.h:55](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L55) · [miniz_tdef.h:56](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L56)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_62a1477e58e0e8d6).
+
+- [`archive\tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L7402)
+
+  Returns 0 on failure.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\tdefl_compress_mem_to_mem(pOut_buf := input_pOut_buf; out_buf_len := input_out_buf_len; pSrc_buf := input_pSrc_buf; src_buf_len := input_src_buf_len; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_tdef.h:59](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L59) · [miniz_tdef.h:60](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L60)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ac070b74ea31a6c0).
+
+- [`archive\tdefl_compress_mem_to_output`](../../docs/core_catalog/bindings/archive.lm2#L7082)
+
+  tdefl_compress_mem_to_output() compresses a block to an output stream. The above helpers use this function internally.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\tdefl_compress_mem_to_output(pBuf := input_pBuf; buf_len := input_buf_len; pPut_buf_func := input_pPut_buf_func; pPut_buf_user := input_pPut_buf_user; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_tdef.h:78](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L78) · [miniz_tdef.h:79](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L79)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f3be2dd189ecc18e).
+
+- [`archive\tdefl_get_prev_return_status`](../../docs/core_catalog/bindings/archive.lm2#L8537)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\tdefl_get_prev_return_status(d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_tdef.h:178](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L178)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_cb94c40d311a2973).
+
+- [`archive\uncompress2_z`](../../docs/core_catalog/bindings/archive.lm2#L11041)
+
+  =========================================================================== Decompresses the source buffer into the destination buffer. *sourceLen is the byte length of the source buffer. Upon entry, *destLen is the total size of the destination buffer, which must be large enough to hold the entire uncompressed data. (The size of the uncompressed data must have been saved previously by the compressor and transmitted to the decompressor by some mechanism outside the scope of this compression library.) Upon exit, destLen is the size of the decompressed data and *sourceLen is the number of source bytes consumed. Upon return, source + *sourceLen points to the first unused input byte.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\uncompress2_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [uncompr.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/uncompr.c#L11) · [zlib.h:1341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1341)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_20877c6265cc66a2).
+
+- [`archive\uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L11086)
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\uncompress_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1321)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_dbaa616433522d1d).
+
+- [`archive\z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3837)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\z7_BranchConvSt_X86_Enc(data := input_data; size := input_size; pc := input_pc; state := input_state)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Bra.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L28)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b3f194cd65c394fe).
+
+- [`archive\z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3729)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\z7_BranchConv_ARM64_Enc(data := input_data; size := input_size; pc := input_pc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Bra.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L34)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a2cf273a70493174).
+
+- [`archive\z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3743)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\z7_BranchConv_ARMT_Enc(data := input_data; size := input_size; pc := input_pc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Bra.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L36)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1e5db40db9c4326a).
+
+- [`archive\z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3757)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\z7_BranchConv_ARM_Enc(data := input_data; size := input_size; pc := input_pc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Bra.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L35)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6af1ada2d827e494).
+
+- [`archive\z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3771)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\z7_BranchConv_IA64_Enc(data := input_data; size := input_size; pc := input_pc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Bra.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L39)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c5f45196498a6485).
+
+- [`archive\z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3785)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\z7_BranchConv_PPC_Enc(data := input_data; size := input_size; pc := input_pc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Bra.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L37)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_28c433a141d7c620).
+
+- [`archive\z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3799)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\z7_BranchConv_RISCV_Enc(data := input_data; size := input_size; pc := input_pc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Bra.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L40)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_10658db91cc58661).
+
+- [`archive\z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3813)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\z7_BranchConv_SPARC_Enc(data := input_data; size := input_size; pc := input_pc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Bra.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L38)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_eaa9173fe6d60cde).
+
+- [`archive\zlib\compress`](../../docs/core_catalog/bindings/archive.lm2#L10970)
+
+  The following utility functions are implemented on top of the basic stream-oriented functions. To simplify the interface, some default options are assumed (compression level and memory usage, standard memory allocation functions). The source code of these utility functions can be modified if you need special options. The _z versions of the functions use the size_t type for lengths. Note that a long is 32 bits on Windows.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\compress(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:1266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1266) · [zlib.h:1275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1275)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_f8a226c7916c7675).
+
+- [`archive\zlib\compress2`](../../docs/core_catalog/bindings/archive.lm2#L11002)
+
+  Compresses the source buffer into the destination buffer. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least the value returned by compressBound(sourceLen). Upon exit, destLen is the actual size of the compressed data. compress() is equivalent to compress2() with a level parameter of Z_DEFAULT_COMPRESSION.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\compress2(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen; level := input_level)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1279) · [zlib.h:1292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1292)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0732eecb50673d02).
+
+- [`archive\zlib\deflate`](../../docs/core_catalog/bindings/archive.lm2#L10684)
+
+  ZEXTERN int ZEXPORT deflateInit(z_streamp strm, int level);
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\deflate(strm := input_strm; flush := input_flush)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L231) · [zlib.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L254)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_7ab0247d4e073e7f).
+
+- [`archive\zlib\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L10980)
+
+  compressBound() returns an upper bound on the compressed size after compress() or compress2() on sourceLen bytes. It would be used before a compress() or compress2() call to allocate the destination buffer.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\uncompress(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:1313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1313) · [zlib.h:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1319)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_1b2367fd3fbb099e).
+
+- [`archive\zlib\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L11021)
+
+  Decompresses the source buffer into the destination buffer. sourceLen is the byte length of the source buffer. On entry, *destLen is the total size of the destination buffer, which must be large enough to hold the entire uncompressed data. (The size of the uncompressed data must have been saved previously by the compressor and transmitted to the decompressor by some mechanism outside the scope of this compression library.) On exit, *destLen is the actual size of the uncompressed data.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\uncompress2(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:1323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1323) · [zlib.h:1339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1339)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_fd975ff62d3200b7).
 
 [All operator groups](../operators.en.md) · [Archives and compression](archive.en.md)

@@ -1,0 +1,93 @@
+C99Help_knowledge_extra_matio:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "knowledge_extra:matio"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/knowledge_extra_matio.lmx"
+    []char: methodGuide "help/knowledge_extra_matio.md#method-capi_4b7870784a51d670"
+    Brief:
+        []char: title "MAT-file array indexing"
+        []char: summary "Read and write MATLAB MAT arrays with explicit dimension and element-type information."
+        []char: operation "Convert one-based subscripts [2,3] in dimensions [2,3] to zero-based linear offset 5."
+        []char: nativeSymbol "Mat_CalcSingleSubscript"
+        []char: cDeclaration "EXTERN int Mat_CalcSingleSubscript ( int rank , const int * dims , const int * subs )"
+        []char: nativeResult "EXTERN int"
+        []char: resultModel "c.lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+        []char: adapterResult "c.lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+        []char: version "1.6.0"
+        []char: license "BSD-2-Clause AND CC0-1.0 AND LicenseRef-snprintf-permissive"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Индексация массивов MAT"
+            []char: summary "Чтение и запись массивов MATLAB MAT с явными размерностями и типом элементов."
+            []char: operation "Преобразование индексов [2,3] с нумерацией от 1 в массиве размером 2 × 3 в линейное смещение 5 с нумерацией от 0."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        []char: entry "capi_4b7870784a51d670"
+        []char: adapter "document\\matrix\\Mat_CalcSingleSubscript"
+        []char: call "document\\matrix\\Mat_CalcSingleSubscript"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "rank"
+            []char: meaning "Number of dimensions."
+            []char: valueNotation "2"
+        argument01:
+            []char: name "dims"
+            []char: meaning "Readable native int array [2,3]."
+        argument02:
+            []char: name "subs"
+            []char: meaning "Readable native int array [2,3], using MATIO one-based multidimensional subscripts."
+    ---
+    Examples:
+        usage:
+            int: rank
+            c.lmx_knowledge_extra_matio_readonly_int_f3e979897c: dims
+            c.lmx_knowledge_extra_matio_readonly_int_f3e979897c: subs
+            return: c.lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc
+            run:
+                return: document\matrix\Mat_CalcSingleSubscript(rank := rank; dims := dims; subs := subs)
+    ---
+    Tests:
+        []char: file "knowledge_extra_matio.help.lm2"
+        []char: entry "C99Help_knowledge_extra_matio\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_knowledge_extra_matio\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Convert one-based subscripts [2,3] in dimensions [2,3] to zero-based linear offset 5."
+        behavior:
+            int: rank
+            c.lmx_knowledge_extra_matio_readonly_int_f3e979897c: dims
+            c.lmx_knowledge_extra_matio_readonly_int_f3e979897c: subs
+            return: int
+            check:
+                int: input00_00 rank
+                c.lmx_knowledge_extra_matio_readonly_int_f3e979897c: input00_01 dims
+                c.lmx_knowledge_extra_matio_readonly_int_f3e979897c: input00_02 subs
+                c.lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc: actual00 C99Help_knowledge_extra_matio\Examples\usage\run(rank := input00_00; dims := input00_01; subs := input00_02)
+                if: actual00 != (5)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/matio/src/mat.c"
+            int: line 2165
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Multidimensional subscripts are one-relative and the returned linear subscript is zero-relative."
+            []char: sha256 "eb298c086c05ad637081e154f5e9e52715440473b634c56709d4afb1a65924e4"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/matio/src/mat.c"
+            int: line 2180
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The implementation sums each subscript minus one times all preceding dimensions."
+            []char: sha256 "eb298c086c05ad637081e154f5e9e52715440473b634c56709d4afb1a65924e4"
+        upstream000:
+            []char: url "https://codeload.github.com/tbeu/matio/tar.gz/refs/tags/v1.6.0"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

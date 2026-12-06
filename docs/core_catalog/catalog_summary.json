@@ -12,7 +12,7 @@
         "static_inline": 15,
         "callback": 5
       },
-      "catalog": "catalog/acoustic_jansson.lmx",
+      "catalog": "bindings/source/catalog/acoustic_jansson.lmx",
       "packages": [
         "document\\json"
       ]
@@ -28,12 +28,18 @@
         "function": 2393,
         "callback": 12
       },
-      "catalog": "catalog/acoustic_liquid_dsp.lmx",
+      "catalog": "bindings/source/catalog/acoustic_liquid_dsp.lmx",
       "packages": [
         "audio\\dsp"
       ]
     },
     {
+      "runtime_inputs": {
+        "build_copy": "share/quiet-profiles.json",
+        "canonical_profiles": "vendor/quiet/quiet-profiles.json",
+        "collection_demo_default": "Generated C byte array from the canonical JSON; no absolute source/build path needed at runtime",
+        "explicit_profile": "Caller-supplied JSON text, FILE or filename through the existing quiet API; explicit file failures are not replaced by default profiles"
+      },
       "component": "acoustic:quiet",
       "entries": 82,
       "callables": 82,
@@ -42,16 +48,10 @@
         "function": 73,
         "static_header_function": 9
       },
-      "catalog": "catalog/acoustic_quiet.lmx",
+      "catalog": "bindings/source/catalog/acoustic_quiet.lmx",
       "packages": [
         "audio\\modem"
-      ],
-      "runtime_inputs": {
-        "canonical_profiles": "vendor/quiet/quiet-profiles.json",
-        "build_copy": "share/quiet-profiles.json",
-        "collection_demo_default": "Generated C byte array from the canonical JSON; no absolute source/build path needed at runtime",
-        "explicit_profile": "Caller-supplied JSON text, FILE or filename through the existing quiet API; explicit file failures are not replaced by default profiles"
-      }
+      ]
     },
     {
       "component": "archives:cmp",
@@ -63,7 +63,7 @@
         "alias": 5,
         "callback": 3
       },
-      "catalog": "catalog/archives_cmp.lmx",
+      "catalog": "bindings/source/catalog/archives_cmp.lmx",
       "packages": [
         "document\\binary"
       ]
@@ -76,7 +76,7 @@
       "counts": {
         "function": 43
       },
-      "catalog": "catalog/archives_kuba_zip.lmx",
+      "catalog": "bindings/source/catalog/archives_kuba_zip.lmx",
       "packages": [
         "archive"
       ]
@@ -93,7 +93,7 @@
         "alias": 3,
         "template": 4
       },
-      "catalog": "catalog/archives_lzma_sdk.lmx",
+      "catalog": "bindings/source/catalog/archives_lzma_sdk.lmx",
       "packages": [
         "archive"
       ]
@@ -110,7 +110,7 @@
         "static_inline": 146,
         "callback": 11
       },
-      "catalog": "catalog/archives_mpack.lmx",
+      "catalog": "bindings/source/catalog/archives_mpack.lmx",
       "packages": [
         "document\\binary"
       ]
@@ -127,7 +127,7 @@
         "function": 39,
         "alias": 1
       },
-      "catalog": "catalog/archives_nanopb.lmx",
+      "catalog": "bindings/source/catalog/archives_nanopb.lmx",
       "packages": [
         "document\\binary"
       ]
@@ -142,7 +142,7 @@
         "function": 186,
         "callback": 3
       },
-      "catalog": "catalog/archives_zstd.lmx",
+      "catalog": "bindings/source/catalog/archives_zstd.lmx",
       "packages": [
         "archive"
       ]
@@ -155,7 +155,7 @@
       "counts": {
         "function": 135
       },
-      "catalog": "catalog/base_cephes.lmx",
+      "catalog": "bindings/source/catalog/base_cephes.lmx",
       "packages": [
         "math"
       ]
@@ -170,7 +170,7 @@
         "function_macro": 1,
         "function": 1
       },
-      "catalog": "catalog/base_cmpfit.lmx",
+      "catalog": "bindings/source/catalog/base_cmpfit.lmx",
       "packages": [
         "math\\fit"
       ]
@@ -185,7 +185,7 @@
         "callback": 4,
         "function_macro": 2
       },
-      "catalog": "catalog/base_cquadpack.lmx",
+      "catalog": "bindings/source/catalog/base_cquadpack.lmx",
       "packages": [
         "math\\integrate"
       ]
@@ -201,7 +201,7 @@
         "static_inline": 52,
         "function": 104
       },
-      "catalog": "catalog/base_curl.lmx",
+      "catalog": "bindings/source/catalog/base_curl.lmx",
       "packages": [
         "net"
       ]
@@ -215,7 +215,7 @@
         "function_macro": 71,
         "function": 280
       },
-      "catalog": "catalog/base_decnumber.lmx",
+      "catalog": "bindings/source/catalog/base_decnumber.lmx",
       "packages": [
         "number\\decimal"
       ]
@@ -229,7 +229,7 @@
         "function_macro": 4,
         "function": 16
       },
-      "catalog": "catalog/base_kissfft.lmx",
+      "catalog": "bindings/source/catalog/base_kissfft.lmx",
       "packages": [
         "math\\transform"
       ]
@@ -247,7 +247,7 @@
         "static_header_function": 3,
         "callback": 3
       },
-      "catalog": "catalog/base_klib.lmx",
+      "catalog": "bindings/source/catalog/base_klib.lmx",
       "packages": [
         "seq"
       ]
@@ -262,7 +262,7 @@
         "function_macro": 5,
         "function": 752
       },
-      "catalog": "catalog/base_libsodium.lmx",
+      "catalog": "bindings/source/catalog/base_libsodium.lmx",
       "packages": [
         "crypto",
         "random"
@@ -278,7 +278,7 @@
         "callback": 4,
         "function": 166
       },
-      "catalog": "catalog/base_libtommath.lmx",
+      "catalog": "bindings/source/catalog/base_libtommath.lmx",
       "packages": [
         "number\\bigint"
       ]
@@ -292,7 +292,7 @@
         "template": 1,
         "static_inline": 64
       },
-      "catalog": "catalog/base_linmath.lmx",
+      "catalog": "bindings/source/catalog/base_linmath.lmx",
       "packages": [
         "math\\linear"
       ]
@@ -310,7 +310,7 @@
         "function": 955,
         "static_header_function": 29
       },
-      "catalog": "catalog/base_mbedtls.lmx",
+      "catalog": "bindings/source/catalog/base_mbedtls.lmx",
       "packages": [
         "crypto",
         "crypto\\certificate",
@@ -329,7 +329,7 @@
         "function": 338,
         "callback": 5
       },
-      "catalog": "catalog/base_mpdecimal.lmx",
+      "catalog": "bindings/source/catalog/base_mpdecimal.lmx",
       "packages": [
         "number\\decimal"
       ]
@@ -344,7 +344,7 @@
         "function": 78,
         "static_inline": 18
       },
-      "catalog": "catalog/base_sljit.lmx",
+      "catalog": "bindings/source/catalog/base_sljit.lmx",
       "packages": [
         "code\\jit"
       ]
@@ -357,7 +357,7 @@
       "counts": {
         "function": 18
       },
-      "catalog": "catalog/base_sobol.lmx",
+      "catalog": "bindings/source/catalog/base_sobol.lmx",
       "packages": [
         "random"
       ]
@@ -370,7 +370,7 @@
       "counts": {
         "function": 118
       },
-      "catalog": "catalog/base_sparse_grid_hw.lmx",
+      "catalog": "bindings/source/catalog/base_sparse_grid_hw.lmx",
       "packages": [
         "math\\integrate"
       ]
@@ -385,7 +385,7 @@
         "function": 367,
         "function_macro": 2
       },
-      "catalog": "catalog/base_sqlite3.lmx",
+      "catalog": "bindings/source/catalog/base_sqlite3.lmx",
       "packages": [
         "db\\sql"
       ]
@@ -404,7 +404,7 @@
         "static_header_function": 649,
         "static_inline": 30
       },
-      "catalog": "catalog/base_stb.lmx",
+      "catalog": "bindings/source/catalog/base_stb.lmx",
       "packages": [
         "image",
         "math",
@@ -427,7 +427,7 @@
         "static_inline": 225,
         "alias": 6
       },
-      "catalog": "catalog/base_stc.lmx",
+      "catalog": "bindings/source/catalog/base_stc.lmx",
       "packages": [
         "seq"
       ]
@@ -440,7 +440,7 @@
       "counts": {
         "function": 544
       },
-      "catalog": "catalog/base_stroud_rule.lmx",
+      "catalog": "bindings/source/catalog/base_stroud_rule.lmx",
       "packages": [
         "math\\integrate"
       ]
@@ -455,7 +455,7 @@
         "function_macro": 10,
         "function": 89
       },
-      "catalog": "catalog/base_tinyspline.lmx",
+      "catalog": "bindings/source/catalog/base_tinyspline.lmx",
       "packages": [
         "math\\spline"
       ]
@@ -468,7 +468,7 @@
       "counts": {
         "function": 69
       },
-      "catalog": "catalog/base_wavelib.lmx",
+      "catalog": "bindings/source/catalog/base_wavelib.lmx",
       "packages": [
         "math\\transform"
       ]
@@ -482,7 +482,7 @@
         "static_inline": 1,
         "function": 7
       },
-      "catalog": "catalog/base_xoshiro.lmx",
+      "catalog": "bindings/source/catalog/base_xoshiro.lmx",
       "packages": [
         "random"
       ]
@@ -498,7 +498,7 @@
         "alias": 7,
         "callback": 4
       },
-      "catalog": "catalog/base_zlib.lmx",
+      "catalog": "bindings/source/catalog/base_zlib.lmx",
       "packages": [
         "archive"
       ]
@@ -513,7 +513,7 @@
         "function": 4,
         "static_header_function": 27
       },
-      "catalog": "catalog/bundles_extra_cute_aseprite.lmx",
+      "catalog": "bindings/source/catalog/bundles_extra_cute_aseprite.lmx",
       "packages": [
         "image\\sprite"
       ]
@@ -529,7 +529,7 @@
         "function": 37,
         "static_header_function": 7
       },
-      "catalog": "catalog/bundles_extra_cute_c2.lmx",
+      "catalog": "bindings/source/catalog/bundles_extra_cute_c2.lmx",
       "packages": [
         "geo\\collision"
       ]
@@ -547,7 +547,7 @@
         "static_inline": 67,
         "callback": 3
       },
-      "catalog": "catalog/bundles_extra_cute_net.lmx",
+      "catalog": "bindings/source/catalog/bundles_extra_cute_net.lmx",
       "packages": [
         "net"
       ]
@@ -562,7 +562,7 @@
         "static_header_function": 49,
         "function": 17
       },
-      "catalog": "catalog/bundles_extra_cute_png.lmx",
+      "catalog": "bindings/source/catalog/bundles_extra_cute_png.lmx",
       "packages": [
         "image"
       ]
@@ -579,7 +579,7 @@
         "static_inline": 8,
         "callback": 3
       },
-      "catalog": "catalog/bundles_extra_cute_sound.lmx",
+      "catalog": "bindings/source/catalog/bundles_extra_cute_sound.lmx",
       "packages": [
         "audio"
       ]
@@ -596,7 +596,7 @@
         "static_header_function": 22,
         "static_inline": 2
       },
-      "catalog": "catalog/bundles_extra_cute_spritebatch.lmx",
+      "catalog": "bindings/source/catalog/bundles_extra_cute_spritebatch.lmx",
       "packages": [
         "image\\sprite"
       ]
@@ -612,7 +612,7 @@
         "static_header_function": 4,
         "callback": 2
       },
-      "catalog": "catalog/bundles_extra_cute_sync.lmx",
+      "catalog": "bindings/source/catalog/bundles_extra_cute_sync.lmx",
       "packages": [
         "os\\thread"
       ]
@@ -628,7 +628,7 @@
         "static_header_function": 35,
         "static_inline": 4
       },
-      "catalog": "catalog/bundles_extra_cute_tiled.lmx",
+      "catalog": "bindings/source/catalog/bundles_extra_cute_tiled.lmx",
       "packages": [
         "document\\map"
       ]
@@ -641,7 +641,7 @@
       "counts": {
         "function": 80
       },
-      "catalog": "catalog/bundles_extra_ea_libc.lmx",
+      "catalog": "bindings/source/catalog/bundles_extra_ea_libc.lmx",
       "packages": [
         "math",
         "os\\memory",
@@ -663,7 +663,7 @@
         "template": 15,
         "static_inline": 11
       },
-      "catalog": "catalog/bundles_extra_gb.lmx",
+      "catalog": "bindings/source/catalog/bundles_extra_gb.lmx",
       "packages": [
         "document\\config",
         "fs",
@@ -688,7 +688,7 @@
         "function": 41,
         "static_inline": 1
       },
-      "catalog": "catalog/channel_codes_libcorrect.lmx",
+      "catalog": "bindings/source/catalog/channel_codes_libcorrect.lmx",
       "packages": [
         "code\\channel"
       ]
@@ -702,7 +702,7 @@
         "callback": 8,
         "function": 108
       },
-      "catalog": "catalog/control_extra_coremqtt.lmx",
+      "catalog": "bindings/source/catalog/control_extra_coremqtt.lmx",
       "packages": [
         "net\\mqtt"
       ]
@@ -716,7 +716,7 @@
         "function": 12,
         "static_inline": 19
       },
-      "catalog": "catalog/control_extra_fixkalman.lmx",
+      "catalog": "bindings/source/catalog/control_extra_fixkalman.lmx",
       "packages": [
         "math\\filter"
       ]
@@ -730,7 +730,7 @@
         "function": 24,
         "static_inline": 32
       },
-      "catalog": "catalog/control_extra_fusion.lmx",
+      "catalog": "bindings/source/catalog/control_extra_fusion.lmx",
       "packages": [
         "sensor"
       ]
@@ -745,7 +745,7 @@
         "function": 25,
         "static_inline": 1
       },
-      "catalog": "catalog/control_extra_libcanard.lmx",
+      "catalog": "bindings/source/catalog/control_extra_libcanard.lmx",
       "packages": [
         "net\\can"
       ]
@@ -762,7 +762,7 @@
         "callback": 35,
         "alias": 20
       },
-      "catalog": "catalog/control_extra_lwip.lmx",
+      "catalog": "bindings/source/catalog/control_extra_lwip.lmx",
       "packages": [
         "net"
       ]
@@ -777,7 +777,7 @@
         "function_macro": 6,
         "function": 29
       },
-      "catalog": "catalog/control_extra_nanomodbus.lmx",
+      "catalog": "bindings/source/catalog/control_extra_nanomodbus.lmx",
       "packages": [
         "net\\modbus"
       ]
@@ -790,7 +790,7 @@
       "counts": {
         "function": 2
       },
-      "catalog": "catalog/control_extra_pid.lmx",
+      "catalog": "bindings/source/catalog/control_extra_pid.lmx",
       "packages": [
         "control"
       ]
@@ -803,7 +803,7 @@
       "counts": {
         "function": 12
       },
-      "catalog": "catalog/core_helpers_ryu.lmx",
+      "catalog": "bindings/source/catalog/core_helpers_ryu.lmx",
       "packages": [
         "text"
       ]
@@ -817,12 +817,16 @@
         "function": 20,
         "callback": 1
       },
-      "catalog": "catalog/core_helpers_tlsf.lmx",
+      "catalog": "bindings/source/catalog/core_helpers_tlsf.lmx",
       "packages": [
         "os\\memory"
       ]
     },
     {
+      "embedded_notices": [
+        "vendor/hiredis/sds.c"
+      ],
+      "selected_profile_note": "C hiredis APIs and retained C event-loop adapters; the unused Qt/C++ adapter is excluded from the compact C99 source/catalog profile.",
       "component": "databases:hiredis",
       "entries": 488,
       "callables": 283,
@@ -836,16 +840,18 @@
         "static_header_function": 105,
         "alias": 4
       },
-      "catalog": "catalog/databases_hiredis.lmx",
+      "catalog": "bindings/source/catalog/databases_hiredis.lmx",
       "packages": [
         "db\\redis"
-      ],
-      "embedded_notices": [
-        "vendor/hiredis/sds.c"
-      ],
-      "selected_profile_note": "C hiredis APIs and retained C event-loop adapters; the unused Qt/C++ adapter is excluded from the compact C99 source/catalog profile."
+      ]
     },
     {
+      "embedded_notices": [
+        "vendor/mongo_c_driver/src/common/src/common-b64.c",
+        "vendor/mongo_c_driver/src/common/src/common-md5.c",
+        "vendor/mongo_c_driver/src/uthash/uthash-2.3.0/uthash.h"
+      ],
+      "selected_profile_note": "ENABLE_ZLIB=SYSTEM reuses the collection zlib; ENABLE_MONGODB_AWS_AUTH=OFF excludes KMS/AWS. Unused internal zlib/KMS sources removed; required zconf.h.in and all license/notices files retained.",
       "component": "databases:mongo_c_driver",
       "entries": 2466,
       "callables": 1258,
@@ -858,17 +864,11 @@
         "callback": 94,
         "alias": 1
       },
-      "catalog": "catalog/databases_mongo_c_driver.lmx",
+      "catalog": "bindings/source/catalog/databases_mongo_c_driver.lmx",
       "packages": [
         "db\\document",
         "document\\bson"
-      ],
-      "embedded_notices": [
-        "vendor/mongo_c_driver/src/common/src/common-b64.c",
-        "vendor/mongo_c_driver/src/common/src/common-md5.c",
-        "vendor/mongo_c_driver/src/uthash/uthash-2.3.0/uthash.h"
-      ],
-      "selected_profile_note": "ENABLE_ZLIB=SYSTEM reuses the collection zlib; ENABLE_MONGODB_AWS_AUTH=OFF excludes KMS/AWS. Unused internal zlib/KMS sources removed; required zconf.h.in and all license/notices files retained."
+      ]
     },
     {
       "component": "documents:cgltf",
@@ -881,7 +881,7 @@
         "function": 39,
         "static_header_function": 143
       },
-      "catalog": "catalog/documents_cgltf.lmx",
+      "catalog": "bindings/source/catalog/documents_cgltf.lmx",
       "packages": [
         "image\\scene"
       ]
@@ -895,7 +895,7 @@
         "function": 19,
         "function_macro": 9
       },
-      "catalog": "catalog/documents_ezxml.lmx",
+      "catalog": "bindings/source/catalog/documents_ezxml.lmx",
       "packages": [
         "document\\markup"
       ]
@@ -911,7 +911,7 @@
         "function": 3,
         "callback": 4
       },
-      "catalog": "catalog/documents_fast_obj.lmx",
+      "catalog": "bindings/source/catalog/documents_fast_obj.lmx",
       "packages": [
         "image\\scene"
       ]
@@ -925,7 +925,7 @@
         "callback": 2,
         "function": 12
       },
-      "catalog": "catalog/documents_gumbo.lmx",
+      "catalog": "bindings/source/catalog/documents_gumbo.lmx",
       "packages": [
         "document\\markup"
       ]
@@ -940,7 +940,7 @@
         "function": 50,
         "callback": 2
       },
-      "catalog": "catalog/documents_libyaml.lmx",
+      "catalog": "bindings/source/catalog/documents_libyaml.lmx",
       "packages": [
         "document\\config"
       ]
@@ -954,7 +954,7 @@
         "callback": 7,
         "function": 2
       },
-      "catalog": "catalog/documents_md4c.lmx",
+      "catalog": "bindings/source/catalog/documents_md4c.lmx",
       "packages": [
         "document\\markup"
       ]
@@ -968,7 +968,7 @@
         "function_macro": 4,
         "function": 29
       },
-      "catalog": "catalog/documents_pdfgen.lmx",
+      "catalog": "bindings/source/catalog/documents_pdfgen.lmx",
       "packages": [
         "document\\pdf"
       ]
@@ -981,7 +981,7 @@
       "counts": {
         "function": 38
       },
-      "catalog": "catalog/documents_tomlc99.lmx",
+      "catalog": "bindings/source/catalog/documents_tomlc99.lmx",
       "packages": [
         "document\\config"
       ]
@@ -995,7 +995,7 @@
         "function": 3,
         "static_inline": 1
       },
-      "catalog": "catalog/documents_yxml.lmx",
+      "catalog": "bindings/source/catalog/documents_yxml.lmx",
       "packages": [
         "document\\markup"
       ]
@@ -1008,7 +1008,7 @@
       "counts": {
         "function": 2
       },
-      "catalog": "catalog/embeddings_static_embeddings.lmx",
+      "catalog": "bindings/source/catalog/embeddings_static_embeddings.lmx",
       "packages": [
         "ml\\embedding"
       ]
@@ -1024,7 +1024,7 @@
         "static_inline": 1652,
         "function": 753
       },
-      "catalog": "catalog/extras_cglm.lmx",
+      "catalog": "bindings/source/catalog/extras_cglm.lmx",
       "packages": [
         "math\\linear"
       ]
@@ -1038,7 +1038,7 @@
         "function_macro": 1,
         "function": 13
       },
-      "catalog": "catalog/extras_qrcodegen.lmx",
+      "catalog": "bindings/source/catalog/extras_qrcodegen.lmx",
       "packages": [
         "image\\code"
       ]
@@ -1051,7 +1051,7 @@
       "counts": {
         "function": 11
       },
-      "catalog": "catalog/extras_quirc.lmx",
+      "catalog": "bindings/source/catalog/extras_quirc.lmx",
       "packages": [
         "image\\code"
       ]
@@ -1064,7 +1064,7 @@
       "counts": {
         "function": 3
       },
-      "catalog": "catalog/extras_tiny_regex_c.lmx",
+      "catalog": "bindings/source/catalog/extras_tiny_regex_c.lmx",
       "packages": [
         "text"
       ]
@@ -1077,7 +1077,7 @@
       "counts": {
         "function": 24
       },
-      "catalog": "catalog/extras_tinyfiledialogs.lmx",
+      "catalog": "bindings/source/catalog/extras_tinyfiledialogs.lmx",
       "packages": [
         "ui"
       ]
@@ -1092,7 +1092,7 @@
         "template": 1,
         "function": 2
       },
-      "catalog": "catalog/extras_whereami.lmx",
+      "catalog": "bindings/source/catalog/extras_whereami.lmx",
       "packages": [
         "os\\path"
       ]
@@ -1107,7 +1107,7 @@
         "function": 15,
         "callback": 1
       },
-      "catalog": "catalog/genann_genann.lmx",
+      "catalog": "bindings/source/catalog/genann_genann.lmx",
       "packages": [
         "ml"
       ]
@@ -1121,7 +1121,7 @@
         "function_macro": 1,
         "function": 21
       },
-      "catalog": "catalog/geospatial_geodesic.lmx",
+      "catalog": "bindings/source/catalog/geospatial_geodesic.lmx",
       "packages": [
         "geo"
       ]
@@ -1136,7 +1136,7 @@
         "template": 1,
         "function": 80
       },
-      "catalog": "catalog/geospatial_h3.lmx",
+      "catalog": "bindings/source/catalog/geospatial_h3.lmx",
       "packages": [
         "geo"
       ]
@@ -1150,7 +1150,7 @@
         "function": 17,
         "static_inline": 4
       },
-      "catalog": "catalog/geospatial_minmea.lmx",
+      "catalog": "bindings/source/catalog/geospatial_minmea.lmx",
       "packages": [
         "geo"
       ]
@@ -1163,7 +1163,7 @@
       "counts": {
         "function": 14
       },
-      "catalog": "catalog/geospatial_rtree.lmx",
+      "catalog": "bindings/source/catalog/geospatial_rtree.lmx",
       "packages": [
         "geo"
       ]
@@ -1178,7 +1178,7 @@
         "function": 76,
         "function_macro": 3
       },
-      "catalog": "catalog/geospatial_shapelib.lmx",
+      "catalog": "bindings/source/catalog/geospatial_shapelib.lmx",
       "packages": [
         "geo"
       ]
@@ -1192,7 +1192,7 @@
         "callback": 3,
         "function": 6
       },
-      "catalog": "catalog/graphics_gifdec.lmx",
+      "catalog": "bindings/source/catalog/graphics_gifdec.lmx",
       "packages": [
         "image"
       ]
@@ -1206,7 +1206,7 @@
         "callback": 7,
         "function": 64
       },
-      "catalog": "catalog/graphics_libspng.lmx",
+      "catalog": "bindings/source/catalog/graphics_libspng.lmx",
       "packages": [
         "image"
       ]
@@ -1220,7 +1220,7 @@
         "callback": 3,
         "function": 76
       },
-      "catalog": "catalog/graphics_lodepng.lmx",
+      "catalog": "bindings/source/catalog/graphics_lodepng.lmx",
       "packages": [
         "image"
       ]
@@ -1235,7 +1235,7 @@
         "function": 63,
         "function_macro": 12
       },
-      "catalog": "catalog/graphics_microui.lmx",
+      "catalog": "bindings/source/catalog/graphics_microui.lmx",
       "packages": [
         "ui"
       ]
@@ -1252,7 +1252,7 @@
         "static_header_function": 3,
         "function": 7
       },
-      "catalog": "catalog/graphics_msf_gif.lmx",
+      "catalog": "bindings/source/catalog/graphics_msf_gif.lmx",
       "packages": [
         "image"
       ]
@@ -1268,7 +1268,7 @@
         "static_inline": 18,
         "static_header_function": 4
       },
-      "catalog": "catalog/graphics_nanojpeg.lmx",
+      "catalog": "bindings/source/catalog/graphics_nanojpeg.lmx",
       "packages": [
         "image"
       ]
@@ -1286,7 +1286,7 @@
         "function": 841,
         "static_header_function": 84
       },
-      "catalog": "catalog/graphics_nuklear.lmx",
+      "catalog": "bindings/source/catalog/graphics_nuklear.lmx",
       "packages": [
         "ui"
       ]
@@ -1301,7 +1301,7 @@
         "function": 2,
         "static_inline": 23
       },
-      "catalog": "catalog/graphics_olive.lmx",
+      "catalog": "bindings/source/catalog/graphics_olive.lmx",
       "packages": [
         "image"
       ]
@@ -1316,12 +1316,16 @@
         "function": 4,
         "static_header_function": 2
       },
-      "catalog": "catalog/graphics_qoi.lmx",
+      "catalog": "bindings/source/catalog/graphics_qoi.lmx",
       "packages": [
         "image"
       ]
     },
     {
+      "profile_availability": {
+        "LMX_HEADLESS=OFF": "Renderer target and selected backend alias",
+        "LMX_HEADLESS=ON": "Renderer omitted; LMX::sokol_headers only"
+      },
       "component": "graphics:sokol",
       "entries": 2293,
       "callables": 448,
@@ -1334,14 +1338,10 @@
         "static_inline": 126,
         "static_header_function": 244
       },
-      "catalog": "catalog/graphics_sokol.lmx",
+      "catalog": "bindings/source/catalog/graphics_sokol.lmx",
       "packages": [
         "image\\gpu"
-      ],
-      "profile_availability": {
-        "LMX_HEADLESS=OFF": "Renderer target and selected backend alias",
-        "LMX_HEADLESS=ON": "Renderer omitted; LMX::sokol_headers only"
-      }
+      ]
     },
     {
       "component": "graphics:tjpgdec",
@@ -1352,7 +1352,7 @@
         "callback": 1,
         "function": 2
       },
-      "catalog": "catalog/graphics_tjpgdec.lmx",
+      "catalog": "bindings/source/catalog/graphics_tjpgdec.lmx",
       "packages": [
         "image"
       ]
@@ -1365,7 +1365,7 @@
       "counts": {
         "function": 1
       },
-      "catalog": "catalog/graphics_tpng.lmx",
+      "catalog": "bindings/source/catalog/graphics_tpng.lmx",
       "packages": [
         "image"
       ]
@@ -1380,7 +1380,7 @@
         "function": 38,
         "callback": 2
       },
-      "catalog": "catalog/http_parser_llhttp.lmx",
+      "catalog": "bindings/source/catalog/http_parser_llhttp.lmx",
       "packages": [
         "net\\http"
       ]
@@ -1396,7 +1396,7 @@
         "static_header_function": 1,
         "callback": 1
       },
-      "catalog": "catalog/kann_kann.lmx",
+      "catalog": "bindings/source/catalog/kann_kann.lmx",
       "packages": [
         "ml"
       ]
@@ -1410,7 +1410,7 @@
         "function_macro": 1,
         "function": 81
       },
-      "catalog": "catalog/knowledge_extra_libdmtx.lmx",
+      "catalog": "bindings/source/catalog/knowledge_extra_libdmtx.lmx",
       "packages": [
         "image\\barcode"
       ]
@@ -1424,7 +1424,7 @@
         "function": 5,
         "callback": 2
       },
-      "catalog": "catalog/knowledge_extra_liblbfgs.lmx",
+      "catalog": "bindings/source/catalog/knowledge_extra_liblbfgs.lmx",
       "packages": [
         "math\\optimize"
       ]
@@ -1439,7 +1439,7 @@
         "callback": 18,
         "function_macro": 5
       },
-      "catalog": "catalog/knowledge_extra_libtiff.lmx",
+      "catalog": "bindings/source/catalog/knowledge_extra_libtiff.lmx",
       "packages": [
         "image\\tiff"
       ]
@@ -1453,7 +1453,7 @@
         "function": 32,
         "callback": 2
       },
-      "catalog": "catalog/knowledge_extra_libxls.lmx",
+      "catalog": "bindings/source/catalog/knowledge_extra_libxls.lmx",
       "packages": [
         "document\\sheet"
       ]
@@ -1468,7 +1468,7 @@
         "function_macro": 1,
         "callback": 1
       },
-      "catalog": "catalog/knowledge_extra_matio.lmx",
+      "catalog": "bindings/source/catalog/knowledge_extra_matio.lmx",
       "packages": [
         "document\\matrix"
       ]
@@ -1484,12 +1484,20 @@
         "function": 241,
         "callback": 3
       },
-      "catalog": "catalog/knowledge_extra_pcre2.lmx",
+      "catalog": "bindings/source/catalog/knowledge_extra_pcre2.lmx",
       "packages": [
         "text\\regex"
       ]
     },
     {
+      "runtime_integration": {
+        "lmx_runtime": "NOT_RUN",
+        "midi_implementation": "extensions/media/adapters/tinymidiloader.c",
+        "native_regression": "media.midi_load_and_release",
+        "profile": "extensions/media/TINY_MIDI_PROFILE.ru.md",
+        "public_header": "tml.h from the target-generated tinysoundfont include directory; shared named C99 data payload",
+        "upstream_header": "vendor/tinysoundfont/tml.h (immutable v0.7 source)"
+      },
       "component": "media:TinySoundFont",
       "entries": 109,
       "callables": 51,
@@ -1501,18 +1509,10 @@
         "function": 51,
         "static_header_function": 47
       },
-      "catalog": "catalog/media_TinySoundFont.lmx",
+      "catalog": "bindings/source/catalog/media_TinySoundFont.lmx",
       "packages": [
         "audio"
-      ],
-      "runtime_integration": {
-        "midi_implementation": "extensions/media/adapters/tinymidiloader.c",
-        "public_header": "tml.h from the target-generated tinysoundfont include directory; shared named C99 data payload",
-        "upstream_header": "vendor/tinysoundfont/tml.h (immutable v0.7 source)",
-        "profile": "extensions/media/TINY_MIDI_PROFILE.ru.md",
-        "native_regression": "media.midi_load_and_release",
-        "lmx_runtime": "NOT_RUN"
-      }
+      ]
     },
     {
       "component": "media:dr_flac",
@@ -1528,7 +1528,7 @@
         "function": 31,
         "callback": 7
       },
-      "catalog": "catalog/media_dr_flac.lmx",
+      "catalog": "bindings/source/catalog/media_dr_flac.lmx",
       "packages": [
         "audio"
       ]
@@ -1545,7 +1545,7 @@
         "static_inline": 5,
         "callback": 7
       },
-      "catalog": "catalog/media_dr_mp3.lmx",
+      "catalog": "bindings/source/catalog/media_dr_mp3.lmx",
       "packages": [
         "audio"
       ]
@@ -1561,7 +1561,7 @@
         "function": 209,
         "callback": 8
       },
-      "catalog": "catalog/media_dr_wav.lmx",
+      "catalog": "bindings/source/catalog/media_dr_wav.lmx",
       "packages": [
         "audio"
       ]
@@ -1575,7 +1575,7 @@
         "function_macro": 20,
         "function": 120
       },
-      "catalog": "catalog/media_h264bsd.lmx",
+      "catalog": "bindings/source/catalog/media_h264bsd.lmx",
       "packages": [
         "video"
       ]
@@ -1589,7 +1589,7 @@
         "static_header_function": 4,
         "function": 3
       },
-      "catalog": "catalog/media_jo_gif.lmx",
+      "catalog": "bindings/source/catalog/media_jo_gif.lmx",
       "packages": [
         "image"
       ]
@@ -1603,7 +1603,7 @@
         "static_header_function": 1,
         "function": 1
       },
-      "catalog": "catalog/media_jo_mp1.lmx",
+      "catalog": "bindings/source/catalog/media_jo_mp1.lmx",
       "packages": [
         "audio"
       ]
@@ -1617,7 +1617,7 @@
         "static_header_function": 3,
         "function": 1
       },
-      "catalog": "catalog/media_jo_mpeg.lmx",
+      "catalog": "bindings/source/catalog/media_jo_mpeg.lmx",
       "packages": [
         "video"
       ]
@@ -1633,7 +1633,7 @@
         "static_inline": 22,
         "callback": 2
       },
-      "catalog": "catalog/media_libwebp.lmx",
+      "catalog": "bindings/source/catalog/media_libwebp.lmx",
       "packages": [
         "image"
       ]
@@ -1652,7 +1652,7 @@
         "static_header_function": 1052,
         "alias": 9
       },
-      "catalog": "catalog/media_miniaudio.lmx",
+      "catalog": "bindings/source/catalog/media_miniaudio.lmx",
       "packages": [
         "audio"
       ]
@@ -1670,7 +1670,7 @@
         "alias": 10,
         "callback": 2
       },
-      "catalog": "catalog/media_minih264.lmx",
+      "catalog": "bindings/source/catalog/media_minih264.lmx",
       "packages": [
         "video"
       ]
@@ -1687,7 +1687,7 @@
         "static_inline": 2,
         "function": 23
       },
-      "catalog": "catalog/media_minimp3.lmx",
+      "catalog": "bindings/source/catalog/media_minimp3.lmx",
       "packages": [
         "audio"
       ]
@@ -1701,7 +1701,7 @@
         "function": 38,
         "callback": 4
       },
-      "catalog": "catalog/media_nestegg.lmx",
+      "catalog": "bindings/source/catalog/media_nestegg.lmx",
       "packages": [
         "video"
       ]
@@ -1717,7 +1717,7 @@
         "callback": 5,
         "static_inline": 1
       },
-      "catalog": "catalog/media_pl_mpeg.lmx",
+      "catalog": "bindings/source/catalog/media_pl_mpeg.lmx",
       "packages": [
         "video"
       ]
@@ -1730,7 +1730,7 @@
       "counts": {
         "function": 12
       },
-      "catalog": "catalog/micro_mlp_afan_neural_network.lmx",
+      "catalog": "bindings/source/catalog/micro_mlp_afan_neural_network.lmx",
       "packages": [
         "ml"
       ]
@@ -1743,7 +1743,7 @@
       "counts": {
         "function": 7
       },
-      "catalog": "catalog/micro_mlp_tinn.lmx",
+      "catalog": "bindings/source/catalog/micro_mlp_tinn.lmx",
       "packages": [
         "ml"
       ]
@@ -1759,7 +1759,7 @@
         "callback": 41,
         "function": 153
       },
-      "catalog": "catalog/netsurf_extra_libcss.lmx",
+      "catalog": "bindings/source/catalog/netsurf_extra_libcss.lmx",
       "packages": [
         "document\\css"
       ]
@@ -1775,7 +1775,7 @@
         "callback": 160,
         "static_inline": 157
       },
-      "catalog": "catalog/netsurf_extra_libdom.lmx",
+      "catalog": "bindings/source/catalog/netsurf_extra_libdom.lmx",
       "packages": [
         "document\\dom"
       ]
@@ -1789,7 +1789,7 @@
         "callback": 20,
         "function": 8
       },
-      "catalog": "catalog/netsurf_extra_libhubbub.lmx",
+      "catalog": "bindings/source/catalog/netsurf_extra_libhubbub.lmx",
       "packages": [
         "document\\html"
       ]
@@ -1803,7 +1803,7 @@
         "function": 9,
         "callback": 4
       },
-      "catalog": "catalog/netsurf_extra_libnsbmp.lmx",
+      "catalog": "bindings/source/catalog/netsurf_extra_libnsbmp.lmx",
       "packages": [
         "image"
       ]
@@ -1817,7 +1817,7 @@
         "callback": 7,
         "function": 14
       },
-      "catalog": "catalog/netsurf_extra_libnsgif.lmx",
+      "catalog": "bindings/source/catalog/netsurf_extra_libnsgif.lmx",
       "packages": [
         "image"
       ]
@@ -1833,7 +1833,7 @@
         "callback": 1,
         "static_inline": 2
       },
-      "catalog": "catalog/netsurf_extra_libparserutils.lmx",
+      "catalog": "bindings/source/catalog/netsurf_extra_libparserutils.lmx",
       "packages": [
         "text\\unicode"
       ]
@@ -1847,7 +1847,7 @@
         "function_macro": 4,
         "function": 3
       },
-      "catalog": "catalog/netsurf_extra_libsvgtiny.lmx",
+      "catalog": "bindings/source/catalog/netsurf_extra_libsvgtiny.lmx",
       "packages": [
         "image\\svg"
       ]
@@ -1863,7 +1863,7 @@
         "callback": 1,
         "static_inline": 3
       },
-      "catalog": "catalog/netsurf_extra_libwapcaplet.lmx",
+      "catalog": "bindings/source/catalog/netsurf_extra_libwapcaplet.lmx",
       "packages": [
         "text"
       ]
@@ -1878,7 +1878,7 @@
         "callback": 21,
         "function": 139
       },
-      "catalog": "catalog/network_extra_cares.lmx",
+      "catalog": "bindings/source/catalog/network_extra_cares.lmx",
       "packages": [
         "net\\dns"
       ]
@@ -1895,7 +1895,7 @@
         "function": 463,
         "alias": 1
       },
-      "catalog": "catalog/network_extra_libevent.lmx",
+      "catalog": "bindings/source/catalog/network_extra_libevent.lmx",
       "packages": [
         "net\\event"
       ]
@@ -1910,7 +1910,7 @@
         "static_inline": 44,
         "callback": 1
       },
-      "catalog": "catalog/network_extra_mdns.lmx",
+      "catalog": "bindings/source/catalog/network_extra_mdns.lmx",
       "packages": [
         "net\\discovery"
       ]
@@ -1924,7 +1924,7 @@
         "callback": 6,
         "function": 708
       },
-      "catalog": "catalog/nnabla_c_runtime_nnabla_c_runtime.lmx",
+      "catalog": "bindings/source/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx",
       "packages": [
         "ml\\nnabla"
       ]
@@ -1940,7 +1940,7 @@
         "static_inline": 2,
         "callback": 15
       },
-      "catalog": "catalog/nnom_nnom.lmx",
+      "catalog": "bindings/source/catalog/nnom_nnom.lmx",
       "packages": [
         "ml"
       ]
@@ -1956,7 +1956,7 @@
         "function": 25,
         "callback": 5
       },
-      "catalog": "catalog/numeric_extra_cminpack.lmx",
+      "catalog": "bindings/source/catalog/numeric_extra_cminpack.lmx",
       "packages": [
         "math\\fit"
       ]
@@ -1970,7 +1970,7 @@
         "static_inline": 6,
         "function": 4
       },
-      "catalog": "catalog/numeric_extra_fp16.lmx",
+      "catalog": "bindings/source/catalog/numeric_extra_fp16.lmx",
       "packages": [
         "number\\float"
       ]
@@ -1984,7 +1984,7 @@
         "static_inline": 10,
         "function": 108
       },
-      "catalog": "catalog/numeric_extra_imath.lmx",
+      "catalog": "bindings/source/catalog/numeric_extra_imath.lmx",
       "packages": [
         "number\\bigint"
       ]
@@ -2000,7 +2000,7 @@
         "static_inline": 49,
         "function_macro": 9
       },
-      "catalog": "catalog/numeric_extra_libbf.lmx",
+      "catalog": "bindings/source/catalog/numeric_extra_libbf.lmx",
       "packages": [
         "number\\real"
       ]
@@ -2016,7 +2016,7 @@
         "static_inline": 16,
         "function": 32
       },
-      "catalog": "catalog/numeric_extra_libfixmath.lmx",
+      "catalog": "bindings/source/catalog/numeric_extra_libfixmath.lmx",
       "packages": [
         "number\\fixed"
       ]
@@ -2030,7 +2030,7 @@
         "function": 51,
         "static_inline": 2
       },
-      "catalog": "catalog/numeric_extra_libfixmatrix.lmx",
+      "catalog": "bindings/source/catalog/numeric_extra_libfixmatrix.lmx",
       "packages": [
         "math\\linear"
       ]
@@ -2044,7 +2044,7 @@
         "function": 55,
         "function_macro": 1
       },
-      "catalog": "catalog/numeric_extra_libtomfloat.lmx",
+      "catalog": "bindings/source/catalog/numeric_extra_libtomfloat.lmx",
       "packages": [
         "number\\real"
       ]
@@ -2060,7 +2060,7 @@
         "function": 13,
         "static_inline": 238
       },
-      "catalog": "catalog/numeric_extra_pcg_c.lmx",
+      "catalog": "bindings/source/catalog/numeric_extra_pcg_c.lmx",
       "packages": [
         "random"
       ]
@@ -2073,7 +2073,7 @@
       "counts": {
         "function": 46
       },
-      "catalog": "catalog/numeric_extra_pffft.lmx",
+      "catalog": "bindings/source/catalog/numeric_extra_pffft.lmx",
       "packages": [
         "math\\transform"
       ]
@@ -2086,7 +2086,7 @@
       "counts": {
         "function": 222
       },
-      "catalog": "catalog/numeric_extra_softfloat.lmx",
+      "catalog": "bindings/source/catalog/numeric_extra_softfloat.lmx",
       "packages": [
         "number\\float"
       ]
@@ -2099,7 +2099,7 @@
       "counts": {
         "function": 14
       },
-      "catalog": "catalog/orbits_sgp4.lmx",
+      "catalog": "bindings/source/catalog/orbits_sgp4.lmx",
       "packages": [
         "orbit"
       ]
@@ -2113,7 +2113,7 @@
         "function": 218,
         "callback": 5
       },
-      "catalog": "catalog/pdf_extra_pdfio.lmx",
+      "catalog": "bindings/source/catalog/pdf_extra_pdfio.lmx",
       "packages": [
         "document\\pdf"
       ]
@@ -2130,7 +2130,7 @@
         "function": 559,
         "alias": 10
       },
-      "catalog": "catalog/platform_extra_apr.lmx",
+      "catalog": "bindings/source/catalog/platform_extra_apr.lmx",
       "packages": [
         "document\\binary",
         "fs",
@@ -2156,7 +2156,7 @@
         "function": 315,
         "callback": 16
       },
-      "catalog": "catalog/platform_extra_apr_util.lmx",
+      "catalog": "bindings/source/catalog/platform_extra_apr_util.lmx",
       "packages": [
         "crypto",
         "db",
@@ -2177,6 +2177,18 @@
       ]
     },
     {
+      "profile_availability": {
+        "LMX_HEADLESS=OFF": "Existing selected native video profile",
+        "LMX_HEADLESS=ON": "Audio/events/threads/CPU surfaces; video/render/GPU/camera/dialog/tray disabled"
+      },
+      "selected_profile": "Static C99 integration; native video profile when LMX_HEADLESS=OFF, CPU surfaces and non-video services when LMX_HEADLESS=ON. See profile_availability and per-run verification.",
+      "availability_notes": [
+        "C public API retained in full; SDL_GPU/Vulkan backend operations unavailable in selected runtime.",
+        "Physical devices and Windows/macOS/mobile backends not runtime-tested; native platform glue may use Objective-C/C++/Java outside selected Linux C99 profile.",
+        "Object/function address bridges assume equal-size pointer representations and host POSIX loader ABI; compile-time guards; no pedantic diagnostic suppression.",
+        "Earlier no-physical-window test coverage (with SDL video/render still compiled) was BMP/IO, software blit/render, event/thread, qsort/bsearch, custom allocator callback, audio conversion.",
+        "Earlier non-headless Linux profile detected: dummy, offscreen, x11(dynamic); Xdbe/Xshape/Xsync; OpenGL renderer. Optional Xcursor/Xinput/Xfixes/Xrandr/Xscreensaver/Xtest disabled."
+      ],
       "component": "platform_extra:sdl3",
       "entries": 9217,
       "callables": 4731,
@@ -2189,7 +2201,7 @@
         "template": 3,
         "static_inline": 22
       },
-      "catalog": "catalog/platform_extra_sdl3.lmx",
+      "catalog": "bindings/source/catalog/platform_extra_sdl3.lmx",
       "packages": [
         "audio",
         "code\\test",
@@ -2214,18 +2226,6 @@
         "text\\unicode",
         "ui",
         "ui\\window"
-      ],
-      "profile_availability": {
-        "LMX_HEADLESS=OFF": "Existing selected native video profile",
-        "LMX_HEADLESS=ON": "Audio/events/threads/CPU surfaces; video/render/GPU/camera/dialog/tray disabled"
-      },
-      "selected_profile": "Static C99 integration; native video profile when LMX_HEADLESS=OFF, CPU surfaces and non-video services when LMX_HEADLESS=ON. See profile_availability and per-run verification.",
-      "availability_notes": [
-        "C public API retained in full; SDL_GPU/Vulkan backend operations unavailable in selected runtime.",
-        "Physical devices and Windows/macOS/mobile backends not runtime-tested; native platform glue may use Objective-C/C++/Java outside selected Linux C99 profile.",
-        "Object/function address bridges assume equal-size pointer representations and host POSIX loader ABI; compile-time guards; no pedantic diagnostic suppression.",
-        "Earlier no-physical-window test coverage (with SDL video/render still compiled) was BMP/IO, software blit/render, event/thread, qsort/bsearch, custom allocator callback, audio conversion.",
-        "Earlier non-headless Linux profile detected: dummy, offscreen, x11(dynamic); Xdbe/Xshape/Xsync; OpenGL renderer. Optional Xcursor/Xinput/Xfixes/Xrandr/Xscreensaver/Xtest disabled."
       ]
     },
     {
@@ -2238,7 +2238,7 @@
         "function": 193,
         "function_macro": 2
       },
-      "catalog": "catalog/postgresql_postgresql_libpq.lmx",
+      "catalog": "bindings/source/catalog/postgresql_postgresql_libpq.lmx",
       "packages": [
         "db\\sql"
       ]
@@ -2252,7 +2252,7 @@
         "function_macro": 5,
         "function": 254
       },
-      "catalog": "catalog/science_extra_erfa.lmx",
+      "catalog": "bindings/source/catalog/science_extra_erfa.lmx",
       "packages": [
         "astro"
       ]
@@ -2266,7 +2266,7 @@
         "callback": 1,
         "function": 7
       },
-      "catalog": "catalog/science_extra_liblsoda.lmx",
+      "catalog": "bindings/source/catalog/science_extra_liblsoda.lmx",
       "packages": [
         "math\\ode"
       ]
@@ -2282,7 +2282,7 @@
         "function": 1047,
         "alias": 39
       },
-      "catalog": "catalog/scientific_formats_hdf5.lmx",
+      "catalog": "bindings/source/catalog/scientific_formats_hdf5.lmx",
       "packages": [
         "document\\hdf5",
         "document\\table",
@@ -2300,7 +2300,7 @@
         "function": 1406,
         "callback": 90
       },
-      "catalog": "catalog/scientific_formats_libxml2.lmx",
+      "catalog": "bindings/source/catalog/scientific_formats_libxml2.lmx",
       "packages": [
         "document\\html",
         "document\\schema",
@@ -2319,7 +2319,7 @@
         "function": 462,
         "callback": 85
       },
-      "catalog": "catalog/scientific_formats_netcdf.lmx",
+      "catalog": "bindings/source/catalog/scientific_formats_netcdf.lmx",
       "packages": [
         "document\\json",
         "document\\netcdf",
@@ -2335,7 +2335,7 @@
         "function_macro": 1,
         "function": 924
       },
-      "catalog": "catalog/scientific_formats_pnetcdf.lmx",
+      "catalog": "bindings/source/catalog/scientific_formats_pnetcdf.lmx",
       "packages": [
         "document\\netcdf"
       ]
@@ -2349,7 +2349,7 @@
         "function": 3,
         "sql_api": 25
       },
-      "catalog": "catalog/sqlite_vec_sqlite_vec.lmx",
+      "catalog": "bindings/source/catalog/sqlite_vec_sqlite_vec.lmx",
       "packages": [
         "db\\sql\\vector"
       ]
@@ -2363,7 +2363,7 @@
         "function_macro": 12,
         "function": 49
       },
-      "catalog": "catalog/storage_extra_fatfs.lmx",
+      "catalog": "bindings/source/catalog/storage_extra_fatfs.lmx",
       "packages": [
         "fs"
       ]
@@ -2379,7 +2379,7 @@
         "callback": 5,
         "static_inline": 1
       },
-      "catalog": "catalog/storage_extra_flashdb.lmx",
+      "catalog": "bindings/source/catalog/storage_extra_flashdb.lmx",
       "packages": [
         "db\\flash"
       ]
@@ -2393,7 +2393,7 @@
         "function_macro": 6,
         "function": 12
       },
-      "catalog": "catalog/storage_extra_heatshrink.lmx",
+      "catalog": "bindings/source/catalog/storage_extra_heatshrink.lmx",
       "packages": [
         "archive"
       ]
@@ -2409,7 +2409,7 @@
         "static_inline": 14,
         "function": 35
       },
-      "catalog": "catalog/storage_extra_littlefs.lmx",
+      "catalog": "bindings/source/catalog/storage_extra_littlefs.lmx",
       "packages": [
         "fs"
       ]
@@ -2428,7 +2428,7 @@
         "callback": 2,
         "alias": 1
       },
-      "catalog": "catalog/storage_extra_qcbor.lmx",
+      "catalog": "bindings/source/catalog/storage_extra_qcbor.lmx",
       "packages": [
         "document\\binary"
       ]
@@ -2443,7 +2443,7 @@
         "function": 42,
         "callback": 5
       },
-      "catalog": "catalog/storage_extra_spiffs.lmx",
+      "catalog": "bindings/source/catalog/storage_extra_spiffs.lmx",
       "packages": [
         "fs"
       ]
@@ -2458,7 +2458,7 @@
         "static_inline": 56,
         "function": 43
       },
-      "catalog": "catalog/storage_extra_tinycbor.lmx",
+      "catalog": "bindings/source/catalog/storage_extra_tinycbor.lmx",
       "packages": [
         "document\\binary"
       ]
@@ -2473,7 +2473,7 @@
         "function": 92,
         "callback": 2
       },
-      "catalog": "catalog/systems_cjson.lmx",
+      "catalog": "bindings/source/catalog/systems_cjson.lmx",
       "packages": [
         "document\\json"
       ]
@@ -2487,7 +2487,7 @@
         "callback": 2,
         "function": 29
       },
-      "catalog": "catalog/systems_dyad.lmx",
+      "catalog": "bindings/source/catalog/systems_dyad.lmx",
       "packages": [
         "net"
       ]
@@ -2502,7 +2502,7 @@
         "callback": 9,
         "function": 75
       },
-      "catalog": "catalog/systems_enet.lmx",
+      "catalog": "bindings/source/catalog/systems_enet.lmx",
       "packages": [
         "net"
       ]
@@ -2516,7 +2516,7 @@
         "static_header_function": 4,
         "function": 2
       },
-      "catalog": "catalog/systems_jsmn.lmx",
+      "catalog": "bindings/source/catalog/systems_jsmn.lmx",
       "packages": [
         "document\\json"
       ]
@@ -2531,7 +2531,7 @@
         "function": 138,
         "callback": 3
       },
-      "catalog": "catalog/systems_libssh2.lmx",
+      "catalog": "bindings/source/catalog/systems_libssh2.lmx",
       "packages": [
         "net\\ssh"
       ]
@@ -2548,7 +2548,7 @@
         "static_inline": 5,
         "alias": 1
       },
-      "catalog": "catalog/systems_libvterm.lmx",
+      "catalog": "bindings/source/catalog/systems_libvterm.lmx",
       "packages": [
         "ui\\terminal"
       ]
@@ -2564,7 +2564,7 @@
         "template": 1,
         "function": 113
       },
-      "catalog": "catalog/systems_lz4.lmx",
+      "catalog": "bindings/source/catalog/systems_lz4.lmx",
       "packages": [
         "archive"
       ]
@@ -2578,7 +2578,7 @@
         "callback": 4,
         "function": 14
       },
-      "catalog": "catalog/systems_microtar.lmx",
+      "catalog": "bindings/source/catalog/systems_microtar.lmx",
       "packages": [
         "archive"
       ]
@@ -2595,7 +2595,7 @@
         "function": 121,
         "alias": 1
       },
-      "catalog": "catalog/systems_miniz.lmx",
+      "catalog": "bindings/source/catalog/systems_miniz.lmx",
       "packages": [
         "archive"
       ]
@@ -2609,7 +2609,7 @@
         "function": 59,
         "callback": 2
       },
-      "catalog": "catalog/systems_monocypher.lmx",
+      "catalog": "bindings/source/catalog/systems_monocypher.lmx",
       "packages": [
         "crypto"
       ]
@@ -2624,7 +2624,7 @@
         "alias": 1,
         "callback": 2
       },
-      "catalog": "catalog/systems_tinycthread.lmx",
+      "catalog": "bindings/source/catalog/systems_tinycthread.lmx",
       "packages": [
         "os\\thread"
       ]
@@ -2639,7 +2639,7 @@
         "function": 3,
         "static_header_function": 8
       },
-      "catalog": "catalog/systems_tinydir.lmx",
+      "catalog": "bindings/source/catalog/systems_tinydir.lmx",
       "packages": [
         "os\\path"
       ]
@@ -2656,7 +2656,7 @@
         "static_header_function": 7,
         "static_inline": 50
       },
-      "catalog": "catalog/tensors_mint.lmx",
+      "catalog": "bindings/source/catalog/tensors_mint.lmx",
       "packages": [
         "tensor"
       ]
@@ -2672,7 +2672,7 @@
         "function": 87,
         "function_macro": 1
       },
-      "catalog": "catalog/tensors_utensil.lmx",
+      "catalog": "bindings/source/catalog/tensors_utensil.lmx",
       "packages": [
         "tensor"
       ]
@@ -2686,7 +2686,7 @@
         "callback": 2,
         "function": 5
       },
-      "catalog": "catalog/text_hash_extra_inih.lmx",
+      "catalog": "bindings/source/catalog/text_hash_extra_inih.lmx",
       "packages": [
         "document\\config"
       ]
@@ -2700,7 +2700,7 @@
         "function": 85,
         "callback": 7
       },
-      "catalog": "catalog/text_hash_extra_isocline.lmx",
+      "catalog": "bindings/source/catalog/text_hash_extra_isocline.lmx",
       "packages": [
         "ui\\terminal"
       ]
@@ -2717,7 +2717,7 @@
         "function": 8,
         "callback": 3
       },
-      "catalog": "catalog/text_hash_extra_libccd.lmx",
+      "catalog": "bindings/source/catalog/text_hash_extra_libccd.lmx",
       "packages": [
         "geo\\collision"
       ]
@@ -2730,7 +2730,7 @@
       "counts": {
         "function": 16
       },
-      "catalog": "catalog/text_hash_extra_libdivsufsort.lmx",
+      "catalog": "bindings/source/catalog/text_hash_extra_libdivsufsort.lmx",
       "packages": [
         "text\\search"
       ]
@@ -2745,7 +2745,7 @@
         "callback": 3,
         "function": 11
       },
-      "catalog": "catalog/text_hash_extra_libtess2.lmx",
+      "catalog": "bindings/source/catalog/text_hash_extra_libtess2.lmx",
       "packages": [
         "geo\\tessellation"
       ]
@@ -2761,7 +2761,7 @@
         "function": 18,
         "static_inline": 1
       },
-      "catalog": "catalog/text_hash_extra_libunibreak.lmx",
+      "catalog": "bindings/source/catalog/text_hash_extra_libunibreak.lmx",
       "packages": [
         "text\\unicode"
       ]
@@ -2780,7 +2780,7 @@
         "alias": 4,
         "callback": 5
       },
-      "catalog": "catalog/text_hash_extra_xxhash_modern.lmx",
+      "catalog": "bindings/source/catalog/text_hash_extra_xxhash_modern.lmx",
       "packages": [
         "hash"
       ]
@@ -2793,7 +2793,7 @@
       "counts": {
         "function": 26
       },
-      "catalog": "catalog/text_paths_cwalk.lmx",
+      "catalog": "bindings/source/catalog/text_paths_cwalk.lmx",
       "packages": [
         "os\\path"
       ]
@@ -2807,7 +2807,7 @@
         "function_macro": 1,
         "function": 40
       },
-      "catalog": "catalog/text_paths_utf8.lmx",
+      "catalog": "bindings/source/catalog/text_paths_utf8.lmx",
       "packages": [
         "text"
       ]
@@ -2823,7 +2823,7 @@
         "function": 86,
         "alias": 3
       },
-      "catalog": "catalog/xlsxio_expat.lmx",
+      "catalog": "bindings/source/catalog/xlsxio_expat.lmx",
       "packages": [
         "document\\markup"
       ]
@@ -2838,7 +2838,7 @@
         "function": 60,
         "callback": 10
       },
-      "catalog": "catalog/xlsxio_minizip.lmx",
+      "catalog": "bindings/source/catalog/xlsxio_minizip.lmx",
       "packages": [
         "archive"
       ]
@@ -2853,7 +2853,7 @@
         "function": 35,
         "callback": 3
       },
-      "catalog": "catalog/xlsxio_xlsxio.lmx",
+      "catalog": "bindings/source/catalog/xlsxio_xlsxio.lmx",
       "packages": [
         "document\\sheet"
       ]
@@ -3275,11 +3275,10 @@
   "whole_collection_link": "NOT_RUN",
   "metadata_roundtrip": "NOT_RECHECKED_FROM_INVENTORY",
   "generated_bytes": {
-    "catalog": 17003818,
-    "bindings": 57284801,
-    "reference": 432582,
+    "bindings": 41000400,
+    "reference": 427796,
     "c_shims": 5403,
-    "catalog_index.json.gz": 1224371
+    "catalog_index.json.gz": 1222405
   },
   "component_metadata_roundtrip": "PASS",
   "header_coverage_roundtrip": "PASS",
@@ -3288,7 +3287,7 @@
   "native_whole_archive_link": "NOT_RUN",
   "typed_adapter_drafts": {
     "format": "lmx.typed-adapter-plans.v1",
-    "plans": "adapter_plans/*.lmx",
+    "plans": "bindings/source/plans/*.lmx",
     "report": "validation/adapter_consistency_signatures_20261130.json",
     "entries": 54970,
     "callable": 33256,
@@ -3301,12 +3300,13 @@
     "base_source_scalar_aliases": 947,
     "incremental_source_scalar_aliases": 2,
     "previous_report": "validation/vendor_pruning_catalog_20261130.json",
-    "previous_report_before_signatures": "validation/runtime_catalog_audit_20261130.json"
+    "previous_report_before_signatures": "validation/runtime_catalog_audit_20261130.json",
+    "role": "retained generation provenance"
   },
   "binding_source_revision": {
     "mode": "grouped-lm2",
-    "report": "validation/grouped_bindings_20261205.json",
-    "typed_plans": "ABI_FACTS_PRESERVED_BINDING_ADDRESSES_UPDATED",
+    "report": "bindings/verification/generation.json",
+    "typed_plans": "GENERATION_PROVENANCE_ONLY_UNCHANGED",
     "runtime": "NOT_RUN"
   },
   "incremental_import": "validation/nnabla_catalog_20261130.json",
@@ -3437,6 +3437,19 @@
     "additional_handwritten_signatures": 113,
     "manual_source_checks": "validation/signatures_handwritten_20261130.json",
     "callback_storage_migration": "validation/callback_slot_migration_20261130.json",
+    "runtime": "NOT_RUN"
+  },
+  "native_bindings": {
+    "entries": 32707,
+    "unavailable": 549,
+    "source_candidates": 33256,
+    "data_groups": 22257,
+    "package_files": 26,
+    "default_choices": 84,
+    "index": "bindings/index.json.gz",
+    "declarations": "bindings/native/*.lmx",
+    "help": "bindings/help/",
+    "source_plans": "generation provenance only",
     "runtime": "NOT_RUN"
   }
 }

@@ -1,0 +1,56 @@
+C99Native_media_jo_gif:
+    []char: component "media:jo_gif"
+    Types:
+        lmx_media_jo_gif_readonly_char_ba6cb8fedb:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_media_jo_gif_unsigned_char_7868052dbf:
+            []char: source "unsigned char *"
+            []char: role "parameter"
+    Entries:
+        capi_b51b879aeb0dccae:
+            []char: symbol "jo_gif_end"
+            []char: header "jo_gif.h"
+            []char: signature "extern void jo_gif_end ( jo_gif_t * gif )"
+            []char: source "third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 47
+            Conditions:
+                []char: item0 "ifndef JO_INCLUDE_GIF_H"
+            Targets:
+                []char: item0 "LMX::jo_gif"
+        capi_d0152a072505d0ae:
+            []char: symbol "jo_gif_frame"
+            []char: header "jo_gif.h"
+            []char: signature "extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCsec , bool localPalette )"
+            []char: source "third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 44
+            Aliases:
+                []char: item0 "lmx_media_jo_gif_unsigned_char_7868052dbf"
+            Conditions:
+                []char: item0 "ifndef JO_INCLUDE_GIF_H"
+            Targets:
+                []char: item0 "LMX::jo_gif"
+        capi_004a3b6330597532:
+            []char: symbol "jo_gif_start"
+            []char: header "jo_gif.h"
+            []char: signature "extern jo_gif_t jo_gif_start ( const char * filename , short width , short height , short repeat , int palSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "jo_gif_t"
+            size_t: line 38
+            Aliases:
+                []char: item0 "lmx_media_jo_gif_readonly_char_ba6cb8fedb"
+            Conditions:
+                []char: item0 "ifndef JO_INCLUDE_GIF_H"
+            Targets:
+                []char: item0 "LMX::jo_gif"

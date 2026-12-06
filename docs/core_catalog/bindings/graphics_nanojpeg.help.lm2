@@ -1,0 +1,78 @@
+C99Help_graphics_nanojpeg:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "graphics:nanojpeg"
+    []char: revision "2026-12-06"
+    []char: adapterFile "image.lm2"
+    []char: nativeFile "native/graphics_nanojpeg.lmx"
+    []char: methodGuide "help/graphics_nanojpeg.md#method-capi_ce856e10ad48ded1"
+    Brief:
+        []char: title "Baseline JPEG dimensions"
+        []char: summary "Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state."
+        []char: operation "Read width 16 after successfully decoding a valid 16 by 8 baseline JPEG fixture."
+        []char: nativeSymbol "njGetWidth"
+        []char: cDeclaration "int njGetWidth ( void )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "1.3.6 (2026-11-03), SVN r21"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Размеры baseline JPEG"
+            []char: summary "Декодирование baseline JPEG в буферы библиотеки. Декодер хранит одно глобальное состояние изображения."
+            []char: operation "Чтение ширины 16 после успешного декодирования baseline JPEG 16 × 8."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: condition00 "The fixture runs njInit and successfully decodes a complete 16x8 baseline JPEG before calling this no-argument getter."
+        []char: condition01 "Isolate the global decoder from concurrent decode/done calls and release its buffers with njDone."
+    ---
+    Fixture:
+        []char: entry "capi_ce856e10ad48ded1"
+        []char: adapter "image\\njGetWidth"
+        []char: call "image\\njGetWidth"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: int
+            run:
+                return: image\njGetWidth()
+    ---
+    Tests:
+        []char: file "graphics_nanojpeg.help.lm2"
+        []char: entry "C99Help_graphics_nanojpeg\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_graphics_nanojpeg\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Read width 16 after successfully decoding a valid 16 by 8 baseline JPEG fixture."
+        behavior:
+            return: int
+            check:
+                int: actual00 C99Help_graphics_nanojpeg\Examples\usage\run()
+                if: actual00 != (16)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c"
+            int: line 127
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Initialize before use and require NJ_OK from decoding; getters are undefined after failed decode."
+            []char: sha256 "14a425b2ace2e81cc1ee290fb9d710fb08f6278e0b0561fc92eb7f3edd4b7cb4"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c"
+            int: line 911
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "njGetWidth returns the decoded image width."
+            []char: sha256 "14a425b2ace2e81cc1ee290fb9d710fb08f6278e0b0561fc92eb7f3edd4b7cb4"
+        upstream000:
+            []char: url "https://svn.emphy.de/nanojpeg/trunk/nanojpeg/nanojpeg.c"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://svn.emphy.de/nanojpeg/!svn/bc/21/trunk/nanojpeg/"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

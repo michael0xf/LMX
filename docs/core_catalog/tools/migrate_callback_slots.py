@@ -68,7 +68,7 @@ def migrate(project, check=False):
         decoded = [component.decode_entry(eid, row) for eid, row in component.entries.items()]
         callback_entries = {e["id"]: (e, place) for e, place in decoded
                             if e["classification"] == "callback"}
-        plan_path = root / "adapter_plans" / (component.ci + ".lmx")
+        plan_path = root / "bindings/source/plans" / (component.ci + ".lmx")
         before = list(adapters._read_component(plan_path))
         if [p["id"] for p in before] != [e["id"] for e, _ in decoded]:
             raise ValueError("Catalogue/plan order differs: " + component.cid)

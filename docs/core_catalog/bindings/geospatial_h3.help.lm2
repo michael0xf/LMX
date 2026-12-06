@@ -1,0 +1,78 @@
+C99Help_geospatial_h3:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "geospatial:h3"
+    []char: revision "2026-12-06"
+    []char: adapterFile "geo.lm2"
+    []char: nativeFile "native/geospatial_h3.lmx"
+    []char: methodGuide "help/geospatial_h3.md#method-capi_3932e2695b69a859"
+    Brief:
+        []char: title "H3 angular units"
+        []char: summary "H3 indexes locations on a hierarchical hexagonal grid; its coordinate API uses radians."
+        []char: operation "Convert zero degrees to exactly zero radians."
+        []char: nativeSymbol "degsToRads"
+        []char: cDeclaration "double degsToRads ( double degrees )"
+        []char: nativeResult "double"
+        []char: resultModel "double"
+        []char: adapterResult "double"
+        []char: version "4.6.0"
+        []char: license "Apache-2.0"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Угловые единицы H3"
+            []char: summary "H3 индексирует положения на иерархической шестиугольной сетке. API координат использует радианы."
+            []char: operation "Перевод нуля градусов точно в ноль радиан."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        []char: entry "capi_3932e2695b69a859"
+        []char: adapter "geo\\degsToRads"
+        []char: call "geo\\degsToRads"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "degrees"
+            []char: meaning "Angle in degrees."
+            []char: valueNotation "0.0"
+    ---
+    Examples:
+        usage:
+            double: degrees
+            return: double
+            run:
+                return: geo\degsToRads(degrees := degrees)
+    ---
+    Tests:
+        []char: file "geospatial_h3.help.lm2"
+        []char: entry "C99Help_geospatial_h3\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_geospatial_h3\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Convert zero degrees to exactly zero radians."
+        behavior:
+            double: degrees
+            return: int
+            check:
+                double: input00_00 degrees
+                double: actual00 C99Help_geospatial_h3\Examples\usage\run(degrees := input00_00)
+                if: actual00 != (0.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/h3/src/h3lib/lib/latLng.c"
+            int: line 101
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "degsToRads multiplies the input by M_PI_180."
+            []char: sha256 "5cf54a17dc33552cef84af4f8e40ccd861d53d361f782e924a93960caf6d0d03"
+        upstream000:
+            []char: url "https://github.com/uber/h3"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://codeload.github.com/uber/h3/tar.gz/33ec62807261311a26eb59f8a1c95163c988efff"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

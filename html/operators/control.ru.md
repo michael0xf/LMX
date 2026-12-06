@@ -12,7 +12,7 @@ PID-регулятор хранит состояние между измерен
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| PID | [Справка](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control.lm2#L3) | Дискретное PID-регулирование с фильтрацией производной и ограничениями интегратора и выхода. |
+| PID | [Справка](../../docs/core_catalog/bindings/control_extra_pid.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/control.lm2#L4) | Дискретное PID-регулирование с фильтрацией производной и ограничениями интегратора и выхода. |
 
 <a id="purpose-operations"></a>
 ## Регулирование и управление
@@ -24,40 +24,66 @@ PID-регулятор хранит состояние между измерен
 | `pid` | Состояние PID. До первого обновления задают `Kp`, `Ki`, `Kd`, период `T` в секундах и ограничения выхода/интегратора. |
 | `setpoint`, `measurement` | Желаемое и измеренное значения; ошибка вычисляется как `setpoint − measurement`, результат — новое управление. |
 
-- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L22)
-- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L11)
+- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L25)
+
+  **Форма вызова:**
+
+  ```lm2
+  control\pid\PIDController_Init(pid := input_pid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [PID.h:36](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L36)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_3b81ddd5a532c191).
+
+- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L16)
+
+  **Форма вызова:**
+
+  ```lm2
+  control\pid\PIDController_Update(pid := input_pid; setpoint := input_setpoint; measurement := input_measurement)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [PID.h:37](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L37)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_939f3e869425716a).
 
 <a id="example-capi_939f3e869425716a"></a>
-### Пример: `control\PIDController_Update`
+### Шаблон вызова: `control\PIDController_Update`
 
 Шаг пропорционального регулятора с коэффициентом 2, уставкой 3 и измерением 1.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        @c.PIDController: pid
+        float: setpoint
+        float: measurement
+        return: float
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: control\pid\prepared\PIDController_Update(request := activeRequest)
+            return: control\PIDController_Update(pid := pid; setpoint := setpoint; measurement := measurement)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `pid` | `PIDController` с `Kp = 2`, `Ki = 0`, `Kd = 0`, `tau = 1`, `T = 1` и границами выхода и интеграла `[-10, 10]`. Перед каждой проверкой инициализируется через `PIDController_Init`. |
-| `setpoint` | `3.0` — Заданное целевое значение. |
-| `measurement` | `1.0` — Измеренное значение. |
+| `pid` | A PIDController with Kp = 2, Ki = 0, Kd = 0, tau = 1, T = 1, output/integral limits [-10, 10], initialized by PIDController_Init before each test. |
+| `setpoint` | `3.0` — Desired setpoint. |
+| `measurement` | `1.0` — Measured value. |
 
-Условия примера:
+Условия этого примера:
 
-- Перед повторной проверкой сбросьте состояние регулятора. Значения `T` и `tau` сохраняют ненулевой знаменатель производной.
+- Reset controller state before repeating the test; T and tau keep the derivative denominator nonzero.
 
-В проверке примера ожидается: `4.0`.
+Проверка ожидает нативный результат: `4.0 ± 0.000001`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/control_extra_pid.help.lmx#L54) · [Тест на LMX](../../docs/core_catalog/bindings/control_extra_pid.help.lmx#L70)
+[Пример LMX](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L71)
 
-
-[Все группы операторов](../operators.ru.md)
+Статус исполнения проверок: `NOT_RUN`.

@@ -15,7 +15,7 @@ import re
 import sys
 
 MAX_HELP_BYTES = 48 * 1024
-REVISION = '2026-12-05'
+REVISION = '2026-12-06'
 PRIMITIVES = {'int', 'unsigned', 'long', 'ulong', 'llong', 'ullong', 'size_t',
               'i8', 'u8', 'i16', 'u16', 'i32', 'u32', 'i64', 'u64',
               'float', 'double', 'short', 'ushort', 'char', 'uchar', 'bool', '_Bool', 'ptrdiff_t'}
@@ -194,37 +194,45 @@ def source_section(topic):
     return lines
 
 
+def native_cases(topic, formals):
+    cases = topic.get('direct_cases', [])
+    if cases and all(len(case['args_lmx']) == len(formals) for case in cases):
+        return cases
+    if not formals:
+        return [{'args_lmx': [], 'expected_lmx': topic.get('expected_lmx')}]
+    return []
+
+
+def observer_formals(formals, result):
+    fields = [(formal['type'], 'input' + str(i)) for i, formal in enumerate(formals)]
+    if result != 'void':
+        fields.append((result, 'nativeResult'))
+    return fields
+
+
 def help_source(topic, language='en'):
-    component = topic['component']
-    key = slug(component)
-    root = 'C99Help_' + key
-    selected = topic['selected_candidate']
-    mode = selected['adapter_mode']
-    direct = mode == 'direct_scalar'
-    observer_entries = observations(topic)
-    if direct and observer_entries:
-        raise ValueError(f'Direct scalar examples cannot use CallResult observers: {component}')
-    formals = selected['actual_data_header']['formals'] if direct else []
-    test_kind = topic['test_kind']
-    fixture_expected = topic.get('fixture_expected')
-    if test_kind == 'fixture_equal' and not fixture_expected:
-        raise ValueError(f'Missing independent fixture expectation: {component}')
+    """A native example uses the adapter's actual DATA and native result."""
+    component, selected = topic['component'], topic['selected_candidate']
+    key, root = slug(component), 'C99Help_' + slug(component)
+    formals = selected['actual_data_header']['formals']
+    result = selected['actual_data_header']['return_type'] or 'void'
     examples_path = root + '\\Examples\\usage\\run'
     test_path = root + '\\Tests\\behavior\\check'
-    lines = ['# LMX help DATA with adjacent Brief translations, examples and test bodies.',
-             '# Production P0, translator and LMX runtime: NOT_RUN.', root + ':',
-             '    int: formatVersion 1']
+    observer_entries = observations(topic)
+    cases = native_cases(topic, formals)
+    fixture_expected = topic.get('fixture_expected')
+    available = selected.get('available', True)
+    lines = [root + ':', '    int: formatVersion 2']
     for name, value in [('language', language), ('component', component), ('revision', REVISION),
                         ('adapterFile', relative(selected['binding_source']['path'])),
-                        ('catalogFile', '../catalog/' + key + '.lmx'),
-                        ('plansFile', '../adapter_plans/' + key + '.lmx'),
-                        ('signaturesFile', '../signatures/components/' + key + '.lmx')]:
+                        ('nativeFile', 'native/' + key + '.lmx'),
+                        ('methodGuide', 'help/' + key + '.md#method-' + selected['id'])]:
         text_field(lines, 1, name, value)
     lines.append('    Brief:')
     for name, value in [('title', topic['title']), ('summary', topic['brief']),
                         ('operation', topic['operation']), ('nativeSymbol', selected['symbol']),
                         ('cDeclaration', selected['signature']), ('nativeResult', selected['native_return_c']),
-                        ('resultModel', selected['native_return_lmx']), ('adapterResult', selected['exposed_return_lmx']),
+                        ('resultModel', selected['native_return_lmx']), ('adapterResult', result),
                         ('version', topic.get('version') or 'Recorded source snapshot'),
                         ('license', topic.get('license') or 'See the retained license notices'),
                         ('nativeAvailability', selected['availability'])]:
@@ -239,148 +247,127 @@ def help_source(topic, language='en'):
             lines.append('        ' + language_key(tag) + ':')
             for name, value in translated_brief_fields(topic, tag):
                 text_field(lines, 3, name, value)
-    lines.append('    ---')
-    lines.append('    Requirements:')
-    text_field(lines, 2, 'load', 'Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile.')
-    if not direct:
-        text_field(lines, 2, 'request', 'Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture.')
-        text_field(lines, 2, 'bridge', 'BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer.')
+    lines += ['    ---', '    Requirements:']
+    text_field(lines, 2, 'load', 'Load the component native declarations and the named package adapter under the selected C header/build profile.')
+    if formals and not cases:
+        text_field(lines, 2, 'inputs', 'Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs.')
     for index, note in enumerate(topic.get('prerequisites', [])):
         text_field(lines, 2, f'condition{index:02}', note)
+    for index, note in enumerate(selected.get('native_build_requirements', [])):
+        text_field(lines, 2, f'nativeBuild{index:02}', note)
     if observer_entries:
-        text_field(lines, 2, 'observations', 'Observation arguments are ordinary typed LMX callables supplied by the admitted fixture. They read the real returned value or published output; the assertions themselves are implemented below in LMX.')
-        text_field(lines, 2, 'observationScope', 'Do not cast opaque NativeValue storage, equate wrapper identity with native value, or fabricate observations. Keep each observer DATA owner and output resource alive through this synchronous check.')
-    lines.append('    ---')
-    lines.append('    Fixture:')
+        text_field(lines, 2, 'observations', 'Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below.')
+        text_field(lines, 2, 'observationScope', 'Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents.')
+    lines += ['    ---', '    Fixture:']
     text_field(lines, 2, 'entry', selected['id'])
     text_field(lines, 2, 'adapter', selected['public_path'])
-    text_field(lines, 2, 'call', selected['public_path'] if direct else selected['prepared_binding_path'])
-    text_field(lines, 2, 'state', 'Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it.')
-    if not topic.get('fixture_arguments'):
-        text_field(lines, 2, 'arguments', 'No external argument fixture is needed for the shown literal calls.' if direct else 'This selected C operation has no ordinary C arguments; the admitted request/context is still required.')
+    text_field(lines, 2, 'call', selected['public_path'])
+    text_field(lines, 2, 'state', 'Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force.')
     for index, argument in enumerate(topic.get('fixture_arguments', [])):
         lines.append(f'        argument{index:02}:')
         text_field(lines, 3, 'name', argument['name'])
         text_field(lines, 3, 'meaning', argument['meaning'])
         if 'value_lmx' in argument:
             text_field(lines, 3, 'valueNotation', argument['value_lmx'])
-    lines.append('    ---')
-    if observer_entries:
-        lines.append('    Contracts:')
+    if not available:
+        lines += ['    ---', '    Examples:', '        usage:']
+        text_field(lines, 3, 'status', 'No fixed native wrapper is generated for this source declaration.')
+        text_field(lines, 3, 'reason', '; '.join(selected.get('excluded_reason', [])))
+        lines += ['    ---', '    Tests:']
+        text_field(lines, 2, 'status', 'NOT_RUN')
+        text_field(lines, 2, 'reason', 'The native declaration needs a concrete callable form before an executable example can be generated.')
+    else:
+        fields = observer_formals(formals, result)
+        if observer_entries:
+            lines += ['    ---', '    Contracts:']
+            for item in observer_entries:
+                signature = '; '.join(typ + ': ' + name for typ, name in fields)
+                if signature:
+                    signature += '; '
+                lines.append(f'        Observe{item["token"]} :: (' + signature + f'return: {item["result_type"]})')
+        lines += ['    ---', '    Examples:', '        usage:']
+        defaults = topic.get('example_args_lmx', cases[0]['args_lmx']) if cases else []
+        for i, formal in enumerate(formals):
+            default = ' ' + defaults[i] if cases else ''
+            lines.append(f'            {formal["type"]}: {formal["name"]}' + default)
+        if result != 'void':
+            lines.append('            return: ' + result)
+        lines += ['            run:', '                ' + ('return: ' if result != 'void' else '') + call_expression(selected['public_path'], formals, [f['name'] for f in formals])]
+        lines += ['    ---', '    Tests:']
+        for name, value in [('file', key + '.help.lm2'), ('entry', test_path), ('exampleEntry', examples_path),
+                            ('status', 'NOT_RUN'), ('result', '1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate.'),
+                            ('oracle', topic.get('oracle_description') or topic['operation'])]:
+            text_field(lines, 2, name, value)
+        if fixture_expected:
+            text_field(lines, 2, 'expectedFixture', fixture_expected['meaning'])
         for item in observer_entries:
-            lines.append(f'        Observe{item["token"]} :: (@BridgeData\\CallResult: outcome; return: {item["result_type"]})')
-        lines.append('    ---')
-    lines.extend(['    Examples:', '        usage:'])
-    if direct:
-        cases = topic.get('direct_cases', [])
+            lines.append('        observation' + item['token'] + ':')
+            for name, value in [('argument', item['formal']), ('meaning', item['meaning']), ('resultType', item['result_type']),
+                                ('expected', str(item['expected_bytes']) if item.get('kind') == 'bytes' else item.get('expected_lmx', 'See the explicit range in check.'))]:
+                text_field(lines, 3, name, value)
+        lines.append('        behavior:')
         if not cases:
-            if formals:
-                raise ValueError(f'Direct example with inputs needs literal cases: {component}')
-            cases = [{'args_lmx': [], 'expected_lmx': topic['expected_lmx']}]
-        example_args = topic.get('example_args_lmx', cases[0]['args_lmx'])
-        if len(example_args) != len(formals):
-            raise ValueError(f'Example default argument count mismatch: {component}')
-        for formal, default in zip(formals, example_args):
-            lines.append(f'            {formal["type"]}: {formal["name"]} {default}')
-        lines.append(f'            return: {selected["exposed_return_lmx"]}')
-        lines.append('            run:')
-        lines.append('                return: ' + call_expression(selected['public_path'], formals, [x['name'] for x in formals]))
-    else:
-        lines.extend(['            @BridgeData\\CallRequest: request',
-                      '            return: @BridgeData\\CallResult', '            run:',
-                      '                throws: BridgeLowerError',
-                      '                @BridgeData\\CallRequest: activeRequest request',
-                      f'                return: {selected["prepared_binding_path"]}(request := activeRequest)'])
-    lines.extend(['    ---', '    Tests:'])
-    text_field(lines, 2, 'file', key + '.help.lmx')
-    text_field(lines, 2, 'entry', test_path)
-    text_field(lines, 2, 'exampleEntry', examples_path)
-    text_field(lines, 2, 'status', 'NOT_RUN')
-    text_field(lines, 2, 'result', '1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate.')
-    text_field(lines, 2, 'oracle', topic.get('oracle_description') or topic['operation'])
-    if fixture_expected:
-        text_field(lines, 2, 'expectedFixture', fixture_expected['meaning'])
-    for item in observer_entries:
-        lines.append('        observation' + item['token'] + ':')
-        text_field(lines, 3, 'argument', item['formal'])
-        text_field(lines, 3, 'meaning', item['meaning'])
-        text_field(lines, 3, 'resultType', item['result_type'])
-        expected_description = str(item['expected_bytes']) if item.get('kind') == 'bytes' else item.get('expected_lmx', 'See the explicit range in check.')
-        text_field(lines, 3, 'expected', expected_description)
-    lines.append('        behavior:')
-    if not direct:
-        lines.append('            @BridgeData\\CallRequest: request')
-    if fixture_expected:
-        lines.append(f'            {fixture_expected["type"]}: {fixture_expected["name"]}')
-    for item in observer_entries:
-        lines.append(f'            @{root}\\Contracts\\Observe{item["token"]}: {item["formal"]}')
-    lines.extend(['            return: int', '            check:'])
-    if not direct or observer_entries:
-        throws = ['BridgeLowerError'] if not direct else []
-        throws += [f'copy(@{x["formal"]}\\throws)' for x in observer_entries]
-        lines.append('                throws: ' + ' '.join(throws))
-    if fixture_expected:
-        lines.append(f'                {fixture_expected["type"]}: wanted {fixture_expected["name"]}')
-        if fixture_expected.get('minimum_lmx') is not None:
-            lines.extend([f'                if: wanted < ({fixture_expected["minimum_lmx"]})', '                    return: 0'])
-    for item in observer_entries:
-        lines.append(f'                @{root}\\Contracts\\Observe{item["token"]}: {item["local"]} {item["formal"]}')
-    if direct:
-        for index, case in enumerate(cases):
-            actual = f'actual{index:02}'
-            lines.append(f'                {selected["exposed_return_lmx"]}: {actual} ' + call_expression(examples_path, formals, case['args_lmx']))
-            expectation = {'kind': case.get('test_kind', topic['test_kind']),
-                           'expected_lmx': case.get('expected_lmx', topic.get('expected_lmx'))}
-            for key_ in ('tolerance_lmx', 'minimum_lmx', 'maximum_lmx', 'expected_options_lmx'):
-                if key_ in case or key_ in topic:
-                    expectation[key_] = case.get(key_, topic.get(key_))
-            comparison(lines, 4, actual, expectation)
-    else:
-        lines.extend(['                @BridgeData\\CallRequest: activeRequest request',
-                      f'                @BridgeData\\CallResult: outcome {examples_path}(request := activeRequest)',
-                      '                if: outcome = 0', '                    return: 0',
-                      '                if: outcome\\ok != 1', '                    return: 0'])
-        if topic['result_type'] not in ('void', '@BridgeAbi\\Pointer'):
-            lines.extend(['                if: outcome\\value = 0', '                    return: 0'])
-        if not topic.get('needs_typed_oracle') and topic['result_type'] != 'void':
-            if not primitive(topic['result_type']):
-                raise ValueError(f'Opaque result requires a typed observer: {component}')
-            lines.append(f'                {topic["result_type"]}: actual \\(outcome\\value)')
-            expectation = {'kind': topic['test_kind'], 'expected_lmx': 'wanted' if fixture_expected else topic.get('expected_lmx')}
-            if expectation['kind'] == 'fixture_equal':
-                expectation['kind'] = 'equal'
-            for key_ in ('tolerance_lmx', 'minimum_lmx', 'maximum_lmx', 'expected_options_lmx'):
-                if key_ in topic:
-                    expectation[key_] = topic[key_]
-            comparison(lines, 4, 'actual', expectation)
-        if topic.get('needs_typed_oracle') and not observer_entries:
-            raise ValueError(f'Missing observation for {component}')
-    for item in observer_entries:
-        actual = 'actual' + item['token']
-        lines.append(f'                {item["result_type"]}: {actual} {item["local"]}(outcome := outcome)')
-        expectation = dict(item)
-        if fixture_expected and expectation.get('expected_lmx') == fixture_expected['name']:
-            expectation['expected_lmx'] = 'wanted'
-        comparison(lines, 4, actual, expectation)
-    if not direct and topic['result_type'] == 'void' and not observer_entries:
-        raise ValueError(f'Void operation needs concrete output assertions: {component}')
-    lines.append('                return: 1')
-    lines.append('    ---')
-    lines.extend(source_section(topic))
+            lines.extend(f'            {f["type"]}: {f["name"]}' for f in formals)
+        if fixture_expected:
+            lines.append(f'            {fixture_expected["type"]}: {fixture_expected["name"]}')
+        for item in observer_entries:
+            lines.append(f'            @{root}\\Contracts\\Observe{item["token"]}: {item["formal"]}')
+        lines += ['            return: int', '            check:']
+        if observer_entries:
+            lines.append('                throws: ' + ' '.join(f'copy(@{item["formal"]}\\throws)' for item in observer_entries))
+        if fixture_expected:
+            lines.append(f'                {fixture_expected["type"]}: wanted {fixture_expected["name"]}')
+            if fixture_expected.get('minimum_lmx') is not None:
+                lines += [f'                if: wanted < ({fixture_expected["minimum_lmx"]})', '                    return: 0']
+        for item in observer_entries:
+            lines.append(f'                @{root}\\Contracts\\Observe{item["token"]}: {item["local"]} {item["formal"]}')
+        run_cases = cases or [{'args_lmx': [f['name'] for f in formals]}]
+        for case_index, case in enumerate(run_cases):
+            saved = []
+            for i, (formal, value) in enumerate(zip(formals, case['args_lmx'])):
+                name = f'input{case_index:02}_{i:02}'
+                lines.append(f'                {formal["type"]}: {name} {value}')
+                saved.append(name)
+            actual = f'actual{case_index:02}'
+            call = call_expression(examples_path, formals, saved)
+            lines.append('                ' + (result + ': ' + actual + ' ' if result != 'void' else '') + call)
+            if not topic.get('needs_typed_oracle') and result != 'void':
+                expectation = dict(topic, **case)
+                expectation['kind'] = expectation.get('test_kind', topic['test_kind'])
+                if fixture_expected:
+                    expectation['expected_lmx'] = 'wanted'
+                if expectation['kind'] == 'fixture_equal':
+                    expectation['kind'] = 'equal'
+                if expectation['kind'] in ('pointer_null', 'pointer_nonnull'):
+                    op = '!=' if expectation['kind'] == 'pointer_null' else '='
+                    lines += [f'                if: {actual} {op} 0', '                    return: 0']
+                else:
+                    comparison(lines, 4, actual, expectation)
+            for item in observer_entries:
+                observed = 'observed' + str(case_index) + item['token']
+                values = saved + ([actual] if result != 'void' else [])
+                passed = '; '.join(name + ' := ' + value for (_, name), value in zip(fields, values))
+                lines.append(f'                {item["result_type"]}: {observed} {item["local"]}(' + passed + ')')
+                expectation = dict(item)
+                if fixture_expected and expectation.get('expected_lmx') == fixture_expected['name']:
+                    expectation['expected_lmx'] = 'wanted'
+                comparison(lines, 4, observed, expectation)
+            if result == 'void' and not observer_entries:
+                raise ValueError('Void native example needs a concrete output observation: ' + component)
+        lines.append('                return: 1')
+    lines += ['    ---'] + source_section(topic)
     text = lines_text(lines)
-    outputs = {key + '.help.lmx': text}
-    if len(text.encode('utf-8')) > MAX_HELP_BYTES:
-        source_root = 'C99HelpSources_' + key
+    outputs = {key + '.help.lm2': text}
+    if len(text.encode()) > MAX_HELP_BYTES:
         section = source_section(topic)
-        source_text = lines_text([source_root + ':'] + [line[4:] for line in section[1:]])
-        body = lines[:lines.index('    Sources:')]
-        body.append('    SourcesLink:')
+        source_root = 'C99HelpSources_' + key
+        outputs[key + '.help.sources.lmx'] = lines_text([source_root + ':'] + [line[4:] for line in section[1:]])
+        body = lines[:lines.index('    Sources:')] + ['    SourcesLink:']
         text_field(body, 2, 'file', key + '.help.sources.lmx')
         text_field(body, 2, 'entry', source_root)
-        outputs[key + '.help.lmx'] = lines_text(body)
-        outputs[key + '.help.sources.lmx'] = source_text
-        if len(outputs[key + '.help.lmx'].encode()) > MAX_HELP_BYTES:
-            raise ValueError(f'Executable help body exceeds the documented limit: {component}')
+        outputs[key + '.help.lm2'] = lines_text(body)
+        if len(outputs[key + '.help.lm2'].encode()) > MAX_HELP_BYTES:
+            raise ValueError('Executable native help body exceeds budget: ' + component)
     return outputs
 
 
@@ -392,56 +379,164 @@ def index_source(topics, language='en'):
         lines.append(f'        item{index:03}:')
         text_field(lines, 3, 'component', topic['component'])
         text_field(lines, 3, 'title', topic['title'])
-        text_field(lines, 3, 'file', slug(topic['component']) + '.help.lmx')
+        text_field(lines, 3, 'file', slug(topic['component']) + '.help.lm2')
         text_field(lines, 3, 'entry', 'C99Help_' + slug(topic['component']))
     return lines_text(lines)
 
 
+NATIVE_RESULT_COMPARISONS = {
+    'archives:lzma_sdk', 'base:sljit', 'bundles_extra:cute_aseprite',
+    'documents:ezxml', 'documents:fast_obj', 'documents:libyaml',
+    'embeddings:static_embeddings', 'geospatial:geodesic', 'graphics:qoi',
+    'graphics:tjpgdec', 'graphics:tpng', 'knowledge_extra:matio',
+    'media:TinySoundFont', 'netsurf_extra:libhubbub', 'netsurf_extra:libnsbmp',
+    'netsurf_extra:libsvgtiny', 'netsurf_extra:libwapcaplet',
+    'numeric_extra:libfixmatrix', 'storage_extra:fatfs',
+    'storage_extra:heatshrink', 'storage_extra:spiffs',
+    'text_hash_extra:xxhash_modern', 'xlsxio:xlsxio',
+}
+
+
+def migrate_native_scenario(topic):
+    """Remove reviewed wrapper-decoding fixtures, preserving real observations.
+
+    These selected scenarios already identify scalar/enum expected values or
+    pointer nullness in their source evidence. Exact native result types now
+    permit those comparisons directly. Buffer, record-field and aliasing
+    observations remain ordinary fixture dependencies.
+    """
+    if topic['component'] in NATIVE_RESULT_COMPARISONS and topic.get('needs_typed_oracle'):
+        topic.pop('needs_typed_oracle')
+        topic.pop('observation')
+        if topic['test_kind'] == 'pointer_null':
+            topic['expected_lmx'] = '0'
+        elif topic['test_kind'] == 'pointer_nonnull':
+            topic.pop('expected_lmx', None)
+    replacements = {
+        'Run CrcGenerateTable once before admitting checksum requests; keep the input buffer alive for the call.':
+            'Run CrcGenerateTable once before calculating a checksum; keep the input buffer alive for the call.',
+        'The UInt32 return is hidden by Z7_FASTCALL in the scanned declaration; admit its exact unsigned 32-bit ABI before decoding the result.':
+            'Select the header profile that defines UInt32 and Z7_FASTCALL before compiling the native declaration.',
+        'The fixture checks allocation and evbuffer_add before admitting the request; no event loop is running on this buffer.':
+            'The fixture checks allocation and evbuffer_add before calling the accessor; no event loop is running on this buffer.',
+        'Resolve fix16_t to the pinned signed 32-bit typedef before constructing the prepared argument.':
+            'Use fix16_t from the pinned native header; its value uses signed Q16.16 representation.',
+        'Use an isolated in-memory or disposable output fixture and verify both append operations before admitting the accessor request.':
+            'Use an isolated in-memory or disposable output fixture and verify both append operations before calling the accessor.',
+        'Keep the dataset open through the request and close it with nc_close after the test.':
+            'Keep the dataset open through the native call and close it with nc_close after the test.',
+        'Check mount and file-open results before admitting this request.':
+            'Check mount and file-open results before calling the file operation.',
+        'The fixture checks parsing and the array kind before admitting the request.':
+            'The fixture checks parsing and the array kind before calling the accessor.',
+        'Admit the exact by-value jo_gif_t return layout; the saved plan uses NativeValue.':
+            'Use the by-value jo_gif_t result under the selected C header/build profile.',
+    }
+    retired_projection_requirements = {
+        'Admit the lmx_embedding_status enum through an explicit typed projection; the saved plan exposes NativeValue.',
+        'The saved declaration includes GEOD_DLL in the C type and currently exposes NativeValue; admit an explicit double projection.',
+        'Admit an explicit JRESULT ordinal observer; the saved return model is NativeValue.',
+        'The retained signature carries EXTERN in its type and exposes NativeValue; admit a native int projection instead of treating the wrapper as an integer.',
+    }
+    topic['prerequisites'] = [replacements.get(text, text) for text in topic.get('prerequisites', [])
+                              if text not in retired_projection_requirements]
+    if topic.get('native_result_note', '').startswith('The generic C declaration scanner recorded NativeValue'):
+        topic.pop('native_result_note')
+        for translation in topic.get('brief_translations', {}).values():
+            translation.pop('native_result_note', None)
+    if topic['component'] == 'control_extra:fixkalman' and topic.get('observation'):
+        topic['observation']['meaning'] = 'Return 1 exactly when the returned native pointer aliases the kf.x subobject of the same initialized input filter. Preserve its borrowed lifetime.'
+
+
 def refresh_binding_sources(catalog_root):
-    """Refresh derived adapter locations after reviewing regenerated source."""
+    """Keep reviewed scenarios and replace their derived native declarations.
+
+    Expected values and source behavior evidence are retained. Changes in C
+    symbol, arity or exact declaration require review, rather than inventing a
+    new scenario from a similar name.
+    """
     from build_adapter_drafts import binding_index
     from check_library_help import block, header
 
     input_path = catalog_root / 'help/library_topics.json'
     document = json.loads(input_path.read_text(encoding='utf-8'))
-    entries = binding_index(catalog_root)['entries']
+    index = binding_index(catalog_root)
+    if index.get('format') != 'lmx.native-bindings.v2':
+        raise ValueError('Generate the direct native binding index before refreshing library help')
+    entries = {**index['entries'], **index.get('unavailable', {})}
     project = catalog_root.parents[1]
-    sources = {}
-    changed = []
+    sources, changed = {}, []
     for topic in document['topics']:
         selected = topic['selected_candidate']
+        before = json.dumps(topic, sort_keys=True)
+        migrate_native_scenario(topic)
         entry = entries[selected['id']]
-        for selected_field, entry_field in (('component', 'component'), ('adapter_mode', 'mode'),
-                                            ('binding_path', 'body_path'), ('public_path', 'public_path'),
-                                            ('alias_path', 'alias_path'),
-                                            ('prepared_binding_path', 'prepared_binding_path')):
-            if selected[selected_field] != entry[entry_field]:
-                raise ValueError(f'Adapter route changed; review help scenario: {topic["component"]}: {selected_field}')
-        path = 'docs/core_catalog/' + entry['adapter_file']
+        if selected['component'] != entry['component'] or selected['symbol'] != entry['symbol']:
+            raise ValueError('Selected native symbol changed: ' + topic['component'])
+        if selected['signature'] != entry['source_signature']:
+            raise ValueError('Selected native declaration changed: ' + topic['component'])
+        available = selected['id'] in index['entries']
+        if available and len(entry['data']) != len(selected['arguments']):
+            raise ValueError('Native argument count changed: ' + topic['component'])
+        for selected_field, entry_field in (('adapter_mode', 'mode'), ('binding_path', 'body_path'),
+                                            ('public_path', 'public_path'), ('alias_path', 'alias_path'),
+                                            ('c_gate', 'native_gate'), ('native_gate_status', 'native_status')):
+            selected[selected_field] = entry.get(entry_field, '')
+        selected.pop('prepared_binding_path', None)
+        selected['available'] = available
+        selected['native_build_requirements'] = list(entry.get('native_build_requirements', []))
+        selected['blockers'] = list(entry['requirements'])
+        selected['excluded_reason'] = [] if available else list(entry['requirements'])
+        selected['return_requirements'] = []
+        selected['native_return_c'] = entry.get('native_return_source') or selected['native_return_c']
+        native_result = entry['return'] or ('void' if available or selected['native_return_c'] == 'void' else 'unknown')
+        selected['native_return_lmx'] = native_result
+        selected['exposed_return_lmx'] = native_result
+        selected['actual_data_header'] = {'formals': entry['data'], 'required': [], 'return_type': native_result}
+        topic['result_type'] = native_result
+        old_arguments = selected['arguments']
+        selected['arguments'] = []
+        for position, formal in enumerate(entry['data']):
+            original = old_arguments[position] if position < len(old_arguments) else {}
+            mapping = entry['parameter_mapping'][position]
+            if original.get('c_name') and original['c_name'] != mapping['c_name']:
+                raise ValueError('Native argument order changed: ' + topic['component'])
+            selected['arguments'].append({'name': formal['name'], 'lmx_type': formal['type'],
+                                          'c_name': mapping['c_name'], 'c_type': mapping['c_type']})
+        fixtures = topic.get('fixture_arguments', [])
+        if fixtures:
+            native_arguments = selected['arguments']
+            if len(fixtures) != len(native_arguments) or any(
+                    fixture['name'] not in {argument['name'], argument['c_name'], 'arg_' + argument['c_name']}
+                    for fixture, argument in zip(fixtures, native_arguments)):
+                raise ValueError('Fixture arguments do not match the native declaration: ' + topic['component'])
+            for fixture, argument in zip(fixtures, native_arguments):
+                fixture['name'] = argument['name']
+        selected['native_file'] = entry['native_facts']
+        selected['help_file'] = entry['help_file']
+        selected['help_anchor'] = entry['help_anchor']
+        path = 'docs/core_catalog/' + (entry['adapter_file'] if available else entry['native_facts'])
         if path not in sources:
             data = (project / path).read_bytes()
             sources[path] = (data.decode('utf-8'), sha(data))
         text, digest = sources[path]
-        if header(text, entry['data_path']) != selected['actual_data_header']:
-            raise ValueError(f'Adapter DATA changed; review help scenario: {topic["component"]}')
-        block(text, entry['body_path'])
-        if text.splitlines()[entry['body_line'] - 1].strip() != entry['body_path'].rsplit('\\', 1)[-1] + ':':
-            raise ValueError(f'Grouped index does not locate the adapter body: {topic["component"]}')
+        if available:
+            if header(text, entry['data_path']) != selected['actual_data_header']:
+                raise ValueError('Native DATA differs from its binding index: ' + topic['component'])
+            block(text, entry['body_path'])
+            if text.splitlines()[entry['body_line'] - 1].strip() != entry['body_path'].rsplit('\\', 1)[-1] + ':':
+                raise ValueError('Index does not locate the native body: ' + topic['component'])
         stored = selected['binding_source']
-        if stored['path'] != path:
-            raise ValueError(f'Adapter file changed; review help scenario: {topic["component"]}')
-        location = {'path': path, 'line': entry['body_line'], 'sha256': digest}
-        changed_topic = stored != location
+        location = {'path': path, 'line': entry['body_line'] if available else 1, 'sha256': digest}
         for evidence in topic['evidence']:
-            if evidence['path'].startswith('docs/core_catalog/bindings/'):
-                if evidence['path'] != path or evidence['line'] != stored['line']:
-                    raise ValueError(f'Adapter evidence has a different target; review help scenario: {topic["component"]}')
-                changed_topic |= evidence['line'] != location['line'] or evidence['sha256'] != digest
-                evidence.update(line=location['line'], sha256=digest)
-        if changed_topic:
-            selected['binding_source'] = location
+            if evidence['path'] == stored['path']:
+                evidence.update(location)
+        selected['binding_source'] = location
+        if before != json.dumps(topic, sort_keys=True):
             changed.append(topic['component'])
-    if changed:
+    document['schema'] = 'lmx.library.help.topics.v2'
+    document['revision'] = REVISION
+    if changed or json.loads(input_path.read_text()).get('schema') != document['schema']:
         input_path.write_text(json.dumps(document, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return changed
 
@@ -467,8 +562,6 @@ def expected_files(catalog_root):
         binding = project / selected['binding_source']['path']
         if sha(binding.read_bytes()) != selected['binding_source']['sha256']:
             raise ValueError(f'Adapter changed; review help call before regeneration: {binding}')
-        if selected.get('excluded_reason'):
-            raise ValueError(f'Unavailable native operation selected: {topic["component"]}')
         for name, text in help_source(topic, document['language']).items():
             outputs[catalog_root / 'bindings' / name] = text
     outputs[catalog_root / 'bindings/_help_index.lmx'] = index_source(topics, document['language'])
@@ -496,13 +589,24 @@ def main():
             if not args.check:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(data)
+    obsolete = []
+    for path in sorted((root / 'bindings').glob('*.help.lmx')):
+        replacement = path.with_suffix('.lm2')
+        if replacement in outputs:
+            obsolete.append(path.relative_to(root).as_posix())
+            if not args.check:
+                if replacement.read_bytes() != outputs[replacement].encode('utf-8'):
+                    raise ValueError('Refusing to remove help source before its replacement is written: ' + str(path))
+                path.unlink()
     report = {'mode': 'LMX_HELP_SOURCE_GENERATION_NOT_EXECUTION',
               'libraries': len(topics), 'files': len(outputs), 'changed': changed,
+              'obsolete_lmx_help': obsolete,
               'refreshed_binding_sources': refreshed,
               'brief_translations': {language: sum(language in t.get('brief_translations', {}) for t in topics)
                                      for language in sorted({language for t in topics for language in t.get('brief_translations', {})})},
               'direct_examples': sum(t['selected_candidate']['adapter_mode'] == 'direct_scalar' for t in topics),
-              'prepared_examples': sum(t['selected_candidate']['adapter_mode'] != 'direct_scalar' for t in topics),
+              'native_examples': sum(t['selected_candidate'].get('available', True) for t in topics),
+              'unavailable_examples': sum(not t['selected_candidate'].get('available', True) for t in topics),
               'tests_with_typed_observers': sum(bool(observations(t)) for t in topics),
               'external_source_sections': sum(p.name.endswith('.help.sources.lmx') for p in outputs),
               'production_p0': 'NOT_RUN', 'production_translator': 'NOT_RUN', 'lmx_runtime': 'NOT_RUN'}
@@ -510,7 +614,7 @@ def main():
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps(report, ensure_ascii=False))
-    return int(args.check and bool(changed))
+    return int(args.check and bool(changed or obsolete))
 
 
 if __name__ == '__main__':

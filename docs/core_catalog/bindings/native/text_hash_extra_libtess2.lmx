@@ -1,0 +1,180 @@
+C99Native_text_hash_extra_libtess2:
+    []char: component "text_hash_extra:libtess2"
+    Types:
+        lmx_text_hash_extra_libtess2_readonly_TESSindex_da90dc948b:
+            []char: source "const TESSindex *"
+            []char: role "result"
+        lmx_text_hash_extra_libtess2_readonly_TESSreal_bf67506ee9:
+            []char: source "const TESSreal *"
+            []char: role "parameter"
+        lmx_text_hash_extra_libtess2_readonly_TESSreal_f1ec66a6ce:
+            []char: source "const TESSreal *"
+            []char: role "result"
+        lmx_text_hash_extra_libtess2_readonly_void_7811f1cbdc:
+            []char: source "const void *"
+            []char: role "parameter"
+    Entries:
+        capi_978eb2430789b8f5:
+            []char: symbol "tessAddContour"
+            []char: header "tesselator.h"
+            []char: signature "void tessAddContour ( TESStesselator * tess , int size , const void * pointer , int stride , int count )"
+            []char: source "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 208
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_libtess2_readonly_void_7811f1cbdc"
+            Conditions:
+                []char: item0 "ifndef TESSELATOR_H"
+            Targets:
+                []char: item0 "LMX::tess2"
+        capi_5e43d201f0e80eea:
+            []char: symbol "tessDeleteTess"
+            []char: header "tesselator.h"
+            []char: signature "void tessDeleteTess ( TESStesselator * tess )"
+            []char: source "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 198
+            Conditions:
+                []char: item0 "ifndef TESSELATOR_H"
+            Targets:
+                []char: item0 "LMX::tess2"
+        capi_91d3e09bf582cb8b:
+            []char: symbol "tessGetElementCount"
+            []char: header "tesselator.h"
+            []char: signature "int tessGetElementCount ( TESStesselator * tess )"
+            []char: source "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 242
+            Conditions:
+                []char: item0 "ifndef TESSELATOR_H"
+            Targets:
+                []char: item0 "LMX::tess2"
+        capi_79947d17440aa25a:
+            []char: symbol "tessGetElements"
+            []char: header "tesselator.h"
+            []char: signature "const TESSindex * tessGetElements ( TESStesselator * tess )"
+            []char: source "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const TESSindex *"
+            size_t: line 245
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_libtess2_readonly_TESSindex_da90dc948b"
+            Conditions:
+                []char: item0 "ifndef TESSELATOR_H"
+            Targets:
+                []char: item0 "LMX::tess2"
+        capi_491fe1e976dbd214:
+            []char: symbol "tessGetStatus"
+            []char: header "tesselator.h"
+            []char: signature "TESSstatus tessGetStatus ( TESStesselator * tess )"
+            []char: source "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TESSstatus"
+            size_t: line 257
+            Conditions:
+                []char: item0 "ifndef TESSELATOR_H"
+            Targets:
+                []char: item0 "LMX::tess2"
+        capi_26428dc780dcabde:
+            []char: symbol "tessGetVertexCount"
+            []char: header "tesselator.h"
+            []char: signature "int tessGetVertexCount ( TESStesselator * tess )"
+            []char: source "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 230
+            Conditions:
+                []char: item0 "ifndef TESSELATOR_H"
+            Targets:
+                []char: item0 "LMX::tess2"
+        capi_23b1ed6ae05fe9de:
+            []char: symbol "tessGetVertexIndices"
+            []char: header "tesselator.h"
+            []char: signature "const TESSindex * tessGetVertexIndices ( TESStesselator * tess )"
+            []char: source "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const TESSindex *"
+            size_t: line 239
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_libtess2_readonly_TESSindex_da90dc948b"
+            Conditions:
+                []char: item0 "ifndef TESSELATOR_H"
+            Targets:
+                []char: item0 "LMX::tess2"
+        capi_837d0492d29616a5:
+            []char: symbol "tessGetVertices"
+            []char: header "tesselator.h"
+            []char: signature "const TESSreal * tessGetVertices ( TESStesselator * tess )"
+            []char: source "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const TESSreal *"
+            size_t: line 233
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_libtess2_readonly_TESSreal_f1ec66a6ce"
+            Conditions:
+                []char: item0 "ifndef TESSELATOR_H"
+            Targets:
+                []char: item0 "LMX::tess2"
+        capi_0523c7767eee8e2b:
+            []char: symbol "tessNewTess"
+            []char: header "tesselator.h"
+            []char: signature "TESStesselator * tessNewTess ( TESSalloc * alloc )"
+            []char: source "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TESStesselator *"
+            size_t: line 193
+            Conditions:
+                []char: item0 "ifndef TESSELATOR_H"
+            Targets:
+                []char: item0 "LMX::tess2"
+        capi_62ed488404da0ee2:
+            []char: symbol "tessSetOption"
+            []char: header "tesselator.h"
+            []char: signature "void tessSetOption ( TESStesselator * tess , int option , int value )"
+            []char: source "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 214
+            Conditions:
+                []char: item0 "ifndef TESSELATOR_H"
+            Targets:
+                []char: item0 "LMX::tess2"
+        capi_c8e1f5868b0f5b0f:
+            []char: symbol "tessTesselate"
+            []char: header "tesselator.h"
+            []char: signature "int tessTesselate ( TESStesselator * tess , int windingRule , int elementType , int polySize , int vertexSize , const TESSreal * normal )"
+            []char: source "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 227
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_libtess2_readonly_TESSreal_bf67506ee9"
+            Conditions:
+                []char: item0 "ifndef TESSELATOR_H"
+            Targets:
+                []char: item0 "LMX::tess2"

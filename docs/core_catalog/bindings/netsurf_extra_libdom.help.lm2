@@ -1,0 +1,75 @@
+C99Help_netsurf_extra_libdom:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "netsurf_extra:libdom"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/netsurf_extra_libdom.lmx"
+    []char: methodGuide "help/netsurf_extra_libdom.md#method-capi_faf6f2a2f9a6c60e"
+    Brief:
+        []char: title "DOM string byte length"
+        []char: summary "Build and inspect DOM objects with reference-counted strings and nodes."
+        []char: operation "The DOM string containing ASCII LMX has byte length 3."
+        []char: nativeSymbol "dom_string_byte_length"
+        []char: cDeclaration "size_t dom_string_byte_length ( const dom_string * str )"
+        []char: nativeResult "size_t"
+        []char: resultModel "size_t"
+        []char: adapterResult "size_t"
+        []char: version "0.4.2"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Байтовая длина строки DOM"
+            []char: summary "Построение и просмотр DOM-объектов со счётчиками ссылок строк и узлов."
+            []char: operation "Строка DOM с ASCII-текстом LMX имеет длину 3 байта."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Keep the string reference live and release it with dom_string_unref after the call; byte count is distinct from character count."
+    ---
+    Fixture:
+        []char: entry "capi_faf6f2a2f9a6c60e"
+        []char: adapter "document\\dom\\dom_string_byte_length"
+        []char: call "document\\dom\\dom_string_byte_length"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "str"
+            []char: meaning "Live dom_string created successfully from the three bytes L,M,X with an explicit length of 3."
+    ---
+    Examples:
+        usage:
+            c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607: str
+            return: size_t
+            run:
+                return: document\dom\dom_string_byte_length(str := str)
+    ---
+    Tests:
+        []char: file "netsurf_extra_libdom.help.lm2"
+        []char: entry "C99Help_netsurf_extra_libdom\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_netsurf_extra_libdom\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "The DOM string containing ASCII LMX has byte length 3."
+        behavior:
+            c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607: str
+            return: int
+            check:
+                c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607: input00_00 str
+                size_t: actual00 C99Help_netsurf_extra_libdom\Examples\usage\run(str := input00_00)
+                if: actual00 != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libdom/src/core/string.c"
+            int: line 906
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The byte-length getter returns the stored CDATA length or the interned string length."
+            []char: sha256 "ab1913bc6f3a26878c460b18e24818ff301d9e1ad40ea8e760a0ec300a024ea6"
+        upstream000:
+            []char: url "https://github.com/netsurf-browser/libdom/tree/e4150b65e4e77d6e028912c5cdae084b3a564c93"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

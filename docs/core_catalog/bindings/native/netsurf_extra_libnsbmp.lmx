@@ -1,0 +1,130 @@
+C99Native_netsurf_extra_libnsbmp:
+    []char: component "netsurf_extra:libnsbmp"
+    Types:
+    Entries:
+        capi_8759baff11e227d5:
+            []char: symbol "bmp_analyse"
+            []char: header "libnsbmp.h"
+            []char: signature "bmp_result bmp_analyse ( bmp_image * bmp , size_t size , uint8_t * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/libnsbmp/include/libnsbmp.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bmp_result"
+            size_t: line 175
+            Conditions:
+                []char: item0 "ifndef libnsbmp_h_"
+            Targets:
+                []char: item0 "LMX::nsbmp"
+        capi_34ba4595c35d5d30:
+            []char: symbol "bmp_create"
+            []char: header "libnsbmp.h"
+            []char: signature "bmp_result bmp_create ( bmp_image * bmp , bmp_bitmap_callback_vt * callbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/libnsbmp/include/libnsbmp.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bmp_result"
+            size_t: line 149
+            Conditions:
+                []char: item0 "ifndef libnsbmp_h_"
+            Targets:
+                []char: item0 "LMX::nsbmp"
+        capi_61e3e1c3a25bfd45:
+            []char: symbol "bmp_decode"
+            []char: header "libnsbmp.h"
+            []char: signature "bmp_result bmp_decode ( bmp_image * bmp )"
+            []char: source "third_party/lmx_c99_compact/vendor/libnsbmp/include/libnsbmp.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bmp_result"
+            size_t: line 202
+            Conditions:
+                []char: item0 "ifndef libnsbmp_h_"
+            Targets:
+                []char: item0 "LMX::nsbmp"
+        capi_a70ae5a64bd1bfb3:
+            []char: symbol "bmp_decode_trans"
+            []char: header "libnsbmp.h"
+            []char: signature "bmp_result bmp_decode_trans ( bmp_image * bmp , uint32_t transparent_colour )"
+            []char: source "third_party/lmx_c99_compact/vendor/libnsbmp/include/libnsbmp.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bmp_result"
+            size_t: line 220
+            Conditions:
+                []char: item0 "ifndef libnsbmp_h_"
+            Targets:
+                []char: item0 "LMX::nsbmp"
+        capi_ddb85dd0680666f7:
+            []char: symbol "bmp_finalise"
+            []char: header "libnsbmp.h"
+            []char: signature "void bmp_finalise ( bmp_image * bmp )"
+            []char: source "third_party/lmx_c99_compact/vendor/libnsbmp/include/libnsbmp.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 239
+            Conditions:
+                []char: item0 "ifndef libnsbmp_h_"
+            Targets:
+                []char: item0 "LMX::nsbmp"
+        capi_2baf7620b7ee73b3:
+            []char: symbol "ico_analyse"
+            []char: header "libnsbmp.h"
+            []char: signature "bmp_result ico_analyse ( ico_collection * ico , size_t size , uint8_t * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/libnsbmp/include/libnsbmp.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bmp_result"
+            size_t: line 190
+            Conditions:
+                []char: item0 "ifndef libnsbmp_h_"
+            Targets:
+                []char: item0 "LMX::nsbmp"
+        capi_f46fc262fa2a4665:
+            []char: symbol "ico_collection_create"
+            []char: header "libnsbmp.h"
+            []char: signature "bmp_result ico_collection_create ( ico_collection * ico , bmp_bitmap_callback_vt * callbacks )"
+            []char: source "third_party/lmx_c99_compact/vendor/libnsbmp/include/libnsbmp.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bmp_result"
+            size_t: line 158
+            Conditions:
+                []char: item0 "ifndef libnsbmp_h_"
+            Targets:
+                []char: item0 "LMX::nsbmp"
+        capi_84657458d9a27d69:
+            []char: symbol "ico_finalise"
+            []char: header "libnsbmp.h"
+            []char: signature "void ico_finalise ( ico_collection * ico )"
+            []char: source "third_party/lmx_c99_compact/vendor/libnsbmp/include/libnsbmp.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 246
+            Conditions:
+                []char: item0 "ifndef libnsbmp_h_"
+            Targets:
+                []char: item0 "LMX::nsbmp"
+        capi_f7586062245cbde5:
+            []char: symbol "ico_find"
+            []char: header "libnsbmp.h"
+            []char: signature "bmp_image * ico_find ( ico_collection * ico , uint16_t width , uint16_t height )"
+            []char: source "third_party/lmx_c99_compact/vendor/libnsbmp/include/libnsbmp.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bmp_image *"
+            size_t: line 232
+            Conditions:
+                []char: item0 "ifndef libnsbmp_h_"
+            Targets:
+                []char: item0 "LMX::nsbmp"

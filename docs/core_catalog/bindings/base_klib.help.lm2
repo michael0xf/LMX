@@ -1,0 +1,71 @@
+C99Help_base_klib:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "base:klib"
+    []char: revision "2026-12-06"
+    []char: adapterFile "seq.lm2"
+    []char: nativeFile "native/base_klib.lmx"
+    []char: methodGuide "help/base_klib.md#method-capi_1d8797c65cb29796"
+    Brief:
+        []char: title "klib algorithms and containers"
+        []char: summary "Small C utilities, containers and numerical helpers. Container macro instantiations are separate types; the illustrated math helper is a plain scalar function."
+        []char: operation "Evaluate the complementary error function at zero."
+        []char: nativeSymbol "kf_erfc"
+        []char: cDeclaration "double kf_erfc ( double x )"
+        []char: nativeResult "double"
+        []char: resultModel "double"
+        []char: adapterResult "double"
+        []char: version "snapshot 97a0fcb790b4"
+        []char: license "MIT; LICENSE.txt and per-file notices retained"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "klib — алгоритмы и контейнеры"
+            []char: summary "Компактные C-утилиты, контейнеры и численные операции. Макросы контейнеров порождают отдельные типы; в примере используется обычная скалярная математическая функция."
+            []char: operation "Вычисление дополнительной функции ошибок в нуле."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        []char: entry "capi_1d8797c65cb29796"
+        []char: adapter "seq\\kf_erfc"
+        []char: call "seq\\kf_erfc"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            double: x 0.0
+            return: double
+            run:
+                return: seq\kf_erfc(x := x)
+    ---
+    Tests:
+        []char: file "base_klib.help.lm2"
+        []char: entry "C99Help_base_klib\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_base_klib\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Evaluate the complementary error function at zero."
+        behavior:
+            return: int
+            check:
+                double: input00_00 0.0
+                double: actual00 C99Help_base_klib\Examples\usage\run(x := input00_00)
+                if: actual00 < (1.0) - (0.000000000001)
+                    return: 0
+                if: (actual00 <= (1.0) + (0.000000000001)) = 0
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/klib/kmath.c"
+            int: line 287
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "AS66 complementary-error-function implementation; its x=0 rational coefficients give one."
+            []char: sha256 "892b488162ac38c0140ba7652f7cd0965b8483a526ceccf6a8d066d5237c96d3"
+        upstream000:
+            []char: url "https://codeload.github.com/attractivechaos/klib/tar.gz/97a0fcb790b43b9e5da8994f4671021fec036f19"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

@@ -1,0 +1,1203 @@
+C99Native_knowledge_extra_matio:
+    []char: component "knowledge_extra:matio"
+    Types:
+        lmx_knowledge_extra_matio_EXTERN_MATIO_DEPRECATED_matvar_t_324d1b252d:
+            []char: source "EXTERN MATIO_DEPRECATED matvar_t *"
+            []char: role "result"
+        lmx_knowledge_extra_matio_EXTERN_MATIO_NORETURN_void_707f2660ff:
+            []char: source "EXTERN MATIO_NORETURN void"
+            []char: role "result"
+        lmx_knowledge_extra_matio_EXTERN_char_const_1239237d44:
+            []char: source "EXTERN char * const *"
+            []char: role "result"
+        lmx_knowledge_extra_matio_EXTERN_enum_mat_acc_fbe06fd26d:
+            []char: source "EXTERN enum mat_acc"
+            []char: role "result"
+        lmx_knowledge_extra_matio_EXTERN_enum_mat_ft_11521b792d:
+            []char: source "EXTERN enum mat_ft"
+            []char: role "result"
+        lmx_knowledge_extra_matio_EXTERN_int_5fd9fa1b53:
+            []char: source "EXTERN int *"
+            []char: role "result"
+        lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc:
+            []char: source "EXTERN int"
+            []char: role "result"
+        lmx_knowledge_extra_matio_EXTERN_mat_t_9015eeccd0:
+            []char: source "EXTERN mat_t *"
+            []char: role "result"
+        lmx_knowledge_extra_matio_EXTERN_matvar_t_082906313c:
+            []char: source "EXTERN matvar_t * *"
+            []char: role "result"
+        lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9:
+            []char: source "EXTERN matvar_t *"
+            []char: role "result"
+        lmx_knowledge_extra_matio_EXTERN_readonly_char_6eedddbef2:
+            []char: source "EXTERN const char *"
+            []char: role "result"
+        lmx_knowledge_extra_matio_EXTERN_size_t_b2c69719de:
+            []char: source "EXTERN size_t *"
+            []char: role "result"
+        lmx_knowledge_extra_matio_EXTERN_size_t_bbe82e7a1f:
+            []char: source "EXTERN size_t"
+            []char: role "result"
+        lmx_knowledge_extra_matio_EXTERN_unsigned_3f99fcb5d6:
+            []char: source "EXTERN unsigned"
+            []char: role "result"
+        lmx_knowledge_extra_matio_EXTERN_void_f0a5e295bb:
+            []char: source "EXTERN void"
+            []char: role "result"
+        lmx_knowledge_extra_matio_enum_mat_ft_7df6752057:
+            []char: source "enum mat_ft"
+            []char: role "parameter"
+        lmx_knowledge_extra_matio_enum_matio_classes_97adcd2a6f:
+            []char: source "enum matio_classes"
+            []char: role "parameter"
+        lmx_knowledge_extra_matio_enum_matio_compression_9b4ee9c285:
+            []char: source "enum matio_compression"
+            []char: role "parameter"
+        lmx_knowledge_extra_matio_enum_matio_types_a7e382fc44:
+            []char: source "enum matio_types"
+            []char: role "parameter"
+        lmx_knowledge_extra_matio_readonly_char_3fc2c73821:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_knowledge_extra_matio_readonly_char_const_88fc9306c6:
+            []char: source "const char * const *"
+            []char: role "parameter"
+        lmx_knowledge_extra_matio_readonly_char_fddbeeafc3:
+            []char: source "const char * [ ]"
+            []char: role "parameter"
+        lmx_knowledge_extra_matio_readonly_int_f3e979897c:
+            []char: source "const int *"
+            []char: role "parameter"
+        lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7:
+            []char: source "const mat_t *"
+            []char: role "parameter"
+        lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1:
+            []char: source "const matvar_t *"
+            []char: role "parameter"
+        lmx_knowledge_extra_matio_readonly_size_t_b27da5887f:
+            []char: source "const size_t *"
+            []char: role "parameter"
+        lmx_knowledge_extra_matio_readonly_void_ab4e030e2f:
+            []char: source "const void *"
+            []char: role "parameter"
+        lmx_knowledge_extra_matio_void_int_log_level_readonly_char_message_b144e94906:
+            []char: source "void ( * ) ( int log_level , const char * message )"
+            []char: role "parameter"
+    Entries:
+        capi_4b7870784a51d670:
+            []char: symbol "Mat_CalcSingleSubscript"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_CalcSingleSubscript ( int rank , const int * dims , const int * subs )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 343
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_int_f3e979897c"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_1bb3065c6ee5943c:
+            []char: symbol "Mat_CalcSingleSubscript2"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_CalcSingleSubscript2 ( int rank , const size_t * dims , const size_t * subs , size_t * index )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 344
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_size_t_b27da5887f"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_8495062b4e612b53:
+            []char: symbol "Mat_CalcSubscripts"
+            []char: header "matio.h"
+            []char: signature "EXTERN int * Mat_CalcSubscripts ( int rank , const int * dims , int index )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int *"
+            size_t: line 346
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_int_f3e979897c"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_int_5fd9fa1b53"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_08e99f1257bce819:
+            []char: symbol "Mat_CalcSubscripts2"
+            []char: header "matio.h"
+            []char: signature "EXTERN size_t * Mat_CalcSubscripts2 ( int rank , const size_t * dims , size_t index )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN size_t *"
+            size_t: line 347
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_size_t_b27da5887f"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_size_t_b2c69719de"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_970060d7a2afaa63:
+            []char: symbol "Mat_Close"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_Close ( mat_t * mat )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 276
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_892d5a89fbe4c2b6:
+            []char: symbol "Mat_CreateVer"
+            []char: header "matio.h"
+            []char: signature "EXTERN mat_t * Mat_CreateVer ( const char * matname , const char * hdr_str , enum mat_ft mat_file_ver )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN mat_t *"
+            size_t: line 275
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_enum_mat_ft_7df6752057"
+                []char: item2 "lmx_knowledge_extra_matio_EXTERN_mat_t_9015eeccd0"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_764572380f522dcf:
+            []char: symbol "Mat_Critical"
+            []char: header "matio.h"
+            []char: signature "EXTERN void Mat_Critical ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN void"
+            size_t: line 257
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_void_f0a5e295bb"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_92577a2fdaafba24:
+            []char: symbol "Mat_DebugMessage"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_DebugMessage ( int level , const char * format , ... ) MATIO_FORMATATTR_PRINTF2"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 266
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_726c9349a840d28c:
+            []char: symbol "Mat_Error"
+            []char: header "matio.h"
+            []char: signature "EXTERN MATIO_NORETURN void Mat_Error ( const char * format , ... ) MATIO_NORETURNATTR MATIO_FORMATATTR_PRINTF1"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN MATIO_NORETURN void"
+            size_t: line 258
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_MATIO_NORETURN_void_707f2660ff"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_7aace6b0c4141e69:
+            []char: symbol "Mat_GetDir"
+            []char: header "matio.h"
+            []char: signature "EXTERN char * const * Mat_GetDir ( mat_t * mat , size_t * n )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN char * const *"
+            size_t: line 282
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_EXTERN_char_const_1239237d44"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_628668d4fc2e7f43:
+            []char: symbol "Mat_GetFileAccessMode"
+            []char: header "matio.h"
+            []char: signature "EXTERN enum mat_acc Mat_GetFileAccessMode ( const mat_t * mat )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN enum mat_acc"
+            size_t: line 278
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_enum_mat_acc_fbe06fd26d"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_c40510c58bb2f1c4:
+            []char: symbol "Mat_GetFilename"
+            []char: header "matio.h"
+            []char: signature "EXTERN const char * Mat_GetFilename ( const mat_t * mat )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN const char *"
+            size_t: line 279
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_readonly_char_6eedddbef2"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_5e27162d17a3dbe7:
+            []char: symbol "Mat_GetHeader"
+            []char: header "matio.h"
+            []char: signature "EXTERN const char * Mat_GetHeader ( const mat_t * mat )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN const char *"
+            size_t: line 280
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_readonly_char_6eedddbef2"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_6e2028f0726b0831:
+            []char: symbol "Mat_GetLibraryVersion"
+            []char: header "matio.h"
+            []char: signature "EXTERN void Mat_GetLibraryVersion ( int * major , int * minor , int * release )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN void"
+            size_t: line 252
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_EXTERN_void_f0a5e295bb"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_dac68f6e93d5db8a:
+            []char: symbol "Mat_GetVersion"
+            []char: header "matio.h"
+            []char: signature "EXTERN enum mat_ft Mat_GetVersion ( const mat_t * mat )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN enum mat_ft"
+            size_t: line 281
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_enum_mat_ft_11521b792d"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_14a09d69a1866858:
+            []char: symbol "Mat_Help"
+            []char: header "matio.h"
+            []char: signature "EXTERN MATIO_NORETURN void Mat_Help ( const char * helpstr [ ] )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN MATIO_NORETURN void"
+            size_t: line 260
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_fddbeeafc3"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_MATIO_NORETURN_void_707f2660ff"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_145845907154d34d:
+            []char: symbol "Mat_LogClose"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_LogClose ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 262
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_d8c13f6aae912530:
+            []char: symbol "Mat_LogInit"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_LogInit ( const char * prog_name )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 261
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_ccef6c225b427574:
+            []char: symbol "Mat_LogInitFunc"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_LogInitFunc ( const char * prog_name , void ( * log_func ) ( int log_level , const char * message ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 263
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_void_int_log_level_readonly_char_message_b144e94906"
+                []char: item2 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_34106572540ce0cb:
+            []char: symbol "Mat_Message"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_Message ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 265
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_a87a9710926dc74f:
+            []char: symbol "Mat_Open"
+            []char: header "matio.h"
+            []char: signature "EXTERN mat_t * Mat_Open ( const char * matname , int mode )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN mat_t *"
+            size_t: line 277
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_mat_t_9015eeccd0"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_e4a0fd5db1f648b0:
+            []char: symbol "Mat_Rewind"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_Rewind ( mat_t * mat )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 283
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_455163f1ae540e99:
+            []char: symbol "Mat_SetDebug"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_SetDebug ( int d )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 256
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_a48212b0db5c35bb:
+            []char: symbol "Mat_SetVerbose"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_SetVerbose ( int verb , int s )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 255
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_3ded817195ca9354:
+            []char: symbol "Mat_SizeOf"
+            []char: header "matio.h"
+            []char: signature "EXTERN size_t Mat_SizeOf ( enum matio_types data_type )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN size_t"
+            size_t: line 269
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_enum_matio_types_a7e382fc44"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_size_t_bbe82e7a1f"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_27196d4aa267f7d1:
+            []char: symbol "Mat_SizeOfClass"
+            []char: header "matio.h"
+            []char: signature "EXTERN size_t Mat_SizeOfClass ( int class_type )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN size_t"
+            size_t: line 270
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_EXTERN_size_t_bbe82e7a1f"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_62bdea1956fd1b3b:
+            []char: symbol "Mat_VarAddStructField"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_VarAddStructField ( matvar_t * matvar , const char * fieldname )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 304
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_23f1404b2baccebe:
+            []char: symbol "Mat_VarCalloc"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarCalloc ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 286
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_0bc89ff60791ba18:
+            []char: symbol "Mat_VarCreate"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarCreate ( const char * name , enum matio_classes class_type , enum matio_types data_type , int rank , const size_t * dims , const void * data , int opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 287
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_enum_matio_classes_97adcd2a6f"
+                []char: item2 "lmx_knowledge_extra_matio_enum_matio_types_a7e382fc44"
+                []char: item3 "lmx_knowledge_extra_matio_readonly_size_t_b27da5887f"
+                []char: item4 "lmx_knowledge_extra_matio_readonly_void_ab4e030e2f"
+                []char: item5 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_c3526c350f5e7f2a:
+            []char: symbol "Mat_VarCreateStruct"
+            []char: header "matio.h"
+            []char: signature "EXTERN MATIO_DEPRECATED matvar_t * Mat_VarCreateStruct ( const char * name , int rank , const size_t * dims , const char * const * fields , unsigned nfields )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN MATIO_DEPRECATED matvar_t *"
+            size_t: line 290
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_readonly_size_t_b27da5887f"
+                []char: item2 "lmx_knowledge_extra_matio_readonly_char_const_88fc9306c6"
+                []char: item3 "lmx_knowledge_extra_matio_EXTERN_MATIO_DEPRECATED_matvar_t_324d1b252d"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_73592af256724ed5:
+            []char: symbol "Mat_VarCreateStruct2"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarCreateStruct2 ( const char * name , int rank , const size_t * dims , const char * const * fields )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 293
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_readonly_size_t_b27da5887f"
+                []char: item2 "lmx_knowledge_extra_matio_readonly_char_const_88fc9306c6"
+                []char: item3 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_237f5b0c5033445d:
+            []char: symbol "Mat_VarDelete"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_VarDelete ( mat_t * mat , const char * name )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 295
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_7208cb418400d258:
+            []char: symbol "Mat_VarDuplicate"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarDuplicate ( const matvar_t * in , int opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 296
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_d28005bff9ff7151:
+            []char: symbol "Mat_VarFree"
+            []char: header "matio.h"
+            []char: signature "EXTERN void Mat_VarFree ( matvar_t * matvar )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN void"
+            size_t: line 297
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_EXTERN_void_f0a5e295bb"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_791506cf277c7a8a:
+            []char: symbol "Mat_VarGetCell"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarGetCell ( const matvar_t * matvar , int index )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 298
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_239ec5a73ac5ce57:
+            []char: symbol "Mat_VarGetCells"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * * Mat_VarGetCells ( const matvar_t * matvar , const int * start , const int * stride , const int * edge )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t * *"
+            size_t: line 299
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1"
+                []char: item1 "lmx_knowledge_extra_matio_readonly_int_f3e979897c"
+                []char: item2 "lmx_knowledge_extra_matio_EXTERN_matvar_t_082906313c"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_cd8ffccbfb291340:
+            []char: symbol "Mat_VarGetCellsLinear"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * * Mat_VarGetCellsLinear ( const matvar_t * matvar , int start , int stride , int edge )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t * *"
+            size_t: line 301
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_matvar_t_082906313c"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_04da0cb78b52aa8b:
+            []char: symbol "Mat_VarGetClassName"
+            []char: header "matio.h"
+            []char: signature "EXTERN const char * Mat_VarGetClassName ( const matvar_t * matvar )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN const char *"
+            size_t: line 317
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_readonly_char_6eedddbef2"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_9c415487db8ccc25:
+            []char: symbol "Mat_VarGetNumberOfFields"
+            []char: header "matio.h"
+            []char: signature "EXTERN unsigned Mat_VarGetNumberOfFields ( const matvar_t * matvar )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN unsigned"
+            size_t: line 303
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_unsigned_3f99fcb5d6"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_566426dd470ad09a:
+            []char: symbol "Mat_VarGetSize"
+            []char: header "matio.h"
+            []char: signature "EXTERN size_t Mat_VarGetSize ( const matvar_t * matvar )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN size_t"
+            size_t: line 302
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_size_t_bbe82e7a1f"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_7a91f8e86d57b5b4:
+            []char: symbol "Mat_VarGetStructField"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarGetStructField ( const matvar_t * matvar , void * name_or_index , int opt , int index )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 310
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_1d71c3566bddee65:
+            []char: symbol "Mat_VarGetStructFieldByIndex"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarGetStructFieldByIndex ( const matvar_t * matvar , size_t field_index , size_t index )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 306
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_f2d2e7cebbf0bc28:
+            []char: symbol "Mat_VarGetStructFieldByName"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarGetStructFieldByName ( const matvar_t * matvar , const char * field_name , size_t index )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 308
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1"
+                []char: item1 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item2 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_3f3a7e3d35995321:
+            []char: symbol "Mat_VarGetStructFieldnames"
+            []char: header "matio.h"
+            []char: signature "EXTERN char * const * Mat_VarGetStructFieldnames ( const matvar_t * matvar )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN char * const *"
+            size_t: line 305
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_char_const_1239237d44"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_33d85b3493421b06:
+            []char: symbol "Mat_VarGetStructs"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarGetStructs ( const matvar_t * matvar , const int * start , const int * stride , const int * edge , int copy_fields )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 312
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1"
+                []char: item1 "lmx_knowledge_extra_matio_readonly_int_f3e979897c"
+                []char: item2 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_177def12c9bebcc3:
+            []char: symbol "Mat_VarGetStructsLinear"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarGetStructsLinear ( const matvar_t * matvar , int start , int stride , int edge , int copy_fields )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 314
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_e2d36f969794f612:
+            []char: symbol "Mat_VarPrint"
+            []char: header "matio.h"
+            []char: signature "EXTERN void Mat_VarPrint ( const matvar_t * matvar , int printdata )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN void"
+            size_t: line 316
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_void_f0a5e295bb"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_bf36a80a4343004e:
+            []char: symbol "Mat_VarRead"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarRead ( mat_t * mat , const char * name )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 318
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_31f6e2ce10ae92fc:
+            []char: symbol "Mat_VarReadData"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_VarReadData ( mat_t * mat , matvar_t * matvar , void * data , const int * start , const int * stride , const int * edge )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 319
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_int_f3e979897c"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_f90828da1c2361cb:
+            []char: symbol "Mat_VarReadDataAll"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_VarReadDataAll ( mat_t * mat , matvar_t * matvar )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 321
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_9873043966bb4106:
+            []char: symbol "Mat_VarReadDataLinear"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_VarReadDataLinear ( mat_t * mat , matvar_t * matvar , void * data , int start , int stride , int edge )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 322
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_b00ed6a7aa741087:
+            []char: symbol "Mat_VarReadInfo"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarReadInfo ( mat_t * mat , const char * name )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 324
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_220bffe162dc5319:
+            []char: symbol "Mat_VarReadNext"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarReadNext ( mat_t * mat )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 325
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_a07a016d3b1b45d7:
+            []char: symbol "Mat_VarReadNextInfo"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarReadNextInfo ( mat_t * mat )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 327
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_ffb737e24610a0ad:
+            []char: symbol "Mat_VarReadNextInfoPredicate"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarReadNextInfoPredicate ( mat_t * mat , mat_iter_pred_t pred , const void * user_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 328
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_void_ab4e030e2f"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_66feeedd1079788b:
+            []char: symbol "Mat_VarReadNextPredicate"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarReadNextPredicate ( mat_t * mat , mat_iter_pred_t pred , const void * user_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 326
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_void_ab4e030e2f"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_0af762344c187dc4:
+            []char: symbol "Mat_VarSetCell"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarSetCell ( matvar_t * matvar , int index , matvar_t * cell )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 330
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_2316a516b93fd30b:
+            []char: symbol "Mat_VarSetStructFieldByIndex"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarSetStructFieldByIndex ( matvar_t * matvar , size_t field_index , size_t index , matvar_t * field )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 331
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_910c71733fbca6f6:
+            []char: symbol "Mat_VarSetStructFieldByName"
+            []char: header "matio.h"
+            []char: signature "EXTERN matvar_t * Mat_VarSetStructFieldByName ( matvar_t * matvar , const char * field_name , size_t index , matvar_t * field )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN matvar_t *"
+            size_t: line 333
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_matvar_t_e4987e04c9"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_a687c0f2eaeb2bc7:
+            []char: symbol "Mat_VarWrite"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_VarWrite ( mat_t * mat , matvar_t * matvar , enum matio_compression compress )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 335
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_enum_matio_compression_9b4ee9c285"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_f8f3ed7c2c0ac8c4:
+            []char: symbol "Mat_VarWriteAppend"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_VarWriteAppend ( mat_t * mat , matvar_t * matvar , enum matio_compression compress , int dim )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 336
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_enum_matio_compression_9b4ee9c285"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_dc8135c294f75046:
+            []char: symbol "Mat_VarWriteData"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_VarWriteData ( const mat_t * mat , matvar_t * matvar , void * data , const int * start , const int * stride , const int * edge )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 339
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7"
+                []char: item1 "lmx_knowledge_extra_matio_readonly_int_f3e979897c"
+                []char: item2 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_8fe1b55b76e3e58b:
+            []char: symbol "Mat_VarWriteInfo"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_VarWriteInfo ( const mat_t * mat , matvar_t * matvar )"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 338
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+        capi_48e5e6df4d812756:
+            []char: symbol "Mat_VerbMessage"
+            []char: header "matio.h"
+            []char: signature "EXTERN int Mat_VerbMessage ( int level , const char * format , ... ) MATIO_FORMATATTR_PRINTF2"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN int"
+            size_t: line 267
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_73704d8df1bc3a3e:
+            []char: symbol "Mat_Warning"
+            []char: header "matio.h"
+            []char: signature "EXTERN void Mat_Warning ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1"
+            []char: source "third_party/lmx_c99_compact/vendor/matio/src/matio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "EXTERN void"
+            size_t: line 268
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_matio_readonly_char_3fc2c73821"
+                []char: item1 "lmx_knowledge_extra_matio_EXTERN_void_f0a5e295bb"
+            Conditions:
+                []char: item0 "ifndef MATIO_H"
+            Targets:
+                []char: item0 "LMX::matio"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"

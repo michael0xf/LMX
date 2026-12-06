@@ -1,0 +1,951 @@
+C99Native_media_TinySoundFont:
+    []char: component "media:TinySoundFont"
+    Types:
+        lmx_media_TinySoundFont_TMLDEF_int_d47ebacb52:
+            []char: source "TMLDEF int"
+            []char: role "result"
+        lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5:
+            []char: source "TMLDEF tml_message *"
+            []char: role "result"
+        lmx_media_TinySoundFont_TMLDEF_void_bba7a3f91d:
+            []char: source "TMLDEF void"
+            []char: role "result"
+        lmx_media_TinySoundFont_TSFDEF_float_7b443cf04c:
+            []char: source "TSFDEF float"
+            []char: role "result"
+        lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94:
+            []char: source "TSFDEF int"
+            []char: role "result"
+        lmx_media_TinySoundFont_TSFDEF_readonly_char_f3833998bc:
+            []char: source "TSFDEF const char *"
+            []char: role "result"
+        lmx_media_TinySoundFont_TSFDEF_tsf_b3768739a1:
+            []char: source "TSFDEF tsf *"
+            []char: role "result"
+        lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4:
+            []char: source "TSFDEF void"
+            []char: role "result"
+        lmx_media_TinySoundFont_enum_TSFOutputMode_cac129003d:
+            []char: source "enum TSFOutputMode"
+            []char: role "parameter"
+        lmx_media_TinySoundFont_float_global_gain_db_6f0d0ad842:
+            []char: source "float global_gain_db"
+            []char: role "parameter"
+        lmx_media_TinySoundFont_int_flag_mididrums_d967a8c1f2:
+            []char: source "int flag_mididrums"
+            []char: role "parameter"
+        lmx_media_TinySoundFont_int_flag_mixing_f8d8997570:
+            []char: source "int flag_mixing"
+            []char: role "parameter"
+        lmx_media_TinySoundFont_readonly_char_2f58266bc3:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_media_TinySoundFont_readonly_tsf_21c1b0021f:
+            []char: source "const tsf *"
+            []char: role "parameter"
+        lmx_media_TinySoundFont_readonly_void_9ac8cb098f:
+            []char: source "const void *"
+            []char: role "parameter"
+        lmx_media_TinySoundFont_struct_tml_stream_28ccfc756f:
+            []char: source "struct tml_stream *"
+            []char: role "parameter"
+        lmx_media_TinySoundFont_struct_tsf_stream_618f15c657:
+            []char: source "struct tsf_stream *"
+            []char: role "parameter"
+        lmx_media_TinySoundFont_unsigned_int_ec4353e6cf:
+            []char: source "unsigned int *"
+            []char: role "parameter"
+    Entries:
+        capi_5afbbd2e0744d75a:
+            []char: symbol "tml_free"
+            []char: header "tml.h"
+            []char: signature "TMLDEF void tml_free ( tml_message * f )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tml.h"
+            []char: availability "native_selected_profile_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TMLDEF void"
+            size_t: line 141
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TMLDEF_void_bba7a3f91d"
+            Conditions:
+                []char: item0 "ifndef TML_INCLUDE_TML_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+                []char: item2 "LMX::tml"
+        capi_4ad8a8d6d2152512:
+            []char: symbol "tml_get_info"
+            []char: header "tml.h"
+            []char: signature "TMLDEF int tml_get_info ( tml_message * first_message , int * used_channels , int * used_programs , int * total_notes , unsigned int * time_first_note , unsigned int * time_length )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tml.h"
+            []char: availability "native_selected_profile_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TMLDEF int"
+            size_t: line 135
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_unsigned_int_ec4353e6cf"
+                []char: item1 "lmx_media_TinySoundFont_TMLDEF_int_d47ebacb52"
+            Conditions:
+                []char: item0 "ifndef TML_INCLUDE_TML_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+                []char: item2 "LMX::tml"
+        capi_7a84557756d9192b:
+            []char: symbol "tml_get_tempo_value"
+            []char: header "tml.h"
+            []char: signature "TMLDEF int tml_get_tempo_value ( tml_message * set_tempo_message )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tml.h"
+            []char: availability "native_selected_profile_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TMLDEF int"
+            size_t: line 138
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TMLDEF_int_d47ebacb52"
+            Conditions:
+                []char: item0 "ifndef TML_INCLUDE_TML_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+                []char: item2 "LMX::tml"
+        capi_ddc63b9a40b06947:
+            []char: symbol "tml_load"
+            []char: header "tml.h"
+            []char: signature "TMLDEF tml_message * tml_load ( struct tml_stream * stream )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tml.h"
+            []char: availability "native_selected_profile_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TMLDEF tml_message *"
+            size_t: line 154
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_struct_tml_stream_28ccfc756f"
+                []char: item1 "lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5"
+            Conditions:
+                []char: item0 "ifndef TML_INCLUDE_TML_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+                []char: item2 "LMX::tml"
+        capi_c493c7a42dd2b68f:
+            []char: symbol "tml_load_filename"
+            []char: header "tml.h"
+            []char: signature "TMLDEF tml_message * tml_load_filename ( const char * filename )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tml.h"
+            []char: availability "native_selected_profile_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TMLDEF tml_message *"
+            size_t: line 121
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_readonly_char_2f58266bc3"
+                []char: item1 "lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5"
+            Conditions:
+                []char: item0 "ifndef TML_INCLUDE_TML_INL"
+                []char: item1 "ifndef TML_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+                []char: item2 "LMX::tml"
+        capi_8f224458342e90f4:
+            []char: symbol "tml_load_memory"
+            []char: header "tml.h"
+            []char: signature "TMLDEF tml_message * tml_load_memory ( const void * buffer , int size )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tml.h"
+            []char: availability "native_selected_profile_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TMLDEF tml_message *"
+            size_t: line 125
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_readonly_void_9ac8cb098f"
+                []char: item1 "lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5"
+            Conditions:
+                []char: item0 "ifndef TML_INCLUDE_TML_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+                []char: item2 "LMX::tml"
+        capi_89daeabab65789da:
+            []char: symbol "tml_load_tsf_stream"
+            []char: header "tml.h"
+            []char: signature "TMLDEF tml_message * tml_load_tsf_stream ( struct tsf_stream * stream )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tml.h"
+            []char: availability "native_selected_profile_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TMLDEF tml_message *"
+            size_t: line 158
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_struct_tsf_stream_618f15c657"
+                []char: item1 "lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5"
+            Conditions:
+                []char: item0 "ifndef TML_INCLUDE_TML_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+                []char: item2 "LMX::tml"
+        capi_f2e9ece13cafbdf3:
+            []char: symbol "tsf_active_voice_count"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_active_voice_count ( tsf * f )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 187
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_85175a4c92ab2315:
+            []char: symbol "tsf_bank_get_presetname"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF const char * tsf_bank_get_presetname ( const tsf * f , int bank , int preset_number )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF const char *"
+            size_t: line 114
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_readonly_tsf_21c1b0021f"
+                []char: item1 "lmx_media_TinySoundFont_TSFDEF_readonly_char_f3833998bc"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_ffac70403c7a305e:
+            []char: symbol "tsf_bank_note_off"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_bank_note_off ( tsf * f , int bank , int preset_number , int key )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 181
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_ca5d802ff3da1cf9:
+            []char: symbol "tsf_bank_note_on"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_bank_note_on ( tsf * f , int bank , int preset_number , int key , float vel )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 176
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_b8797dd94873af92:
+            []char: symbol "tsf_channel_get_pan"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF float tsf_channel_get_pan ( tsf * f , int channel )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF float"
+            size_t: line 241
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_float_7b443cf04c"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_0b936e162d73bae2:
+            []char: symbol "tsf_channel_get_pitchrange"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF float tsf_channel_get_pitchrange ( tsf * f , int channel )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF float"
+            size_t: line 244
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_float_7b443cf04c"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_7177723fd49006ad:
+            []char: symbol "tsf_channel_get_pitchwheel"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_channel_get_pitchwheel ( tsf * f , int channel )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 243
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_c05fcbbcaabccced:
+            []char: symbol "tsf_channel_get_preset_bank"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_channel_get_preset_bank ( tsf * f , int channel )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 239
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_e497da609bd35e47:
+            []char: symbol "tsf_channel_get_preset_index"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_channel_get_preset_index ( tsf * f , int channel )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 238
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_054e2cf4591ee664:
+            []char: symbol "tsf_channel_get_preset_number"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_channel_get_preset_number ( tsf * f , int channel )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 240
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_a22cdae3eeaf4418:
+            []char: symbol "tsf_channel_get_tuning"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF float tsf_channel_get_tuning ( tsf * f , int channel )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF float"
+            size_t: line 245
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_float_7b443cf04c"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_4be8b14810c9ad54:
+            []char: symbol "tsf_channel_get_volume"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF float tsf_channel_get_volume ( tsf * f , int channel )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF float"
+            size_t: line 242
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_float_7b443cf04c"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_c6546233be2c9254:
+            []char: symbol "tsf_channel_midi_control"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_channel_midi_control ( tsf * f , int channel , int controller , int control_value )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 235
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_194ec59560ebb39f:
+            []char: symbol "tsf_channel_note_off"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF void tsf_channel_note_off ( tsf * f , int channel , int key )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF void"
+            size_t: line 229
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_3c0f79d2ff75cf11:
+            []char: symbol "tsf_channel_note_off_all"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF void tsf_channel_note_off_all ( tsf * f , int channel )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF void"
+            size_t: line 230
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_b32accd926dcfba4:
+            []char: symbol "tsf_channel_note_on"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_channel_note_on ( tsf * f , int channel , int key , float vel )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 228
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_4e5ebb1de501f411:
+            []char: symbol "tsf_channel_set_bank"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_channel_set_bank ( tsf * f , int channel , int bank )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 214
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_a524fcfe5fcab86e:
+            []char: symbol "tsf_channel_set_bank_preset"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_channel_set_bank_preset ( tsf * f , int channel , int bank , int preset_number )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 215
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_04728fc46dade23e:
+            []char: symbol "tsf_channel_set_pan"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_channel_set_pan ( tsf * f , int channel , float pan )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 216
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_85d6991570e2b95d:
+            []char: symbol "tsf_channel_set_pitchrange"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_channel_set_pitchrange ( tsf * f , int channel , float pitch_range )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 219
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_146b47c5e1f98ed6:
+            []char: symbol "tsf_channel_set_pitchwheel"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_channel_set_pitchwheel ( tsf * f , int channel , int pitch_wheel )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 218
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_3516db733864dbaa:
+            []char: symbol "tsf_channel_set_presetindex"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_channel_set_presetindex ( tsf * f , int channel , int preset_index )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 212
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_d6e4eae2c1006f2f:
+            []char: symbol "tsf_channel_set_presetnumber"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_channel_set_presetnumber ( tsf * f , int channel , int preset_number , int flag_mididrums CPP_DEFAULT0 )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 213
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_int_flag_mididrums_d967a8c1f2"
+                []char: item1 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_1bde72d49baceb0f:
+            []char: symbol "tsf_channel_set_sustain"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_channel_set_sustain ( tsf * f , int channel , int flag_sustain )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 221
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_881b6b9fbdd9bf25:
+            []char: symbol "tsf_channel_set_tuning"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_channel_set_tuning ( tsf * f , int channel , float tuning )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 220
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_e0247e4e8de2c29a:
+            []char: symbol "tsf_channel_set_volume"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_channel_set_volume ( tsf * f , int channel , float volume )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 217
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_de912829bc4d2845:
+            []char: symbol "tsf_channel_sounds_off_all"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF void tsf_channel_sounds_off_all ( tsf * f , int channel )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF void"
+            size_t: line 231
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_25392c31f14654c5:
+            []char: symbol "tsf_close"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF void tsf_close ( tsf * f )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF void"
+            size_t: line 99
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_df9a966c4510b295:
+            []char: symbol "tsf_copy"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF tsf * tsf_copy ( tsf * f )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF tsf *"
+            size_t: line 96
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_tsf_b3768739a1"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_1c8aa7870cef8a56:
+            []char: symbol "tsf_get_presetcount"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_get_presetcount ( const tsf * f )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 108
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_readonly_tsf_21c1b0021f"
+                []char: item1 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_486b056f147d2cf9:
+            []char: symbol "tsf_get_presetindex"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_get_presetindex ( const tsf * f , int bank , int preset_number )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 105
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_readonly_tsf_21c1b0021f"
+                []char: item1 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_8a4eb5f102dd917f:
+            []char: symbol "tsf_get_presetname"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF const char * tsf_get_presetname ( const tsf * f , int preset_index )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF const char *"
+            size_t: line 111
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_readonly_tsf_21c1b0021f"
+                []char: item1 "lmx_media_TinySoundFont_TSFDEF_readonly_char_f3833998bc"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_2d1cec361388f64c:
+            []char: symbol "tsf_load"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF tsf * tsf_load ( struct tsf_stream * stream )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF tsf *"
+            size_t: line 90
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_struct_tsf_stream_618f15c657"
+                []char: item1 "lmx_media_TinySoundFont_TSFDEF_tsf_b3768739a1"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_eff01f1da4cf7ae6:
+            []char: symbol "tsf_load_filename"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF tsf * tsf_load_filename ( const char * filename )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF tsf *"
+            size_t: line 70
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_readonly_char_2f58266bc3"
+                []char: item1 "lmx_media_TinySoundFont_TSFDEF_tsf_b3768739a1"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+                []char: item1 "ifndef TSF_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_bc1551804c844b00:
+            []char: symbol "tsf_load_memory"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF tsf * tsf_load_memory ( const void * buffer , int size )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF tsf *"
+            size_t: line 74
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_readonly_void_9ac8cb098f"
+                []char: item1 "lmx_media_TinySoundFont_TSFDEF_tsf_b3768739a1"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_e7488aa46dd5910f:
+            []char: symbol "tsf_note_off"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF void tsf_note_off ( tsf * f , int preset_index , int key )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF void"
+            size_t: line 180
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_7b29f6374cd9f265:
+            []char: symbol "tsf_note_off_all"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF void tsf_note_off_all ( tsf * f )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF void"
+            size_t: line 184
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_ed4d04c2447d0540:
+            []char: symbol "tsf_note_on"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_note_on ( tsf * f , int preset_index , int key , float vel )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 175
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_eb73428d6a125c45:
+            []char: symbol "tsf_render_float"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF void tsf_render_float ( tsf * f , float * buffer , int samples , int flag_mixing CPP_DEFAULT0 )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF void"
+            size_t: line 196
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_int_flag_mixing_f8d8997570"
+                []char: item1 "lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_35a64b7fc0b0dff8:
+            []char: symbol "tsf_render_short"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF void tsf_render_short ( tsf * f , short * buffer , int samples , int flag_mixing CPP_DEFAULT0 )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF void"
+            size_t: line 195
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_int_flag_mixing_f8d8997570"
+                []char: item1 "lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_67ce18d22980401c:
+            []char: symbol "tsf_reset"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF void tsf_reset ( tsf * f )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF void"
+            size_t: line 102
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_bcd2e06d1ba68838:
+            []char: symbol "tsf_set_max_voices"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF int tsf_set_max_voices ( tsf * f , int max_voices )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF int"
+            size_t: line 165
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_7119b990a0e5d12c:
+            []char: symbol "tsf_set_output"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF void tsf_set_output ( tsf * f , enum TSFOutputMode outputmode , int samplerate , float global_gain_db CPP_DEFAULT0 )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF void"
+            size_t: line 154
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_enum_TSFOutputMode_cac129003d"
+                []char: item1 "lmx_media_TinySoundFont_float_global_gain_db_6f0d0ad842"
+                []char: item2 "lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"
+        capi_0427211921e9adb4:
+            []char: symbol "tsf_set_volume"
+            []char: header "tsf.h"
+            []char: signature "TSFDEF void tsf_set_volume ( tsf * f , float global_gain )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinysoundfont/tsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TSFDEF void"
+            size_t: line 158
+            Aliases:
+                []char: item0 "lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4"
+            Conditions:
+                []char: item0 "ifndef TSF_INCLUDE_TSF_INL"
+            Targets:
+                []char: item0 "LMX::tinysoundfont"
+                []char: item1 "LMX::tsf"

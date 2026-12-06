@@ -1,0 +1,108 @@
+C99Help_base_curl:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "base:curl"
+    []char: revision "2026-12-06"
+    []char: adapterFile "net.lm2"
+    []char: nativeFile "native/base_curl.lmx"
+    []char: methodGuide "help/base_curl.md#method-capi_24a6fc47304e058f"
+    Brief:
+        []char: title "libcurl transfers"
+        []char: summary "URL transfers, protocol helpers and easy/multi handles. Handles and returned allocations have matching cleanup functions; callbacks borrow user storage."
+        []char: operation "Compare two ASCII protocol names without case sensitivity."
+        []char: nativeSymbol "curl_strequal"
+        []char: cDeclaration "CURL_EXTERN int curl_strequal ( const char * s1 , const char * s2 )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "8.23.0"
+        []char: license "curl; COPYING retained"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char: upstreamNote00 "curl_easy_perform is a blocking operation and must not execute concurrently on the same easy handle."
+        []char: upstreamNote01 "Choose an offline URL-parser fixture for deterministic tests; a public HTTP request is environment-dependent."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "libcurl — передача данных"
+            []char: summary "Передача по URL, вспомогательные операции протоколов и дескрипторы easy/multi. Дескрипторы и выделенная память имеют соответствующие функции освобождения; функции обратного вызова заимствуют данные пользователя."
+            []char: operation "Сравнение двух ASCII-имён протоколов без учёта регистра."
+            []char: upstreamNote00 "curl_easy_perform — блокирующая операция; её нельзя выполнять одновременно для одного и того же дескриптора easy."
+            []char: upstreamNote01 "Для воспроизводимых тестов используйте разбор URL без сети; HTTP-запрос к внешнему серверу зависит от окружения."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Use the pinned compatibility symbol; curl_strequal is deprecated for future removal in the local public header. No network transfer is performed."
+    ---
+    Fixture:
+        []char: entry "capi_24a6fc47304e058f"
+        []char: adapter "net\\curl_strequal"
+        []char: call "net\\curl_strequal"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "s1"
+            []char: meaning "A zero-terminated ASCII string."
+            []char: valueNotation "\"HTTP\""
+        argument01:
+            []char: name "s2"
+            []char: meaning "The same letters with different case."
+            []char: valueNotation "\"http\""
+    ---
+    Examples:
+        usage:
+            c.lmx_base_curl_readonly_char_2eaabb6ce7: s1
+            c.lmx_base_curl_readonly_char_2eaabb6ce7: s2
+            return: int
+            run:
+                return: net\curl_strequal(s1 := s1; s2 := s2)
+    ---
+    Tests:
+        []char: file "base_curl.help.lm2"
+        []char: entry "C99Help_base_curl\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_base_curl\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Compare two ASCII protocol names without case sensitivity."
+        behavior:
+            c.lmx_base_curl_readonly_char_2eaabb6ce7: s1
+            c.lmx_base_curl_readonly_char_2eaabb6ce7: s2
+            return: int
+            check:
+                c.lmx_base_curl_readonly_char_2eaabb6ce7: input00_00 s1
+                c.lmx_base_curl_readonly_char_2eaabb6ce7: input00_01 s2
+                int: actual00 C99Help_base_curl\Examples\usage\run(s1 := input00_00; s2 := input00_01)
+                if: actual00 != (1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/curl/lib/strequal.c"
+            int: line 66
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Locale-independent ASCII case-insensitive comparison returns 1 for matching text."
+            []char: sha256 "d0f52ffd191d7cd7118980a1f479fdc63501d583b1a4e4317a3aed19a757ec32"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            int: line 2451
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Public compatibility declaration for curl_strequal; retained by this snapshot."
+            []char: sha256 "ad8989a81e79b407355e14d673410d51420bfec48287f4b890d0b211d9235ec3"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/urlapi.c"
+            int: line 1
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            []char: sha256 "b110bc84914cbb3d6a476dfe437270f19c0259fc98f5754bd772a78d731288fc"
+        local003:
+            []char: file "../../../third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/getinmemory.c"
+            int: line 1
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            []char: sha256 "c0b2632d3fccbd7e78062e3b24ef33b481ab06b67335a294cff24afc0a18ceab"
+        upstream000:
+            []char: url "https://curl.se/libcurl/c/curl_easy_perform.html"
+            []char: review "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream001:
+            []char: url "https://curl.se/download/curl-8.23.0.tar.xz"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

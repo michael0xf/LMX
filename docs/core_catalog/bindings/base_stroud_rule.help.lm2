@@ -1,0 +1,78 @@
+C99Help_base_stroud_rule:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "base:stroud_rule"
+    []char: revision "2026-12-06"
+    []char: adapterFile "math.lm2"
+    []char: nativeFile "native/base_stroud_rule.lmx"
+    []char: methodGuide "help/base_stroud_rule.md#method-capi_2b4c9c5c84be171a"
+    Brief:
+        []char: title "Stroud cubature rules"
+        []char: summary "Multidimensional integration rules and region-volume helpers under collection-prefixed names. Callback functions must honor the synchronous numeric contract."
+        []char: operation "Compute the volume of the three-dimensional unit ball."
+        []char: nativeSymbol "lmx_stroud_ball_unit_volume_3d"
+        []char: cDeclaration "double lmx_stroud_ball_unit_volume_3d ( void )"
+        []char: nativeResult "double"
+        []char: resultModel "double"
+        []char: adapterResult "double"
+        []char: version "upstream-snapshot-2026-11-25"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Stroud — кубатурные формулы"
+            []char: summary "Правила многомерного интегрирования и вычисление объёмов областей под именами с префиксом коллекции. Функции обратного вызова соблюдают синхронный численный контракт."
+            []char: operation "Вычисление объёма трёхмерного единичного шара."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        []char: entry "capi_2b4c9c5c84be171a"
+        []char: adapter "math\\integrate\\lmx_stroud_ball_unit_volume_3d"
+        []char: call "math\\integrate\\lmx_stroud_ball_unit_volume_3d"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: double
+            run:
+                return: math\integrate\lmx_stroud_ball_unit_volume_3d()
+    ---
+    Tests:
+        []char: file "base_stroud_rule.help.lm2"
+        []char: entry "C99Help_base_stroud_rule\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_base_stroud_rule\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Compute the volume of the three-dimensional unit ball."
+        behavior:
+            return: int
+            check:
+                double: actual00 C99Help_base_stroud_rule\Examples\usage\run()
+                if: actual00 < (4.1887902047863905) - (0.000000000001)
+                    return: 0
+                if: (actual00 <= (4.1887902047863905) + (0.000000000001)) = 0
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c"
+            int: line 1026
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Computes (4/3)*pi with the pinned double constant."
+            []char: sha256 "77d88cec7a42a14a5dfabd0564bda4b0a14442a2c30edd5152ccb290035b8ba2"
+        upstream000:
+            []char: url "https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.c"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.h"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream003:
+            []char: url "https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.sh"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

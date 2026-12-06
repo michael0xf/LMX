@@ -1,0 +1,132 @@
+C99Help_micro_mlp_tinn:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "micro_mlp:tinn"
+    []char: revision "2026-12-06"
+    []char: adapterFile "ml.lm2"
+    []char: nativeFile "native/micro_mlp_tinn.lmx"
+    []char: methodGuide "help/micro_mlp_tinn.md#method-capi_4fb2d4d5251fa733"
+    Brief:
+        []char: title "Tiny neural-network training"
+        []char: summary "Train a one-hidden-layer neural network whose Tinn struct contains pointers to mutable weights and activation buffers."
+        []char: operation "A 1-1-1 network with zero weights and biases predicts 0.5; target 0.5 has zero error."
+        []char: nativeSymbol "xttrain"
+        []char: cDeclaration "float xttrain ( Tinn , const float * in , const float * tg , float rate )"
+        []char: nativeResult "float"
+        []char: resultModel "float"
+        []char: adapterResult "float"
+        []char: version "pinned snapshot 2020-11-27"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Обучение компактной нейронной сети"
+            []char: summary "Обучение сети с одним скрытым слоем. Структура Tinn содержит указатели на изменяемые веса и буферы активаций."
+            []char: operation "Сеть 1-1-1 с нулевыми весами и смещениями предсказывает 0.5; для цели 0.5 ошибка нулевая."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Initialize the fixture deterministically; xtbuild randomizes weights and biases, so an unmodified random network does not satisfy this test."
+        []char: condition01 "By-value Tinn copies do not clone its backing arrays; retain and release their ownership once."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_4fb2d4d5251fa733"
+        []char: adapter "ml\\xttrain"
+        []char: call "ml\\xttrain"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "arg1"
+            []char: meaning "By-value Tinn for nips=1,nhid=1,nops=1,nb=2,nw=2; live float buffers w=[0,0], x=w+1, b=[0,0], h=[0],o=[0]. The fixture admits the real pointer-containing struct layout."
+        argument01:
+            []char: name "in"
+            []char: meaning "Readable one-element float array [0]."
+        argument02:
+            []char: name "tg"
+            []char: meaning "Readable one-element float array [0.5]."
+        argument03:
+            []char: name "rate"
+            []char: meaning "Use zero learning rate so this check does not update weights."
+            []char: valueNotation "0.0"
+    ---
+    Contracts:
+        ObservePrediction :: (c.Tinn: input0; c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: input1; c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: input2; float: input3; float: nativeResult; return: float)
+    ---
+    Examples:
+        usage:
+            c.Tinn: arg1
+            c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: in
+            c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: tg
+            float: rate
+            return: float
+            run:
+                return: ml\xttrain(arg1 := arg1; in := in; tg := tg; rate := rate)
+    ---
+    Tests:
+        []char: file "micro_mlp_tinn.help.lm2"
+        []char: entry "C99Help_micro_mlp_tinn\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_micro_mlp_tinn\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "A 1-1-1 network with zero weights and biases predicts 0.5; target 0.5 has zero error."
+        observationPrediction:
+            []char: argument "observePrediction"
+            []char: meaning "Observe the output buffer o[0] written by forward propagation."
+            []char: resultType "float"
+            []char: expected "0.5"
+        behavior:
+            c.Tinn: arg1
+            c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: in
+            c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: tg
+            float: rate
+            @C99Help_micro_mlp_tinn\Contracts\ObservePrediction: observePrediction
+            return: int
+            check:
+                throws: copy(@observePrediction\throws)
+                @C99Help_micro_mlp_tinn\Contracts\ObservePrediction: savedPrediction observePrediction
+                c.Tinn: input00_00 arg1
+                c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: input00_01 in
+                c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: input00_02 tg
+                float: input00_03 rate
+                float: actual00 C99Help_micro_mlp_tinn\Examples\usage\run(arg1 := input00_00; in := input00_01; tg := input00_02; rate := input00_03)
+                if: actual00 != (0.0)
+                    return: 0
+                float: observed0Prediction savedPrediction(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                if: observed0Prediction != (0.5)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tinn/Tinn.h"
+            int: line 3
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Tinn is a struct of owned/borrowed pointers and dimension counts, not an inline scalar array."
+            []char: sha256 "bf20e9de784ae4257da8f6ed62f624356afd7da5cf12a447038ff0d39857007f"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tinn/Tinn.c"
+            int: line 29
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Sigmoid at zero is 0.5."
+            []char: sha256 "6e7e4f59407b3958221cc6ab4db6ee7d71f2720ebfffb9f3ffa4b1a9e1912a50"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tinn/Tinn.c"
+            int: line 68
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Forward propagation uses the weights and two shared biases."
+            []char: sha256 "6e7e4f59407b3958221cc6ab4db6ee7d71f2720ebfffb9f3ffa4b1a9e1912a50"
+        local003:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tinn/Tinn.c"
+            int: line 103
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Training performs forward/back propagation and returns total half-squared error."
+            []char: sha256 "6e7e4f59407b3958221cc6ab4db6ee7d71f2720ebfffb9f3ffa4b1a9e1912a50"
+        upstream000:
+            []char: url "https://github.com/glouw/tinn"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://codeload.github.com/glouw/tinn/tar.gz/815225a8f11c7aff2f3d008cb19980f40dc60de6"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

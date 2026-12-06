@@ -43,7 +43,7 @@ def apply(project, findings, check_only=False):
         if not any(r['component'] == component.cid for r in rows):
             continue
         original = [component.decode_entry(eid, raw) for eid, raw in component.entries.items()]
-        previous_plans = list(adapters._read_component(root / 'adapter_plans' / (component.ci + '.lmx')))
+        previous_plans = list(adapters._read_component(root / 'bindings/source/plans' / (component.ci + '.lmx')))
         if [p['id'] for p in previous_plans] != [e['id'] for e, _ in original]:
             raise ValueError('Canonical entries and stored plans differ: ' + component.cid)
         rebuilt = catalog.Component(copy.deepcopy(component.info), models)
@@ -92,12 +92,12 @@ def apply(project, findings, check_only=False):
             continue
         if not changed:
             continue
-        catalog.write(root / 'catalog' / (component.ci + '.lmx'), rebuilt.text())
-        catalog.write(root / 'adapter_plans' / (component.ci + '.lmx'), adapters.encode_component(rebuilt, plans))
+        catalog.write(root / 'bindings/source/catalog' / (component.ci + '.lmx'), rebuilt.text())
+        catalog.write(root / 'bindings/source/plans' / (component.ci + '.lmx'), adapters.encode_component(rebuilt, plans))
         reread = catalog.read_catalog(root, component.cid)[0][0]
         if [reread.decode_entry(eid, raw) for eid, raw in reread.entries.items()] != expected_entries:
             raise ValueError('Canonical roundtrip changed source facts: ' + component.cid)
-        if list(adapters._read_component(root / 'adapter_plans' / (component.ci + '.lmx'))) != plans:
+        if list(adapters._read_component(root / 'bindings/source/plans' / (component.ci + '.lmx'))) != plans:
             raise ValueError('Typed plan roundtrip changed ABI facts: ' + component.cid)
     if seen != set(by_id):
         raise ValueError('Unknown entry IDs: ' + ', '.join(sorted(set(by_id) - seen)))

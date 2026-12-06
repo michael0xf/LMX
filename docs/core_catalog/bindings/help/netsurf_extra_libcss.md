@@ -1,0 +1,4797 @@
+# netsurf_extra:libcss — method reference
+
+Pinned source version: `0.9.2`. License: MIT.
+
+Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+
+<a id="method-capi_315cb96c839b6e83"></a>
+## `css_add_fixed`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `x` | `const css_fixed` | Parameter of the source C declaration. |
+| `y` | `const css_fixed` | Parameter of the source C declaration. |
+
+```c
+static inline css_fixed css_add_fixed ( const css_fixed x , const css_fixed y )
+```
+
+**Native result:** `css_fixed`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_add_fixed(x := input_x; y := input_y)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [fpmath.h:29](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L29)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_c9b9ba8bac8023fa"></a>
+## `css_computed_align_content`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_align_content ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_align_content(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:496](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L496)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_a8fde3542ff7b2c5"></a>
+## `css_computed_align_items`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_align_items ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_align_items(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:499](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L499)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_c6be7d348fd6cbec"></a>
+## `css_computed_align_self`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_align_self ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_align_self(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:502](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L502)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_ff8701bf1d5f9499"></a>
+## `css_computed_background_attachment`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_background_attachment ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_background_attachment(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:262](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L262)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_5f8197c9547d4fe0"></a>
+## `css_computed_background_color`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `color` | `css_color *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_background_color ( const css_computed_style * style , css_color * color )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_background_color(style := input_style; color := input_color)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:238](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L238)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_1d46a1f8f2615577"></a>
+## `css_computed_background_image`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `url` | `lwc_string * *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_background_image ( const css_computed_style * style , lwc_string * * url )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_background_image(style := input_style; url := input_url)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:179](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L179)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_0c042d9d479727f9"></a>
+## `css_computed_background_position`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `hlength` | `css_fixed *` | Parameter of the source C declaration. |
+| `hunit` | `css_unit *` | Parameter of the source C declaration. |
+| `vlength` | `css_fixed *` | Parameter of the source C declaration. |
+| `vunit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_background_position ( const css_computed_style * style , css_fixed * hlength , css_unit * hunit , css_fixed * vlength , css_unit * vunit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_background_position(style := input_style; hlength := input_hlength; hunit := input_hunit; vlength := input_vlength; vunit := input_vunit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:380](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L380)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_6f14260b77dd80e3"></a>
+## `css_computed_background_repeat`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_background_repeat ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_background_repeat(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:327](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L327)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_b268fa4c85a36298"></a>
+## `css_computed_border_bottom_color`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `color` | `css_color *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_border_bottom_color ( const css_computed_style * style , css_color * color )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_border_bottom_color(style := input_style; color := input_color)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:219](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L219)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_ff7c95481ed2e994"></a>
+## `css_computed_border_bottom_style`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_border_bottom_style ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_border_bottom_style(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:449](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L449)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_3d86e28379dbba51"></a>
+## `css_computed_border_bottom_width`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_border_bottom_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_border_bottom_width(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:171](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L171)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_f1ab169b2c491612"></a>
+## `css_computed_border_collapse`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_border_collapse ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_border_collapse(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:265](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L265)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_bd9814eeea6c655a"></a>
+## `css_computed_border_left_color`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `color` | `css_color *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_border_left_color ( const css_computed_style * style , css_color * color )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_border_left_color(style := input_style; color := input_color)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:223](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L223)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_7c4b48a30bf906b8"></a>
+## `css_computed_border_left_style`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_border_left_style ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_border_left_style(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:452](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L452)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_7686248e1008f84b"></a>
+## `css_computed_border_left_width`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_border_left_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_border_left_width(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:175](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L175)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_3de720b500d46295"></a>
+## `css_computed_border_right_color`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `color` | `css_color *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_border_right_color ( const css_computed_style * style , css_color * color )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_border_right_color(style := input_style; color := input_color)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:215](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L215)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_e5a624529e0d35da"></a>
+## `css_computed_border_right_style`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_border_right_style ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_border_right_style(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:446](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L446)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_87179eb7351cd6b1"></a>
+## `css_computed_border_right_width`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_border_right_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_border_right_width(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:167](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L167)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_8614575738748f5b"></a>
+## `css_computed_border_spacing`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `hlength` | `css_fixed *` | Parameter of the source C declaration. |
+| `hunit` | `css_unit *` | Parameter of the source C declaration. |
+| `vlength` | `css_fixed *` | Parameter of the source C declaration. |
+| `vunit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_border_spacing ( const css_computed_style * style , css_fixed * hlength , css_unit * hunit , css_fixed * vlength , css_unit * vunit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_border_spacing(style := input_style; hlength := input_hlength; hunit := input_hunit; vlength := input_vlength; vunit := input_vunit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:126](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L126)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_907c27bafcd5e22a"></a>
+## `css_computed_border_top_color`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `color` | `css_color *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_border_top_color ( const css_computed_style * style , css_color * color )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_border_top_color(style := input_style; color := input_color)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:211](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L211)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_fb978c63ada390a3"></a>
+## `css_computed_border_top_style`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_border_top_style ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_border_top_style(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:443](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L443)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_d9c0a2fd9a8f56e2"></a>
+## `css_computed_border_top_width`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_border_top_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_border_top_width(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:163](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L163)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_4b8122c60dbd7531"></a>
+## `css_computed_bottom`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_bottom ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_bottom(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:203](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L203)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_3ba6ba5a12f344b9"></a>
+## `css_computed_box_sizing`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_box_sizing ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_box_sizing(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:227](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L227)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_939a37f458ac393b"></a>
+## `css_computed_break_after`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_break_after ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_break_after(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:385](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L385)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_e3a8cdddc8394cea"></a>
+## `css_computed_break_before`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_break_before ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_break_before(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:388](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L388)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_b7198fe807ac25b6"></a>
+## `css_computed_break_inside`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_break_inside ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_break_inside(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:391](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L391)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_2626f68cec4561a0"></a>
+## `css_computed_caption_side`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_caption_side ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_caption_side(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:268](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L268)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_bcdcad5b71b006f5"></a>
+## `css_computed_clear`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_clear ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_clear(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:330](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L330)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_45910c35c48ad55a"></a>
+## `css_computed_clip`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `rect` | `css_computed_clip_rect *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_clip ( const css_computed_style * style , css_computed_clip_rect * rect )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_clip(style := input_style; rect := input_rect)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:147](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L147)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_077db7f2875e6d82"></a>
+## `css_computed_color`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `color` | `css_color *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_color ( const css_computed_style * style , css_color * color )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_color(style := input_style; color := input_color)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:183](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L183)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_555951df40efa7cf"></a>
+## `css_computed_column_count`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `column_count` | `int32_t *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_column_count ( const css_computed_style * style , int32_t * column_count )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_column_count(style := input_style; column_count := input_column_count)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:394](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L394)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_7925b92ceb40ab97"></a>
+## `css_computed_column_fill`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_column_fill ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_column_fill(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:398](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L398)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_39044cf8c064c97d"></a>
+## `css_computed_column_gap`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_column_gap ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_column_gap(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:401](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L401)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_37b6a1339cb0672d"></a>
+## `css_computed_column_rule_color`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `color` | `css_color *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_column_rule_color ( const css_computed_style * style , css_color * color )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_column_rule_color(style := input_style; color := input_color)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:405](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L405)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_cf069582bf9726bf"></a>
+## `css_computed_column_rule_style`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_column_rule_style ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_column_rule_style(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:409](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L409)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_51bbe120cad17832"></a>
+## `css_computed_column_rule_width`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_column_rule_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_column_rule_width(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:412](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L412)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_929e9fa2233bf63e"></a>
+## `css_computed_column_span`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_column_span ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_column_span(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:416](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L416)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_bd4f832aa4197d4c"></a>
+## `css_computed_column_width`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_column_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_column_width(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:419](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L419)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_a11fe91bde69df2b"></a>
+## `css_computed_content`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `content` | `const css_computed_content_item * *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_content ( const css_computed_style * style , const css_computed_content_item * * content )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_content(style := input_style; content := input_content)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:151](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L151)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_3949bd2169abdc6a"></a>
+## `css_computed_counter_increment`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `counters` | `const css_computed_counter * *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_counter_increment ( const css_computed_style * style , const css_computed_counter * * counters )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_counter_increment(style := input_style; counters := input_counters)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:135](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L135)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_e473c445e6b32615"></a>
+## `css_computed_counter_reset`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `counters` | `const css_computed_counter * *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_counter_reset ( const css_computed_style * style , const css_computed_counter * * counters )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_counter_reset(style := input_style; counters := input_counters)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:139](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L139)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_1555b9cfa5e0d0bc"></a>
+## `css_computed_cursor`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `urls` | `lwc_string * * *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_cursor ( const css_computed_style * style , lwc_string * * * urls )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_cursor(style := input_style; urls := input_urls)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:143](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L143)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_f0c2dc39f3745dc3"></a>
+## `css_computed_direction`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_direction ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_direction(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:271](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L271)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_f2e12e301a92e3fd"></a>
+## `css_computed_display`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `root` | `bool` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_display ( const css_computed_style * style , bool root )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_display(style := input_style; root := input_root)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:427](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L427)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_2d28df76be62e36d"></a>
+## `css_computed_display_static`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_display_static ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_display_static(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:430](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L430)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_b4efa8165fab9328"></a>
+## `css_computed_empty_cells`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_empty_cells ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_empty_cells(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:307](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L307)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_706627dc2811a6e4"></a>
+## `css_computed_fill_opacity`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `fill_opacity` | `css_fixed *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_fill_opacity ( const css_computed_style * style , css_fixed * fill_opacity )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_fill_opacity(style := input_style; fill_opacity := input_fill_opacity)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:362](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L362)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_0a51c432d9732be4"></a>
+## `css_computed_flex_basis`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_flex_basis ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_flex_basis(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:505](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L505)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_ec9c11a060b2f9f7"></a>
+## `css_computed_flex_direction`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_flex_direction ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_flex_direction(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:510](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L510)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_6b451636e7a028d7"></a>
+## `css_computed_flex_grow`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `number` | `css_fixed *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_flex_grow ( const css_computed_style * style , css_fixed * number )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_flex_grow(style := input_style; number := input_number)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:513](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L513)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_d88d157253acfde2"></a>
+## `css_computed_flex_shrink`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `number` | `css_fixed *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_flex_shrink ( const css_computed_style * style , css_fixed * number )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_flex_shrink(style := input_style; number := input_number)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:517](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L517)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_180e044cf9db5661"></a>
+## `css_computed_flex_wrap`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_flex_wrap ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_flex_wrap(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:521](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L521)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_2f2045241c1ad7c0"></a>
+## `css_computed_float`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_float ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_float(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:310](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L310)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_8fbe70a866e2a503"></a>
+## `css_computed_font_family`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `names` | `lwc_string * * *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_font_family ( const css_computed_style * style , lwc_string * * * names )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_font_family(style := input_style; names := input_names)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:439](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L439)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_e0ecc82770deb999"></a>
+## `css_computed_font_size`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_font_size ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_font_size(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:159](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L159)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_d5f03bac5f2ed943"></a>
+## `css_computed_font_style`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_font_style ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_font_style(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:316](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L316)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_ed42d0741c6d2334"></a>
+## `css_computed_font_variant`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_font_variant ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_font_variant(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:433](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L433)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_cfd99f8008d17782"></a>
+## `css_computed_font_weight`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_font_weight ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_font_weight(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:455](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L455)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_e25444f6455746ef"></a>
+## `css_computed_format_list_style`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | [in] The computed style to use for formatting |
+| `value` | `int` | [in] The value to format |
+| `buffer` | `char *` | [out] The buffer to recive the formatted result |
+| `buffer_length` | `size_t` | [in] The length of the buffer |
+| `format_length` | `size_t *` | [out] The complete length of the formatted result which may exceed buffer_length in which case the buffer data will not be complete. |
+
+```c
+css_error css_computed_format_list_style ( const css_computed_style * style , int value , char * buffer , size_t buffer_length , size_t * format_length )
+```
+
+Format a value into a text string controled by a list style
+
+exported interface defined in select.h
+
+**Result:** CSS_OK on success and the buffer and format_length updated
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_format_list_style(style := input_style; value := input_value; buffer := input_buffer; buffer_length := input_buffer_length; format_length := input_format_length)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [format_list_style.c:1191](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/format_list_style.c#L1191) · [computed.h:92](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L92) · [computed.h:104](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L104)
+
+
+<a id="method-capi_2d601333ca5cdb21"></a>
+## `css_computed_height`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_height(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:230](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L230)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_b34dc0eb3875bba6"></a>
+## `css_computed_justify_content`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_justify_content ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_justify_content(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:524](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L524)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_0e15381201183947"></a>
+## `css_computed_left`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_left ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_left(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:207](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L207)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_978188605ba42988"></a>
+## `css_computed_letter_spacing`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_letter_spacing ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+*************************************************************************** Property accessors * ****************************************************************************
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_letter_spacing(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.c:334](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L334) · [computed.h:111](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L111) · [computed.h:115](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L115)
+
+
+<a id="method-capi_d4c1d50bbda43084"></a>
+## `css_computed_line_height`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_line_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_line_height(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:234](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L234)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_7b19aecef074f4ec"></a>
+## `css_computed_list_style_image`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `url` | `lwc_string * *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_list_style_image ( const css_computed_style * style , lwc_string * * url )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_list_style_image(style := input_style; url := input_url)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:187](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L187)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_3feeb693ea11d685"></a>
+## `css_computed_list_style_position`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_list_style_position ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_list_style_position(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:473](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L473)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_5acda1e1e09c6338"></a>
+## `css_computed_list_style_type`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_list_style_type ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_list_style_type(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:458](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L458)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_d850f76876251c6f"></a>
+## `css_computed_margin_bottom`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_margin_bottom ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_margin_bottom(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:254](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L254)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_11bf1fa480f71350"></a>
+## `css_computed_margin_left`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_margin_left ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_margin_left(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:258](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L258)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_427ee470c36d7a2b"></a>
+## `css_computed_margin_right`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_margin_right ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_margin_right(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:250](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L250)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_d80a55932e4195f6"></a>
+## `css_computed_margin_top`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_margin_top ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_margin_top(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:246](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L246)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_251e5b2d31c3aa2d"></a>
+## `css_computed_max_height`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_max_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_max_height(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:274](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L274)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_21467ef9da445572"></a>
+## `css_computed_max_width`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_max_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_max_width(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:278](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L278)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_86b67ba2c7176de2"></a>
+## `css_computed_min_height`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_min_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_min_height(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:319](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L319)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_56d680a3572bfb45"></a>
+## `css_computed_min_width`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_min_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_min_width(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:323](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L323)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_73b45efb3af53c48"></a>
+## `css_computed_opacity`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `opacity` | `css_fixed *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_opacity ( const css_computed_style * style , css_fixed * opacity )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_opacity(style := input_style; opacity := input_opacity)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:358](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L358)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_2149a281cbf7803f"></a>
+## `css_computed_order`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `order` | `int32_t *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_order ( const css_computed_style * style , int32_t * order )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_order(style := input_style; order := input_order)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:527](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L527)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_d524ffb05f9a8af6"></a>
+## `css_computed_orphans`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `orphans` | `int32_t *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_orphans ( const css_computed_style * style , int32_t * orphans )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_orphans(style := input_style; orphans := input_orphans)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:488](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L488)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_03bd466568cbad08"></a>
+## `css_computed_outline_color`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `color` | `css_color *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_outline_color ( const css_computed_style * style , css_color * color )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_outline_color(style := input_style; color := input_color)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:119](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L119)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_f4337afff33c482a"></a>
+## `css_computed_outline_style`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_outline_style ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_outline_style(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:461](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L461)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_51fa364151477df3"></a>
+## `css_computed_outline_width`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_outline_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_outline_width(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:122](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L122)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_14a1395eb7095fc1"></a>
+## `css_computed_overflow_x`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_overflow_x ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_overflow_x(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:349](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L349)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_4d00ac3da1001fdf"></a>
+## `css_computed_overflow_y`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_overflow_y ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_overflow_y(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:352](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L352)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_ea28883186608fb6"></a>
+## `css_computed_padding_bottom`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_padding_bottom ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_padding_bottom(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:341](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L341)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_157eff0bf3c8a666"></a>
+## `css_computed_padding_left`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_padding_left ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_padding_left(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:345](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L345)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_a47d359787ba5b78"></a>
+## `css_computed_padding_right`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_padding_right ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_padding_right(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:337](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L337)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_5b0c98a5cfe15718"></a>
+## `css_computed_padding_top`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_padding_top ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_padding_top(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:333](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L333)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_e373f21ebf9cd16c"></a>
+## `css_computed_page_break_after`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_page_break_after ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_page_break_after(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:479](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L479)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_daecb92acb9cc04b"></a>
+## `css_computed_page_break_before`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_page_break_before ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_page_break_before(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:482](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L482)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_85d1ac9ba3169d73"></a>
+## `css_computed_page_break_inside`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_page_break_inside ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_page_break_inside(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:485](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L485)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_3608aea2c7af298e"></a>
+## `css_computed_position`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_position ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_position(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:355](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L355)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_168e069844c55cc9"></a>
+## `css_computed_quotes`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `quotes` | `lwc_string * * *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_quotes ( const css_computed_style * style , lwc_string * * * quotes )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_quotes(style := input_style; quotes := input_quotes)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:191](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L191)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_0d0092a1c6adbca3"></a>
+## `css_computed_right`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_right ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_right(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:199](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L199)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_77daa26727cc4206"></a>
+## `css_computed_row_gap`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_row_gap ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_row_gap(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:423](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L423)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_132ec53bd8cd6762"></a>
+## `css_computed_stroke_opacity`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `stroke_opacity` | `css_fixed *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_stroke_opacity ( const css_computed_style * style , css_fixed * stroke_opacity )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_stroke_opacity(style := input_style; stroke_opacity := input_stroke_opacity)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:366](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L366)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_3ea89517dc21e917"></a>
+## `css_computed_style_compose`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `parent` | `const css_computed_style * restrict` | Parent style |
+| `child` | `const css_computed_style * restrict` | Child style |
+| `unit_ctx` | `const css_unit_ctx *` | Parameter of the source C declaration. |
+| `result` | `css_computed_style * * restrict` | Updated to point to new composed style Ownership passed to client. |
+
+```c
+css_error css_computed_style_compose ( const css_computed_style * restrict parent , const css_computed_style * restrict child , const css_unit_ctx * unit_ctx , css_computed_style * * restrict result )
+```
+
+Compose two computed styles
+
+**Result:** CSS_OK on success, appropriate error otherwise.
+
+pre: `parent` is a fully composed style (thus has no inherited properties)
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_style_compose(parent := input_parent; child := input_child; unit_ctx := input_unit_ctx; result := input_result)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.c:283](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L283) · [computed.h:82](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L82)
+
+
+<a id="method-capi_e1188fc0ff751cdc"></a>
+## `css_computed_style_destroy`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `css_computed_style *` | Style to destroy |
+
+```c
+css_error css_computed_style_destroy ( css_computed_style * style )
+```
+
+Destroy a computed style
+
+**Result:** CSS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_style_destroy(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.c:101](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L101) · [computed.h:80](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L80)
+
+
+<a id="method-capi_441e9ecffe40cfe9"></a>
+## `css_computed_table_layout`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_table_layout ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_table_layout(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:464](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L464)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_89fa87ae5ebce5b1"></a>
+## `css_computed_text_align`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_text_align ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_text_align(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:476](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L476)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_8b6397b6cfb44710"></a>
+## `css_computed_text_decoration`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_text_decoration ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_text_decoration(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:436](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L436)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_16ed1c995a3faf6f"></a>
+## `css_computed_text_indent`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_text_indent ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_text_indent(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:373](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L373)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_5b10913bf6b5f5a0"></a>
+## `css_computed_text_transform`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_text_transform ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_text_transform(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:370](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L370)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_853c7b6b9ea19a1f"></a>
+## `css_computed_top`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_top ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_top(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:195](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L195)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_cccaefa3af2bbf9c"></a>
+## `css_computed_unicode_bidi`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_unicode_bidi ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_unicode_bidi(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:467](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L467)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_cc009cefda557394"></a>
+## `css_computed_vertical_align`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_vertical_align ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_vertical_align(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:155](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L155)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_98aec801991de0e3"></a>
+## `css_computed_visibility`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_visibility ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_visibility(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:470](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L470)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_bc15e74a25dbe04c"></a>
+## `css_computed_white_space`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_white_space ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_white_space(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:377](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L377)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_637bcd8095608069"></a>
+## `css_computed_widows`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `widows` | `int32_t *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_widows ( const css_computed_style * style , int32_t * widows )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_widows(style := input_style; widows := input_widows)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:492](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L492)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_596a5dc5062839e0"></a>
+## `css_computed_width`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_width(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:304](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L304)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_e0caeb8b00940f70"></a>
+## `css_computed_width_px`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | [in] A computed style. |
+| `unit_ctx` | `const css_unit_ctx *` | [in] Unit conversion context. |
+| `available_px` | `int` | [in] The available width in pixels. |
+| `px_out` | `int *` | [out] Returns width in pixels if and only if the call returns CSS_WIDTH_SET. |
+
+```c
+uint8_t css_computed_width_px ( const css_computed_style * style , const css_unit_ctx * unit_ctx , int available_px , int * px_out )
+```
+
+Get the width property value in device pixels.
+
+**Result:** CSS_WIDTH_SET or CSS_WIDTH_AUTO.
+
+note: If available_px is set to a negative number (invalid) then,
+if the computation would have required a valid available
+width, it will return CSS_WIDTH_AUTO.
+
+This will resolve `calc()` expressions to used values.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_width_px(style := input_style; unit_ctx := input_unit_ctx; available_px := input_available_px; px_out := input_px_out)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:282](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L282) · [computed.h:298](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L298)
+
+
+<a id="method-capi_45aac5a3de0e3522"></a>
+## `css_computed_word_spacing`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `length` | `css_fixed *` | Parameter of the source C declaration. |
+| `unit` | `css_unit *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_word_spacing ( const css_computed_style * style , css_fixed * length , css_unit * unit )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_word_spacing(style := input_style; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:131](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L131)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_2075d58ced58983f"></a>
+## `css_computed_writing_mode`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_writing_mode ( const css_computed_style * style )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_writing_mode(style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:313](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L313)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_baf343d3301bd45c"></a>
+## `css_computed_z_index`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `z_index` | `int32_t *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_computed_z_index ( const css_computed_style * style , int32_t * z_index )
+```
+
+**Native result:** `uint8_t`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_computed_z_index(style := input_style; z_index := input_z_index)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [computed.h:242](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L242)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_baa366239306685c"></a>
+## `css_divide_fixed`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `x` | `const css_fixed` | Parameter of the source C declaration. |
+| `y` | `const css_fixed` | Parameter of the source C declaration. |
+
+```c
+static inline css_fixed css_divide_fixed ( const css_fixed x , const css_fixed y )
+```
+
+**Native result:** `css_fixed`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_divide_fixed(x := input_x; y := input_y)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [fpmath.h:55](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L55)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_2565fef9f27072d1"></a>
+## `css_error_to_string`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `error` | `css_error` | The error code to convert |
+
+```c
+const char * css_error_to_string ( css_error error )
+```
+
+Convert a libcss error value to a string
+
+Convert a LibCSS error code to a string
+
+**Result:** Pointer to string representation of error, or NULL if unknown.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_error_to_string(error := input_error)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [errors.c:12](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/utils/errors.c#L12) · [errors.h:32](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/errors.h#L32) · [errors.h:33](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/errors.h#L33)
+
+
+<a id="method-capi_eb8f485296e358af"></a>
+## `css_float_to_fixed`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `const float` | Parameter of the source C declaration. |
+
+```c
+static inline css_fixed css_float_to_fixed ( const float a )
+```
+
+**Native result:** `css_fixed`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_float_to_fixed(a := input_a)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [fpmath.h:94](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L94)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_fd7a9b136d1567cb"></a>
+## `css_font_face_count_srcs`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `font_face` | `const css_font_face *` | The font-face |
+| `count` | `uint32_t *` | Pointer to location to receive result |
+
+```c
+css_error css_font_face_count_srcs ( const css_font_face * font_face , uint32_t * count )
+```
+
+Get the number of potential src locations for a font-face
+
+**Result:** CSS_OK on success,
+CSS_BADPARM on bad parameters.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_font_face_count_srcs(font_face := input_font_face; count := input_count)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [font_face.c:144](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L144) · [font_face.h:60](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L60)
+
+
+<a id="method-capi_724490157bf9407c"></a>
+## `css_font_face_font_style`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `font_face` | `const css_font_face *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_font_face_font_style ( const css_font_face * font_face )
+```
+
+Get the style of font for a font-face.
+
+**Result:** The style, as a css_font_style_e
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_font_face_font_style(font_face := input_font_face)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [font_face.c:122](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L122) · [font_face.h:72](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L72)
+
+
+<a id="method-capi_da5eb3a56742f09f"></a>
+## `css_font_face_font_weight`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `font_face` | `const css_font_face *` | Parameter of the source C declaration. |
+
+```c
+uint8_t css_font_face_font_weight ( const css_font_face * font_face )
+```
+
+Get the weight of font for a font-face.
+
+**Result:** The style, as a css_font_weight_e
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_font_face_font_weight(font_face := input_font_face)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [font_face.c:133](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L133) · [font_face.h:73](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L73)
+
+
+<a id="method-capi_1371fe5a009f8cf8"></a>
+## `css_font_face_get_font_family`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `font_face` | `const css_font_face *` | The font-face |
+| `font_family` | `lwc_string * *` | Parameter of the source C declaration. |
+
+```c
+css_error css_font_face_get_font_family ( const css_font_face * font_face , lwc_string * * font_family )
+```
+
+Get a font-face's font-family name
+
+**Result:** CSS_OK on success,
+CSS_BADPARM on bad parameters.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_font_face_get_font_family(font_face := input_font_face; font_family := input_font_family)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [font_face.c:103](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L103) · [font_face.h:56](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L56)
+
+
+<a id="method-capi_fc871ceb124df683"></a>
+## `css_font_face_get_src`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `font_face` | `const css_font_face *` | The font-face |
+| `index` | `uint32_t` | The index for the wanted src. |
+| `src` | `const css_font_face_src * *` | Parameter of the source C declaration. |
+
+```c
+css_error css_font_face_get_src ( const css_font_face * font_face , uint32_t index , const css_font_face_src * * src )
+```
+
+Get a specific src location from a font-face
+
+**Result:** CSS_OK on success,
+CSS_BADPARM on bad parameters.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_font_face_get_src(font_face := input_font_face; index := input_index; src := input_src)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [font_face.c:162](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L162) · [font_face.h:62](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L62)
+
+
+<a id="method-capi_3972ad1227ba508b"></a>
+## `css_font_face_src_format`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `src` | `const css_font_face_src *` | The font-face src |
+
+```c
+css_font_face_format css_font_face_src_format ( const css_font_face_src * src )
+```
+
+Get the format of font for a font-face src.
+
+**Result:** The format, if specified
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_font_face_src_format(src := input_src)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [font_face.c:217](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L217) · [font_face.h:70](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L70)
+
+
+<a id="method-capi_a9810ee4e1dd79d5"></a>
+## `css_font_face_src_get_location`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `src` | `const css_font_face_src *` | Parameter of the source C declaration. |
+| `location` | `lwc_string * *` | Parameter of the source C declaration. |
+
+```c
+css_error css_font_face_src_get_location ( const css_font_face_src * src , lwc_string * * location )
+```
+
+Get the location for a font-face src.
+
+**Result:** CSS_OK on success,
+CSS_BADPARM on bad parameters.
+
+note: The type of location (local or URL) can be gathered from
+css_font_face_src_location_type, and the format of font (if specified)
+from css_font_face_src_format.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_font_face_src_get_location(src := input_src; location := input_location)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [font_face.c:182](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L182) · [font_face.h:65](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L65)
+
+
+<a id="method-capi_b31beab700c08902"></a>
+## `css_font_face_src_location_type`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `src` | `const css_font_face_src *` | The font-face src |
+
+```c
+css_font_face_location_type css_font_face_src_location_type ( const css_font_face_src * src )
+```
+
+Get the location type for a font-face src.
+
+**Result:** The location type
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_font_face_src_location_type(src := input_src)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [font_face.c:205](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L205) · [font_face.h:68](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L68)
+
+
+<a id="method-capi_d727ee68b3b0352c"></a>
+## `css_int_to_fixed`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `const int` | Parameter of the source C declaration. |
+
+```c
+static inline css_fixed css_int_to_fixed ( const int a )
+```
+
+**Native result:** `css_fixed`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_int_to_fixed(a := input_a)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [fpmath.h:81](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L81)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_1a90a59527bc0641"></a>
+## `css_libcss_node_data_handler`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `handler` | `css_select_handler *` | Selection handler vtable |
+| `action` | `css_node_data_action` | Type of node action. |
+| `pw` | `void *` | Client data |
+| `node` | `void *` | DOM node to get data from |
+| `clone_node` | `void *` | Clone node, or NULL |
+| `libcss_node_data` | `void *` | Node data (non-NULL) |
+
+```c
+css_error css_libcss_node_data_handler ( css_select_handler * handler , css_node_data_action action , void * pw , void * node , void * clone_node , void * libcss_node_data )
+```
+
+Handle libcss_node_data on DOM changes/deletion.
+
+When a DOM node is deleted, if it has libcss_node_data, call with
+action CSS_NODE_DELETED, to ensure the libcss_node_data is not leaked.
+Does not call handler->set_libcss_node_data.
+
+When a DOM node is modified, if the node has libcss_node_data,
+call with CSS_NODE_MODIFIED.  This will result in a call to
+handler->set_libcss_node_data for the node.
+
+When a DOM node's ancestors are modified, if the node has libcss_node_data,
+call with CSS_NODE_ANCESTORS_MODIFIED.  This will result in a call to
+handler->set_libcss_node_data for the node.
+
+When a DOM node with libcss_node_data is cloned, and its ancestors are
+also clones, call with CSS_NODE_CLONED.  This will result in a call to
+handler->set_libcss_node_data for the clone node.
+
+Exported function documented in public select.h header.
+
+**Result:** CSS_OK on success, or appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_libcss_node_data_handler(handler := input_handler; action := input_action; pw := input_pw; node := input_node; clone_node := input_clone_node; libcss_node_data := input_libcss_node_data)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [select.c:183](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L183) · [select.h:171](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L171) · [select.h:198](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L198)
+
+
+<a id="method-capi_e27868817aafe0c4"></a>
+## `css_multiply_fixed`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `x` | `const css_fixed` | Parameter of the source C declaration. |
+| `y` | `const css_fixed` | Parameter of the source C declaration. |
+
+```c
+static inline css_fixed css_multiply_fixed ( const css_fixed x , const css_fixed y )
+```
+
+**Native result:** `css_fixed`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_multiply_fixed(x := input_x; y := input_y)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [fpmath.h:68](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L68)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_a6202453d30e45bb"></a>
+## `css_round_fixed`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `value` | `css_fixed` | [in] Value to be rounded. |
+
+```c
+static inline css_fixed css_round_fixed ( css_fixed value )
+```
+
+Round a css_fixed value to the nearest whole number.
+
+Values within 0.5 of F_MAX are rounded down to avoid overflow.
+
+**Result:** The value rounded to a whole number.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_round_fixed(value := input_value)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [fpmath.h:157](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L157) · [fpmath.h:165](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L165)
+
+
+<a id="method-capi_dc9481c01608de7d"></a>
+## `css_select_ctx_append_sheet`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ctx` | `css_select_ctx *` | The context to append to |
+| `sheet` | `const css_stylesheet *` | The sheet to append |
+| `origin` | `css_origin` | Origin of the sheet |
+| `media` | `const char *` | Media string for the stylesheet |
+
+```c
+css_error css_select_ctx_append_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet , css_origin origin , const char * media )
+```
+
+Append a stylesheet to a selection context
+
+**Result:** CSS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_select_ctx_append_sheet(ctx := input_ctx; sheet := input_sheet; origin := input_origin; media := input_media)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [select.c:300](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L300) · [select.h:205](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L205)
+
+
+<a id="method-capi_e44b4587256a2cb8"></a>
+## `css_select_ctx_count_sheets`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ctx` | `css_select_ctx *` | Context to consider |
+| `count` | `uint32_t *` | Pointer to location to receive count of sheets |
+
+```c
+css_error css_select_ctx_count_sheets ( css_select_ctx * ctx , uint32_t * count )
+```
+
+Count the number of top-level sheets in a selection context
+
+**Result:** CSS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_select_ctx_count_sheets(ctx := input_ctx; count := input_count)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [select.c:421](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L421) · [select.h:214](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L214)
+
+
+<a id="method-capi_515eca50da17d0ac"></a>
+## `css_select_ctx_create`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `result` | `css_select_ctx * *` | Pointer to location to receive created context |
+
+```c
+css_error css_select_ctx_create ( css_select_ctx * * result )
+```
+
+Create a selection context
+
+**Result:** CSS_OK on success, appropriate error otherwise.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_select_ctx_create(result := input_result)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [select.c:234](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L234) · [select.h:202](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L202)
+
+
+<a id="method-capi_162b0915aa5af4bf"></a>
+## `css_select_ctx_destroy`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ctx` | `css_select_ctx *` | The context to destroy |
+
+```c
+css_error css_select_ctx_destroy ( css_select_ctx * ctx )
+```
+
+Destroy a selection context
+
+**Result:** CSS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_select_ctx_destroy(ctx := input_ctx)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [select.c:270](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L270) · [select.h:203](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L203)
+
+
+<a id="method-capi_68e8cb54a596970c"></a>
+## `css_select_ctx_get_sheet`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ctx` | `css_select_ctx *` | Context to look in |
+| `index` | `uint32_t` | Index in context to look |
+| `sheet` | `const css_stylesheet * *` | Pointer to location to receive sheet |
+
+```c
+css_error css_select_ctx_get_sheet ( css_select_ctx * ctx , uint32_t index , const css_stylesheet * * sheet )
+```
+
+Retrieve a sheet from a selection context
+
+**Result:** CSS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_select_ctx_get_sheet(ctx := input_ctx; index := input_index; sheet := input_sheet)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [select.c:438](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L438) · [select.h:215](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L215)
+
+
+<a id="method-capi_af5f0b8f85d20410"></a>
+## `css_select_ctx_insert_sheet`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ctx` | `css_select_ctx *` | The context to insert into |
+| `sheet` | `const css_stylesheet *` | Sheet to insert |
+| `index` | `uint32_t` | Index in context to insert sheet |
+| `origin` | `css_origin` | Origin of the sheet |
+| `media` | `const char *` | Media string for the stylesheet |
+
+```c
+css_error css_select_ctx_insert_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet , uint32_t index , css_origin origin , const char * media )
+```
+
+Insert a stylesheet into a selection context
+
+**Result:** CSS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_select_ctx_insert_sheet(ctx := input_ctx; sheet := input_sheet; index := input_index; origin := input_origin; media := input_media)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [select.c:320](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L320) · [select.h:208](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L208)
+
+
+<a id="method-capi_273e3251e86975fa"></a>
+## `css_select_ctx_remove_sheet`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ctx` | `css_select_ctx *` | The context to remove from |
+| `sheet` | `const css_stylesheet *` | Sheet to remove |
+
+```c
+css_error css_select_ctx_remove_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet )
+```
+
+Remove a sheet from a selection context
+
+**Result:** CSS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_select_ctx_remove_sheet(ctx := input_ctx; sheet := input_sheet)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [select.c:387](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L387) · [select.h:211](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L211)
+
+
+<a id="method-capi_df18c02f84a02de1"></a>
+## `css_select_default_style`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ctx` | `css_select_ctx *` | Selection context (used to avoid recreating default) |
+| `handler` | `css_select_handler *` | Dispatch table of handler functions |
+| `pw` | `void *` | Client-specific private data for handler functions |
+| `style` | `css_computed_style * *` | Pointer to location to receive default style |
+
+```c
+css_error css_select_default_style ( css_select_ctx * ctx , css_select_handler * handler , void * pw , css_computed_style * * style )
+```
+
+Get a default style, e.g. for an implied element's anonymous box
+
+**Result:** CSS_OK on success, appropriate error otherwise.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_select_default_style(ctx := input_ctx; handler := input_handler; pw := input_pw; style := input_style)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [select.c:498](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L498) · [select.h:218](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L218)
+
+
+<a id="method-capi_4d55caf1b0213847"></a>
+## `css_select_font_faces`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ctx` | `css_select_ctx *` | Selection context |
+| `media` | `const css_media *` | Currently active media spec |
+| `unit_ctx` | `const css_unit_ctx *` | Current unit conversion context. |
+| `font_family` | `lwc_string *` | Font family to search for |
+| `result` | `css_select_font_faces_results * *` | Pointer to location to receive result |
+
+```c
+css_error css_select_font_faces ( css_select_ctx * ctx , const css_media * media , const css_unit_ctx * unit_ctx , lwc_string * font_family , css_select_font_faces_results * * result )
+```
+
+Search a selection context for defined font faces
+
+**Result:** CSS_OK on success, appropriate error otherwise.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_select_font_faces(ctx := input_ctx; media := input_media; unit_ctx := input_unit_ctx; font_family := input_font_family; result := input_result)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [select.c:1557](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1557) · [select.h:228](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L228)
+
+
+<a id="method-capi_a40eaf1db7860b35"></a>
+## `css_select_font_faces_results_destroy`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `results` | `css_select_font_faces_results *` | Result set to destroy |
+
+```c
+css_error css_select_font_faces_results_destroy ( css_select_font_faces_results * results )
+```
+
+Destroy a font-face result set
+
+**Result:** CSS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_select_font_faces_results_destroy(results := input_results)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [select.c:1670](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1670) · [select.h:233](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L233)
+
+
+<a id="method-capi_8d24c22db59b6570"></a>
+## `css_select_results_destroy`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `results` | `css_select_results *` | Result set to destroy |
+
+```c
+css_error css_select_results_destroy ( css_select_results * results )
+```
+
+Destroy a selection result set
+
+**Result:** CSS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_select_results_destroy(results := input_results)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [select.c:1534](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1534) · [select.h:226](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L226)
+
+
+<a id="method-capi_0675c075dbb701ff"></a>
+## `css_select_style`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ctx` | `css_select_ctx *` | Selection context to use |
+| `node` | `void *` | Node to select style for |
+| `unit_ctx` | `const css_unit_ctx *` | Context for length unit conversions. |
+| `media` | `const css_media *` | Currently active media specification |
+| `inline_style` | `const css_stylesheet *` | Corresponding inline style for node, or NULL |
+| `handler` | `css_select_handler *` | Dispatch table of handler functions |
+| `pw` | `void *` | Client-specific private data for handler functions |
+| `result` | `css_select_results * *` | Pointer to location to receive result set |
+
+```c
+css_error css_select_style ( css_select_ctx * ctx , void * node , const css_unit_ctx * unit_ctx , const css_media * media , const css_stylesheet * inline_style , css_select_handler * handler , void * pw , css_select_results * * result )
+```
+
+Select a style for the given node
+
+**Result:** CSS_OK on success, appropriate error otherwise.
+
+In computing the style, no reference is made to the parent node's
+style. Therefore, the resultant computed style is not ready for
+immediate use, as some properties may be marked as inherited.
+Use css_computed_style_compose() to obtain a fully computed style.
+
+This two-step approach to style computation is designed to allow
+the client to store the partially computed style and efficiently
+update the fully computed style for a node when layout changes.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_select_style(ctx := input_ctx; node := input_node; unit_ctx := input_unit_ctx; media := input_media; inline_style := input_inline_style; handler := input_handler; pw := input_pw; result := input_result)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [select.c:1233](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1233) · [select.h:221](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L221)
+
+
+<a id="method-capi_c524fac499dafeeb"></a>
+## `css_stylesheet_append_data`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `sheet` | `css_stylesheet *` | The stylesheet to append data to |
+| `data` | `const uint8_t *` | Pointer to data to append |
+| `len` | `size_t` | Length, in bytes, of data to append |
+
+```c
+css_error css_stylesheet_append_data ( css_stylesheet * sheet , const uint8_t * data , size_t len )
+```
+
+Append source data to a stylesheet
+
+**Result:** CSS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_stylesheet_append_data(sheet := input_sheet; data := input_data; len := input_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stylesheet.c:306](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L306) · [stylesheet.h:142](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L142)
+
+
+<a id="method-capi_8d68065ab8641ff8"></a>
+## `css_stylesheet_create`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `params` | `const css_stylesheet_params *` | Stylesheet parameters |
+| `stylesheet` | `css_stylesheet * *` | Pointer to location to receive stylesheet |
+
+```c
+css_error css_stylesheet_create ( const css_stylesheet_params * params , css_stylesheet * * stylesheet )
+```
+
+Create a stylesheet
+
+**Result:** CSS_OK on success,
+CSS_BADPARM on bad parameters,
+CSS_NOMEM on memory exhaustion
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_stylesheet_create(params := input_params; stylesheet := input_stylesheet)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stylesheet.c:119](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L119) · [stylesheet.h:138](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L138)
+
+
+<a id="method-capi_2b5b28013e80c753"></a>
+## `css_stylesheet_data_done`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `sheet` | `css_stylesheet *` | The stylesheet in question |
+
+```c
+css_error css_stylesheet_data_done ( css_stylesheet * sheet )
+```
+
+Flag that the last of a stylesheet's data has been seen
+
+**Result:** CSS_OK on success,
+CSS_IMPORTS_PENDING if there are imports pending,
+appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_stylesheet_data_done(sheet := input_sheet)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stylesheet.c:326](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L326) · [stylesheet.h:144](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L144)
+
+
+<a id="method-capi_ea5c46202801267a"></a>
+## `css_stylesheet_destroy`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `sheet` | `css_stylesheet *` | The stylesheet to destroy |
+
+```c
+css_error css_stylesheet_destroy ( css_stylesheet * sheet )
+```
+
+Destroy a stylesheet
+
+**Result:** CSS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_stylesheet_destroy(sheet := input_sheet)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stylesheet.c:249](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L249) · [stylesheet.h:140](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L140)
+
+
+<a id="method-capi_5dd3193ae10b4656"></a>
+## `css_stylesheet_get_disabled`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `sheet` | `css_stylesheet *` | The stylesheet to consider |
+| `disabled` | `bool *` | Pointer to location to receive disabled state |
+
+```c
+css_error css_stylesheet_get_disabled ( css_stylesheet * sheet , bool * disabled )
+```
+
+Get disabled status of a stylesheet
+
+**Result:** CSS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_stylesheet_get_disabled(sheet := input_sheet; disabled := input_disabled)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stylesheet.c:550](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L550) · [stylesheet.h:158](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L158)
+
+
+<a id="method-capi_9715894bede9ee21"></a>
+## `css_stylesheet_get_language_level`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `sheet` | `css_stylesheet *` | The stylesheet to retrieve the language level of |
+| `level` | `css_language_level *` | Pointer to location to receive language level |
+
+```c
+css_error css_stylesheet_get_language_level ( css_stylesheet * sheet , css_language_level * level )
+```
+
+Retrieve the language level of a stylesheet
+
+**Result:** CSS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_stylesheet_get_language_level(sheet := input_sheet; level := input_level)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stylesheet.c:463](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L463) · [stylesheet.h:151](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L151)
+
+
+<a id="method-capi_48c7077751189a02"></a>
+## `css_stylesheet_get_title`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `sheet` | `css_stylesheet *` | The stylesheet to retrieve the title from |
+| `title` | `const char * *` | Pointer to location to receive pointer to title |
+
+```c
+css_error css_stylesheet_get_title ( css_stylesheet * sheet , const char * * title )
+```
+
+Retrieve the title associated with a stylesheet
+
+**Result:** CSS_Ok on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_stylesheet_get_title(sheet := input_sheet; title := input_title)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stylesheet.c:498](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L498) · [stylesheet.h:154](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L154)
+
+
+<a id="method-capi_dcd5aaa34bbe30e6"></a>
+## `css_stylesheet_get_url`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `sheet` | `css_stylesheet *` | The stylesheet to retrieve the URL from |
+| `url` | `const char * *` | Pointer to location to receive pointer to URL |
+
+```c
+css_error css_stylesheet_get_url ( css_stylesheet * sheet , const char * * url )
+```
+
+Retrieve the URL associated with a stylesheet
+
+**Result:** CSS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_stylesheet_get_url(sheet := input_sheet; url := input_url)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stylesheet.c:481](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L481) · [stylesheet.h:153](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L153)
+
+
+<a id="method-capi_bfa6e43f326a21d8"></a>
+## `css_stylesheet_next_pending_import`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `parent` | `css_stylesheet *` | Parent stylesheet |
+| `url` | `lwc_string * *` | Pointer to object to be populated with details of URL of imported stylesheet (potentially relative) |
+
+```c
+css_error css_stylesheet_next_pending_import ( css_stylesheet * parent , lwc_string * * url )
+```
+
+Retrieve the next pending import for the parent stylesheet
+
+**Result:** CSS_OK on success,
+CSS_INVALID if there are no pending imports remaining
+
+The client must resolve the absolute URL of the imported stylesheet,
+using the parent's URL as the base. It must then fetch the imported
+stylesheet, and parse it to completion, including fetching any stylesheets
+it may import. The resultant sheet must then be registered with the
+parent using css_stylesheet_register_import().
+
+The client must then call this function again, to determine if there
+are any further imports for the parent stylesheet, and, if so,
+process them as described above.
+
+If the client is unable to fetch an imported stylesheet, it must
+register an empty stylesheet with the parent in its place.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_stylesheet_next_pending_import(parent := input_parent; url := input_url)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stylesheet.c:378](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L378) · [stylesheet.h:146](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L146)
+
+
+<a id="method-capi_e9f2366b60474298"></a>
+## `css_stylesheet_quirks_allowed`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `sheet` | `css_stylesheet *` | The stylesheet to consider |
+| `allowed` | `bool *` | Parameter of the source C declaration. |
+
+```c
+css_error css_stylesheet_quirks_allowed ( css_stylesheet * sheet , bool * allowed )
+```
+
+Determine whether quirky parsing was permitted on a stylesheet
+
+**Result:** CSS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_stylesheet_quirks_allowed(sheet := input_sheet; allowed := input_allowed)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stylesheet.c:515](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L515) · [stylesheet.h:155](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L155)
+
+
+<a id="method-capi_2b5c74fa3e4286fb"></a>
+## `css_stylesheet_register_import`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `parent` | `css_stylesheet *` | Parent stylesheet |
+| `child` | `css_stylesheet *` | Imported sheet |
+
+```c
+css_error css_stylesheet_register_import ( css_stylesheet * parent , css_stylesheet * child )
+```
+
+Register an imported stylesheet with its parent
+
+**Result:** CSS_OK on success,
+CSS_INVALID if there are no outstanding imports,
+appropriate error otherwise.
+
+Ownership of the imported stylesheet is retained by the client.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_stylesheet_register_import(parent := input_parent; child := input_child)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stylesheet.c:426](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L426) · [stylesheet.h:148](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L148)
+
+
+<a id="method-capi_9c46cefc8d04c715"></a>
+## `css_stylesheet_set_disabled`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `sheet` | `css_stylesheet *` | The stylesheet to modify |
+| `disabled` | `bool` | The new disabled state |
+
+```c
+css_error css_stylesheet_set_disabled ( css_stylesheet * sheet , bool disabled )
+```
+
+Set a stylesheet's disabled state
+
+**Result:** CSS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_stylesheet_set_disabled(sheet := input_sheet; disabled := input_disabled)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stylesheet.c:567](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L567) · [stylesheet.h:159](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L159)
+
+
+<a id="method-capi_722bc72dad943bde"></a>
+## `css_stylesheet_size`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `sheet` | `css_stylesheet *` | Sheet to consider |
+| `size` | `size_t *` | Pointer to location to receive byte count |
+
+```c
+css_error css_stylesheet_size ( css_stylesheet * sheet , size_t * size )
+```
+
+Determine the memory-resident size of a stylesheet
+
+**Result:** CSS_OK on success.
+
+note: The returned size will not include the size of interned strings
+or imported stylesheets.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_stylesheet_size(sheet := input_sheet; size := input_size)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stylesheet.c:586](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L586) · [stylesheet.h:161](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L161)
+
+
+<a id="method-capi_8643f22bc690e4db"></a>
+## `css_stylesheet_used_quirks`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `sheet` | `css_stylesheet *` | The stylesheet to consider |
+| `quirks` | `bool *` | Pointer to location to receive quirkyness |
+
+```c
+css_error css_stylesheet_used_quirks ( css_stylesheet * sheet , bool * quirks )
+```
+
+Determine whether quirky parsing was used on a stylesheet
+
+**Result:** CSS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_stylesheet_used_quirks(sheet := input_sheet; quirks := input_quirks)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stylesheet.c:533](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L533) · [stylesheet.h:156](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L156)
+
+
+<a id="method-capi_85192469cad7a517"></a>
+## `css_subtract_fixed`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `x` | `const css_fixed` | Parameter of the source C declaration. |
+| `y` | `const css_fixed` | Parameter of the source C declaration. |
+
+```c
+static inline css_fixed css_subtract_fixed ( const css_fixed x , const css_fixed y )
+```
+
+**Native result:** `css_fixed`.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_subtract_fixed(x := input_x; y := input_y)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [fpmath.h:42](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L42)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_d0b443b616874540"></a>
+## `css_unit_css2device_px`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `css_pixels` | `const css_fixed` | [in] Length in css pixels. |
+| `device_dpi` | `const css_fixed` | [in] Device dots per inch. |
+
+```c
+static inline css_fixed css_unit_css2device_px ( const css_fixed css_pixels , const css_fixed device_dpi )
+```
+
+Convert css pixels to physical pixels.
+
+**Result:** Length in device pixels.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_unit_css2device_px(css_pixels := input_css_pixels; device_dpi := input_device_dpi)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [unit.h:78](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L78) · [unit.h:85](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L85)
+
+
+<a id="method-capi_c3a1d57d79f9b47b"></a>
+## `css_unit_device2css_px`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `device_pixels` | `const css_fixed` | [in] Length in physical pixels. |
+| `device_dpi` | `const css_fixed` | [in] Device dots per inch. |
+
+```c
+static inline css_fixed css_unit_device2css_px ( const css_fixed device_pixels , const css_fixed device_dpi )
+```
+
+Convert device pixels to css pixels.
+
+**Result:** Length in css pixels.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_unit_device2css_px(device_pixels := input_device_pixels; device_dpi := input_device_dpi)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [unit.h:92](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L92) · [unit.h:99](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L99)
+
+
+<a id="method-capi_f95ceeafdd355ee3"></a>
+## `css_unit_font_size_len2pt`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | [in] Style to perform conversion for or NULL. |
+| `ctx` | `const css_unit_ctx *` | [in] Length unit conversion context. |
+| `length` | `const css_fixed` | [in] Length to convert. |
+| `unit` | `const css_unit` | [in] Current unit of length. |
+
+```c
+css_fixed css_unit_font_size_len2pt ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
+```
+
+Convert a length to points (pt).
+
+Exported function, documented in libcss/unit.h.
+
+**Result:** A length in points.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_unit_font_size_len2pt(style := input_style; ctx := input_ctx; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [unit.c:118](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/unit.c#L118) · [unit.h:106](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L106) · [unit.h:115](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L115)
+
+
+<a id="method-capi_e74ac8ef874528e5"></a>
+## `css_unit_len2css_px`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | [in] Style to perform conversion for or NULL. |
+| `ctx` | `const css_unit_ctx *` | [in] Length unit conversion context. |
+| `length` | `const css_fixed` | [in] Length to convert. |
+| `unit` | `const css_unit` | [in] Current unit of length. |
+
+```c
+css_fixed css_unit_len2css_px ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
+```
+
+Convert a length to CSS pixels.
+
+Exported function, documented in libcss/unit.h.
+
+**Result:** A length in CSS pixels.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_unit_len2css_px(style := input_style; ctx := input_ctx; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [unit.c:337](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/unit.c#L337) · [unit.h:121](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L121) · [unit.h:130](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L130)
+
+
+<a id="method-capi_56f39ee9b76e6ffc"></a>
+## `css_unit_len2device_px`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `style` | `const css_computed_style *` | [in] Style to perform conversion for or NULL. |
+| `ctx` | `const css_unit_ctx *` | [in] Length unit conversion context. |
+| `length` | `const css_fixed` | [in] Length to convert. |
+| `unit` | `const css_unit` | [in] Current unit of length. |
+
+```c
+css_fixed css_unit_len2device_px ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
+```
+
+Convert a length to device pixels.
+
+Exported function, documented in libcss/unit.h.
+
+**Result:** A length in device pixels.
+
+**Call shape:**
+
+```lm2
+document\css\libcss\css_unit_len2device_px(style := input_style; ctx := input_ctx; length := input_length; unit := input_unit)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [unit.c:357](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/unit.c#L357) · [unit.h:136](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L136) · [unit.h:145](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L145)

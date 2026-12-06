@@ -1,0 +1,142 @@
+C99Help_storage_extra_spiffs:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "storage_extra:spiffs"
+    []char: revision "2026-12-06"
+    []char: adapterFile "fs.lm2"
+    []char: nativeFile "native/storage_extra_spiffs.lmx"
+    []char: methodGuide "help/storage_extra_spiffs.md#method-capi_5066c634cb8c45e1"
+    Brief:
+        []char: title "SPIFFS: count bytes read"
+        []char: summary "A small flash filesystem with application-owned flash callbacks and file descriptors."
+        []char: operation "Read a fixture file containing the three bytes LMX and obtain a native byte count of 3."
+        []char: nativeSymbol "SPIFFS_read"
+        []char: cDeclaration "s32_t SPIFFS_read ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )"
+        []char: nativeResult "s32_t"
+        []char: resultModel "c.s32_t"
+        []char: adapterResult "c.s32_t"
+        []char: version "0.3.7 README version at pinned snapshot"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "SPIFFS — число прочитанных байтов"
+            []char: summary "Компактная файловая система для флеш-памяти с обработчиками доступа к памяти и файловыми дескрипторами приложения."
+            []char: operation "Чтение файла из трёх байтов LMX с возвратом числа прочитанных байтов 3."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Use the pinned spiffs_config.h, matching typedef widths, and read/write/erase callbacks over a test memory region."
+        []char: condition01 "The fixture verifies mount, file creation and reopen results before admitting the read; callbacks complete synchronously."
+        []char: condition02 "The fixture owns the filesystem state, working buffers and descriptor. Close the descriptor before unmounting; no real flash device is altered."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_5066c634cb8c45e1"
+        []char: adapter "fs\\SPIFFS_read"
+        []char: call "fs\\SPIFFS_read"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "fs"
+            []char: meaning "A successfully mounted fixture-owned SPIFFS instance backed by test RAM."
+        argument01:
+            []char: name "fh"
+            []char: meaning "A valid readable descriptor positioned at the start of a file whose exact content is LMX."
+        argument02:
+            []char: name "buf"
+            []char: meaning "An admitted writable three-byte buffer."
+        argument03:
+            []char: name "len"
+            []char: meaning "Maximum read length."
+            []char: valueNotation "3"
+    ---
+    Contracts:
+        ObserveBuf :: (@c.spiffs: input0; c.spiffs_file: input1; @: input2; c.s32_t: input3; c.s32_t: nativeResult; return: []u8)
+    ---
+    Examples:
+        usage:
+            @c.spiffs: fs
+            c.spiffs_file: fh
+            @: buf
+            c.s32_t: len
+            return: c.s32_t
+            run:
+                return: fs\SPIFFS_read(fs := fs; fh := fh; buf := buf; len := len)
+    ---
+    Tests:
+        []char: file "storage_extra_spiffs.help.lm2"
+        []char: entry "C99Help_storage_extra_spiffs\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_storage_extra_spiffs\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Read a fixture file containing the three bytes LMX and obtain a native byte count of 3."
+        observationBuf:
+            []char: argument "observeBuf"
+            []char: meaning "The three file bytes; no terminator is added. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
+            []char: resultType "[]u8"
+            []char: expected "[76, 77, 88]"
+        behavior:
+            @c.spiffs: fs
+            c.spiffs_file: fh
+            @: buf
+            c.s32_t: len
+            @C99Help_storage_extra_spiffs\Contracts\ObserveBuf: observeBuf
+            return: int
+            check:
+                throws: copy(@observeBuf\throws)
+                @C99Help_storage_extra_spiffs\Contracts\ObserveBuf: savedBuf observeBuf
+                @c.spiffs: input00_00 fs
+                c.spiffs_file: input00_01 fh
+                @: input00_02 buf
+                c.s32_t: input00_03 len
+                c.s32_t: actual00 C99Help_storage_extra_spiffs\Examples\usage\run(fs := input00_00; fh := input00_01; buf := input00_02; len := input00_03)
+                if: actual00 != (3)
+                    return: 0
+                []u8: observed0Buf savedBuf(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                if: length(observed0Buf) != 3
+                    return: 0
+                if: observed0Buf[0] != 76
+                    return: 0
+                if: observed0Buf[1] != 77
+                    return: 0
+                if: observed0Buf[2] != 88
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            int: line 461
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for SPIFFS_read."
+            []char: sha256 "31c6adc4b7784de3d74e91ce43e2b2656ac99e69f341d23213e9896c93af9abe"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/extensions/storage_extra/config/spiffs_config.h"
+            int: line 16
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The retained collection profile resolves s32_t to int32_t."
+            []char: sha256 "c9bbad5662f965085a061eb2fca5dcb9cfaeea282628a8a432350c27b00bf35c"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/spiffs/src/spiffs_hydrogen.c"
+            int: line 424
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Returns spiffs_hydro_read's byte count, mapping end-of-object to zero."
+            []char: sha256 "27c7dc13024332b0711e13553a3a99171f2e6d99c159ac5f3eab2c7d4cdd77dd"
+        local003:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/spiffs/src/spiffs_hydrogen.c"
+            int: line 421
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The underlying read routine returns the number of bytes actually read."
+            []char: sha256 "27c7dc13024332b0711e13553a3a99171f2e6d99c159ac5f3eab2c7d4cdd77dd"
+        upstream000:
+            []char: url "https://github.com/pellepl/spiffs"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/pellepl/spiffs/commit/3a4cf8ba5ed241867fdaeb6291bef17d2960d689"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://codeload.github.com/pellepl/spiffs/tar.gz/3a4cf8ba5ed241867fdaeb6291bef17d2960d689"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

@@ -1,0 +1,413 @@
+C99Native_geospatial_minmea:
+    []char: component "geospatial:minmea"
+    Types:
+        lmx_geospatial_minmea_char_3_df6311d1a7:
+            []char: source "char [ 3 ]"
+            []char: role "parameter"
+        lmx_geospatial_minmea_enum_minmea_sentence_id_99b2c29ee9:
+            []char: source "enum minmea_sentence_id"
+            []char: role "parameter"
+        lmx_geospatial_minmea_enum_minmea_sentence_id_f2e95bd00f:
+            []char: source "enum minmea_sentence_id"
+            []char: role "result"
+        lmx_geospatial_minmea_readonly_char_4d90600eba:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_geospatial_minmea_readonly_char_5b0d373faf:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_geospatial_minmea_readonly_struct_minmea_date_4558df3c0a:
+            []char: source "const struct minmea_date *"
+            []char: role "parameter"
+        lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a:
+            []char: source "const struct minmea_float *"
+            []char: role "parameter"
+        lmx_geospatial_minmea_readonly_struct_minmea_time_1b58c0fc51:
+            []char: source "const struct minmea_time *"
+            []char: role "parameter"
+        lmx_geospatial_minmea_struct_minmea_sentence_gbs_99b7fbffa3:
+            []char: source "struct minmea_sentence_gbs *"
+            []char: role "parameter"
+        lmx_geospatial_minmea_struct_minmea_sentence_gga_8ac59b2cc2:
+            []char: source "struct minmea_sentence_gga *"
+            []char: role "parameter"
+        lmx_geospatial_minmea_struct_minmea_sentence_gll_a860835fe9:
+            []char: source "struct minmea_sentence_gll *"
+            []char: role "parameter"
+        lmx_geospatial_minmea_struct_minmea_sentence_gsa_759649d0e5:
+            []char: source "struct minmea_sentence_gsa *"
+            []char: role "parameter"
+        lmx_geospatial_minmea_struct_minmea_sentence_gst_ddd5a3d9cb:
+            []char: source "struct minmea_sentence_gst *"
+            []char: role "parameter"
+        lmx_geospatial_minmea_struct_minmea_sentence_gsv_8af88500c1:
+            []char: source "struct minmea_sentence_gsv *"
+            []char: role "parameter"
+        lmx_geospatial_minmea_struct_minmea_sentence_rmc_eed9b0332d:
+            []char: source "struct minmea_sentence_rmc *"
+            []char: role "parameter"
+        lmx_geospatial_minmea_struct_minmea_sentence_vtg_d4442b4112:
+            []char: source "struct minmea_sentence_vtg *"
+            []char: role "parameter"
+        lmx_geospatial_minmea_struct_minmea_sentence_zda_63b8adac35:
+            []char: source "struct minmea_sentence_zda *"
+            []char: role "parameter"
+        lmx_geospatial_minmea_struct_timespec_6a8023a82f:
+            []char: source "struct timespec *"
+            []char: role "parameter"
+        lmx_geospatial_minmea_struct_tm_06b916d467:
+            []char: source "struct tm *"
+            []char: role "parameter"
+    Entries:
+        capi_ffe28c23608dfadc:
+            []char: symbol "minmea_check"
+            []char: header "minmea.h"
+            []char: signature "bool minmea_check ( const char * sentence , bool strict )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 207
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_readonly_char_4d90600eba"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_72612dea011e4473:
+            []char: symbol "minmea_checksum"
+            []char: header "minmea.h"
+            []char: signature "uint8_t minmea_checksum ( const char * sentence )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint8_t"
+            size_t: line 202
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_readonly_char_4d90600eba"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_c1d1e5a55f0feeb5:
+            []char: symbol "minmea_getdatetime"
+            []char: header "minmea.h"
+            []char: signature "int minmea_getdatetime ( struct tm * tm , const struct minmea_date * date , const struct minmea_time * time_ )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 256
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_struct_tm_06b916d467"
+                []char: item1 "lmx_geospatial_minmea_readonly_struct_minmea_date_4558df3c0a"
+                []char: item2 "lmx_geospatial_minmea_readonly_struct_minmea_time_1b58c0fc51"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_d2bd8ac8ffe0feae:
+            []char: symbol "minmea_gettime"
+            []char: header "minmea.h"
+            []char: signature "int minmea_gettime ( struct timespec * ts , const struct minmea_date * date , const struct minmea_time * time_ )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 261
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_struct_timespec_6a8023a82f"
+                []char: item1 "lmx_geospatial_minmea_readonly_struct_minmea_date_4558df3c0a"
+                []char: item2 "lmx_geospatial_minmea_readonly_struct_minmea_time_1b58c0fc51"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_a204273c8c74d68f:
+            []char: symbol "minmea_isfield"
+            []char: header "minmea.h"
+            []char: signature "static inline bool minmea_isfield ( char c )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 310
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_b16e16f90adabc8f:
+            []char: symbol "minmea_parse_gbs"
+            []char: header "minmea.h"
+            []char: signature "bool minmea_parse_gbs ( struct minmea_sentence_gbs * frame , const char * sentence )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 243
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_struct_minmea_sentence_gbs_99b7fbffa3"
+                []char: item1 "lmx_geospatial_minmea_readonly_char_4d90600eba"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_c3d5f3b2f957ecaa:
+            []char: symbol "minmea_parse_gga"
+            []char: header "minmea.h"
+            []char: signature "bool minmea_parse_gga ( struct minmea_sentence_gga * frame , const char * sentence )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 245
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_struct_minmea_sentence_gga_8ac59b2cc2"
+                []char: item1 "lmx_geospatial_minmea_readonly_char_4d90600eba"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_c0a964df13f1aeac:
+            []char: symbol "minmea_parse_gll"
+            []char: header "minmea.h"
+            []char: signature "bool minmea_parse_gll ( struct minmea_sentence_gll * frame , const char * sentence )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 247
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_struct_minmea_sentence_gll_a860835fe9"
+                []char: item1 "lmx_geospatial_minmea_readonly_char_4d90600eba"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_7bfd3430e1f19f99:
+            []char: symbol "minmea_parse_gsa"
+            []char: header "minmea.h"
+            []char: signature "bool minmea_parse_gsa ( struct minmea_sentence_gsa * frame , const char * sentence )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 246
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_struct_minmea_sentence_gsa_759649d0e5"
+                []char: item1 "lmx_geospatial_minmea_readonly_char_4d90600eba"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_7adef0d696e6d37a:
+            []char: symbol "minmea_parse_gst"
+            []char: header "minmea.h"
+            []char: signature "bool minmea_parse_gst ( struct minmea_sentence_gst * frame , const char * sentence )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 248
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_struct_minmea_sentence_gst_ddd5a3d9cb"
+                []char: item1 "lmx_geospatial_minmea_readonly_char_4d90600eba"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_57b96ee0349422e6:
+            []char: symbol "minmea_parse_gsv"
+            []char: header "minmea.h"
+            []char: signature "bool minmea_parse_gsv ( struct minmea_sentence_gsv * frame , const char * sentence )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 249
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_struct_minmea_sentence_gsv_8af88500c1"
+                []char: item1 "lmx_geospatial_minmea_readonly_char_4d90600eba"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_22ea8328bbc6c294:
+            []char: symbol "minmea_parse_rmc"
+            []char: header "minmea.h"
+            []char: signature "bool minmea_parse_rmc ( struct minmea_sentence_rmc * frame , const char * sentence )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 244
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_struct_minmea_sentence_rmc_eed9b0332d"
+                []char: item1 "lmx_geospatial_minmea_readonly_char_4d90600eba"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_802f6638a71ed755:
+            []char: symbol "minmea_parse_vtg"
+            []char: header "minmea.h"
+            []char: signature "bool minmea_parse_vtg ( struct minmea_sentence_vtg * frame , const char * sentence )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 250
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_struct_minmea_sentence_vtg_d4442b4112"
+                []char: item1 "lmx_geospatial_minmea_readonly_char_4d90600eba"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_18931d033ad88495:
+            []char: symbol "minmea_parse_zda"
+            []char: header "minmea.h"
+            []char: signature "bool minmea_parse_zda ( struct minmea_sentence_zda * frame , const char * sentence )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 251
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_struct_minmea_sentence_zda_63b8adac35"
+                []char: item1 "lmx_geospatial_minmea_readonly_char_4d90600eba"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_2c74ad8341cd0418:
+            []char: symbol "minmea_rescale"
+            []char: header "minmea.h"
+            []char: signature "static inline int_least32_t minmea_rescale ( const struct minmea_float * f , int_least32_t new_scale )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_least32_t"
+            size_t: line 266
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_22cb006ea8444816:
+            []char: symbol "minmea_scan"
+            []char: header "minmea.h"
+            []char: signature "bool minmea_scan ( const char * sentence , const char * format , ... )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 238
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_readonly_char_4d90600eba"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_268fe564b358c56c:
+            []char: symbol "minmea_sentence"
+            []char: header "minmea.h"
+            []char: signature "const char * minmea_sentence ( enum minmea_sentence_id id )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 217
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_enum_minmea_sentence_id_99b2c29ee9"
+                []char: item1 "lmx_geospatial_minmea_readonly_char_5b0d373faf"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_a933f08abb88d77f:
+            []char: symbol "minmea_sentence_id"
+            []char: header "minmea.h"
+            []char: signature "enum minmea_sentence_id minmea_sentence_id ( const char * sentence , bool strict )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "enum minmea_sentence_id"
+            size_t: line 222
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_readonly_char_4d90600eba"
+                []char: item1 "lmx_geospatial_minmea_enum_minmea_sentence_id_f2e95bd00f"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_567659d9bef60a12:
+            []char: symbol "minmea_talker_id"
+            []char: header "minmea.h"
+            []char: signature "bool minmea_talker_id ( char talker [ 3 ] , const char * sentence )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 212
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_char_3_df6311d1a7"
+                []char: item1 "lmx_geospatial_minmea_readonly_char_4d90600eba"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_d7ad54cddeb8a504:
+            []char: symbol "minmea_tocoord"
+            []char: header "minmea.h"
+            []char: signature "static inline float minmea_tocoord ( const struct minmea_float * f )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 293
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"
+        capi_5c12e8e371fabc52:
+            []char: symbol "minmea_tofloat"
+            []char: header "minmea.h"
+            []char: signature "static inline float minmea_tofloat ( const struct minmea_float * f )"
+            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 282
+            Aliases:
+                []char: item0 "lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a"
+            Conditions:
+                []char: item0 "ifndef MINMEA_H"
+            Targets:
+                []char: item0 "LMX::minmea"

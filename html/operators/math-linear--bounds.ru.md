@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L8117) | Векторы, матрицы, кватернионы и преобразования для графики. |
-| libfixmatrix | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L39944) | Небольшие матрицы, векторы и кватернионы на значениях libfixmath Q16.16. |
+| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L7752) | Векторы, матрицы, кватернионы и преобразования для графики. |
+| libfixmatrix | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L30890) | Небольшие матрицы, векторы и кватернионы на значениях libfixmath Q16.16. |
 
 <a id="purpose-bounds"></a>
 ## Границы, пересечения и видимость
@@ -28,10 +28,53 @@
 | `a_stride`, `b_stride` | Шаг между элементами в единицах `fix16_t`. |
 | `dest`, `tmp`, `size` | Для `fa16_unalias`: назначение, временный буфер и размер копируемого участка в байтах. |
 
-- [`math\linear\fa16_dot`](../../docs/core_catalog/bindings/math.lm2#L39967)
-- [`math\linear\fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L39952)
-- [`math\linear\fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L40151)
+- [`math\linear\fa16_dot`](../../docs/core_catalog/bindings/math.lm2#L30976)
 
+  Calculates the dotproduct of two vectors of size n. If overflow happens, returns fix16_overflow.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\libfixmatrix\fa16_dot(a := input_a; a_stride := input_a_stride; b := input_b; b_stride := input_b_stride; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixarray.h:8](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixarray.h#L8) · [fixarray.h:10](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixarray.h#L10)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_b300240bbb38e718).
+
+- [`math\linear\fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L30991)
+
+  Calculates the norm of a vector of size n.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\libfixmatrix\fa16_norm(a := input_a; a_stride := input_a_stride; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixarray.c:120](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixarray.c#L120) · [fixarray.h:14](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixarray.h#L14)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_c894517d45a4f507).
+
+- [`math\linear\fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L31010)
+
+  Unalias function arguments using a temporary storage if necessary (not really related to arrays, but common to fixquat/fixvector/fixmatrix)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\libfixmatrix\fa16_unalias(dest := input_dest; a := input_a; b := input_b; tmp := input_tmp; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixarray.h:17](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixarray.h#L17) · [fixarray.h:19](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixarray.h#L19)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_4640c8884ca5e34b).
 
 <a id="family-boxes"></a>
 ### Ограничивающие прямоугольники
@@ -43,82 +86,1119 @@
 | `point`, `m` | Проверяемая точка либо матрица преобразования границ. |
 | `dest` | Место для полученных двух углов; `glms_*` возвращает структуру значением. |
 
-- [`math\linear\aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L14097) — Проверить пересечение двух AABB.
-- [`math\linear\aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L9718) — Вычислить центр AABB.
-- [`math\linear\aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L9707) — Проверить пересечение AABB с окружностью.
-- [`math\linear\aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L14102) — Проверить, содержит ли AABB другой AABB.
-- [`math\linear\aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L14081) — Скопировать все компоненты `aabb` в `dest`.
-- [`math\linear\aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L14065) — Обрезать AABB другим AABB.
-- [`math\linear\aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L14048) — Обрезать AABB другим AABB.
-- [`math\linear\aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L13973) — Расстояние между минимумом и максимумом.
-- [`math\linear\aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L13978) — Сделать минимальные и максимальные границы AABB недействительными.
-- [`math\linear\aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L13983) — Проверить корректность AABB.
-- [`math\linear\aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L14030) — Объединить два AABB в новый ограничивающий AABB.
-- [`math\linear\aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L9744) — Проверить, находится ли точка внутри AABB.
-- [`math\linear\aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L13988) — Радиус сферы, охватывающей AABB.
-- [`math\linear\aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L9723)
-- [`math\linear\aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L9897) — Применить преобразование к AABB, выровненному по осям.
-- [`math\linear\aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L13993) — Обнулить `aabb`.
-- [`math\linear\aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L14285) — Проверить пересечение двух AABB.
-- [`math\linear\aabb_center`](../../docs/core_catalog/bindings/math.lm2#L9771) — Вычислить центр AABB.
-- [`math\linear\aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L14290) — Проверить, содержит ли AABB другой AABB.
-- [`math\linear\aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L14264) — Обрезать ограничивающий параллелепипед другим.
-- [`math\linear\aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L14242) — Обрезать ограничивающий параллелепипед другим.
-- [`math\linear\aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L14122) — Сделать минимальные и максимальные границы AABB недействительными.
-- [`math\linear\aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L14127) — Проверить корректность AABB.
-- [`math\linear\aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L14219) — Объединить два ограничивающих AABB в новый.
-- [`math\linear\aabb_point`](../../docs/core_catalog/bindings/math.lm2#L9837) — Проверить, находится ли точка внутри AABB.
-- [`math\linear\aabb_print`](../../docs/core_catalog/bindings/math.lm2#L9959)
-- [`math\linear\aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L14132) — Радиус сферы, охватывающей AABB.
-- [`math\linear\aabb_size`](../../docs/core_catalog/bindings/math.lm2#L14137) — Расстояние между минимумом и максимумом.
-- [`math\linear\aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L9858) — Проверить пересечение AABB со сферой.
-- [`math\linear\aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L9914) — Применить преобразование к ограничивающему параллелепипеду с гранями вдоль осей (AABB).
-- [`math\linear\glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L14107)
-- [`math\linear\glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L9728)
-- [`math\linear\glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L9760)
-- [`math\linear\glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L14112)
-- [`math\linear\glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L14086)
-- [`math\linear\glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L14070)
-- [`math\linear\glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L14053)
-- [`math\linear\glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L13998)
-- [`math\linear\glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L14003)
-- [`math\linear\glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L14008)
-- [`math\linear\glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L14035)
-- [`math\linear\glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L9749)
-- [`math\linear\glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L14013)
-- [`math\linear\glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L9733)
-- [`math\linear\glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L9902)
-- [`math\linear\glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L14018)
-- [`math\linear\glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L14295)
-- [`math\linear\glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L9776)
-- [`math\linear\glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L14300)
-- [`math\linear\glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L14269)
-- [`math\linear\glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L14247)
-- [`math\linear\glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L14142)
-- [`math\linear\glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L14147)
-- [`math\linear\glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L14224)
-- [`math\linear\glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L9842)
-- [`math\linear\glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L14152)
-- [`math\linear\glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L14157)
-- [`math\linear\glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L9863)
-- [`math\linear\glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L9919)
-- [`math\linear\glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L16864)
-- [`math\linear\glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L16869)
-- [`math\linear\glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L14305)
-- [`math\linear\glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L14162)
-- [`math\linear\glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L14310)
-- [`math\linear\glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L14274)
-- [`math\linear\glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L14252)
-- [`math\linear\glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L14167)
-- [`math\linear\glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L14172)
-- [`math\linear\glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L14229)
-- [`math\linear\glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L9847)
-- [`math\linear\glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L9964)
-- [`math\linear\glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L14177)
-- [`math\linear\glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L14182)
-- [`math\linear\glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L9868)
-- [`math\linear\glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L9924)
+- [`math\linear\aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L9751)
 
+  check if two AABB intersects
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb2d_aabb(aabb := input_aabb; other := input_other)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:208](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L208) · [aabb2d.h:216](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L216)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6ce50acf2815dffb).
+
+- [`math\linear\aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L18312)
+
+  computes center point of AABB
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb2d_center(aabb := input_aabb; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:196](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L196) · [aabb2d.h:204](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L204)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e64e049e0b8ec2ac).
+
+- [`math\linear\aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L18367)
+
+  check if AABB intersects with a circle
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb2d_circle(aabb := input_aabb; c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:221](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L221) · [aabb2d.h:231](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L231)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_34995e756c6c080b).
+
+- [`math\linear\aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L9758)
+
+  check if AABB contains other AABB
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb2d_contains(aabb := input_aabb; other := input_other)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:257](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L257) · [aabb2d.h:265](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L265)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6f20727aa6b2a2f8).
+
+- [`math\linear\aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L9733)
+
+  copy all members of [aabb] to [dest]
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb2d_copy(aabb := input_aabb; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L30) · [aabb2d.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L38)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0add44387619f4c9).
+
+- [`math\linear\aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L9715)
+
+  crops a bounding aabb with another one.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb2d_crop(aabb := input_aabb; cropAabb := input_cropAabb; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:95](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L95) · [aabb2d.h:108](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L108)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fc7e439f92baee43).
+
+- [`math\linear\aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9694)
+
+  crops a bounding aabb with another one.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb2d_crop_until(aabb := input_aabb; cropAabb := input_cropAabb; clampAabb := input_clampAabb; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:116](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L116) · [aabb2d.h:130](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L130)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cff46a17191757e3).
+
+- [`math\linear\aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L9804)
+
+  distance between of min and max
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb2d_diag(aabb := input_aabb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:162](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L162) · [aabb2d.h:169](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L169)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d17d15fc291b7f13).
+
+- [`math\linear\aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L9829)
+
+  invalidate AABB min and max values
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb2d_invalidate(aabb := input_aabb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:138](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L138) · [aabb2d.h:145](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L145)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1790d63a15ce56cd).
+
+- [`math\linear\aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9785)
+
+  check if AABB is valid or not
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb2d_isvalid(aabb := input_aabb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:150](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L150) · [aabb2d.h:157](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L157)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0059f91b7a1d57b8).
+
+- [`math\linear\aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L9672)
+
+  merges two AABB bounding aabb and creates new one
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb2d_merge(aabb1 := input_aabb1; aabb2 := input_aabb2; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L75) · [aabb2d.h:87](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L87)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_366cbd151b20ae34).
+
+- [`math\linear\aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L18343)
+
+  check if point is inside of AABB
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb2d_point(aabb := input_aabb; point := input_point)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:244](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L244) · [aabb2d.h:252](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L252)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c41524256d026b3c).
+
+- [`math\linear\aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L9810)
+
+  radius of sphere which surrounds AABB
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb2d_radius(aabb := input_aabb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:185](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L185) · [aabb2d.h:192](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L192)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_70c7cdf81efebe28).
+
+- [`math\linear\aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L18319)
+
+  size of aabb
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb2d_sizev(aabb := input_aabb; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:173](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L173) · [aabb2d.h:181](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L181)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4fbb723693997f13).
+
+- [`math\linear\aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L18293)
+
+  apply transform to Axis-Aligned Bounding aabb
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb2d_transform(aabb := input_aabb; m := input_m; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:43](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L43) · [aabb2d.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L52)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5dc151aaf118ea24).
+
+- [`math\linear\aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L9835)
+
+  make [aabb] zero
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb2d_zero(aabb := input_aabb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L18) · [aabb2d.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/aabb2d.h#L25)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_04a567549c3a0f39).
+
+- [`math\linear\aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L9922)
+
+  check if two AABB intersects
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb_aabb(box := input_box; other := input_other)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:211](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L211) · [box.h:219](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L219)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_164da08c98386c28).
+
+- [`math\linear\aabb_center`](../../docs/core_catalog/bindings/math.lm2#L18548)
+
+  computes center point of AABB
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb_center(box := input_box; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:199](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L199) · [box.h:207](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L207)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c5e656cb24232502).
+
+- [`math\linear\aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L9929)
+
+  check if AABB contains other AABB
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb_contains(box := input_box; other := input_other)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:267](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L267) · [box.h:275](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L275)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cc7b4afeb969b474).
+
+- [`math\linear\aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L9903)
+
+  crops a bounding box with another one.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb_crop(box := input_box; cropBox := input_cropBox; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L75) · [box.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L88)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d993c328a052268e).
+
+- [`math\linear\aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9882)
+
+  crops a bounding box with another one.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb_crop_until(box := input_box; cropBox := input_cropBox; clampBox := input_clampBox; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L98) · [box.h:112](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L112)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ce29ef2b6e5b059c).
+
+- [`math\linear\aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10000)
+
+  invalidate AABB min and max values
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb_invalidate(box := input_box)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:153](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L153) · [box.h:160](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L160)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d05e7563fd47c378).
+
+- [`math\linear\aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9956)
+
+  check if AABB is valid or not
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb_isvalid(box := input_box)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:165](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L165) · [box.h:172](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L172)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6b6ab7c5a02440f9).
+
+- [`math\linear\aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L9860)
+
+  merges two AABB bounding box and creates new one
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb_merge(box1 := input_box1; box2 := input_box2; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:53](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L53) · [box.h:65](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L65)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cda4552b32831709).
+
+- [`math\linear\aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18566)
+
+  check if point is inside of AABB
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb_point(box := input_box; point := input_point)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:253](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L253) · [box.h:261](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L261)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6f755a9cae58c27c).
+
+- [`math\linear\aabb_print`](../../docs/core_catalog/bindings/math.lm2#L18417)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb_print(bbox := input_bbox; tag := input_tag; ostream := input_ostream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [io.h:390](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/io.h#L390)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c724aec6bd95f2d7).
+
+- [`math\linear\aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L9975)
+
+  radius of sphere which surrounds AABB
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb_radius(box := input_box)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:188](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L188) · [box.h:195](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L195)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f72151c2cab619a4).
+
+- [`math\linear\aabb_size`](../../docs/core_catalog/bindings/math.lm2#L9981)
+
+  distance between of min and max
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb_size(box := input_box)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:177](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L177) · [box.h:184](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L184)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2991a9ea85b46c5e).
+
+- [`math\linear\aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18590)
+
+  check if AABB intersects with sphere
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb_sphere(box := input_box; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:225](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L225) · [box.h:238](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L238)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_497a394f59373836).
+
+- [`math\linear\aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18529)
+
+  apply transform to Axis-Aligned Bounding Box
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\aabb_transform(box := input_box; m := input_m; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:16](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L16) · [box.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L25)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_221f0e7d2821e3ea).
+
+- [`math\linear\glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L9769)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb2d_aabb(aabb := input_aabb; other := input_other)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:72](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L72)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_69a995d926fbb135).
+
+- [`math\linear\glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L18325)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb2d_center(aabb := input_aabb; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:68](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L68)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d22106a823580d46).
+
+- [`math\linear\glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L18378)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb2d_circle(aabb := input_aabb; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:84](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L84)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e1fced1a645b8278).
+
+- [`math\linear\glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L9775)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb2d_contains(aabb := input_aabb; other := input_other)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:80](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L80)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_71c1c5a79016cd4b).
+
+- [`math\linear\glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L9739)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb2d_copy(aabb := input_aabb; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L25)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3092f31a0c6382f7).
+
+- [`math\linear\glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L9722)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb2d_crop(aabb := input_aabb; cropAabb := input_cropAabb; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L37)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0ab4772e9b5274e8).
+
+- [`math\linear\glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9702)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb2d_crop_until(aabb := input_aabb; cropAabb := input_cropAabb; clampAabb := input_clampAabb; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L41)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7929d382702227cd).
+
+- [`math\linear\glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L9815)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb2d_diag(aabb := input_aabb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:56](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L56)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8910433192d20747).
+
+- [`math\linear\glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L9840)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb2d_invalidate(aabb := input_aabb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L48)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c88db1c999ba7b2a).
+
+- [`math\linear\glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9794)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb2d_isvalid(aabb := input_aabb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L52)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3037a517dbcfddb1).
+
+- [`math\linear\glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L9679)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb2d_merge(aabb1 := input_aabb1; aabb2 := input_aabb2; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L33)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_efd88be539aafa85).
+
+- [`math\linear\glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L18354)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb2d_point(aabb := input_aabb; point := input_point)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:76](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L76)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e8cef601fd8cb849).
+
+- [`math\linear\glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L9820)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb2d_radius(aabb := input_aabb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L64)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f32ee43e2dde2b08).
+
+- [`math\linear\glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L18331)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb2d_sizev(aabb := input_aabb; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:60](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L60)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9d7a566c2adcad47).
+
+- [`math\linear\glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L18300)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb2d_transform(aabb := input_aabb; m := input_m; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L29)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_701a98564c199162).
+
+- [`math\linear\glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L9846)
+
+  DEPRECATED! use _diag
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb2d_zero(aabb := input_aabb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:16](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L16) · [aabb2d.h:21](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/aabb2d.h#L21)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8752de98eceda354).
+
+- [`math\linear\glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L9940)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb_aabb(box := input_box; other := input_other)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:61](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L61)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_701275b47c4f527e).
+
+- [`math\linear\glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L18554)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb_center(box := input_box; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:57](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L57)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_afd745a2f1ba8ca3).
+
+- [`math\linear\glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L9946)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb_contains(box := input_box; other := input_other)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:69](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L69)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b3739c87a6bf21f0).
+
+- [`math\linear\glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L9910)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb_crop(box := input_box; cropBox := input_cropBox; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L26)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1bb2dd3cc444f10f).
+
+- [`math\linear\glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L9890)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb_crop_until(box := input_box; cropBox := input_cropBox; clampBox := input_clampBox; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L30)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6d1232b70b8d96aa).
+
+- [`math\linear\glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10005)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb_invalidate(box := input_box)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L41)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_48a6d45004febaf5).
+
+- [`math\linear\glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L9965)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb_isvalid(box := input_box)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:45](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L45)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1e6e2f1b49b2ec0f).
+
+- [`math\linear\glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L9867)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb_merge(box1 := input_box1; box2 := input_box2; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L22)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8bab67cf938fd728).
+
+- [`math\linear\glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18577)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb_point(box := input_box; point := input_point)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:65](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L65)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_23a3dc4c534e98f5).
+
+- [`math\linear\glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L9986)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb_radius(box := input_box)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:53](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L53)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2a45d861b958b5e5).
+
+- [`math\linear\glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L9991)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb_size(box := input_box)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:49](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L49)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2e4a6a4288f13c1b).
+
+- [`math\linear\glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18601)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb_sphere(box := input_box; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:73](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L73)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fa45c4ecfd0e6fb9).
+
+- [`math\linear\glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18536)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_aabb_transform(box := input_box; m := input_m; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L18)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5dbc9cccb13019cc).
+
+- [`math\linear\glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L11418)
+
+  apply transform to Axis-Aligned Bounding Box
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_aabb2d_(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aabb2d.h:21](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/aabb2d.h#L21) · [aabb2d.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/aabb2d.h#L30)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee2178e4b03b390c).
+
+- [`math\linear\glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L11424)
+
+  apply transform to Axis-Aligned Bounding Box
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_aabb_(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:21](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L21) · [box.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L30)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c91e74e3cadc005f).
+
+- [`math\linear\glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L10055)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_aabb_aabb(box := input_box; other := input_other)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:200](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L200)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d99fe93337d30443).
+
+- [`math\linear\glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L10122)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_aabb_center(box := input_box)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:188](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L188)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9b3819837b5ed58c).
+
+- [`math\linear\glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L10061)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_aabb_contains(box := input_box; other := input_other)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:250](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L250)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6989d7677ab5cab0).
+
+- [`math\linear\glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L10044)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_aabb_crop(box := input_box; cropBox := input_cropBox; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L75)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_02c4c4575e82c4b4).
+
+- [`math\linear\glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L10032)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_aabb_crop_until(box := input_box; cropBox := input_cropBox; clampBox := input_clampBox; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:100](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L100)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c97a3fe6c00265b4).
+
+- [`math\linear\glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L10144)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_aabb_invalidate(box := input_box)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:140](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L140)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e198c112459b7baf).
+
+- [`math\linear\glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L10070)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_aabb_isvalid(box := input_box)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:152](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L152)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2a5c334c8dd33eed).
+
+- [`math\linear\glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L10018)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_aabb_merge(box1 := input_box1; box2 := input_box2; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:51](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L51)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ad2bcb2ff621b0bf).
+
+- [`math\linear\glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L18828)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_aabb_point(box := input_box; point := input_point)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:235](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L235)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b830bd1a1a9433d9).
+
+- [`math\linear\glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L18791)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_aabb_print(bbox := input_bbox; tag := input_tag; ostream := input_ostream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [io.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/io.h#L98)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9ee63e0e35bd067f).
+
+- [`math\linear\glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L10131)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_aabb_radius(box := input_box)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:176](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L176)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_83c7a23529a12a5c).
+
+- [`math\linear\glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L10136)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_aabb_size(box := input_box)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:165](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L165)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_68fc20b29964a443).
+
+- [`math\linear\glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L18840)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_aabb_sphere(box := input_box; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:220](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L220)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_702b0b463b24f238).
+
+- [`math\linear\glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L18816)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_aabb_transform(box := input_box; m := input_m; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [box.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/box.h#L30)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2e5731df520eee5b).
 
 <a id="family-ray"></a>
 ### Лучи и пересечения
@@ -130,14 +1210,113 @@
 | `t`, `point` | `ray_at` вычисляет `point = orig + t × dir`; `t` — параметр вдоль луча. |
 | `d` | Выходной параметр пересечения луча с треугольником. При единичном направлении он равен расстоянию. |
 
-- [`math\linear\ray_at`](../../docs/core_catalog/bindings/math.lm2#L12677) — Вычислить точку по параметру t: `𝐏(𝑡)=𝐀+𝑡𝐛`.
-- [`math\linear\ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L12910) — Найти пересечение луча и треугольника алгоритмом Möller–Trumbore.
-- [`math\linear\glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L12672)
-- [`math\linear\glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L12900)
-- [`math\linear\glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L16939)
-- [`math\linear\glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L12884)
-- [`math\linear\glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L12905)
+- [`math\linear\ray_at`](../../docs/core_catalog/bindings/math.lm2#L24460)
 
+  point using t by 𝐏(𝑡)=𝐀+𝑡𝐛
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\ray_at(orig := input_orig; dir := input_dir; t := input_t; point := input_point)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ray.h:158](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ray.h#L158) · [ray.h:168](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ray.h#L168)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3a438c598ed24fcb).
+
+- [`math\linear\ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L24207)
+
+  Möller–Trumbore ray-triangle intersection algorithm
+
+  **Результат:** whether there is intersection
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\ray_triangle(origin := input_origin; direction := input_direction; v0 := input_v0; v1 := input_v1; v2 := input_v2; d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ray.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ray.h#L29) · [ray.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ray.h#L42)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d61be7030c99e806).
+
+- [`math\linear\glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L24451)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_ray_at(orig := input_orig; dir := input_dir; t := input_t; point := input_point)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ray.h:35](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ray.h#L35)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a9d1be2722ee1fbd).
+
+- [`math\linear\glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L24226)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_ray_triangle(origin := input_origin; direction := input_direction; v0 := input_v0; v1 := input_v1; v2 := input_v2; d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ray.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ray.h#L18)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa6b57a94c99d110).
+
+- [`math\linear\glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L11436)
+
+  Möller–Trumbore ray-triangle intersection algorithm
+
+  **Результат:** whether there is intersection
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_ray_(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ray.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ray.h#L18) · [ray.h:31](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ray.h#L31)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a7e6b3d48f352a9b).
+
+- [`math\linear\glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L25214)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_ray_at(orig := input_orig; dir := input_dir; t := input_t)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ray.h:80](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ray.h#L80)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e360991de0403c9d).
+
+- [`math\linear\glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L25134)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_ray_triangle(origin := input_origin; direction := input_direction; v0 := input_v0; v1 := input_v1; v2 := input_v2; d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ray.h:31](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ray.h#L31)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0ea4c7d7c0482a54).
 
 <a id="family-spheres"></a>
 ### Сферы и окружности
@@ -149,24 +1328,286 @@
 | `t1`, `t2` | Выходные параметры ближнего и дальнего пересечения луча со сферой. |
 | `m`, `dest` | Матрица преобразования и назначение для результирующей сферы. |
 
-- [`math\linear\ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L12935)
-- [`math\linear\sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L19633) — Объединить две сферы в новую.
-- [`math\linear\sphere_point`](../../docs/core_catalog/bindings/math.lm2#L19682) — Проверить пересечение сферы с точкой.
-- [`math\linear\sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L19590) — Получить радиус сферы.
-- [`math\linear\sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L19616) — Проверить пересечение двух сфер.
-- [`math\linear\sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L19661) — Применить преобразование к сфере через `glm_mat4_mulv3`.
-- [`math\linear\glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L12925)
-- [`math\linear\glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L19628)
-- [`math\linear\glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L19672)
-- [`math\linear\glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L19580)
-- [`math\linear\glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L19601)
-- [`math\linear\glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L19656)
-- [`math\linear\glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L12930)
-- [`math\linear\glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L19606) — Объединить две сферы в новую.
-- [`math\linear\glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L19677) — Проверить пересечение сферы с точкой.
-- [`math\linear\glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L19585) — Получить радиус сферы.
-- [`math\linear\glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L19611) — Проверить пересечение двух сфер.
-- [`math\linear\glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L19644) — Применить преобразование к сфере через `glm_mat4_mulv3`.
+- [`math\linear\ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L24270)
 
+  ray sphere intersection
+
+  **Результат:** whether there is intersection
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\ray_sphere(origin := input_origin; dir := input_dir; s := input_s; t1 := input_t1; t2 := input_t2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ray.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ray.h#L82) · [ray.h:104](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ray.h#L104)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ef4c41f693a242ad).
+
+- [`math\linear\sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L14575)
+
+  merges two spheres and creates a new one
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\sphere_merge(s1 := input_s1; s2 := input_s2; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sphere.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/sphere.h#L48) · [sphere.h:60](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/sphere.h#L60)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7fadeea9b2968fd6).
+
+- [`math\linear\sphere_point`](../../docs/core_catalog/bindings/math.lm2#L25489)
+
+  check if sphere intersects with point
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\sphere_point(s := input_s; point := input_point)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sphere.h:85](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/sphere.h#L85) · [sphere.h:93](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/sphere.h#L93)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8ce141ff67e4c26b).
+
+- [`math\linear\sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L14614)
+
+  helper for getting sphere radius
+
+  **Результат:** returns radii
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\sphere_radii(s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sphere.h:21](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/sphere.h#L21) · [sphere.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/sphere.h#L30)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7c20d9e0798da726).
+
+- [`math\linear\sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L14587)
+
+  check if two sphere intersects
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\sphere_sphere(s1 := input_s1; s2 := input_s2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sphere.h:73](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/sphere.h#L73) · [sphere.h:81](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/sphere.h#L81)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e2ad1aeca575a8dc).
+
+- [`math\linear\sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L25465)
+
+  apply transform to sphere, it is just wrapper for glm_mat4_mulv3
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\sphere_transform(s := input_s; m := input_m; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sphere.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/sphere.h#L34) · [sphere.h:43](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/sphere.h#L43)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5c7b560c2dc5cc25).
+
+- [`math\linear\glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L24287)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_ray_sphere(origin := input_origin; dir := input_dir; s := input_s; t1 := input_t1; t2 := input_t2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ray.h:27](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ray.h#L27)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_28493b2c09dad03b).
+
+- [`math\linear\glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L14567)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_sphere_merge(s1 := input_s1; s2 := input_s2; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sphere.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L26)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b76fd02cf9369839).
+
+- [`math\linear\glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L25500)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_sphere_point(s := input_s; point := input_point)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sphere.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L34)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5be135cb6187089f).
+
+- [`math\linear\glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L14607)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_sphere_radii(s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sphere.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L18)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_77b5287c87616db1).
+
+- [`math\linear\glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L14598)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_sphere_sphere(s1 := input_s1; s2 := input_s2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sphere.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L30)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d83aa1e10050efb5).
+
+- [`math\linear\glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L25457)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glmc_sphere_transform(s := input_s; m := input_m; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sphere.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/sphere.h#L22)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9df210a308d27562).
+
+- [`math\linear\glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L25152)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_ray_sphere(origin := input_origin; dir := input_dir; s := input_s; t1 := input_t1; t2 := input_t2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ray.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ray.h#L62)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7e2a38b6fdbc0109).
+
+- [`math\linear\glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L15170)
+
+  merges two spheres and creates a new one
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_sphere_merge(s1 := input_s1; s2 := input_s2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sphere.h:51](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/sphere.h#L51) · [sphere.h:63](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/sphere.h#L63)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0846154801d91465).
+
+- [`math\linear\glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L25968)
+
+  check if sphere intersects with point
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_sphere_point(s := input_s; point := input_point)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sphere.h:81](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/sphere.h#L81) · [sphere.h:89](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/sphere.h#L89)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9d21bd586d1c6392).
+
+- [`math\linear\glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L15193)
+
+  helper for getting sphere radius
+
+  **Результат:** returns radii
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_sphere_radii(s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sphere.h:23](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/sphere.h#L23) · [sphere.h:32](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/sphere.h#L32)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0145ba8cc1e796ec).
+
+- [`math\linear\glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L15182)
+
+  check if two sphere intersects
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_sphere_sphere(s1 := input_s1; s2 := input_s2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sphere.h:69](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/sphere.h#L69) · [sphere.h:77](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/sphere.h#L77)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9ce15f706395ac37).
+
+- [`math\linear\glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L25941)
+
+  apply transform to sphere, it is just wrapper for glm_mat4_mulv3
+
+  **Результат:** transformed sphere
+
+  **Форма вызова:**
+
+  ```lm2
+  math\linear\cglm\glms_sphere_transform(s := input_s; m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sphere.h:36](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/sphere.h#L36) · [sphere.h:45](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/sphere.h#L45)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3aadf71d48aac879).
 
 [Все группы операторов](../operators.ru.md) · [Линейная алгебра](math-linear.ru.md)

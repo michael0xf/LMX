@@ -1,0 +1,88 @@
+C99Help_text_paths_utf8:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "text_paths:utf8"
+    []char: revision "2026-12-06"
+    []char: adapterFile "text.lm2"
+    []char: nativeFile "native/text_paths_utf8.lmx"
+    []char: methodGuide "help/text_paths_utf8.md#method-capi_53f1a42c1a9d876a"
+    Brief:
+        []char: title "utf8.h: code-point storage width"
+        []char: summary "UTF-8 string helpers distinguish code points from the number of bytes needed to encode them."
+        []char: operation "Calculate the three-byte UTF-8 width of Unicode U+20AC, the euro sign."
+        []char: nativeSymbol "utf8codepointsize"
+        []char: cDeclaration "utf8_constexpr14 size_t utf8codepointsize ( utf8_int32_t chr )"
+        []char: nativeResult "size_t"
+        []char: resultModel "size_t"
+        []char: adapterResult "size_t"
+        []char: version "pre-ai"
+        []char: license "Unlicense"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "utf8.h — ширина кодирования символа"
+            []char: summary "Операции строк UTF-8 учитывают кодовую точку и число байтов её кодирования как отдельные величины."
+            []char: operation "Расчёт трёхбайтовой ширины UTF-8 для U+20AC, знака евро."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Supply a valid scalar value. This width helper is not a standalone validator for negative values, surrogates or values beyond Unicode's maximum."
+    ---
+    Fixture:
+        []char: entry "capi_53f1a42c1a9d876a"
+        []char: adapter "text\\utf8codepointsize"
+        []char: call "text\\utf8codepointsize"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "chr"
+            []char: meaning "A valid Unicode scalar value U+20AC."
+            []char: valueNotation "8364"
+    ---
+    Examples:
+        usage:
+            c.utf8_int32_t: chr
+            return: size_t
+            run:
+                return: text\utf8codepointsize(chr := chr)
+    ---
+    Tests:
+        []char: file "text_paths_utf8.help.lm2"
+        []char: entry "C99Help_text_paths_utf8\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_text_paths_utf8\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Calculate the three-byte UTF-8 width of Unicode U+20AC, the euro sign."
+        behavior:
+            c.utf8_int32_t: chr
+            return: int
+            check:
+                c.utf8_int32_t: input00_00 chr
+                size_t: actual00 C99Help_text_paths_utf8\Examples\usage\run(chr := input00_00)
+                if: actual00 != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            int: line 268
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for utf8codepointsize."
+            []char: sha256 "d48332d203ce61770c561593d4d63aa0054bf1bc79982ddbecd7cde56d66f51a"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            int: line 1253
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Values above 0x7ff and within 0xffff use the three-byte branch."
+            []char: sha256 "d48332d203ce61770c561593d4d63aa0054bf1bc79982ddbecd7cde56d66f51a"
+        upstream000:
+            []char: url "https://github.com/sheredom/utf8.h"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://codeload.github.com/sheredom/utf8.h/tar.gz/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://github.com/sheredom/utf8.h/releases/tag/pre-ai"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

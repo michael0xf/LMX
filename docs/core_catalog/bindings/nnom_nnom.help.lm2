@@ -1,0 +1,85 @@
+C99Help_nnom_nnom:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "nnom:nnom"
+    []char: revision "2026-12-06"
+    []char: adapterFile "ml.lm2"
+    []char: nativeFile "native/nnom_nnom.lmx"
+    []char: methodGuide "help/nnom_nnom.md#method-capi_dc6db9b05e593795"
+    Brief:
+        []char: title "NNoM: shape element count"
+        []char: summary "Small neural-network inference for embedded systems. A three-dimensional shape records height, width and channel count."
+        []char: operation "Calculate the scalar element count for height 2, width 3, channels 4."
+        []char: nativeSymbol "shape_size"
+        []char: cDeclaration "size_t shape_size ( nnom_3d_shape_t * s )"
+        []char: nativeResult "size_t"
+        []char: resultModel "size_t"
+        []char: adapterResult "size_t"
+        []char: version "0.4.3 API, pinned post-release snapshot 2024-04-08"
+        []char: license "Apache-2.0"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "NNoM — число элементов формы"
+            []char: summary "Компактное исполнение нейронных сетей для встраиваемых систем. Трёхмерная форма хранит высоту, ширину и число каналов."
+            []char: operation "Вычисление числа скалярных элементов при высоте 2, ширине 3 и четырёх каналах."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "All dimensions are small enough that their product fits size_t."
+        []char: condition01 "shape_size borrows the shape and does not allocate a tensor."
+    ---
+    Fixture:
+        []char: entry "capi_dc6db9b05e593795"
+        []char: adapter "ml\\shape_size"
+        []char: call "ml\\shape_size"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "s"
+            []char: meaning "A live native nnom_3d_shape_t with h=2, w=3, c=4, created with shape(2,3,4) or the equivalent admitted native initializer."
+    ---
+    Examples:
+        usage:
+            @c.nnom_3d_shape_t: s
+            return: size_t
+            run:
+                return: ml\shape_size(s := s)
+    ---
+    Tests:
+        []char: file "nnom_nnom.help.lm2"
+        []char: entry "C99Help_nnom_nnom\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_nnom_nnom\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Calculate the scalar element count for height 2, width 3, channels 4."
+        behavior:
+            @c.nnom_3d_shape_t: s
+            return: int
+            check:
+                @c.nnom_3d_shape_t: input00_00 s
+                size_t: actual00 C99Help_nnom_nnom\Examples\usage\run(s := input00_00)
+                if: actual00 != (24)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h"
+            int: line 34
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for shape_size."
+            []char: sha256 "823c4bc19e915e3bdd4db3d128c17ccc8bb9d33f5d361b8e8776de043b44be48"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/nnom/src/core/nnom_layers.c"
+            int: line 21
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Returns s->h * s->w * s->c; a null shape is handled separately."
+            []char: sha256 "e41aa59c81e538062fe75ce307980a22982a9ff2244d2821bdfd761b91f83201"
+        upstream000:
+            []char: url "https://github.com/majianjia/nnom"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://codeload.github.com/majianjia/nnom/tar.gz/4d1d8fc05999e239ca2f3c482fc028362a52e3af"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

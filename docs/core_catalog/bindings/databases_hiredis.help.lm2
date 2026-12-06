@@ -1,0 +1,147 @@
+C99Help_databases_hiredis:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "databases:hiredis"
+    []char: revision "2026-12-06"
+    []char: adapterFile "db.lm2"
+    []char: nativeFile "native/databases_hiredis.lmx"
+    []char: methodGuide "help/databases_hiredis.md#method-capi_4a84191e1a0e863d"
+    Brief:
+        []char: title "hiredis RESP client"
+        []char: summary "Redis/RESP formatting, incremental parsing and connection helpers. Reply values, contexts and formatted command buffers use distinct free functions."
+        []char: operation "Serialize a one-argument PING command and check the exact RESP byte length."
+        []char: nativeSymbol "redisFormatSdsCommandArgv"
+        []char: cDeclaration "long long redisFormatSdsCommandArgv ( sds * target , int argc , const char * * argv , const size_t * argvlen )"
+        []char: nativeResult "long long"
+        []char: resultModel "c.lmx_databases_hiredis_long_long_ab8c7467e7"
+        []char: adapterResult "c.lmx_databases_hiredis_long_long_ab8c7467e7"
+        []char: version "v1.5.1"
+        []char: license "BSD-3-Clause"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "hiredis — клиент RESP"
+            []char: summary "Форматирование Redis/RESP, пошаговый разбор и операции соединения. Значения ответов, контексты и буферы команд имеют разные функции освобождения."
+            []char: operation "Сериализация команды PING из одного аргумента и проверка точного числа байтов RESP."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Release the returned command with redisFreeSdsCommand after inspecting it. The example does not open a Redis connection."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_4a84191e1a0e863d"
+        []char: adapter "db\\redis\\redisFormatSdsCommandArgv"
+        []char: call "db\\redis\\redisFormatSdsCommandArgv"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "target"
+            []char: meaning "A writable sds output slot initialized to native null; receives an owned allocated command."
+        argument01:
+            []char: name "argc"
+            []char: meaning "Argument count."
+            []char: valueNotation "1"
+        argument02:
+            []char: name "argv"
+            []char: meaning "A native pointer array containing one zero-terminated string PING."
+        argument03:
+            []char: name "argvlen"
+            []char: meaning "A readable native size_t array [4] giving the exact argument byte length."
+    ---
+    Contracts:
+        ObserveOutputBytes :: (@c.sds: input0; int: input1; c.lmx_databases_hiredis_readonly_char_5cf187b9a7: input2; c.lmx_databases_hiredis_readonly_size_t_13549e12b0: input3; c.lmx_databases_hiredis_long_long_ab8c7467e7: nativeResult; return: []u8)
+    ---
+    Examples:
+        usage:
+            @c.sds: target
+            int: argc
+            c.lmx_databases_hiredis_readonly_char_5cf187b9a7: argv
+            c.lmx_databases_hiredis_readonly_size_t_13549e12b0: argvlen
+            return: c.lmx_databases_hiredis_long_long_ab8c7467e7
+            run:
+                return: db\redis\redisFormatSdsCommandArgv(target := target; argc := argc; argv := argv; argvlen := argvlen)
+    ---
+    Tests:
+        []char: file "databases_hiredis.help.lm2"
+        []char: entry "C99Help_databases_hiredis\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_databases_hiredis\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Serialize a one-argument PING command and check the exact RESP byte length."
+        observationOutputBytes:
+            []char: argument "observeOutputBytes"
+            []char: meaning "Read the bytes produced in target. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
+            []char: resultType "[]u8"
+            []char: expected "[42, 49, 13, 10, 36, 52, 13, 10, 80, 73, 78, 71, 13, 10]"
+        behavior:
+            @c.sds: target
+            int: argc
+            c.lmx_databases_hiredis_readonly_char_5cf187b9a7: argv
+            c.lmx_databases_hiredis_readonly_size_t_13549e12b0: argvlen
+            @C99Help_databases_hiredis\Contracts\ObserveOutputBytes: observeOutputBytes
+            return: int
+            check:
+                throws: copy(@observeOutputBytes\throws)
+                @C99Help_databases_hiredis\Contracts\ObserveOutputBytes: savedOutputBytes observeOutputBytes
+                @c.sds: input00_00 target
+                int: input00_01 argc
+                c.lmx_databases_hiredis_readonly_char_5cf187b9a7: input00_02 argv
+                c.lmx_databases_hiredis_readonly_size_t_13549e12b0: input00_03 argvlen
+                c.lmx_databases_hiredis_long_long_ab8c7467e7: actual00 C99Help_databases_hiredis\Examples\usage\run(target := input00_00; argc := input00_01; argv := input00_02; argvlen := input00_03)
+                if: actual00 != (14)
+                    return: 0
+                []u8: observed0OutputBytes savedOutputBytes(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                if: length(observed0OutputBytes) != 14
+                    return: 0
+                if: observed0OutputBytes[0] != 42
+                    return: 0
+                if: observed0OutputBytes[1] != 49
+                    return: 0
+                if: observed0OutputBytes[2] != 13
+                    return: 0
+                if: observed0OutputBytes[3] != 10
+                    return: 0
+                if: observed0OutputBytes[4] != 36
+                    return: 0
+                if: observed0OutputBytes[5] != 52
+                    return: 0
+                if: observed0OutputBytes[6] != 13
+                    return: 0
+                if: observed0OutputBytes[7] != 10
+                    return: 0
+                if: observed0OutputBytes[8] != 80
+                    return: 0
+                if: observed0OutputBytes[9] != 73
+                    return: 0
+                if: observed0OutputBytes[10] != 78
+                    return: 0
+                if: observed0OutputBytes[11] != 71
+                    return: 0
+                if: observed0OutputBytes[12] != 13
+                    return: 0
+                if: observed0OutputBytes[13] != 10
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/hiredis/hiredis.c"
+            int: line 593
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Builds RESP arrays from argv, writes the allocated sds and returns total length."
+            []char: sha256 "d0a55d5673d37304484518d5f6ea32683020177ff069510d3bd43a8cba86fc74"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/hiredis/hiredis.c"
+            int: line 640
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "redisFreeSdsCommand releases the allocated command."
+            []char: sha256 "d0a55d5673d37304484518d5f6ea32683020177ff069510d3bd43a8cba86fc74"
+        upstream000:
+            []char: url "https://codeload.github.com/redis/hiredis/tar.gz/v1.5.1"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/redis/hiredis/releases/tag/v1.5.1"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

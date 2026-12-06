@@ -1,0 +1,200 @@
+{
+  "format": "lmx.method-help-reviewed-sources.v1",
+  "reviewed_on": "2026-12-06",
+  "web_sources": [
+    {
+      "url": "https://wiki.libsdl.org/SDL3/SDL_sqrt",
+      "role": "Official function documentation, independently retrieved; pinned SDL header remains authoritative for the bundled version.",
+      "reviewed_on": "2026-12-06"
+    },
+    {
+      "url": "https://facebook.github.io/zstd/doc/api_manual_latest.html",
+      "role": "Official API manual and CCtx parameter lifecycle; fetched page identifies 1.5.7, while bundled zstd.h is 1.6.0, so retained header facts take precedence.",
+      "reviewed_on": "2026-12-06"
+    },
+    {
+      "url": "https://github.com/camgunz/cmp",
+      "role": "Official README example of file-backed write/read, context callbacks and error handling; the object predicate below is derived from the retained implementation.",
+      "reviewed_on": "2026-12-06"
+    },
+    {
+      "url": "https://monocypher.org/manual/chacha20",
+      "role": "Official ChaCha20/HChaCha20 usage; native sizes and counter behavior independently checked against pinned monocypher.h and monocypher.c.",
+      "reviewed_on": "2026-12-06"
+    }
+  ],
+  "methods": {
+    "archives:cmp|cmp_object_is_long": {
+      "description": "Inspect the type tag of an already decoded MessagePack object. The predicate accepts the signed integer encodings NEGATIVE_FIXNUM, SINT8, SINT16, SINT32 and SINT64. It does not read bytes from a stream or convert the stored value.",
+      "parameters": {
+        "obj": "Pointer to an initialized cmp_object_t whose type tag is inspected. The object is not changed."
+      },
+      "returns": "true for the five signed integer encodings listed above; false for every other type tag, including unsigned encodings.",
+      "sources": [
+        {
+          "path": "third_party/lmx_c99_compact/vendor/cmp/cmp.c",
+          "line": 3066,
+          "role": "reviewed_predicate_implementation",
+          "sha256": "ae3beb50d7dedd9b697c3229a63c407693e5c75176659c09c9295f5e74b8c46c"
+        }
+      ],
+      "examples": [
+        {
+          "kind": "written_c",
+          "language": "c",
+          "code": "cmp_object_t object = {0};\nobject.type = CMP_TYPE_SINT32;\nobject.as.s32 = 42;\nbool is_signed = cmp_object_is_long(&object); /* true */",
+          "note": "Written usage example based on the pinned implementation and public object layout. All read fields are initialized. It has not been executed as part of the LMX adapter checks."
+        }
+      ]
+    },
+    "archives:zstd|ZSTD_CCtxParams_init_advanced": {
+      "description": "Initialize an existing compression-parameter object from a ZSTD_parameters value. Compression parameters and frame parameters are taken from params; all other settings return to their defaults. Apply the parameter object to a compression context with ZSTD_CCtx_setParametersUsingCCtxParams before using that context for compression.",
+      "parameters": {
+        "cctxParams": "An existing parameter object, for example one returned by ZSTD_createCCtxParams. This call updates it; release it with ZSTD_freeCCtxParams when no longer needed.",
+        "params": "A ZSTD_parameters value carrying the selected compression and frame settings, passed by value. ZSTD_getParams can produce a starting value."
+      },
+      "returns": "Zero on success. A size_t error code is returned for a null parameter object or invalid compression parameters; use ZSTD_isError to classify it.",
+      "notes": "This declaration belongs to the advanced API selected by ZSTD_STATIC_LINKING_ONLY in the retained header. The native include/build profile must select that declaration.",
+      "sources": [
+        {
+          "path": "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h",
+          "line": 2438,
+          "role": "parameter_object_lifecycle_and_declaration",
+          "sha256": "cad5fadfeea9087daa99d72e9533810dc2dd7b96c6cf5efc4b4be0b49a307af2"
+        },
+        {
+          "path": "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h",
+          "line": 2468,
+          "role": "exact_method_contract",
+          "sha256": "cad5fadfeea9087daa99d72e9533810dc2dd7b96c6cf5efc4b4be0b49a307af2"
+        },
+        {
+          "path": "third_party/lmx_c99_compact/extensions/archives/generated/zstd.c",
+          "line": 23978,
+          "role": "reviewed_status_checks_and_success_return",
+          "sha256": "7a7232509e724d04489f4ff38ea502cbb86968ad5da6c494b6c4b6b7cb2c3624"
+        }
+      ],
+      "examples": [
+        {
+          "kind": "written_lmx",
+          "language": "lm2",
+          "code": "Example:\n    return: int\n    run:\n        @c.ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()\n        if: options = 0\n            return: 0\n        c.ZSTD_parameters: parameters c.ZSTD_getParams(3; 0U; 0U)\n        size_t: status archive\\zstd\\CCtxParams_init_advanced(options; parameters)\n        c.ZSTD_freeCCtxParams(options)\n        return: c.ZSTD_isError(status) = 0",
+          "note": "Written LMX example: creates and releases its own native parameter object and checks the native status. Load the zstd binding with its advanced-API native header profile. This configures parameters only; it does not compress data. Execution: NOT_RUN."
+        }
+      ]
+    },
+    "systems:monocypher|crypto_chacha20_djb": {
+      "description": "ChaCha20 transforms text by XOR with a key/nonce-derived stream. The same operation decrypts it. This variant uses a 8-byte nonce and a 64-bit block counter. A null plain_text requests the raw stream.",
+      "parameters": {
+        "cipher_text": "Writable destination for text_size bytes. It may equal plain_text; otherwise their regions must not overlap.",
+        "plain_text": "Readable input of text_size bytes, or native null for zero input.",
+        "text_size": "Number of bytes to read and write. The last partial 64-byte block consumes a whole counter value.",
+        "key": "Readable 32-byte secret key.",
+        "nonce": "Readable 8-byte nonce; keep the key/nonce stream position unique across distinct messages.",
+        "ctr": "Initial 64-byte block index, represented by uint64_t. Ensure the selected range does not wrap."
+      },
+      "returns": "The next block counter: initial ctr plus ceil(text_size / 64), in the declared unsigned counter type. It is not an authentication result.",
+      "notes": "The retained header identifies this as unauthenticated encryption. The [official ChaCha20 manual](https://monocypher.org/manual/chacha20) explains nonce selection, incremental use and authentication. Native buffers must remain valid for the call.",
+      "sources": [
+        {
+          "path": "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h",
+          "line": 256,
+          "role": "exact_native_declaration",
+          "sha256": "fcaf6ed771358bb4f40fba016f6518ae86ec02b1b877d2cc35ad92d3a26fd7b3"
+        },
+        {
+          "path": "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.c",
+          "line": 220,
+          "role": "reviewed_implementation_and_counter_return",
+          "sha256": "f1f838cdd483bdebe0df0ff5c5ed60535e496f769c6a2f933ac4c0b114207123"
+        }
+      ]
+    },
+    "systems:monocypher|crypto_chacha20_ietf": {
+      "description": "ChaCha20 transforms text by XOR with a key/nonce-derived stream. The same operation decrypts it. This variant uses a 12-byte nonce and a 32-bit block counter. A null plain_text requests the raw stream.",
+      "parameters": {
+        "cipher_text": "Writable destination for text_size bytes. It may equal plain_text; otherwise their regions must not overlap.",
+        "plain_text": "Readable input of text_size bytes, or native null for zero input.",
+        "text_size": "Number of bytes to read and write. The last partial 64-byte block consumes a whole counter value.",
+        "key": "Readable 32-byte secret key.",
+        "nonce": "Readable 12-byte nonce; keep the key/nonce stream position unique across distinct messages.",
+        "ctr": "Initial 64-byte block index, represented by uint32_t. Ensure the selected range does not wrap."
+      },
+      "returns": "The next block counter: initial ctr plus ceil(text_size / 64), in the declared unsigned counter type. It is not an authentication result.",
+      "notes": "The retained header identifies this as unauthenticated encryption. The [official ChaCha20 manual](https://monocypher.org/manual/chacha20) explains nonce selection, incremental use and authentication. Native buffers must remain valid for the call.",
+      "sources": [
+        {
+          "path": "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h",
+          "line": 262,
+          "role": "exact_native_declaration",
+          "sha256": "fcaf6ed771358bb4f40fba016f6518ae86ec02b1b877d2cc35ad92d3a26fd7b3"
+        },
+        {
+          "path": "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.c",
+          "line": 279,
+          "role": "reviewed_implementation_and_counter_return",
+          "sha256": "f1f838cdd483bdebe0df0ff5c5ed60535e496f769c6a2f933ac4c0b114207123"
+        }
+      ]
+    },
+    "systems:monocypher|crypto_chacha20_x": {
+      "description": "XChaCha20 transforms text by XOR with a key/nonce-derived stream. The same operation decrypts it. This variant uses a 24-byte nonce and a 64-bit block counter. A null plain_text requests the raw stream.",
+      "parameters": {
+        "cipher_text": "Writable destination for text_size bytes. It may equal plain_text; otherwise their regions must not overlap.",
+        "plain_text": "Readable input of text_size bytes, or native null for zero input.",
+        "text_size": "Number of bytes to read and write. The last partial 64-byte block consumes a whole counter value.",
+        "key": "Readable 32-byte secret key.",
+        "nonce": "Readable 24-byte nonce; keep the key/nonce stream position unique across distinct messages.",
+        "ctr": "Initial 64-byte block index, represented by uint64_t. Ensure the selected range does not wrap."
+      },
+      "returns": "The next block counter: initial ctr plus ceil(text_size / 64), in the declared unsigned counter type. It is not an authentication result.",
+      "notes": "The retained header identifies this as unauthenticated encryption. The [official ChaCha20 manual](https://monocypher.org/manual/chacha20) explains nonce selection, incremental use and authentication. Native buffers must remain valid for the call.",
+      "sources": [
+        {
+          "path": "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h",
+          "line": 268,
+          "role": "exact_native_declaration",
+          "sha256": "fcaf6ed771358bb4f40fba016f6518ae86ec02b1b877d2cc35ad92d3a26fd7b3"
+        },
+        {
+          "path": "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.c",
+          "line": 288,
+          "role": "reviewed_implementation_and_counter_return",
+          "sha256": "f1f838cdd483bdebe0df0ff5c5ed60535e496f769c6a2f933ac4c0b114207123"
+        }
+      ]
+    },
+    "systems:monocypher|crypto_chacha20_h": {
+      "description": "HChaCha20 derives a 32-byte output from a 32-byte key and 16-byte input. The XChaCha20 implementation uses it to obtain its subkey before calling ChaCha20.",
+      "parameters": {
+        "out": "Writable 32-byte destination.",
+        "key": "Readable 32-byte key.",
+        "in": "Readable 16-byte input used in the initial ChaCha20 state."
+      },
+      "returns": "No C return value; the result is written to out.",
+      "notes": "This is a specialized construction, not a general-purpose hash. See the [official HChaCha20 usage section](https://monocypher.org/manual/chacha20) for its intended use.",
+      "sources": [
+        {
+          "path": "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h",
+          "line": 250,
+          "role": "exact_native_declaration",
+          "sha256": "fcaf6ed771358bb4f40fba016f6518ae86ec02b1b877d2cc35ad92d3a26fd7b3"
+        },
+        {
+          "path": "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.c",
+          "line": 205,
+          "role": "reviewed_hchacha_implementation",
+          "sha256": "f1f838cdd483bdebe0df0ff5c5ed60535e496f769c6a2f933ac4c0b114207123"
+        },
+        {
+          "path": "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.c",
+          "line": 288,
+          "role": "xchacha_subkey_use",
+          "sha256": "f1f838cdd483bdebe0df0ff5c5ed60535e496f769c6a2f933ac4c0b114207123"
+        }
+      ]
+    }
+  },
+  "source_revision": "43981fc237f54a0f3aba678fe2af357a6956b472"
+}

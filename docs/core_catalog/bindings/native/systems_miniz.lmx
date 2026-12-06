@@ -1,0 +1,2081 @@
+C99Native_systems_miniz:
+    []char: component "systems:miniz"
+    Types:
+        lmx_systems_miniz_readonly_MZ_TIME_T_4b2e8fabd8:
+            []char: source "const MZ_TIME_T *"
+            []char: role "parameter"
+        lmx_systems_miniz_readonly_char_605fbf01d2:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_systems_miniz_readonly_char_f412718404:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_systems_miniz_readonly_mz_uint32_d6dbb22a77:
+            []char: source "const mz_uint32"
+            []char: role "parameter"
+        lmx_systems_miniz_readonly_mz_uint8_b22770d641:
+            []char: source "const mz_uint8 *"
+            []char: role "parameter"
+        lmx_systems_miniz_readonly_unsigned_char_35cfb557ab:
+            []char: source "const unsigned char *"
+            []char: role "parameter"
+        lmx_systems_miniz_readonly_void_3c85acd8ee:
+            []char: source "const void *"
+            []char: role "parameter"
+        lmx_systems_miniz_unsigned_char_99dd804225:
+            []char: source "unsigned char *"
+            []char: role "parameter"
+    Entries:
+        capi_c59c05919ff2347f:
+            []char: symbol "adler32"
+            []char: header "miniz.h"
+            []char: signature "static mz_ulong adler32 ( mz_ulong adler , const unsigned char * ptr , size_t buf_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_ulong"
+            size_t: line 583
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_unsigned_char_35cfb557ab"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_bc952607fe3b0677:
+            []char: symbol "compress"
+            []char: header "miniz.h"
+            []char: signature "static int compress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 526
+            Aliases:
+                []char: item0 "lmx_systems_miniz_unsigned_char_99dd804225"
+                []char: item1 "lmx_systems_miniz_readonly_unsigned_char_35cfb557ab"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_a4ba37a309eadc2d:
+            []char: symbol "compress2"
+            []char: header "miniz.h"
+            []char: signature "static int compress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len , int level )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 530
+            Aliases:
+                []char: item0 "lmx_systems_miniz_unsigned_char_99dd804225"
+                []char: item1 "lmx_systems_miniz_readonly_unsigned_char_35cfb557ab"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_176c324ae8a006ed:
+            []char: symbol "compressBound"
+            []char: header "miniz.h"
+            []char: signature "static mz_ulong compressBound ( mz_ulong source_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_ulong"
+            size_t: line 534
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_d0506acf5bd86049:
+            []char: symbol "crc32"
+            []char: header "miniz.h"
+            []char: signature "static mz_ulong crc32 ( mz_ulong crc , const unsigned char * ptr , size_t buf_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_ulong"
+            size_t: line 578
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_unsigned_char_35cfb557ab"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_c49669106104b040:
+            []char: symbol "deflate"
+            []char: header "miniz.h"
+            []char: signature "static int deflate ( mz_streamp pStream , int flush )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 514
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_d3d8d8ba3bad46b9:
+            []char: symbol "deflateBound"
+            []char: header "miniz.h"
+            []char: signature "static mz_ulong deflateBound ( mz_streamp pStream , mz_ulong source_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_ulong"
+            size_t: line 522
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_39dd0fd99208c9a9:
+            []char: symbol "deflateEnd"
+            []char: header "miniz.h"
+            []char: signature "static int deflateEnd ( mz_streamp pStream )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 518
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_3ee4f2b0d810cc13:
+            []char: symbol "deflateInit"
+            []char: header "miniz.h"
+            []char: signature "static int deflateInit ( mz_streamp pStream , int level )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 502
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_4e91f329c21442f9:
+            []char: symbol "deflateInit2"
+            []char: header "miniz.h"
+            []char: signature "static int deflateInit2 ( mz_streamp pStream , int level , int method , int window_bits , int mem_level , int strategy )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 506
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_9d26dff42507450a:
+            []char: symbol "deflateReset"
+            []char: header "miniz.h"
+            []char: signature "static int deflateReset ( mz_streamp pStream )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 510
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_cd94906b923cea9d:
+            []char: symbol "inflate"
+            []char: header "miniz.h"
+            []char: signature "static int inflate ( mz_streamp pStream , int flush )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 557
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_623881289b95a8ec:
+            []char: symbol "inflateEnd"
+            []char: header "miniz.h"
+            []char: signature "static int inflateEnd ( mz_streamp pStream )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 562
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_3cf9c1a34b51209b:
+            []char: symbol "inflateInit"
+            []char: header "miniz.h"
+            []char: signature "static int inflateInit ( mz_streamp pStream )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 542
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_5b4ec32cbf080efb:
+            []char: symbol "inflateInit2"
+            []char: header "miniz.h"
+            []char: signature "static int inflateInit2 ( mz_streamp pStream , int window_bits )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 547
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_c59fc88027dc901d:
+            []char: symbol "inflateReset"
+            []char: header "miniz.h"
+            []char: signature "static int inflateReset ( mz_streamp pStream )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 552
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_7687a9cdfa1ee41d:
+            []char: symbol "miniz_def_alloc_func"
+            []char: header "miniz_common.h"
+            []char: signature "extern MINIZ_EXPORT void * miniz_def_alloc_func ( void * opaque , size_t items , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_common.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 80
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_58f211be646b16de:
+            []char: symbol "miniz_def_free_func"
+            []char: header "miniz_common.h"
+            []char: signature "extern MINIZ_EXPORT void miniz_def_free_func ( void * opaque , void * address )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_common.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 81
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_0ffb49fc8737b301:
+            []char: symbol "miniz_def_realloc_func"
+            []char: header "miniz_common.h"
+            []char: signature "extern MINIZ_EXPORT void * miniz_def_realloc_func ( void * opaque , void * address , size_t items , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_common.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 82
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_b8b4c65c54f7017d:
+            []char: symbol "mz_adler32"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT mz_ulong mz_adler32 ( mz_ulong adler , const unsigned char * ptr , size_t buf_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_ulong"
+            size_t: line 250
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_unsigned_char_35cfb557ab"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_72023918e9f80a10:
+            []char: symbol "mz_compress"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT int mz_compress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 402
+            Aliases:
+                []char: item0 "lmx_systems_miniz_unsigned_char_99dd804225"
+                []char: item1 "lmx_systems_miniz_readonly_unsigned_char_35cfb557ab"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+                []char: item1 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_555c2ee30d704c4f:
+            []char: symbol "mz_compress2"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT int mz_compress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len , int level )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 403
+            Aliases:
+                []char: item0 "lmx_systems_miniz_unsigned_char_99dd804225"
+                []char: item1 "lmx_systems_miniz_readonly_unsigned_char_35cfb557ab"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+                []char: item1 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_f3b4f0cf04ba26ce:
+            []char: symbol "mz_compressBound"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT mz_ulong mz_compressBound ( mz_ulong source_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_ulong"
+            size_t: line 406
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+                []char: item1 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_21c948acc80dbbdd:
+            []char: symbol "mz_crc32"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT mz_ulong mz_crc32 ( mz_ulong crc , const unsigned char * ptr , size_t buf_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_ulong"
+            size_t: line 254
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_unsigned_char_35cfb557ab"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_40d79121165e2875:
+            []char: symbol "mz_deflate"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT int mz_deflate ( mz_streamp pStream , int flush )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 389
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+                []char: item1 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_05b18431bedbddd3:
+            []char: symbol "mz_deflateBound"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT mz_ulong mz_deflateBound ( mz_streamp pStream , mz_ulong source_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_ulong"
+            size_t: line 398
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+                []char: item1 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_fd55cfad963f3f8e:
+            []char: symbol "mz_deflateEnd"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT int mz_deflateEnd ( mz_streamp pStream )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 395
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+                []char: item1 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_8b160baf0bceddbb:
+            []char: symbol "mz_deflateInit"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT int mz_deflateInit ( mz_streamp pStream , int level )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 367
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+                []char: item1 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_09a1b5e3c4e812f4:
+            []char: symbol "mz_deflateInit2"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT int mz_deflateInit2 ( mz_streamp pStream , int level , int method , int window_bits , int mem_level , int strategy )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 374
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+                []char: item1 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_98558f4f5728cb97:
+            []char: symbol "mz_deflateReset"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT int mz_deflateReset ( mz_streamp pStream )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 377
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+                []char: item1 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_4b26e7e3cf4f523a:
+            []char: symbol "mz_error"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT const char * mz_error ( int err )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 448
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_f412718404"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_0ec4fb639fcb5067:
+            []char: symbol "mz_free"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT void mz_free ( void * p )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 246
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_0a7f37cc739377f8:
+            []char: symbol "mz_inflate"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT int mz_inflate ( mz_streamp pStream , int flush )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 436
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+                []char: item1 "ifndef MINIZ_NO_INFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_9709811cc931661c:
+            []char: symbol "mz_inflateEnd"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT int mz_inflateEnd ( mz_streamp pStream )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 439
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+                []char: item1 "ifndef MINIZ_NO_INFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_213613305d65ad73:
+            []char: symbol "mz_inflateInit"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT int mz_inflateInit ( mz_streamp pStream )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 413
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+                []char: item1 "ifndef MINIZ_NO_INFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_fbbab96256893106:
+            []char: symbol "mz_inflateInit2"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT int mz_inflateInit2 ( mz_streamp pStream , int window_bits )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 417
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+                []char: item1 "ifndef MINIZ_NO_INFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_6fd6c34ea861706f:
+            []char: symbol "mz_inflateReset"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT int mz_inflateReset ( mz_streamp pStream )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 420
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+                []char: item1 "ifndef MINIZ_NO_INFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_a6632eacde0ce3b4:
+            []char: symbol "mz_uncompress"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT int mz_uncompress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 443
+            Aliases:
+                []char: item0 "lmx_systems_miniz_unsigned_char_99dd804225"
+                []char: item1 "lmx_systems_miniz_readonly_unsigned_char_35cfb557ab"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+                []char: item1 "ifndef MINIZ_NO_INFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_7b92bb30ed781088:
+            []char: symbol "mz_uncompress2"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT int mz_uncompress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong * pSource_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 444
+            Aliases:
+                []char: item0 "lmx_systems_miniz_unsigned_char_99dd804225"
+                []char: item1 "lmx_systems_miniz_readonly_unsigned_char_35cfb557ab"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+                []char: item1 "ifndef MINIZ_NO_INFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_52afddc21123888e:
+            []char: symbol "mz_version"
+            []char: header "miniz.h"
+            []char: signature "MINIZ_EXPORT const char * mz_version ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 352
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_f412718404"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ZLIB_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_a41c31a5fb0745bc:
+            []char: symbol "mz_zip_add_mem_to_archive_file_in_place"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_add_mem_to_archive_file_in_place ( const char * pZip_filename , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 437
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+                []char: item1 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_aa4632b7dca09c00:
+            []char: symbol "mz_zip_add_mem_to_archive_file_in_place_v2"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_add_mem_to_archive_file_in_place_v2 ( const char * pZip_filename , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , mz_zip_error * pErr )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 438
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+                []char: item1 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_099c57af46554ca3:
+            []char: symbol "mz_zip_clear_last_error"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_zip_error mz_zip_clear_last_error ( mz_zip_archive * pZip )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_zip_error"
+            size_t: line 258
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_21edc3a5dfdb25e9:
+            []char: symbol "mz_zip_end"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_end ( mz_zip_archive * pZip )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 353
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_606d07360d716d0f:
+            []char: symbol "mz_zip_extract_archive_file_to_heap"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT void * mz_zip_extract_archive_file_to_heap ( const char * pZip_filename , const char * pArchive_name , size_t * pSize , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 444
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+                []char: item2 "ifndef MINIZ_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_8e41cdb6c3e1f423:
+            []char: symbol "mz_zip_extract_archive_file_to_heap_v2"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT void * mz_zip_extract_archive_file_to_heap_v2 ( const char * pZip_filename , const char * pArchive_name , const char * pComment , size_t * pSize , mz_uint flags , mz_zip_error * pErr )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 445
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+                []char: item2 "ifndef MINIZ_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_ac5ab639c45b18fd:
+            []char: symbol "mz_zip_get_archive_file_start_offset"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_uint64 mz_zip_get_archive_file_start_offset ( mz_zip_archive * pZip )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_uint64"
+            size_t: line 248
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_f720f9c2ca0bc019:
+            []char: symbol "mz_zip_get_archive_size"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_uint64 mz_zip_get_archive_size ( mz_zip_archive * pZip )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_uint64"
+            size_t: line 247
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_677316e56f9910b4:
+            []char: symbol "mz_zip_get_central_dir_size"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT size_t mz_zip_get_central_dir_size ( mz_zip_archive * pZip )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 290
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_3df01b7b32766438:
+            []char: symbol "mz_zip_get_cfile"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT MZ_FILE * mz_zip_get_cfile ( mz_zip_archive * pZip )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "MZ_FILE *"
+            size_t: line 249
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_6df54e900dd639c6:
+            []char: symbol "mz_zip_get_error_string"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT const char * mz_zip_get_error_string ( mz_zip_error mz_err )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 260
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_f412718404"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_ea8d3f33599b4797:
+            []char: symbol "mz_zip_get_last_error"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_zip_error mz_zip_get_last_error ( mz_zip_archive * pZip )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_zip_error"
+            size_t: line 259
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_c95dbd979ed5591f:
+            []char: symbol "mz_zip_get_mode"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_zip_mode mz_zip_get_mode ( mz_zip_archive * pZip )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_zip_mode"
+            size_t: line 241
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_6d359dfce558031b:
+            []char: symbol "mz_zip_get_type"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_zip_type mz_zip_get_type ( mz_zip_archive * pZip )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_zip_type"
+            size_t: line 242
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_fc118c6b35ce121c:
+            []char: symbol "mz_zip_is_zip64"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_is_zip64 ( mz_zip_archive * pZip )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 286
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_e9df8140cd0e9383:
+            []char: symbol "mz_zip_peek_last_error"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_zip_error mz_zip_peek_last_error ( mz_zip_archive * pZip )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_zip_error"
+            size_t: line 257
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_cfe6ba38ba6a2fd1:
+            []char: symbol "mz_zip_read_archive_data"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT size_t mz_zip_read_archive_data ( mz_zip_archive * pZip , mz_uint64 file_ofs , void * pBuf , size_t n )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 252
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_df964912ef8e0cf4:
+            []char: symbol "mz_zip_reader_end"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_end ( mz_zip_archive * pZip )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 233
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_0a7e6b12cbd734fc:
+            []char: symbol "mz_zip_reader_extract_file_iter_new"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_zip_reader_extract_iter_state * mz_zip_reader_extract_file_iter_new ( mz_zip_archive * pZip , const char * pFilename , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_zip_reader_extract_iter_state *"
+            size_t: line 313
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_3c403419bfe8ba2d:
+            []char: symbol "mz_zip_reader_extract_file_to_callback"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_callback ( mz_zip_archive * pZip , const char * pFilename , mz_file_write_func pCallback , void * pOpaque , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 309
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_274a0399d14e2618:
+            []char: symbol "mz_zip_reader_extract_file_to_cfile"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_cfile ( mz_zip_archive * pZip , const char * pArchive_filename , MZ_FILE * pFile , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 325
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_d0ba2680377fa30b:
+            []char: symbol "mz_zip_reader_extract_file_to_file"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_file ( mz_zip_archive * pZip , const char * pArchive_filename , const char * pDst_filename , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 321
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_256f055ca4bbe4ac:
+            []char: symbol "mz_zip_reader_extract_file_to_heap"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT void * mz_zip_reader_extract_file_to_heap ( mz_zip_archive * pZip , const char * pFilename , size_t * pSize , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 305
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_d66a0a92147ec435:
+            []char: symbol "mz_zip_reader_extract_file_to_mem"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_mem ( mz_zip_archive * pZip , const char * pFilename , void * pBuf , size_t buf_size , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 299
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_8bfd2ca7927e2929:
+            []char: symbol "mz_zip_reader_extract_file_to_mem_no_alloc"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_mem_no_alloc ( mz_zip_archive * pZip , const char * pFilename , void * pBuf , size_t buf_size , mz_uint flags , void * pUser_read_buf , size_t user_read_buf_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 295
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_1e1886203588749f:
+            []char: symbol "mz_zip_reader_extract_iter_free"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_extract_iter_free ( mz_zip_reader_extract_iter_state * pState )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 315
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_787cc5e02ce1c355:
+            []char: symbol "mz_zip_reader_extract_iter_new"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_zip_reader_extract_iter_state * mz_zip_reader_extract_iter_new ( mz_zip_archive * pZip , mz_uint file_index , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_zip_reader_extract_iter_state *"
+            size_t: line 312
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_0ea483ef97211220:
+            []char: symbol "mz_zip_reader_extract_iter_read"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT size_t mz_zip_reader_extract_iter_read ( mz_zip_reader_extract_iter_state * pState , void * pvBuf , size_t buf_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 314
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_a70757ed9760c2f4:
+            []char: symbol "mz_zip_reader_extract_to_callback"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_callback ( mz_zip_archive * pZip , mz_uint file_index , mz_file_write_func pCallback , void * pOpaque , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 308
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_c50dc4a3c9cd1dc9:
+            []char: symbol "mz_zip_reader_extract_to_cfile"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_cfile ( mz_zip_archive * pZip , mz_uint file_index , MZ_FILE * File , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 324
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_1ef9142980cb1ef6:
+            []char: symbol "mz_zip_reader_extract_to_file"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_file ( mz_zip_archive * pZip , mz_uint file_index , const char * pDst_filename , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 320
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_b6d82fc62d83f0ad:
+            []char: symbol "mz_zip_reader_extract_to_heap"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT void * mz_zip_reader_extract_to_heap ( mz_zip_archive * pZip , mz_uint file_index , size_t * pSize , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 304
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_5f7cff571d993140:
+            []char: symbol "mz_zip_reader_extract_to_mem"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_mem ( mz_zip_archive * pZip , mz_uint file_index , void * pBuf , size_t buf_size , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 298
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_4557f8f117573eef:
+            []char: symbol "mz_zip_reader_extract_to_mem_no_alloc"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_mem_no_alloc ( mz_zip_archive * pZip , mz_uint file_index , void * pBuf , size_t buf_size , mz_uint flags , void * pUser_read_buf , size_t user_read_buf_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 294
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_4eb6730c2964e017:
+            []char: symbol "mz_zip_reader_file_stat"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_file_stat ( mz_zip_archive * pZip , mz_uint file_index , mz_zip_archive_file_stat * pStat )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 282
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_50d8d4d64180a519:
+            []char: symbol "mz_zip_reader_get_filename"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_uint mz_zip_reader_get_filename ( mz_zip_archive * pZip , mz_uint file_index , char * pFilename , mz_uint filename_buf_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_uint"
+            size_t: line 273
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_e7b8bf4625e1259b:
+            []char: symbol "mz_zip_reader_get_num_files"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_uint mz_zip_reader_get_num_files ( mz_zip_archive * pZip )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_uint"
+            size_t: line 245
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_e4c7bf92a2047e04:
+            []char: symbol "mz_zip_reader_init"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_init ( mz_zip_archive * pZip , mz_uint64 size , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 215
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_7636df47a151009c:
+            []char: symbol "mz_zip_reader_init_cfile"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_init_cfile ( mz_zip_archive * pZip , MZ_FILE * pFile , mz_uint64 archive_size , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 229
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_3d02419a21deb369:
+            []char: symbol "mz_zip_reader_init_file"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_init_file ( mz_zip_archive * pZip , const char * pFilename , mz_uint32 flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 223
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_0fa82d35d7c05e01:
+            []char: symbol "mz_zip_reader_init_file_v2"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_init_file_v2 ( mz_zip_archive * pZip , const char * pFilename , mz_uint flags , mz_uint64 file_start_ofs , mz_uint64 archive_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 224
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_292fc6aa020da570:
+            []char: symbol "mz_zip_reader_init_mem"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_init_mem ( mz_zip_archive * pZip , const void * pMem , size_t size , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 217
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_32cb31bb1efc3d54:
+            []char: symbol "mz_zip_reader_is_file_a_directory"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_is_file_a_directory ( mz_zip_archive * pZip , mz_uint file_index )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 263
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_68da552852528ac2:
+            []char: symbol "mz_zip_reader_is_file_encrypted"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_is_file_encrypted ( mz_zip_archive * pZip , mz_uint file_index )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 266
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_cb8be476965a67ec:
+            []char: symbol "mz_zip_reader_is_file_supported"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_is_file_supported ( mz_zip_archive * pZip , mz_uint file_index )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 269
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_84c7483c28731ef1:
+            []char: symbol "mz_zip_reader_locate_file"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT int mz_zip_reader_locate_file ( mz_zip_archive * pZip , const char * pName , const char * pComment , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 278
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_f4f78a04726e62a3:
+            []char: symbol "mz_zip_reader_locate_file_v2"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_reader_locate_file_v2 ( mz_zip_archive * pZip , const char * pName , const char * pComment , mz_uint flags , mz_uint32 * file_index )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 279
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_77f6932b6bb735b5:
+            []char: symbol "mz_zip_set_last_error"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_zip_error mz_zip_set_last_error ( mz_zip_archive * pZip , mz_zip_error err_num )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_zip_error"
+            size_t: line 256
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_f8fbc6c1d3c1e544:
+            []char: symbol "mz_zip_validate_archive"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_validate_archive ( mz_zip_archive * pZip , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 344
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_40fd7c8600304036:
+            []char: symbol "mz_zip_validate_file"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_validate_file ( mz_zip_archive * pZip , mz_uint file_index , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 341
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_2b04a0b726419578:
+            []char: symbol "mz_zip_validate_file_archive"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_validate_file_archive ( const char * pFilename , mz_uint flags , mz_zip_error * pErr )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 349
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_6149d9992cf253b7:
+            []char: symbol "mz_zip_validate_mem_archive"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_validate_mem_archive ( const void * pMem , size_t size , mz_uint flags , mz_zip_error * pErr )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 347
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_4b395dcb01a81447:
+            []char: symbol "mz_zip_writer_add_cfile"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_add_cfile ( mz_zip_archive * pZip , const char * pArchive_name , MZ_FILE * pSrc_file , mz_uint64 max_size , const MZ_TIME_T * pFile_time , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , const char * user_extra_data_local , mz_uint user_extra_data_local_len , const char * user_extra_data_central , mz_uint user_extra_data_central_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 409
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+                []char: item1 "lmx_systems_miniz_readonly_MZ_TIME_T_4b2e8fabd8"
+                []char: item2 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+                []char: item2 "ifndef MINIZ_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_9c7988bc4af24edd:
+            []char: symbol "mz_zip_writer_add_file"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_add_file ( mz_zip_archive * pZip , const char * pArchive_name , const char * pSrc_filename , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 406
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+                []char: item1 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+                []char: item2 "ifndef MINIZ_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_f8f87816cfd0bfa6:
+            []char: symbol "mz_zip_writer_add_from_zip_reader"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_add_from_zip_reader ( mz_zip_archive * pZip , mz_zip_archive * pSource_zip , mz_uint src_file_index )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 416
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_ad54bcfb5a8e1925:
+            []char: symbol "mz_zip_writer_add_mem"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_add_mem ( mz_zip_archive * pZip , const char * pArchive_name , const void * pBuf , size_t buf_size , mz_uint level_and_flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 386
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+                []char: item1 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_ef1b429c0f61b7f1:
+            []char: symbol "mz_zip_writer_add_mem_ex"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_add_mem_ex ( mz_zip_archive * pZip , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , mz_uint64 uncomp_size , mz_uint32 uncomp_crc32 )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 390
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+                []char: item1 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_c56c3269c554a3e3:
+            []char: symbol "mz_zip_writer_add_mem_ex_v2"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_add_mem_ex_v2 ( mz_zip_archive * pZip , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , mz_uint64 uncomp_size , mz_uint32 uncomp_crc32 , MZ_TIME_T * last_modified , const char * user_extra_data_local , mz_uint user_extra_data_local_len , const char * user_extra_data_central , mz_uint user_extra_data_central_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 393
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+                []char: item1 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_dc9aa06dd54011f6:
+            []char: symbol "mz_zip_writer_add_read_buf_callback"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_add_read_buf_callback ( mz_zip_archive * pZip , const char * pArchive_name , mz_file_read_func read_callback , void * callback_opaque , mz_uint64 max_size , const MZ_TIME_T * pFile_time , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , const char * user_extra_data_local , mz_uint user_extra_data_local_len , const char * user_extra_data_central , mz_uint user_extra_data_central_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 399
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+                []char: item1 "lmx_systems_miniz_readonly_MZ_TIME_T_4b2e8fabd8"
+                []char: item2 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_20b479f72a9b9e72:
+            []char: symbol "mz_zip_writer_end"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_end ( mz_zip_archive * pZip )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 429
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_70e24b1555acbb44:
+            []char: symbol "mz_zip_writer_finalize_archive"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_finalize_archive ( mz_zip_archive * pZip )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 421
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_9aa063607a9573ca:
+            []char: symbol "mz_zip_writer_finalize_heap_archive"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_finalize_heap_archive ( mz_zip_archive * pZip , void * * ppBuf , size_t * pSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 425
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_5d3c30f1d34ec896:
+            []char: symbol "mz_zip_writer_init"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_init ( mz_zip_archive * pZip , mz_uint64 existing_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 362
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_d3f3879afaa98d9e:
+            []char: symbol "mz_zip_writer_init_cfile"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_init_cfile ( mz_zip_archive * pZip , MZ_FILE * pFile , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 371
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+                []char: item2 "ifndef MINIZ_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_67c431d4531c4df0:
+            []char: symbol "mz_zip_writer_init_file"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_init_file ( mz_zip_archive * pZip , const char * pFilename , mz_uint64 size_to_reserve_at_beginning )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 369
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+                []char: item2 "ifndef MINIZ_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_99d878f08204a54f:
+            []char: symbol "mz_zip_writer_init_file_v2"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_init_file_v2 ( mz_zip_archive * pZip , const char * pFilename , mz_uint64 size_to_reserve_at_beginning , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 370
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+                []char: item2 "ifndef MINIZ_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_d5809562365996a8:
+            []char: symbol "mz_zip_writer_init_from_reader"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_init_from_reader ( mz_zip_archive * pZip , const char * pFilename )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 380
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_f3820213b9243617:
+            []char: symbol "mz_zip_writer_init_from_reader_v2"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_init_from_reader_v2 ( mz_zip_archive * pZip , const char * pFilename , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 381
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_605fbf01d2"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_ea7a21b05a1a8db5:
+            []char: symbol "mz_zip_writer_init_heap"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_init_heap ( mz_zip_archive * pZip , size_t size_to_reserve_at_beginning , size_t initial_allocation_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 365
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_d44c78959e5cd605:
+            []char: symbol "mz_zip_writer_init_heap_v2"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_init_heap_v2 ( mz_zip_archive * pZip , size_t size_to_reserve_at_beginning , size_t initial_allocation_size , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 366
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_db91236935cc660b:
+            []char: symbol "mz_zip_writer_init_v2"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT mz_bool mz_zip_writer_init_v2 ( mz_zip_archive * pZip , mz_uint64 existing_size , mz_uint flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 363
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+                []char: item1 "ifndef MINIZ_NO_ARCHIVE_WRITING_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_0719b95f14a76238:
+            []char: symbol "mz_zip_zero_struct"
+            []char: header "miniz_zip.h"
+            []char: signature "MINIZ_EXPORT void mz_zip_zero_struct ( mz_zip_archive * pZip )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 239
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_ARCHIVE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_0b5571d1266fa001:
+            []char: symbol "tdefl_compress"
+            []char: header "miniz_tdef.h"
+            []char: signature "MINIZ_EXPORT tdefl_status tdefl_compress ( tdefl_compressor * d , const void * pIn_buf , size_t * pIn_buf_size , void * pOut_buf , size_t * pOut_buf_size , tdefl_flush flush )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "tdefl_status"
+            size_t: line 172
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_d0fc3ca227724ffa:
+            []char: symbol "tdefl_compress_buffer"
+            []char: header "miniz_tdef.h"
+            []char: signature "MINIZ_EXPORT tdefl_status tdefl_compress_buffer ( tdefl_compressor * d , const void * pIn_buf , size_t in_buf_size , tdefl_flush flush )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "tdefl_status"
+            size_t: line 176
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_62a1477e58e0e8d6:
+            []char: symbol "tdefl_compress_mem_to_heap"
+            []char: header "miniz_tdef.h"
+            []char: signature "MINIZ_EXPORT void * tdefl_compress_mem_to_heap ( const void * pSrc_buf , size_t src_buf_len , size_t * pOut_len , int flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 56
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_ac070b74ea31a6c0:
+            []char: symbol "tdefl_compress_mem_to_mem"
+            []char: header "miniz_tdef.h"
+            []char: signature "MINIZ_EXPORT size_t tdefl_compress_mem_to_mem ( void * pOut_buf , size_t out_buf_len , const void * pSrc_buf , size_t src_buf_len , int flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 60
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_f3be2dd189ecc18e:
+            []char: symbol "tdefl_compress_mem_to_output"
+            []char: header "miniz_tdef.h"
+            []char: signature "MINIZ_EXPORT mz_bool tdefl_compress_mem_to_output ( const void * pBuf , size_t buf_len , tdefl_put_buf_func_ptr pPut_buf_func , void * pPut_buf_user , int flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_bool"
+            size_t: line 79
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_3322e95e25579dd6:
+            []char: symbol "tdefl_compressor_alloc"
+            []char: header "miniz_tdef.h"
+            []char: signature "MINIZ_EXPORT tdefl_compressor * tdefl_compressor_alloc ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "tdefl_compressor *"
+            size_t: line 191
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_DEFLATE_APIS"
+                []char: item1 "ifndef MINIZ_NO_MALLOC"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_ee4ddda6c61f487b:
+            []char: symbol "tdefl_compressor_free"
+            []char: header "miniz_tdef.h"
+            []char: signature "MINIZ_EXPORT void tdefl_compressor_free ( tdefl_compressor * pComp )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 192
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_DEFLATE_APIS"
+                []char: item1 "ifndef MINIZ_NO_MALLOC"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_fe101b284fd175d5:
+            []char: symbol "tdefl_create_comp_flags_from_zip_params"
+            []char: header "miniz_tdef.h"
+            []char: signature "MINIZ_EXPORT mz_uint tdefl_create_comp_flags_from_zip_params ( int level , int window_bits , int strategy )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_uint"
+            size_t: line 185
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_f35053ed03415d0f:
+            []char: symbol "tdefl_get_adler32"
+            []char: header "miniz_tdef.h"
+            []char: signature "MINIZ_EXPORT mz_uint32 tdefl_get_adler32 ( tdefl_compressor * d )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mz_uint32"
+            size_t: line 179
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_cb94c40d311a2973:
+            []char: symbol "tdefl_get_prev_return_status"
+            []char: header "miniz_tdef.h"
+            []char: signature "MINIZ_EXPORT tdefl_status tdefl_get_prev_return_status ( tdefl_compressor * d )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "tdefl_status"
+            size_t: line 178
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_50d50212ecf3a801:
+            []char: symbol "tdefl_init"
+            []char: header "miniz_tdef.h"
+            []char: signature "MINIZ_EXPORT tdefl_status tdefl_init ( tdefl_compressor * d , tdefl_put_buf_func_ptr pPut_buf_func , void * pPut_buf_user , int flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "tdefl_status"
+            size_t: line 169
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_8874763e3c9bfeae:
+            []char: symbol "tdefl_write_image_to_png_file_in_memory"
+            []char: header "miniz_tdef.h"
+            []char: signature "MINIZ_EXPORT void * tdefl_write_image_to_png_file_in_memory ( const void * pImage , int w , int h , int num_chans , size_t * pLen_out )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 73
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_cb266e447308f882:
+            []char: symbol "tdefl_write_image_to_png_file_in_memory_ex"
+            []char: header "miniz_tdef.h"
+            []char: signature "MINIZ_EXPORT void * tdefl_write_image_to_png_file_in_memory_ex ( const void * pImage , int w , int h , int num_chans , size_t * pLen_out , mz_uint level , mz_bool flip )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 72
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_DEFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_226335b40e2a1184:
+            []char: symbol "tinfl_decompress"
+            []char: header "miniz_tinfl.h"
+            []char: signature "MINIZ_EXPORT tinfl_status tinfl_decompress ( tinfl_decompressor * r , const mz_uint8 * pIn_buf_next , size_t * pIn_buf_size , mz_uint8 * pOut_buf_start , mz_uint8 * pOut_buf_next , size_t * pOut_buf_size , const mz_uint32 decomp_flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tinfl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "tinfl_status"
+            size_t: line 104
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_mz_uint8_b22770d641"
+                []char: item1 "lmx_systems_miniz_readonly_mz_uint32_d6dbb22a77"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_INFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_b0f0f190f13e9c21:
+            []char: symbol "tinfl_decompress_mem_to_callback"
+            []char: header "miniz_tinfl.h"
+            []char: signature "MINIZ_EXPORT int tinfl_decompress_mem_to_callback ( const void * pIn_buf , size_t * pIn_buf_size , tinfl_put_buf_func_ptr pPut_buf_func , void * pPut_buf_user , int flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tinfl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 42
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_INFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_09ce39c7fe43d743:
+            []char: symbol "tinfl_decompress_mem_to_heap"
+            []char: header "miniz_tinfl.h"
+            []char: signature "MINIZ_EXPORT void * tinfl_decompress_mem_to_heap ( const void * pSrc_buf , size_t src_buf_len , size_t * pOut_len , int flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tinfl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 32
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_INFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_5dc36e2519671f9d:
+            []char: symbol "tinfl_decompress_mem_to_mem"
+            []char: header "miniz_tinfl.h"
+            []char: signature "MINIZ_EXPORT size_t tinfl_decompress_mem_to_mem ( void * pOut_buf , size_t out_buf_len , const void * pSrc_buf , size_t src_buf_len , int flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tinfl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 37
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_void_3c85acd8ee"
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_INFLATE_APIS"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_1e8a58f36d12c21b:
+            []char: symbol "tinfl_decompressor_alloc"
+            []char: header "miniz_tinfl.h"
+            []char: signature "MINIZ_EXPORT tinfl_decompressor * tinfl_decompressor_alloc ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tinfl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "tinfl_decompressor *"
+            size_t: line 51
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_INFLATE_APIS"
+                []char: item1 "ifndef MINIZ_NO_MALLOC"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_c8dfb5b4d6412cfc:
+            []char: symbol "tinfl_decompressor_free"
+            []char: header "miniz_tinfl.h"
+            []char: signature "MINIZ_EXPORT void tinfl_decompressor_free ( tinfl_decompressor * pDecomp )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz_tinfl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 52
+            Conditions:
+                []char: item0 "ifndef MINIZ_NO_INFLATE_APIS"
+                []char: item1 "ifndef MINIZ_NO_MALLOC"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_604230d50754f693:
+            []char: symbol "uncompress"
+            []char: header "miniz.h"
+            []char: signature "static int uncompress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 567
+            Aliases:
+                []char: item0 "lmx_systems_miniz_unsigned_char_99dd804225"
+                []char: item1 "lmx_systems_miniz_readonly_unsigned_char_35cfb557ab"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_33dafdf976016d37:
+            []char: symbol "uncompress2"
+            []char: header "miniz.h"
+            []char: signature "static int uncompress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong * pSource_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 572
+            Aliases:
+                []char: item0 "lmx_systems_miniz_unsigned_char_99dd804225"
+                []char: item1 "lmx_systems_miniz_readonly_unsigned_char_35cfb557ab"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"
+        capi_60cab15d4f2f811e:
+            []char: symbol "zError"
+            []char: header "miniz.h"
+            []char: signature "static const char * zError ( int err )"
+            []char: source "third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 591
+            Aliases:
+                []char: item0 "lmx_systems_miniz_readonly_char_f412718404"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::miniz"

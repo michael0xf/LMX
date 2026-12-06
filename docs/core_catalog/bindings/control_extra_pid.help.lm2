@@ -1,0 +1,97 @@
+C99Help_control_extra_pid:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "control_extra:pid"
+    []char: revision "2026-12-06"
+    []char: adapterFile "control.lm2"
+    []char: nativeFile "native/control_extra_pid.lmx"
+    []char: methodGuide "help/control_extra_pid.md#method-capi_939f3e869425716a"
+    Brief:
+        []char: title "PID controller"
+        []char: summary "Discrete PID control with derivative filtering, integration limits and output clamps. Each caller-owned controller retains prior error, measurement and integrator state."
+        []char: operation "Update a proportional-only controller with gain 2, setpoint 3 and measurement 1."
+        []char: nativeSymbol "PIDController_Update"
+        []char: cDeclaration "float PIDController_Update ( PIDController * pid , float setpoint , float measurement )"
+        []char: nativeResult "float"
+        []char: resultModel "float"
+        []char: adapterResult "float"
+        []char: version "snapshot b871f94ebbeb"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "PID — регулятор"
+            []char: summary "Дискретное PID-регулирование с фильтрацией производной и ограничениями интегратора и выхода. Контроллер вызывающего сохраняет предыдущую ошибку, измерение и состояние интегратора."
+            []char: operation "Шаг пропорционального регулятора с коэффициентом 2, уставкой 3 и измерением 1."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Reset controller state before repeating the test; T and tau keep the derivative denominator nonzero."
+    ---
+    Fixture:
+        []char: entry "capi_939f3e869425716a"
+        []char: adapter "control\\PIDController_Update"
+        []char: call "control\\PIDController_Update"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "pid"
+            []char: meaning "A PIDController with Kp = 2, Ki = 0, Kd = 0, tau = 1, T = 1, output/integral limits [-10, 10], initialized by PIDController_Init before each test."
+        argument01:
+            []char: name "setpoint"
+            []char: meaning "Desired setpoint."
+            []char: valueNotation "3.0"
+        argument02:
+            []char: name "measurement"
+            []char: meaning "Measured value."
+            []char: valueNotation "1.0"
+    ---
+    Examples:
+        usage:
+            @c.PIDController: pid
+            float: setpoint
+            float: measurement
+            return: float
+            run:
+                return: control\PIDController_Update(pid := pid; setpoint := setpoint; measurement := measurement)
+    ---
+    Tests:
+        []char: file "control_extra_pid.help.lm2"
+        []char: entry "C99Help_control_extra_pid\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_control_extra_pid\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Update a proportional-only controller with gain 2, setpoint 3 and measurement 1."
+        behavior:
+            @c.PIDController: pid
+            float: setpoint
+            float: measurement
+            return: int
+            check:
+                @c.PIDController: input00_00 pid
+                float: input00_01 setpoint
+                float: input00_02 measurement
+                float: actual00 C99Help_control_extra_pid\Examples\usage\run(pid := input00_00; setpoint := input00_01; measurement := input00_02)
+                if: actual00 < (4.0) - (0.000001)
+                    return: 0
+                if: (actual00 <= (4.0) + (0.000001)) = 0
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/pid/PID.c"
+            int: line 16
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Computes error, proportional term, integral and filtered derivative, clamps the sum and returns output; the specified fixture yields 4."
+            []char: sha256 "19a7b4c1f721489fc3cc8718c2487633ac75e9c3dbaec30400cec43e568b3f85"
+        upstream000:
+            []char: url "https://github.com/pms67/PID"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/pms67/PID/commit/b871f94ebbeba8879304af916bfd63b07630f270"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://codeload.github.com/pms67/PID/tar.gz/b871f94ebbeba8879304af916bfd63b07630f270"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

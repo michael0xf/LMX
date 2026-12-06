@@ -1,0 +1,76 @@
+C99Help_channel_codes_libcorrect:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "channel_codes:libcorrect"
+    []char: revision "2026-12-06"
+    []char: adapterFile "code.lm2"
+    []char: nativeFile "native/channel_codes_libcorrect.lmx"
+    []char: methodGuide "help/channel_codes_libcorrect.md#method-capi_3a3fdd65c233230c"
+    Brief:
+        []char: title "libcorrect channel coding"
+        []char: summary "Convolutional and Reed-Solomon error-correcting codes plus compatibility helpers. Encoder/decoder handles retain code parameters and require matching destruction."
+        []char: operation "Compute odd parity of the unsigned bit pattern 7."
+        []char: nativeSymbol "parity"
+        []char: cDeclaration "static inline int parity ( unsigned int x )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "pinned snapshot 2026-02-04; upstream has no release/tag"
+        []char: license "BSD-3-Clause"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "libcorrect — помехоустойчивое кодирование"
+            []char: summary "Свёрточные коды, коды Рида — Соломона и вспомогательные операции совместимости. Кодер и декодер сохраняют параметры кода и освобождаются соответствующей операцией."
+            []char: operation "Проверка нечётности числа единичных битов беззнакового значения 7."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        []char: entry "capi_3a3fdd65c233230c"
+        []char: adapter "code\\channel\\parity"
+        []char: call "code\\channel\\parity"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            unsigned: x 7
+            return: int
+            run:
+                return: code\channel\parity(x := x)
+    ---
+    Tests:
+        []char: file "channel_codes_libcorrect.help.lm2"
+        []char: entry "C99Help_channel_codes_libcorrect\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_channel_codes_libcorrect\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Compute odd parity of the unsigned bit pattern 7."
+        behavior:
+            return: int
+            check:
+                unsigned: input00_00 7
+                int: actual00 C99Help_channel_codes_libcorrect\Examples\usage\run(x := input00_00)
+                if: actual00 != (1)
+                    return: 0
+                unsigned: input01_00 3
+                int: actual01 C99Help_channel_codes_libcorrect\Examples\usage\run(x := input01_00)
+                if: actual01 != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            int: line 65
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Parallel bit folding and the 0x6996 lookup return the bit population parity."
+            []char: sha256 "8d403dbd0f5316e7bdc9c4d5409a0ae91bfc77909f483e51b247dccb644ccebb"
+        upstream000:
+            []char: url "https://github.com/quiet/libcorrect"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://codeload.github.com/quiet/libcorrect/tar.gz/ee82e6673a806dfdf0a969b975ab36596ecc5401"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

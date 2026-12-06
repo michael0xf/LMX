@@ -1,0 +1,186 @@
+C99Native_bundles_extra_cute_spritebatch:
+    []char: component "bundles_extra:cute_spritebatch"
+    Types:
+    Entries:
+        capi_4ed153e8708e1d06:
+            []char: symbol "spritebatch_clear"
+            []char: header "cute_spritebatch.h"
+            []char: signature "void spritebatch_clear ( spritebatch_t * sb )"
+            []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 268
+            Conditions:
+                []char: item0 "ifndef SPRITEBATCH_H"
+            Targets:
+                []char: item0 "LMX::cute_spritebatch"
+        capi_fecf3aa8bb805184:
+            []char: symbol "spritebatch_defrag"
+            []char: header "cute_spritebatch.h"
+            []char: signature "int spritebatch_defrag ( spritebatch_t * sb )"
+            []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 277
+            Conditions:
+                []char: item0 "ifndef SPRITEBATCH_H"
+            Targets:
+                []char: item0 "LMX::cute_spritebatch"
+        capi_2192b2a42c554c8c:
+            []char: symbol "spritebatch_fetch"
+            []char: header "cute_spritebatch.h"
+            []char: signature "spritebatch_sprite_t spritebatch_fetch ( spritebatch_t * sb , SPRITEBATCH_U64 image_id , int w , int h )"
+            []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "spritebatch_sprite_t"
+            size_t: line 254
+            Conditions:
+                []char: item0 "ifndef SPRITEBATCH_H"
+            Targets:
+                []char: item0 "LMX::cute_spritebatch"
+        capi_edf027e54d5ea7ce:
+            []char: symbol "spritebatch_flush"
+            []char: header "cute_spritebatch.h"
+            []char: signature "int spritebatch_flush ( spritebatch_t * sb )"
+            []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 264
+            Conditions:
+                []char: item0 "ifndef SPRITEBATCH_H"
+            Targets:
+                []char: item0 "LMX::cute_spritebatch"
+        capi_a71dca423fcf2f97:
+            []char: symbol "spritebatch_init"
+            []char: header "cute_spritebatch.h"
+            []char: signature "int spritebatch_init ( spritebatch_t * sb , spritebatch_config_t * config , void * udata )"
+            []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 279
+            Conditions:
+                []char: item0 "ifndef SPRITEBATCH_H"
+            Targets:
+                []char: item0 "LMX::cute_spritebatch"
+        capi_65f09563ddaca1b9:
+            []char: symbol "spritebatch_invalidate"
+            []char: header "cute_spritebatch.h"
+            []char: signature "void spritebatch_invalidate ( spritebatch_t * sb , SPRITEBATCH_U64 image_id )"
+            []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 249
+            Conditions:
+                []char: item0 "ifndef SPRITEBATCH_H"
+            Targets:
+                []char: item0 "LMX::cute_spritebatch"
+        capi_30fa220f414eded9:
+            []char: symbol "spritebatch_prefetch"
+            []char: header "cute_spritebatch.h"
+            []char: signature "void spritebatch_prefetch ( spritebatch_t * sb , SPRITEBATCH_U64 image_id , int w , int h )"
+            []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 240
+            Conditions:
+                []char: item0 "ifndef SPRITEBATCH_H"
+            Targets:
+                []char: item0 "LMX::cute_spritebatch"
+        capi_91dda54fc45d72ef:
+            []char: symbol "spritebatch_push"
+            []char: header "cute_spritebatch.h"
+            []char: signature "void spritebatch_push ( spritebatch_t * sb , spritebatch_sprite_t sprite )"
+            []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 233
+            Conditions:
+                []char: item0 "ifndef SPRITEBATCH_H"
+            Targets:
+                []char: item0 "LMX::cute_spritebatch"
+        capi_d9a2f8c667816cf8:
+            []char: symbol "spritebatch_register_premade_atlas"
+            []char: header "cute_spritebatch.h"
+            []char: signature "void spritebatch_register_premade_atlas ( spritebatch_t * sb , SPRITEBATCH_U64 texture_id , int w , int h , int sprite_count , spritebatch_premade_sprite_t * sprites )"
+            []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 301
+            Conditions:
+                []char: item0 "ifndef SPRITEBATCH_H"
+            Targets:
+                []char: item0 "LMX::cute_spritebatch"
+        capi_a4cd6d1af5ae1d8f:
+            []char: symbol "spritebatch_reset_function_ptrs"
+            []char: header "cute_spritebatch.h"
+            []char: signature "void spritebatch_reset_function_ptrs ( spritebatch_t * sb , submit_batch_fn * batch_callback , get_pixels_fn * get_pixels_callback , generate_texture_handle_fn * generate_texture_callback , destroy_texture_handle_fn * delete_texture_callback , sprites_sorter_fn * sprites_sorter_callback )"
+            []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 347
+            Conditions:
+                []char: item0 "ifndef SPRITEBATCH_H"
+            Targets:
+                []char: item0 "LMX::cute_spritebatch"
+        capi_ae053d8d071335f5:
+            []char: symbol "spritebatch_set_default_config"
+            []char: header "cute_spritebatch.h"
+            []char: signature "void spritebatch_set_default_config ( spritebatch_config_t * config )"
+            []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 351
+            Conditions:
+                []char: item0 "ifndef SPRITEBATCH_H"
+            Targets:
+                []char: item0 "LMX::cute_spritebatch"
+        capi_5465e17ef7c86d30:
+            []char: symbol "spritebatch_term"
+            []char: header "cute_spritebatch.h"
+            []char: signature "void spritebatch_term ( spritebatch_t * sb )"
+            []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 280
+            Conditions:
+                []char: item0 "ifndef SPRITEBATCH_H"
+            Targets:
+                []char: item0 "LMX::cute_spritebatch"
+        capi_14dc1957bc8d46f2:
+            []char: symbol "spritebatch_tick"
+            []char: header "cute_spritebatch.h"
+            []char: signature "void spritebatch_tick ( spritebatch_t * sb )"
+            []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 257
+            Conditions:
+                []char: item0 "ifndef SPRITEBATCH_H"
+            Targets:
+                []char: item0 "LMX::cute_spritebatch"

@@ -1,0 +1,146 @@
+C99Help_text_hash_extra_libdivsufsort:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "text_hash_extra:libdivsufsort"
+    []char: revision "2026-12-06"
+    []char: adapterFile "text.lm2"
+    []char: nativeFile "native/text_hash_extra_libdivsufsort.lmx"
+    []char: methodGuide "help/text_hash_extra_libdivsufsort.md#method-capi_c8c7c525f1a33517"
+    Brief:
+        []char: title "libdivsufsort: substring occurrences"
+        []char: summary "Suffix-array construction and search expose exact index arrays for byte strings."
+        []char: operation "Search for ana in banana using its suffix array and find two occurrences."
+        []char: nativeSymbol "sa_search"
+        []char: cDeclaration "DIVSUFSORT_API saidx_t sa_search ( const sauchar_t * T , saidx_t Tsize , const sauchar_t * P , saidx_t Psize , const saidx_t * SA , saidx_t SAsize , saidx_t * left )"
+        []char: nativeResult "saidx_t"
+        []char: resultModel "c.saidx_t"
+        []char: adapterResult "c.saidx_t"
+        []char: version "2.0.2-1; pinned upstream commit"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "libdivsufsort — вхождения подстроки"
+            []char: summary "Построение суффиксных массивов и поиск по точным массивам индексов для строк байтов."
+            []char: operation "Поиск ana в banana через суффиксный массив: два вхождения."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Use the 32-bit index API and the same byte ordering used to construct this suffix array; lengths exclude terminators."
+        []char: condition01 "Text, pattern and suffix array are borrowed; the left output remains caller-owned."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_c8c7c525f1a33517"
+        []char: adapter "text\\search\\sa_search"
+        []char: call "text\\search\\sa_search"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "T"
+            []char: meaning "A readable six-byte text buffer containing banana."
+        argument01:
+            []char: name "Tsize"
+            []char: meaning "Text byte count."
+            []char: valueNotation "6"
+        argument02:
+            []char: name "P"
+            []char: meaning "A readable three-byte pattern containing ana."
+        argument03:
+            []char: name "Psize"
+            []char: meaning "Pattern byte count."
+            []char: valueNotation "3"
+        argument04:
+            []char: name "SA"
+            []char: meaning "A readable native saidx_t array [5,3,1,0,4,2], the suffix array of banana."
+        argument05:
+            []char: name "SAsize"
+            []char: meaning "Suffix-array entry count."
+            []char: valueNotation "6"
+        argument06:
+            []char: name "left"
+            []char: meaning "A writable native saidx_t output slot for the left search boundary."
+    ---
+    Contracts:
+        ObserveLeft :: (c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: input0; c.saidx_t: input1; c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: input2; c.saidx_t: input3; c.lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d: input4; c.saidx_t: input5; @c.saidx_t: input6; c.saidx_t: nativeResult; return: i32)
+    ---
+    Examples:
+        usage:
+            c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: T
+            c.saidx_t: Tsize
+            c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: P
+            c.saidx_t: Psize
+            c.lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d: SA
+            c.saidx_t: SAsize
+            @c.saidx_t: left
+            return: c.saidx_t
+            run:
+                return: text\search\sa_search(T := T; Tsize := Tsize; P := P; Psize := Psize; SA := SA; SAsize := SAsize; left := left)
+    ---
+    Tests:
+        []char: file "text_hash_extra_libdivsufsort.help.lm2"
+        []char: entry "C99Help_text_hash_extra_libdivsufsort\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_text_hash_extra_libdivsufsort\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Search for ana in banana using its suffix array and find two occurrences."
+        observationLeft:
+            []char: argument "observeLeft"
+            []char: meaning "The matching interval starts at suffix-array index 1."
+            []char: resultType "i32"
+            []char: expected "1"
+        behavior:
+            c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: T
+            c.saidx_t: Tsize
+            c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: P
+            c.saidx_t: Psize
+            c.lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d: SA
+            c.saidx_t: SAsize
+            @c.saidx_t: left
+            @C99Help_text_hash_extra_libdivsufsort\Contracts\ObserveLeft: observeLeft
+            return: int
+            check:
+                throws: copy(@observeLeft\throws)
+                @C99Help_text_hash_extra_libdivsufsort\Contracts\ObserveLeft: savedLeft observeLeft
+                c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: input00_00 T
+                c.saidx_t: input00_01 Tsize
+                c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: input00_02 P
+                c.saidx_t: input00_03 Psize
+                c.lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d: input00_04 SA
+                c.saidx_t: input00_05 SAsize
+                @c.saidx_t: input00_06 left
+                c.saidx_t: actual00 C99Help_text_hash_extra_libdivsufsort\Examples\usage\run(T := input00_00; Tsize := input00_01; P := input00_02; Psize := input00_03; SA := input00_04; SAsize := input00_05; left := input00_06)
+                if: actual00 != (2)
+                    return: 0
+                i32: observed0Left savedLeft(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; input5 := input00_05; input6 := input00_06; nativeResult := actual00)
+                if: observed0Left != (1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h"
+            int: line 156
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for sa_search."
+            []char: sha256 "512054e90bc0029c93ae0e4c79f063dedc0a1084ac3effb59115c9cb50d865e9"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/extensions/text_hash_extra/tests/divsufsort.c"
+            int: line 12
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The retained test fixes the suffix ordering for banana."
+            []char: sha256 "246c623b882542ccc8f35d3afc7cf5e154b4088fc3f22b464be0adfdb4cb586a"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/extensions/text_hash_extra/tests/divsufsort.c"
+            int: line 20
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The same search fixture expects two matches and left=1."
+            []char: sha256 "246c623b882542ccc8f35d3afc7cf5e154b4088fc3f22b464be0adfdb4cb586a"
+        upstream000:
+            []char: url "https://github.com/y-256/libdivsufsort"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://codeload.github.com/y-256/libdivsufsort/tar.gz/5f60d6f026c30fb4ac296f696b3c8b0eb71bd428"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

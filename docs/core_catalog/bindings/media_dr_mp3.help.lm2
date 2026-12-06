@@ -1,0 +1,118 @@
+C99Help_media_dr_mp3:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "media:dr_mp3"
+    []char: revision "2026-12-06"
+    []char: adapterFile "audio.lm2"
+    []char: nativeFile "native/media_dr_mp3.lmx"
+    []char: methodGuide "help/media_dr_mp3.md#method-capi_decf731eafcbadf0"
+    Brief:
+        []char: title "MPEG audio frame detection"
+        []char: summary "Decode MPEG audio frames using explicit decoder state and caller-owned PCM storage."
+        []char: operation "A sixteen-byte zero buffer contains no MPEG audio frame and yields zero decoded PCM frames."
+        []char: nativeSymbol "drmp3dec_decode_frame"
+        []char: cDeclaration "DRMP3_API int drmp3dec_decode_frame ( drmp3dec * dec , const drmp3_uint8 * mp3 , int mp3_bytes , void * pcm , drmp3dec_frame_info * info )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "0.7.5"
+        []char: license "Unlicense OR MIT-0"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Обнаружение MPEG-аудиокадров"
+            []char: summary "Декодирование MPEG-аудиокадров с явным состоянием декодера и PCM-буфером вызывающего."
+            []char: operation "Буфер из 16 нулевых байтов не содержит MPEG-аудиокадра и даёт ноль PCM-кадров."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_decf731eafcbadf0"
+        []char: adapter "audio\\drmp3dec_decode_frame"
+        []char: call "audio\\drmp3dec_decode_frame"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "dec"
+            []char: meaning "Writable drmp3dec initialized with drmp3dec_init before the call."
+        argument01:
+            []char: name "mp3"
+            []char: meaning "Exactly 16 readable zero bytes."
+        argument02:
+            []char: name "mp3_bytes"
+            []char: meaning "Actual input length."
+            []char: valueNotation "16"
+        argument03:
+            []char: name "pcm"
+            []char: meaning "Writable PCM buffer large enough for DRMP3_MAX_SAMPLES_PER_FRAME in the configured sample representation."
+        argument04:
+            []char: name "info"
+            []char: meaning "Writable drmp3dec_frame_info initialized to a sentinel state."
+    ---
+    Contracts:
+        ObserveDetectedLayer :: (@c.drmp3dec: input0; c.lmx_media_dr_mp3_readonly_drmp3_uint8_7c9eade593: input1; int: input2; @: input3; @c.drmp3dec_frame_info: input4; int: nativeResult; return: int)
+    ---
+    Examples:
+        usage:
+            @c.drmp3dec: dec
+            c.lmx_media_dr_mp3_readonly_drmp3_uint8_7c9eade593: mp3
+            int: mp3_bytes
+            @: pcm
+            @c.drmp3dec_frame_info: info
+            return: int
+            run:
+                return: audio\drmp3dec_decode_frame(dec := dec; mp3 := mp3; mp3_bytes := mp3_bytes; pcm := pcm; info := info)
+    ---
+    Tests:
+        []char: file "media_dr_mp3.help.lm2"
+        []char: entry "C99Help_media_dr_mp3\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_media_dr_mp3\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "A sixteen-byte zero buffer contains no MPEG audio frame and yields zero decoded PCM frames."
+        observationDetectedLayer:
+            []char: argument "observeDetectedLayer"
+            []char: meaning "Observe the layer field written to info; zero means no frame layer was recognized."
+            []char: resultType "int"
+            []char: expected "0"
+        behavior:
+            @c.drmp3dec: dec
+            c.lmx_media_dr_mp3_readonly_drmp3_uint8_7c9eade593: mp3
+            int: mp3_bytes
+            @: pcm
+            @c.drmp3dec_frame_info: info
+            @C99Help_media_dr_mp3\Contracts\ObserveDetectedLayer: observeDetectedLayer
+            return: int
+            check:
+                throws: copy(@observeDetectedLayer\throws)
+                @C99Help_media_dr_mp3\Contracts\ObserveDetectedLayer: savedDetectedLayer observeDetectedLayer
+                @c.drmp3dec: input00_00 dec
+                c.lmx_media_dr_mp3_readonly_drmp3_uint8_7c9eade593: input00_01 mp3
+                int: input00_02 mp3_bytes
+                @: input00_03 pcm
+                @c.drmp3dec_frame_info: input00_04 info
+                int: actual00 C99Help_media_dr_mp3\Examples\usage\run(dec := input00_00; mp3 := input00_01; mp3_bytes := input00_02; pcm := input00_03; info := input00_04)
+                if: actual00 != (0)
+                    return: 0
+                int: observed0DetectedLayer savedDetectedLayer(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; nativeResult := actual00)
+                if: observed0DetectedLayer != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            int: line 2342
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The decoder searches for a frame and returns 0 when no full frame is found; info->layer is initialized to zero."
+            []char: sha256 "bd539c0cafee96a73b6075607aa3caae375ca1eda7eeb8479b87b33b16212570"
+        upstream000:
+            []char: url "https://codeload.github.com/mackron/dr_libs/tar.gz/e381981afa52800b9a3864df548353ff67252fbc"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/mackron/dr_libs"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

@@ -1,0 +1,3594 @@
+# tensors:utensil — method reference
+
+Pinned source version: `pinned upstream snapshot 2026-07-13`. License: Apache-2.0.
+
+Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+
+<a id="method-capi_e871f22b6286960e"></a>
+## `ew_add`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `out` | `float *` | Parameter of the source C declaration. |
+| `a` | `const float *` | Parameter of the source C declaration. |
+| `b` | `const float *` | Parameter of the source C declaration. |
+| `n` | `int` | Parameter of the source C declaration. |
+
+```c
+static void ew_add ( float * out , const float * a , const float * b , int n )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ew_add(out := input_out; a := input_a; b := input_b; n := input_n)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1155](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1155) · [utensil.h:1155](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1155)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_085c65e734954d94"></a>
+## `ew_binary`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+| `b` | `ut_tensor *` | Parameter of the source C declaration. |
+| `kern` | `const char *` | Parameter of the source C declaration. |
+| `fn` | `void ( * ) ( float * , const float * , const float * , int )` | Parameter of the source C declaration. |
+
+```c
+static ut_tensor * ew_binary ( ut_tensor * a , ut_tensor * b , const char * kern , void ( * fn ) ( float * , const float * , const float * , int ) )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ew_binary(a := input_a; b := input_b; kern := input_kern; fn := input_fn)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1182](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1182) · [utensil.h:1182](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1182)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_4fd522c4c1c363b1"></a>
+## `ew_div`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `out` | `float *` | Parameter of the source C declaration. |
+| `a` | `const float *` | Parameter of the source C declaration. |
+| `b` | `const float *` | Parameter of the source C declaration. |
+| `n` | `int` | Parameter of the source C declaration. |
+
+```c
+static void ew_div ( float * out , const float * a , const float * b , int n )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ew_div(out := input_out; a := input_a; b := input_b; n := input_n)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1164](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1164) · [utensil.h:1164](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1164)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_6dd67b0735212499"></a>
+## `ew_exp`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `out` | `float *` | Parameter of the source C declaration. |
+| `a` | `const float *` | Parameter of the source C declaration. |
+| `n` | `int` | Parameter of the source C declaration. |
+
+```c
+static void ew_exp ( float * out , const float * a , int n )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ew_exp(out := input_out; a := input_a; n := input_n)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1134](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1134) · [utensil.h:1134](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1134)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_865df414a4cd29bf"></a>
+## `ew_hardsigmoid`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `out` | `float *` | Parameter of the source C declaration. |
+| `a` | `const float *` | Parameter of the source C declaration. |
+| `n` | `int` | Parameter of the source C declaration. |
+
+```c
+static void ew_hardsigmoid ( float * out , const float * a , int n )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ew_hardsigmoid(out := input_out; a := input_a; n := input_n)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1149](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1149) · [utensil.h:1149](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1149)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_2d6ff3fb9a1a2678"></a>
+## `ew_hardswish`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `out` | `float *` | Parameter of the source C declaration. |
+| `a` | `const float *` | Parameter of the source C declaration. |
+| `n` | `int` | Parameter of the source C declaration. |
+
+```c
+static void ew_hardswish ( float * out , const float * a , int n )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ew_hardswish(out := input_out; a := input_a; n := input_n)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1152](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1152) · [utensil.h:1152](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1152)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_02ce32afc8026286"></a>
+## `ew_mul`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `out` | `float *` | Parameter of the source C declaration. |
+| `a` | `const float *` | Parameter of the source C declaration. |
+| `b` | `const float *` | Parameter of the source C declaration. |
+| `n` | `int` | Parameter of the source C declaration. |
+
+```c
+static void ew_mul ( float * out , const float * a , const float * b , int n )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ew_mul(out := input_out; a := input_a; b := input_b; n := input_n)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1161](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1161) · [utensil.h:1161](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1161)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_267b0ee571ca14e8"></a>
+## `ew_neg`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `out` | `float *` | Parameter of the source C declaration. |
+| `a` | `const float *` | Parameter of the source C declaration. |
+| `n` | `int` | Parameter of the source C declaration. |
+
+```c
+static void ew_neg ( float * out , const float * a , int n )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ew_neg(out := input_out; a := input_a; n := input_n)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1131](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1131) · [utensil.h:1131](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1131)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_cc68fae88512fecc"></a>
+## `ew_relu`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `out` | `float *` | Parameter of the source C declaration. |
+| `a` | `const float *` | Parameter of the source C declaration. |
+| `n` | `int` | Parameter of the source C declaration. |
+
+```c
+static void ew_relu ( float * out , const float * a , int n )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ew_relu(out := input_out; a := input_a; n := input_n)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1143](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1143) · [utensil.h:1143](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1143)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_0ad7f5b083f9a609"></a>
+## `ew_relu6`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `out` | `float *` | Parameter of the source C declaration. |
+| `a` | `const float *` | Parameter of the source C declaration. |
+| `n` | `int` | Parameter of the source C declaration. |
+
+```c
+static void ew_relu6 ( float * out , const float * a , int n )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ew_relu6(out := input_out; a := input_a; n := input_n)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1146](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1146) · [utensil.h:1146](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1146)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_0c60b894c8c18922"></a>
+## `ew_sigmoid`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `out` | `float *` | Parameter of the source C declaration. |
+| `a` | `const float *` | Parameter of the source C declaration. |
+| `n` | `int` | Parameter of the source C declaration. |
+
+```c
+static void ew_sigmoid ( float * out , const float * a , int n )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ew_sigmoid(out := input_out; a := input_a; n := input_n)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1137](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1137) · [utensil.h:1137](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1137)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_6f1f2850407cd481"></a>
+## `ew_sub`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `out` | `float *` | Parameter of the source C declaration. |
+| `a` | `const float *` | Parameter of the source C declaration. |
+| `b` | `const float *` | Parameter of the source C declaration. |
+| `n` | `int` | Parameter of the source C declaration. |
+
+```c
+static void ew_sub ( float * out , const float * a , const float * b , int n )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ew_sub(out := input_out; a := input_a; b := input_b; n := input_n)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1158](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1158) · [utensil.h:1158](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1158)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_c105a1a0a4fdc4f8"></a>
+## `ew_tanh`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `out` | `float *` | Parameter of the source C declaration. |
+| `a` | `const float *` | Parameter of the source C declaration. |
+| `n` | `int` | Parameter of the source C declaration. |
+
+```c
+static void ew_tanh ( float * out , const float * a , int n )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ew_tanh(out := input_out; a := input_a; n := input_n)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1140](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1140) · [utensil.h:1140](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1140)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_2b46ff4a774d494d"></a>
+## `ew_unary`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+| `kern` | `const char *` | Parameter of the source C declaration. |
+| `fn` | `void ( * ) ( float * , const float * , int )` | Parameter of the source C declaration. |
+
+```c
+static ut_tensor * ew_unary ( ut_tensor * a , const char * kern , void ( * fn ) ( float * , const float * , int ) )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ew_unary(a := input_a; kern := input_kern; fn := input_fn)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1167](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1167) · [utensil.h:1167](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1167)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_0b91f3608b77d01b"></a>
+## `gemm`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `const float *` | Parameter of the source C declaration. |
+| `b` | `const float *` | Parameter of the source C declaration. |
+| `c` | `float *` | Parameter of the source C declaration. |
+| `m` | `int` | Parameter of the source C declaration. |
+| `n` | `int` | Parameter of the source C declaration. |
+| `k` | `int` | Parameter of the source C declaration. |
+| `ta` | `bool` | Parameter of the source C declaration. |
+| `tb` | `bool` | Parameter of the source C declaration. |
+
+```c
+static void gemm ( const float * a , const float * b , float * c , int m , int n , int k , bool ta , bool tb )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\gemm(a := input_a; b := input_b; c := input_c; m := input_m; n := input_n; k := input_k; ta := input_ta; tb := input_tb)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1235](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1235) · [utensil.h:1235](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1235)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_e73600adbdf136ec"></a>
+## `ut_adam_alloc`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `params` | `ut_tensor * *` | Parameter of the source C declaration. |
+| `n` | `int` | Parameter of the source C declaration. |
+| `lr` | `float` | Parameter of the source C declaration. |
+| `beta1` | `float` | Parameter of the source C declaration. |
+| `beta2` | `float` | Parameter of the source C declaration. |
+| `eps` | `float` | Parameter of the source C declaration. |
+| `wd` | `float` | Parameter of the source C declaration. |
+
+```c
+ut_adam ut_adam_alloc ( ut_tensor * * params , int n , float lr , float beta1 , float beta2 , float eps , float wd )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_adam`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_adam_alloc(params := input_params; n := input_n; lr := input_lr; beta1 := input_beta1; beta2 := input_beta2; eps := input_eps; wd := input_wd)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2879](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2879) · [utensil.h:2879](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2879)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_aa9ef598a469c5a3"></a>
+## `ut_adam_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `o` | `ut_adam *` | Parameter of the source C declaration. |
+
+```c
+void ut_adam_free ( ut_adam * o )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_adam_free(o := input_o)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2924](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2924) · [utensil.h:2924](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2924)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_9e39a0f2c0dd62a4"></a>
+## `ut_adam_step`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `o` | `ut_adam *` | Parameter of the source C declaration. |
+| `clip` | `float` | Parameter of the source C declaration. |
+
+```c
+void ut_adam_step ( ut_adam * o , float clip )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_adam_step(o := input_o; clip := input_clip)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2898](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2898) · [utensil.h:2898](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2898)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_52be36968b5e4ae4"></a>
+## `ut_add`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+| `b` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_add ( ut_tensor * a , ut_tensor * b )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_add(a := input_a; b := input_b)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1209](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1209) · [utensil.h:1209](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1209)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_59c8723362d40f5e"></a>
+## `ut_alloc`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ndim` | `int` | Parameter of the source C declaration. |
+| `dim` | `const int *` | Parameter of the source C declaration. |
+| `dev` | `ut_dev` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_alloc ( int ndim , const int * dim , ut_dev dev )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_alloc(ndim := input_ndim; dim := input_dim; dev := input_dev)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:993](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L993) · [utensil.h:993](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L993)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_34f7cef6fb928adb"></a>
+## `ut_avgpool2d`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `x` | `ut_tensor *` | [N,C,H,W] -> [N,C,Ho,Wo], mean over each kh x kw window per channel |
+| `kh` | `int` | Parameter of the source C declaration. |
+| `kw` | `int` | Parameter of the source C declaration. |
+| `stride` | `int` | Parameter of the source C declaration. |
+| `pad` | `int` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_avgpool2d ( ut_tensor * x , int kh , int kw , int stride , int pad )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+(padding counts as zero, matching PyTorch's count_include_pad=True default)
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_avgpool2d(x := input_x; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2689](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2689) · [utensil.h:2691](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2691) · [utensil.h:2691](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2691)
+
+
+<a id="method-capi_4da17210055bc61b"></a>
+## `ut_avgpool2d_backward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
+| `N` | `int` | Parameter of the source C declaration. |
+| `C` | `int` | Parameter of the source C declaration. |
+| `H` | `int` | Parameter of the source C declaration. |
+| `W` | `int` | Parameter of the source C declaration. |
+| `kh` | `int` | Parameter of the source C declaration. |
+| `kw` | `int` | Parameter of the source C declaration. |
+| `stride` | `int` | Parameter of the source C declaration. |
+| `pad` | `int` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_avgpool2d_backward ( ut_tensor * grad_out , int N , int C , int H , int W , int kh , int kw , int stride , int pad )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_avgpool2d_backward(grad_out := input_grad_out; N := input_N; C := input_C; H := input_H; W := input_W; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2713](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2713) · [utensil.h:2713](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2713)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_9455cd4b18870b14"></a>
+## `ut_batchnorm2d_alloc`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `c` | `int` | Parameter of the source C declaration. |
+| `dev` | `ut_dev` | Parameter of the source C declaration. |
+
+```c
+ut_batchnorm2d ut_batchnorm2d_alloc ( int c , ut_dev dev )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_batchnorm2d`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_batchnorm2d_alloc(c := input_c; dev := input_dev)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2373](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2373) · [utensil.h:2373](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2373)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_95f7ded0bddf847a"></a>
+## `ut_batchnorm2d_backward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_batchnorm2d *` | Parameter of the source C declaration. |
+| `cache` | `ut_batchnorm2d_cache *` | Parameter of the source C declaration. |
+| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
+| `dW` | `ut_tensor *` | Parameter of the source C declaration. |
+| `db` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_batchnorm2d_backward ( ut_batchnorm2d * l , ut_batchnorm2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_batchnorm2d_backward(l := input_l; cache := input_cache; grad_out := input_grad_out; dW := input_dW; db := input_db)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2497](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2497) · [utensil.h:2497](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2497)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_9e0f2c10238c9127"></a>
+## `ut_batchnorm2d_cache_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `c` | `ut_batchnorm2d_cache *` | Parameter of the source C declaration. |
+
+```c
+void ut_batchnorm2d_cache_free ( ut_batchnorm2d_cache * c )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_batchnorm2d_cache_free(c := input_c)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2573](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2573) · [utensil.h:2573](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2573)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_1b32303707fde3df"></a>
+## `ut_batchnorm2d_forward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_batchnorm2d *` | Parameter of the source C declaration. |
+| `x` | `ut_tensor *` | [N,C,H,W] — normalises each channel over N,H,W. training=true uses batch |
+| `training` | `bool` | Parameter of the source C declaration. |
+| `cache` | `ut_batchnorm2d_cache *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_batchnorm2d_forward ( ut_batchnorm2d * l , ut_tensor * x , bool training , ut_batchnorm2d_cache * cache )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+stats and updates running_mean/running_var (EMA); training=false normalises with the running stats instead (eval/inference), matching nn.BatchNorm2d.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_batchnorm2d_forward(l := input_l; x := input_x; training := input_training; cache := input_cache)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2389](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2389) · [utensil.h:2392](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2392) · [utensil.h:2392](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2392)
+
+
+<a id="method-capi_92d0513e387a6138"></a>
+## `ut_batchnorm2d_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_batchnorm2d *` | Parameter of the source C declaration. |
+
+```c
+void ut_batchnorm2d_free ( ut_batchnorm2d * l )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_batchnorm2d_free(l := input_l)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2577](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2577) · [utensil.h:2577](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2577)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_8dbff3b9f9b59fd7"></a>
+## `ut_clone`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `t` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_clone ( ut_tensor * t )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_clone(t := input_t)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1027](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1027) · [utensil.h:1027](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1027)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_ee8ebacd9ad53d8f"></a>
+## `ut_col2im`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `col` | `ut_tensor *` | Parameter of the source C declaration. |
+| `N` | `int` | Parameter of the source C declaration. |
+| `C` | `int` | Parameter of the source C declaration. |
+| `H` | `int` | Parameter of the source C declaration. |
+| `W` | `int` | Parameter of the source C declaration. |
+| `kh` | `int` | Parameter of the source C declaration. |
+| `kw` | `int` | Parameter of the source C declaration. |
+| `stride` | `int` | Parameter of the source C declaration. |
+| `pad` | `int` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_col2im ( ut_tensor * col , int N , int C , int H , int W , int kh , int kw , int stride , int pad )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_col2im(col := input_col; N := input_N; C := input_C; H := input_H; W := input_W; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1636](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1636) · [utensil.h:1636](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1636)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_557e3be547b1ed3f"></a>
+## `ut_conv1d_alloc`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `in_c` | `int` | Parameter of the source C declaration. |
+| `out_c` | `int` | Parameter of the source C declaration. |
+| `kw` | `int` | Parameter of the source C declaration. |
+| `stride` | `int` | Parameter of the source C declaration. |
+| `pad` | `int` | Parameter of the source C declaration. |
+| `bias` | `bool` | Parameter of the source C declaration. |
+| `dev` | `ut_dev` | Parameter of the source C declaration. |
+
+```c
+ut_conv1d ut_conv1d_alloc ( int in_c , int out_c , int kw , int stride , int pad , bool bias , ut_dev dev )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_conv1d`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_conv1d_alloc(in_c := input_in_c; out_c := input_out_c; kw := input_kw; stride := input_stride; pad := input_pad; bias := input_bias; dev := input_dev)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1676](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1676) · [utensil.h:1676](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1676)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_8b44ac173c4d995f"></a>
+## `ut_conv1d_backward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_conv1d *` | Parameter of the source C declaration. |
+| `cache` | `ut_conv1d_cache *` | Parameter of the source C declaration. |
+| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
+| `dW` | `ut_tensor *` | Parameter of the source C declaration. |
+| `db` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_conv1d_backward ( ut_conv1d * l , ut_conv1d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_conv1d_backward(l := input_l; cache := input_cache; grad_out := input_grad_out; dW := input_dW; db := input_db)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1723](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1723) · [utensil.h:1723](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1723)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_0d8abb8b15a44573"></a>
+## `ut_conv1d_cache_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `c` | `ut_conv1d_cache *` | Parameter of the source C declaration. |
+
+```c
+void ut_conv1d_cache_free ( ut_conv1d_cache * c )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_conv1d_cache_free(c := input_c)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1768](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1768) · [utensil.h:1768](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1768)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_3eddd40cbd8da0e2"></a>
+## `ut_conv1d_forward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_conv1d *` | Parameter of the source C declaration. |
+| `x` | `ut_tensor *` | [N, C, L] — treat as [N, C, 1, L] for conv2d im2col |
+| `cache` | `ut_conv1d_cache *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_conv1d_forward ( ut_conv1d * l , ut_tensor * x , ut_conv1d_cache * cache )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_conv1d_forward(l := input_l; x := input_x; cache := input_cache)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1684](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1684) · [utensil.h:1685](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1685) · [utensil.h:1685](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1685)
+
+
+<a id="method-capi_47ec9aefa7976e52"></a>
+## `ut_conv1d_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_conv1d *` | Parameter of the source C declaration. |
+
+```c
+void ut_conv1d_free ( ut_conv1d * l )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_conv1d_free(l := input_l)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1772](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1772) · [utensil.h:1772](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1772)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_fe64cd1b5f868859"></a>
+## `ut_conv2d_alloc`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `in_c` | `int` | Parameter of the source C declaration. |
+| `out_c` | `int` | Parameter of the source C declaration. |
+| `kh` | `int` | Parameter of the source C declaration. |
+| `kw` | `int` | Parameter of the source C declaration. |
+| `stride` | `int` | Parameter of the source C declaration. |
+| `pad` | `int` | Parameter of the source C declaration. |
+| `bias` | `bool` | Parameter of the source C declaration. |
+| `dev` | `ut_dev` | Parameter of the source C declaration. |
+
+```c
+ut_conv2d ut_conv2d_alloc ( int in_c , int out_c , int kh , int kw , int stride , int pad , bool bias , ut_dev dev )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_conv2d`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_conv2d_alloc(in_c := input_in_c; out_c := input_out_c; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad; bias := input_bias; dev := input_dev)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2023](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2023) · [utensil.h:2023](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2023)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_502e0fcc8455fd43"></a>
+## `ut_conv2d_backward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_conv2d *` | Parameter of the source C declaration. |
+| `cache` | `ut_conv2d_cache *` | Parameter of the source C declaration. |
+| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
+| `dW` | `ut_tensor *` | Parameter of the source C declaration. |
+| `db` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_conv2d_backward ( ut_conv2d * l , ut_conv2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_conv2d_backward(l := input_l; cache := input_cache; grad_out := input_grad_out; dW := input_dW; db := input_db)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2110](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2110) · [utensil.h:2110](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2110)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_420418002bd240ae"></a>
+## `ut_conv2d_cache_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `c` | `ut_conv2d_cache *` | Parameter of the source C declaration. |
+
+```c
+void ut_conv2d_cache_free ( ut_conv2d_cache * c )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_conv2d_cache_free(c := input_c)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2196](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2196) · [utensil.h:2196](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2196)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_b77568783e1ab562"></a>
+## `ut_conv2d_forward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_conv2d *` | Parameter of the source C declaration. |
+| `x` | `ut_tensor *` | [N, in_c, H, W] |
+| `cache` | `ut_conv2d_cache *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_conv2d_forward ( ut_conv2d * l , ut_tensor * x , ut_conv2d_cache * cache )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_conv2d_forward(l := input_l; x := input_x; cache := input_cache)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2032](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2032) · [utensil.h:2033](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2033) · [utensil.h:2033](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2033)
+
+
+<a id="method-capi_7ec4c9b337a87d2c"></a>
+## `ut_conv2d_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_conv2d *` | Parameter of the source C declaration. |
+
+```c
+void ut_conv2d_free ( ut_conv2d * l )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_conv2d_free(l := input_l)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2201](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2201) · [utensil.h:2201](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2201)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_856e80e7a2f7330e"></a>
+## `ut_cross_entropy`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `logits` | `ut_tensor *` | Parameter of the source C declaration. |
+| `labels` | `const int *` | Parameter of the source C declaration. |
+| `grad_in` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+float ut_cross_entropy ( ut_tensor * logits , const int * labels , ut_tensor * grad_in )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `float`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_cross_entropy(logits := input_logits; labels := input_labels; grad_in := input_grad_in)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2784](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2784) · [utensil.h:2784](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2784)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_45efe6caa18951e8"></a>
+## `ut_div`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+| `b` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_div ( ut_tensor * a , ut_tensor * b )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_div(a := input_a; b := input_b)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1212](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1212) · [utensil.h:1212](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1212)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_118ec78122f0629f"></a>
+## `ut_dwconv2d_alloc`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `c` | `int` | Parameter of the source C declaration. |
+| `kh` | `int` | Parameter of the source C declaration. |
+| `kw` | `int` | Parameter of the source C declaration. |
+| `stride` | `int` | Parameter of the source C declaration. |
+| `pad` | `int` | Parameter of the source C declaration. |
+| `bias` | `bool` | Parameter of the source C declaration. |
+| `dev` | `ut_dev` | Parameter of the source C declaration. |
+
+```c
+ut_dwconv2d ut_dwconv2d_alloc ( int c , int kh , int kw , int stride , int pad , bool bias , ut_dev dev )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_dwconv2d`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_dwconv2d_alloc(c := input_c; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad; bias := input_bias; dev := input_dev)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2213](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2213) · [utensil.h:2213](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2213)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_4d4dbabf530717a9"></a>
+## `ut_dwconv2d_backward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_dwconv2d *` | Parameter of the source C declaration. |
+| `cache` | `ut_dwconv2d_cache *` | Parameter of the source C declaration. |
+| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
+| `dW` | `ut_tensor *` | Parameter of the source C declaration. |
+| `db` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_dwconv2d_backward ( ut_dwconv2d * l , ut_dwconv2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_dwconv2d_backward(l := input_l; cache := input_cache; grad_out := input_grad_out; dW := input_dW; db := input_db)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2283](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2283) · [utensil.h:2283](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2283)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_cfc95059a5a34f0b"></a>
+## `ut_dwconv2d_cache_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `c` | `ut_dwconv2d_cache *` | Parameter of the source C declaration. |
+
+```c
+void ut_dwconv2d_cache_free ( ut_dwconv2d_cache * c )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_dwconv2d_cache_free(c := input_c)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2361](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2361) · [utensil.h:2361](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2361)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_fcf75e38df77fecc"></a>
+## `ut_dwconv2d_forward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_dwconv2d *` | Parameter of the source C declaration. |
+| `x` | `ut_tensor *` | [N,C,H,W] -> [N,C,Ho,Wo], each channel convolved with its own kh x kw |
+| `cache` | `ut_dwconv2d_cache *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_dwconv2d_forward ( ut_dwconv2d * l , ut_tensor * x , ut_dwconv2d_cache * cache )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+filter (no cross-channel mixing) -- the depthwise half of a depthwise- separable conv; follow with a 1x1 ut_conv2d for the pointwise half.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_dwconv2d_forward(l := input_l; x := input_x; cache := input_cache)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2221](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2221) · [utensil.h:2224](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2224) · [utensil.h:2224](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2224)
+
+
+<a id="method-capi_e9fd67eabb07f27e"></a>
+## `ut_dwconv2d_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_dwconv2d *` | Parameter of the source C declaration. |
+
+```c
+void ut_dwconv2d_free ( ut_dwconv2d * l )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_dwconv2d_free(l := input_l)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2365](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2365) · [utensil.h:2365](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2365)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_f00218bf6cf6b71e"></a>
+## `ut_exp`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_exp ( ut_tensor * a )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_exp(a := input_a)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1202](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1202) · [utensil.h:1202](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1202)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_14e57780f153cdb9"></a>
+## `ut_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `t` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+void ut_free ( ut_tensor * t )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_free(t := input_t)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1035](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1035) · [utensil.h:1035](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1035)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_9c43ada477b4cb96"></a>
+## `ut_from_data`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ndim` | `int` | Parameter of the source C declaration. |
+| `dim` | `const int *` | Parameter of the source C declaration. |
+| `data` | `const float *` | Parameter of the source C declaration. |
+| `dev` | `ut_dev` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_from_data ( int ndim , const int * dim , const float * data , ut_dev dev )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_from_data(ndim := input_ndim; dim := input_dim; data := input_data; dev := input_dev)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1020](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1020) · [utensil.h:1020](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1020)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_5c1951294be48454"></a>
+## `ut_global_avgpool2d`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `x` | `ut_tensor *` | [N,C,H,W] -> [N,C], averaging each channel over H,W. No cache: backward |
+
+```c
+ut_tensor * ut_global_avgpool2d ( ut_tensor * x )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+========================================================= Pooling =========================================================
+
+only needs H,W, which the caller already has from x's own shape.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_global_avgpool2d(x := input_x)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2582](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2582) · [utensil.h:2588](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2588) · [utensil.h:2588](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2588)
+
+
+<a id="method-capi_9c242de238dfd36b"></a>
+## `ut_global_avgpool2d_backward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
+| `H` | `int` | Parameter of the source C declaration. |
+| `W` | `int` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_global_avgpool2d_backward ( ut_tensor * grad_out , int H , int W )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_global_avgpool2d_backward(grad_out := input_grad_out; H := input_H; W := input_W)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2615](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2615) · [utensil.h:2615](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2615)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_ba790c753ff5b3f2"></a>
+## `ut_hardsigmoid`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_hardsigmoid ( ut_tensor * a )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_hardsigmoid(a := input_a)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1207](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1207) · [utensil.h:1207](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1207)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_e65bfe2bdcff6716"></a>
+## `ut_hardswish`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_hardswish ( ut_tensor * a )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_hardswish(a := input_a)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1208](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1208) · [utensil.h:1208](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1208)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_671ce4019116b561"></a>
+## `ut_im2col`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `x` | `ut_tensor *` | Parameter of the source C declaration. |
+| `kh` | `int` | Parameter of the source C declaration. |
+| `kw` | `int` | Parameter of the source C declaration. |
+| `stride` | `int` | Parameter of the source C declaration. |
+| `pad` | `int` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_im2col ( ut_tensor * x , int kh , int kw , int stride , int pad )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_im2col(x := input_x; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1598](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1598) · [utensil.h:1598](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1598)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_14388960473b2af6"></a>
+## `ut_index`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `s` | `ut_shape` | Parameter of the source C declaration. |
+| `idx` | `const int *` | Parameter of the source C declaration. |
+
+```c
+int ut_index ( ut_shape s , const int * idx )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `int`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_index(s := input_s; idx := input_idx)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:938](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L938) · [utensil.h:938](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L938)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_8149f5151d020171"></a>
+## `ut_layernorm_alloc`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `d` | `int` | Parameter of the source C declaration. |
+| `dev` | `ut_dev` | Parameter of the source C declaration. |
+
+```c
+ut_layernorm ut_layernorm_alloc ( int d , ut_dev dev )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_layernorm`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_layernorm_alloc(d := input_d; dev := input_dev)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1430](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1430) · [utensil.h:1430](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1430)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_2c490674af9c2e3a"></a>
+## `ut_layernorm_backward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_layernorm *` | Parameter of the source C declaration. |
+| `cache` | `ut_layernorm_cache *` | Parameter of the source C declaration. |
+| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
+| `dW` | `ut_tensor *` | Parameter of the source C declaration. |
+| `db` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_layernorm_backward ( ut_layernorm * l , ut_layernorm_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_layernorm_backward(l := input_l; cache := input_cache; grad_out := input_grad_out; dW := input_dW; db := input_db)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1526](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1526) · [utensil.h:1526](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1526)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_458ae397d6beaa55"></a>
+## `ut_layernorm_cache_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `c` | `ut_layernorm_cache *` | Parameter of the source C declaration. |
+
+```c
+void ut_layernorm_cache_free ( ut_layernorm_cache * c )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_layernorm_cache_free(c := input_c)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1585](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1585) · [utensil.h:1585](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1585)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_2fb3e217e8d528e9"></a>
+## `ut_layernorm_forward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_layernorm *` | Parameter of the source C declaration. |
+| `x` | `ut_tensor *` | [..., d]  — normalises the last dimension |
+| `cache` | `ut_layernorm_cache *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_layernorm_forward ( ut_layernorm * l , ut_tensor * x , ut_layernorm_cache * cache )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_layernorm_forward(l := input_l; x := input_x; cache := input_cache)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1445](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1445) · [utensil.h:1446](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1446) · [utensil.h:1446](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1446)
+
+
+<a id="method-capi_57c2ad3a41a5a528"></a>
+## `ut_layernorm_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_layernorm *` | Parameter of the source C declaration. |
+
+```c
+void ut_layernorm_free ( ut_layernorm * l )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_layernorm_free(l := input_l)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1589](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1589) · [utensil.h:1589](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1589)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_c3b73b76ae911add"></a>
+## `ut_linear_alloc`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `in` | `int` | Parameter of the source C declaration. |
+| `out` | `int` | Parameter of the source C declaration. |
+| `bias` | `bool` | Parameter of the source C declaration. |
+| `dev` | `ut_dev` | Parameter of the source C declaration. |
+
+```c
+ut_linear ut_linear_alloc ( int in , int out , bool bias , ut_dev dev )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_linear`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_linear_alloc(in := input_in; out := input_out; bias := input_bias; dev := input_dev)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1330](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1330) · [utensil.h:1330](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1330)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_6eb76c8d41b7d9f8"></a>
+## `ut_linear_backward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_linear *` | Parameter of the source C declaration. |
+| `x` | `ut_tensor *` | Parameter of the source C declaration. |
+| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
+| `dW` | `ut_tensor *` | Parameter of the source C declaration. |
+| `db` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_linear_backward ( ut_linear * l , ut_tensor * x , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_linear_backward(l := input_l; x := input_x; grad_out := input_grad_out; dW := input_dW; db := input_db)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1362](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1362) · [utensil.h:1362](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1362)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_8f9847aea7bbb0c2"></a>
+## `ut_linear_forward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_linear *` | Parameter of the source C declaration. |
+| `x` | `ut_tensor *` | [B,in], W:[in,out] → out:[B,out] |
+
+```c
+ut_tensor * ut_linear_forward ( ut_linear * l , ut_tensor * x )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+out = x @ W + bias
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_linear_forward(l := input_l; x := input_x)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1337](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1337) · [utensil.h:1339](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1339) · [utensil.h:1339](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1339)
+
+
+<a id="method-capi_11f1a742d3eaf85c"></a>
+## `ut_linear_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_linear *` | Parameter of the source C declaration. |
+
+```c
+void ut_linear_free ( ut_linear * l )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_linear_free(l := input_l)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1385](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1385) · [utensil.h:1385](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1385)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_59216c3c357f44e1"></a>
+## `ut_lstm_alloc`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `in` | `int` | Parameter of the source C declaration. |
+| `hidden` | `int` | Parameter of the source C declaration. |
+| `dev` | `ut_dev` | Parameter of the source C declaration. |
+
+```c
+ut_lstm ut_lstm_alloc ( int in , int hidden , ut_dev dev )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+========================================================= LSTM ========================================================= Vanilla single-layer LSTM. The two big matmuls per step (x@W_ih, h@W_hh) go through ut_matmul, so they run on whichever device the weights/inputs are on; the gating nonlinearities and state update are a plain CPU loop, the same way conv1d/conv2d finish their bias-add and layernorm/batchnorm2d compute their statistics. Stacking layers or running bidirectionally is left to the caller — wire two ut_lstm instances together.
+
+**Native result:** `ut_lstm`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_lstm_alloc(in := input_in; hidden := input_hidden; dev := input_dev)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1777](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1777) · [utensil.h:1787](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1787) · [utensil.h:1787](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1787)
+
+
+<a id="method-capi_86807652916e09e0"></a>
+## `ut_lstm_backward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_lstm *` | Parameter of the source C declaration. |
+| `c` | `ut_lstm_cache *` | Parameter of the source C declaration. |
+| `dh` | `ut_tensor *` | gradient w.r.t. this step's h (recurrent + any direct consumer). |
+| `dc` | `ut_tensor *` | gradient w.r.t. this step's c flowing in from the next step (pass a |
+| `dW_ih` | `ut_tensor *` | Parameter of the source C declaration. |
+| `dW_hh` | `ut_tensor *` | Parameter of the source C declaration. |
+| `db` | `ut_tensor *` | Parameter of the source C declaration. |
+| `dx` | `ut_tensor * *` | Parameter of the source C declaration. |
+| `dh_prev` | `ut_tensor * *` | Parameter of the source C declaration. |
+| `dc_prev` | `ut_tensor * *` | Parameter of the source C declaration. |
+
+```c
+void ut_lstm_backward ( ut_lstm * l , ut_lstm_cache * c , ut_tensor * dh , ut_tensor * dc , ut_tensor * dW_ih , ut_tensor * dW_hh , ut_tensor * db , ut_tensor * * dx , ut_tensor * * dh_prev , ut_tensor * * dc_prev )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+zeroed [B,hidden] tensor at the last step of a sequence). Accumulates into dW_ih/dW_hh/db (caller-owned accumulators, like every other _backward in this file); writes fresh *dx/*dh_prev/*dc_prev.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_lstm_backward(l := input_l; c := input_c; dh := input_dh; dc := input_dc; dW_ih := input_dW_ih; dW_hh := input_dW_hh; db := input_db; dx := input_dx; dh_prev := input_dh_prev; dc_prev := input_dc_prev)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1859](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1859) · [utensil.h:1864](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1864) · [utensil.h:1864](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1864)
+
+
+<a id="method-capi_a6c1bf189d0b1acc"></a>
+## `ut_lstm_backward_seq`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_lstm *` | Parameter of the source C declaration. |
+| `cache` | `ut_lstm_seq_cache *` | Parameter of the source C declaration. |
+| `grad_h_seq` | `ut_tensor *` | [T,B,hidden], the external gradient contribution to h at each |
+| `dW_ih` | `ut_tensor *` | Parameter of the source C declaration. |
+| `dW_hh` | `ut_tensor *` | Parameter of the source C declaration. |
+| `db` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_lstm_backward_seq ( ut_lstm * l , ut_lstm_seq_cache * cache , ut_tensor * grad_h_seq , ut_tensor * dW_ih , ut_tensor * dW_hh , ut_tensor * db )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+timestep (zero everywhere except where h_t is actually consumed — e.g. only the last slice populated for a many-to-one classifier that reads h_n). Accumulates into dW_ih/dW_hh/db; returns dx_seq [T,B,in].
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_lstm_backward_seq(l := input_l; cache := input_cache; grad_h_seq := input_grad_h_seq; dW_ih := input_dW_ih; dW_hh := input_dW_hh; db := input_db)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1981](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1981) · [utensil.h:1985](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1985) · [utensil.h:1985](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1985)
+
+
+<a id="method-capi_7bc12295fea6f554"></a>
+## `ut_lstm_cache_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `c` | `ut_lstm_cache *` | Parameter of the source C declaration. |
+
+```c
+void ut_lstm_cache_free ( ut_lstm_cache * c )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_lstm_cache_free(c := input_c)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1931](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1931) · [utensil.h:1931](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1931)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_a4d096f293fd92fe"></a>
+## `ut_lstm_forward_seq`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_lstm *` | Parameter of the source C declaration. |
+| `x_seq` | `ut_tensor *` | [T,B,in]. h0/c0: [B,hidden], or NULL for a zero initial state. |
+| `h0` | `ut_tensor *` | Parameter of the source C declaration. |
+| `c0` | `ut_tensor *` | Parameter of the source C declaration. |
+| `cache` | `ut_lstm_seq_cache *` | Parameter of the source C declaration. |
+| `h_n` | `ut_tensor * *` | Parameter of the source C declaration. |
+| `c_n` | `ut_tensor * *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_lstm_forward_seq ( ut_lstm * l , ut_tensor * x_seq , ut_tensor * h0 , ut_tensor * c0 , ut_lstm_seq_cache * cache , ut_tensor * * h_n , ut_tensor * * c_n )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+cache may be NULL for an inference-only pass (no per-step gate state is kept, same as passing NULL to any other layer's _forward in this file). Returns h_seq [T,B,hidden]; writes the final state into *h_n/*c_n if given (both freshly owned tensors the caller must free).
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_lstm_forward_seq(l := input_l; x_seq := input_x_seq; h0 := input_h0; c0 := input_c0; cache := input_cache; h_n := input_h_n; c_n := input_c_n)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1941](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1941) · [utensil.h:1946](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1946) · [utensil.h:1946](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1946)
+
+
+<a id="method-capi_92ec5eff87bb8ad3"></a>
+## `ut_lstm_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_lstm *` | Parameter of the source C declaration. |
+
+```c
+void ut_lstm_free ( ut_lstm * l )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_lstm_free(l := input_l)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1936](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1936) · [utensil.h:1936](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1936)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_9825136145cf75b9"></a>
+## `ut_lstm_seq_cache_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `c` | `ut_lstm_seq_cache *` | Parameter of the source C declaration. |
+
+```c
+void ut_lstm_seq_cache_free ( ut_lstm_seq_cache * c )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_lstm_seq_cache_free(c := input_c)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2013](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2013) · [utensil.h:2013](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2013)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_8122b140bc2822c5"></a>
+## `ut_lstm_step`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `l` | `ut_lstm *` | Parameter of the source C declaration. |
+| `x` | `ut_tensor *` | [B,in], h_prev/c_prev:[B,hidden] -> returns h:[B,hidden], writes new cell |
+| `h_prev` | `ut_tensor *` | Parameter of the source C declaration. |
+| `c_prev` | `ut_tensor *` | Parameter of the source C declaration. |
+| `c_out` | `ut_tensor * *` | Parameter of the source C declaration. |
+| `cache` | `ut_lstm_cache *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_lstm_step ( ut_lstm * l , ut_tensor * x , ut_tensor * h_prev , ut_tensor * c_prev , ut_tensor * * c_out , ut_lstm_cache * cache )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+state into *c_out:[B,hidden] (required; caller owns the returned tensor and typically feeds it back in as c_prev on the next step).
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_lstm_step(l := input_l; x := input_x; h_prev := input_h_prev; c_prev := input_c_prev; c_out := input_c_out; cache := input_cache)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1801](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1801) · [utensil.h:1804](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1804) · [utensil.h:1804](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1804)
+
+
+<a id="method-capi_e277d14a04d4b4e4"></a>
+## `ut_matmul`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+| `b` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_matmul ( ut_tensor * a , ut_tensor * b )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_matmul(a := input_a; b := input_b)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1250](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1250) · [utensil.h:1250](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1250)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_adbce6f8dc6ef61d"></a>
+## `ut_matmul_t`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+| `b` | `ut_tensor *` | Parameter of the source C declaration. |
+| `ta` | `bool` | Parameter of the source C declaration. |
+| `tb` | `bool` | Parameter of the source C declaration. |
+
+```c
+static ut_tensor * ut_matmul_t ( ut_tensor * a , ut_tensor * b , bool ta , bool tb )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_matmul_t(a := input_a; b := input_b; ta := input_ta; tb := input_tb)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1301](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1301) · [utensil.h:1301](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1301)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_e8dccb2903cea976"></a>
+## `ut_maxpool2d`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `x` | `ut_tensor *` | [N,C,H,W] -> [N,C,Ho,Wo], max over each kh x kw window per channel |
+| `kh` | `int` | Parameter of the source C declaration. |
+| `kw` | `int` | Parameter of the source C declaration. |
+| `stride` | `int` | Parameter of the source C declaration. |
+| `pad` | `int` | Parameter of the source C declaration. |
+| `cache` | `ut_maxpool2d_cache *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_maxpool2d ( ut_tensor * x , int kh , int kw , int stride , int pad , ut_maxpool2d_cache * cache )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_maxpool2d(x := input_x; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad; cache := input_cache)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2642](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2642) · [utensil.h:2643](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2643) · [utensil.h:2643](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2643)
+
+
+<a id="method-capi_ba29f2833046dda4"></a>
+## `ut_maxpool2d_backward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `cache` | `ut_maxpool2d_cache *` | Parameter of the source C declaration. |
+| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_maxpool2d_backward ( ut_maxpool2d_cache * cache , ut_tensor * grad_out )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_maxpool2d_backward(cache := input_cache; grad_out := input_grad_out)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2675](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2675) · [utensil.h:2675](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2675)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_2da7a865648580f4"></a>
+## `ut_maxpool2d_cache_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `c` | `ut_maxpool2d_cache *` | Parameter of the source C declaration. |
+
+```c
+void ut_maxpool2d_cache_free ( ut_maxpool2d_cache * c )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_maxpool2d_cache_free(c := input_c)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2684](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2684) · [utensil.h:2684](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2684)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_91e37f5c9f132766"></a>
+## `ut_metal_ctx`
+
+### Arguments
+
+No arguments.
+
+```c
+void * ut_metal_ctx ( void )
+```
+
+**Native result:** `void *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_metal_ctx()
+```
+
+This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+Source: [utensil.h:887](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L887)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_39f1c95ba963d9cb"></a>
+## `ut_mse`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `pred` | `ut_tensor *` | Parameter of the source C declaration. |
+| `target` | `ut_tensor *` | Parameter of the source C declaration. |
+| `grad_in` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+float ut_mse ( ut_tensor * pred , ut_tensor * target , ut_tensor * grad_in )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `float`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_mse(pred := input_pred; target := input_target; grad_in := input_grad_in)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2808](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2808) · [utensil.h:2808](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2808)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_c7ddaab11bb2a9e5"></a>
+## `ut_mul`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+| `b` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_mul ( ut_tensor * a , ut_tensor * b )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_mul(a := input_a; b := input_b)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1211](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1211) · [utensil.h:1211](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1211)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_09ef332fb7fb77ea"></a>
+## `ut_neg`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_neg ( ut_tensor * a )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_neg(a := input_a)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1201](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1201) · [utensil.h:1201](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1201)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_b6beaacb0d6c64bb"></a>
+## `ut_randn`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ndim` | `int` | Parameter of the source C declaration. |
+| `dim` | `int *` | Parameter of the source C declaration. |
+| `mean` | `float` | Parameter of the source C declaration. |
+| `stddev` | `float` | Parameter of the source C declaration. |
+| `dev` | `ut_dev` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_randn ( int ndim , int * dim , float mean , float stddev , ut_dev dev )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_randn(ndim := input_ndim; dim := input_dim; mean := input_mean; stddev := input_stddev; dev := input_dev)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1007](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1007) · [utensil.h:1007](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1007)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_0311d7424c879691"></a>
+## `ut_relu`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_relu ( ut_tensor * a )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_relu(a := input_a)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1205](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1205) · [utensil.h:1205](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1205)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_1b06f42dcac6781d"></a>
+## `ut_relu6`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_relu6 ( ut_tensor * a )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_relu6(a := input_a)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1206](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1206) · [utensil.h:1206](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1206)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_7415e2194fd7b8de"></a>
+## `ut_relu6_backward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
+| `fwd_input` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_relu6_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_relu6_backward(grad_out := input_grad_out; fwd_input := input_fwd_input)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1409](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1409) · [utensil.h:1409](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1409)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_971eb252d9239dbf"></a>
+## `ut_relu_backward`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
+| `fwd_input` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_relu_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_relu_backward(grad_out := input_grad_out; fwd_input := input_fwd_input)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1390](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1390) · [utensil.h:1390](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1390)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_37b2071d37fb5f49"></a>
+## `ut_reshape`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `t` | `ut_tensor *` | Parameter of the source C declaration. |
+| `ndim` | `int` | Parameter of the source C declaration. |
+| `dims` | `const int *` | Parameter of the source C declaration. |
+
+```c
+void ut_reshape ( ut_tensor * t , int ndim , const int * dims )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_reshape(t := input_t; ndim := input_ndim; dims := input_dims)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1067](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1067) · [utensil.h:1067](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1067)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_e856da260d74f016"></a>
+## `ut_retain`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `t` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_retain ( ut_tensor * t )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_retain(t := input_t)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1052](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1052) · [utensil.h:1052](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1052)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_baa56d9d476e3853"></a>
+## `ut_scale`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+| `s` | `float` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_scale ( ut_tensor * a , float s )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_scale(a := input_a; s := input_s)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1213](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1213) · [utensil.h:1213](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1213)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_5512d57b6417827d"></a>
+## `ut_sgd_alloc`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `params` | `ut_tensor * *` | Parameter of the source C declaration. |
+| `n` | `int` | Parameter of the source C declaration. |
+| `lr` | `float` | Parameter of the source C declaration. |
+| `mom` | `float` | Parameter of the source C declaration. |
+
+```c
+ut_sgd ut_sgd_alloc ( ut_tensor * * params , int n , float lr , float mom )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_sgd`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_sgd_alloc(params := input_params; n := input_n; lr := input_lr; mom := input_mom)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2826](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2826) · [utensil.h:2826](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2826)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_3272f0466d3f1099"></a>
+## `ut_sgd_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `o` | `ut_sgd *` | Parameter of the source C declaration. |
+
+```c
+void ut_sgd_free ( ut_sgd * o )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_sgd_free(o := input_o)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2869](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2869) · [utensil.h:2869](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2869)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_c74cadd544333d6f"></a>
+## `ut_sgd_step`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `o` | `ut_sgd *` | Parameter of the source C declaration. |
+| `clip` | `float` | Parameter of the source C declaration. |
+
+```c
+void ut_sgd_step ( ut_sgd * o , float clip )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_sgd_step(o := input_o; clip := input_clip)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2849](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2849) · [utensil.h:2849](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2849)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_c623ee54b426341b"></a>
+## `ut_sgd_zero`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `o` | `ut_sgd *` | Parameter of the source C declaration. |
+
+```c
+void ut_sgd_zero ( ut_sgd * o )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_sgd_zero(o := input_o)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2844](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2844) · [utensil.h:2844](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2844)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_dcdb4f3d7d3283e1"></a>
+## `ut_shape_new`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ndim` | `int` | Parameter of the source C declaration. |
+| `dim` | `const int *` | Parameter of the source C declaration. |
+
+```c
+ut_shape ut_shape_new ( int ndim , const int * dim )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_shape`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_shape_new(ndim := input_ndim; dim := input_dim)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:932](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L932) · [utensil.h:932](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L932)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_ca8baa0b3489ccb5"></a>
+## `ut_sigmoid`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_sigmoid ( ut_tensor * a )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_sigmoid(a := input_a)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1203](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1203) · [utensil.h:1203](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1203)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_6b31a9e74566d319"></a>
+## `ut_softmax`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `t` | `ut_tensor *` | Parameter of the source C declaration. |
+| `dim` | `int` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_softmax ( ut_tensor * t , int dim )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_softmax(t := input_t; dim := input_dim)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:2739](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2739) · [utensil.h:2739](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2739)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_cc64f09763cab961"></a>
+## `ut_sub`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+| `b` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_sub ( ut_tensor * a , ut_tensor * b )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_sub(a := input_a; b := input_b)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1210](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1210) · [utensil.h:1210](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1210)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_16a0c5871a4194d9"></a>
+## `ut_sync_cpu`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `t` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+void ut_sync_cpu ( ut_tensor * t )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_sync_cpu(t := input_t)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:944](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L944) · [utensil.h:944](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L944)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_f86d061c889c1f2e"></a>
+## `ut_sync_gpu`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `t` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+void ut_sync_gpu ( ut_tensor * t )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_sync_gpu(t := input_t)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:959](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L959) · [utensil.h:959](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L959)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_702e99d31a2cff30"></a>
+## `ut_tanh`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_tanh ( ut_tensor * a )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_tanh(a := input_a)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1204](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1204) · [utensil.h:1204](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1204)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_67a6f7bf3b9345ba"></a>
+## `ut_to_device`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `t` | `ut_tensor *` | Parameter of the source C declaration. |
+| `dev` | `ut_dev` | Parameter of the source C declaration. |
+
+```c
+void ut_to_device ( ut_tensor * t , ut_dev dev )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_to_device(t := input_t; dev := input_dev)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:965](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L965) · [utensil.h:965](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L965)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_9f400dfdb6cb70cf"></a>
+## `ut_transpose`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `t` | `ut_tensor *` | Parameter of the source C declaration. |
+| `dim0` | `int` | Parameter of the source C declaration. |
+| `dim1` | `int` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_transpose ( ut_tensor * t , int dim0 , int dim1 )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_transpose(t := input_t; dim0 := input_dim0; dim1 := input_dim1)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1073](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1073) · [utensil.h:1073](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1073)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_28e70ff3070ea79c"></a>
+## `ut_view`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `t` | `ut_tensor *` | Parameter of the source C declaration. |
+| `ndim` | `int` | Parameter of the source C declaration. |
+| `dim` | `const int *` | Parameter of the source C declaration. |
+
+```c
+ut_tensor * ut_view ( ut_tensor * t , int ndim , const int * dim )
+```
+
+**Native build profile:**
+
+- Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
+- The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
+
+**Native result:** `ut_tensor *`.
+
+**Call shape:**
+
+```lm2
+tensor\utensil\ut_view(t := input_t; ndim := input_ndim; dim := input_dim)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utensil.h:1054](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1054) · [utensil.h:1054](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1054)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.

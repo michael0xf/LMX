@@ -1,0 +1,1225 @@
+C99Native_bundles_extra_ea_libc:
+    []char: component "bundles_extra:ea_libc"
+    Types:
+        lmx_bundles_extra_ea_libc_int_readonly_void_readonly_void_bdd57819e8:
+            []char: source "int ( * ) ( const void * , const void * )"
+            []char: role "parameter"
+        lmx_bundles_extra_ea_libc_int_void_readonly_void_readonly_void_23ac475e4e:
+            []char: source "int ( * ) ( void * , const void * , const void * )"
+            []char: role "parameter"
+        lmx_bundles_extra_ea_libc_long_long_4db3eaad68:
+            []char: source "long long"
+            []char: role "result"
+        lmx_bundles_extra_ea_libc_long_long_83c60dc631:
+            []char: source "long long"
+            []char: role "parameter"
+        lmx_bundles_extra_ea_libc_readonly_char_4de764520c:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_bundles_extra_ea_libc_readonly_lmx_ea_wchar_t_55b07ed1d9:
+            []char: source "const lmx_ea_wchar_t *"
+            []char: role "parameter"
+        lmx_bundles_extra_ea_libc_readonly_void_977e1835b1:
+            []char: source "const void *"
+            []char: role "parameter"
+        lmx_bundles_extra_ea_libc_unsigned_int_deb30ac336:
+            []char: source "unsigned int *"
+            []char: role "parameter"
+        lmx_bundles_extra_ea_libc_unsigned_long_long_db53b4a2a4:
+            []char: source "unsigned long long"
+            []char: role "result"
+    Entries:
+        capi_611d815c6d5a9e84:
+            []char: symbol "lmx_ea_abs"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_abs ( int value )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 64
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_582f7d6d42446691:
+            []char: symbol "lmx_ea_bsearch"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "void * lmx_ea_bsearch ( const void * key , const void * base , size_t count , size_t size , int ( * compare ) ( const void * , const void * ) )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 59
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_void_977e1835b1"
+                []char: item1 "lmx_bundles_extra_ea_libc_int_readonly_void_readonly_void_bdd57819e8"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_1d19b0ee2943cd26:
+            []char: symbol "lmx_ea_calloc"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "void * lmx_ea_calloc ( size_t count , size_t size )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 58
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_7a9c6b5ec7388ce2:
+            []char: symbol "lmx_ea_div"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "div_t lmx_ea_div ( int a , int b )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "div_t"
+            size_t: line 68
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_81358cc9833f4734:
+            []char: symbol "lmx_ea_fabs"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "double lmx_ea_fabs ( double value )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 81
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_deabe52783243778:
+            []char: symbol "lmx_ea_fabsf"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "float lmx_ea_fabsf ( float value )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 80
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_f11f474f4e7dff2e:
+            []char: symbol "lmx_ea_fls"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_fls ( int value )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 77
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_2d108501493de904:
+            []char: symbol "lmx_ea_flsl"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_flsl ( long value )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 78
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_e92da7a5a91c5453:
+            []char: symbol "lmx_ea_flsll"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_flsll ( long long value )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 79
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_long_long_83c60dc631"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_5469bac945ea6632:
+            []char: symbol "lmx_ea_heapsort"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_heapsort ( void * base , size_t count , size_t size , int ( * compare ) ( const void * , const void * ) )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 62
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_int_readonly_void_readonly_void_bdd57819e8"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_4c1457398634b472:
+            []char: symbol "lmx_ea_heapsort_r"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_heapsort_r ( void * base , size_t count , size_t size , void * context , int ( * compare ) ( void * , const void * , const void * ) )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 63
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_int_void_readonly_void_readonly_void_23ac475e4e"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_d2948e57fe591eb2:
+            []char: symbol "lmx_ea_imaxabs"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "intmax_t lmx_ea_imaxabs ( intmax_t value )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "intmax_t"
+            size_t: line 67
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_23d06dff8a7bf394:
+            []char: symbol "lmx_ea_imaxdiv"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "imaxdiv_t lmx_ea_imaxdiv ( intmax_t a , intmax_t b )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "imaxdiv_t"
+            size_t: line 71
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_e5bc4b24504078cb:
+            []char: symbol "lmx_ea_isalnum"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_isalnum ( int ch )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 18
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_3b4535afa504ce1c:
+            []char: symbol "lmx_ea_isalpha"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_isalpha ( int ch )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 19
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_cd2e82028847f303:
+            []char: symbol "lmx_ea_isascii"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_isascii ( int ch )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 20
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_387a25d37a5c0768:
+            []char: symbol "lmx_ea_isblank"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_isblank ( int ch )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 21
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_68c5efc446c2355c:
+            []char: symbol "lmx_ea_iscntrl"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_iscntrl ( int ch )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 22
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_9a2aed75c5c48fc4:
+            []char: symbol "lmx_ea_isdigit"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_isdigit ( int ch )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 23
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_88d2a49b6601dc3d:
+            []char: symbol "lmx_ea_isgraph"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_isgraph ( int ch )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 24
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_dae5ed49158f2718:
+            []char: symbol "lmx_ea_islower"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_islower ( int ch )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 25
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_444249b92f83877b:
+            []char: symbol "lmx_ea_isprint"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_isprint ( int ch )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 26
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_4837bc69ae28d6db:
+            []char: symbol "lmx_ea_ispunct"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_ispunct ( int ch )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 27
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_70b7e7aaec43040c:
+            []char: symbol "lmx_ea_isspace"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_isspace ( int ch )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 28
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_c06fee2119988cf1:
+            []char: symbol "lmx_ea_isupper"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_isupper ( int ch )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 29
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_6eeefe0602ba068d:
+            []char: symbol "lmx_ea_iswalnum"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_iswalnum ( lmx_ea_wint_t codepoint )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 82
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_948646d5de508299:
+            []char: symbol "lmx_ea_iswalpha"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_iswalpha ( lmx_ea_wint_t codepoint )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 83
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_6962c9adda983a8a:
+            []char: symbol "lmx_ea_iswblank"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_iswblank ( lmx_ea_wint_t codepoint )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 84
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_4c4d278fdc6084fe:
+            []char: symbol "lmx_ea_iswcntrl"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_iswcntrl ( lmx_ea_wint_t codepoint )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 85
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_925fe7e90e803d0c:
+            []char: symbol "lmx_ea_iswdigit"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_iswdigit ( lmx_ea_wint_t codepoint )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 86
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_2807173db2507c60:
+            []char: symbol "lmx_ea_iswgraph"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_iswgraph ( lmx_ea_wint_t codepoint )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 87
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_6d928da308b2070e:
+            []char: symbol "lmx_ea_iswlower"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_iswlower ( lmx_ea_wint_t codepoint )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 88
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_1829053fbb0edc07:
+            []char: symbol "lmx_ea_iswprint"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_iswprint ( lmx_ea_wint_t codepoint )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 89
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_324696f2076e537b:
+            []char: symbol "lmx_ea_iswpunct"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_iswpunct ( lmx_ea_wint_t codepoint )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 90
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_c343c25b57e928b5:
+            []char: symbol "lmx_ea_iswspace"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_iswspace ( lmx_ea_wint_t codepoint )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 91
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_882686ad9b257eb6:
+            []char: symbol "lmx_ea_iswupper"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_iswupper ( lmx_ea_wint_t codepoint )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 92
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_ba7b1015a91ce359:
+            []char: symbol "lmx_ea_iswxdigit"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_iswxdigit ( lmx_ea_wint_t codepoint )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 93
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_a0ad1e46f99deb5a:
+            []char: symbol "lmx_ea_isxdigit"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_isxdigit ( int ch )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 30
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_b72175bf5ca4bcf3:
+            []char: symbol "lmx_ea_labs"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "long lmx_ea_labs ( long value )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "long"
+            size_t: line 65
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_5988ffbe970a835a:
+            []char: symbol "lmx_ea_ldiv"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "ldiv_t lmx_ea_ldiv ( long a , long b )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ldiv_t"
+            size_t: line 69
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_50165eb495cd789e:
+            []char: symbol "lmx_ea_llabs"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "long long lmx_ea_llabs ( long long value )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "long long"
+            size_t: line 66
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_long_long_83c60dc631"
+                []char: item1 "lmx_bundles_extra_ea_libc_long_long_4db3eaad68"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_8d958d9728488890:
+            []char: symbol "lmx_ea_lldiv"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "lldiv_t lmx_ea_lldiv ( long long a , long long b )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "lldiv_t"
+            size_t: line 70
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_long_long_83c60dc631"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_3b3ba37911e6f72b:
+            []char: symbol "lmx_ea_memchr"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "void * lmx_ea_memchr ( const void * src , int value , size_t n )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 38
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_void_977e1835b1"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_e3d3c92578b9a147:
+            []char: symbol "lmx_ea_memcmp"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_memcmp ( const void * a , const void * b , size_t n )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 37
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_void_977e1835b1"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_195a6386dbe920a8:
+            []char: symbol "lmx_ea_memcpy"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "void * lmx_ea_memcpy ( void * dst , const void * src , size_t n )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 34
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_void_977e1835b1"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_7d3aad6999a6938d:
+            []char: symbol "lmx_ea_memmem"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "void * lmx_ea_memmem ( const void * hay , size_t hay_n , const void * needle , size_t needle_n )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 40
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_void_977e1835b1"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_a801a34c83a6bb99:
+            []char: symbol "lmx_ea_memmove"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "void * lmx_ea_memmove ( void * dst , const void * src , size_t n )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 35
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_void_977e1835b1"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_9aec3123261ce331:
+            []char: symbol "lmx_ea_memrchr"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "void * lmx_ea_memrchr ( const void * src , int value , size_t n )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 39
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_void_977e1835b1"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_186cf5fad08173b8:
+            []char: symbol "lmx_ea_memset"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "void * lmx_ea_memset ( void * dst , int value , size_t n )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 36
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_2b8cc9503a024faf:
+            []char: symbol "lmx_ea_qsort"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "void lmx_ea_qsort ( void * base , size_t count , size_t size , int ( * compare ) ( const void * , const void * ) )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 60
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_int_readonly_void_readonly_void_bdd57819e8"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_e095861ff5677b80:
+            []char: symbol "lmx_ea_qsort_r"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "void lmx_ea_qsort_r ( void * base , size_t count , size_t size , void * context , int ( * compare ) ( void * , const void * , const void * ) )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 61
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_int_void_readonly_void_readonly_void_23ac475e4e"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_8a0f7e5dfb168d21:
+            []char: symbol "lmx_ea_rand"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_rand ( void )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 74
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_7f214dd7071225bf:
+            []char: symbol "lmx_ea_rand_r"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_rand_r ( unsigned int * state )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 75
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_unsigned_int_deb30ac336"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_477788641df03cf1:
+            []char: symbol "lmx_ea_srand"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "void lmx_ea_srand ( unsigned int seed )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 76
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_3a6fd19398f31ffe:
+            []char: symbol "lmx_ea_strchr"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "char * lmx_ea_strchr ( const char * s , int c )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 46
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_0d5d07337858b7a6:
+            []char: symbol "lmx_ea_strchrnul"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "char * lmx_ea_strchrnul ( const char * s , int c )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 47
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_f16b3223a7de23a8:
+            []char: symbol "lmx_ea_strcmp"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_strcmp ( const char * a , const char * b )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 43
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_b424c41a817776bd:
+            []char: symbol "lmx_ea_strcoll"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_strcoll ( const char * a , const char * b )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 45
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_4b4594aaf822e48b:
+            []char: symbol "lmx_ea_strcspn"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "size_t lmx_ea_strcspn ( const char * s , const char * reject )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 52
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_4c096699a7ad0c90:
+            []char: symbol "lmx_ea_strdup"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "char * lmx_ea_strdup ( const char * s )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 56
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_0dafa6ac0fc5efb1:
+            []char: symbol "lmx_ea_strlen"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "size_t lmx_ea_strlen ( const char * s )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 41
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_893acb003324ce93:
+            []char: symbol "lmx_ea_strncmp"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_strncmp ( const char * a , const char * b , size_t n )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 44
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_af70e9b7496fadeb:
+            []char: symbol "lmx_ea_strndup"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "char * lmx_ea_strndup ( const char * s , size_t n )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 57
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_b65c4b69b25773d0:
+            []char: symbol "lmx_ea_strnlen"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "size_t lmx_ea_strnlen ( const char * s , size_t max_n )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 42
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_b87fbb57672d5fc6:
+            []char: symbol "lmx_ea_strnstr"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "char * lmx_ea_strnstr ( const char * s , const char * needle , size_t n )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 50
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_a052a2f5cfd18d9c:
+            []char: symbol "lmx_ea_strpbrk"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "char * lmx_ea_strpbrk ( const char * s , const char * accept )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 53
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_fe23867f572ba5f5:
+            []char: symbol "lmx_ea_strrchr"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "char * lmx_ea_strrchr ( const char * s , int c )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 48
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_4727878fa1459595:
+            []char: symbol "lmx_ea_strspn"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "size_t lmx_ea_strspn ( const char * s , const char * accept )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 51
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_aed8f20708db2b49:
+            []char: symbol "lmx_ea_strstr"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "char * lmx_ea_strstr ( const char * s , const char * needle )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 49
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_c386dfe19cc64895:
+            []char: symbol "lmx_ea_strtok"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "char * lmx_ea_strtok ( char * s , const char * delimiters )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 54
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_c9c6d0a2e021197d:
+            []char: symbol "lmx_ea_strtok_r"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "char * lmx_ea_strtok_r ( char * s , const char * delimiters , char * * state )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 55
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_200a47fe616baea8:
+            []char: symbol "lmx_ea_strtoll"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "long long lmx_ea_strtoll ( const char * s , char * * end , int base )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "long long"
+            size_t: line 72
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+                []char: item1 "lmx_bundles_extra_ea_libc_long_long_4db3eaad68"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_6d1f6cefc50d5e7f:
+            []char: symbol "lmx_ea_strtoull"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "unsigned long long lmx_ea_strtoull ( const char * s , char * * end , int base )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned long long"
+            size_t: line 73
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_char_4de764520c"
+                []char: item1 "lmx_bundles_extra_ea_libc_unsigned_long_long_db53b4a2a4"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_83bf3228014ee731:
+            []char: symbol "lmx_ea_toascii"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_toascii ( int ch )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 31
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_5ade8e04ec5676be:
+            []char: symbol "lmx_ea_tolower"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_tolower ( int ch )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 32
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_d2556c868cc855f7:
+            []char: symbol "lmx_ea_toupper"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_toupper ( int ch )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 33
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_6802a02e168f542e:
+            []char: symbol "lmx_ea_towlower"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "lmx_ea_wint_t lmx_ea_towlower ( lmx_ea_wint_t codepoint )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "lmx_ea_wint_t"
+            size_t: line 94
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_4f3011b6e5f53d8c:
+            []char: symbol "lmx_ea_towupper"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "lmx_ea_wint_t lmx_ea_towupper ( lmx_ea_wint_t codepoint )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "lmx_ea_wint_t"
+            size_t: line 95
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_6afd8f3ab868a826:
+            []char: symbol "lmx_ea_wcswidth"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_wcswidth ( const lmx_ea_wchar_t * text , size_t count )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 97
+            Aliases:
+                []char: item0 "lmx_bundles_extra_ea_libc_readonly_lmx_ea_wchar_t_55b07ed1d9"
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"
+        capi_b60b4a06924be000:
+            []char: symbol "lmx_ea_wcwidth"
+            []char: header "lmx_ea_libc.h"
+            []char: signature "int lmx_ea_wcwidth ( lmx_ea_wchar_t codepoint )"
+            []char: source "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 96
+            Conditions:
+                []char: item0 "ifndef LMX_EA_LIBC_H"
+            Targets:
+                []char: item0 "LMX::ea_libc"

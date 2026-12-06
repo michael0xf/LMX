@@ -1,0 +1,1189 @@
+C99Native_geospatial_h3:
+    []char: component "geospatial:h3"
+    Types:
+        lmx_geospatial_h3_readonly_CoordIJ_0ce685c46e:
+            []char: source "const CoordIJ *"
+            []char: role "parameter"
+        lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6:
+            []char: source "const GeoPolygon *"
+            []char: role "parameter"
+        lmx_geospatial_h3_readonly_H3Index_5966ee3502:
+            []char: source "const H3Index *"
+            []char: role "parameter"
+        lmx_geospatial_h3_readonly_LatLng_c4703fb709:
+            []char: source "const LatLng *"
+            []char: role "parameter"
+        lmx_geospatial_h3_readonly_char_0d079e5d7c:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_geospatial_h3_readonly_char_c40729d8ba:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_geospatial_h3_readonly_int64_t_4e841f4da8:
+            []char: source "const int64_t"
+            []char: role "parameter"
+        lmx_geospatial_h3_readonly_int_097c4df644:
+            []char: source "const int *"
+            []char: role "parameter"
+        lmx_geospatial_h3_readonly_int_533db47065:
+            []char: source "const int"
+            []char: role "parameter"
+    Entries:
+        capi_f066040a58337ee6:
+            []char: symbol "areNeighborCells"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error areNeighborCells ( H3Index origin , H3Index destination , int * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 699
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_3e51d32ced145ca7:
+            []char: symbol "cellAreaKm2"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error cellAreaKm2 ( H3Index h , double * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 405
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_333076c0a581afb8:
+            []char: symbol "cellAreaM2"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error cellAreaM2 ( H3Index h , double * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 408
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_2103ceac69c8bbee:
+            []char: symbol "cellAreaRads2"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error cellAreaRads2 ( H3Index h , double * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 401
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_8a2a8688257b6f2e:
+            []char: symbol "cellToBoundary"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error cellToBoundary ( H3Index h3 , CellBoundary * gp )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 251
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_24d3ff62be974c3b:
+            []char: symbol "cellToCenterChild"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error cellToCenterChild ( H3Index h , int childRes , H3Index * child )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 616
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_af917a3d95a1071f:
+            []char: symbol "cellToChildPos"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error cellToChildPos ( H3Index child , int parentRes , int64_t * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 626
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_ce305b84260d8c92:
+            []char: symbol "cellToChildren"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error cellToChildren ( H3Index h , int childRes , H3Index * children )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 606
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_35d29cbc456ab3eb:
+            []char: symbol "cellToChildrenSize"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error cellToChildrenSize ( H3Index h , int childRes , int64_t * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 602
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_a55975fb79c71cfe:
+            []char: symbol "cellToLatLng"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error cellToLatLng ( H3Index h3 , LatLng * g )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 243
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_44dcf5cef7bc75fa:
+            []char: symbol "cellToLocalIj"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error cellToLocalIj ( H3Index origin , H3Index h3 , uint32_t mode , CoordIJ * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 853
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_bd4a8e78ad46336b:
+            []char: symbol "cellToParent"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error cellToParent ( H3Index h , int parentRes , H3Index * parent )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 592
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_3afc2e979db3e655:
+            []char: symbol "cellToVertex"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error cellToVertex ( H3Index origin , int vertexNum , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 788
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_64e6a615579121e0:
+            []char: symbol "cellToVertexes"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error cellToVertexes ( H3Index origin , H3Index * vertexes )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 797
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_bba38623cb312db4:
+            []char: symbol "cellsToDirectedEdge"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error cellsToDirectedEdge ( H3Index origin , H3Index destination , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 709
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_753a9c285912854e:
+            []char: symbol "cellsToLinkedMultiPolygon"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error cellsToLinkedMultiPolygon ( const H3Index * h3Set , const int numHexes , LinkedGeoPolygon * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 343
+            Aliases:
+                []char: item0 "lmx_geospatial_h3_readonly_H3Index_5966ee3502"
+                []char: item1 "lmx_geospatial_h3_readonly_int_533db47065"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_dfe68878f3b85f2b:
+            []char: symbol "childPosToCell"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error childPosToCell ( int64_t childPos , H3Index parent , int childRes , H3Index * child )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 636
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_f6eeb618b6eec915:
+            []char: symbol "compactCells"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error compactCells ( const H3Index * h3Set , H3Index * compactedSet , const int64_t numHexes )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 645
+            Aliases:
+                []char: item0 "lmx_geospatial_h3_readonly_H3Index_5966ee3502"
+                []char: item1 "lmx_geospatial_h3_readonly_int64_t_4e841f4da8"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_266e7c3c6efa36af:
+            []char: symbol "constructCell"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error constructCell ( int res , int baseCellNumber , const int * digits , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 545
+            Aliases:
+                []char: item0 "lmx_geospatial_h3_readonly_int_097c4df644"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_3932e2695b69a859:
+            []char: symbol "degsToRads"
+            []char: header "h3api.h.in"
+            []char: signature "double degsToRads ( double degrees )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 356
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_0a6b17b8e1d27366:
+            []char: symbol "describeH3Error"
+            []char: header "h3api.h.in"
+            []char: signature "const char * describeH3Error ( H3Error err )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 121
+            Aliases:
+                []char: item0 "lmx_geospatial_h3_readonly_char_c40729d8ba"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_9ee9eb243831f7d9:
+            []char: symbol "destroyLinkedMultiPolygon"
+            []char: header "h3api.h.in"
+            []char: signature "void destroyLinkedMultiPolygon ( LinkedGeoPolygon * polygon )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 348
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_39b7c8592f8646ad:
+            []char: symbol "directedEdgeToBoundary"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error directedEdgeToBoundary ( H3Index edge , CellBoundary * gb )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 770
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_221d20f1c61f282c:
+            []char: symbol "directedEdgeToCells"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error directedEdgeToCells ( H3Index edge , H3Index * originDestination )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 750
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_125de1f9af5be43f:
+            []char: symbol "edgeLengthKm"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error edgeLengthKm ( H3Index edge , double * length )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 430
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_54ac056232976556:
+            []char: symbol "edgeLengthM"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error edgeLengthM ( H3Index edge , double * length )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 433
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_7a345aaa22f0f387:
+            []char: symbol "edgeLengthRads"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error edgeLengthRads ( H3Index edge , double * length )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 427
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_72b0185b62bb82c8:
+            []char: symbol "edgeToVertexes"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error edgeToVertexes ( H3Index edge , H3Index * v1 , H3Index * v2 )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 806
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_31873a8f9b583c71:
+            []char: symbol "getBaseCellNumber"
+            []char: header "h3api.h.in"
+            []char: signature "int getBaseCellNumber ( H3Index h )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 524
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_50729cf5a7c770b4:
+            []char: symbol "getDirectedEdgeDestination"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error getDirectedEdgeDestination ( H3Index edge , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 739
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_b0cec00ece02e716:
+            []char: symbol "getDirectedEdgeOrigin"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error getDirectedEdgeOrigin ( H3Index edge , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 729
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_8ab747714572200e:
+            []char: symbol "getHexagonAreaAvgKm2"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error getHexagonAreaAvgKm2 ( int res , double * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 390
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_89ee8c7c1488fff2:
+            []char: symbol "getHexagonAreaAvgM2"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error getHexagonAreaAvgM2 ( int res , double * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 393
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_0ef3b135ec9247be:
+            []char: symbol "getHexagonEdgeLengthAvgKm"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error getHexagonEdgeLengthAvgKm ( int res , double * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 416
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_aea13d36c02cf902:
+            []char: symbol "getHexagonEdgeLengthAvgM"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error getHexagonEdgeLengthAvgM ( int res , double * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 419
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_60cd446ca5aea357:
+            []char: symbol "getIcosahedronFaces"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error getIcosahedronFaces ( H3Index h3 , int * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 691
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_51284a83e2fcf941:
+            []char: symbol "getIndexDigit"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error getIndexDigit ( H3Index h , int res , int * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 535
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_956c9057ed34f8f3:
+            []char: symbol "getNumCells"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error getNumCells ( int res , int64_t * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 482
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_4c8b23956a5abace:
+            []char: symbol "getPentagons"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error getPentagons ( int res , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 504
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_4f07fc1f9ab79720:
+            []char: symbol "getRes0Cells"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error getRes0Cells ( H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 493
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_8e6b9f63e55b313d:
+            []char: symbol "getResolution"
+            []char: header "h3api.h.in"
+            []char: signature "int getResolution ( H3Index h )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 513
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_76877a60f679d8ff:
+            []char: symbol "greatCircleDistanceKm"
+            []char: header "h3api.h.in"
+            []char: signature "double greatCircleDistanceKm ( const LatLng * a , const LatLng * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 377
+            Aliases:
+                []char: item0 "lmx_geospatial_h3_readonly_LatLng_c4703fb709"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_23d24954330c976f:
+            []char: symbol "greatCircleDistanceM"
+            []char: header "h3api.h.in"
+            []char: signature "double greatCircleDistanceM ( const LatLng * a , const LatLng * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 381
+            Aliases:
+                []char: item0 "lmx_geospatial_h3_readonly_LatLng_c4703fb709"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_bee0d31ea285f2ba:
+            []char: symbol "greatCircleDistanceRads"
+            []char: header "h3api.h.in"
+            []char: signature "double greatCircleDistanceRads ( const LatLng * a , const LatLng * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 372
+            Aliases:
+                []char: item0 "lmx_geospatial_h3_readonly_LatLng_c4703fb709"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_fc3c954075692378:
+            []char: symbol "gridDisk"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error gridDisk ( H3Index origin , int k , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 281
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_df231f6cd707e666:
+            []char: symbol "gridDiskDistances"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error gridDiskDistances ( H3Index origin , int k , H3Index * out , int * distances )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 290
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_b1ac80c3058d483a:
+            []char: symbol "gridDiskDistancesSafe"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error gridDiskDistancesSafe ( H3Index origin , int k , H3Index * out , int * distances )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 273
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_2f19d7530c33aa03:
+            []char: symbol "gridDiskDistancesUnsafe"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error gridDiskDistancesUnsafe ( H3Index origin , int k , H3Index * out , int * distances )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 267
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_f739fc4c8ebe7ee0:
+            []char: symbol "gridDiskUnsafe"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error gridDiskUnsafe ( H3Index origin , int k , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 262
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_575e3033f7fd3a21:
+            []char: symbol "gridDisksUnsafe"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error gridDisksUnsafe ( H3Index * h3Set , int length , int k , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 277
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_5baf05c450c4bb59:
+            []char: symbol "gridDistance"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error gridDistance ( H3Index origin , H3Index h3 , int64_t * distance )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 831
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_dd0aafced9f18e7d:
+            []char: symbol "gridPathCells"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error gridPathCells ( H3Index start , H3Index end , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 844
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_2c4d276507f722f1:
+            []char: symbol "gridPathCellsSize"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error gridPathCellsSize ( H3Index start , H3Index end , int64_t * size )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 840
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_432ac1b89b76b0b2:
+            []char: symbol "gridRing"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error gridRing ( H3Index origin , int k , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 305
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_68e10bdd4d951359:
+            []char: symbol "gridRingUnsafe"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error gridRingUnsafe ( H3Index origin , int k , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 302
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_40e67fe347553716:
+            []char: symbol "h3ToString"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error h3ToString ( H3Index h , char * str , size_t sz )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 562
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_b10655bafa20744c:
+            []char: symbol "isPentagon"
+            []char: header "h3api.h.in"
+            []char: signature "int isPentagon ( H3Index h )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 680
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_610d238030215e20:
+            []char: symbol "isResClassIII"
+            []char: header "h3api.h.in"
+            []char: signature "int isResClassIII ( H3Index h )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 672
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_0aeaebae5977e899:
+            []char: symbol "isValidCell"
+            []char: header "h3api.h.in"
+            []char: signature "int isValidCell ( H3Index h )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 572
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_ca90ebd573a554e3:
+            []char: symbol "isValidDirectedEdge"
+            []char: header "h3api.h.in"
+            []char: signature "int isValidDirectedEdge ( H3Index edge )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 719
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_db4208d0f2ad0004:
+            []char: symbol "isValidIndex"
+            []char: header "h3api.h.in"
+            []char: signature "int isValidIndex ( H3Index h )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 583
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_503af3039c6f7c7a:
+            []char: symbol "isValidVertex"
+            []char: header "h3api.h.in"
+            []char: signature "int isValidVertex ( H3Index vertex )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 823
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_d81ed50642d3e02d:
+            []char: symbol "latLngToCell"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error latLngToCell ( const LatLng * g , int res , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 234
+            Aliases:
+                []char: item0 "lmx_geospatial_h3_readonly_LatLng_c4703fb709"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_cf491c4731dbb942:
+            []char: symbol "localIjToCell"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error localIjToCell ( H3Index origin , const CoordIJ * ij , uint32_t mode , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 862
+            Aliases:
+                []char: item0 "lmx_geospatial_h3_readonly_CoordIJ_0ce685c46e"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_7856ce16ab390a59:
+            []char: symbol "maxFaceCount"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error maxFaceCount ( H3Index h3 , int * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 688
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_cd976581dc68084a:
+            []char: symbol "maxGridDiskSize"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error maxGridDiskSize ( int k , int64_t * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 259
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_2e3d0bbfc419643b:
+            []char: symbol "maxGridRingSize"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error maxGridRingSize ( int k , int64_t * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 299
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_184917989a2e6a8e:
+            []char: symbol "maxPolygonToCellsSize"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error maxPolygonToCellsSize ( const GeoPolygon * geoPolygon , int res , uint32_t flags , int64_t * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 313
+            Aliases:
+                []char: item0 "lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_c219833ef68684a4:
+            []char: symbol "maxPolygonToCellsSizeExperimental"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error maxPolygonToCellsSizeExperimental ( const GeoPolygon * polygon , int res , uint32_t flags , int64_t * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 329
+            Aliases:
+                []char: item0 "lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_e0a76693bbd8bf53:
+            []char: symbol "originToDirectedEdges"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error originToDirectedEdges ( H3Index origin , H3Index * edges )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 761
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_b5117897b2caca08:
+            []char: symbol "pentagonCount"
+            []char: header "h3api.h.in"
+            []char: signature "int pentagonCount ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 501
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_e050cc2764f77753:
+            []char: symbol "polygonToCells"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error polygonToCells ( const GeoPolygon * geoPolygon , int res , uint32_t flags , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 318
+            Aliases:
+                []char: item0 "lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_1db77bd830cba99e:
+            []char: symbol "polygonToCellsExperimental"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error polygonToCellsExperimental ( const GeoPolygon * polygon , int res , uint32_t flags , int64_t size , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 333
+            Aliases:
+                []char: item0 "lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_18a4a69943cea89d:
+            []char: symbol "radsToDegs"
+            []char: header "h3api.h.in"
+            []char: signature "double radsToDegs ( double radians )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 364
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_cb5557d3d9934e9a:
+            []char: symbol "res0CellCount"
+            []char: header "h3api.h.in"
+            []char: signature "int res0CellCount ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 490
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_fc3faceedced63bf:
+            []char: symbol "reverseDirectedEdge"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error reverseDirectedEdge ( H3Index edge , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 780
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_1e0c6888c45e6c9a:
+            []char: symbol "stringToH3"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error stringToH3 ( const char * str , H3Index * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 554
+            Aliases:
+                []char: item0 "lmx_geospatial_h3_readonly_char_0d079e5d7c"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_2dc53834cea3e3c3:
+            []char: symbol "uncompactCells"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error uncompactCells ( const H3Index * compactedSet , const int64_t numCompacted , H3Index * outSet , const int64_t numOut , const int res )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 661
+            Aliases:
+                []char: item0 "lmx_geospatial_h3_readonly_H3Index_5966ee3502"
+                []char: item1 "lmx_geospatial_h3_readonly_int64_t_4e841f4da8"
+                []char: item2 "lmx_geospatial_h3_readonly_int_533db47065"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_24aa6b1d4314f7e9:
+            []char: symbol "uncompactCellsSize"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error uncompactCellsSize ( const H3Index * compactedSet , const int64_t numCompacted , const int res , int64_t * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 656
+            Aliases:
+                []char: item0 "lmx_geospatial_h3_readonly_H3Index_5966ee3502"
+                []char: item1 "lmx_geospatial_h3_readonly_int64_t_4e841f4da8"
+                []char: item2 "lmx_geospatial_h3_readonly_int_533db47065"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"
+        capi_5f918e1cda055832:
+            []char: symbol "vertexToLatLng"
+            []char: header "h3api.h.in"
+            []char: signature "H3Error vertexToLatLng ( H3Index vertex , LatLng * point )"
+            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "H3Error"
+            size_t: line 815
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::h3"

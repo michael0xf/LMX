@@ -1,0 +1,94 @@
+C99Help_xlsxio_expat:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "xlsxio:expat"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/xlsxio_expat.lmx"
+    []char: methodGuide "help/xlsxio_expat.md#method-capi_34b7ef32abb4b031"
+    Brief:
+        []char: title "Expat: parser line position"
+        []char: summary "Streaming XML parsing reports positions through 64-bit accessors, avoiding legacy 32-bit position truncation."
+        []char: operation "Parse a three-line XML document and read the final one-based line number."
+        []char: nativeSymbol "XML_GetCurrentLineNumber64"
+        []char: cDeclaration "XMLPARSEAPI ( uint64_t ) XML_GetCurrentLineNumber64 ( XML_Parser parser )"
+        []char: nativeResult "uint64_t"
+        []char: resultModel "c.uint64_t"
+        []char: adapterResult "c.uint64_t"
+        []char: version "2.11.0"
+        []char: license "MIT (library); upstream-declared KDE BSD buildsystem license for CMake files"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Expat — строка исходника"
+            []char: summary "Потоковый разбор XML с 64-битными методами чтения координат, сохраняющими полный диапазон позиций."
+            []char: operation "Разбор трёхстрочного XML-документа и чтение конечного номера строки с нумерацией от 1."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Check parsing succeeded and keep the parser live. Use the retained XML_GetCurrentLineNumber64 API; the older accessor can truncate on some platforms."
+        []char: condition01 "The fixture owns the parser and frees it with XML_ParserFree after the query. Any callbacks complete during the parse."
+    ---
+    Fixture:
+        []char: entry "capi_34b7ef32abb4b031"
+        []char: adapter "document\\markup\\XML_GetCurrentLineNumber64"
+        []char: call "document\\markup\\XML_GetCurrentLineNumber64"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "parser"
+            []char: meaning "A live XML_Parser after a successful complete XML_Parse of <root>, newline, <item/>, newline, </root>, with no trailing newline."
+    ---
+    Examples:
+        usage:
+            c.XML_Parser: parser
+            return: c.uint64_t
+            run:
+                return: document\markup\XML_GetCurrentLineNumber64(parser := parser)
+    ---
+    Tests:
+        []char: file "xlsxio_expat.help.lm2"
+        []char: entry "C99Help_xlsxio_expat\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_xlsxio_expat\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Parse a three-line XML document and read the final one-based line number."
+        behavior:
+            c.XML_Parser: parser
+            return: int
+            check:
+                c.XML_Parser: input00_00 parser
+                c.uint64_t: actual00 C99Help_xlsxio_expat\Examples\usage\run(parser := input00_00)
+                if: actual00 != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/expat/lib/expat.h"
+            int: line 974
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for XML_GetCurrentLineNumber64."
+            []char: sha256 "8dfdb5b7d0392391e74cd9cdb74455fcbebfdcfa75c5d7c6ac59fb5855af31fe"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c"
+            int: line 3032
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Updates the tracked position and returns lineNumber+1."
+            []char: sha256 "9fb20afd85f627248e637f150f5f1031bdaaed2ec3b96fd1c99d56a02fda74d9"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c"
+            int: line 2948
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The retained source documents the older narrow accessor's limitations."
+            []char: sha256 "9fb20afd85f627248e637f150f5f1031bdaaed2ec3b96fd1c99d56a02fda74d9"
+        upstream000:
+            []char: url "https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/libexpat/libexpat"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

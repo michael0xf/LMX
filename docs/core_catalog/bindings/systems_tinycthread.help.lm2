@@ -1,0 +1,89 @@
+C99Help_systems_tinycthread:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "systems:tinycthread"
+    []char: revision "2026-12-06"
+    []char: adapterFile "os.lm2"
+    []char: nativeFile "native/systems_tinycthread.lmx"
+    []char: methodGuide "help/systems_tinycthread.md#method-capi_dd46ba538bf8ad27"
+    Brief:
+        []char: title "TinyCThread: native thread identity"
+        []char: summary "A C11-style native threading layer for low-level interoperability; LMX Message coordination does not need to be rewritten with these primitives."
+        []char: operation "Compare the identities of two distinct live or still-joinable native threads."
+        []char: nativeSymbol "thrd_equal"
+        []char: cDeclaration "int thrd_equal ( thrd_t thr0 , thrd_t thr1 )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "v1.1"
+        []char: license "Zlib"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "TinyCThread — идентификаторы потоков"
+            []char: summary "C11-подобный слой системных потоков для низкоуровневой совместимости. Координация Message в LMX имеет собственную модель."
+            []char: operation "Сравнение идентификаторов двух разных нативных потоков, которые ещё выполняются или допускают join."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "The native worker can immediately return a fixed integer; its identifier remains valid until the fixture joins it."
+        []char: condition01 "The fixture checks creation, keeps the identifiers valid, and joins the worker after the comparison. No LMX handler waits for a Message reply inside a C callback."
+        []char: condition02 "The fixture owns and joins the worker; thrd_equal merely compares identifiers."
+    ---
+    Fixture:
+        []char: entry "capi_dd46ba538bf8ad27"
+        []char: adapter "os\\thread\\thrd_equal"
+        []char: call "os\\thread\\thrd_equal"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "thr0"
+            []char: meaning "The native thrd_t of a fixture owner thread that remains alive."
+        argument01:
+            []char: name "thr1"
+            []char: meaning "The thrd_t of a successfully created different worker that has not yet been joined or detached."
+    ---
+    Examples:
+        usage:
+            c.thrd_t: thr0
+            c.thrd_t: thr1
+            return: int
+            run:
+                return: os\thread\thrd_equal(thr0 := thr0; thr1 := thr1)
+    ---
+    Tests:
+        []char: file "systems_tinycthread.help.lm2"
+        []char: entry "C99Help_systems_tinycthread\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_systems_tinycthread\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Compare the identities of two distinct live or still-joinable native threads."
+        behavior:
+            c.thrd_t: thr0
+            c.thrd_t: thr1
+            return: int
+            check:
+                c.thrd_t: input00_00 thr0
+                c.thrd_t: input00_01 thr1
+                int: actual00 C99Help_systems_tinycthread\Examples\usage\run(thr0 := input00_00; thr1 := input00_01)
+                if: actual00 != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            int: line 352
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for thrd_equal."
+            []char: sha256 "d63d71c2d6d827b70828ff0943ea5a5e08d935269b6ff5de0dfe1034a2f01745"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.c"
+            int: line 403
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Uses native handle equality on Windows or pthread_equal on POSIX; distinct thread identities yield zero."
+            []char: sha256 "352aeb764b67d30bc705a8643cdc47f39de4066f61f0e20dbb6da1351b1e52ac"
+        upstream000:
+            []char: url "https://codeload.github.com/tinycthread/tinycthread/tar.gz/v1.1"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

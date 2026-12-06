@@ -1,0 +1,85 @@
+C99Help_base_decnumber:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "base:decnumber"
+    []char: revision "2026-12-06"
+    []char: adapterFile "number.lm2"
+    []char: nativeFile "native/base_decnumber.lmx"
+    []char: methodGuide "help/base_decnumber.md#method-capi_29b390a260c00729"
+    Brief:
+        []char: title "decNumber decimal arithmetic"
+        []char: summary "Decimal arithmetic with explicit precision, rounding and status contexts. Saved status words can be inspected without mutating a live context."
+        []char: operation "Check whether a saved status word contains any bits selected by a mask."
+        []char: nativeSymbol "decContextTestSavedStatus"
+        []char: cDeclaration "extern uint32_t decContextTestSavedStatus ( uint32_t , uint32_t )"
+        []char: nativeResult "uint32_t"
+        []char: resultModel "c.uint32_t"
+        []char: adapterResult "c.uint32_t"
+        []char: version "3.68"
+        []char: license "ICU License (ICU 1.8.1 and later)"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "decNumber — десятичная арифметика"
+            []char: summary "Десятичная арифметика с явными контекстами точности, округления и состояния. Сохранённые флаги состояния можно проверять без изменения текущего контекста."
+            []char: operation "Проверка наличия в сохранённом состоянии хотя бы одного бита из маски."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        []char: entry "capi_29b390a260c00729"
+        []char: adapter "number\\decimal\\decContextTestSavedStatus"
+        []char: call "number\\decimal\\decContextTestSavedStatus"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "arg1"
+            []char: meaning "Saved status bitset."
+            []char: valueNotation "5"
+        argument01:
+            []char: name "arg2"
+            []char: meaning "Mask selecting the low bit."
+            []char: valueNotation "1"
+    ---
+    Examples:
+        usage:
+            c.uint32_t: arg1
+            c.uint32_t: arg2
+            return: c.uint32_t
+            run:
+                return: number\decimal\decContextTestSavedStatus(arg1 := arg1; arg2 := arg2)
+    ---
+    Tests:
+        []char: file "base_decnumber.help.lm2"
+        []char: entry "C99Help_base_decnumber\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_base_decnumber\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Check whether a saved status word contains any bits selected by a mask."
+        behavior:
+            c.uint32_t: arg1
+            c.uint32_t: arg2
+            return: int
+            check:
+                c.uint32_t: input00_00 arg1
+                c.uint32_t: input00_01 arg2
+                c.uint32_t: actual00 C99Help_base_decnumber\Examples\usage\run(arg1 := input00_00; arg2 := input00_01)
+                if: actual00 != (1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/decnumber/decContext.c"
+            int: line 398
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Returns 1 when oldstatus & mask is nonzero, otherwise 0; no error is possible."
+            []char: sha256 "7cdfe36ed417679a08b300a3541336561ec51b480584acec96f91eefbacb65d2"
+        upstream000:
+            []char: url "https://speleotrove.com/decimal/decNumber-icu-368.zip"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://speleotrove.com/decimal/decimal.html"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

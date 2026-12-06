@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SGP4 | [Справка](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/orbit.lm2#L4) | Расчёт движения спутников и вспомогательные операции, включая гринвичское звёздное время по юлианской дате UT1. |
+| SGP4 | [Справка](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/orbit.lm2#L4) | Расчёт движения спутников и вспомогательные операции, включая гринвичское звёздное время по юлианской дате UT1. |
 
 ## Содержание
 
@@ -29,23 +29,172 @@
 | `r`, `v` | Выходные массивы по три координаты: положение в km, скорость в km/s. |
 | `epoch`, `opsmode` | Эпоха и выбранный режим SGP4 при инициализации. |
 
-- [`orbit\dpper`](../../docs/core_catalog/bindings/orbit.lm2#L56)
-- [`orbit\dscom`](../../docs/core_catalog/bindings/orbit.lm2#L74)
-- [`orbit\dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L87)
-- [`orbit\dspace`](../../docs/core_catalog/bindings/orbit.lm2#L110)
-- [`orbit\getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L140)
-- [`orbit\gstime`](../../docs/core_catalog/bindings/orbit.lm2#L216)
-- [`orbit\initl`](../../docs/core_catalog/bindings/orbit.lm2#L99)
-- [`orbit\jday`](../../docs/core_catalog/bindings/orbit.lm2#L128)
-- [`orbit\sgp4_call`](../../docs/core_catalog/bindings/orbit.lm2#L168)
-- [`orbit\sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L11)
+- [`orbit\dpper`](../../docs/core_catalog/bindings/orbit.lm2#L104)
+
+  -----------------------------------------------------------------------------
+
+  **Форма вызова:**
+
+  ```lm2
+  orbit\sgp4\dpper(e3 := input_e3; ee2 := input_ee2; peo := input_peo; pgho := input_pgho; pho := input_pho; pinco := input_pinco; plo := input_plo; se2 := input_se2; se3 := input_se3; sgh2 := input_sgh2; sgh3 := input_sgh3; sgh4 := input_sgh4; sh2 := input_sh2; sh3 := input_sh3; si2 := input_si2; si3 := input_si3; sl2 := input_sl2; sl3 := input_sl3; sl4 := input_sl4; t := input_t; xgh2 := input_xgh2; xgh3 := input_xgh3; xgh4 := input_xgh4; xh2 := input_xh2; xh3 := input_xh3; xi2 := input_xi2; xi3 := input_xi3; xl2 := input_xl2; xl3 := input_xl3; xl4 := input_xl4; zmol := input_zmol; zmos := input_zmos; init := input_init; rec := input_rec; opsmode := input_opsmode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SGP4.c:63](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L63) · [SGP4.h:251](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L251)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_e5b083b5177ef7f8).
+
+- [`orbit\dscom`](../../docs/core_catalog/bindings/orbit.lm2#L128)
+
+  -----------------------------------------------------------------------------
+
+  **Форма вызова:**
+
+  ```lm2
+  orbit\sgp4\dscom(epoch := input_epoch; ep := input_ep; argpp := input_argpp; tc := input_tc; inclp := input_inclp; nodep := input_nodep; np := input_np; rec := input_rec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SGP4.c:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L263) · [SGP4.h:260](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L260)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_9b9904d9db6a9cfc).
+
+- [`orbit\dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L142)
+
+  -----------------------------------------------------------------------------
+
+  **Форма вызова:**
+
+  ```lm2
+  orbit\sgp4\dsinit(tc := input_tc; xpidot := input_xpidot; rec := input_rec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SGP4.c:513](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L513) · [SGP4.h:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L263)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_fb4d76cc4ddbd5fc).
+
+- [`orbit\dspace`](../../docs/core_catalog/bindings/orbit.lm2#L165)
+
+  -----------------------------------------------------------------------------
+
+  **Форма вызова:**
+
+  ```lm2
+  orbit\sgp4\dspace(tc := input_tc; rec := input_rec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SGP4.c:801](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L801) · [SGP4.h:265](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L265)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_3ed810363f5a1837).
+
+- [`orbit\getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L201)
+
+  -----------------------------------------------------------------------------
+
+  **Форма вызова:**
+
+  ```lm2
+  orbit\sgp4\getgravconst(whichconst := input_whichconst; rec := input_rec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SGP4.c:1829](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1829) · [SGP4.h:273](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L273)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_335838512bf0a658).
+
+- [`orbit\gstime`](../../docs/core_catalog/bindings/orbit.lm2#L13)
+
+  -----------------------------------------------------------------------------
+
+  **Пример LMX:**
+
+  ```lm2
+  orbit\sgp4\gstime(2451545.0)
+  ```
+
+  Source-grounded example from the component help. Expected result: 4.894961212823059. Execution: NOT_RUN.
+
+  Источник: [SGP4.c:1902](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1902) · [SGP4.h:275](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L275)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_321d925afa0ec545).
+
+- [`orbit\initl`](../../docs/core_catalog/bindings/orbit.lm2#L154)
+
+  -----------------------------------------------------------------------------
+
+  **Форма вызова:**
+
+  ```lm2
+  orbit\sgp4\initl(epoch := input_epoch; rec := input_rec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SGP4.c:1013](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1013) · [SGP4.h:267](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L267)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_c8c3fa1d86f6a2b3).
+
+- [`orbit\jday`](../../docs/core_catalog/bindings/orbit.lm2#L189)
+
+  -----------------------------------------------------------------------------
+
+  **Форма вызова:**
+
+  ```lm2
+  orbit\sgp4\jday(year := input_year; mon := input_mon; day := input_day; hr := input_hr; minute := input_minute; sec := input_sec; jd := input_jd; jdfrac := input_jdfrac)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SGP4.c:1944](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1944) · [SGP4.h:277](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L277)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_66143cc0ee8ca1e7).
+
+- [`orbit\sgp4_call`](../../docs/core_catalog/bindings/orbit.lm2#L218)
+
+  -----------------------------------------------------------------------------
+
+  **Форма вызова:**
+
+  ```lm2
+  orbit\sgp4\sgp4(satrec := input_satrec; tsince := input_tsince; r := input_r; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SGP4.c:1456](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1456) · [SGP4.h:271](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L271)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_8d2e944f9c998fbb).
+
+- [`orbit\sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L26)
+
+  -----------------------------------------------------------------------------
+
+  **Форма вызова:**
+
+  ```lm2
+  orbit\sgp4\sgp4init(opsmode := input_opsmode; satrec := input_satrec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SGP4.c:1129](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1129) · [SGP4.h:269](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L269)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_e57a6d2055f8f964).
 
 <a id="example-capi_321d925afa0ec545"></a>
 ### Пример: `orbit\gstime`
 
 Вычисление гринвичского звёздного угла в радианах для юлианской даты 2451545.0.
 
-```lmx
+```lm2
 Examples:
     usage:
         double: jdut1 2451545.0
@@ -54,23 +203,21 @@ Examples:
             return: orbit\gstime(jdut1 := jdut1)
 ```
 
-В CODE этот пример можно вызвать с конкретными аргументами:
+С этими начальными значениями вызов в CODE:
 
-```lmx
-C99Help_orbits_sgp4\Examples\usage\run(2451545.0)
+```lm2
+C99Help_orbits_sgp4\Examples\usage\run()
 ```
 
-Результаты по порядку: `4.894961212823059`. Допуск: `0.000000000001`.
+Условия этого примера:
 
+- The input is a UT1 Julian date, not a Unix timestamp or UTC date string.
 
-Условия примера:
+Проверка ожидает нативный результат: `4.894961212823059 ± 0.000000000001`.
 
-- Вход — юлианская дата UT1, а не временная метка Unix или строковая дата UTC.
+[Пример LMX](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L42) · [Проверка LMX](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L54)
 
-В проверке примера ожидается: `4.894961212823059`.
-
-[Пример на LMX](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx#L42) · [Тест на LMX](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx#L56)
-
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="purpose-elements"></a>
 ## Элементы орбиты и время
@@ -82,9 +229,60 @@ C99Help_orbits_sgp4\Examples\usage\run(2451545.0)
 | `r`, `v` | Выходные массивы из трёх координат: km и km/s. |
 | `rec`, `str` | Состояние орбиты и текст эпохи TLE для `parseEpoch`. |
 
-- [`orbit\getRV`](../../docs/core_catalog/bindings/orbit.lm2#L154)
-- [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L182)
-- [`orbit\parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L194)
-- [`orbit\parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L206)
+- [`orbit\getRV`](../../docs/core_catalog/bindings/orbit.lm2#L260)
+
+  **Форма вызова:**
+
+  ```lm2
+  orbit\sgp4\getRV(tle := input_tle; minutesAfterEpoch := input_minutesAfterEpoch; r := input_r; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [TLE.h:34](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L34)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_140d403250088d3c).
+
+- [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L245)
+
+  **Форма вызова:**
+
+  ```lm2
+  orbit\sgp4\getRVForDate(tle := input_tle; millisSince1970 := input_millisSince1970; r := input_r; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [TLE.h:32](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L32)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_11f80119cd8d76ac).
+
+- [`orbit\parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L230)
+
+  **Форма вызова:**
+
+  ```lm2
+  orbit\sgp4\parseEpoch(rec := input_rec; str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [TLE.h:30](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L30)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_0a7762e8915ff483).
+
+- [`orbit\parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L273)
+
+  **Форма вызова:**
+
+  ```lm2
+  orbit\sgp4\parseLines(tle := input_tle; line1 := input_line1; line2 := input_line2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [TLE.h:28](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L28)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_d70ec05929b7d3cb).
 
 [Все группы операторов](../operators.ru.md)

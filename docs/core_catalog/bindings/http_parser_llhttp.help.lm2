@@ -1,0 +1,78 @@
+C99Help_http_parser_llhttp:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "http_parser:llhttp"
+    []char: revision "2026-12-06"
+    []char: adapterFile "net.lm2"
+    []char: nativeFile "native/http_parser_llhttp.lmx"
+    []char: methodGuide "help/http_parser_llhttp.md#method-capi_1a66d89f3f5099e5"
+    Brief:
+        []char: title "HTTP message versions"
+        []char: summary "Parse HTTP messages incrementally with explicit parser settings and optional synchronous callbacks."
+        []char: operation "Read HTTP major version 1 after parsing a complete HTTP/1.1 GET request."
+        []char: nativeSymbol "llhttp_get_http_major"
+        []char: cDeclaration "LLHTTP_EXPORT uint8_t llhttp_get_http_major ( llhttp_t * parser )"
+        []char: nativeResult "uint8_t"
+        []char: resultModel "c.uint8_t"
+        []char: adapterResult "c.uint8_t"
+        []char: version "9.4.4"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Версии сообщений HTTP"
+            []char: summary "Пошаговый разбор HTTP-сообщений с явными настройками парсера и необязательными синхронными обработчиками."
+            []char: operation "Чтение старшего номера версии HTTP, равного 1, после разбора полного запроса GET HTTP/1.1."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "The fixture checks HPE_OK before inspecting version fields and keeps parser settings/callbacks live through parsing."
+    ---
+    Fixture:
+        []char: entry "capi_1a66d89f3f5099e5"
+        []char: adapter "net\\http\\llhttp_get_http_major"
+        []char: call "net\\http\\llhttp_get_http_major"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "parser"
+            []char: meaning "Live LLHTTP request parser after successful llhttp_execute of ASCII \"GET / HTTP/1.1\\r\\nHost: example\\r\\n\\r\\n\" using initialized settings."
+    ---
+    Examples:
+        usage:
+            @c.llhttp_t: parser
+            return: c.uint8_t
+            run:
+                return: net\http\llhttp_get_http_major(parser := parser)
+    ---
+    Tests:
+        []char: file "http_parser_llhttp.help.lm2"
+        []char: entry "C99Help_http_parser_llhttp\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_http_parser_llhttp\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Read HTTP major version 1 after parsing a complete HTTP/1.1 GET request."
+        behavior:
+            @c.llhttp_t: parser
+            return: int
+            check:
+                @c.llhttp_t: input00_00 parser
+                c.uint8_t: actual00 C99Help_http_parser_llhttp\Examples\usage\run(parser := input00_00)
+                if: actual00 != (1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/llhttp/src/api.c"
+            int: line 89
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The getter returns parser->http_major."
+            []char: sha256 "0f8590206fe2f264db2825401b5fb856b979ee1363dc88b06f36dc9577afb941"
+        upstream000:
+            []char: url "https://codeload.github.com/nodejs/llhttp/tar.gz/refs/tags/release/v9.4.4"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/nodejs/llhttp/releases/tag/release/v9.4.4"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

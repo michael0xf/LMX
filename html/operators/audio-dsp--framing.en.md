@@ -12,7 +12,7 @@ A frame generator combines a header, payload and protection settings into a sign
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4636) | Streaming filters, modulation, resampling and signal-processing primitives. |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L3835) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 <a id="purpose-framing"></a>
 ## Frames and packet transmission
@@ -31,36 +31,469 @@ Construct and recognize transmission frames and packets.
 | `_callback`, `_userdata` | Completed-frame callback and user data. |
 | `_bps`, `_k`, `_m` | Bits per symbol, samples per symbol and filter delay in symbols. |
 
-- [`audio\dsp\bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L14555)
-- [`audio\dsp\bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L15609) — destroy bpacketgen object, freeing all internally-allocated memory
-- [`audio\dsp\bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L8516) — Encode a raw message into a packet suitable for transmission
-- [`audio\dsp\bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L15614)
-- [`audio\dsp\bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L15619) — print bpacketgen internals to stdout
-- [`audio\dsp\bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L10847) — re-create bpacketgen object from old object
-- [`audio\dsp\bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L13887) — Create bpacketsync object, suitable for recovering data from a bpacketgen object
-- [`audio\dsp\bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L15624) — destroy bpacketsync object, freeing all internally-allocated memory
-- [`audio\dsp\bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L8832) — run synchronizer on array of input bytes
-- [`audio\dsp\bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L9993) — execute one bit at a time
-- [`audio\dsp\bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L10009) — run synchronizer on input byte
-- [`audio\dsp\bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L10035) — run synchronizer on input symbol
-- [`audio\dsp\bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L15629) — print bpacketsync internals to stdout
-- [`audio\dsp\bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L15634) — reset bpacketsync internal state
-- [`audio\dsp\packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L13822) — Compute the number of decoded bytes before packetizing
-- [`audio\dsp\packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L13835) — Compute the number of encoded bytes after packetizing
-- [`audio\dsp\packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L15238) — Copy object including all internal objects and state
-- [`audio\dsp\packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L13809)
-- [`audio\dsp\packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L8419) — Execute the packetizer to decode an input message, return validity check of resulting data
-- [`audio\dsp\packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L8424) — Execute the packetizer to decode an input message, return validity check of resulting data
-- [`audio\dsp\packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L15243)
-- [`audio\dsp\packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L8407) — Execute the packetizer on an input message
-- [`audio\dsp\packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L15248) — Get the specified data integrity check
-- [`audio\dsp\packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L15253) — Get the length of the decoded message
-- [`audio\dsp\packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L15258) — Get the length of the encoded message
-- [`audio\dsp\packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L15263) — Get the specified inner forward error-correction scheme
-- [`audio\dsp\packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L15268) — Get the specified outer forward error-correction scheme
-- [`audio\dsp\packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L15273) — Print packetizer object internals
-- [`audio\dsp\packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L10376)
+- [`audio\dsp\bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L29084)
 
+  create bpacketgen object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bpacketgen_create(_m := input__m; _dec_msg_len := input__dec_msg_len; _crc := input__crc; _fec0 := input__fec0; _fec1 := input__fec1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bpacketgen.c:69](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/bpacketgen.c#L69) · [liquid.h:6315](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6315)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6747a2bb8f269ca3).
+
+- [`audio\dsp\bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4310)
+
+  destroy bpacketgen object, freeing all internally-allocated memory
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bpacketgen_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bpacketgen.c:183](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/bpacketgen.c#L183) · [liquid.h:6341](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6341)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1ebb598b31617b51).
+
+- [`audio\dsp\bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L12617)
+
+  Encode a raw message into a packet suitable for transmission
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bpacketgen_encode(_q := input__q; _msg_dec := input__msg_dec; _packet := input__packet)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bpacketgen.c:220](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/bpacketgen.c#L220) · [liquid.h:6350](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6350)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_133af82249948e60).
+
+- [`audio\dsp\bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L4301)
+
+  return length of full packet
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bpacketgen_get_packet_len(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bpacketgen.c:214](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/bpacketgen.c#L214) · [liquid.h:6347](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6347)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a2d1a1fc5c72f1bd).
+
+- [`audio\dsp\bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L4316)
+
+  print bpacketgen internals to stdout
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bpacketgen_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bpacketgen.c:198](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/bpacketgen.c#L198) · [liquid.h:6344](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6344)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_585c0b61e86d6c38).
+
+- [`audio\dsp\bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12638)
+
+  re-create bpacketgen object from old object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bpacketgen_recreate(_q := input__q; _m := input__m; _dec_msg_len := input__dec_msg_len; _crc := input__crc; _fec0 := input__fec0; _fec1 := input__fec1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bpacketgen.c:129](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/bpacketgen.c#L129) · [liquid.h:6327](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6327)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6dbe54c6eb169a21).
+
+- [`audio\dsp\bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L27160)
+
+  Create bpacketsync object, suitable for recovering data from a bpacketgen object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bpacketsync_create(_m := input__m; _callback := input__callback; _userdata := input__userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6368](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6368) · [liquid.h:6372](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6372)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_26d73b5f92bcfc39).
+
+- [`audio\dsp\bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4327)
+
+  destroy bpacketsync object, freeing all internally-allocated memory
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bpacketsync_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6376](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6376) · [liquid.h:6377](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6377)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_79c46ba2dfd694ff).
+
+- [`audio\dsp\bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L12693)
+
+  run synchronizer on array of input bytes
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bpacketsync_execute(_q := input__q; _bytes := input__bytes; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bpacketsync.c:212](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/bpacketsync.c#L212) · [liquid.h:6385](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6385)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1fe060d6fb4748e8).
+
+- [`audio\dsp\bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L12651)
+
+  execute one bit at a time
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bpacketsync_execute_bit(_q := input__q; _bit := input__bit)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bpacketsync.c:267](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/bpacketsync.c#L267) · [liquid.h:6407](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6407)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_41cb57fe7ad44a43).
+
+- [`audio\dsp\bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L12663)
+
+  run synchronizer on input byte
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bpacketsync_execute_byte(_q := input__q; _byte := input__byte)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bpacketsync.c:226](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/bpacketsync.c#L226) · [liquid.h:6393](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6393)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1f4eeee04f222a68).
+
+- [`audio\dsp\bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L12678)
+
+  run synchronizer on input symbol
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bpacketsync_execute_sym(_q := input__q; _sym := input__sym; _bps := input__bps)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [bpacketsync.c:243](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/bpacketsync.c#L243) · [liquid.h:6399](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6399)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c56713786f019091).
+
+- [`audio\dsp\bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L4333)
+
+  print bpacketsync internals to stdout
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bpacketsync_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6379](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6379) · [liquid.h:6380](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6380)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6d253a18adb19e08).
+
+- [`audio\dsp\bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L4339)
+
+  reset bpacketsync internal state
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\bpacketsync_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6382](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6382) · [liquid.h:6383](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6383)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_16f2091788146f74).
+
+- [`audio\dsp\packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27953)
+
+  Compute the number of decoded bytes before packetizing
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\packetizer_compute_dec_msg_len(_k := input__k; _crc := input__crc; _fec0 := input__fec0; _fec1 := input__fec1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [packetizer.c:79](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L79) · [liquid.h:1891](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1891)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e0509ea2792cc8c).
+
+- [`audio\dsp\packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27969)
+
+  Compute the number of encoded bytes after packetizing
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\packetizer_compute_enc_msg_len(_n := input__n; _crc := input__crc; _fec0 := input__fec0; _fec1 := input__fec1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [packetizer.c:61](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L61) · [liquid.h:1881](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1881)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c47abccfc805e552).
+
+- [`audio\dsp\packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L8967)
+
+  Copy object including all internal objects and state
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\packetizer_copy(_p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [packetizer.c:201](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L201) · [liquid.h:1923](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1923)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a6f2389048a44115).
+
+- [`audio\dsp\packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L27937)
+
+  Create packetizer object _n : number of uncoded input bytes
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\packetizer_create(_dec_msg_len := input__dec_msg_len; _crc := input__crc; _fec0 := input__fec0; _fec1 := input__fec1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [packetizer.c:112](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L112) · [liquid.h:1901](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1901)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d118b98c0e191797).
+
+- [`audio\dsp\packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L19813)
+
+  Execute the packetizer to decode an input message, return validity check of resulting data
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\packetizer_decode(_p := input__p; _pkt := input__pkt; _msg := input__msg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [packetizer.c:340](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L340) · [liquid.h:1957](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1957)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9422f941002f9d70).
+
+- [`audio\dsp\packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L19821)
+
+  Execute the packetizer to decode an input message, return validity check of resulting data
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\packetizer_decode_soft(_p := input__p; _pkt := input__pkt; _msg := input__msg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [packetizer.c:389](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L389) · [liquid.h:1967](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1967)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f1f159b64407bdc9).
+
+- [`audio\dsp\packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9003)
+
+  Destroy packetizer object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\packetizer_destroy(_p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [packetizer.c:217](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L217) · [liquid.h:1926](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1926)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cc9255af44f3c9d7).
+
+- [`audio\dsp\packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L19799)
+
+  Execute the packetizer on an input message
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\packetizer_encode(_p := input__p; _msg := input__msg; _pkt := input__pkt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [packetizer.c:288](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L288) · [liquid.h:1948](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1948)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0a56081a7beeff72).
+
+- [`audio\dsp\packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L8977)
+
+  Get the specified data integrity check
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\packetizer_get_crc(_p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1938](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1938) · [liquid.h:1939](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1939)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3c343c4337a5d452).
+
+- [`audio\dsp\packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L9019)
+
+  Get the length of the decoded message
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\packetizer_get_dec_msg_len(_p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [packetizer.c:261](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L261) · [liquid.h:1932](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1932)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2c1631c41a251fa8).
+
+- [`audio\dsp\packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L9025)
+
+  Get the length of the encoded message
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\packetizer_get_enc_msg_len(_p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [packetizer.c:267](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L267) · [liquid.h:1935](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1935)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d04faf613e0a7352).
+
+- [`audio\dsp\packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L8987)
+
+  Get the specified inner forward error-correction scheme
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\packetizer_get_fec0(_p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1941](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1941) · [liquid.h:1942](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1942)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0368a190a724cbcd).
+
+- [`audio\dsp\packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L8993)
+
+  Get the specified outer forward error-correction scheme
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\packetizer_get_fec1(_p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:1944](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1944) · [liquid.h:1945](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1945)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b261a0a3eb0349aa).
+
+- [`audio\dsp\packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L9009)
+
+  Print packetizer object internals
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\packetizer_print(_p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [packetizer.c:242](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L242) · [liquid.h:1929](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1929)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_82d5ea15fcb2071b).
+
+- [`audio\dsp\packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L19840)
+
+  Re-create packetizer object _n : number of uncoded input bytes
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\packetizer_recreate(_p := input__p; _dec_msg_len := input__dec_msg_len; _crc := input__crc; _fec0 := input__fec0; _fec1 := input__fec1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [packetizer.c:167](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L167) · [liquid.h:1911](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1911)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_656d0e9a5909199e).
 
 <a id="family-dsp-frame"></a>
 ### Frame generation and reception
@@ -74,111 +507,1603 @@ Construct and recognize transmission frames and packets.
 | `_callback`, `_userdata`, `_context` | Detected-frame callback and its user data. |
 | `_stats`, `_filename` | Decoding statistics and filename for diagnostic output. |
 
-- [`audio\dsp\dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L20045)
-- [`audio\dsp\dsssframe64gen_create`](../../docs/core_catalog/bindings/audio.lm2#L14832)
-- [`audio\dsp\dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L16004)
-- [`audio\dsp\dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L8253)
-- [`audio\dsp\dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L16009) — get length of assembled frame (samples)
-- [`audio\dsp\dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L16014) — print dsssframe64gen object internals
-- [`audio\dsp\dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L20050)
-- [`audio\dsp\dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L5576)
-- [`audio\dsp\dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L16019)
-- [`audio\dsp\dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L9771)
-- [`audio\dsp\dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L16024) — retrieve frame data statistics
-- [`audio\dsp\dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L16029) — get carrier offset search range [radians/sample]
-- [`audio\dsp\dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L16034)
-- [`audio\dsp\dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L16039)
-- [`audio\dsp\dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L16044)
-- [`audio\dsp\dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L16049)
-- [`audio\dsp\dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L16054) — reset frame data statistics
-- [`audio\dsp\dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L7238)
-- [`audio\dsp\dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L7774)
-- [`audio\dsp\dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L5883) — set carrier offset search range
-- [`audio\dsp\dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6416)
-- [`audio\dsp\dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L8310) — assemble a frame from an array of data
-- [`audio\dsp\dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L20134)
-- [`audio\dsp\dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L16059)
-- [`audio\dsp\dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L16064)
-- [`audio\dsp\dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L7905)
-- [`audio\dsp\dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L16069)
-- [`audio\dsp\dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L16074)
-- [`audio\dsp\dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L10166)
-- [`audio\dsp\dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L7910)
-- [`audio\dsp\dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L7915)
-- [`audio\dsp\dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L9823)
-- [`audio\dsp\dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L5581)
-- [`audio\dsp\dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L16079)
-- [`audio\dsp\dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L16084)
-- [`audio\dsp\dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L7801)
-- [`audio\dsp\dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L7072)
-- [`audio\dsp\dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L7077)
-- [`audio\dsp\dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L16089)
-- [`audio\dsp\dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L9916)
-- [`audio\dsp\dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L16094)
-- [`audio\dsp\dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L16099)
-- [`audio\dsp\dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L16104)
-- [`audio\dsp\dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L16109)
-- [`audio\dsp\dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L16114)
-- [`audio\dsp\dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L10171)
-- [`audio\dsp\dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L7920)
-- [`audio\dsp\flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L8315) — assemble a frame from an array of data
-- [`audio\dsp\flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L20139)
-- [`audio\dsp\flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L16894)
-- [`audio\dsp\flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L16899) — get length of assembled frame (samples)
-- [`audio\dsp\flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L7925)
-- [`audio\dsp\flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L16904)
-- [`audio\dsp\flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L16909) — print flexframegen object internals
-- [`audio\dsp\flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L16914) — reset flexframegen object internals
-- [`audio\dsp\flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L10176) — set length of user-defined portion of header
-- [`audio\dsp\flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L7930) — set properties for header section
-- [`audio\dsp\flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L7935)
-- [`audio\dsp\flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L9828) — write samples of assembled frame, two samples at a time, returning '1' when frame is complete, '0' otherwise.
-- [`audio\dsp\flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L20104)
-- [`audio\dsp\flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L5586)
-- [`audio\dsp\flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L16919)
-- [`audio\dsp\flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L16924)
-- [`audio\dsp\flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L7806) — Export debugging to particular file
-- [`audio\dsp\flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L7082) — enable or disable soft decoding of header
-- [`audio\dsp\flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L7087) — enable or disable soft decoding of payload
-- [`audio\dsp\flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L16929)
-- [`audio\dsp\flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L9951) — push samples through frame synchronizer
-- [`audio\dsp\flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L16934) — Get frame data statistics
-- [`audio\dsp\flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L16939) — has frame been detected?
-- [`audio\dsp\flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L16944) — print frame synchronizer internal properties
-- [`audio\dsp\flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L16949) — reset frame synchronizer internal state
-- [`audio\dsp\flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L16954) — Reset frame data statistics
-- [`audio\dsp\flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L10181) — change length of user-defined region in header
-- [`audio\dsp\flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L7940) — set properties for header section
-- [`audio\dsp\framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L20154)
-- [`audio\dsp\framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L20159)
-- [`audio\dsp\framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L16959) — Copy frame generator object
-- [`audio\dsp\framegen64_create`](../../docs/core_catalog/bindings/audio.lm2#L14837)
-- [`audio\dsp\framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L16964) — Destroy frame generator, freeing all internal memory
-- [`audio\dsp\framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L8266) — Generate frame given input header and payload fields
-- [`audio\dsp\framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L16969) — print frame generator internal properties
-- [`audio\dsp\framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L16974) — Copy frame synchronizer object
-- [`audio\dsp\framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L5591)
-- [`audio\dsp\framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L16979)
-- [`audio\dsp\framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L16984)
-- [`audio\dsp\framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L7811)
-- [`audio\dsp\framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L16989) — Destroy frame synchronizer, freeing all internal memory
-- [`audio\dsp\framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L9956) — Push samples through frame synchronizer
-- [`audio\dsp\framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L16994) — get name of last file written
-- [`audio\dsp\framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L16999) — Get frame data statistics
-- [`audio\dsp\framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L17004) — get number of files exported
-- [`audio\dsp\framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L17009) — get prefix for exporting debugging files
-- [`audio\dsp\framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L17014) — Get frame detection threshold
-- [`audio\dsp\framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L17019) — Print frame synchronizer internal properties
-- [`audio\dsp\framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L17024) — Reset frame synchronizer internal state
-- [`audio\dsp\framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L17029) — Reset frame data statistics
-- [`audio\dsp\framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L7243) — Set the callback function
-- [`audio\dsp\framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L7894) — set prefix for exporting debugging files, default: "framesync64"
-- [`audio\dsp\framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L6184) — Set carrier frequency offset detection range.
-- [`audio\dsp\framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6421) — Set frame detection threshold
-- [`audio\dsp\framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L8104) — Set the user-defined data field
-- [`audio\dsp\framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L20164) — initialize framesyncstats object on default
-- [`audio\dsp\framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L20169)
+- [`audio\dsp\dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L5131)
 
+  copy object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64gen_copy(q_orig := input_q_orig)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [dsssframe64gen.c:92](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64gen.c#L92) · [liquid.h:6650](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6650)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_188b94ea28bc2683).
+
+- [`audio\dsp\dsssframe64gen_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f5b5409f92039cc4)
+
+  create dsssframe64gen object
+
+  **Call form:** C99 f() does not establish the argument contract
+
+  Source: [liquid.h:6647](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6647) · [liquid.h:6648](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6648)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f5b5409f92039cc4).
+
+- [`audio\dsp\dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5105)
+
+  destroy dsssframe64gen object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64gen_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [dsssframe64gen.c:111](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64gen.c#L111) · [liquid.h:6653](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6653)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_588e0fd3f4624550).
+
+- [`audio\dsp\dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L13527)
+
+  generate a frame _frame : output frame samples, [size: dsssframegen64gen_get_frame_len() x 1]
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64gen_execute(_q := input__q; _header := input__header; _payload := input__payload; _buf := input__buf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6662](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6662) · [liquid.h:6667](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6667)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b1bdd55cbec5a972).
+
+- [`audio\dsp\dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L5121)
+
+  get length of assembled frame (samples)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64gen_get_frame_len(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [dsssframe64gen.c:132](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64gen.c#L132) · [liquid.h:6659](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6659)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_92e624f1aefa8c45).
+
+- [`audio\dsp\dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L5111)
+
+  print dsssframe64gen object internals
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64gen_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [dsssframe64gen.c:125](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64gen.c#L125) · [liquid.h:6656](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6656)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d4873bed6c1b4c78).
+
+- [`audio\dsp\dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L5201)
+
+  copy object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64sync_copy(q_orig := input_q_orig)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [dsssframe64sync.c:137](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L137) · [liquid.h:6680](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6680)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ad47627d7ac7ba42).
+
+- [`audio\dsp\dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L16521)
+
+  create dsssframe64sync object _context : user-defined data object passed to callback
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64sync_create(_callback := input__callback; _userdata := input__userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [dsssframe64sync.c:84](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L84) · [liquid.h:6678](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6678)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_229711158aa3fda5).
+
+- [`audio\dsp\dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5168)
+
+  destroy frame synchronizer object, freeing all internal memory
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64sync_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [dsssframe64sync.c:162](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L162) · [liquid.h:6683](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6683)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c24b53494180d880).
+
+- [`audio\dsp\dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L13593)
+
+  execute frame synchronizer
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64sync_execute(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6691](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6691) · [liquid.h:6695](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6695)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_89c8dc5a2451dac8).
+
+- [`audio\dsp\dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5142)
+
+  retrieve frame data statistics
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64sync_get_framedatastats(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [dsssframe64sync.c:270](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L270) · [liquid.h:6714](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6714)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_56e291544f62dbc7).
+
+- [`audio\dsp\dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L5152)
+
+  get carrier offset search range [radians/sample]
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64sync_get_range(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [dsssframe64sync.c:258](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L258) · [liquid.h:6704](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6704)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2f94413f9312e81a).
+
+- [`audio\dsp\dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L5158)
+
+  get detection threshold
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64sync_get_threshold(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [dsssframe64sync.c:245](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L245) · [liquid.h:6697](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6697)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3d960f65ea298991).
+
+- [`audio\dsp\dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L5173)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64sync_is_frame_open(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6686](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6686)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_008294fc5ef5b7fb).
+
+- [`audio\dsp\dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L5179)
+
+  print frame synchronizer object internals
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64sync_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [dsssframe64sync.c:176](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L176) · [liquid.h:6684](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6684)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9652b018b7237e18).
+
+- [`audio\dsp\dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5185)
+
+  reset frame synchronizer object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64sync_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [dsssframe64sync.c:186](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L186) · [liquid.h:6685](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6685)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6d63f47f2a0f2c3c).
+
+- [`audio\dsp\dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5191)
+
+  reset frame data statistics
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64sync_reset_framedatastats(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [dsssframe64sync.c:264](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L264) · [liquid.h:6711](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6711)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_933ad44dc4c1b55c).
+
+- [`audio\dsp\dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L13540)
+
+  set the callback function
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64sync_set_callback(_q := input__q; _callback := input__callback)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [dsssframe64sync.c:210](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L210) · [liquid.h:6687](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6687)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ea4b7e9471d2f296).
+
+- [`audio\dsp\dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L13578)
+
+  set the user-defined data field (context)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64sync_set_context(_q := input__q; _context := input__context)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [dsssframe64sync.c:218](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L218) · [liquid.h:6689](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6689)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aae6d3a918ac43b0).
+
+- [`audio\dsp\dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L13553)
+
+  set carrier offset search range
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64sync_set_range(_q := input__q; _dphi_max := input__dphi_max)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [dsssframe64sync.c:251](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L251) · [liquid.h:6707](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6707)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_59ec3395c283e275).
+
+- [`audio\dsp\dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L13565)
+
+  set detection threshold
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframe64sync_set_threshold(_q := input__q; _threshold := input__threshold)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [dsssframe64sync.c:238](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L238) · [liquid.h:6700](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6700)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_51c03a81ea7db8f0).
+
+- [`audio\dsp\dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L13610)
+
+  assemble a frame from an array of data
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframegen_assemble(_q := input__q; _header := input__header; _payload := input__payload; _payload_len := input__payload_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6603](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6603) · [liquid.h:6608](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6608)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4364d7069ea2676d).
+
+- [`audio\dsp\dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29650)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframegen_create(_props := input__props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6592](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6592)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_84024075c362a5f9).
+
+- [`audio\dsp\dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5211)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframegen_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6593](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6593)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a0107d13502de1dc).
+
+- [`audio\dsp\dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L5230)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframegen_getframelen(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6601](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6601)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_62f8cf6c942cc406).
+
+- [`audio\dsp\dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L13622)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframegen_getprops(_q := input__q; _props := input__props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6596](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6596)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_75e8219948c65358).
+
+- [`audio\dsp\dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L5216)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframegen_is_assembled(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6595](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6595)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e986ae60dcf3f7d1).
+
+- [`audio\dsp\dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L5221)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframegen_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6594](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6594)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e073789c307ffa62).
+
+- [`audio\dsp\dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13660)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframegen_set_header_len(_q := input__q; _len := input__len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6598](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6598)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5372d1d3e163851a).
+
+- [`audio\dsp\dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13628)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframegen_set_header_props(_q := input__q; _props := input__props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6599](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6599)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_85a3ab0ddc5fe180).
+
+- [`audio\dsp\dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L13634)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframegen_setprops(_q := input__q; _props := input__props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6597](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6597)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_61cd2a5d08815534).
+
+- [`audio\dsp\dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L13648)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframegen_write_samples(_q := input__q; _buffer := input__buffer; _buffer_len := input__buffer_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6613](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6613)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d3523d705a9486a3).
+
+- [`audio\dsp\dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16532)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframesync_create(_callback := input__callback; _userdata := input__userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6624](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6624)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1324c2aec3e279ef).
+
+- [`audio\dsp\dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L5249)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframesync_debug_disable(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6636](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6636)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e6f286b19db08c5b).
+
+- [`audio\dsp\dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L5254)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframesync_debug_enable(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6635](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6635)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b96d7347d6559b30).
+
+- [`audio\dsp\dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L13672)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframesync_debug_print(_q := input__q; _filename := input__filename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6637](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6637)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7ad5b24ce64985bb).
+
+- [`audio\dsp\dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L13684)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframesync_decode_header_soft(_q := input__q; _soft := input__soft)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6630](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6630)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e7376f1e3b8e101).
+
+- [`audio\dsp\dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L13690)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframesync_decode_payload_soft(_q := input__q; _soft := input__soft)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6631](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6631)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_dd7c876d2b9b4995).
+
+- [`audio\dsp\dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5259)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframesync_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6625](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6625)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5dc61bdfcda42068).
+
+- [`audio\dsp\dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L13716)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframesync_execute(_q := input__q; _x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6633](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6633)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4b6fe91b511fbd00).
+
+- [`audio\dsp\dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5240)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframesync_get_framedatastats(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6638](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6638)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_98c57efe88dbd64d).
+
+- [`audio\dsp\dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L5264)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframesync_is_frame_open(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6628](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6628)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cb4f0385fd10e305).
+
+- [`audio\dsp\dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L5269)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframesync_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6626](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6626)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_08495a0517b3693e).
+
+- [`audio\dsp\dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5274)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframesync_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6627](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6627)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e281a966b4c41609).
+
+- [`audio\dsp\dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5279)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframesync_reset_framedatastats(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6634](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6634)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_176ca22e23271ad6).
+
+- [`audio\dsp\dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13728)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframesync_set_header_len(_q := input__q; _len := input__len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6629](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6629)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7277e0ff0508e36c).
+
+- [`audio\dsp\dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13702)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dsssframesync_set_header_props(_q := input__q; _props := input__props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6632](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6632)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd48e0c4f3d8c82c).
+
+- [`audio\dsp\flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16268)
+
+  assemble a frame from an array of data
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframegen_assemble(_q := input__q; _header := input__header; _payload := input__payload; _payload_len := input__payload_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [flexframegen.c:338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L338) · [liquid.h:6229](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6229)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6a451e34c310d8b1).
+
+- [`audio\dsp\flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29670)
+
+  create flexframegen object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframegen_create(_props := input__props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6197](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6197) · [liquid.h:6199](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6199)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_379a0326a4d8716e).
+
+- [`audio\dsp\flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6639)
+
+  destroy flexframegen object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframegen_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6201](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6201) · [liquid.h:6202](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6202)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_84ca6c67101e0799).
+
+- [`audio\dsp\flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6667)
+
+  get length of assembled frame (samples)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframegen_getframelen(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [flexframegen.c:322](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L322) · [liquid.h:6226](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6226)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a717cccd72a14c68).
+
+- [`audio\dsp\flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L16281)
+
+  get frame properties
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframegen_getprops(_q := input__q; _props := input__props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [flexframegen.c:220](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L220) · [liquid.h:6213](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6213)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4d9dbb32d44b87c4).
+
+- [`audio\dsp\flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L6645)
+
+  Return flag indicating if frame is assembled or not
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframegen_is_assembled(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [flexframegen.c:214](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L214) · [liquid.h:6210](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6210)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4801e6e52877fd36).
+
+- [`audio\dsp\flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L6651)
+
+  print flexframegen object internals
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframegen_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [flexframegen.c:173](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L173) · [liquid.h:6204](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6204)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3e0c626d05c05dea).
+
+- [`audio\dsp\flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6657)
+
+  reset flexframegen object internals
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframegen_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [flexframegen.c:202](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L202) · [liquid.h:6207](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6207)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7534d434d3460b76).
+
+- [`audio\dsp\flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16324)
+
+  set length of user-defined portion of header
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframegen_set_header_len(_q := input__q; _len := input__len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6219](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6219) · [liquid.h:6220](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6220)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_080da2d983e95e8b).
+
+- [`audio\dsp\flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L16288)
+
+  set properties for header section
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframegen_set_header_props(_q := input__q; _props := input__props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6222](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6222) · [liquid.h:6223](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6223)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_30a107c0779dc173).
+
+- [`audio\dsp\flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L16295)
+
+  set frame properties
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframegen_setprops(_q := input__q; _props := input__props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [flexframegen.c:231](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L231) · [liquid.h:6216](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6216)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fb5143e439b441e2).
+
+- [`audio\dsp\flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16311)
+
+  write samples of assembled frame, two samples at a time, returning '1' when frame is complete, '0' otherwise. Zeros will be written to the buffer if the frame is not assembled
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframegen_write_samples(_q := input__q; _buffer := input__buffer; _buffer_len := input__buffer_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6239](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6239) · [liquid.h:6245](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6245)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e99831494893d226).
+
+- [`audio\dsp\flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29660)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframegenprops_init_default(_fgprops := input__fgprops)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6191](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6191)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0375f08b17f95e9a).
+
+- [`audio\dsp\flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16544)
+
+  create flexframesync object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframesync_create(_callback := input__callback; _userdata := input__userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [flexframesync.c:153](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L153) · [liquid.h:6253](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6253)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f6fb66f1fb6dbdf7).
+
+- [`audio\dsp\flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6688)
+
+  Disable debugging capabilities
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframesync_debug_disable(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [flexframesync.c:854](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L854) · [liquid.h:6304](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6304)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_400361135f5aba29).
+
+- [`audio\dsp\flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6694)
+
+  Enable debugging capabilities
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframesync_debug_enable(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [flexframesync.c:834](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L834) · [liquid.h:6301](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6301)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c9466bb105dcd48e).
+
+- [`audio\dsp\flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16337)
+
+  Export debugging to particular file
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframesync_debug_print(_q := input__q; _filename := input__filename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [flexframesync.c:866](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L866) · [liquid.h:6307](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6307)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b6f789967fdbeb61).
+
+- [`audio\dsp\flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L16350)
+
+  enable or disable soft decoding of header
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframesync_decode_header_soft(_q := input__q; _soft := input__soft)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6275](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6275) · [liquid.h:6276](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6276)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a9d1fc4a2616707d).
+
+- [`audio\dsp\flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L16357)
+
+  enable or disable soft decoding of payload
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframesync_decode_payload_soft(_q := input__q; _soft := input__soft)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6279](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6279) · [liquid.h:6280](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6280)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_98ba23ecf13a230a).
+
+- [`audio\dsp\flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6700)
+
+  destroy frame synchronizer
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframesync_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [flexframesync.c:243](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L243) · [liquid.h:6259](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6259)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_61f172e12d55ecc0).
+
+- [`audio\dsp\flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16385)
+
+  push samples through frame synchronizer
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframesync_execute(_q := input__q; _x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6287](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6287) · [liquid.h:6291](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6291)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_66d73bd99ac2cc82).
+
+- [`audio\dsp\flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6678)
+
+  Get frame data statistics
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframesync_get_framedatastats(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [flexframesync.c:828](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L828) · [liquid.h:6298](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6298)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a982c37d05b87e1f).
+
+- [`audio\dsp\flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6706)
+
+  has frame been detected?
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframesync_is_frame_open(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6268](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6268) · [liquid.h:6269](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6269)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_67c3e0750b1bea66).
+
+- [`audio\dsp\flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6712)
+
+  print frame synchronizer internal properties
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframesync_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [flexframesync.c:279](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L279) · [liquid.h:6262](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6262)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_543caae709a1e1c3).
+
+- [`audio\dsp\flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6718)
+
+  reset frame synchronizer internal state
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframesync_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [flexframesync.c:286](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L286) · [liquid.h:6265](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6265)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1b9ff142b517538c).
+
+- [`audio\dsp\flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6724)
+
+  Reset frame data statistics
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframesync_reset_framedatastats(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [flexframesync.c:822](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L822) · [liquid.h:6295](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6295)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a28f414e37364060).
+
+- [`audio\dsp\flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16398)
+
+  change length of user-defined region in header
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframesync_set_header_len(_q := input__q; _len := input__len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6271](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6271) · [liquid.h:6272](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6272)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b2cf1f8e86bc1433).
+
+- [`audio\dsp\flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L16370)
+
+  set properties for header section
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\flexframesync_set_header_props(_q := input__q; _props := input__props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6283](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6283) · [liquid.h:6284](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6284)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3888bf20976d3d34).
+
+- [`audio\dsp\framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L29681)
+
+  print framedatastats object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framedatastats_print(_stats := input__stats)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framedatastats.c:50](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framedatastats.c#L50) · [liquid.h:5794](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5794)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c42090331b51e284).
+
+- [`audio\dsp\framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L29687)
+
+  reset framedatastats object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framedatastats_reset(_stats := input__stats)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framedatastats.c:37](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framedatastats.c#L37) · [liquid.h:5791](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5791)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b003c17152da2437).
+
+- [`audio\dsp\framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L6735)
+
+  Copy frame generator object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framegen64_copy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framegen64.c:89](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framegen64.c#L89) · [liquid.h:6067](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6067)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_40bce3c489854aed).
+
+- [`audio\dsp\framegen64_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_93eda03a1eacaa7a)
+
+  Create frame generator
+
+  **Call form:** C99 f() does not establish the argument contract
+
+  Source: [liquid.h:6064](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6064) · [liquid.h:6065](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6065)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_93eda03a1eacaa7a).
+
+- [`audio\dsp\framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6745)
+
+  Destroy frame generator, freeing all internal memory
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framegen64_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framegen64.c:100](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framegen64.c#L100) · [liquid.h:6070](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6070)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6e6d66c3bcf9e9d1).
+
+- [`audio\dsp\framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L16415)
+
+  Generate frame given input header and payload fields
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framegen64_execute(_q := input__q; _header := input__header; _payload := input__payload; _frame := input__frame)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6076](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6076) · [liquid.h:6081](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6081)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_41956fe6dcf4bbe5).
+
+- [`audio\dsp\framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L6751)
+
+  print frame generator internal properties
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framegen64_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framegen64.c:113](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framegen64.c#L113) · [liquid.h:6073](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6073)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5db4cf5223548900).
+
+- [`audio\dsp\framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L6762)
+
+  Copy frame synchronizer object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_copy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:137](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L137) · [liquid.h:6096](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6096)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_98c33a46c7ead41c).
+
+- [`audio\dsp\framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L16556)
+
+  create framesync64 object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_create(_callback := input__callback; _userdata := input__userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:76](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L76) · [liquid.h:6090](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6090)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_41ba6446aadd75f6).
+
+- [`audio\dsp\framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6808)
+
+  DEPRECATED: disable debugging
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_debug_disable(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:299](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L299) · [liquid.h:6126](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6126)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_02d5c807150c0e1a).
+
+- [`audio\dsp\framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6814)
+
+  DEPRECATED: enable debugging
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_debug_enable(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:293](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L293) · [liquid.h:6122](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6122)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eb9934d8294868da).
+
+- [`audio\dsp\framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16441)
+
+  DEPRECATED: print debugging information
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_debug_print(_q := input__q; _filename := input__filename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:305](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L305) · [liquid.h:6130](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6130)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d37ec2ea8985bc2c).
+
+- [`audio\dsp\framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6820)
+
+  Destroy frame synchronizer, freeing all internal memory
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:172](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L172) · [liquid.h:6099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6099)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_64a803167482c02e).
+
+- [`audio\dsp\framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L16508)
+
+  Push samples through frame synchronizer
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_execute(_q := input__q; _x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6114](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6114) · [liquid.h:6118](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6118)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8fead89d1d8e4651).
+
+- [`audio\dsp\framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L6782)
+
+  get name of last file written
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_get_filename(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:367](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L367) · [liquid.h:6146](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6146)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bdadcc6e8a311a2e).
+
+- [`audio\dsp\framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6772)
+
+  Get frame data statistics
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_get_framedatastats(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:379](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L379) · [liquid.h:6168](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6168)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f49b4913919d1e06).
+
+- [`audio\dsp\framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L6848)
+
+  get number of files exported
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_get_num_files_exported(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:361](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L361) · [liquid.h:6143](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6143)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9af6c1b259c019eb).
+
+- [`audio\dsp\framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L6788)
+
+  get prefix for exporting debugging files
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_get_prefix(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:355](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L355) · [liquid.h:6140](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6140)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ead5ff7d89b095e0).
+
+- [`audio\dsp\framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6798)
+
+  Get frame detection threshold
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_get_threshold(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:312](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L312) · [liquid.h:6149](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6149)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3e93b6d313194f1d).
+
+- [`audio\dsp\framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L6826)
+
+  Print frame synchronizer internal properties
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:190](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L190) · [liquid.h:6102](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6102)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e3b66b222b669e8b).
+
+- [`audio\dsp\framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L6832)
+
+  Reset frame synchronizer internal state
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:201](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L201) · [liquid.h:6105](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6105)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6484475a513d776f).
+
+- [`audio\dsp\framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6838)
+
+  Reset frame data statistics
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_reset_framedatastats(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:373](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L373) · [liquid.h:6165](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6165)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_146665b7e8c03058).
+
+- [`audio\dsp\framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L16428)
+
+  Set the callback function
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_set_callback(_q := input__q; _callback := input__callback)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:209](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L209) · [liquid.h:6108](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6108)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_687fe70ce62297ae).
+
+- [`audio\dsp\framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L16453)
+
+  set prefix for exporting debugging files, default: "framesync64"
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_set_prefix(_q := input__q; _prefix := input__prefix)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:332](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L332) · [liquid.h:6134](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6134)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_48bdf9cf8005a6cb).
+
+- [`audio\dsp\framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L16468)
+
+  Set carrier frequency offset detection range. This allows detection and acquisition of the frame over a wider or narrower range of frequency offsets. Increasing this value allows for a larger offset, but with a higher computational cost, and the potential for a larger false alarm rate.
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_set_range(_q := input__q; _range := input__range)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:325](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L325) · [liquid.h:6157](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6157)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1a50f6be814e8e09).
+
+- [`audio\dsp\framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L16480)
+
+  Set frame detection threshold
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_set_threshold(_q := input__q; _threshold := input__threshold)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:318](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L318) · [liquid.h:6152](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6152)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_16ac8c16da9e4f11).
+
+- [`audio\dsp\framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L16493)
+
+  Set the user-defined data field
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesync64_set_userdata(_q := input__q; _userdata := input__userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesync64.c:217](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L217) · [liquid.h:6111](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6111)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a9932219d7460da2).
+
+- [`audio\dsp\framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29698)
+
+  initialize framesyncstats object on default
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesyncstats_init_default(_stats := input__stats)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesyncstats.c:55](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesyncstats.c#L55) · [liquid.h:5776](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5776)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c252a9281e6843a8).
+
+- [`audio\dsp\framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L29704)
+
+  print framesyncstats object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\framesyncstats_print(_stats := input__stats)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [framesyncstats.c:61](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesyncstats.c#L61) · [liquid.h:5779](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5779)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b9654f65796e4dd8).
 
 <a id="family-dsp-ofdm"></a>
 ### OFDM frames
@@ -192,65 +2117,931 @@ Construct and recognize transmission frames and packets.
 | `_x`, `_y`, `_buf`, `_n`, `_len` | Complex-sample buffers; one symbol includes `_M + _cp_len` samples. |
 | `_callback`, `_userdata`, `_cfo` | Reception callback with user data; `_cfo` sets carrier offset correction. |
 
-- [`audio\dsp\ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L8325) — Assemble a frame from an array of data (NULL pointers will use random data)
-- [`audio\dsp\ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L14793) — Create OFDM flexible framing generator object
-- [`audio\dsp\ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L17989)
-- [`audio\dsp\ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L17994) — Get length of frame (symbols)
-- [`audio\dsp\ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L7945) — Get frame generator properties
-- [`audio\dsp\ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L17999)
-- [`audio\dsp\ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L18004) — Print parameters, properties, etc.
-- [`audio\dsp\ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L18009) — Reset ofdmflexframegen object internals
-- [`audio\dsp\ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L10196) — Set user-defined header length
-- [`audio\dsp\ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L7950) — Set user-defined header properties
-- [`audio\dsp\ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L7955) — Set frame generator properties
-- [`audio\dsp\ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L9796) — Write samples of assembled frame
-- [`audio\dsp\ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L20144)
-- [`audio\dsp\ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14773) — create OFDM flexible framing synchronizer object
-- [`audio\dsp\ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L18014) — Disable debugging of frame synchronizer object
-- [`audio\dsp\ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L18019) — Enable debugging of frame synchronizer object
-- [`audio\dsp\ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L7826) — Export debugging data to file
-- [`audio\dsp\ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L7092) — Decode header field (soft-decision decoding)
-- [`audio\dsp\ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L7097) — Decode payload field (soft-decision decoding)
-- [`audio\dsp\ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18024)
-- [`audio\dsp\ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L9966) — Process a block of samples through the frame synchronizer
-- [`audio\dsp\ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L18029) — query the received carrier offset estimate
-- [`audio\dsp\ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L18034) — Get frame data statistics
-- [`audio\dsp\ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L18039) — query the received signal strength indication
-- [`audio\dsp\ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L18044)
-- [`audio\dsp\ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L18049) — Print parameters, properties, etc.
-- [`audio\dsp\ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L18054) — Reset frame synchronizer object internal state
-- [`audio\dsp\ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L18059) — Reset frame data statistics
-- [`audio\dsp\ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L7248) — Set the user-defined callback function
-- [`audio\dsp\ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L5746) — set the received carrier offset estimate
-- [`audio\dsp\ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L10201) — Set user-defined header length
-- [`audio\dsp\ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L7960) — Set user-defined header properties
-- [`audio\dsp\ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L8109) — Set the user-defined data field
-- [`audio\dsp\ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L13943) — initialize default subcarrier allocation
-- [`audio\dsp\ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L13674) — initialize default subcarrier allocation
-- [`audio\dsp\ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L11311) — print subcarrier allocation to screen
-- [`audio\dsp\ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L11685) — validate subcarrier type (count number of null, pilot, and data subcarriers in the allocation)
-- [`audio\dsp\ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L14726) — Create OFDM framing generator object
-- [`audio\dsp\ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18064) — Destroy OFDM framing generator object
-- [`audio\dsp\ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L18069) — Print OFDM framing generator object to stdout
-- [`audio\dsp\ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L18074)
-- [`audio\dsp\ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L9234) — Write first S0 symbol
-- [`audio\dsp\ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L9239) — Write second S0 symbol to output buffer
-- [`audio\dsp\ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L9244) — Write S1 symbol to output buffer
-- [`audio\dsp\ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L9686) — Write data symbol to output buffer
-- [`audio\dsp\ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L9152) — Write tail to output buffer
-- [`audio\dsp\ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14778) — Create OFDM framing synchronizer object
-- [`audio\dsp\ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L18079)
-- [`audio\dsp\ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L18084)
-- [`audio\dsp\ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L7831) — Export debugging to particular file
-- [`audio\dsp\ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18089) — Destroy OFDM framing synchronizer object, freeing all internal memory
-- [`audio\dsp\ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L9971) — Process sample in buffer (detect preamble, synchronize, etc.)
-- [`audio\dsp\ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L18094) — Get current carrier offset estimate
-- [`audio\dsp\ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L18099) — Get received signal strength indication (RSSI)
-- [`audio\dsp\ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L18104)
-- [`audio\dsp\ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L18109) — Print OFDM framing synchronizer object to stdout
-- [`audio\dsp\ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L18114) — Reset OFDM framing synchronizer object
-- [`audio\dsp\ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L5751) — Set carrier offset estimate
+- [`audio\dsp\ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L19447)
 
+  Assemble a frame from an array of data (NULL pointers will use random data)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframegen_assemble(_q := input__q; _header := input__header; _payload := input__payload; _payload_len := input__payload_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmflexframegen.c:387](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframegen.c#L387) · [liquid.h:6775](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6775)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cbd0a1c7605055f3).
+
+- [`audio\dsp\ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29269)
+
+  Create OFDM flexible framing generator object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframegen_create(_M := input__M; _cp_len := input__cp_len; _taper_len := input__taper_len; _p := input__p; _fgprops := input__fgprops)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmflexframegen.c:142](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframegen.c#L142) · [liquid.h:6732](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6732)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b0549607fe2fe51b).
+
+- [`audio\dsp\ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8742)
+
+  Destroy ofdmflexframegen object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframegen_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6744](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6744) · [liquid.h:6745](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6745)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f98f1cfc2f71a99b).
+
+- [`audio\dsp\ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8770)
+
+  Get length of frame (symbols)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframegen_getframelen(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmflexframegen.c:373](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframegen.c#L373) · [liquid.h:6772](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6772)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_83facd59b72c0fe4).
+
+- [`audio\dsp\ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L19475)
+
+  Get frame generator properties
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframegen_getprops(_q := input__q; _props := input__props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmflexframegen.c:282](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframegen.c#L282) · [liquid.h:6756](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6756)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9cee583588dc2c19).
+
+- [`audio\dsp\ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L8748)
+
+  Return flag indicating if frame is currently assembled
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframegen_is_assembled(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmflexframegen.c:263](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframegen.c#L263) · [liquid.h:6753](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6753)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_472821ec4b5bb10d).
+
+- [`audio\dsp\ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8754)
+
+  Print parameters, properties, etc.
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframegen_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6747](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6747) · [liquid.h:6748](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6748)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_baa6667aa07384fc).
+
+- [`audio\dsp\ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8760)
+
+  Reset ofdmflexframegen object internals
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframegen_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6750](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6750) · [liquid.h:6751](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6751)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_898e8bd50746d38e).
+
+- [`audio\dsp\ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L19502)
+
+  Set user-defined header length
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframegen_set_header_len(_q := input__q; _len := input__len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6764](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6764) · [liquid.h:6765](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6765)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0de6de26209dc00b).
+
+- [`audio\dsp\ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L19482)
+
+  Set user-defined header properties
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframegen_set_header_props(_q := input__q; _props := input__props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6768](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6768) · [liquid.h:6769](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6769)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_95d5ecae8932a104).
+
+- [`audio\dsp\ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L19489)
+
+  Set frame generator properties
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframegen_setprops(_q := input__q; _props := input__props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6760](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6760) · [liquid.h:6761](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6761)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_276aa714121ade5c).
+
+- [`audio\dsp\ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L19462)
+
+  Write samples of assembled frame
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframegen_write(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6785](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6785) · [liquid.h:6789](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6789)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_14576559d57b8b7b).
+
+- [`audio\dsp\ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29735)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframegenprops_init_default(_props := input__props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6730](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6730)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_08aff5bd6dbb2cee).
+
+- [`audio\dsp\ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L29307)
+
+  create OFDM flexible framing synchronizer object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_create(_M := input__M; _cp_len := input__cp_len; _taper_len := input__taper_len; _p := input__p; _callback := input__callback; _userdata := input__userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmflexframesync.c:132](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L132) · [liquid.h:6797](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6797)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2676a9a92898a4d4).
+
+- [`audio\dsp\ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8807)
+
+  Disable debugging of frame synchronizer object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_debug_disable(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmflexframesync.c:421](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L421) · [liquid.h:6868](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6868)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1962c2a7203fec1f).
+
+- [`audio\dsp\ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8813)
+
+  Enable debugging of frame synchronizer object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_debug_enable(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmflexframesync.c:411](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L411) · [liquid.h:6865](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6865)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b7d7d3106cd9bc78).
+
+- [`audio\dsp\ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L19528)
+
+  Export debugging data to file
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_debug_print(_q := input__q; _filename := input__filename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmflexframesync.c:427](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L427) · [liquid.h:6871](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6871)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b44a107611b946df).
+
+- [`audio\dsp\ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L19554)
+
+  Decode header field (soft-decision decoding)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_decode_header_soft(_q := input__q; _soft := input__soft)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6821](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6821) · [liquid.h:6822](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6822)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b4cf3a8a16c00489).
+
+- [`audio\dsp\ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L19561)
+
+  Decode payload field (soft-decision decoding)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_decode_payload_soft(_q := input__q; _soft := input__soft)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6825](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6825) · [liquid.h:6826](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6826)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bbf7d63a3eaf5b43).
+
+- [`audio\dsp\ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8819)
+
+  Destroy ofdmflexframesync object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6811](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6811) · [liquid.h:6812](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6812)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1877affa93198586).
+
+- [`audio\dsp\ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L19589)
+
+  Process a block of samples through the frame synchronizer
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_execute(_q := input__q; _x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6845](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6845) · [liquid.h:6846](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6846)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e896d52e2fe119ac).
+
+- [`audio\dsp\ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L8791)
+
+  query the received carrier offset estimate
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_get_cfo(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmflexframesync.c:383](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L383) · [liquid.h:6853](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6853)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_763a808f6463ae6f).
+
+- [`audio\dsp\ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8781)
+
+  Get frame data statistics
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_get_framedatastats(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmflexframesync.c:395](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L395) · [liquid.h:6859](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6859)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_af01140a5c6c1e57).
+
+- [`audio\dsp\ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L8797)
+
+  query the received signal strength indication
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_get_rssi(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmflexframesync.c:373](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L373) · [liquid.h:6850](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6850)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6f61acbcf886c5f0).
+
+- [`audio\dsp\ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8825)
+
+  Return flag indicating if frame is "open" (actively being received)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_is_frame_open(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6842](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6842) · [liquid.h:6843](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6843)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ab40e0334f84c069).
+
+- [`audio\dsp\ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8831)
+
+  Print parameters, properties, etc.
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6814](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6814) · [liquid.h:6815](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6815)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_365ec4448fed7dba).
+
+- [`audio\dsp\ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8837)
+
+  Reset frame synchronizer object internal state
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6833](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6833) · [liquid.h:6834](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6834)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e0e88958e9e90cb0).
+
+- [`audio\dsp\ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8843)
+
+  Reset frame data statistics
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_reset_framedatastats(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmflexframesync.c:389](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L389) · [liquid.h:6856](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6856)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_040af0497d448550).
+
+- [`audio\dsp\ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L19515)
+
+  Set the user-defined callback function
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_set_callback(_q := input__q; _callback := input__callback)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmflexframesync.c:343](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L343) · [liquid.h:6836](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6836)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87b416484d77b572).
+
+- [`audio\dsp\ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L19541)
+
+  set the received carrier offset estimate
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_set_cfo(_q := input__q; _cfo := input__cfo)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmflexframesync.c:401](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L401) · [liquid.h:6862](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6862)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2b8e6212099ae5c7).
+
+- [`audio\dsp\ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L19615)
+
+  Set user-defined header length
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_set_header_len(_q := input__q; _len := input__len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6817](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6817) · [liquid.h:6818](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6818)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4117b694423d2d04).
+
+- [`audio\dsp\ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L19602)
+
+  Set user-defined header properties
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_set_header_props(_q := input__q; _props := input__props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:6829](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6829) · [liquid.h:6830](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6830)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d9d9ddfb21f64a12).
+
+- [`audio\dsp\ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L19574)
+
+  Set the user-defined data field
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmflexframesync_set_userdata(_q := input__q; _userdata := input__userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmflexframesync.c:351](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L351) · [liquid.h:6839](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6839)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c701485ed65cedf7).
+
+- [`audio\dsp\ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L27330)
+
+  initialize default subcarrier allocation
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframe_init_default_sctype(_M := input__M; _p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmframe.common.c:167](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframe.common.c#L167) · [liquid.h:9706](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9706)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f56493363a1b8166).
+
+- [`audio\dsp\ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L27638)
+
+  initialize default subcarrier allocation
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframe_init_sctype_range(_M := input__M; _f0 := input__f0; _f1 := input__f1; _p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmframe.common.c:215](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframe.common.c#L215) · [liquid.h:9712](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9712)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_38af53cfa945e19d).
+
+- [`audio\dsp\ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L18354)
+
+  print subcarrier allocation to screen
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframe_print_sctype(_p := input__p; _M := input__M)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmframe.common.c:312](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframe.common.c#L312) · [liquid.h:9735](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9735)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_588cbc626e011862).
+
+- [`audio\dsp\ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L18397)
+
+  validate subcarrier type (count number of null, pilot, and data subcarriers in the allocation)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframe_validate_sctype(_p := input__p; _M := input__M; _M_null := input__M_null; _M_pilot := input__M_pilot; _M_data := input__M_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmframe.common.c:265](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframe.common.c#L265) · [liquid.h:9722](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9722)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9cad9f3cba524207).
+
+- [`audio\dsp\ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29286)
+
+  Create OFDM framing generator object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframegen_create(_M := input__M; _cp_len := input__cp_len; _taper_len := input__taper_len; _p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmframegen.c:79](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframegen.c#L79) · [liquid.h:9745](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9745)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_01e51a63626641e3).
+
+- [`audio\dsp\ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8854)
+
+  Destroy OFDM framing generator object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframegen_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmframegen.c:158](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframegen.c#L158) · [liquid.h:9755](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9755)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_373a04fb2ca9d494).
+
+- [`audio\dsp\ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8860)
+
+  Print OFDM framing generator object to stdout
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframegen_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:9758](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9758) · [liquid.h:9759](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9759)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d272eaff9eb0194b).
+
+- [`audio\dsp\ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8866)
+
+  Reset object internals
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframegen_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:9761](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9761) · [liquid.h:9762](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9762)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c069288425fb94e7).
+
+- [`audio\dsp\ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L19640)
+
+  Write first S0 symbol
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframegen_write_S0a(_q := input__q; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:9764](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9764) · [liquid.h:9765](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9765)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_57e0097f011a0e51).
+
+- [`audio\dsp\ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L19647)
+
+  Write second S0 symbol to output buffer
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframegen_write_S0b(_q := input__q; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:9768](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9768) · [liquid.h:9769](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9769)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8c94c01418fca1d6).
+
+- [`audio\dsp\ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L19654)
+
+  Write S1 symbol to output buffer
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframegen_write_S1(_q := input__q; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:9772](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9772) · [liquid.h:9773](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9773)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd4961625edd80a6).
+
+- [`audio\dsp\ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L19669)
+
+  Write data symbol to output buffer
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframegen_writesymbol(_q := input__q; _x := input__x; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:9776](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9776) · [liquid.h:9777](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9777)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4e63d56d93672a3a).
+
+- [`audio\dsp\ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L19628)
+
+  Write tail to output buffer
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframegen_writetail(_q := input__q; _x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:9781](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9781) · [liquid.h:9782](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9782)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7ae56f52ab2cb2d4).
+
+- [`audio\dsp\ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L29328)
+
+  Create OFDM framing synchronizer object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframesync_create(_M := input__M; _cp_len := input__cp_len; _taper_len := input__taper_len; _p := input__p; _callback := input__callback; _userdata := input__userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmframesync.c:172](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframesync.c#L172) · [liquid.h:9795](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9795)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8b3e336ad8cf1e99).
+
+- [`audio\dsp\ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8893)
+
+  Disable debugging capabilities
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframesync_debug_disable(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:9838](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9838) · [liquid.h:9839](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9839)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4af9d421be2b5d36).
+
+- [`audio\dsp\ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8899)
+
+  Enable debugging capabilities
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframesync_debug_enable(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmframesync.c:1137](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframesync.c#L1137) · [liquid.h:9835](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9835)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_36b0d7059cf3d1b3).
+
+- [`audio\dsp\ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L19682)
+
+  Export debugging to particular file
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframesync_debug_print(_q := input__q; _filename := input__filename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:9841](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9841) · [liquid.h:9842](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9842)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2937239d29dc38ca).
+
+- [`audio\dsp\ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8905)
+
+  Destroy OFDM framing synchronizer object, freeing all internal memory
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframesync_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:9809](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9809) · [liquid.h:9810](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9810)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_53d9880cceb2272e).
+
+- [`audio\dsp\ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L19710)
+
+  Process sample in buffer (detect preamble, synchronize, etc.)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframesync_execute(_q := input__q; _x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:9821](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9821) · [liquid.h:9822](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9822)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6a0891a6ed3c0597).
+
+- [`audio\dsp\ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L8877)
+
+  Get current carrier offset estimate
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframesync_get_cfo(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmframesync.c:450](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframesync.c#L450) · [liquid.h:9829](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9829)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_03afc6b284dc8e9c).
+
+- [`audio\dsp\ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L8883)
+
+  Get received signal strength indication (RSSI)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframesync_get_rssi(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:9826](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9826) · [liquid.h:9827](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9827)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c95c7620f3b56aed).
+
+- [`audio\dsp\ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8911)
+
+  Return flag indicating if frame is "open" (actively being received)
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframesync_is_frame_open(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:9818](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9818) · [liquid.h:9819](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9819)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_60275689a5c7bfa7).
+
+- [`audio\dsp\ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8917)
+
+  Print OFDM framing synchronizer object to stdout
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframesync_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:9812](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9812) · [liquid.h:9813](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9813)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a086fb200b0af17d).
+
+- [`audio\dsp\ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8923)
+
+  Reset OFDM framing synchronizer object
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframesync_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [liquid.h:9815](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9815) · [liquid.h:9816](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9816)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e5892420b7251082).
+
+- [`audio\dsp\ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L19695)
+
+  Set carrier offset estimate
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\ofdmframesync_set_cfo(_q := input__q; _cfo := input__cfo)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ofdmframesync.c:456](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframesync.c#L456) · [liquid.h:9832](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9832)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_92be05a91d978165).
 
 <a id="family-dsp-pilot"></a>
 ### Pilot symbols
@@ -260,9 +3051,52 @@ Construct and recognize transmission frames and packets.
 | `_q` | Processing object with current settings and history; `copy` takes the original object, `reset` resets its state. |
 | `_payload_len`, `_pilot_spacing` | Payload symbol count and spacing between inserted pilot symbols. |
 
-- [`audio\dsp\qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L20889) — get length of frame with a particular payload length and pilot spacing
-- [`audio\dsp\qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L18369) — Get length of frame including pilots [symbols]
-- [`audio\dsp\qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L18404) — Get length of frame including pilots [symbols]
+- [`audio\dsp\qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30649)
 
+  get length of frame with a particular payload length and pilot spacing
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qpilot_frame_len(_payload_len := input__payload_len; _pilot_spacing := input__pilot_spacing)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qpilotgen.c:43](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L43) · [liquid.h:5963](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5963)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4e361339a1e5358f).
+
+- [`audio\dsp\qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9425)
+
+  Get length of frame including pilots [symbols]
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qpilotgen_get_frame_len(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qpilotgen.c:150](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L150) · [liquid.h:5993](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5993)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_24cf8e8e0b02826b).
+
+- [`audio\dsp\qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9496)
+
+  Get length of frame including pilots [symbols]
+
+  **Call shape:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qpilotsync_get_frame_len(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qpilotsync.c:167](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotsync.c#L167) · [liquid.h:6029](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6029)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_30321ddc26c933ce).
 
 [All operator groups](../operators.en.md) · [Signal processing](audio-dsp.en.md)

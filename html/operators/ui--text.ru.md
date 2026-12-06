@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L9) | Построение списков UI-команд с явным контекстом и состоянием прямоугольников. |
-| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L1164) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
+| microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L9) | Построение списков UI-команд с явным контекстом и состоянием прямоугольников. |
+| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L816) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
 
 <a id="purpose-text"></a>
 ## Текст, шрифты и редактирование
@@ -35,34 +35,425 @@
 | `arg2` (`ctext`), `len` | Paste заменяет выделение текстом ctext. В поставляемой реализации len используется и как число байтов при nk_utf_len, и как число кодовых точек при вставке; для ASCII эти величины совпадают. Для произвольного UTF-8 эту функцию нельзя считать имеющей согласованный договор длины. |
 | `arg2` (`text`), `total_len` | Textedit_text принимает UTF-8 текст длиной total_len байтов и пропускает его через установленный фильтр. |
 
-- [`ui\mu_input_text`](../../docs/core_catalog/bindings/ui.lm2#L603)
-- [`ui\mu_textbox_ex`](../../docs/core_catalog/bindings/ui.lm2#L311)
-- [`ui\mu_textbox_raw`](../../docs/core_catalog/bindings/ui.lm2#L340)
-- [`ui\nk_edit_buffer`](../../docs/core_catalog/bindings/ui.lm2#L3701)
-- [`ui\nk_edit_focus`](../../docs/core_catalog/bindings/ui.lm2#L3547)
-- [`ui\nk_edit_string`](../../docs/core_catalog/bindings/ui.lm2#L3761)
-- [`ui\nk_edit_string_zero_terminated`](../../docs/core_catalog/bindings/ui.lm2#L3630)
-- [`ui\nk_edit_unfocus`](../../docs/core_catalog/bindings/ui.lm2#L5891)
-- [`ui\nk_filter_ascii`](../../docs/core_catalog/bindings/ui.lm2#L3569)
-- [`ui\nk_filter_binary`](../../docs/core_catalog/bindings/ui.lm2#L3574)
-- [`ui\nk_filter_decimal`](../../docs/core_catalog/bindings/ui.lm2#L3579)
-- [`ui\nk_filter_default`](../../docs/core_catalog/bindings/ui.lm2#L3584)
-- [`ui\nk_filter_float`](../../docs/core_catalog/bindings/ui.lm2#L3589)
-- [`ui\nk_filter_hex`](../../docs/core_catalog/bindings/ui.lm2#L3594)
-- [`ui\nk_filter_oct`](../../docs/core_catalog/bindings/ui.lm2#L3599)
-- [`ui\nk_strfilter`](../../docs/core_catalog/bindings/ui.lm2#L6751)
-- [`ui\nk_textedit_cut`](../../docs/core_catalog/bindings/ui.lm2#L6091)
-- [`ui\nk_textedit_delete`](../../docs/core_catalog/bindings/ui.lm2#L1855)
-- [`ui\nk_textedit_delete_selection`](../../docs/core_catalog/bindings/ui.lm2#L6096)
-- [`ui\nk_textedit_free`](../../docs/core_catalog/bindings/ui.lm2#L6101)
-- [`ui\nk_textedit_init`](../../docs/core_catalog/bindings/ui.lm2#L4843)
-- [`ui\nk_textedit_init_default`](../../docs/core_catalog/bindings/ui.lm2#L6106)
-- [`ui\nk_textedit_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L4865)
-- [`ui\nk_textedit_paste`](../../docs/core_catalog/bindings/ui.lm2#L4014)
-- [`ui\nk_textedit_redo`](../../docs/core_catalog/bindings/ui.lm2#L6111)
-- [`ui\nk_textedit_select_all`](../../docs/core_catalog/bindings/ui.lm2#L6116)
-- [`ui\nk_textedit_text`](../../docs/core_catalog/bindings/ui.lm2#L4026)
-- [`ui\nk_textedit_undo`](../../docs/core_catalog/bindings/ui.lm2#L6121)
+- [`ui\mu_input_text`](../../docs/core_catalog/bindings/ui.lm2#L92)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\microui\mu_input_text(ctx := input_ctx; text := input_text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [microui.h:245](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L245)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_9337684adb90e6e7).
+
+- [`ui\mu_textbox_ex`](../../docs/core_catalog/bindings/ui.lm2#L613)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\microui\mu_textbox_ex(ctx := input_ctx; buf := input_buf; bufsz := input_bufsz; opt := input_opt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [microui.h:282](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L282)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_e01993f4208da50f).
+
+- [`ui\mu_textbox_raw`](../../docs/core_catalog/bindings/ui.lm2#L597)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\microui\mu_textbox_raw(ctx := input_ctx; buf := input_buf; bufsz := input_bufsz; id := input_id; r := input_r; opt := input_opt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [microui.h:281](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L281)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_0a03f7d932efd4b6).
+
+- [`ui\nk_edit_buffer`](../../docs/core_catalog/bindings/ui.lm2#L6213)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_edit_buffer(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3758](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3758)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d2ba97851c86a56d).
+
+- [`ui\nk_edit_focus`](../../docs/core_catalog/bindings/ui.lm2#L6127)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_edit_focus(arg1 := input_arg1; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3759](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3759)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a9757643aafe22a2).
+
+- [`ui\nk_edit_string`](../../docs/core_catalog/bindings/ui.lm2#L6197)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  size_t i = 0;
+  int solve = 0;
+  {int len; char buffer[256];
+  nk_layout_row_dynamic(ctx, 35, 1);
+  len = snprintf(buffer, 256, "%.2f", *current);
+  nk_edit_string(ctx, NK_EDIT_SIMPLE, buffer, &len, 255, nk_filter_float);
+  buffer[len] = 0;
+  *current = atof(buffer);}
+
+  nk_layout_row_dynamic(ctx, 35, 4);
+  for (i = 0; i < 16; ++i) {
+      if (i >= 12 && i < 15) {
+          if (i > 12) continue;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3756](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3756) · [calculator.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/calculator.c#L19)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_26512761ebaef3bb).
+
+- [`ui\nk_edit_string_zero_terminated`](../../docs/core_catalog/bindings/ui.lm2#L6177)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  }
+  nk_layout_row_dynamic(ctx, 1, 1);
+  nk_rule_horizontal(ctx, nk_white, nk_true);
+  nk_layout_row_dynamic(ctx, 30, 2);
+  nk_label(ctx, "custom tooltip text:", NK_TEXT_LEFT);
+  nk_edit_string_zero_terminated(ctx, NK_EDIT_SIMPLE, text_buf, sizeof(text_buf), nk_filter_default);
+  nk_layout_row_dynamic(ctx, 30, 1);
+  cur_pos = nk_combo(ctx, tooltip_positions, NK_LEN(tooltip_positions), cur_pos, 25, nk_vec2(200, 200));
+
+
+  nk_layout_row_dynamic(ctx, 30, 2);
+  nk_label(ctx, "custom tooltip offset", NK_TEXT_LEFT);
+  nk_property_float(ctx, "#x", -100.0f, &offset.x, 100.0f, 5.0f, 0.5f);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3757](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3757) · [overview.c:962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L962)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5a2d24e97efbe45b).
+
+- [`ui\nk_edit_unfocus`](../../docs/core_catalog/bindings/ui.lm2#L1472)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_edit_unfocus(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3760](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3760)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6ec0df1ca23506cd).
+
+- [`ui\nk_filter_ascii`](../../docs/core_catalog/bindings/ui.lm2#L2665)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_filter_ascii(arg1 := input_arg1; unicode := input_unicode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4623](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4623)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_35acb85a2aa07290).
+
+- [`ui\nk_filter_binary`](../../docs/core_catalog/bindings/ui.lm2#L2671)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_filter_binary(arg1 := input_arg1; unicode := input_unicode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4628](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4628)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ffcd70ada3b45eba).
+
+- [`ui\nk_filter_decimal`](../../docs/core_catalog/bindings/ui.lm2#L2677)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_filter_decimal(arg1 := input_arg1; unicode := input_unicode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4625](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4625)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8820e8d8ced66def).
+
+- [`ui\nk_filter_default`](../../docs/core_catalog/bindings/ui.lm2#L2684)
+
+  filter function
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_filter_default(arg1 := input_arg1; unicode := input_unicode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4621](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4621) · [nuklear.h:4622](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4622)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1da694699efe3bde).
+
+- [`ui\nk_filter_float`](../../docs/core_catalog/bindings/ui.lm2#L2690)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_filter_float(arg1 := input_arg1; unicode := input_unicode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4624](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4624)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b5f6b15bd2ddf281).
+
+- [`ui\nk_filter_hex`](../../docs/core_catalog/bindings/ui.lm2#L2696)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_filter_hex(arg1 := input_arg1; unicode := input_unicode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4626](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4626)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_97472ab0156ec510).
+
+- [`ui\nk_filter_oct`](../../docs/core_catalog/bindings/ui.lm2#L2702)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_filter_oct(arg1 := input_arg1; unicode := input_unicode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4627](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4627)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d96ecb81144363cc).
+
+- [`ui\nk_strfilter`](../../docs/core_catalog/bindings/ui.lm2#L870)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_strfilter(text := input_text; regexp := input_regexp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4078](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4078)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8f8423aaa10bef36).
+
+- [`ui\nk_textedit_cut`](../../docs/core_catalog/bindings/ui.lm2#L1758)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_textedit_cut(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4641](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4641)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7459266e6222238e).
+
+- [`ui\nk_textedit_delete`](../../docs/core_catalog/bindings/ui.lm2#L7528)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_textedit_delete(arg1 := input_arg1; where := input_where; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4638](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4638)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_27c184e6037e4752).
+
+- [`ui\nk_textedit_delete_selection`](../../docs/core_catalog/bindings/ui.lm2#L1766)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_textedit_delete_selection(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4639](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4639)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6a3c12cecb190f31).
+
+- [`ui\nk_textedit_free`](../../docs/core_catalog/bindings/ui.lm2#L1771)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_textedit_free(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4636](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4636)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_291d19503322b363).
+
+- [`ui\nk_textedit_init`](../../docs/core_catalog/bindings/ui.lm2#L7502)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_textedit_init(arg1 := input_arg1; arg2 := input_arg2; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4634](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4634)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ce9959ff7819d8ef).
+
+- [`ui\nk_textedit_init_default`](../../docs/core_catalog/bindings/ui.lm2#L1777)
+
+  text editor
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_textedit_init_default(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4630](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4630) · [nuklear.h:4632](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4632)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7cf94e8ea44d964d).
+
+- [`ui\nk_textedit_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L7541)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_textedit_init_fixed(arg1 := input_arg1; memory := input_memory; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4635)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f7938f3c7cf151cb).
+
+- [`ui\nk_textedit_paste`](../../docs/core_catalog/bindings/ui.lm2#L7489)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_textedit_paste(arg1 := input_arg1; arg2 := input_arg2; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4642](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4642)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a87f1069cd500e57).
+
+- [`ui\nk_textedit_redo`](../../docs/core_catalog/bindings/ui.lm2#L1782)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_textedit_redo(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4644](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4644)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_96817f3ca103294e).
+
+- [`ui\nk_textedit_select_all`](../../docs/core_catalog/bindings/ui.lm2#L1787)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_textedit_select_all(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4640](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4640)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_701196cbfd3ace0e).
+
+- [`ui\nk_textedit_text`](../../docs/core_catalog/bindings/ui.lm2#L7515)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_textedit_text(arg1 := input_arg1; arg2 := input_arg2; total_len := input_total_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4637](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4637)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0c53efc7a041b69c).
+
+- [`ui\nk_textedit_undo`](../../docs/core_catalog/bindings/ui.lm2#L1792)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_textedit_undo(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4643](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4643)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c56a09053f5761ed).
 
 ### Подписи и вывод текста
 
@@ -79,30 +470,409 @@
 | `arg1`, `arg2`, `arg3`, `varargs` | Nk_labelf_colored_wrap: arg1 — контекст, arg2 — цвет, arg3 — формат, varargs — значения. |
 | `arg1`, `arg2`, `varargs` | Nk_labelf_wrap: arg1 — контекст, arg2 — формат, varargs — значения. |
 
-- [`ui\mu_label`](../../docs/core_catalog/bindings/ui.lm2#L608)
-- [`ui\mu_text`](../../docs/core_catalog/bindings/ui.lm2#L613)
-- [`ui\nk_label`](../../docs/core_catalog/bindings/ui.lm2#L4792)
-- [`ui\nk_label_colored`](../../docs/core_catalog/bindings/ui.lm2#L5151)
-- [`ui\nk_label_colored_wrap`](../../docs/core_catalog/bindings/ui.lm2#L4660)
-- [`ui\nk_label_wrap`](../../docs/core_catalog/bindings/ui.lm2#L6227)
-- [`ui\nk_labelf`](../../docs/core_catalog/bindings/ui.lm2#L3775)
-- [`ui\nk_labelf_colored`](../../docs/core_catalog/bindings/ui.lm2#L3730)
-- [`ui\nk_labelf_colored_wrap`](../../docs/core_catalog/bindings/ui.lm2#L3380)
-- [`ui\nk_labelf_wrap`](../../docs/core_catalog/bindings/ui.lm2#L3844)
-- [`ui\nk_labelfv`](../../docs/core_catalog/bindings/ui.lm2#L3672)
-- [`ui\nk_labelfv_colored`](../../docs/core_catalog/bindings/ui.lm2#L3745)
-- [`ui\nk_labelfv_colored_wrap`](../../docs/core_catalog/bindings/ui.lm2#L3059)
-- [`ui\nk_labelfv_wrap`](../../docs/core_catalog/bindings/ui.lm2#L4940)
-- [`ui\nk_link_label`](../../docs/core_catalog/bindings/ui.lm2#L4877)
-- [`ui\nk_link_label_colored`](../../docs/core_catalog/bindings/ui.lm2#L5177)
-- [`ui\nk_link_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L5094)
-- [`ui\nk_link_text`](../../docs/core_catalog/bindings/ui.lm2#L4544)
-- [`ui\nk_link_text_colored`](../../docs/core_catalog/bindings/ui.lm2#L4398)
-- [`ui\nk_link_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L5316)
-- [`ui\nk_text`](../../docs/core_catalog/bindings/ui.lm2#L4531)
-- [`ui\nk_text_colored`](../../docs/core_catalog/bindings/ui.lm2#L4384)
-- [`ui\nk_text_wrap`](../../docs/core_catalog/bindings/ui.lm2#L3997)
-- [`ui\nk_text_wrap_colored`](../../docs/core_catalog/bindings/ui.lm2#L4442)
+- [`ui\mu_label`](../../docs/core_catalog/bindings/ui.lm2#L98)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\microui\mu_label(ctx := input_ctx; text := input_text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [microui.h:278](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L278)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_7d8e27ce63444cab).
+
+- [`ui\mu_text`](../../docs/core_catalog/bindings/ui.lm2#L104)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\microui\mu_text(ctx := input_ctx; text := input_text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [microui.h:277](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L277)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_e5782e156d4eac67).
+
+- [`ui\nk_label`](../../docs/core_catalog/bindings/ui.lm2#L5146)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+              /* about popup */
+              static struct nk_rect s = {20, 100, 300, 190};
+              if (nk_popup_begin(ctx, NK_POPUP_STATIC, "About", NK_WINDOW_CLOSABLE, s))
+              {
+                  nk_layout_row_dynamic(ctx, 20, 1);
+                  nk_label(ctx, "Nuklear", NK_TEXT_LEFT);
+                  nk_label(ctx, "By Micha Mettke", NK_TEXT_LEFT);
+                  nk_label(ctx, "nuklear is licensed under the public domain License.",  NK_TEXT_LEFT);
+                  nk_popup_end(ctx);
+              } else show_app_about = nk_false;
+          }
+
+  #ifdef INCLUDE_STYLE
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3360](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3360) · [overview.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L128)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cf9b8cffa70c7e72).
+
+- [`ui\nk_label_colored`](../../docs/core_catalog/bindings/ui.lm2#L4873)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  /* Text Widgets */
+  nk_layout_row_dynamic(ctx, 20, 1);
+  nk_label(ctx, "Label aligned left", NK_TEXT_LEFT);
+  nk_label(ctx, "Label aligned centered", NK_TEXT_CENTERED);
+  nk_label(ctx, "Label aligned right", NK_TEXT_RIGHT);
+  nk_label_colored(ctx, "Blue text", NK_TEXT_LEFT, nk_rgb(0,0,255));
+  nk_label_colored(ctx, "Yellow text", NK_TEXT_LEFT, nk_rgb(255,255,0));
+  nk_text(ctx, "Text without /0", 15, NK_TEXT_RIGHT);
+
+  nk_layout_row_static(ctx, 100, 200, 1);
+  nk_label_wrap(ctx, "This is a very long line to hopefully get this text to be wrapped into multiple lines to show line wrapping");
+  nk_layout_row_dynamic(ctx, 100, 1);
+  nk_label_wrap(ctx, "This is another long text to show dynamic window changes on multiline text");
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3361](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3361) · [overview.c:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L183)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3a2555cb527745af).
+
+- [`ui\nk_label_colored_wrap`](../../docs/core_catalog/bindings/ui.lm2#L4359)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_label_colored_wrap(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3363](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3363)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a896947815831ed7).
+
+- [`ui\nk_label_wrap`](../../docs/core_catalog/bindings/ui.lm2#L5959)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      nk_label_colored(ctx, "Blue text", NK_TEXT_LEFT, nk_rgb(0,0,255));
+      nk_label_colored(ctx, "Yellow text", NK_TEXT_LEFT, nk_rgb(255,255,0));
+      nk_text(ctx, "Text without /0", 15, NK_TEXT_RIGHT);
+
+      nk_layout_row_static(ctx, 100, 200, 1);
+      nk_label_wrap(ctx, "This is a very long line to hopefully get this text to be wrapped into multiple lines to show line wrapping");
+      nk_layout_row_dynamic(ctx, 100, 1);
+      nk_label_wrap(ctx, "This is another long text to show dynamic window changes on multiline text");
+      nk_tree_pop(ctx);
+  }
+
+  if (nk_tree_push(ctx, NK_TREE_NODE, "Link", NK_MINIMIZED))
+  {
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3362](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3362) · [overview.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L188)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_07e12c9c4381649b).
+
+- [`ui\nk_labelf`](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_45c7b63a64550282)
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  option_right = nk_option_label_align(ctx, "optionA", option_right == A, NK_WIDGET_RIGHT, NK_TEXT_RIGHT) ? A : option_right;
+  option_right = nk_option_label_align(ctx, "optionB", option_right == B, NK_WIDGET_RIGHT, NK_TEXT_RIGHT) ? B : option_right;
+  option_right = nk_option_label_align(ctx, "optionC", option_right == C, NK_WIDGET_RIGHT, NK_TEXT_RIGHT) ? C : option_right;
+
+  nk_layout_row(ctx, NK_STATIC, 30, 2, ratio);
+  nk_labelf(ctx, NK_TEXT_LEFT, "Slider int");
+  nk_slider_int(ctx, 0, &int_slider, 10, 1);
+
+  nk_label(ctx, "Slider float", NK_TEXT_LEFT);
+  nk_slider_float(ctx, 0, &float_slider, 5.0, 0.5f);
+  nk_labelf(ctx, NK_TEXT_LEFT, "Progressbar: %u" , (int)prog_value);
+  nk_progress(ctx, &prog_value, 100, NK_MODIFIABLE);
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3367](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3367) · [overview.c:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L296)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_45c7b63a64550282).
+
+- [`ui\nk_labelf_colored`](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_57ace5f7d5ee8060)
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [nuklear.h:3368](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3368)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_57ace5f7d5ee8060).
+
+- [`ui\nk_labelf_colored_wrap`](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_76391607b4a98198)
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [nuklear.h:3370](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3370)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_76391607b4a98198).
+
+- [`ui\nk_labelf_wrap`](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_63eaa9e53fa9bfee)
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [nuklear.h:3369](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3369)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_63eaa9e53fa9bfee).
+
+- [`ui\nk_labelfv`](../../docs/core_catalog/bindings/ui.lm2#L6142)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_labelfv(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3371](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3371)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1ca64723801b2bc0).
+
+- [`ui\nk_labelfv_colored`](../../docs/core_catalog/bindings/ui.lm2#L6159)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_labelfv_colored(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3372](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3372)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9543c4f00706c5f4).
+
+- [`ui\nk_labelfv_colored_wrap`](../../docs/core_catalog/bindings/ui.lm2#L5076)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_labelfv_colored_wrap(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3374](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3374)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3d2d53c19fab1b17).
+
+- [`ui\nk_labelfv_wrap`](../../docs/core_catalog/bindings/ui.lm2#L5501)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_labelfv_wrap(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3373](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3373)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8afa410dc11140a2).
+
+- [`ui\nk_link_label`](../../docs/core_catalog/bindings/ui.lm2#L5179)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  }
+
+  if (nk_tree_push(ctx, NK_TREE_NODE, "Link", NK_MINIMIZED))
+  {
+      nk_layout_row_dynamic(ctx, 20, 1);
+      if (nk_link_label(ctx, "Default underlined link", NK_TEXT_LEFT))
+          fprintf(stdout, "Link pressed!\n");
+      if (nk_link_label_hover_underline(ctx, "Underline on hover", NK_TEXT_LEFT))
+          fprintf(stdout, "Hover-underline link pressed!\n");
+      if (nk_link_label_no_underline(ctx, "No underline", NK_TEXT_LEFT))
+          fprintf(stdout, "No-underline link pressed!\n");
+      if (nk_link_label_colored(ctx, "Colored link", NK_TEXT_LEFT, nk_rgb(100,160,255)))
+          fprintf(stdout, "Colored link pressed!\n");
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3389](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3389) · [overview.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L197)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_568dfb5b2c633ded).
+
+- [`ui\nk_link_label_colored`](../../docs/core_catalog/bindings/ui.lm2#L4888)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      fprintf(stdout, "Link pressed!\n");
+  if (nk_link_label_hover_underline(ctx, "Underline on hover", NK_TEXT_LEFT))
+      fprintf(stdout, "Hover-underline link pressed!\n");
+  if (nk_link_label_no_underline(ctx, "No underline", NK_TEXT_LEFT))
+      fprintf(stdout, "No-underline link pressed!\n");
+  if (nk_link_label_colored(ctx, "Colored link", NK_TEXT_LEFT, nk_rgb(100,160,255)))
+      fprintf(stdout, "Colored link pressed!\n");
+
+  nk_link_label(ctx, "Left aligned link", NK_TEXT_LEFT);
+  nk_link_label(ctx, "Centered link", NK_TEXT_CENTERED);
+  nk_link_label(ctx, "Right aligned link", NK_TEXT_RIGHT);
+
+  nk_widget_disable_begin(ctx);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3399](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3399) · [overview.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L203)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7ec7098709a3eb58).
+
+- [`ui\nk_link_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L3785)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_link_label_styled(arg1 := input_arg1; arg2 := input_arg2; title := input_title; align := input_align)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3391](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3391)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fe74c865ea6def95).
+
+- [`ui\nk_link_text`](../../docs/core_catalog/bindings/ui.lm2#L4684)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_link_text(arg1 := input_arg1; title := input_title; len := input_len; align := input_align)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3388](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3388)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_94c50a73d82209bf).
+
+- [`ui\nk_link_text_colored`](../../docs/core_catalog/bindings/ui.lm2#L3327)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_link_text_colored(arg1 := input_arg1; title := input_title; len := input_len; align := input_align; arg5 := input_arg5)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3398](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3398)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5344749a54a2ff5e).
+
+- [`ui\nk_link_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L5683)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_link_text_styled(arg1 := input_arg1; arg2 := input_arg2; title := input_title; len := input_len; align := input_align)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3390](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3390)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1be9400aaee9ee4c).
+
+- [`ui\nk_text`](../../docs/core_catalog/bindings/ui.lm2#L4669)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      nk_label(ctx, "Label aligned left", NK_TEXT_LEFT);
+      nk_label(ctx, "Label aligned centered", NK_TEXT_CENTERED);
+      nk_label(ctx, "Label aligned right", NK_TEXT_RIGHT);
+      nk_label_colored(ctx, "Blue text", NK_TEXT_LEFT, nk_rgb(0,0,255));
+      nk_label_colored(ctx, "Yellow text", NK_TEXT_LEFT, nk_rgb(255,255,0));
+      nk_text(ctx, "Text without /0", 15, NK_TEXT_RIGHT);
+
+      nk_layout_row_static(ctx, 100, 200, 1);
+      nk_label_wrap(ctx, "This is a very long line to hopefully get this text to be wrapped into multiple lines to show line wrapping");
+      nk_layout_row_dynamic(ctx, 100, 1);
+      nk_label_wrap(ctx, "This is another long text to show dynamic window changes on multiline text");
+      nk_tree_pop(ctx);
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3356](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3356) · [overview.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L185)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e17645f86d713037).
+
+- [`ui\nk_text_colored`](../../docs/core_catalog/bindings/ui.lm2#L3310)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_text_colored(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3357](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3357)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fd7a20de933e7e34).
+
+- [`ui\nk_text_wrap`](../../docs/core_catalog/bindings/ui.lm2#L5279)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_text_wrap(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3358](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3358)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_14949e21f7607f62).
+
+- [`ui\nk_text_wrap_colored`](../../docs/core_catalog/bindings/ui.lm2#L4586)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_text_wrap_colored(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3359](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3359)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d696245e1dd2d5bd).
 
 ### Кнопки и переключатели
 
@@ -115,33 +885,479 @@
 | `arg2` (`style`), `widget_alignment`, `text_alignment`, `align` | Описание стиля и отдельное выравнивание элемента и его подписи. |
 | `flags`, `value`, `active`, `active` (`is_active`), `is_active` | Check/option/select принимает текущее состояние значением и возвращает результат. Checkbox/radio/selectable получает указатель и обновляет состояние на месте. У *_flags flags — набор флагов, value — изменяемая маска. |
 
-- [`ui\nk_button_label`](../../docs/core_catalog/bindings/ui.lm2#L6398)
-- [`ui\nk_button_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L6323)
-- [`ui\nk_button_text`](../../docs/core_catalog/bindings/ui.lm2#L4055)
-- [`ui\nk_button_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L4913)
-- [`ui\nk_check_flags_label`](../../docs/core_catalog/bindings/ui.lm2#L5647)
-- [`ui\nk_check_flags_text`](../../docs/core_catalog/bindings/ui.lm2#L4588)
-- [`ui\nk_check_label`](../../docs/core_catalog/bindings/ui.lm2#L4770)
-- [`ui\nk_check_text`](../../docs/core_catalog/bindings/ui.lm2#L4482)
-- [`ui\nk_check_text_align`](../../docs/core_catalog/bindings/ui.lm2#L4254)
-- [`ui\nk_checkbox_flags_label`](../../docs/core_catalog/bindings/ui.lm2#L4927)
-- [`ui\nk_checkbox_flags_text`](../../docs/core_catalog/bindings/ui.lm2#L4331)
-- [`ui\nk_checkbox_label`](../../docs/core_catalog/bindings/ui.lm2#L6284)
-- [`ui\nk_checkbox_label_align`](../../docs/core_catalog/bindings/ui.lm2#L5000)
-- [`ui\nk_checkbox_text`](../../docs/core_catalog/bindings/ui.lm2#L4568)
-- [`ui\nk_checkbox_text_align`](../../docs/core_catalog/bindings/ui.lm2#L4364)
-- [`ui\nk_option_label`](../../docs/core_catalog/bindings/ui.lm2#L4775)
-- [`ui\nk_option_label_align`](../../docs/core_catalog/bindings/ui.lm2#L5516)
-- [`ui\nk_option_text`](../../docs/core_catalog/bindings/ui.lm2#L4487)
-- [`ui\nk_option_text_align`](../../docs/core_catalog/bindings/ui.lm2#L4269)
-- [`ui\nk_radio_label`](../../docs/core_catalog/bindings/ui.lm2#L6289)
-- [`ui\nk_radio_label_align`](../../docs/core_catalog/bindings/ui.lm2#L5005)
-- [`ui\nk_radio_text`](../../docs/core_catalog/bindings/ui.lm2#L4573)
-- [`ui\nk_radio_text_align`](../../docs/core_catalog/bindings/ui.lm2#L4369)
-- [`ui\nk_select_label`](../../docs/core_catalog/bindings/ui.lm2#L5245)
-- [`ui\nk_select_text`](../../docs/core_catalog/bindings/ui.lm2#L4223)
-- [`ui\nk_selectable_label`](../../docs/core_catalog/bindings/ui.lm2#L5530)
-- [`ui\nk_selectable_text`](../../docs/core_catalog/bindings/ui.lm2#L4284)
+- [`ui\nk_button_label`](../../docs/core_catalog/bindings/ui.lm2#L5976)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  nk_layout_row_dynamic(ctx, 35, 4);
+  for (i = 0; i < 16; ++i) {
+      if (i >= 12 && i < 15) {
+          if (i > 12) continue;
+          if (nk_button_label(ctx, "C")) {
+              a = b = op = 0; current = &a; set = 0;
+          } if (nk_button_label(ctx, "0")) {
+              *current = *current*10.0f; set = 0;
+          } if (nk_button_label(ctx, "=")) {
+              solve = 1; prev = op; op = 0;
+          }
+      } else if (((i+1) % 4)) {
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3406](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3406) · [calculator.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/calculator.c#L27)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5540182530b783ad).
+
+- [`ui\nk_button_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L3375)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_button_label_styled(arg1 := input_arg1; arg2 := input_arg2; title := input_title)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3415](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3415)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8a49bda552f27b8d).
+
+- [`ui\nk_button_text`](../../docs/core_catalog/bindings/ui.lm2#L5311)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+          *current = *current*10.0f; set = 0;
+      } if (nk_button_label(ctx, "=")) {
+          solve = 1; prev = op; op = 0;
+      }
+  } else if (((i+1) % 4)) {
+      if (nk_button_text(ctx, &numbers[(i/4)*3+i%4], 1)) {
+          *current = *current * 10.0f + numbers[(i/4)*3+i%4] - '0';
+          set = 0;
+      }
+  } else if (nk_button_text(ctx, &ops[i/4], 1)) {
+      if (!set) {
+          if (current != &b) {
+              current = &b;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3405](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3405) · [calculator.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/calculator.c#L35)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2d0fbf4f5f440f9f).
+
+- [`ui\nk_button_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L5092)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_button_text_styled(arg1 := input_arg1; arg2 := input_arg2; title := input_title; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3414](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3414)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d097665d9fa6207d).
+
+- [`ui\nk_check_flags_label`](../../docs/core_catalog/bindings/ui.lm2#L3834)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_check_flags_label(arg1 := input_arg1; arg2 := input_arg2; flags := input_flags; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3433](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3433)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2e0764138e52335d).
+
+- [`ui\nk_check_flags_text`](../../docs/core_catalog/bindings/ui.lm2#L4988)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_check_flags_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; flags := input_flags; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3434](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3434)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5033fc37e8d775d8).
+
+- [`ui\nk_check_label`](../../docs/core_catalog/bindings/ui.lm2#L4775)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_check_label(arg1 := input_arg1; arg2 := input_arg2; active := input_active)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3430](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3430)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b6445d88bd15ac1c).
+
+- [`ui\nk_check_text`](../../docs/core_catalog/bindings/ui.lm2#L4753)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_check_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; active := input_active)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3431](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3431)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_93f7f980e8f45c5d).
+
+- [`ui\nk_check_text_align`](../../docs/core_catalog/bindings/ui.lm2#L3154)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_check_text_align(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; active := input_active; widget_alignment := input_widget_alignment; text_alignment := input_text_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3432](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3432)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0805e5b5f48be561).
+
+- [`ui\nk_checkbox_flags_label`](../../docs/core_catalog/bindings/ui.lm2#L3259)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  /* window flags */
+  if (nk_tree_push(ctx, NK_TREE_TAB, "Window", NK_MINIMIZED)) {
+      nk_layout_row_dynamic(ctx, 30, 2);
+      nk_checkbox_label(ctx, "Menu", &show_menu);
+      nk_checkbox_flags_label(ctx, "Titlebar", &window_flags, NK_WINDOW_TITLE);
+      nk_checkbox_flags_label(ctx, "Border", &window_flags, NK_WINDOW_BORDER);
+      nk_checkbox_flags_label(ctx, "Resizable", &window_flags, NK_WINDOW_SCALABLE);
+      nk_checkbox_flags_label(ctx, "Movable", &window_flags, NK_WINDOW_MOVABLE);
+      nk_checkbox_flags_label(ctx, "No Scrollbar", &window_flags, NK_WINDOW_NO_SCROLLBAR);
+      nk_checkbox_flags_label(ctx, "Minimizable", &window_flags, NK_WINDOW_MINIMIZABLE);
+      nk_checkbox_flags_label(ctx, "Scale Left", &window_flags, NK_WINDOW_SCALE_LEFT);
+      nk_checkbox_label(ctx, "Disable widgets", &disable_widgets);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3439](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3439) · [overview.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L153)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_18f1794e22b038e3).
+
+- [`ui\nk_checkbox_flags_text`](../../docs/core_catalog/bindings/ui.lm2#L3733)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_checkbox_flags_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; flags := input_flags; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3440](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3440)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ee71eed95c34f7af).
+
+- [`ui\nk_checkbox_label`](../../docs/core_catalog/bindings/ui.lm2#L4054)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+          show_menu = nk_false;
+      if (nk_menu_item_label(ctx, "About", NK_TEXT_LEFT))
+          show_app_about = nk_true;
+      nk_progress(ctx, &prog, 100, NK_MODIFIABLE);
+      nk_slider_int(ctx, 0, &slider, 16, 1);
+      nk_checkbox_label(ctx, "check", &check);
+      nk_menu_end(ctx);
+  }
+  /* menu #2 */
+  nk_layout_row_push(ctx, 60);
+  if (nk_menu_begin_label(ctx, "ADVANCED", NK_TEXT_LEFT, nk_vec2(200, 600)))
+  {
+      enum menu_state {MENU_NONE,MENU_FILE, MENU_EDIT,MENU_VIEW,MENU_CHART};
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3435](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3435) · [overview.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L58)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e2b46fb10d451634).
+
+- [`ui\nk_checkbox_label_align`](../../docs/core_catalog/bindings/ui.lm2#L3191)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  static const float ratio[] = {120, 150};
+  static int range_int_value_hidden = 2048;
+
+  nk_layout_row_dynamic(ctx, 0, 1);
+  nk_checkbox_label(ctx, "CheckLeft TextLeft", &checkbox_left_text_left);
+  nk_checkbox_label_align(ctx, "CheckCenter TextRight", &checkbox_centered_text_right, NK_WIDGET_ALIGN_CENTERED | NK_WIDGET_ALIGN_MIDDLE, NK_TEXT_RIGHT);
+  nk_checkbox_label_align(ctx, "CheckRight TextRight", &checkbox_right_text_right, NK_WIDGET_LEFT, NK_TEXT_RIGHT);
+  nk_checkbox_label_align(ctx, "CheckRight TextLeft", &checkbox_right_text_left, NK_WIDGET_RIGHT, NK_TEXT_LEFT);
+
+  nk_layout_row_static(ctx, 30, 80, 3);
+  option_left = nk_option_label(ctx, "optionA", option_left == A) ? A : option_left;
+  option_left = nk_option_label(ctx, "optionB", option_left == B) ? B : option_left;
+  option_left = nk_option_label(ctx, "optionC", option_left == C) ? C : option_left;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3436](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3436) · [overview.c:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L281)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b5907a8a2eddd3d4).
+
+- [`ui\nk_checkbox_text`](../../docs/core_catalog/bindings/ui.lm2#L4246)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_checkbox_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; active := input_active)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3437](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3437)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_294c93c0a03b23e7).
+
+- [`ui\nk_checkbox_text_align`](../../docs/core_catalog/bindings/ui.lm2#L4606)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_checkbox_text_align(ctx := input_ctx; text := input_text; len := input_len; active := input_active; widget_alignment := input_widget_alignment; text_alignment := input_text_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3438](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3438)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_49ece4d902450412).
+
+- [`ui\nk_option_label`](../../docs/core_catalog/bindings/ui.lm2#L4782)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  nk_checkbox_label_align(ctx, "CheckCenter TextRight", &checkbox_centered_text_right, NK_WIDGET_ALIGN_CENTERED | NK_WIDGET_ALIGN_MIDDLE, NK_TEXT_RIGHT);
+  nk_checkbox_label_align(ctx, "CheckRight TextRight", &checkbox_right_text_right, NK_WIDGET_LEFT, NK_TEXT_RIGHT);
+  nk_checkbox_label_align(ctx, "CheckRight TextLeft", &checkbox_right_text_left, NK_WIDGET_RIGHT, NK_TEXT_LEFT);
+
+  nk_layout_row_static(ctx, 30, 80, 3);
+  option_left = nk_option_label(ctx, "optionA", option_left == A) ? A : option_left;
+  option_left = nk_option_label(ctx, "optionB", option_left == B) ? B : option_left;
+  option_left = nk_option_label(ctx, "optionC", option_left == C) ? C : option_left;
+
+  nk_layout_row_static(ctx, 30, 80, 3);
+  option_right = nk_option_label_align(ctx, "optionA", option_right == A, NK_WIDGET_RIGHT, NK_TEXT_RIGHT) ? A : option_right;
+  option_right = nk_option_label_align(ctx, "optionB", option_right == B, NK_WIDGET_RIGHT, NK_TEXT_RIGHT) ? B : option_right;
+  option_right = nk_option_label_align(ctx, "optionC", option_right == C, NK_WIDGET_RIGHT, NK_TEXT_RIGHT) ? C : option_right;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3450](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3450) · [overview.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L286)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_dd3a8455263e0a03).
+
+- [`ui\nk_option_label_align`](../../docs/core_catalog/bindings/ui.lm2#L3605)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  option_left = nk_option_label(ctx, "optionA", option_left == A) ? A : option_left;
+  option_left = nk_option_label(ctx, "optionB", option_left == B) ? B : option_left;
+  option_left = nk_option_label(ctx, "optionC", option_left == C) ? C : option_left;
+
+  nk_layout_row_static(ctx, 30, 80, 3);
+  option_right = nk_option_label_align(ctx, "optionA", option_right == A, NK_WIDGET_RIGHT, NK_TEXT_RIGHT) ? A : option_right;
+  option_right = nk_option_label_align(ctx, "optionB", option_right == B, NK_WIDGET_RIGHT, NK_TEXT_RIGHT) ? B : option_right;
+  option_right = nk_option_label_align(ctx, "optionC", option_right == C, NK_WIDGET_RIGHT, NK_TEXT_RIGHT) ? C : option_right;
+
+  nk_layout_row(ctx, NK_STATIC, 30, 2, ratio);
+  nk_labelf(ctx, NK_TEXT_LEFT, "Slider int");
+  nk_slider_int(ctx, 0, &int_slider, 10, 1);
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3451](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3451) · [overview.c:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L291)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_131e5afb640fe035).
+
+- [`ui\nk_option_text`](../../docs/core_catalog/bindings/ui.lm2#L4761)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_option_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; active := input_active)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3452](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3452)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6664d30f4a28e96e).
+
+- [`ui\nk_option_text_align`](../../docs/core_catalog/bindings/ui.lm2#L3173)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_option_text_align(ctx := input_ctx; text := input_text; len := input_len; is_active := input_is_active; widget_alignment := input_widget_alignment; text_alignment := input_text_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3453](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3453)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7ddaa50ab77d856a).
+
+- [`ui\nk_radio_label`](../../docs/core_catalog/bindings/ui.lm2#L4061)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_radio_label(arg1 := input_arg1; arg2 := input_arg2; active := input_active)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3446](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3446)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_24dc51396ac1ec6f).
+
+- [`ui\nk_radio_label_align`](../../docs/core_catalog/bindings/ui.lm2#L3200)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_radio_label_align(ctx := input_ctx; label := input_label; active := input_active; widget_alignment := input_widget_alignment; text_alignment := input_text_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3447](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3447)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e56820687cfa7b30).
+
+- [`ui\nk_radio_text`](../../docs/core_catalog/bindings/ui.lm2#L4254)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_radio_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; active := input_active)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3448](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3448)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1fbbdaafed5aafc4).
+
+- [`ui\nk_radio_text_align`](../../docs/core_catalog/bindings/ui.lm2#L4616)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_radio_text_align(ctx := input_ctx; text := input_text; len := input_len; active := input_active; widget_alignment := input_widget_alignment; text_alignment := input_text_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3449](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3449)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1e80fe78526c0410).
+
+- [`ui\nk_select_label`](../../docs/core_catalog/bindings/ui.lm2#L3343)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_select_label(arg1 := input_arg1; arg2 := input_arg2; align := input_align; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3466](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3466)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_26eaeb97705499dc).
+
+- [`ui\nk_select_text`](../../docs/core_catalog/bindings/ui.lm2#L4439)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_select_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3467](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3467)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2af1cb34b1eae6de).
+
+- [`ui\nk_selectable_label`](../../docs/core_catalog/bindings/ui.lm2#L5120)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  {
+      if (nk_tree_push(ctx, NK_TREE_NODE, "List", NK_MINIMIZED))
+      {
+          static nk_bool selected[4] = {nk_false, nk_false, nk_true, nk_false};
+          nk_layout_row_static(ctx, 18, 100, 1);
+          nk_selectable_label(ctx, "Selectable", NK_TEXT_LEFT, &selected[0]);
+          nk_selectable_label(ctx, "Selectable", NK_TEXT_LEFT, &selected[1]);
+          nk_label(ctx, "Not Selectable", NK_TEXT_LEFT);
+          nk_selectable_label(ctx, "Selectable", NK_TEXT_LEFT, &selected[2]);
+          nk_selectable_label(ctx, "Selectable", NK_TEXT_LEFT, &selected[3]);
+          nk_tree_pop(ctx);
+      }
+      if (nk_tree_push(ctx, NK_TREE_NODE, "Grid", NK_MINIMIZED))
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3459](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3459) · [overview.c:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L361)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_21a72346b4434d3f).
+
+- [`ui\nk_selectable_text`](../../docs/core_catalog/bindings/ui.lm2#L3440)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_selectable_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3460](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3460)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d06786296caa69b4).
 
 ### Меню, popup и списки
 
@@ -155,21 +1371,287 @@
 | `size`, `item_height`, `arg3` (`size`) | Высота строки и размер раскрываемого списка/меню. |
 | `alignment` (`align`), `arg2` (`flags`), `trigger_bounds`, `align`, `align` (`alignment`) | Align задаёт выравнивание текста. Contextual_begin получает flags и прямоугольник trigger_bounds, в котором открывается контекстное меню. |
 
-- [`ui\nk_combo_begin_label`](../../docs/core_catalog/bindings/ui.lm2#L4721)
-- [`ui\nk_combo_begin_text`](../../docs/core_catalog/bindings/ui.lm2#L4468)
-- [`ui\nk_combo_item_label`](../../docs/core_catalog/bindings/ui.lm2#L4804)
-- [`ui\nk_combo_item_text`](../../docs/core_catalog/bindings/ui.lm2#L4518)
-- [`ui\nk_combo_string`](../../docs/core_catalog/bindings/ui.lm2#L4144)
-- [`ui\nk_combobox_string`](../../docs/core_catalog/bindings/ui.lm2#L5348)
-- [`ui\nk_contextual_begin`](../../docs/core_catalog/bindings/ui.lm2#L3644)
-- [`ui\nk_contextual_close`](../../docs/core_catalog/bindings/ui.lm2#L5871)
-- [`ui\nk_contextual_end`](../../docs/core_catalog/bindings/ui.lm2#L5876)
-- [`ui\nk_contextual_item_label`](../../docs/core_catalog/bindings/ui.lm2#L4787)
-- [`ui\nk_contextual_item_text`](../../docs/core_catalog/bindings/ui.lm2#L4500)
-- [`ui\nk_menu_begin_label`](../../docs/core_catalog/bindings/ui.lm2#L5164)
-- [`ui\nk_menu_begin_text`](../../docs/core_catalog/bindings/ui.lm2#L4412)
-- [`ui\nk_menu_item_label`](../../docs/core_catalog/bindings/ui.lm2#L4809)
-- [`ui\nk_menu_item_text`](../../docs/core_catalog/bindings/ui.lm2#L4505)
+- [`ui\nk_combo_begin_label`](../../docs/core_catalog/bindings/ui.lm2#L3619)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      nk_combo_end(ctx);
+  }
+  /* progressbar combobox */
+  sum = prog_a + prog_b + prog_c + prog_d;
+  sprintf(buffer, "%lu", sum);
+  if (nk_combo_begin_label(ctx, buffer, nk_vec2(200,200))) {
+      nk_layout_row_dynamic(ctx, 30, 1);
+      nk_progress(ctx, &prog_a, 100, NK_MODIFIABLE);
+      nk_progress(ctx, &prog_b, 100, NK_MODIFIABLE);
+      nk_progress(ctx, &prog_c, 100, NK_MODIFIABLE);
+      nk_progress(ctx, &prog_d, 100, NK_MODIFIABLE);
+      nk_combo_end(ctx);
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3804](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3804) · [overview.c:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L479)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_53c0c62f9f7503bf).
+
+- [`ui\nk_combo_begin_text`](../../docs/core_catalog/bindings/ui.lm2#L5248)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_combo_begin_text(arg1 := input_arg1; selected := input_selected; arg3 := input_arg3; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3803](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3803)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_40fdf2d488d4cbbe).
+
+- [`ui\nk_combo_item_label`](../../docs/core_catalog/bindings/ui.lm2#L5159)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_combo_item_label(arg1 := input_arg1; arg2 := input_arg2; alignment := input_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3812](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3812)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_76cf8b2d1f4ce806).
+
+- [`ui\nk_combo_item_text`](../../docs/core_catalog/bindings/ui.lm2#L4655)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_combo_item_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; alignment := input_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3813](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3813)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d645d04a0d9b83d3).
+
+- [`ui\nk_combo_string`](../../docs/core_catalog/bindings/ui.lm2#L4737)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_combo_string(arg1 := input_arg1; items_separated_by_zeros := input_items_separated_by_zeros; selected := input_selected; count := input_count; item_height := input_item_height; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3792](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3792)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ae9e7c1c7cc22229).
+
+- [`ui\nk_combobox_string`](../../docs/core_catalog/bindings/ui.lm2#L5948)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_combobox_string(arg1 := input_arg1; items_separated_by_zeros := input_items_separated_by_zeros; selected := input_selected; count := input_count; item_height := input_item_height; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3795](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3795)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1652549cdc73b70c).
+
+- [`ui\nk_contextual_begin`](../../docs/core_catalog/bindings/ui.lm2#L6229)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+          it = it->next;
+      }
+  }
+
+  /* contextual menu */
+  if (nk_contextual_begin(ctx, 0, nk_vec2(100, 220), nk_window_get_bounds(ctx))) {
+      const char *grid_option[] = {"Show Grid", "Hide Grid"};
+      nk_layout_row_dynamic(ctx, 25, 1);
+      if (nk_contextual_item_label(ctx, "New", NK_TEXT_CENTERED))
+          node_editor_add(nodedit, "New", nk_rect(400, 260, 180, 220),
+                  nk_rgb(255, 255, 255), 1, 2);
+      if (nk_contextual_item_label(ctx, grid_option[nodedit->show_grid],NK_TEXT_CENTERED))
+          nodedit->show_grid = !nodedit->show_grid;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3825](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3825) · [node_editor.c:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L320)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4cb6b045dfb82907).
+
+- [`ui\nk_contextual_close`](../../docs/core_catalog/bindings/ui.lm2#L1462)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_contextual_close(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3832](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3832)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8b1de52ddfbd8943).
+
+- [`ui\nk_contextual_end`](../../docs/core_catalog/bindings/ui.lm2#L1467)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+          if (nk_contextual_item_label(ctx, "New", NK_TEXT_CENTERED))
+              node_editor_add(nodedit, "New", nk_rect(400, 260, 180, 220),
+                      nk_rgb(255, 255, 255), 1, 2);
+          if (nk_contextual_item_label(ctx, grid_option[nodedit->show_grid],NK_TEXT_CENTERED))
+              nodedit->show_grid = !nodedit->show_grid;
+          nk_contextual_end(ctx);
+      }
+  }
+  nk_layout_space_end(ctx);
+
+  /* window content scrolling */
+  if (nk_input_is_mouse_hovering_rect(in, nk_window_get_bounds(ctx)) &&
+      nk_input_is_mouse_down(in, NK_BUTTON_MIDDLE)) {
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3833](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3833) · [node_editor.c:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L328)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_de30ae870a43683a).
+
+- [`ui\nk_contextual_item_label`](../../docs/core_catalog/bindings/ui.lm2#L5134)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+      /* contextual menu */
+      if (nk_contextual_begin(ctx, 0, nk_vec2(100, 220), nk_window_get_bounds(ctx))) {
+          const char *grid_option[] = {"Show Grid", "Hide Grid"};
+          nk_layout_row_dynamic(ctx, 25, 1);
+          if (nk_contextual_item_label(ctx, "New", NK_TEXT_CENTERED))
+              node_editor_add(nodedit, "New", nk_rect(400, 260, 180, 220),
+                      nk_rgb(255, 255, 255), 1, 2);
+          if (nk_contextual_item_label(ctx, grid_option[nodedit->show_grid],NK_TEXT_CENTERED))
+              nodedit->show_grid = !nodedit->show_grid;
+          nk_contextual_end(ctx);
+      }
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3827](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3827) · [node_editor.c:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L323)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6c98fba67cb75096).
+
+- [`ui\nk_contextual_item_text`](../../docs/core_catalog/bindings/ui.lm2#L4632)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_contextual_item_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3826](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3826)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_106788335b145aba).
+
+- [`ui\nk_menu_begin_label`](../../docs/core_catalog/bindings/ui.lm2#L5418)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  nk_menubar_begin(ctx);
+
+  /* menu #1 */
+  nk_layout_row_begin(ctx, NK_STATIC, 25, 5);
+  nk_layout_row_push(ctx, 45);
+  if (nk_menu_begin_label(ctx, "MENU", NK_TEXT_LEFT, nk_vec2(120, 200)))
+  {
+      static size_t prog = 40;
+      static int slider = 10;
+      static nk_bool check = nk_true;
+      nk_layout_row_dynamic(ctx, 25, 1);
+      if (nk_menu_item_label(ctx, "Hide", NK_TEXT_LEFT))
+          show_menu = nk_false;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3861](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3861) · [overview.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L46)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f5bf541e7b95f252).
+
+- [`ui\nk_menu_begin_text`](../../docs/core_catalog/bindings/ui.lm2#L5701)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_menu_begin_text(arg1 := input_arg1; title := input_title; title_len := input_title_len; align := input_align; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3860](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3860)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c15071c9433d579c).
+
+- [`ui\nk_menu_item_label`](../../docs/core_catalog/bindings/ui.lm2#L5166)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  {
+      static size_t prog = 40;
+      static int slider = 10;
+      static nk_bool check = nk_true;
+      nk_layout_row_dynamic(ctx, 25, 1);
+      if (nk_menu_item_label(ctx, "Hide", NK_TEXT_LEFT))
+          show_menu = nk_false;
+      if (nk_menu_item_label(ctx, "About", NK_TEXT_LEFT))
+          show_app_about = nk_true;
+      nk_progress(ctx, &prog, 100, NK_MODIFIABLE);
+      nk_slider_int(ctx, 0, &slider, 16, 1);
+      nk_checkbox_label(ctx, "check", &check);
+      nk_menu_end(ctx);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3869](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3869) · [overview.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L52)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_47d4f413bbbf5faa).
+
+- [`ui\nk_menu_item_text`](../../docs/core_catalog/bindings/ui.lm2#L4640)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_menu_item_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3868](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3868)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_57450877b75547a0).
 
 ### Шрифты и их метрики
 
@@ -186,30 +1668,345 @@
 | `arg1` (`font`), `unicode`, `arg2` (`font`) | Find_glyph ищет кодовую точку unicode в font. Style_set/push_font получает описание шрифта интерфейса. |
 | `arg1` (`ctx`), `arg2` (`glyph`) | Контекст для выбора шрифта или ввода одного UTF-8 глифа glyph. |
 
-- [`ui\nk_font_atlas_add`](../../docs/core_catalog/bindings/ui.lm2#L6212)
-- [`ui\nk_font_atlas_add_compressed`](../../docs/core_catalog/bindings/ui.lm2#L5574)
-- [`ui\nk_font_atlas_add_compressed_base85`](../../docs/core_catalog/bindings/ui.lm2#L3956)
-- [`ui\nk_font_atlas_add_default`](../../docs/core_catalog/bindings/ui.lm2#L1727)
-- [`ui\nk_font_atlas_add_from_file`](../../docs/core_catalog/bindings/ui.lm2#L3969)
-- [`ui\nk_font_atlas_add_from_memory`](../../docs/core_catalog/bindings/ui.lm2#L5588)
-- [`ui\nk_font_atlas_bake`](../../docs/core_catalog/bindings/ui.lm2#L5501)
-- [`ui\nk_font_atlas_begin`](../../docs/core_catalog/bindings/ui.lm2#L5896)
-- [`ui\nk_font_atlas_cleanup`](../../docs/core_catalog/bindings/ui.lm2#L6408)
-- [`ui\nk_font_atlas_clear`](../../docs/core_catalog/bindings/ui.lm2#L5901)
-- [`ui\nk_font_atlas_end`](../../docs/core_catalog/bindings/ui.lm2#L3831)
-- [`ui\nk_font_atlas_init`](../../docs/core_catalog/bindings/ui.lm2#L6217)
-- [`ui\nk_font_atlas_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L6387)
-- [`ui\nk_font_atlas_init_default`](../../docs/core_catalog/bindings/ui.lm2#L5906)
-- [`ui\nk_font_chinese_glyph_ranges`](../../docs/core_catalog/bindings/ui.lm2#L5657)
-- [`ui\nk_font_config`](../../docs/core_catalog/bindings/ui.lm2#L1200)
-- [`ui\nk_font_cyrillic_glyph_ranges`](../../docs/core_catalog/bindings/ui.lm2#L5662)
-- [`ui\nk_font_default_glyph_ranges`](../../docs/core_catalog/bindings/ui.lm2#L5667) — Диапазоны кодовых точек глифов для отдельных языков.
-- [`ui\nk_font_find_glyph`](../../docs/core_catalog/bindings/ui.lm2#L3604)
-- [`ui\nk_font_korean_glyph_ranges`](../../docs/core_catalog/bindings/ui.lm2#L5672)
-- [`ui\nk_input_glyph`](../../docs/core_catalog/bindings/ui.lm2#L3531) — Преобразовать закодированный символ Unicode в UTF-8 и добавить во внутренний текстовый буфер.
-- [`ui\nk_style_pop_font`](../../docs/core_catalog/bindings/ui.lm2#L6071)
-- [`ui\nk_style_push_font`](../../docs/core_catalog/bindings/ui.lm2#L6257)
-- [`ui\nk_style_set_font`](../../docs/core_catalog/bindings/ui.lm2#L6262)
+- [`ui\nk_font_atlas_add`](../../docs/core_catalog/bindings/ui.lm2#L7093)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_atlas_add(arg1 := input_arg1; arg2 := input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4365](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4365)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ae0ce3f9f8bff94a).
+
+- [`ui\nk_font_atlas_add_compressed`](../../docs/core_catalog/bindings/ui.lm2#L7169)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_atlas_add_compressed(arg1 := input_arg1; memory := input_memory; size := input_size; height := input_height; arg5 := input_arg5)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4373](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4373)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_588b4bd87727164c).
+
+- [`ui\nk_font_atlas_add_compressed_base85`](../../docs/core_catalog/bindings/ui.lm2#L7109)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_atlas_add_compressed_base85(arg1 := input_arg1; data := input_data; height := input_height; config := input_config)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4374](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4374)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5e3941c507a1c551).
+
+- [`ui\nk_font_atlas_add_default`](../../docs/core_catalog/bindings/ui.lm2#L7151)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_atlas_add_default(arg1 := input_arg1; height := input_height; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4367](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4367)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2ee2e31dace481c9).
+
+- [`ui\nk_font_atlas_add_from_file`](../../docs/core_catalog/bindings/ui.lm2#L7124)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_atlas_add_from_file(atlas := input_atlas; file_path := input_file_path; height := input_height; arg4 := input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4371](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4371)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b5b652c2b1f975c7).
+
+- [`ui\nk_font_atlas_add_from_memory`](../../docs/core_catalog/bindings/ui.lm2#L7186)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_atlas_add_from_memory(atlas := input_atlas; memory := input_memory; size := input_size; height := input_height; config := input_config)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4369](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4369)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_bff94ae6b120038b).
+
+- [`ui\nk_font_atlas_bake`](../../docs/core_catalog/bindings/ui.lm2#L7202)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_atlas_bake(arg1 := input_arg1; width := input_width; height := input_height; arg4 := input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4375](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4375)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_528070c148d3b8d9).
+
+- [`ui\nk_font_atlas_begin`](../../docs/core_catalog/bindings/ui.lm2#L1658)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_atlas_begin(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4363](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4363)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3ff98ecb6b62586e).
+
+- [`ui\nk_font_atlas_cleanup`](../../docs/core_catalog/bindings/ui.lm2#L1676)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_atlas_cleanup(atlas := input_atlas)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4378](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4378)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_225195f93b9f65a6).
+
+- [`ui\nk_font_atlas_clear`](../../docs/core_catalog/bindings/ui.lm2#L1663)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_atlas_clear(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4379](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4379)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a5d1eb8b17162fdf).
+
+- [`ui\nk_font_atlas_end`](../../docs/core_catalog/bindings/ui.lm2#L7137)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_atlas_end(arg1 := input_arg1; tex := input_tex; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4376](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4376)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_961bd8f842e69dda).
+
+- [`ui\nk_font_atlas_init`](../../docs/core_catalog/bindings/ui.lm2#L7081)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_atlas_init(arg1 := input_arg1; arg2 := input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4361](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4361)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_465a9237e88e7986).
+
+- [`ui\nk_font_atlas_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L7070)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_atlas_init_custom(arg1 := input_arg1; persistent := input_persistent; transient := input_transient)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4362](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4362)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d3986a1d2121be9b).
+
+- [`ui\nk_font_atlas_init_default`](../../docs/core_catalog/bindings/ui.lm2#L1668)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_atlas_init_default(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4359](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4359)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3133e2c8868ab7fd).
+
+- [`ui\nk_font_chinese_glyph_ranges`](../../docs/core_catalog/bindings/ui.lm2#L8014)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_chinese_glyph_ranges()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [nuklear.h:4354](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4354)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a0d61ec036cfb78d).
+
+- [`ui\nk_font_config`](../../docs/core_catalog/bindings/ui.lm2#L1877)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_config(pixel_height := input_pixel_height)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4364](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4364)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c55e0a5ecff3945d).
+
+- [`ui\nk_font_cyrillic_glyph_ranges`](../../docs/core_catalog/bindings/ui.lm2#L8019)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_cyrillic_glyph_ranges()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [nuklear.h:4355](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4355)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_42965cd47e7fdef5).
+
+- [`ui\nk_font_default_glyph_ranges`](../../docs/core_catalog/bindings/ui.lm2#L8025)
+
+  some language glyph codepoint ranges
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_default_glyph_ranges()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [nuklear.h:4352](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4352) · [nuklear.h:4353](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4353)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_14eb968b7c6df019).
+
+- [`ui\nk_font_find_glyph`](../../docs/core_catalog/bindings/ui.lm2#L2464)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_find_glyph(arg1 := input_arg1; unicode := input_unicode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4377](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4377)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5500517c5e5ea639).
+
+- [`ui\nk_font_korean_glyph_ranges`](../../docs/core_catalog/bindings/ui.lm2#L8030)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_font_korean_glyph_ranges()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [nuklear.h:4356](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4356)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5bb1001f66b73c18).
+
+- [`ui\nk_input_glyph`](../../docs/core_catalog/bindings/ui.lm2#L5631)
+
+  Converts an encoded unicode rune into UTF-8 and copies the result into an internal text buffer.
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_input_glyph(arg1 := input_arg1; arg2 := input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:926](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L926) · [nuklear.h:939](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L939)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7a7545ccb702493b).
+
+- [`ui\nk_style_pop_font`](../../docs/core_catalog/bindings/ui.lm2#L1423)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_style_pop_font(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3946](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3946)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6b6b41f47e14c91a).
+
+- [`ui\nk_style_push_font`](../../docs/core_catalog/bindings/ui.lm2#L4923)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_style_push_font(arg1 := input_arg1; arg2 := input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3939](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3939)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4a0a2f6e00d6f60c).
+
+- [`ui\nk_style_set_font`](../../docs/core_catalog/bindings/ui.lm2#L4933)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_style_set_font(arg1 := input_arg1; arg2 := input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3934](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3934)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9690dc8b64844b99).
 
 ### Текстовые буферы и преобразования
 
@@ -228,60 +2025,423 @@
 
 Nk_str_len возвращает число кодовых точек, nk_str_len_char — число байтов.
 
-- [`ui\nk_str_append_str_char`](../../docs/core_catalog/bindings/ui.lm2#L6232)
-- [`ui\nk_str_append_text_char`](../../docs/core_catalog/bindings/ui.lm2#L3982)
-- [`ui\nk_str_at_char`](../../docs/core_catalog/bindings/ui.lm2#L1804)
-- [`ui\nk_str_at_char_const`](../../docs/core_catalog/bindings/ui.lm2#L1809)
-- [`ui\nk_str_at_const`](../../docs/core_catalog/bindings/ui.lm2#L2013)
-- [`ui\nk_str_clear`](../../docs/core_catalog/bindings/ui.lm2#L6011)
-- [`ui\nk_str_delete_chars`](../../docs/core_catalog/bindings/ui.lm2#L1838)
-- [`ui\nk_str_free`](../../docs/core_catalog/bindings/ui.lm2#L6016)
-- [`ui\nk_str_get`](../../docs/core_catalog/bindings/ui.lm2#L6021)
-- [`ui\nk_str_get_const`](../../docs/core_catalog/bindings/ui.lm2#L6026)
-- [`ui\nk_str_init`](../../docs/core_catalog/bindings/ui.lm2#L4838)
-- [`ui\nk_str_init_default`](../../docs/core_catalog/bindings/ui.lm2#L6031)
-- [`ui\nk_str_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L4860)
-- [`ui\nk_str_insert_at_char`](../../docs/core_catalog/bindings/ui.lm2#L1947)
-- [`ui\nk_str_insert_str_char`](../../docs/core_catalog/bindings/ui.lm2#L1923)
-- [`ui\nk_str_insert_text_char`](../../docs/core_catalog/bindings/ui.lm2#L1957)
-- [`ui\nk_str_len`](../../docs/core_catalog/bindings/ui.lm2#L6036)
-- [`ui\nk_str_len_char`](../../docs/core_catalog/bindings/ui.lm2#L6041)
-- [`ui\nk_str_remove_chars`](../../docs/core_catalog/bindings/ui.lm2#L1793)
-- [`ui\nk_stricmp`](../../docs/core_catalog/bindings/ui.lm2#L6697)
-- [`ui\nk_stricmpn`](../../docs/core_catalog/bindings/ui.lm2#L4067)
-- [`ui\nk_strlen`](../../docs/core_catalog/bindings/ui.lm2#L6707)
-- [`ui\nk_strmatch_fuzzy_string`](../../docs/core_catalog/bindings/ui.lm2#L6740)
-- [`ui\nk_strmatch_fuzzy_text`](../../docs/core_catalog/bindings/ui.lm2#L2031)
-- [`ui\nk_strtod`](../../docs/core_catalog/bindings/ui.lm2#L6718)
-- [`ui\nk_strtof`](../../docs/core_catalog/bindings/ui.lm2#L6723)
-- [`ui\nk_strtoi`](../../docs/core_catalog/bindings/ui.lm2#L6728)
+- [`ui\nk_str_append_str_char`](../../docs/core_catalog/bindings/ui.lm2#L7262)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_append_str_char(arg1 := input_arg1; arg2 := input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4496](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4496)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c5ca31253640f840).
+
+- [`ui\nk_str_append_text_char`](../../docs/core_catalog/bindings/ui.lm2#L7296)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_append_text_char(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4495](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4495)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b08bcf42e0780803).
+
+- [`ui\nk_str_at_char`](../../docs/core_catalog/bindings/ui.lm2#L7325)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_at_char(arg1 := input_arg1; pos := input_pos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4517](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4517)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0aa659f5434cfad8).
+
+- [`ui\nk_str_at_char_const`](../../docs/core_catalog/bindings/ui.lm2#L2626)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_at_char_const(arg1 := input_arg1; pos := input_pos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4520](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4520)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_009d8c5143397d56).
+
+- [`ui\nk_str_at_const`](../../docs/core_catalog/bindings/ui.lm2#L2653)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_at_const(arg1 := input_arg1; pos := input_pos; unicode := input_unicode; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4521](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4521)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8ef7f14653648a81).
+
+- [`ui\nk_str_clear`](../../docs/core_catalog/bindings/ui.lm2#L1738)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_clear(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4492](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4492)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fe0c7ac3c626f6ef).
+
+- [`ui\nk_str_delete_chars`](../../docs/core_catalog/bindings/ui.lm2#L7439)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_delete_chars(arg1 := input_arg1; pos := input_pos; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4514](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4514)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_71d9501b68fa36b2).
+
+- [`ui\nk_str_free`](../../docs/core_catalog/bindings/ui.lm2#L1743)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_free(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4493](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4493)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b9bac94579067d58).
+
+- [`ui\nk_str_get`](../../docs/core_catalog/bindings/ui.lm2#L1730)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_get(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4523](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4523)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_221c7ae77b2a0d45).
+
+- [`ui\nk_str_get_const`](../../docs/core_catalog/bindings/ui.lm2#L1297)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_get_const(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4524](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4524)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8c5438742e7f03ec).
+
+- [`ui\nk_str_init`](../../docs/core_catalog/bindings/ui.lm2#L7238)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_init(arg1 := input_arg1; arg2 := input_arg2; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4490](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4490)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5648aa1b78e6d76e).
+
+- [`ui\nk_str_init_default`](../../docs/core_catalog/bindings/ui.lm2#L1748)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_init_default(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4488](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4488)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8c7d9a8b063cae77).
+
+- [`ui\nk_str_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L7475)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_init_fixed(arg1 := input_arg1; memory := input_memory; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4491](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4491)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b447b950c2ca3d52).
+
+- [`ui\nk_str_insert_at_char`](../../docs/core_catalog/bindings/ui.lm2#L7365)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_insert_at_char(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3; arg4 := input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4502](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4502)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d5dd134eaff9f054).
+
+- [`ui\nk_str_insert_str_char`](../../docs/core_catalog/bindings/ui.lm2#L7403)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_insert_str_char(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4506](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4506)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6300bdbab0fb0972).
+
+- [`ui\nk_str_insert_text_char`](../../docs/core_catalog/bindings/ui.lm2#L7381)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_insert_text_char(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3; arg4 := input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4505](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4505)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7019699817a0121f).
+
+- [`ui\nk_str_len`](../../docs/core_catalog/bindings/ui.lm2#L1306)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_len(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4525](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4525)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0d50edddd812c115).
+
+- [`ui\nk_str_len_char`](../../docs/core_catalog/bindings/ui.lm2#L1311)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_len_char(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4526](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4526)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6d099b19ea273bb1).
+
+- [`ui\nk_str_remove_chars`](../../docs/core_catalog/bindings/ui.lm2#L7314)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_remove_chars(arg1 := input_arg1; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4512](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4512)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_41ded7d6bd659bac).
+
+- [`ui\nk_stricmp`](../../docs/core_catalog/bindings/ui.lm2#L850)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_stricmp(s1 := input_s1; s2 := input_s2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4069](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4069)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_528ac2690a93368c).
+
+- [`ui\nk_stricmpn`](../../docs/core_catalog/bindings/ui.lm2#L2060)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_stricmpn(s1 := input_s1; s2 := input_s2; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4070](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4070)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_41dd82314cc43c2f).
+
+- [`ui\nk_strlen`](../../docs/core_catalog/bindings/ui.lm2#L859)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  nk_style_push_float(ctx, &ctx->style.button.rounding, 0);
+  nk_layout_row_begin(ctx, NK_STATIC, 20, 3);
+  for (i = 0; i < 3; ++i) {
+      /* make sure button perfectly fits text */
+      const struct nk_user_font *f = ctx->style.font;
+      float text_width = f->width(f->userdata, f->height, names[i], nk_strlen(names[i]));
+      float widget_width = text_width + 3 * ctx->style.button.padding.x;
+      nk_layout_row_push(ctx, widget_width);
+      if (current_tab == i) {
+          /* active tab gets highlighted */
+          struct nk_style_item button_color = ctx->style.button.normal;
+          ctx->style.button.normal = ctx->style.button.active;
+          current_tab = nk_button_label(ctx, names[i]) ? i: current_tab;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:4068](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4068) · [overview.c:1148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L1148)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_de420af4d5515780).
+
+- [`ui\nk_strmatch_fuzzy_string`](../../docs/core_catalog/bindings/ui.lm2#L2046)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_strmatch_fuzzy_string(str := input_str; pattern := input_pattern; out_score := input_out_score)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4079](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4079)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4d1435ccfb2d161b).
+
+- [`ui\nk_strmatch_fuzzy_text`](../../docs/core_catalog/bindings/ui.lm2#L2088)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_strmatch_fuzzy_text(txt := input_txt; txt_len := input_txt_len; pattern := input_pattern; out_score := input_out_score)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4080](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4080)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_303abd7fd70b68e9).
+
+- [`ui\nk_strtod`](../../docs/core_catalog/bindings/ui.lm2#L2132)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_strtod(str := input_str; endptr := input_endptr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4076](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4076)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_15c7c28291af5bbc).
+
+- [`ui\nk_strtof`](../../docs/core_catalog/bindings/ui.lm2#L2143)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_strtof(str := input_str; endptr := input_endptr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4072](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4072)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a99b60b3fa344e95).
+
+- [`ui\nk_strtoi`](../../docs/core_catalog/bindings/ui.lm2#L2154)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_strtoi(str := input_str; endptr := input_endptr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4071](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4071)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3beaea7a9d583664).
 
 <a id="example-capi_de420af4d5515780"></a>
-#### Пример: `ui\nk_strlen`
+#### Шаблон вызова: `ui\nk_strlen`
 
 Измерение ASCII-строки LMX: 3 байта.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_graphics_nuklear_readonly_char_a7fe26576f: str
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: ui\nuklear\prepared\nk_strlen(request := activeRequest)
+            return: ui\nk_strlen(str := str)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `str` | ASCII-строка `"LMX"` с завершающим NUL. |
+| `str` | NUL-terminated ASCII string "LMX". |
 
-В проверке примера ожидается: `3`.
+Проверка ожидает нативный результат: `3`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx#L45) · [Тест на LMX](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx#L61)
+[Пример LMX](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2#L45) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2#L58)
 
+Статус исполнения проверок: `NOT_RUN`.
 
 ### UTF-8 и символы
 
@@ -297,22 +2457,242 @@ Examples:
 | `arg1` (`c`), `arg2` (`u`), `arg3` (`clen`), `arg1` (`u`), `arg2` (`c`) | Utf_decode читает до clen байтов c и записывает кодовую точку u; utf_encode получает u значением и записывает UTF-8 в c ёмкостью clen байтов. |
 | `arg1` (`str`), `byte_len` (`len`) | Utf_len читает byte_len байтов входного UTF-8 текста и возвращает число кодовых точек. |
 
-- [`ui\nk_str_append_str_runes`](../../docs/core_catalog/bindings/ui.lm2#L6237)
-- [`ui\nk_str_append_str_utf8`](../../docs/core_catalog/bindings/ui.lm2#L6242)
-- [`ui\nk_str_append_text_runes`](../../docs/core_catalog/bindings/ui.lm2#L3987)
-- [`ui\nk_str_append_text_utf8`](../../docs/core_catalog/bindings/ui.lm2#L3992)
-- [`ui\nk_str_at_rune`](../../docs/core_catalog/bindings/ui.lm2#L2018)
-- [`ui\nk_str_delete_runes`](../../docs/core_catalog/bindings/ui.lm2#L1843)
-- [`ui\nk_str_insert_at_rune`](../../docs/core_catalog/bindings/ui.lm2#L1952)
-- [`ui\nk_str_insert_str_runes`](../../docs/core_catalog/bindings/ui.lm2#L1928)
-- [`ui\nk_str_insert_str_utf8`](../../docs/core_catalog/bindings/ui.lm2#L1933)
-- [`ui\nk_str_insert_text_runes`](../../docs/core_catalog/bindings/ui.lm2#L1962)
-- [`ui\nk_str_insert_text_utf8`](../../docs/core_catalog/bindings/ui.lm2#L1967)
-- [`ui\nk_str_remove_runes`](../../docs/core_catalog/bindings/ui.lm2#L1825)
-- [`ui\nk_str_rune_at`](../../docs/core_catalog/bindings/ui.lm2#L1814)
-- [`ui\nk_utf_at`](../../docs/core_catalog/bindings/ui.lm2#L1897)
-- [`ui\nk_utf_decode`](../../docs/core_catalog/bindings/ui.lm2#L4002)
-- [`ui\nk_utf_encode`](../../docs/core_catalog/bindings/ui.lm2#L1443)
-- [`ui\nk_utf_len`](../../docs/core_catalog/bindings/ui.lm2#L1771)
+- [`ui\nk_str_append_str_runes`](../../docs/core_catalog/bindings/ui.lm2#L7250)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_append_str_runes(arg1 := input_arg1; arg2 := input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4500](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4500)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_67f3750148e9ab0d).
+
+- [`ui\nk_str_append_str_utf8`](../../docs/core_catalog/bindings/ui.lm2#L7268)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_append_str_utf8(arg1 := input_arg1; arg2 := input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4498](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4498)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ab44dee372834552).
+
+- [`ui\nk_str_append_text_runes`](../../docs/core_catalog/bindings/ui.lm2#L7282)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_append_text_runes(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4499](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4499)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d18ecd9a1ba2b650).
+
+- [`ui\nk_str_append_text_utf8`](../../docs/core_catalog/bindings/ui.lm2#L7303)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_append_text_utf8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4497](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4497)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b944ea843a35d78a).
+
+- [`ui\nk_str_at_rune`](../../docs/core_catalog/bindings/ui.lm2#L7462)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_at_rune(arg1 := input_arg1; pos := input_pos; unicode := input_unicode; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4518](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4518)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b0efcf5327eee886).
+
+- [`ui\nk_str_delete_runes`](../../docs/core_catalog/bindings/ui.lm2#L7446)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_delete_runes(arg1 := input_arg1; pos := input_pos; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4515](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4515)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d03bf49accdd465c).
+
+- [`ui\nk_str_insert_at_rune`](../../docs/core_catalog/bindings/ui.lm2#L7373)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_insert_at_rune(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3; arg4 := input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4503](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4503)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b50effded4a6df5f).
+
+- [`ui\nk_str_insert_str_runes`](../../docs/core_catalog/bindings/ui.lm2#L7349)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_insert_str_runes(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4510](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4510)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_bf437a01d4c32765).
+
+- [`ui\nk_str_insert_str_utf8`](../../docs/core_catalog/bindings/ui.lm2#L7410)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_insert_str_utf8(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4508](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4508)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cfba6f4d0a574645).
+
+- [`ui\nk_str_insert_text_runes`](../../docs/core_catalog/bindings/ui.lm2#L7426)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_insert_text_runes(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3; arg4 := input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4509](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4509)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_55515f68e834d37b).
+
+- [`ui\nk_str_insert_text_utf8`](../../docs/core_catalog/bindings/ui.lm2#L7389)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_insert_text_utf8(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3; arg4 := input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4507](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4507)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d4ae6936700f7362).
+
+- [`ui\nk_str_remove_runes`](../../docs/core_catalog/bindings/ui.lm2#L7335)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_remove_runes(str := input_str; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4513](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4513)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_84984517c89e8617).
+
+- [`ui\nk_str_rune_at`](../../docs/core_catalog/bindings/ui.lm2#L2637)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_str_rune_at(arg1 := input_arg1; pos := input_pos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4519](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4519)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c799a8f91cfdb4be).
+
+- [`ui\nk_utf_at`](../../docs/core_catalog/bindings/ui.lm2#L2106)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_utf_at(buffer := input_buffer; length := input_length; index := input_index; unicode := input_unicode; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4089](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4089)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ccef0908ebf2c811).
+
+- [`ui\nk_utf_decode`](../../docs/core_catalog/bindings/ui.lm2#L2120)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_utf_decode(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4086](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4086)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_27724940f9cd028a).
+
+- [`ui\nk_utf_encode`](../../docs/core_catalog/bindings/ui.lm2#L7630)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_utf_encode(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4087](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4087)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_40dc31df401139f1).
+
+- [`ui\nk_utf_len`](../../docs/core_catalog/bindings/ui.lm2#L2072)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_utf_len(arg1 := input_arg1; byte_len := input_byte_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4088](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4088)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a9639d1458ff17a8).
 
 [Все группы операторов](../operators.ru.md) · [Пользовательский интерфейс](ui.ru.md)

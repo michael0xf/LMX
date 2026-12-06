@@ -1,0 +1,78 @@
+C99Help_archives_mpack:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "archives:mpack"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/archives_mpack.lmx"
+    []char: methodGuide "help/archives_mpack.md#method-capi_16462462601c975c"
+    Brief:
+        []char: title "MPack MessagePack"
+        []char: summary "MessagePack readers, writers, tags and trees. Tags are value descriptors; reader/tree storage follows the corresponding destroy contract."
+        []char: operation "Read the element count from a valid array tag."
+        []char: nativeSymbol "mpack_tag_array_count"
+        []char: cDeclaration "MPACK_INLINE uint32_t mpack_tag_array_count ( mpack_tag_t * tag )"
+        []char: nativeResult "uint32_t"
+        []char: resultModel "c.uint32_t"
+        []char: adapterResult "c.uint32_t"
+        []char: version "v1.1.1"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "MPack — MessagePack"
+            []char: summary "Чтение и запись MessagePack, теги и деревья. Тег описывает значение; память объектов чтения и деревьев освобождается соответствующей операцией destroy."
+            []char: operation "Чтение числа элементов из корректного тега массива."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Admit the exact tag layout; the function asserts the array tag kind, so a different tag kind is not a valid fixture."
+    ---
+    Fixture:
+        []char: entry "capi_16462462601c975c"
+        []char: adapter "document\\binary\\mpack_tag_array_count"
+        []char: call "document\\binary\\mpack_tag_array_count"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "tag"
+            []char: meaning "An mpack_tag_t made by mpack_tag_array(3), with type mpack_type_array."
+    ---
+    Examples:
+        usage:
+            @c.mpack_tag_t: tag
+            return: c.uint32_t
+            run:
+                return: document\binary\mpack_tag_array_count(tag := tag)
+    ---
+    Tests:
+        []char: file "archives_mpack.help.lm2"
+        []char: entry "C99Help_archives_mpack\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_archives_mpack\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Read the element count from a valid array tag."
+        behavior:
+            @c.mpack_tag_t: tag
+            return: int
+            check:
+                @c.mpack_tag_t: input00_00 tag
+                c.uint32_t: actual00 C99Help_archives_mpack\Examples\usage\run(tag := input00_00)
+                if: actual00 != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-common.h"
+            int: line 536
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The accessor asserts array type and returns tag->v.n."
+            []char: sha256 "f0854ffb018fcd5148afaaeda1207d8c744af8b200ebf97ec01a3c44724e5b3c"
+        upstream000:
+            []char: url "https://codeload.github.com/ludocode/mpack/tar.gz/v1.1.1"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/ludocode/mpack/releases/tag/v1.1.1"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

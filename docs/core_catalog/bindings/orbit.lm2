@@ -1,355 +1,317 @@
-include: "\"SGP4.h\""
+include: "\"lmx_native/orbits_sgp4.h\""
 
 orbit:
     sgp4:
-        context_mixed_char_ref_BridgeAbi_Pointer:
-            arg_opsmode_arg_satrec:
-                @: context
-                char: arg_opsmode
-                @BridgeAbi\Pointer: arg_satrec
-                return: @BridgeData\CallResult
-                sgp4init:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_opsmode; arg_satrec)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: orbit\sgp4\prepared\sgp4init(request := request)
-        ---
-        context_mixed_double_double_double_double_double_double_double_doubl_c10ee5cd0a88:
-            arg_e3_arg_ee2_arg_peo_arg_pgho_arg_pho_arg_pinco_arg_plo_arg_se2_ar_4e2d87a783b1:
-                @: context
-                double: arg_e3
-                double: arg_ee2
-                double: arg_peo
-                double: arg_pgho
-                double: arg_pho
-                double: arg_pinco
-                double: arg_plo
-                double: arg_se2
-                double: arg_se3
-                double: arg_sgh2
-                double: arg_sgh3
-                double: arg_sgh4
-                double: arg_sh2
-                double: arg_sh3
-                double: arg_si2
-                double: arg_si3
-                double: arg_sl2
-                double: arg_sl3
-                double: arg_sl4
-                double: arg_t
-                double: arg_xgh2
-                double: arg_xgh3
-                double: arg_xgh4
-                double: arg_xh2
-                double: arg_xh3
-                double: arg_xi2
-                double: arg_xi3
-                double: arg_xl2
-                double: arg_xl3
-                double: arg_xl4
-                double: arg_zmol
-                double: arg_zmos
-                char: arg_init
-                @BridgeAbi\Pointer: arg_rec
-                char: arg_opsmode
-                return: @BridgeData\CallResult
-                dpper:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_e3; arg_ee2; arg_peo; arg_pgho; arg_pho; arg_pinco; arg_plo; arg_se2; arg_se3; arg_sgh2; arg_sgh3; arg_sgh4; arg_sh2; arg_sh3; arg_si2; arg_si3; arg_sl2; arg_sl3; arg_sl4; arg_t; arg_xgh2; arg_xgh3; arg_xgh4; arg_xh2; arg_xh3; arg_xi2; arg_xi3; arg_xl2; arg_xl3; arg_xl4; arg_zmol; arg_zmos; arg_init; arg_rec; arg_opsmode)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 35)
-                    return: orbit\sgp4\prepared\dpper(request := request)
-        ---
-        context_mixed_double_double_double_double_double_double_double_ref_BridgeAbi_Pointer:
-            arg_epoch_arg_ep_arg_argpp_arg_tc_arg_inclp_arg_nodep_arg_np_arg_rec:
-                @: context
-                double: arg_epoch
-                double: arg_ep
-                double: arg_argpp
-                double: arg_tc
-                double: arg_inclp
-                double: arg_nodep
-                double: arg_np
-                @BridgeAbi\Pointer: arg_rec
-                return: @BridgeData\CallResult
-                dscom:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_epoch; arg_ep; arg_argpp; arg_tc; arg_inclp; arg_nodep; arg_np; arg_rec)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
-                    return: orbit\sgp4\prepared\dscom(request := request)
-        ---
-        context_mixed_double_double_ref_BridgeAbi_Pointer:
-            arg_tc_arg_xpidot_arg_rec:
-                @: context
-                double: arg_tc
-                double: arg_xpidot
-                @BridgeAbi\Pointer: arg_rec
-                return: @BridgeData\CallResult
-                dsinit:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_tc; arg_xpidot; arg_rec)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
-                    return: orbit\sgp4\prepared\dsinit(request := request)
-        ---
-        context_mixed_double_ref_BridgeAbi_Pointer:
-            arg_epoch_arg_rec:
-                @: context
-                double: arg_epoch
-                @BridgeAbi\Pointer: arg_rec
-                return: @BridgeData\CallResult
-                initl:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_epoch; arg_rec)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: orbit\sgp4\prepared\initl(request := request)
-            ---
-            arg_tc_arg_rec:
-                @: context
-                double: arg_tc
-                @BridgeAbi\Pointer: arg_rec
-                return: @BridgeData\CallResult
-                dspace:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_tc; arg_rec)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: orbit\sgp4\prepared\dspace(request := request)
-        ---
-        context_mixed_int_int_int_int_int_double_ref_BridgeAbi_Pointer_ref_BridgeAbi_Pointer:
-            arg_year_arg_mon_arg_day_arg_hr_arg_minute_arg_sec_arg_jd_arg_jdfrac:
-                @: context
-                int: arg_year
-                int: arg_mon
-                int: arg_day
-                int: arg_hr
-                int: arg_minute
-                double: arg_sec
-                @BridgeAbi\Pointer: arg_jd
-                @BridgeAbi\Pointer: arg_jdfrac
-                return: @BridgeData\CallResult
-                jday:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_year; arg_mon; arg_day; arg_hr; arg_minute; arg_sec; arg_jd; arg_jdfrac)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
-                    return: orbit\sgp4\prepared\jday(request := request)
-        ---
-        context_mixed_int_ref_BridgeAbi_Pointer:
-            arg_whichconst_arg_rec:
-                @: context
-                int: arg_whichconst
-                @BridgeAbi\Pointer: arg_rec
-                return: @BridgeData\CallResult
-                getgravconst:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_whichconst; arg_rec)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: orbit\sgp4\prepared\getgravconst(request := request)
-        ---
-        context_mixed_ref_BridgeAbi_Pointer_double_ref_BridgeAbi_NativeArray_69301364240d:
-            arg_tle_arg_minutesAfterEpoch_arg_r_arg_v:
-                @: context
-                @BridgeAbi\Pointer: arg_tle
-                double: arg_minutesAfterEpoch
-                @BridgeAbi\NativeArray: arg_r
-                @BridgeAbi\NativeArray: arg_v
-                return: @BridgeData\CallResult
-                getRV:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_tle; arg_minutesAfterEpoch; arg_r; arg_v)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
-                    return: orbit\sgp4\prepared\getRV(request := request)
-        ---
-        context_mixed_ref_BridgeAbi_Pointer_double_ref_BridgeAbi_Pointer_ref_BridgeAbi_Pointer:
-            arg_satrec_arg_tsince_arg_r_arg_v:
-                @: context
-                @BridgeAbi\Pointer: arg_satrec
-                double: arg_tsince
-                @BridgeAbi\Pointer: arg_r
-                @BridgeAbi\Pointer: arg_v
-                return: @BridgeData\CallResult
-                sgp4:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_satrec; arg_tsince; arg_r; arg_v)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
-                    return: orbit\sgp4\prepared\sgp4(request := request)
-        ---
-        context_mixed_ref_BridgeAbi_Pointer_long_ref_BridgeAbi_NativeArray_r_78abbd35cb71:
-            arg_tle_arg_millisSince1970_arg_r_arg_v:
-                @: context
-                @BridgeAbi\Pointer: arg_tle
-                long: arg_millisSince1970
-                @BridgeAbi\NativeArray: arg_r
-                @BridgeAbi\NativeArray: arg_v
-                return: @BridgeData\CallResult
-                getRVForDate:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_tle; arg_millisSince1970; arg_r; arg_v)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
-                    return: orbit\sgp4\prepared\getRVForDate(request := request)
-        ---
-        context_ref_BridgeAbi_Pointer:
-            arg_rec_arg_str:
-                @: context
-                @BridgeAbi\Pointer: arg_rec
-                @BridgeAbi\Pointer: arg_str
-                return: @BridgeData\CallResult
-                parseEpoch:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_rec; arg_str)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
-                    return: orbit\sgp4\prepared\parseEpoch(request := request)
-            ---
-            arg_tle_arg_line1_arg_line2:
-                @: context
-                @BridgeAbi\Pointer: arg_tle
-                @BridgeAbi\Pointer: arg_line1
-                @BridgeAbi\Pointer: arg_line2
-                return: @BridgeData\CallResult
-                parseLines:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_tle; arg_line1; arg_line2)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
-                    return: orbit\sgp4\prepared\parseLines(request := request)
-        ---
         double:
             jdut1:
                 double: jdut1
                 return: double
+                # Arguments:
+                #   jdut1 (double)
+                # -----------------------------------------------------------------------------
+                # Usage and sources: help/orbits_sgp4.md#method-capi_321d925afa0ec545
                 gstime:
                     return: c.gstime(jdut1)
         ---
-        prepared:
-            @BridgeData\CallRequest: request
-            return: @BridgeData\CallResult
-            dpper:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_e5b083b5177ef7f8)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_dpper_e5b083b5177ef7f8(f)
-                return: BridgeLower\finish(f, s)
-            dscom:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_9b9904d9db6a9cfc)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_dscom_9b9904d9db6a9cfc(f)
-                return: BridgeLower\finish(f, s)
-            dsinit:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_fb4d76cc4ddbd5fc)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_dsinit_fb4d76cc4ddbd5fc(f)
-                return: BridgeLower\finish(f, s)
-            dspace:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_3ed810363f5a1837)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_dspace_3ed810363f5a1837(f)
-                return: BridgeLower\finish(f, s)
-            getRV:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_140d403250088d3c)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_getRV_140d403250088d3c(f)
-                return: BridgeLower\finish(f, s)
-            getRVForDate:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_11f80119cd8d76ac)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_getRVForDate_11f80119cd8d76ac(f)
-                return: BridgeLower\finish(f, s)
-            getgravconst:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_335838512bf0a658)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_getgravconst_335838512bf0a658(f)
-                return: BridgeLower\finish(f, s)
-            initl:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_c8c3fa1d86f6a2b3)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_initl_c8c3fa1d86f6a2b3(f)
-                return: BridgeLower\finish(f, s)
-            jday:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_66143cc0ee8ca1e7)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_jday_66143cc0ee8ca1e7(f)
-                return: BridgeLower\finish(f, s)
-            parseEpoch:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_0a7762e8915ff483)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_parseEpoch_0a7762e8915ff483(f)
-                return: BridgeLower\finish(f, s)
-            parseLines:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_d70ec05929b7d3cb)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_parseLines_d70ec05929b7d3cb(f)
-                return: BridgeLower\finish(f, s)
-            sgp4:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_8d2e944f9c998fbb)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_sgp4_8d2e944f9c998fbb(f)
-                return: BridgeLower\finish(f, s)
-            sgp4init:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_e57a6d2055f8f964)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_sgp4init_e57a6d2055f8f964(f)
-                return: BridgeLower\finish(f, s)
+        mixed_char_ref_c_ElsetRec:
+            opsmode_satrec_to_c_bool:
+                char: opsmode
+                @c.ElsetRec: satrec
+                return: c.bool
+                # Arguments:
+                #   opsmode (char)
+                #   satrec (ElsetRec *)
+                # -----------------------------------------------------------------------------
+                # Usage and sources: help/orbits_sgp4.md#method-capi_e57a6d2055f8f964
+                sgp4init:
+                    return: c.sgp4init(opsmode; satrec)
         ---
-        sgp4_context_mixed_char_ref_BridgeAbi_Pointer_arg_opsmode_arg_satrec :: orbit\sgp4\context_mixed_char_ref_BridgeAbi_Pointer\arg_opsmode_arg_satrec
-        sgp4_context_mixed_double_double_double_double_double_double_double_4d62f55ecbe8 :: orbit\sgp4\context_mixed_double_double_double_double_double_double_double_doubl_c10ee5cd0a88\arg_e3_arg_ee2_arg_peo_arg_pgho_arg_pho_arg_pinco_arg_plo_arg_se2_ar_4e2d87a783b1
-        sgp4_context_mixed_double_double_double_double_double_double_double_b985a27567c7 :: orbit\sgp4\context_mixed_double_double_double_double_double_double_double_ref_BridgeAbi_Pointer\arg_epoch_arg_ep_arg_argpp_arg_tc_arg_inclp_arg_nodep_arg_np_arg_rec
-        sgp4_context_mixed_double_double_ref_BridgeAbi_Pointer_arg_tc_arg_xpidot_arg_rec :: orbit\sgp4\context_mixed_double_double_ref_BridgeAbi_Pointer\arg_tc_arg_xpidot_arg_rec
-        sgp4_context_mixed_double_ref_BridgeAbi_Pointer_arg_epoch_arg_rec :: orbit\sgp4\context_mixed_double_ref_BridgeAbi_Pointer\arg_epoch_arg_rec
-        sgp4_context_mixed_double_ref_BridgeAbi_Pointer_arg_tc_arg_rec :: orbit\sgp4\context_mixed_double_ref_BridgeAbi_Pointer\arg_tc_arg_rec
-        sgp4_context_mixed_int_int_int_int_int_double_ref_BridgeAbi_Pointer_e06735cb8f9b :: orbit\sgp4\context_mixed_int_int_int_int_int_double_ref_BridgeAbi_Pointer_ref_BridgeAbi_Pointer\arg_year_arg_mon_arg_day_arg_hr_arg_minute_arg_sec_arg_jd_arg_jdfrac
-        sgp4_context_mixed_int_ref_BridgeAbi_Pointer_arg_whichconst_arg_rec :: orbit\sgp4\context_mixed_int_ref_BridgeAbi_Pointer\arg_whichconst_arg_rec
-        sgp4_context_mixed_ref_BridgeAbi_Pointer_double_ref_BridgeAbi_Native_32f64a69b7cd :: orbit\sgp4\context_mixed_ref_BridgeAbi_Pointer_double_ref_BridgeAbi_NativeArray_69301364240d\arg_tle_arg_minutesAfterEpoch_arg_r_arg_v
-        sgp4_context_mixed_ref_BridgeAbi_Pointer_double_ref_BridgeAbi_Pointe_11ac8fddb3e3 :: orbit\sgp4\context_mixed_ref_BridgeAbi_Pointer_double_ref_BridgeAbi_Pointer_ref_BridgeAbi_Pointer\arg_satrec_arg_tsince_arg_r_arg_v
-        sgp4_context_mixed_ref_BridgeAbi_Pointer_long_ref_BridgeAbi_NativeAr_53e04c57f002 :: orbit\sgp4\context_mixed_ref_BridgeAbi_Pointer_long_ref_BridgeAbi_NativeArray_r_78abbd35cb71\arg_tle_arg_millisSince1970_arg_r_arg_v
-        sgp4_context_ref_BridgeAbi_Pointer_arg_rec_arg_str :: orbit\sgp4\context_ref_BridgeAbi_Pointer\arg_rec_arg_str
-        sgp4_context_ref_BridgeAbi_Pointer_arg_tle_arg_line1_arg_line2 :: orbit\sgp4\context_ref_BridgeAbi_Pointer\arg_tle_arg_line1_arg_line2
+        mixed_double_double_double_double_double_double_double_double_double_70c1d4aada12:
+            e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf:
+                double: e3
+                double: ee2
+                double: peo
+                double: pgho
+                double: pho
+                double: pinco
+                double: plo
+                double: se2
+                double: se3
+                double: sgh2
+                double: sgh3
+                double: sgh4
+                double: sh2
+                double: sh3
+                double: si2
+                double: si3
+                double: sl2
+                double: sl3
+                double: sl4
+                double: t
+                double: xgh2
+                double: xgh3
+                double: xgh4
+                double: xh2
+                double: xh3
+                double: xi2
+                double: xi3
+                double: xl2
+                double: xl3
+                double: xl4
+                double: zmol
+                double: zmos
+                char: init
+                @c.ElsetRec: rec
+                char: opsmode
+                # Arguments:
+                #   e3 (double)
+                #   ee2 (double)
+                #   peo (double)
+                #   pgho (double)
+                #   pho (double)
+                #   pinco (double)
+                #   plo (double)
+                #   se2 (double)
+                #   se3 (double)
+                #   sgh2 (double)
+                #   sgh3 (double)
+                #   sgh4 (double)
+                #   sh2 (double)
+                #   sh3 (double)
+                #   si2 (double)
+                #   si3 (double)
+                #   sl2 (double)
+                #   sl3 (double)
+                #   sl4 (double)
+                #   t (double)
+                #   xgh2 (double)
+                #   xgh3 (double)
+                #   xgh4 (double)
+                #   xh2 (double)
+                #   xh3 (double)
+                #   xi2 (double)
+                #   xi3 (double)
+                #   xl2 (double)
+                #   xl3 (double)
+                #   xl4 (double)
+                #   zmol (double)
+                #   zmos (double)
+                #   init (char)
+                #   rec (ElsetRec *)
+                #   opsmode (char)
+                # -----------------------------------------------------------------------------
+                # Usage and sources: help/orbits_sgp4.md#method-capi_e5b083b5177ef7f8
+                dpper:
+                    c.dpper(e3; ee2; peo; pgho; pho; pinco; plo; se2; se3; sgh2; sgh3; sgh4; sh2; sh3; si2; si3; sl2; sl3; sl4; t; xgh2; xgh3; xgh4; xh2; xh3; xi2; xi3; xl2; xl3; xl4; zmol; zmos; init; rec; opsmode)
+        ---
+        mixed_double_double_double_double_double_double_double_ref_c_ElsetRec:
+            epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void:
+                double: epoch
+                double: ep
+                double: argpp
+                double: tc
+                double: inclp
+                double: nodep
+                double: np
+                @c.ElsetRec: rec
+                # Arguments:
+                #   epoch (double)
+                #   ep (double)
+                #   argpp (double)
+                #   tc (double)
+                #   inclp (double)
+                #   nodep (double)
+                #   np (double)
+                #   rec (ElsetRec *)
+                # -----------------------------------------------------------------------------
+                # Usage and sources: help/orbits_sgp4.md#method-capi_9b9904d9db6a9cfc
+                dscom:
+                    c.dscom(epoch; ep; argpp; tc; inclp; nodep; np; rec)
+        ---
+        mixed_double_double_ref_c_ElsetRec:
+            tc_xpidot_rec_to_void:
+                double: tc
+                double: xpidot
+                @c.ElsetRec: rec
+                # Arguments:
+                #   tc (double)
+                #   xpidot (double)
+                #   rec (ElsetRec *)
+                # -----------------------------------------------------------------------------
+                # Usage and sources: help/orbits_sgp4.md#method-capi_fb4d76cc4ddbd5fc
+                dsinit:
+                    c.dsinit(tc; xpidot; rec)
+        ---
+        mixed_double_ref_c_ElsetRec:
+            epoch_rec_to_void:
+                double: epoch
+                @c.ElsetRec: rec
+                # Arguments:
+                #   epoch (double)
+                #   rec (ElsetRec *)
+                # -----------------------------------------------------------------------------
+                # Usage and sources: help/orbits_sgp4.md#method-capi_c8c3fa1d86f6a2b3
+                initl:
+                    c.initl(epoch; rec)
+            ---
+            tc_rec_to_void:
+                double: tc
+                @c.ElsetRec: rec
+                # Arguments:
+                #   tc (double)
+                #   rec (ElsetRec *)
+                # -----------------------------------------------------------------------------
+                # Usage and sources: help/orbits_sgp4.md#method-capi_3ed810363f5a1837
+                dspace:
+                    c.dspace(tc; rec)
+        ---
+        mixed_int_int_int_int_int_double_ref_double_ref_double:
+            year_mon_day_hr_minute_sec_jd_jdfrac_to_void:
+                int: year
+                int: mon
+                int: day
+                int: hr
+                int: minute
+                double: sec
+                @double: jd
+                @double: jdfrac
+                # Arguments:
+                #   year (int)
+                #   mon (int)
+                #   day (int)
+                #   hr (int)
+                #   minute (int)
+                #   sec (double)
+                #   jd (double *)
+                #   jdfrac (double *)
+                # -----------------------------------------------------------------------------
+                # Usage and sources: help/orbits_sgp4.md#method-capi_66143cc0ee8ca1e7
+                jday:
+                    c.jday(year; mon; day; hr; minute; sec; jd; jdfrac)
+        ---
+        mixed_int_ref_c_ElsetRec:
+            whichconst_rec_to_void:
+                int: whichconst
+                @c.ElsetRec: rec
+                # Arguments:
+                #   whichconst (int)
+                #   rec (ElsetRec *)
+                # -----------------------------------------------------------------------------
+                # Usage and sources: help/orbits_sgp4.md#method-capi_335838512bf0a658
+                getgravconst:
+                    c.getgravconst(whichconst; rec)
+        ---
+        mixed_ref_c_ElsetRec_double_ref_double_ref_double:
+            satrec_tsince_r_v_to_c_bool:
+                @c.ElsetRec: satrec
+                double: tsince
+                @double: r
+                @double: v
+                return: c.bool
+                # Arguments:
+                #   satrec (ElsetRec *)
+                #   tsince (double)
+                #   r (double *)
+                #   v (double *)
+                # -----------------------------------------------------------------------------
+                # Usage and sources: help/orbits_sgp4.md#method-capi_8d2e944f9c998fbb
+                sgp4:
+                    return: c.sgp4(satrec; tsince; r; v)
+        ---
+        mixed_ref_c_ElsetRec_ref_char:
+            rec_str_to_c_long:
+                @c.ElsetRec: rec
+                @char: str
+                return: c.long
+                # Arguments:
+                #   rec (ElsetRec *)
+                #   str (char *)
+                # Usage and sources: help/orbits_sgp4.md#method-capi_0a7762e8915ff483
+                parseEpoch:
+                    return: c.parseEpoch(rec; str)
+        ---
+        mixed_ref_c_TLE_c_long_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_9ae22e06fc7b:
+            tle_millisSince1970_r_v_to_void:
+                @c.TLE: tle
+                c.long: millisSince1970
+                c.lmx_orbits_sgp4_double_3_a5a19cfc72: r
+                c.lmx_orbits_sgp4_double_3_a5a19cfc72: v
+                # Arguments:
+                #   tle (TLE *)
+                #   millisSince1970 (long)
+                #   r (double [ 3 ])
+                #   v (double [ 3 ])
+                # Usage and sources: help/orbits_sgp4.md#method-capi_11f80119cd8d76ac
+                getRVForDate:
+                    c.getRVForDate(tle; millisSince1970; r; v)
+        ---
+        mixed_ref_c_TLE_double_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_3612ac45e0f5:
+            tle_minutesAfterEpoch_r_v_to_void:
+                @c.TLE: tle
+                double: minutesAfterEpoch
+                c.lmx_orbits_sgp4_double_3_a5a19cfc72: r
+                c.lmx_orbits_sgp4_double_3_a5a19cfc72: v
+                # Arguments:
+                #   tle (TLE *)
+                #   minutesAfterEpoch (double)
+                #   r (double [ 3 ])
+                #   v (double [ 3 ])
+                # Usage and sources: help/orbits_sgp4.md#method-capi_140d403250088d3c
+                getRV:
+                    c.getRV(tle; minutesAfterEpoch; r; v)
+        ---
+        mixed_ref_c_TLE_ref_char_ref_char:
+            tle_line1_line2_to_void:
+                @c.TLE: tle
+                @char: line1
+                @char: line2
+                # Arguments:
+                #   tle (TLE *)
+                #   line1 (char *)
+                #   line2 (char *)
+                # Usage and sources: help/orbits_sgp4.md#method-capi_d70ec05929b7d3cb
+                parseLines:
+                    c.parseLines(tle; line1; line2)
+        ---
         sgp4_double_jdut1 :: orbit\sgp4\double\jdut1
-        @sgp4_context_mixed_double_double_double_double_double_double_double_4d62f55ecbe8: dpper orbit\sgp4\context_mixed_double_double_double_double_double_double_double_doubl_c10ee5cd0a88\arg_e3_arg_ee2_arg_peo_arg_pgho_arg_pho_arg_pinco_arg_plo_arg_se2_ar_4e2d87a783b1\dpper
-        @sgp4_context_mixed_double_double_double_double_double_double_double_b985a27567c7: dscom orbit\sgp4\context_mixed_double_double_double_double_double_double_double_ref_BridgeAbi_Pointer\arg_epoch_arg_ep_arg_argpp_arg_tc_arg_inclp_arg_nodep_arg_np_arg_rec\dscom
-        @sgp4_context_mixed_double_double_ref_BridgeAbi_Pointer_arg_tc_arg_xpidot_arg_rec: dsinit orbit\sgp4\context_mixed_double_double_ref_BridgeAbi_Pointer\arg_tc_arg_xpidot_arg_rec\dsinit
-        @sgp4_context_mixed_double_ref_BridgeAbi_Pointer_arg_tc_arg_rec: dspace orbit\sgp4\context_mixed_double_ref_BridgeAbi_Pointer\arg_tc_arg_rec\dspace
-        @sgp4_context_mixed_ref_BridgeAbi_Pointer_double_ref_BridgeAbi_Native_32f64a69b7cd: getRV orbit\sgp4\context_mixed_ref_BridgeAbi_Pointer_double_ref_BridgeAbi_NativeArray_69301364240d\arg_tle_arg_minutesAfterEpoch_arg_r_arg_v\getRV
-        @sgp4_context_mixed_ref_BridgeAbi_Pointer_long_ref_BridgeAbi_NativeAr_53e04c57f002: getRVForDate orbit\sgp4\context_mixed_ref_BridgeAbi_Pointer_long_ref_BridgeAbi_NativeArray_r_78abbd35cb71\arg_tle_arg_millisSince1970_arg_r_arg_v\getRVForDate
-        @sgp4_context_mixed_int_ref_BridgeAbi_Pointer_arg_whichconst_arg_rec: getgravconst orbit\sgp4\context_mixed_int_ref_BridgeAbi_Pointer\arg_whichconst_arg_rec\getgravconst
+        sgp4_mixed_char_ref_c_ElsetRec_opsmode_satrec_to_c_bool :: orbit\sgp4\mixed_char_ref_c_ElsetRec\opsmode_satrec_to_c_bool
+        sgp4_mixed_double_double_double_double_double_double_double_double_d_dcf68f29f73b :: orbit\sgp4\mixed_double_double_double_double_double_double_double_double_double_70c1d4aada12\e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf
+        sgp4_mixed_double_double_double_double_double_double_double_ref_c_El_1e7826ecbde7 :: orbit\sgp4\mixed_double_double_double_double_double_double_double_ref_c_ElsetRec\epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void
+        sgp4_mixed_double_double_ref_c_ElsetRec_tc_xpidot_rec_to_void :: orbit\sgp4\mixed_double_double_ref_c_ElsetRec\tc_xpidot_rec_to_void
+        sgp4_mixed_double_ref_c_ElsetRec_epoch_rec_to_void :: orbit\sgp4\mixed_double_ref_c_ElsetRec\epoch_rec_to_void
+        sgp4_mixed_double_ref_c_ElsetRec_tc_rec_to_void :: orbit\sgp4\mixed_double_ref_c_ElsetRec\tc_rec_to_void
+        sgp4_mixed_int_int_int_int_int_double_ref_double_ref_double_year_mon_713f0ff31120 :: orbit\sgp4\mixed_int_int_int_int_int_double_ref_double_ref_double\year_mon_day_hr_minute_sec_jd_jdfrac_to_void
+        sgp4_mixed_int_ref_c_ElsetRec_whichconst_rec_to_void :: orbit\sgp4\mixed_int_ref_c_ElsetRec\whichconst_rec_to_void
+        sgp4_mixed_ref_c_ElsetRec_double_ref_double_ref_double_satrec_tsince_r_v_to_c_bool :: orbit\sgp4\mixed_ref_c_ElsetRec_double_ref_double_ref_double\satrec_tsince_r_v_to_c_bool
+        sgp4_mixed_ref_c_ElsetRec_ref_char_rec_str_to_c_long :: orbit\sgp4\mixed_ref_c_ElsetRec_ref_char\rec_str_to_c_long
+        sgp4_mixed_ref_c_TLE_c_long_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_1825367e5a81 :: orbit\sgp4\mixed_ref_c_TLE_c_long_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_9ae22e06fc7b\tle_millisSince1970_r_v_to_void
+        sgp4_mixed_ref_c_TLE_double_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_16b7bdae2ac8 :: orbit\sgp4\mixed_ref_c_TLE_double_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_3612ac45e0f5\tle_minutesAfterEpoch_r_v_to_void
+        sgp4_mixed_ref_c_TLE_ref_char_ref_char_tle_line1_line2_to_void :: orbit\sgp4\mixed_ref_c_TLE_ref_char_ref_char\tle_line1_line2_to_void
+        @sgp4_mixed_double_double_double_double_double_double_double_double_d_dcf68f29f73b: dpper orbit\sgp4\mixed_double_double_double_double_double_double_double_double_double_70c1d4aada12\e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf\dpper
+        @sgp4_mixed_double_double_double_double_double_double_double_ref_c_El_1e7826ecbde7: dscom orbit\sgp4\mixed_double_double_double_double_double_double_double_ref_c_ElsetRec\epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void\dscom
+        @sgp4_mixed_double_double_ref_c_ElsetRec_tc_xpidot_rec_to_void: dsinit orbit\sgp4\mixed_double_double_ref_c_ElsetRec\tc_xpidot_rec_to_void\dsinit
+        @sgp4_mixed_double_ref_c_ElsetRec_tc_rec_to_void: dspace orbit\sgp4\mixed_double_ref_c_ElsetRec\tc_rec_to_void\dspace
+        @sgp4_mixed_ref_c_TLE_double_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_16b7bdae2ac8: getRV orbit\sgp4\mixed_ref_c_TLE_double_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_3612ac45e0f5\tle_minutesAfterEpoch_r_v_to_void\getRV
+        @sgp4_mixed_ref_c_TLE_c_long_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_1825367e5a81: getRVForDate orbit\sgp4\mixed_ref_c_TLE_c_long_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_9ae22e06fc7b\tle_millisSince1970_r_v_to_void\getRVForDate
+        @sgp4_mixed_int_ref_c_ElsetRec_whichconst_rec_to_void: getgravconst orbit\sgp4\mixed_int_ref_c_ElsetRec\whichconst_rec_to_void\getgravconst
         @sgp4_double_jdut1: gstime orbit\sgp4\double\jdut1\gstime
-        @sgp4_context_mixed_double_ref_BridgeAbi_Pointer_arg_epoch_arg_rec: initl orbit\sgp4\context_mixed_double_ref_BridgeAbi_Pointer\arg_epoch_arg_rec\initl
-        @sgp4_context_mixed_int_int_int_int_int_double_ref_BridgeAbi_Pointer_e06735cb8f9b: jday orbit\sgp4\context_mixed_int_int_int_int_int_double_ref_BridgeAbi_Pointer_ref_BridgeAbi_Pointer\arg_year_arg_mon_arg_day_arg_hr_arg_minute_arg_sec_arg_jd_arg_jdfrac\jday
-        @sgp4_context_ref_BridgeAbi_Pointer_arg_rec_arg_str: parseEpoch orbit\sgp4\context_ref_BridgeAbi_Pointer\arg_rec_arg_str\parseEpoch
-        @sgp4_context_ref_BridgeAbi_Pointer_arg_tle_arg_line1_arg_line2: parseLines orbit\sgp4\context_ref_BridgeAbi_Pointer\arg_tle_arg_line1_arg_line2\parseLines
-        @sgp4_context_mixed_ref_BridgeAbi_Pointer_double_ref_BridgeAbi_Pointe_11ac8fddb3e3: sgp4 orbit\sgp4\context_mixed_ref_BridgeAbi_Pointer_double_ref_BridgeAbi_Pointer_ref_BridgeAbi_Pointer\arg_satrec_arg_tsince_arg_r_arg_v\sgp4
-        @sgp4_context_mixed_char_ref_BridgeAbi_Pointer_arg_opsmode_arg_satrec: sgp4init orbit\sgp4\context_mixed_char_ref_BridgeAbi_Pointer\arg_opsmode_arg_satrec\sgp4init
-    @orbit\sgp4\sgp4_context_mixed_double_double_double_double_double_double_double_4d62f55ecbe8: dpper orbit\sgp4\context_mixed_double_double_double_double_double_double_double_doubl_c10ee5cd0a88\arg_e3_arg_ee2_arg_peo_arg_pgho_arg_pho_arg_pinco_arg_plo_arg_se2_ar_4e2d87a783b1\dpper
-    @orbit\sgp4\sgp4_context_mixed_double_double_double_double_double_double_double_b985a27567c7: dscom orbit\sgp4\context_mixed_double_double_double_double_double_double_double_ref_BridgeAbi_Pointer\arg_epoch_arg_ep_arg_argpp_arg_tc_arg_inclp_arg_nodep_arg_np_arg_rec\dscom
-    @orbit\sgp4\sgp4_context_mixed_double_double_ref_BridgeAbi_Pointer_arg_tc_arg_xpidot_arg_rec: dsinit orbit\sgp4\context_mixed_double_double_ref_BridgeAbi_Pointer\arg_tc_arg_xpidot_arg_rec\dsinit
-    @orbit\sgp4\sgp4_context_mixed_double_ref_BridgeAbi_Pointer_arg_tc_arg_rec: dspace orbit\sgp4\context_mixed_double_ref_BridgeAbi_Pointer\arg_tc_arg_rec\dspace
-    @orbit\sgp4\sgp4_context_mixed_ref_BridgeAbi_Pointer_double_ref_BridgeAbi_Native_32f64a69b7cd: getRV orbit\sgp4\context_mixed_ref_BridgeAbi_Pointer_double_ref_BridgeAbi_NativeArray_69301364240d\arg_tle_arg_minutesAfterEpoch_arg_r_arg_v\getRV
-    @orbit\sgp4\sgp4_context_mixed_ref_BridgeAbi_Pointer_long_ref_BridgeAbi_NativeAr_53e04c57f002: getRVForDate orbit\sgp4\context_mixed_ref_BridgeAbi_Pointer_long_ref_BridgeAbi_NativeArray_r_78abbd35cb71\arg_tle_arg_millisSince1970_arg_r_arg_v\getRVForDate
-    @orbit\sgp4\sgp4_context_mixed_int_ref_BridgeAbi_Pointer_arg_whichconst_arg_rec: getgravconst orbit\sgp4\context_mixed_int_ref_BridgeAbi_Pointer\arg_whichconst_arg_rec\getgravconst
+        @sgp4_mixed_double_ref_c_ElsetRec_epoch_rec_to_void: initl orbit\sgp4\mixed_double_ref_c_ElsetRec\epoch_rec_to_void\initl
+        @sgp4_mixed_int_int_int_int_int_double_ref_double_ref_double_year_mon_713f0ff31120: jday orbit\sgp4\mixed_int_int_int_int_int_double_ref_double_ref_double\year_mon_day_hr_minute_sec_jd_jdfrac_to_void\jday
+        @sgp4_mixed_ref_c_ElsetRec_ref_char_rec_str_to_c_long: parseEpoch orbit\sgp4\mixed_ref_c_ElsetRec_ref_char\rec_str_to_c_long\parseEpoch
+        @sgp4_mixed_ref_c_TLE_ref_char_ref_char_tle_line1_line2_to_void: parseLines orbit\sgp4\mixed_ref_c_TLE_ref_char_ref_char\tle_line1_line2_to_void\parseLines
+        @sgp4_mixed_ref_c_ElsetRec_double_ref_double_ref_double_satrec_tsince_r_v_to_c_bool: sgp4 orbit\sgp4\mixed_ref_c_ElsetRec_double_ref_double_ref_double\satrec_tsince_r_v_to_c_bool\sgp4
+        @sgp4_mixed_char_ref_c_ElsetRec_opsmode_satrec_to_c_bool: sgp4init orbit\sgp4\mixed_char_ref_c_ElsetRec\opsmode_satrec_to_c_bool\sgp4init
+    @orbit\sgp4\sgp4_mixed_double_double_double_double_double_double_double_double_d_dcf68f29f73b: dpper orbit\sgp4\mixed_double_double_double_double_double_double_double_double_double_70c1d4aada12\e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf\dpper
+    @orbit\sgp4\sgp4_mixed_double_double_double_double_double_double_double_ref_c_El_1e7826ecbde7: dscom orbit\sgp4\mixed_double_double_double_double_double_double_double_ref_c_ElsetRec\epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void\dscom
+    @orbit\sgp4\sgp4_mixed_double_double_ref_c_ElsetRec_tc_xpidot_rec_to_void: dsinit orbit\sgp4\mixed_double_double_ref_c_ElsetRec\tc_xpidot_rec_to_void\dsinit
+    @orbit\sgp4\sgp4_mixed_double_ref_c_ElsetRec_tc_rec_to_void: dspace orbit\sgp4\mixed_double_ref_c_ElsetRec\tc_rec_to_void\dspace
+    @orbit\sgp4\sgp4_mixed_ref_c_TLE_double_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_16b7bdae2ac8: getRV orbit\sgp4\mixed_ref_c_TLE_double_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_3612ac45e0f5\tle_minutesAfterEpoch_r_v_to_void\getRV
+    @orbit\sgp4\sgp4_mixed_ref_c_TLE_c_long_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_1825367e5a81: getRVForDate orbit\sgp4\mixed_ref_c_TLE_c_long_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_9ae22e06fc7b\tle_millisSince1970_r_v_to_void\getRVForDate
+    @orbit\sgp4\sgp4_mixed_int_ref_c_ElsetRec_whichconst_rec_to_void: getgravconst orbit\sgp4\mixed_int_ref_c_ElsetRec\whichconst_rec_to_void\getgravconst
     @orbit\sgp4\sgp4_double_jdut1: gstime orbit\sgp4\double\jdut1\gstime
-    @orbit\sgp4\sgp4_context_mixed_double_ref_BridgeAbi_Pointer_arg_epoch_arg_rec: initl orbit\sgp4\context_mixed_double_ref_BridgeAbi_Pointer\arg_epoch_arg_rec\initl
-    @orbit\sgp4\sgp4_context_mixed_int_int_int_int_int_double_ref_BridgeAbi_Pointer_e06735cb8f9b: jday orbit\sgp4\context_mixed_int_int_int_int_int_double_ref_BridgeAbi_Pointer_ref_BridgeAbi_Pointer\arg_year_arg_mon_arg_day_arg_hr_arg_minute_arg_sec_arg_jd_arg_jdfrac\jday
-    @orbit\sgp4\sgp4_context_ref_BridgeAbi_Pointer_arg_rec_arg_str: parseEpoch orbit\sgp4\context_ref_BridgeAbi_Pointer\arg_rec_arg_str\parseEpoch
-    @orbit\sgp4\sgp4_context_ref_BridgeAbi_Pointer_arg_tle_arg_line1_arg_line2: parseLines orbit\sgp4\context_ref_BridgeAbi_Pointer\arg_tle_arg_line1_arg_line2\parseLines
-    @orbit\sgp4\sgp4_context_mixed_ref_BridgeAbi_Pointer_double_ref_BridgeAbi_Pointe_11ac8fddb3e3: sgp4_call orbit\sgp4\context_mixed_ref_BridgeAbi_Pointer_double_ref_BridgeAbi_Pointer_ref_BridgeAbi_Pointer\arg_satrec_arg_tsince_arg_r_arg_v\sgp4
-    @orbit\sgp4\sgp4_context_mixed_char_ref_BridgeAbi_Pointer_arg_opsmode_arg_satrec: sgp4init orbit\sgp4\context_mixed_char_ref_BridgeAbi_Pointer\arg_opsmode_arg_satrec\sgp4init
+    @orbit\sgp4\sgp4_mixed_double_ref_c_ElsetRec_epoch_rec_to_void: initl orbit\sgp4\mixed_double_ref_c_ElsetRec\epoch_rec_to_void\initl
+    @orbit\sgp4\sgp4_mixed_int_int_int_int_int_double_ref_double_ref_double_year_mon_713f0ff31120: jday orbit\sgp4\mixed_int_int_int_int_int_double_ref_double_ref_double\year_mon_day_hr_minute_sec_jd_jdfrac_to_void\jday
+    @orbit\sgp4\sgp4_mixed_ref_c_ElsetRec_ref_char_rec_str_to_c_long: parseEpoch orbit\sgp4\mixed_ref_c_ElsetRec_ref_char\rec_str_to_c_long\parseEpoch
+    @orbit\sgp4\sgp4_mixed_ref_c_TLE_ref_char_ref_char_tle_line1_line2_to_void: parseLines orbit\sgp4\mixed_ref_c_TLE_ref_char_ref_char\tle_line1_line2_to_void\parseLines
+    @orbit\sgp4\sgp4_mixed_ref_c_ElsetRec_double_ref_double_ref_double_satrec_tsince_r_v_to_c_bool: sgp4_call orbit\sgp4\mixed_ref_c_ElsetRec_double_ref_double_ref_double\satrec_tsince_r_v_to_c_bool\sgp4
+    @orbit\sgp4\sgp4_mixed_char_ref_c_ElsetRec_opsmode_satrec_to_c_bool: sgp4init orbit\sgp4\mixed_char_ref_c_ElsetRec\opsmode_satrec_to_c_bool\sgp4init

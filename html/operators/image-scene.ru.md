@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cgltf | [Справка](../../docs/core_catalog/bindings/documents_cgltf.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L80689) | Разбор и проверка glTF 2, операции доступа к данным. |
-| fast_obj | [Справка](../../docs/core_catalog/bindings/documents_fast_obj.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L81375) | Загрузка сеток и материалов Wavefront OBJ через стандартные или пользовательские файловые обработчики. |
+| cgltf | [Справка](../../docs/core_catalog/bindings/documents_cgltf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L65420) | Разбор и проверка glTF 2, операции доступа к данным. |
+| fast_obj | [Справка](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L65981) | Загрузка сеток и материалов Wavefront OBJ через стандартные или пользовательские файловые обработчики. |
 
 ## Содержание
 
@@ -35,43 +35,163 @@
 | `path`, `gltf_path`, `data`, `base64` | Путь документа или входные байты и длина. gltf_path задаёт базу для поиска внешних ресурсов glTF. |
 | `accessor` | Описание доступа, номер элемента и размер элемента при чтении структурированных данных. |
 
-- [`image\scene\cgltf_accessor_read_float`](../../docs/core_catalog/bindings/image.lm2#L80791)
-- [`image\scene\cgltf_accessor_read_index`](../../docs/core_catalog/bindings/image.lm2#L80763)
-- [`image\scene\cgltf_accessor_read_uint`](../../docs/core_catalog/bindings/image.lm2#L80796)
-- [`image\scene\cgltf_load_buffer_base64`](../../docs/core_catalog/bindings/image.lm2#L80777)
-- [`image\scene\cgltf_load_buffers`](../../docs/core_catalog/bindings/image.lm2#L80977)
-- [`image\scene\cgltf_parse`](../../docs/core_catalog/bindings/image.lm2#L80737)
-- [`image\scene\cgltf_parse_file`](../../docs/core_catalog/bindings/image.lm2#L81001)
-- [`image\scene\fast_obj_read`](../../docs/core_catalog/bindings/image.lm2#L81391)
-- [`image\scene\fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/image.lm2#L81403)
+- [`image\scene\cgltf_accessor_read_float`](../../docs/core_catalog/bindings/image.lm2#L65492)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_accessor_read_float(accessor := input_accessor; index := input_index; out := input_out; element_size := input_element_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:875](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L875)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_1a7cf4ba615bf17a).
+
+- [`image\scene\cgltf_accessor_read_index`](../../docs/core_catalog/bindings/image.lm2#L65504)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_accessor_read_index(accessor := input_accessor; index := input_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:877](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L877)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_bfbd00176ce64d81).
+
+- [`image\scene\cgltf_accessor_read_uint`](../../docs/core_catalog/bindings/image.lm2#L65476)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_accessor_read_uint(accessor := input_accessor; index := input_index; out := input_out; element_size := input_element_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:876](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L876)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_b0d34facfba52ca6).
+
+- [`image\scene\cgltf_load_buffer_base64`](../../docs/core_catalog/bindings/image.lm2#L65776)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_load_buffer_base64(options := input_options; size := input_size; base64 := input_base64; out_data := input_out_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:859](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L859)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_3ecfdbde1ed5c3ff).
+
+- [`image\scene\cgltf_load_buffers`](../../docs/core_catalog/bindings/image.lm2#L65834)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_load_buffers(options := input_options; data := input_data; gltf_path := input_gltf_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:854](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L854)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_d5ade72101be0f63).
+
+- [`image\scene\cgltf_parse`](../../docs/core_catalog/bindings/image.lm2#L65792)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_parse(options := input_options; data := input_data; size := input_size; out_data := input_out_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:843](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L843)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_638011558c3e39a9).
+
+- [`image\scene\cgltf_parse_file`](../../docs/core_catalog/bindings/image.lm2#L65806)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_parse_file(options := input_options; path := input_path; out_data := input_out_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:849](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L849)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_0e31ea90af83e755).
+
+- [`image\scene\fast_obj_read`](../../docs/core_catalog/bindings/image.lm2#L65989)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\fast_obj\fast_obj_read(path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fast_obj.h:175](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L175)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_fast_obj.md#method-capi_41fe1c6e5be4d9fe).
+
+- [`image\scene\fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/image.lm2#L66003)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\fast_obj\fast_obj_read_with_callbacks(path := input_path; callbacks := input_callbacks; user_data := input_user_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fast_obj.h:176](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L176)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_fast_obj.md#method-capi_5849ffce6b154bdf).
 
 <a id="example-capi_5849ffce6b154bdf"></a>
-### Пример: `image\scene\fast_obj_read_with_callbacks`
+### Шаблон вызова: `image\scene\fast_obj_read_with_callbacks`
 
-Проверка отказа при отсутствии таблицы файловых callbacks до начала I/O.
+Проверка отказа при отсутствии таблицы файловых обработчиков до начала ввода-вывода.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_documents_fast_obj_readonly_char_e97410b82a: path
+        c.lmx_documents_fast_obj_readonly_fastObjCallbacks_8af222888f: callbacks
+        @: user_data
+        return: @c.fastObjMesh
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: image\scene\fast_obj\prepared\fast_obj_read_with_callbacks(request := activeRequest)
+            return: image\scene\fast_obj_read_with_callbacks(path := path; callbacks := callbacks; user_data := user_data)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `path` | `"unused.obj"` — Корректный путь-заглушка с завершающим нулём; на этом пути ошибки файл не открывается. |
-| `callbacks` | `0` — Нативный `null` вместо таблицы callback. |
-| `user_data` | `0` — Нативный `null` вместо пользовательских данных callback. |
+| `path` | `"unused.obj"` — A valid zero-terminated placeholder path; never opened on this error path. |
+| `callbacks` | `0` — Native null callback table. |
+| `user_data` | `0` — Native null callback user data. |
 
-В проверке примера ожидается: `1`.
+Проверка ожидает нативный результат: `NULL`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/documents_fast_obj.help.lmx#L59) · [Тест на LMX](../../docs/core_catalog/bindings/documents_fast_obj.help.lmx#L80)
+[Пример LMX](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2#L71)
+
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="purpose-nodes"></a>
 ## Узлы, геометрия и материалы
@@ -86,16 +206,145 @@ Examples:
 | `node`, `object`, `animation` | Узел либо объект документа, положение которого запрашивается. |
 | `out_matrix` | Массив из 16 чисел для локальной или мировой матрицы узла. |
 
-- [`image\scene\cgltf_animation_channel_index`](../../docs/core_catalog/bindings/image.lm2#L80840)
-- [`image\scene\cgltf_animation_index`](../../docs/core_catalog/bindings/image.lm2#L80889)
-- [`image\scene\cgltf_animation_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L80845)
-- [`image\scene\cgltf_material_index`](../../docs/core_catalog/bindings/image.lm2#L80919)
-- [`image\scene\cgltf_mesh_index`](../../docs/core_catalog/bindings/image.lm2#L80924)
-- [`image\scene\cgltf_node_index`](../../docs/core_catalog/bindings/image.lm2#L80929)
-- [`image\scene\cgltf_node_transform_local`](../../docs/core_catalog/bindings/image.lm2#L80960)
-- [`image\scene\cgltf_node_transform_world`](../../docs/core_catalog/bindings/image.lm2#L80965)
-- [`image\scene\cgltf_skin_index`](../../docs/core_catalog/bindings/image.lm2#L80944)
-- [`image\scene\cgltf_texture_index`](../../docs/core_catalog/bindings/image.lm2#L80949)
+- [`image\scene\cgltf_animation_channel_index`](../../docs/core_catalog/bindings/image.lm2#L65546)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_animation_channel_index(animation := input_animation; object := input_object)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:904](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L904)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_9ca5b42c229447fc).
+
+- [`image\scene\cgltf_animation_index`](../../docs/core_catalog/bindings/image.lm2#L65719)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_animation_index(data := input_data; object := input_object)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:902](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L902)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_f6fdee61f769c570).
+
+- [`image\scene\cgltf_animation_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L65558)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_animation_sampler_index(animation := input_animation; object := input_object)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:903](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L903)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_eb2e8ffe4929340e).
+
+- [`image\scene\cgltf_material_index`](../../docs/core_catalog/bindings/image.lm2#L65671)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_material_index(data := input_data; object := input_object)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:890](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L890)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_7279770fd6922458).
+
+- [`image\scene\cgltf_mesh_index`](../../docs/core_catalog/bindings/image.lm2#L65582)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_mesh_index(data := input_data; object := input_object)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:889](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L889)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_6fd247c65a86bf2c).
+
+- [`image\scene\cgltf_node_index`](../../docs/core_catalog/bindings/image.lm2#L65623)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_node_index(data := input_data; object := input_object)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:900](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L900)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_6765d7f87c6fcb47).
+
+- [`image\scene\cgltf_node_transform_local`](../../docs/core_catalog/bindings/image.lm2#L65754)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_node_transform_local(node := input_node; out_matrix := input_out_matrix)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:868](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L868)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_943678db7a8db365).
+
+- [`image\scene\cgltf_node_transform_world`](../../docs/core_catalog/bindings/image.lm2#L65760)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_node_transform_world(node := input_node; out_matrix := input_out_matrix)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:869](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L869)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_fc4a7701e044c46e).
+
+- [`image\scene\cgltf_skin_index`](../../docs/core_catalog/bindings/image.lm2#L65647)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_skin_index(data := input_data; object := input_object)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:897](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L897)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_05c1d324e7c8a5c5).
+
+- [`image\scene\cgltf_texture_index`](../../docs/core_catalog/bindings/image.lm2#L65611)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_texture_index(data := input_data; object := input_object)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:895](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L895)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_5cabe6041b41d7de).
 
 <a id="purpose-resources"></a>
 ## Доступ к данным и ресурсы
@@ -113,54 +362,354 @@ Accessor определяет тип элемента, число компоне
 | `out`, `dest` | Выходной массив или место для прочитанного значения. |
 | `path`, `uri`, `string` | Путь, URI или строка и доступный размер её буфера. |
 
-- [`image\scene\cgltf_accessor_index`](../../docs/core_catalog/bindings/image.lm2#L80884)
-- [`image\scene\cgltf_accessor_unpack_floats`](../../docs/core_catalog/bindings/image.lm2#L80710)
-- [`image\scene\cgltf_accessor_unpack_indices`](../../docs/core_catalog/bindings/image.lm2#L80751)
-- [`image\scene\cgltf_buffer_index`](../../docs/core_catalog/bindings/image.lm2#L80894)
-- [`image\scene\cgltf_buffer_view_data`](../../docs/core_catalog/bindings/image.lm2#L81031)
-- [`image\scene\cgltf_buffer_view_index`](../../docs/core_catalog/bindings/image.lm2#L80899)
-- [`image\scene\cgltf_calc_size`](../../docs/core_catalog/bindings/image.lm2#L80828)
-- [`image\scene\cgltf_camera_index`](../../docs/core_catalog/bindings/image.lm2#L80904)
-- [`image\scene\cgltf_component_size`](../../docs/core_catalog/bindings/image.lm2#L80807)
-- [`image\scene\cgltf_copy_extras_json`](../../docs/core_catalog/bindings/image.lm2#L80873)
-- [`image\scene\cgltf_decode_string`](../../docs/core_catalog/bindings/image.lm2#L81011)
-- [`image\scene\cgltf_decode_uri`](../../docs/core_catalog/bindings/image.lm2#L81021)
-- [`image\scene\cgltf_find_accessor`](../../docs/core_catalog/bindings/image.lm2#L80697)
-- [`image\scene\cgltf_free`](../../docs/core_catalog/bindings/image.lm2#L80855)
-- [`image\scene\cgltf_image_index`](../../docs/core_catalog/bindings/image.lm2#L80909)
-- [`image\scene\cgltf_light_index`](../../docs/core_catalog/bindings/image.lm2#L80914)
-- [`image\scene\cgltf_num_components`](../../docs/core_catalog/bindings/image.lm2#L80817)
-- [`image\scene\cgltf_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L80934)
-- [`image\scene\cgltf_scene_index`](../../docs/core_catalog/bindings/image.lm2#L80939)
-- [`image\scene\cgltf_validate`](../../docs/core_catalog/bindings/image.lm2#L80860)
-- [`image\scene\cgltf_write`](../../docs/core_catalog/bindings/image.lm2#L80724)
-- [`image\scene\cgltf_write_file`](../../docs/core_catalog/bindings/image.lm2#L80989)
-- [`image\scene\fast_obj_destroy`](../../docs/core_catalog/bindings/image.lm2#L81381)
+- [`image\scene\cgltf_accessor_index`](../../docs/core_catalog/bindings/image.lm2#L65731)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_accessor_index(data := input_data; object := input_object)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:891](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L891)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_26bdbde06744c159).
+
+- [`image\scene\cgltf_accessor_unpack_floats`](../../docs/core_catalog/bindings/image.lm2#L65534)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_accessor_unpack_floats(accessor := input_accessor; out := input_out; float_count := input_float_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:883](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L883)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_d8b78ada0ce5b661).
+
+- [`image\scene\cgltf_accessor_unpack_indices`](../../docs/core_catalog/bindings/image.lm2#L65520)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_accessor_unpack_indices(accessor := input_accessor; out := input_out; out_component_size := input_out_component_size; index_count := input_index_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:884](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L884)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_1b650f772050df3e).
+
+- [`image\scene\cgltf_buffer_index`](../../docs/core_catalog/bindings/image.lm2#L65683)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_buffer_index(data := input_data; object := input_object)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:893](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L893)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_db2f8b5a4264cf92).
+
+- [`image\scene\cgltf_buffer_view_data`](../../docs/core_catalog/bindings/image.lm2#L65448)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_buffer_view_data(view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:871](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L871)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_7334e23afc76799c).
+
+- [`image\scene\cgltf_buffer_view_index`](../../docs/core_catalog/bindings/image.lm2#L65659)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_buffer_view_index(data := input_data; object := input_object)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:892](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L892)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_fe3ca672e21d7856).
+
+- [`image\scene\cgltf_calc_size`](../../docs/core_catalog/bindings/image.lm2#L65460)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_calc_size(type := input_type; component_type := input_component_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:881](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L881)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_528a5e1b0c4c5d28).
+
+- [`image\scene\cgltf_camera_index`](../../docs/core_catalog/bindings/image.lm2#L65695)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_camera_index(data := input_data; object := input_object)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:898](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L898)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_0876fd4ae0781d18).
+
+- [`image\scene\cgltf_component_size`](../../docs/core_catalog/bindings/image.lm2#L65428)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_component_size(component_type := input_component_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:880](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L880)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_02de531a783504ac).
+
+- [`image\scene\cgltf_copy_extras_json`](../../docs/core_catalog/bindings/image.lm2#L65599)
+
+  this function is deprecated and will be removed in the future; use cgltf_extras::data instead
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_copy_extras_json(data := input_data; extras := input_extras; dest := input_dest; dest_size := input_dest_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:886](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L886) · [cgltf.h:887](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L887)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_ec5d557425e57217).
+
+- [`image\scene\cgltf_decode_string`](../../docs/core_catalog/bindings/image.lm2#L65892)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_decode_string(string := input_string)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:861](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L861)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_4b7ac177013ac904).
+
+- [`image\scene\cgltf_decode_uri`](../../docs/core_catalog/bindings/image.lm2#L65901)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_decode_uri(uri := input_uri)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:862](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L862)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_50c98a9ff743973d).
+
+- [`image\scene\cgltf_find_accessor`](../../docs/core_catalog/bindings/image.lm2#L65864)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_find_accessor(prim := input_prim; type := input_type; index := input_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:873](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L873)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_171cc78049b42f77).
+
+- [`image\scene\cgltf_free`](../../docs/core_catalog/bindings/image.lm2#L65882)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_free(data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:866](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L866)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_3584c5cfd7558263).
+
+- [`image\scene\cgltf_image_index`](../../docs/core_catalog/bindings/image.lm2#L65635)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_image_index(data := input_data; object := input_object)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:894](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L894)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_1e9d0f5097a81139).
+
+- [`image\scene\cgltf_light_index`](../../docs/core_catalog/bindings/image.lm2#L65707)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_light_index(data := input_data; object := input_object)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:899](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L899)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_fc6b95275a286c3b).
+
+- [`image\scene\cgltf_num_components`](../../docs/core_catalog/bindings/image.lm2#L65438)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_num_components(type := input_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:879](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L879)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_0e4d6da9bdb099c2).
+
+- [`image\scene\cgltf_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L65570)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_sampler_index(data := input_data; object := input_object)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:896](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L896)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_11b85207d942ff09).
+
+- [`image\scene\cgltf_scene_index`](../../docs/core_catalog/bindings/image.lm2#L65743)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_scene_index(data := input_data; object := input_object)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:901](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L901)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_6aae2e916ef147b3).
+
+- [`image\scene\cgltf_validate`](../../docs/core_catalog/bindings/image.lm2#L65874)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_validate(data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf.h:864](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L864)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_fba943c21f20a301).
+
+- [`image\scene\cgltf_write`](../../docs/core_catalog/bindings/image.lm2#L65850)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_write(options := input_options; buffer := input_buffer; size := input_size; data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf_write.h:43](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf_write.h#L43)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_f19bd2a52afdf8d9).
+
+- [`image\scene\cgltf_write_file`](../../docs/core_catalog/bindings/image.lm2#L65820)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\cgltf\cgltf_write_file(options := input_options; path := input_path; data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cgltf_write.h:42](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf_write.h#L42)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_f9bda05ccc3cd4b0).
+
+- [`image\scene\fast_obj_destroy`](../../docs/core_catalog/bindings/image.lm2#L66012)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\scene\fast_obj\fast_obj_destroy(mesh := input_mesh)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fast_obj.h:177](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L177)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/documents_fast_obj.md#method-capi_9b483bfca972ec7c).
 
 <a id="example-capi_0e4d6da9bdb099c2"></a>
-### Пример: `image\scene\cgltf_num_components`
+### Шаблон вызова: `image\scene\cgltf_num_components`
 
 Чтение числа скалярных компонентов типа accessor vec3.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.cgltf_type: type
+        return: c.cgltf_size
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: image\scene\cgltf\prepared\cgltf_num_components(request := activeRequest)
+            return: image\scene\cgltf_num_components(type := type)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `type` | Значение `cgltf_type_vec3` перечисления `cgltf_type` с сохранением точного C ABI перечисления. |
+| `type` | The admitted cgltf_type enum value cgltf_type_vec3, preserving its exact C enum ABI. |
 
-В проверке примера ожидается: `3`.
+Проверка ожидает нативный результат: `3`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/documents_cgltf.help.lmx#L45) · [Тест на LMX](../../docs/core_catalog/bindings/documents_cgltf.help.lmx#L61)
+[Пример LMX](../../docs/core_catalog/bindings/documents_cgltf.help.lm2#L45) · [Проверка LMX](../../docs/core_catalog/bindings/documents_cgltf.help.lm2#L58)
 
-[Все группы операторов](../operators.ru.md)
+Статус исполнения проверок: `NOT_RUN`.

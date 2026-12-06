@@ -1,0 +1,104 @@
+C99Help_text_hash_extra_xxhash_modern:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "text_hash_extra:xxhash_modern"
+    []char: revision "2026-12-06"
+    []char: adapterFile "hash.lm2"
+    []char: nativeFile "native/text_hash_extra_xxhash_modern.lmx"
+    []char: methodGuide "help/text_hash_extra_xxhash_modern.md#method-capi_327485432ae5d732"
+    Brief:
+        []char: title "xxHash: fixed seeded byte hash"
+        []char: summary "Fast noncryptographic checksums provide reproducible hashes of explicit byte spans."
+        []char: operation "Hash the three ASCII bytes abc with XXH32 seed zero."
+        []char: nativeSymbol "XXH32"
+        []char: cDeclaration "XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32 ( const void * input , size_t length , XXH32_hash_t seed )"
+        []char: nativeResult "XXH_PUREF XXH32_hash_t"
+        []char: resultModel "c.lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766"
+        []char: adapterResult "c.lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766"
+        []char: version "0.8.4"
+        []char: license "BSD-2-Clause"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "xxHash — хеш байтов с seed"
+            []char: summary "Быстрые некриптографические контрольные суммы для воспроизводимого хеширования явных диапазонов байтов."
+            []char: operation "Хеширование трёх ASCII-байтов abc через XXH32 с seed 0."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "The one-shot function borrows input and retains no pointer or hashing state."
+    ---
+    Fixture:
+        []char: entry "capi_327485432ae5d732"
+        []char: adapter "hash\\XXH32"
+        []char: call "hash\\XXH32"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "input"
+            []char: meaning "An admitted readable three-byte span containing ASCII abc."
+        argument01:
+            []char: name "length"
+            []char: meaning "Input byte count."
+            []char: valueNotation "3"
+        argument02:
+            []char: name "seed"
+            []char: meaning "An admitted XXH32_hash_t seed with numeric value zero."
+            []char: valueNotation "0"
+    ---
+    Examples:
+        usage:
+            c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e: input
+            size_t: length
+            c.XXH32_hash_t: seed
+            return: c.lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766
+            run:
+                return: hash\XXH32(input := input; length := length; seed := seed)
+    ---
+    Tests:
+        []char: file "text_hash_extra_xxhash_modern.help.lm2"
+        []char: entry "C99Help_text_hash_extra_xxhash_modern\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_text_hash_extra_xxhash_modern\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Hash the three ASCII bytes abc with XXH32 seed zero."
+        behavior:
+            c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e: input
+            size_t: length
+            c.XXH32_hash_t: seed
+            return: int
+            check:
+                c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e: input00_00 input
+                size_t: input00_01 length
+                c.XXH32_hash_t: input00_02 seed
+                c.lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766: actual00 C99Help_text_hash_extra_xxhash_modern\Examples\usage\run(input := input00_00; length := input00_01; seed := input00_02)
+                if: actual00 != (852579327)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            int: line 644
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for XXH32."
+            []char: sha256 "3dc8d161e867a62d3417f7885b55fdaded8b7b497e2f165d05c94f4fe24f2ca4"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            int: line 644
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The public one-shot API hashes exactly length bytes using an explicit 32-bit seed."
+            []char: sha256 "3dc8d161e867a62d3417f7885b55fdaded8b7b497e2f165d05c94f4fe24f2ca4"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/extensions/text_hash_extra/tests/xxhash_modern.c"
+            int: line 15
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The retained tests also contain a zero-seed known-answer vector for empty input."
+            []char: sha256 "51849489dafdaf3187eb998c5d20f0289bf0cd89a0d226e5c1e768a0c78da81f"
+        upstream000:
+            []char: url "https://github.com/Cyan4973/xxHash"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://codeload.github.com/Cyan4973/xxHash/tar.gz/refs/tags/v0.8.4"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

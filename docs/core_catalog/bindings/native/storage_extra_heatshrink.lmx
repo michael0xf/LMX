@@ -1,0 +1,176 @@
+C99Native_storage_extra_heatshrink:
+    []char: component "storage_extra:heatshrink"
+    Types:
+    Entries:
+        capi_480f41f89effe56e:
+            []char: symbol "heatshrink_decoder_alloc"
+            []char: header "heatshrink_decoder.h"
+            []char: signature "heatshrink_decoder * heatshrink_decoder_alloc ( uint16_t input_buffer_size , uint8_t expansion_buffer_sz2 , uint8_t lookahead_sz2 )"
+            []char: source "third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "heatshrink_decoder *"
+            size_t: line 75
+            Conditions:
+                []char: item0 "ifndef HEATSHRINK_DECODER_H"
+                []char: item1 "if HEATSHRINK_DYNAMIC_ALLOC"
+            Targets:
+                []char: item0 "LMX::heatshrink"
+        capi_0789c79a656d9661:
+            []char: symbol "heatshrink_decoder_finish"
+            []char: header "heatshrink_decoder.h"
+            []char: signature "HSD_finish_res heatshrink_decoder_finish ( heatshrink_decoder * hsd )"
+            []char: source "third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HSD_finish_res"
+            size_t: line 98
+            Conditions:
+                []char: item0 "ifndef HEATSHRINK_DECODER_H"
+            Targets:
+                []char: item0 "LMX::heatshrink"
+        capi_2da6e039ce6421d0:
+            []char: symbol "heatshrink_decoder_free"
+            []char: header "heatshrink_decoder.h"
+            []char: signature "void heatshrink_decoder_free ( heatshrink_decoder * hsd )"
+            []char: source "third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 79
+            Conditions:
+                []char: item0 "ifndef HEATSHRINK_DECODER_H"
+                []char: item1 "if HEATSHRINK_DYNAMIC_ALLOC"
+            Targets:
+                []char: item0 "LMX::heatshrink"
+        capi_e0f2a470998dfc9c:
+            []char: symbol "heatshrink_decoder_poll"
+            []char: header "heatshrink_decoder.h"
+            []char: signature "HSD_poll_res heatshrink_decoder_poll ( heatshrink_decoder * hsd , uint8_t * out_buf , size_t out_buf_size , size_t * output_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HSD_poll_res"
+            size_t: line 92
+            Conditions:
+                []char: item0 "ifndef HEATSHRINK_DECODER_H"
+            Targets:
+                []char: item0 "LMX::heatshrink"
+        capi_b285215ebad18dbd:
+            []char: symbol "heatshrink_decoder_reset"
+            []char: header "heatshrink_decoder.h"
+            []char: signature "void heatshrink_decoder_reset ( heatshrink_decoder * hsd )"
+            []char: source "third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 83
+            Conditions:
+                []char: item0 "ifndef HEATSHRINK_DECODER_H"
+            Targets:
+                []char: item0 "LMX::heatshrink"
+        capi_91ccb88d82ec9ee1:
+            []char: symbol "heatshrink_decoder_sink"
+            []char: header "heatshrink_decoder.h"
+            []char: signature "HSD_sink_res heatshrink_decoder_sink ( heatshrink_decoder * hsd , uint8_t * in_buf , size_t size , size_t * input_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HSD_sink_res"
+            size_t: line 87
+            Conditions:
+                []char: item0 "ifndef HEATSHRINK_DECODER_H"
+            Targets:
+                []char: item0 "LMX::heatshrink"
+        capi_fd628a7f774b29bc:
+            []char: symbol "heatshrink_encoder_alloc"
+            []char: header "heatshrink_encoder.h"
+            []char: signature "heatshrink_encoder * heatshrink_encoder_alloc ( uint8_t window_sz2 , uint8_t lookahead_sz2 )"
+            []char: source "third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_encoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "heatshrink_encoder *"
+            size_t: line 83
+            Conditions:
+                []char: item0 "ifndef HEATSHRINK_ENCODER_H"
+                []char: item1 "if HEATSHRINK_DYNAMIC_ALLOC"
+            Targets:
+                []char: item0 "LMX::heatshrink"
+        capi_b8588be1a24e967b:
+            []char: symbol "heatshrink_encoder_finish"
+            []char: header "heatshrink_encoder.h"
+            []char: signature "HSE_finish_res heatshrink_encoder_finish ( heatshrink_encoder * hse )"
+            []char: source "third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_encoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HSE_finish_res"
+            size_t: line 107
+            Conditions:
+                []char: item0 "ifndef HEATSHRINK_ENCODER_H"
+            Targets:
+                []char: item0 "LMX::heatshrink"
+        capi_8d6e64b00066c6c1:
+            []char: symbol "heatshrink_encoder_free"
+            []char: header "heatshrink_encoder.h"
+            []char: signature "void heatshrink_encoder_free ( heatshrink_encoder * hse )"
+            []char: source "third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_encoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 87
+            Conditions:
+                []char: item0 "ifndef HEATSHRINK_ENCODER_H"
+                []char: item1 "if HEATSHRINK_DYNAMIC_ALLOC"
+            Targets:
+                []char: item0 "LMX::heatshrink"
+        capi_856c4373ec4ffde1:
+            []char: symbol "heatshrink_encoder_poll"
+            []char: header "heatshrink_encoder.h"
+            []char: signature "HSE_poll_res heatshrink_encoder_poll ( heatshrink_encoder * hse , uint8_t * out_buf , size_t out_buf_size , size_t * output_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_encoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HSE_poll_res"
+            size_t: line 101
+            Conditions:
+                []char: item0 "ifndef HEATSHRINK_ENCODER_H"
+            Targets:
+                []char: item0 "LMX::heatshrink"
+        capi_4f059dbaf5fcefb3:
+            []char: symbol "heatshrink_encoder_reset"
+            []char: header "heatshrink_encoder.h"
+            []char: signature "void heatshrink_encoder_reset ( heatshrink_encoder * hse )"
+            []char: source "third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_encoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 91
+            Conditions:
+                []char: item0 "ifndef HEATSHRINK_ENCODER_H"
+            Targets:
+                []char: item0 "LMX::heatshrink"
+        capi_658a875594e807c2:
+            []char: symbol "heatshrink_encoder_sink"
+            []char: header "heatshrink_encoder.h"
+            []char: signature "HSE_sink_res heatshrink_encoder_sink ( heatshrink_encoder * hse , uint8_t * in_buf , size_t size , size_t * input_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_encoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HSE_sink_res"
+            size_t: line 96
+            Conditions:
+                []char: item0 "ifndef HEATSHRINK_ENCODER_H"
+            Targets:
+                []char: item0 "LMX::heatshrink"

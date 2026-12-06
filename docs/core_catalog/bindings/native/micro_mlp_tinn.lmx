@@ -1,0 +1,108 @@
+C99Native_micro_mlp_tinn:
+    []char: component "micro_mlp:tinn"
+    Types:
+        lmx_micro_mlp_tinn_readonly_char_a1e8ea21e9:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_micro_mlp_tinn_readonly_float_0ec95192c8:
+            []char: source "const float *"
+            []char: role "parameter"
+        lmx_micro_mlp_tinn_readonly_int_a177cf1c4d:
+            []char: source "const int"
+            []char: role "parameter"
+    Entries:
+        capi_dc5efa89fe030619:
+            []char: symbol "xtbuild"
+            []char: header "Tinn.h"
+            []char: signature "Tinn xtbuild ( int nips , int nhid , int nops )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinn/Tinn.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "Tinn"
+            size_t: line 32
+            Targets:
+                []char: item0 "LMX::tinn"
+        capi_d55539903135f7aa:
+            []char: symbol "xtfree"
+            []char: header "Tinn.h"
+            []char: signature "void xtfree ( Tinn )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinn/Tinn.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 38
+            Targets:
+                []char: item0 "LMX::tinn"
+        capi_eca9a9b4dece9642:
+            []char: symbol "xtload"
+            []char: header "Tinn.h"
+            []char: signature "Tinn xtload ( const char * path )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinn/Tinn.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "Tinn"
+            size_t: line 36
+            Aliases:
+                []char: item0 "lmx_micro_mlp_tinn_readonly_char_a1e8ea21e9"
+            Targets:
+                []char: item0 "LMX::tinn"
+        capi_443aee4db27f1894:
+            []char: symbol "xtpredict"
+            []char: header "Tinn.h"
+            []char: signature "float * xtpredict ( Tinn , const float * in )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinn/Tinn.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float *"
+            size_t: line 28
+            Aliases:
+                []char: item0 "lmx_micro_mlp_tinn_readonly_float_0ec95192c8"
+            Targets:
+                []char: item0 "LMX::tinn"
+        capi_6e5e534ece637e10:
+            []char: symbol "xtprint"
+            []char: header "Tinn.h"
+            []char: signature "void xtprint ( const float * arr , const int size )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinn/Tinn.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 40
+            Aliases:
+                []char: item0 "lmx_micro_mlp_tinn_readonly_float_0ec95192c8"
+                []char: item1 "lmx_micro_mlp_tinn_readonly_int_a177cf1c4d"
+            Targets:
+                []char: item0 "LMX::tinn"
+        capi_9fbc28e9544b86e3:
+            []char: symbol "xtsave"
+            []char: header "Tinn.h"
+            []char: signature "void xtsave ( Tinn , const char * path )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinn/Tinn.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 34
+            Aliases:
+                []char: item0 "lmx_micro_mlp_tinn_readonly_char_a1e8ea21e9"
+            Targets:
+                []char: item0 "LMX::tinn"
+        capi_4fb2d4d5251fa733:
+            []char: symbol "xttrain"
+            []char: header "Tinn.h"
+            []char: signature "float xttrain ( Tinn , const float * in , const float * tg , float rate )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinn/Tinn.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 30
+            Aliases:
+                []char: item0 "lmx_micro_mlp_tinn_readonly_float_0ec95192c8"
+            Targets:
+                []char: item0 "LMX::tinn"

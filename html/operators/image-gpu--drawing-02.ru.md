@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L62738) | Окно приложения, ввод, графика и загрузка ресурсов. |
+| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L50695) | Окно приложения, ввод, графика и загрузка ресурсов. |
 
 <a id="purpose-drawing"></a>
 ## Рисование и dispatch
@@ -28,21 +28,219 @@
 | `desc` | Описание создаваемого pipeline и его состояние. |
 | `ctx` | Контекст/командный буфер либо проход, в котором pipeline станет текущим. |
 
-- [`image\gpu\sg_alloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L64372)
-- [`image\gpu\sg_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L65091)
-- [`image\gpu\sg_dealloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L65101)
-- [`image\gpu\sg_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L65106)
-- [`image\gpu\sg_fail_pipeline`](../../docs/core_catalog/bindings/image.lm2#L65111)
-- [`image\gpu\sg_init_pipeline`](../../docs/core_catalog/bindings/image.lm2#L63862)
-- [`image\gpu\sg_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L65453)
-- [`image\gpu\sg_uninit_pipeline`](../../docs/core_catalog/bindings/image.lm2#L65136)
-- [`image\gpu\sgl_context_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L63808)
-- [`image\gpu\sgl_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L65146)
-- [`image\gpu\sgl_load_default_pipeline`](../../docs/core_catalog/bindings/image.lm2#L64592)
-- [`image\gpu\sgl_load_pipeline`](../../docs/core_catalog/bindings/image.lm2#L65151)
-- [`image\gpu\sgl_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L65533)
-- [`image\gpu\sgl_pop_pipeline`](../../docs/core_catalog/bindings/image.lm2#L64632)
-- [`image\gpu\sgl_push_pipeline`](../../docs/core_catalog/bindings/image.lm2#L64642)
+- [`image\gpu\sg_alloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54307)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sg_alloc_pipeline()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [sokol_gfx.h:6395](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6395)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1f290f1c1e6f4239).
+
+- [`image\gpu\sg_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51807)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sg_apply_pipeline(pip := input_pip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gfx.h:6316](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6316)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_087c95bdd70e1fc1).
+
+- [`image\gpu\sg_dealloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51812)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sg_dealloc_pipeline(pip := input_pip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gfx.h:6401](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6401)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a1a2599832a1157c).
+
+- [`image\gpu\sg_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51817)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sg_destroy_pipeline(pip := input_pip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gfx.h:6307](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6307)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_626ef9fba6e99613).
+
+- [`image\gpu\sg_fail_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51822)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sg_fail_pipeline(pip := input_pip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gfx.h:6419](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6419)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_2d100f4f909997ac).
+
+- [`image\gpu\sg_init_pipeline`](../../docs/core_catalog/bindings/image.lm2#L53313)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sg_init_pipeline(pip := input_pip; desc := input_desc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gfx.h:6407](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6407)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c0710656402da259).
+
+- [`image\gpu\sg_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51085)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sg_make_pipeline(desc := input_desc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gfx.h:6301](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6301)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b63352b3c89bbde6).
+
+- [`image\gpu\sg_uninit_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51827)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sg_uninit_pipeline(pip := input_pip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gfx.h:6413](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6413)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9dec7817e6c0bcc3).
+
+- [`image\gpu\sgl_context_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L53399)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_context_make_pipeline(ctx := input_ctx; desc := input_desc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gl.h:858](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L858)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_25fb5c8f94cf28c3).
+
+- [`image\gpu\sgl_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L52164)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_destroy_pipeline(pip := input_pip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gl.h:859](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L859)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_38ca8a850fa82d96).
+
+- [`image\gpu\sgl_load_default_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54687)
+
+  pipeline stack functions
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_load_default_pipeline()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [sokol_gl.h:872](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L872) · [sokol_gl.h:873](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L873)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_42c7fa91916ee927).
+
+- [`image\gpu\sgl_load_pipeline`](../../docs/core_catalog/bindings/image.lm2#L52169)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_load_pipeline(pip := input_pip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gl.h:874](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L874)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_bfa25dc48b097ed2).
+
+- [`image\gpu\sgl_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51104)
+
+  create and destroy pipeline objects
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_make_pipeline(desc := input_desc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gl.h:856](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L856) · [sokol_gl.h:857](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L857)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_4e0c25d81ab4eef2).
+
+- [`image\gpu\sgl_pop_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54718)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_pop_pipeline()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [sokol_gl.h:876](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L876)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_8529810bf5c52993).
+
+- [`image\gpu\sgl_push_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54728)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_push_pipeline()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [sokol_gl.h:875](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L875)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_008136473ccbe664).
 
 <a id="family-drawing-compute"></a>
 ### Вычисления и копирование
@@ -54,8 +252,33 @@
 | `num_groups_x`, `num_groups_y`, `num_groups_z` | Количество рабочих групп по каждой оси. |
 | `buf`, `offset` | Буфер indirect-команды и её байтовое смещение. При indirect размеры запуска читаются из этого буфера. |
 
-- [`image\gpu\sg_dispatch`](../../docs/core_catalog/bindings/image.lm2#L63290) — Записать запуск заданного количества вычислительных групп.
-- [`image\gpu\sg_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L63632)
+- [`image\gpu\sg_dispatch`](../../docs/core_catalog/bindings/image.lm2#L52937)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sg_dispatch(num_groups_x := input_num_groups_x; num_groups_y := input_num_groups_y; num_groups_z := input_num_groups_z)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gfx.h:6322](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6322)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_56f13cf1957ec1e6).
+
+- [`image\gpu\sg_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L53285)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sg_dispatch_indirect(buf := input_buf; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gfx.h:6323](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6323)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a79e48141c6eb60e).
 
 <a id="family-drawing-indirect"></a>
 ### Indirect-команды
@@ -66,7 +289,19 @@
 | --- | --- |
 | `buf`, `offset` | Командный буфер и адрес/смещение массива indirect-команд в байтах. |
 
-- [`image\gpu\sg_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L63637)
+- [`image\gpu\sg_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L53291)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sg_draw_indirect(buf := input_buf; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gfx.h:6321](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6321)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9224b9376933d079).
 
 <a id="family-drawing-geometry"></a>
 ### Геометрия и рисование
@@ -80,20 +315,207 @@
 | `base_vertex`, `base_instance`, `num_instances` | Смещение индексов вершин, первый экземпляр и число экземпляров. |
 | `s` | Источник/назначение пикселей, формат, выбранное состояние и маски очистки/сохранения; s задаёт общее масштабирование в Sokol. |
 
-- [`image\gpu\sg_draw`](../../docs/core_catalog/bindings/image.lm2#L63204) — Записать рисование заданного диапазона элементов с текущим состоянием.
-- [`image\gpu\sg_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L63218)
-- [`image\gpu\sg_mtl_render_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L64442)
-- [`image\gpu\sgl_begin_line_strip`](../../docs/core_catalog/bindings/image.lm2#L64522)
-- [`image\gpu\sgl_begin_lines`](../../docs/core_catalog/bindings/image.lm2#L64527)
-- [`image\gpu\sgl_begin_points`](../../docs/core_catalog/bindings/image.lm2#L64532)
-- [`image\gpu\sgl_begin_quads`](../../docs/core_catalog/bindings/image.lm2#L64537)
-- [`image\gpu\sgl_begin_triangle_strip`](../../docs/core_catalog/bindings/image.lm2#L64542)
-- [`image\gpu\sgl_begin_triangles`](../../docs/core_catalog/bindings/image.lm2#L64547)
-- [`image\gpu\sgl_context_draw`](../../docs/core_catalog/bindings/image.lm2#L64850)
-- [`image\gpu\sgl_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L63653)
-- [`image\gpu\sgl_draw`](../../docs/core_catalog/bindings/image.lm2#L64567)
-- [`image\gpu\sgl_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L63273)
-- [`image\gpu\sgl_point_size`](../../docs/core_catalog/bindings/image.lm2#L62951)
+- [`image\gpu\sg_draw`](../../docs/core_catalog/bindings/image.lm2#L52860)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sg_draw(base_element := input_base_element; num_elements := input_num_elements; num_instances := input_num_instances)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gfx.h:6319](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6319)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_04b22cb3e6c17b60).
+
+- [`image\gpu\sg_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L52848)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sg_draw_ex(base_element := input_base_element; num_elements := input_num_elements; num_instances := input_num_instances; base_vertex := input_base_vertex; base_instance := input_base_instance)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gfx.h:6320](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6320)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_51f83e33ee2361ae).
+
+- [`image\gpu\sg_mtl_render_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L54080)
+
+  Metal: return __bridge-casted MTLRenderCommandEncoder when inside render pass (otherwise zero)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sg_mtl_render_command_encoder()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [sokol_gfx.h:6565](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6565) · [sokol_gfx.h:6566](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6566)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_25f96e04dc0d3def).
+
+- [`image\gpu\sgl_begin_line_strip`](../../docs/core_catalog/bindings/image.lm2#L54628)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_begin_line_strip()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [sokol_gl.h:909](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L909)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_fb695e57fb81b6d4).
+
+- [`image\gpu\sgl_begin_lines`](../../docs/core_catalog/bindings/image.lm2#L54633)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_begin_lines()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [sokol_gl.h:908](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L908)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_98db00389677cf27).
+
+- [`image\gpu\sgl_begin_points`](../../docs/core_catalog/bindings/image.lm2#L54639)
+
+  define primitives, each begin/end is one draw command
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_begin_points()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [sokol_gl.h:906](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L906) · [sokol_gl.h:907](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L907)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_204c33df1aeea532).
+
+- [`image\gpu\sgl_begin_quads`](../../docs/core_catalog/bindings/image.lm2#L54644)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_begin_quads()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [sokol_gl.h:912](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L912)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_14de6b79ade390bd).
+
+- [`image\gpu\sgl_begin_triangle_strip`](../../docs/core_catalog/bindings/image.lm2#L54649)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_begin_triangle_strip()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [sokol_gl.h:911](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L911)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_6a7e834834804c21).
+
+- [`image\gpu\sgl_begin_triangles`](../../docs/core_catalog/bindings/image.lm2#L54654)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_begin_triangles()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [sokol_gl.h:910](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L910)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_4677b5059928f731).
+
+- [`image\gpu\sgl_context_draw`](../../docs/core_catalog/bindings/image.lm2#L52145)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_context_draw(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gl.h:852](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L852)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_049504034cdcbdf7).
+
+- [`image\gpu\sgl_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L53410)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_context_draw_layer(ctx := input_ctx; layer_id := input_layer_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gl.h:854](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L854)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_6c02092d90a094f4).
+
+- [`image\gpu\sgl_draw`](../../docs/core_catalog/bindings/image.lm2#L54671)
+
+  draw recorded commands (call inside a sokol-gfx render pass)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_draw()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [sokol_gl.h:850](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L850) · [sokol_gl.h:851](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L851)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_5048fe8a00160d67).
+
+- [`image\gpu\sgl_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L52920)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_draw_layer(layer_id := input_layer_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gl.h:853](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L853)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1a739532b9e0943e).
+
+- [`image\gpu\sgl_point_size`](../../docs/core_catalog/bindings/image.lm2#L52553)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_point_size(s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gl.h:904](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L904)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_ef167be65ddc6c34).
 
 <a id="family-drawing-state"></a>
 ### Параметры команды
@@ -105,10 +527,74 @@
 | `listener` | Командный буфер и обработчик уведомления о завершении commit. |
 | `x`, `y`, `w`, `h`, `width`, `height`, `origin_top_left` | Координаты/размеры прямоугольника и положение начала координат. |
 
-- [`image\gpu\sg_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L63557)
-- [`image\gpu\sg_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L63324)
-- [`image\gpu\sg_remove_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L65081)
-- [`image\gpu\sgl_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L63538)
-- [`image\gpu\sgl_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L63305)
+- [`image\gpu\sg_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L53827)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sg_apply_scissor_rect(x := input_x; y := input_y; width := input_width; height := input_height; origin_top_left := input_origin_top_left)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gfx.h:6314](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6314)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_86db32f9d39f32da).
+
+- [`image\gpu\sg_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L53609)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sg_apply_scissor_rectf(x := input_x; y := input_y; width := input_width; height := input_height; origin_top_left := input_origin_top_left)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gfx.h:6315](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6315)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a2b04e4f0e06e0de).
+
+- [`image\gpu\sg_remove_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L51589)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sg_remove_commit_listener(listener := input_listener)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gfx.h:6294](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6294)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_31aaf36b0a60203d).
+
+- [`image\gpu\sgl_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L53802)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_scissor_rect(x := input_x; y := input_y; w := input_w; h := input_h; origin_top_left := input_origin_top_left)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gl.h:865](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L865)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b35f951c7a46b327).
+
+- [`image\gpu\sgl_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L53584)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gpu\sokol\sgl_scissor_rectf(x := input_x; y := input_y; w := input_w; h := input_h; origin_top_left := input_origin_top_left)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sokol_gl.h:866](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L866)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_46622a81d022613b).
 
 [Все группы операторов](../operators.ru.md) · [Графика и GPU](image-gpu.ru.md)

@@ -77,7 +77,7 @@ def audit(project: Path) -> dict:
     additional = [{"component": cid, "path": path} for cid, path in sorted(observed - expected)]
 
     catalogue_components = []
-    for path in sorted((catalog / "catalog").glob("*.lmx")):
+    for path in sorted((catalog / "bindings/source/catalog").glob("*.lmx")):
         if path.name == "schema.lmx":
             continue
         match = re.search(r"^    @: component (.*)$", path.read_text(encoding="utf-8"), re.M)

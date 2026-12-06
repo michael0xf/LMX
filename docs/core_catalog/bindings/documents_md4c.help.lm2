@@ -1,0 +1,158 @@
+C99Help_documents_md4c:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "documents:md4c"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/documents_md4c.lmx"
+    []char: methodGuide "help/documents_md4c.md#method-capi_30bf1b1fd3228f1f"
+    Brief:
+        []char: title "MD4C Markdown"
+        []char: summary "Markdown parsing through synchronous block, span and text callbacks. Callbacks return status immediately; borrowed source slices are valid only under the parser contract."
+        []char: operation "Parse the three-byte Markdown heading # H with callbacks that accept every event."
+        []char: nativeSymbol "md_parse"
+        []char: cDeclaration "int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , void * userdata )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "v0.6.0"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "MD4C — Markdown"
+            []char: summary "Разбор Markdown через синхронные обработчики блоков, фрагментов и текста. Обработчики сразу возвращают статус; время жизни заимствованных срезов исходника задаёт контракт парсера."
+            []char: operation "Разбор трёхбайтового заголовка Markdown # H с обработчиками, принимающими каждое событие."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Register all required callbacks for the entire parse; they may collect events but cannot substitute asynchronous Message for a required immediate C status return."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_30bf1b1fd3228f1f"
+        []char: adapter "document\\markup\\md_parse"
+        []char: call "document\\markup\\md_parse"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "text"
+            []char: meaning "A readable three-byte Markdown source."
+            []char: valueNotation "\"# H\""
+        argument01:
+            []char: name "size"
+            []char: meaning "Source byte length."
+            []char: valueNotation "3"
+        argument02:
+            []char: name "parser"
+            []char: meaning "An MD_PARSER with abi_version = 0, flags = 0 and valid synchronous callbacks that return 0 for every event."
+        argument03:
+            []char: name "userdata"
+            []char: meaning "A live callback collector recording block/span/text events."
+    ---
+    Contracts:
+        ObserveEventCount :: (c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c: input0; c.MD_SIZE: input1; c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06: input2; @: input3; int: nativeResult; return: size_t)
+        ObserveHeadingLevel :: (c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c: input0; c.MD_SIZE: input1; c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06: input2; @: input3; int: nativeResult; return: unsigned)
+        ObserveHeadingText :: (c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c: input0; c.MD_SIZE: input1; c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06: input2; @: input3; int: nativeResult; return: []u8)
+        ObserveBalancedHeadingEvents :: (c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c: input0; c.MD_SIZE: input1; c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06: input2; @: input3; int: nativeResult; return: int)
+    ---
+    Examples:
+        usage:
+            c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c: text
+            c.MD_SIZE: size
+            c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06: parser
+            @: userdata
+            return: int
+            run:
+                return: document\markup\md_parse(text := text; size := size; parser := parser; userdata := userdata)
+    ---
+    Tests:
+        []char: file "documents_md4c.help.lm2"
+        []char: entry "C99Help_documents_md4c\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_documents_md4c\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Parse the three-byte Markdown heading # H with callbacks that accept every event."
+        observationEventCount:
+            []char: argument "observeEventCount"
+            []char: meaning "Read the number of recorded parser callbacks for this parse."
+            []char: resultType "size_t"
+            []char: expected "5"
+        observationHeadingLevel:
+            []char: argument "observeHeadingLevel"
+            []char: meaning "Read the level of the single entered MD_BLOCK_H event."
+            []char: resultType "unsigned"
+            []char: expected "1"
+        observationHeadingText:
+            []char: argument "observeHeadingText"
+            []char: meaning "Read the concatenated MD_TEXT_NORMAL bytes inside the heading. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
+            []char: resultType "[]u8"
+            []char: expected "[72]"
+        observationBalancedHeadingEvents:
+            []char: argument "observeBalancedHeadingEvents"
+            []char: meaning "Return 1 only for this recorded order: enter DOC, enter H, text NORMAL, leave H, leave DOC. Observe the callback log, not a prefilled success flag."
+            []char: resultType "int"
+            []char: expected "1"
+        behavior:
+            c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c: text
+            c.MD_SIZE: size
+            c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06: parser
+            @: userdata
+            @C99Help_documents_md4c\Contracts\ObserveEventCount: observeEventCount
+            @C99Help_documents_md4c\Contracts\ObserveHeadingLevel: observeHeadingLevel
+            @C99Help_documents_md4c\Contracts\ObserveHeadingText: observeHeadingText
+            @C99Help_documents_md4c\Contracts\ObserveBalancedHeadingEvents: observeBalancedHeadingEvents
+            return: int
+            check:
+                throws: copy(@observeEventCount\throws) copy(@observeHeadingLevel\throws) copy(@observeHeadingText\throws) copy(@observeBalancedHeadingEvents\throws)
+                @C99Help_documents_md4c\Contracts\ObserveEventCount: savedEventCount observeEventCount
+                @C99Help_documents_md4c\Contracts\ObserveHeadingLevel: savedHeadingLevel observeHeadingLevel
+                @C99Help_documents_md4c\Contracts\ObserveHeadingText: savedHeadingText observeHeadingText
+                @C99Help_documents_md4c\Contracts\ObserveBalancedHeadingEvents: savedBalancedHeadingEvents observeBalancedHeadingEvents
+                c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c: input00_00 text
+                c.MD_SIZE: input00_01 size
+                c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06: input00_02 parser
+                @: input00_03 userdata
+                int: actual00 C99Help_documents_md4c\Examples\usage\run(text := input00_00; size := input00_01; parser := input00_02; userdata := input00_03)
+                if: actual00 != (0)
+                    return: 0
+                size_t: observed0EventCount savedEventCount(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                if: observed0EventCount != (5)
+                    return: 0
+                unsigned: observed0HeadingLevel savedHeadingLevel(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                if: observed0HeadingLevel != (1)
+                    return: 0
+                []u8: observed0HeadingText savedHeadingText(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                if: length(observed0HeadingText) != 1
+                    return: 0
+                if: observed0HeadingText[0] != 72
+                    return: 0
+                int: observed0BalancedHeadingEvents savedBalancedHeadingEvents(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                if: observed0BalancedHeadingEvents != (1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/md4c/src/md4c.h"
+            int: line 477
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "md_parse returns 0 on success; nonzero callback results abort parsing."
+            []char: sha256 "d0c14762f1eac3cd9d1c08c3a287b61d93ee2382e5a22ee48f5a6f3ad2c2349d"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/md4c/src/md4c.c"
+            int: line 7339
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Requires parser abi_version = 0 before processing the source."
+            []char: sha256 "b9102e0ddfdfd494fdda903f79c554ffaab7e87b4eeb85b4c113057dee3e0728"
+        upstream000:
+            []char: url "https://codeload.github.com/mity/md4c/tar.gz/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/mity/md4c"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://github.com/mity/md4c/releases/tag/v0.6.0"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

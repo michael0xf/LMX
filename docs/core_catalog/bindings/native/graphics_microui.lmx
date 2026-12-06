@@ -1,0 +1,933 @@
+C99Native_graphics_microui:
+    []char: component "graphics:microui"
+    Types:
+        lmx_graphics_microui_readonly_char_15b1f747a3:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_graphics_microui_readonly_int_7b6929b461:
+            []char: source "const int *"
+            []char: role "parameter"
+        lmx_graphics_microui_readonly_void_e80c4e068c:
+            []char: source "const void *"
+            []char: role "parameter"
+    Entries:
+        capi_cd5612ad9db98577:
+            []char: symbol "mu_begin"
+            []char: header "microui.h"
+            []char: signature "void mu_begin ( mu_Context * ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 221
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_ec41f61be4d8bbee:
+            []char: symbol "mu_begin_panel_ex"
+            []char: header "microui.h"
+            []char: signature "void mu_begin_panel_ex ( mu_Context * ctx , const char * name , int opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 293
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_char_15b1f747a3"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_7f2c7a678beb9097:
+            []char: symbol "mu_begin_popup"
+            []char: header "microui.h"
+            []char: signature "int mu_begin_popup ( mu_Context * ctx , const char * name )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 291
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_char_15b1f747a3"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_0a37f6f91a932946:
+            []char: symbol "mu_begin_treenode_ex"
+            []char: header "microui.h"
+            []char: signature "int mu_begin_treenode_ex ( mu_Context * ctx , const char * label , int opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 286
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_char_15b1f747a3"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_b96ef646545a947b:
+            []char: symbol "mu_begin_window_ex"
+            []char: header "microui.h"
+            []char: signature "int mu_begin_window_ex ( mu_Context * ctx , const char * title , mu_Rect rect , int opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 288
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_char_15b1f747a3"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_b37e0f4a1dcce090:
+            []char: symbol "mu_bring_to_front"
+            []char: header "microui.h"
+            []char: signature "void mu_bring_to_front ( mu_Context * ctx , mu_Container * cnt )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 233
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_bb254a3d1f6ce65d:
+            []char: symbol "mu_button_ex"
+            []char: header "microui.h"
+            []char: signature "int mu_button_ex ( mu_Context * ctx , const char * label , int icon , int opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 279
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_char_15b1f747a3"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_05763b940ffc14fe:
+            []char: symbol "mu_check_clip"
+            []char: header "microui.h"
+            []char: signature "int mu_check_clip ( mu_Context * ctx , mu_Rect r )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 230
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_45100e8e7c3ae024:
+            []char: symbol "mu_checkbox"
+            []char: header "microui.h"
+            []char: signature "int mu_checkbox ( mu_Context * ctx , const char * label , int * state )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 280
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_char_15b1f747a3"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_b443fcf4cc0970b5:
+            []char: symbol "mu_color"
+            []char: header "microui.h"
+            []char: signature "mu_Color mu_color ( int r , int g , int b , int a )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mu_Color"
+            size_t: line 218
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_ccba02d05aeb0903:
+            []char: symbol "mu_draw_box"
+            []char: header "microui.h"
+            []char: signature "void mu_draw_box ( mu_Context * ctx , mu_Rect rect , mu_Color color )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 251
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_9c527178352816c4:
+            []char: symbol "mu_draw_control_frame"
+            []char: header "microui.h"
+            []char: signature "void mu_draw_control_frame ( mu_Context * ctx , mu_Id id , mu_Rect rect , int colorid , int opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 263
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_c5d789809e7c95ec:
+            []char: symbol "mu_draw_control_text"
+            []char: header "microui.h"
+            []char: signature "void mu_draw_control_text ( mu_Context * ctx , const char * str , mu_Rect rect , int colorid , int opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 264
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_char_15b1f747a3"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_c87d5671af99e7ed:
+            []char: symbol "mu_draw_icon"
+            []char: header "microui.h"
+            []char: signature "void mu_draw_icon ( mu_Context * ctx , int id , mu_Rect rect , mu_Color color )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 253
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_7f31eaa7dc8c1e50:
+            []char: symbol "mu_draw_rect"
+            []char: header "microui.h"
+            []char: signature "void mu_draw_rect ( mu_Context * ctx , mu_Rect rect , mu_Color color )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 250
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_0f5f7940de6338f7:
+            []char: symbol "mu_draw_text"
+            []char: header "microui.h"
+            []char: signature "void mu_draw_text ( mu_Context * ctx , mu_Font font , const char * str , int len , mu_Vec2 pos , mu_Color color )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 252
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_char_15b1f747a3"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_5aec43c5e9520547:
+            []char: symbol "mu_end"
+            []char: header "microui.h"
+            []char: signature "void mu_end ( mu_Context * ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 222
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_534a833699627fa8:
+            []char: symbol "mu_end_panel"
+            []char: header "microui.h"
+            []char: signature "void mu_end_panel ( mu_Context * ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 294
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_78bd37124d0e84ff:
+            []char: symbol "mu_end_popup"
+            []char: header "microui.h"
+            []char: signature "void mu_end_popup ( mu_Context * ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 292
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_d8c8b7ec74853b0a:
+            []char: symbol "mu_end_treenode"
+            []char: header "microui.h"
+            []char: signature "void mu_end_treenode ( mu_Context * ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 287
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_4c3ba45c0ba43af6:
+            []char: symbol "mu_end_window"
+            []char: header "microui.h"
+            []char: signature "void mu_end_window ( mu_Context * ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 289
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_461d2d4ceb40b242:
+            []char: symbol "mu_get_clip_rect"
+            []char: header "microui.h"
+            []char: signature "mu_Rect mu_get_clip_rect ( mu_Context * ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mu_Rect"
+            size_t: line 229
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_d263b1f54cb7ebdf:
+            []char: symbol "mu_get_container"
+            []char: header "microui.h"
+            []char: signature "mu_Container * mu_get_container ( mu_Context * ctx , const char * name )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mu_Container *"
+            size_t: line 232
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_char_15b1f747a3"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_f3759cab1bd9548c:
+            []char: symbol "mu_get_current_container"
+            []char: header "microui.h"
+            []char: signature "mu_Container * mu_get_current_container ( mu_Context * ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mu_Container *"
+            size_t: line 231
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_e77b5d299ed23b20:
+            []char: symbol "mu_get_id"
+            []char: header "microui.h"
+            []char: signature "mu_Id mu_get_id ( mu_Context * ctx , const void * data , int size )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mu_Id"
+            size_t: line 224
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_void_e80c4e068c"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_db951bd3d78f0130:
+            []char: symbol "mu_header_ex"
+            []char: header "microui.h"
+            []char: signature "int mu_header_ex ( mu_Context * ctx , const char * label , int opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 285
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_char_15b1f747a3"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_1369b8d08ade99f6:
+            []char: symbol "mu_init"
+            []char: header "microui.h"
+            []char: signature "void mu_init ( mu_Context * ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 220
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_eedd50edf66365f2:
+            []char: symbol "mu_input_keydown"
+            []char: header "microui.h"
+            []char: signature "void mu_input_keydown ( mu_Context * ctx , int key )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 243
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_042c8cf174be87d0:
+            []char: symbol "mu_input_keyup"
+            []char: header "microui.h"
+            []char: signature "void mu_input_keyup ( mu_Context * ctx , int key )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 244
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_8613e02d94caf006:
+            []char: symbol "mu_input_mousedown"
+            []char: header "microui.h"
+            []char: signature "void mu_input_mousedown ( mu_Context * ctx , int x , int y , int btn )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 240
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_1d0c0b2ac3a89ace:
+            []char: symbol "mu_input_mousemove"
+            []char: header "microui.h"
+            []char: signature "void mu_input_mousemove ( mu_Context * ctx , int x , int y )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 239
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_82c3ed0e056e3cf9:
+            []char: symbol "mu_input_mouseup"
+            []char: header "microui.h"
+            []char: signature "void mu_input_mouseup ( mu_Context * ctx , int x , int y , int btn )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 241
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_02fc9a66167c1c0b:
+            []char: symbol "mu_input_scroll"
+            []char: header "microui.h"
+            []char: signature "void mu_input_scroll ( mu_Context * ctx , int x , int y )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 242
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_9337684adb90e6e7:
+            []char: symbol "mu_input_text"
+            []char: header "microui.h"
+            []char: signature "void mu_input_text ( mu_Context * ctx , const char * text )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 245
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_char_15b1f747a3"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_7d8e27ce63444cab:
+            []char: symbol "mu_label"
+            []char: header "microui.h"
+            []char: signature "void mu_label ( mu_Context * ctx , const char * text )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 278
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_char_15b1f747a3"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_d64874a26056620f:
+            []char: symbol "mu_layout_begin_column"
+            []char: header "microui.h"
+            []char: signature "void mu_layout_begin_column ( mu_Context * ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 258
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_69e944b2876d0f5c:
+            []char: symbol "mu_layout_end_column"
+            []char: header "microui.h"
+            []char: signature "void mu_layout_end_column ( mu_Context * ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 259
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_fa663b6afbd37dc8:
+            []char: symbol "mu_layout_height"
+            []char: header "microui.h"
+            []char: signature "void mu_layout_height ( mu_Context * ctx , int height )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 257
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_9de6aa3e7a91dd8d:
+            []char: symbol "mu_layout_next"
+            []char: header "microui.h"
+            []char: signature "mu_Rect mu_layout_next ( mu_Context * ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mu_Rect"
+            size_t: line 261
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_d0157644497f8dfb:
+            []char: symbol "mu_layout_row"
+            []char: header "microui.h"
+            []char: signature "void mu_layout_row ( mu_Context * ctx , int items , const int * widths , int height )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 255
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_int_7b6929b461"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_dcddca99f811ef86:
+            []char: symbol "mu_layout_set_next"
+            []char: header "microui.h"
+            []char: signature "void mu_layout_set_next ( mu_Context * ctx , mu_Rect r , int relative )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 260
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_bbe8a353d1a86430:
+            []char: symbol "mu_layout_width"
+            []char: header "microui.h"
+            []char: signature "void mu_layout_width ( mu_Context * ctx , int width )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 256
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_c0803dc311e54d6c:
+            []char: symbol "mu_mouse_over"
+            []char: header "microui.h"
+            []char: signature "int mu_mouse_over ( mu_Context * ctx , mu_Rect rect )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 265
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_9f68b93aeeb0db4e:
+            []char: symbol "mu_next_command"
+            []char: header "microui.h"
+            []char: signature "int mu_next_command ( mu_Context * ctx , mu_Command * * cmd )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 248
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_583ebf2abbe13ba1:
+            []char: symbol "mu_number_ex"
+            []char: header "microui.h"
+            []char: signature "int mu_number_ex ( mu_Context * ctx , mu_Real * value , mu_Real step , const char * fmt , int opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 284
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_char_15b1f747a3"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_bacfa7b7bef63452:
+            []char: symbol "mu_open_popup"
+            []char: header "microui.h"
+            []char: signature "void mu_open_popup ( mu_Context * ctx , const char * name )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 290
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_char_15b1f747a3"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_8ba51ec2cbb04ab7:
+            []char: symbol "mu_pool_get"
+            []char: header "microui.h"
+            []char: signature "int mu_pool_get ( mu_Context * ctx , mu_PoolItem * items , int len , mu_Id id )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 236
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_6e65f834d74a240c:
+            []char: symbol "mu_pool_init"
+            []char: header "microui.h"
+            []char: signature "int mu_pool_init ( mu_Context * ctx , mu_PoolItem * items , int len , mu_Id id )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 235
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_0345c61b95e44f04:
+            []char: symbol "mu_pool_update"
+            []char: header "microui.h"
+            []char: signature "void mu_pool_update ( mu_Context * ctx , mu_PoolItem * items , int idx )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 237
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_e40bc8f105fa114f:
+            []char: symbol "mu_pop_clip_rect"
+            []char: header "microui.h"
+            []char: signature "void mu_pop_clip_rect ( mu_Context * ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 228
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_2b3284adfe27f1ea:
+            []char: symbol "mu_pop_id"
+            []char: header "microui.h"
+            []char: signature "void mu_pop_id ( mu_Context * ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 226
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_df4e3077e5acb394:
+            []char: symbol "mu_push_clip_rect"
+            []char: header "microui.h"
+            []char: signature "void mu_push_clip_rect ( mu_Context * ctx , mu_Rect rect )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 227
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_07cc2a8d0a5d8757:
+            []char: symbol "mu_push_command"
+            []char: header "microui.h"
+            []char: signature "mu_Command * mu_push_command ( mu_Context * ctx , int type , int size )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mu_Command *"
+            size_t: line 247
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_7665d6b05cc96eb8:
+            []char: symbol "mu_push_id"
+            []char: header "microui.h"
+            []char: signature "void mu_push_id ( mu_Context * ctx , const void * data , int size )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 225
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_void_e80c4e068c"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_6601e60ce9e2b712:
+            []char: symbol "mu_rect"
+            []char: header "microui.h"
+            []char: signature "mu_Rect mu_rect ( int x , int y , int w , int h )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mu_Rect"
+            size_t: line 217
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_237fcdcb8275707e:
+            []char: symbol "mu_set_clip"
+            []char: header "microui.h"
+            []char: signature "void mu_set_clip ( mu_Context * ctx , mu_Rect rect )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 249
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_df77cc2472027e23:
+            []char: symbol "mu_set_focus"
+            []char: header "microui.h"
+            []char: signature "void mu_set_focus ( mu_Context * ctx , mu_Id id )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 223
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_f31ff2ffb4c9cfce:
+            []char: symbol "mu_slider_ex"
+            []char: header "microui.h"
+            []char: signature "int mu_slider_ex ( mu_Context * ctx , mu_Real * value , mu_Real low , mu_Real high , mu_Real step , const char * fmt , int opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 283
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_char_15b1f747a3"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_e5782e156d4eac67:
+            []char: symbol "mu_text"
+            []char: header "microui.h"
+            []char: signature "void mu_text ( mu_Context * ctx , const char * text )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 277
+            Aliases:
+                []char: item0 "lmx_graphics_microui_readonly_char_15b1f747a3"
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_e01993f4208da50f:
+            []char: symbol "mu_textbox_ex"
+            []char: header "microui.h"
+            []char: signature "int mu_textbox_ex ( mu_Context * ctx , char * buf , int bufsz , int opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 282
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_0a03f7d932efd4b6:
+            []char: symbol "mu_textbox_raw"
+            []char: header "microui.h"
+            []char: signature "int mu_textbox_raw ( mu_Context * ctx , char * buf , int bufsz , mu_Id id , mu_Rect r , int opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 281
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_d89900f84e1126cc:
+            []char: symbol "mu_update_control"
+            []char: header "microui.h"
+            []char: signature "void mu_update_control ( mu_Context * ctx , mu_Id id , mu_Rect rect , int opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 266
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"
+        capi_1b7eb576f0330764:
+            []char: symbol "mu_vec2"
+            []char: header "microui.h"
+            []char: signature "mu_Vec2 mu_vec2 ( int x , int y )"
+            []char: source "third_party/lmx_c99_compact/vendor/microui/src/microui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mu_Vec2"
+            size_t: line 216
+            Conditions:
+                []char: item0 "ifndef MICROUI_H"
+            Targets:
+                []char: item0 "LMX::microui"

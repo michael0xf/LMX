@@ -10,10 +10,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L3111) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
-| Zstandard | [Справка](../../docs/core_catalog/bindings/archives_zstd.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L13821) | Быстрое сжатие без потерь с однократными и потоковыми операциями. |
-| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L12116) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
-| LZ4 | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L1010) | Быстрое сжатие блоков без потерь. |
+| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L2748) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
+| Zstandard | [Справка](../../docs/core_catalog/bindings/archives_zstd.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L11280) | Быстрое сжатие без потерь с однократными и потоковыми операциями. |
+| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L9878) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
+| LZ4 | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L838) | Быстрое сжатие блоков без потерь. |
 
 <a id="purpose-dictionaries"></a>
 ## Словари и параметры потока
@@ -31,22 +31,273 @@
 | `dict`, `dictSize`, `cdict`, `ddict` | Запрос ID читает словарь из `dict`/`dictBuffer` с длиной `dictSize` либо из подготовленного объекта `cdict`/`ddict`. |
 | `src`, `srcSize`, `errorCode` | `src` и `srcSize` задают кадр и его доступную длину для чтения ID словаря. `errorCode` — возвращённый результат, проверяемый через `ZDICT_isError` или преобразуемый в текст ошибки. |
 
-- [`archive\ZDICT_addEntropyTablesFromBuffer`](../../docs/core_catalog/bindings/archive.lm2#L14998)
-- [`archive\ZDICT_finalizeDictionary`](../../docs/core_catalog/bindings/archive.lm2#L14905) — Завершить словарь zstd из заданной основы и образцов, добавив заголовки и статистику.
-- [`archive\ZDICT_getDictHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L14631)
-- [`archive\ZDICT_getDictID`](../../docs/core_catalog/bindings/archive.lm2#L14636)
-- [`archive\ZDICT_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L15470)
-- [`archive\ZDICT_isError`](../../docs/core_catalog/bindings/archive.lm2#L16749)
-- [`archive\ZDICT_optimizeTrainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L14841)
-- [`archive\ZDICT_optimizeTrainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L14846)
-- [`archive\ZDICT_trainFromBuffer`](../../docs/core_catalog/bindings/archive.lm2#L14861) — Обучить словарь на массиве образцов.
-- [`archive\ZDICT_trainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L14877) — Обучить словарь на массиве образцов алгоритмом COVER.
-- [`archive\ZDICT_trainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L14882) — Обучить словарь на массиве образцов модифицированным алгоритмом COVER.
-- [`archive\ZDICT_trainFromBuffer_legacy`](../../docs/core_catalog/bindings/archive.lm2#L14887) — Обучить словарь на массиве образцов.
-- [`archive\getDictID_fromCDict`](../../docs/core_catalog/bindings/archive.lm2#L15251)
-- [`archive\getDictID_fromDDict`](../../docs/core_catalog/bindings/archive.lm2#L15317)
-- [`archive\getDictID_fromDict`](../../docs/core_catalog/bindings/archive.lm2#L14657)
-- [`archive\getDictID_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14714)
+- [`archive\ZDICT_addEntropyTablesFromBuffer`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_cef05ddcb09d3baa)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Источник: [zdict.h:474](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L474)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_cef05ddcb09d3baa).
+
+- [`archive\ZDICT_finalizeDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12110)
+
+  Given a custom content as a basis for dictionary, and a set of samples, finalize dictionary by adding headers and statistics according to the zstd dictionary format.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\ZDICT_finalizeDictionary(dstDictBuffer := input_dstDictBuffer; maxDictSize := input_maxDictSize; dictContent := input_dictContent; dictContentSize := input_dictContentSize; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zdict.h:227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L227) · [zdict.h:262](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L262)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b18c051e098d0327).
+
+- [`archive\ZDICT_getDictHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L11634)
+
+  returns dict header size; returns a ZSTD error code on failure
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\ZDICT_getDictHeaderSize(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zdict.h:270](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L270) · [zdict.h:270](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L270)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6db03808d7ca41c3).
+
+- [`archive\ZDICT_getDictID`](../../docs/core_catalog/bindings/archive.lm2#L11646)
+
+  < extracts dictID; @return zero if error (not a valid dictionary)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\ZDICT_getDictID(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zdict.h:269](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L269) · [zdict.h:269](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L269)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_04d3c199196dab74).
+
+- [`archive\ZDICT_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L13502)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\ZDICT_getErrorName(errorCode := input_errorCode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zdict.h:272](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L272)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9a6a17c6da99e008).
+
+- [`archive\ZDICT_isError`](../../docs/core_catalog/bindings/archive.lm2#L13511)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\ZDICT_isError(errorCode := input_errorCode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zdict.h:271](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L271)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b3a9cb40516483b6).
+
+- [`archive\ZDICT_optimizeTrainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L12038)
+
+  The same requirements as above hold for all the parameters except `parameters`. This function tries many parameter combinations and picks the best parameters. `*parameters` is filled with the best parameters found, dictionary constructed with those parameters is stored in `dictBuffer`.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zdict.h:357](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L357) · [zdict.h:374](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L374)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_94bd8f06bee54e81).
+
+- [`archive\ZDICT_optimizeTrainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L12084)
+
+  The same requirements as above hold for all the parameters except `parameters`. This function tries many parameter combinations (specifically, k and d combinations) and picks the best parameters. `*parameters` is filled with the best parameters found, dictionary constructed with those parameters is stored in `dictBuffer`. All of the parameters d, k, steps, f, and accel are optional. If d is non-zero then we don't check multiple values of d, otherwise we check d = {6, 8}. if steps is zero it defaults to its default value. If k is non-zero then we don't check multiple values of k, otherwise we check steps values in [50, 2000]. If f is zero, default value of 20 is used. If accel is zero, default value of 1 is used.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zdict.h:400](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L400) · [zdict.h:418](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L418)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a95b7bf003875787).
+
+- [`archive\ZDICT_trainFromBuffer`](../../docs/core_catalog/bindings/archive.lm2#L12060)
+
+  Train a dictionary from an array of samples. Redirect towards ZDICT_optimizeTrainFromBuffer_fastCover() single-threaded, with d=8, steps=4, f=20, and accel=1. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. The resulting dictionary will be saved into `dictBuffer`.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\ZDICT_trainFromBuffer(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zdict.h:190](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L190) · [zdict.h:210](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L210)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6b3f975322b406cf).
+
+- [`archive\ZDICT_trainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L12015)
+
+  Train a dictionary from an array of samples using the COVER algorithm. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. The resulting dictionary will be saved into `dictBuffer`.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\ZDICT_trainFromBuffer_cover(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zdict.h:338](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L338) · [zdict.h:352](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L352)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ea0c70926df0a9f3).
+
+- [`archive\ZDICT_trainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L11968)
+
+  Train a dictionary from an array of samples using a modified version of COVER algorithm. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. d and k are required. All other parameters are optional, will use default values if not provided The resulting dictionary will be saved into `dictBuffer`.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\ZDICT_trainFromBuffer_fastCover(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zdict.h:379](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L379) · [zdict.h:395](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L395)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_adcd988bc86cb263).
+
+- [`archive\ZDICT_trainFromBuffer_legacy`](../../docs/core_catalog/bindings/archive.lm2#L11992)
+
+  Train a dictionary from an array of samples. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. The resulting dictionary will be saved into `dictBuffer`. `parameters` is optional and can be provided with values set to 0 to mean "default".
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\ZDICT_trainFromBuffer_legacy(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zdict.h:428](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L428) · [zdict.h:443](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L443)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6252951d0241d27c).
+
+- [`archive\getDictID_fromCDict`](../../docs/core_catalog/bindings/archive.lm2#L11441)
+
+  Requires v1.5.0+ Provides the dictID of the dictionary loaded into `cdict`. If @return == 0, the dictionary is not conformant to Zstandard specification, or empty. Non-conformant dictionaries can still be loaded, but as content-only dictionaries.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\getDictID_fromCDict(cdict := input_cdict)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1094](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1094) · [zstd.h:1098](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1098)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_1a6f075cf11d4ffb).
+
+- [`archive\getDictID_fromDDict`](../../docs/core_catalog/bindings/archive.lm2#L11483)
+
+  Requires v1.4.0+ Provides the dictID of the dictionary loaded into `ddict`. If @return == 0, the dictionary is not conformant to Zstandard specification, or empty. Non-conformant dictionaries can still be loaded, but as content-only dictionaries.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  /* Check that the dictionary ID matches.
+   * If a non-zstd dictionary is used, then both will be zero.
+   * By default zstd always writes the dictionary ID into the frame.
+   * Zstd will check if there is a dictionary ID mismatch as well.
+   */
+  unsigned const expectedDictID = ZSTD_getDictID_fromDDict(ddict);
+  unsigned const actualDictID = ZSTD_getDictID_fromFrame(cBuff, cSize);
+  CHECK(actualDictID == expectedDictID,
+        "DictID mismatch: expected %u got %u",
+        expectedDictID,
+        actualDictID);
+
+  /* Decompress using the dictionary.
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
+
+  Источник: [zstd.h:1100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1100) · [zstd.h:1104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1104)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6ae584679becb71d).
+
+- [`archive\getDictID_fromDict`](../../docs/core_catalog/bindings/archive.lm2#L11659)
+
+  Requires v1.4.0+ Provides the dictID stored within dictionary. if @return == 0, the dictionary is not conformant with Zstandard specification. It can still be loaded, but as a content-only dictionary.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\getDictID_fromDict(dict := input_dict; dictSize := input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1088](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1088) · [zstd.h:1092](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1092)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_041813f41e26ad9d).
+
+- [`archive\getDictID_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L11767)
+
+  Requires v1.4.0+ Provides the dictID required to decompressed the frame stored within `src`. If @return == 0, the dictID could not be decoded. This could for one of the following reasons : - The frame does not require a dictionary to be decoded (most common case). - The frame was built with dictID intentionally removed. Whatever dictionary is necessary is a hidden piece of information. Note : this use case also happens when using a non-conformant dictionary. - `srcSize` is too small, and as a result, the frame header could not be decoded (only possible if `srcSize < ZSTD_FRAMEHEADERSIZE_MAX`). - This is not a Zstandard frame. When identifying the exact failure cause, it's possible to use ZSTD_getFrameHeader(), which will provide a more precise error code.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+   * If a non-zstd dictionary is used, then both will be zero.
+   * By default zstd always writes the dictionary ID into the frame.
+   * Zstd will check if there is a dictionary ID mismatch as well.
+   */
+  unsigned const expectedDictID = ZSTD_getDictID_fromDDict(ddict);
+  unsigned const actualDictID = ZSTD_getDictID_fromFrame(cBuff, cSize);
+  CHECK(actualDictID == expectedDictID,
+        "DictID mismatch: expected %u got %u",
+        expectedDictID,
+        actualDictID);
+
+  /* Decompress using the dictionary.
+   * If you need to control the decompression parameters, then use the
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
+
+  Источник: [zstd.h:1106](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1106) · [zstd.h:1116](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1116)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c5e192fbf915632c).
 
 ### Подготовка и подключение словаря
 
@@ -57,45 +308,668 @@
 | `customMem` | Аллокаторы, обработчик прогресса или callback передачи данных. Пользовательское состояние callback передают вместе с обработчиком. |
 | `dictLoadMethod`, `dictContentType`, `workspace`, `workspaceSize`, `safeBuffer`, `maxDictSize` | Режим загрузки различает копирование и ссылку; тип содержимого — готовый словарь и сырые байты. workspace и safeBuffer предоставляют память с явно заданной ёмкостью. |
 
-- [`archive\LZ4F_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L1676)
-- [`archive\LZ4F_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1018)
-- [`archive\LZ4F_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L1887)
-- [`archive\attach_HC_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2116)
-- [`archive\attach_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2105)
-- [`archive\loadDict`](../../docs/core_catalog/bindings/archive.lm2#L1148) — Связать `LZ4_stream_t` со статическим словарём.
-- [`archive\loadDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1124)
-- [`archive\loadDictSlow`](../../docs/core_catalog/bindings/archive.lm2#L1153) — Загрузить словарь с более тщательной подготовкой ссылок за счёт дополнительных вычислений.
-- [`archive\saveDict`](../../docs/core_catalog/bindings/archive.lm2#L1165) — Сохранить последние 64 КБ данных в `safeBuffer`, если их прежнее размещение больше не гарантировано.
-- [`archive\saveDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1136) — Сохранить до 64 КБ истории в предоставленный `safeBuffer`.
-- [`archive\CCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L14125)
-- [`archive\CCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14287)
-- [`archive\CCtx_refCDict`](../../docs/core_catalog/bindings/archive.lm2#L15214)
-- [`archive\DCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L14166)
-- [`archive\DCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14301)
-- [`archive\DCtx_refDDict`](../../docs/core_catalog/bindings/archive.lm2#L15297)
-- [`archive\createCDict`](../../docs/core_catalog/bindings/archive.lm2#L14758) — Подготовить словарь для повторного использования при сжатии нескольких сообщений или блоков.
-- [`archive\createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14810)
-- [`archive\createCDict_advanced2`](../../docs/core_catalog/bindings/archive.lm2#L14794)
-- [`archive\createDDict`](../../docs/core_catalog/bindings/archive.lm2#L14641) — Создать подготовленный словарь распаковки; его данные копируются, поэтому исходный буфер можно освободить.
-- [`archive\createDDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14778)
-- [`archive\estimateCDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15532) — Оценить размер подготовленного словаря сжатия, предполагая небольшой исходный размер и копирование содержимого.
-- [`archive\estimateCDictSize_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15046)
-- [`archive\estimateDDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15033)
-- [`archive\freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L15173) — Освободить память, выделенную `ZSTD_createCDict()`.
-- [`archive\freeDDict`](../../docs/core_catalog/bindings/archive.lm2#L15312) — Освободить память словаря `ZSTD_createDDict()`; при `NULL` ничего не делать.
-- [`archive\initCStream_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L15383)
-- [`archive\initCStream_usingCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14112)
-- [`archive\initCStream_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14239)
-- [`archive\initDStream_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15447)
-- [`archive\initDStream_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14200)
-- [`archive\initStaticCDict`](../../docs/core_catalog/bindings/archive.lm2#L14938)
-- [`archive\initStaticDDict`](../../docs/core_catalog/bindings/archive.lm2#L14921)
-- [`archive\sizeof_CDict`](../../docs/core_catalog/bindings/archive.lm2#L15256)
-- [`archive\sizeof_DDict`](../../docs/core_catalog/bindings/archive.lm2#L15322)
-- [`archive\CCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14130) — Загрузить словарь в `CCtx` по ссылке вместо копирования.
-- [`archive\DCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14171) — Загрузить словарь в `dctx` по ссылке вместо копирования.
-- [`archive\createCDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14763) — Создать подготовленный словарь сжатия, ссылающийся на исходные данные без их копирования.
-- [`archive\createDDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14646)
+- [`archive\LZ4F_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L1229)
+
+  stable since v1.10 When compressing multiple messages / blocks using the same dictionary, it's recommended to initialize it just once. LZ4_createCDict() will create a digested dictionary, ready to start future compression operations without startup delay. LZ4_CDict can be created once and shared by multiple threads concurrently, since its usage is read-only. can be released after LZ4_CDict creation, since its content is copied within CDict.
+
+  **Результат:** : digested dictionary for compression, or NULL if failed
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\LZ4F_createCDict(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4frame.c:736](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L736) · [lz4frame.h:703](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L703)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_3f7c1ab22daa31ba).
+
+- [`archive\LZ4F_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L987)
+
+  -*************************************************** Dictionary compression ***************************************************
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\LZ4F_createCDict_advanced(customMem := input_customMem; dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4frame.c:694](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L694) · [lz4frame.h:900](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L900)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2189444d6c02c9db).
+
+- [`archive\LZ4F_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L2413)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\LZ4F_freeCDict(CDict := input_CDict)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4frame.h:709](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L709)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_87a1ab23603124d8).
+
+- [`archive\attach_HC_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L1829)
+
+  stable since v1.10.0 This API allows for the efficient re-use of a static dictionary many times.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\attach_HC_dictionary(working_stream := input_working_stream; dictionary_stream := input_dictionary_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4hc.h:191](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L191) · [lz4hc.h:216](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L216)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_827d28a166c98c79).
+
+- [`archive\attach_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L1955)
+
+  stable since v1.10.0
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\attach_dictionary(workingStream := input_workingStream; dictionaryStream := input_dictionaryStream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4.h:391](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L391) · [lz4.h:424](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L424)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_dffbd32229c9d603).
+
+- [`archive\loadDict`](../../docs/core_catalog/bindings/archive.lm2#L1974)
+
+  Use this function to reference a static dictionary into LZ4_stream_t. The dictionary must remain available during compression. LZ4_loadDict() triggers a reset, so any previous data will be forgotten. The same dictionary will have to be loaded on decompression side for successful decoding. Dictionary are useful for better compression of small data (KB range). While LZ4 itself accepts any input as dictionary, dictionary efficiency is also a topic. When in doubt, employ the Zstandard's Dictionary Builder. Loading a size of 0 is allowed, and is the same as reset.
+
+  **Результат:** : loaded dictionary size, in bytes (note: only the last 64 KB are loaded)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\loadDict(streamPtr := input_streamPtr; dictionary := input_dictionary; dictSize := input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4.h:369](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L369) · [lz4.h:380](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L380)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b474b88fc128f4f6).
+
+- [`archive\loadDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1844)
+
+  LZ4_streamHCPtr is presumed properly initialized
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\loadDictHC(streamHCPtr := input_streamHCPtr; dictionary := input_dictionary; dictSize := input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4hc.c:1730](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1730) · [lz4hc.h:161](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L161)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b136e0761dcffdad).
+
+- [`archive\loadDictSlow`](../../docs/core_catalog/bindings/archive.lm2#L1985)
+
+  v1.10.0+ Same as LZ4_loadDict(), but uses a bit more cpu to reference the dictionary content more thoroughly. This is expected to slightly improve compression ratio. The extra-cpu cost is likely worth it if the dictionary is re-used across multiple sessions.
+
+  **Результат:** : loaded dictionary size, in bytes (note: only the last 64 KB are loaded)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\loadDictSlow(streamPtr := input_streamPtr; dictionary := input_dictionary; dictSize := input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4.h:382](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L382) · [lz4.h:389](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L389)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_21664c960e7bcfe3).
+
+- [`archive\saveDict`](../../docs/core_catalog/bindings/archive.lm2#L2036)
+
+  If last 64KB data cannot be guaranteed to remain available at its current memory location, save it into a safer place (char* safeBuffer). This is schematically equivalent to a memcpy() followed by LZ4_loadDict(), but is much faster, because LZ4_saveDict() doesn't need to rebuild tables.
+
+  **Результат:** : saved dictionary size in bytes (necessarily <= maxDictSize), or 0 if error.
+
+  : saved dictionary size in bytes (necessarily <= dictSize), or 0 if error.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\saveDict(streamPtr := input_streamPtr; safeBuffer := input_safeBuffer; maxDictSize := input_maxDictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4.c:1958](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1958) · [lz4.h:452](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L452)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_245644ee0e8808fc).
+
+- [`archive\saveDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1943)
+
+  save history content (up to 64 KB) into a user-provided buffer @param safeBuffer.
+
+  **Результат:** value is the size of dictionary effectively saved (<= MIN(maxDictSize, 64 KB)).
+  This function is always successful, and expects its arguments to be valid.
+  To this end, let's remind that (NULL,0) is valid,
+  but (NULL,!0) is not, and will result in a segfault (or assert() depending on compilation mode).
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\saveDictHC(streamHCPtr := input_streamHCPtr; safeBuffer := input_safeBuffer; maxDictSize := input_maxDictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4hc.c:1851](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1851) · [lz4hc.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L181)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6a54d0b127fd9d33).
+
+- [`archive\CCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12414)
+
+  Requires v1.4.0+ Create an internal CDict from `dict` buffer. Decompression will have to use same dictionary.
+
+  **Результат:** : 0, or an error code (which can be tested with ZSTD_isError()).
+  Special: Loading a NULL (or 0-size) dictionary invalidates previous dictionary,
+  meaning "return to no-dictionary mode".
+  Note 1 : Dictionary is sticky, it will be used for all future compressed frames,
+  until parameters are reset, a new dictionary is loaded, or the dictionary
+  is explicitly invalidated by loading a NULL dictionary.
+  Note 2 : Loading a dictionary involves building tables.
+  It's also a CPU consuming operation, with non-negligible impact on latency.
+  Tables are dependent on compression parameters, and for this reason,
+  compression parameters can no longer be changed after loading a dictionary.
+  Note 3 :`dict` content will be copied internally.
+  Use experimental ZSTD_CCtx_loadDictionary_byReference() to reference content instead.
+  In such a case, dictionary buffer must outlive its users.
+  Note 4 : Use ZSTD_CCtx_loadDictionary_advanced()
+  to precisely select how dictionary content must be interpreted.
+  Note 5 : This method does not benefit from LDM (long distance mode).
+  If you want to employ LDM on some large dictionary content,
+  prefer employing ZSTD_CCtx_refPrefix() described below.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\CCtx_loadDictionary(cctx := input_cctx; dict := input_dict; dictSize := input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1131](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1131) · [zstd.h:1153](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1153)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_3f17413822328e60).
+
+- [`archive\CCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12370)
+
+  Requires v1.6.0+ Same as ZSTD_CCtx_loadDictionary(), but gives finer control over how to load the dictionary (by copy ? by reference ?) and how to interpret it (automatic ? force raw mode ? full mode only ?)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\CCtx_loadDictionary_advanced(cctx := input_cctx; dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1166](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1166) · [zstd.h:1170](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1170)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_607374ecf6587de3).
+
+- [`archive\CCtx_refCDict`](../../docs/core_catalog/bindings/archive.lm2#L12350)
+
+  Requires v1.4.0+ Reference a prepared dictionary, to be used for all future compressed frames. Note that compression parameters are enforced from within CDict, and supersede any compression parameter previously set within CCtx. The parameters ignored are labelled as "superseded-by-cdict" in the ZSTD_cParameter enum docs. The ignored parameters will be used again if the CCtx is returned to no-dictionary mode. The dictionary will remain valid for future compressed frames using same CCtx.
+
+  **Результат:** : 0, or an error code (which can be tested with ZSTD_isError()).
+  Special : Referencing a NULL CDict means "return to no-dictionary mode".
+  Note 1 : Currently, only one dictionary can be managed.
+  Referencing a new dictionary effectively "discards" any previous one.
+  Note 2 : CDict is just referenced, its lifetime must outlive its usage within CCtx.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\CCtx_refCDict(cctx := input_cctx; cdict := input_cdict)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1172](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1172) · [zstd.h:1184](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1184)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_62bb525677bb6a1d).
+
+- [`archive\DCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12949)
+
+  Requires v1.4.0+ Create an internal DDict from dict buffer, to be used to decompress all future frames. The dictionary remains valid for all future frames, until explicitly invalidated, or a new dictionary is loaded.
+
+  **Результат:** : 0, or an error code (which can be tested with ZSTD_isError()).
+  Special : Adding a NULL (or 0-size) dictionary invalidates any previous dictionary,
+  meaning "return to no-dictionary mode".
+  Loading any dictionary also discards the multiple-DDict reference table,
+  without disabling ZSTD_d_refMultipleDDicts.
+  Note 1 : Loading a dictionary involves building tables,
+  which has a non-negligible impact on CPU usage and latency.
+  It's recommended to "load once, use many times", to amortize the cost
+  Note 2 :`dict` content will be copied internally, so `dict` can be released after loading.
+  Use ZSTD_DCtx_loadDictionary_byReference() to reference dictionary content instead.
+  Note 3 : Use ZSTD_DCtx_loadDictionary_advanced() to take control of
+  how dictionary content is loaded and interpreted.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\DCtx_loadDictionary(dctx := input_dctx; dict := input_dict; dictSize := input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1208](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1208) · [zstd.h:1225](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1225)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_cc837f674d445e3a).
+
+- [`archive\DCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12925)
+
+  Requires v1.6.0+ Same as ZSTD_DCtx_loadDictionary(), but gives direct control over how to load the dictionary (by copy ? by reference ?) and how to interpret it (automatic ? force raw mode ? full mode only ?).
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\DCtx_loadDictionary_advanced(dctx := input_dctx; dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1227) · [zstd.h:1232](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1232)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_7ce5520a8506281b).
+
+- [`archive\DCtx_refDDict`](../../docs/core_catalog/bindings/archive.lm2#L12880)
+
+  Requires v1.4.0+ Reference a prepared dictionary, to be used to decompress next frames. In single-DDict mode, the dictionary remains active for decompression of future frames using the same DCtx.
+
+  **Результат:** : 0, or an error code (which can be tested with ZSTD_isError()).
+  Special: referencing a NULL DDict means "return to no-dictionary mode".
+  Note 2 : DDict is just referenced, its lifetime must outlive its usage from DCtx.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\DCtx_refDDict(dctx := input_dctx; ddict := input_ddict)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1234](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1234) · [zstd.h:1258](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1258)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_32a0586a4f99cba0).
+
+- [`archive\createCDict`](../../docs/core_catalog/bindings/archive.lm2#L11844)
+
+  When compressing multiple messages or blocks using the same dictionary, it's recommended to digest the dictionary only once, since it's a costly operation. ZSTD_createCDict() will create a state from digesting a dictionary. The resulting state can be used for future compression operations with very limited startup cost. ZSTD_CDict can be created once and shared by multiple threads concurrently, since its usage is read-only. can be released after ZSTD_CDict creation, because its content is copied within CDict. Note 1 : Consider experimental function `ZSTD_createCDict_byReference()` if you prefer to not duplicate @dictBuffer content. Note 2 : A ZSTD_CDict can be created from an empty @dictBuffer, in which case the only thing that it transports is the @compressionLevel. This can be useful in a pipeline featuring ZSTD_compress_usingCDict() exclusively, expecting a ZSTD_CDict parameter with any data, including those without a known dictionary.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  static ZSTD_CDict* createCDict_orDie(const char* dictFileName, int cLevel)
+  {
+      size_t dictSize;
+      printf("loading dictionary %s \n", dictFileName);
+      void* const dictBuffer = mallocAndLoadFile_orDie(dictFileName, &dictSize);
+      ZSTD_CDict* const cdict = ZSTD_createCDict(dictBuffer, dictSize, cLevel);
+      CHECK(cdict != NULL, "ZSTD_createCDict() failed!");
+      free(dictBuffer);
+      return cdict;
+  }
+
+
+  static void compress(const char* fname, const char* oname, const ZSTD_CDict* cdict)
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
+
+  Источник: [zstd.h:1022](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1022) · [zstd.h:1034](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1034)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_06471215fc1afac5).
+
+- [`archive\createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11805)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\createCDict_advanced(dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType; cParams := input_cParams; customMem := input_customMem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1965](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1965)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b6bcc1abbb1b473e).
+
+- [`archive\createCDict_advanced2`](../../docs/core_catalog/bindings/archive.lm2#L11826)
+
+  This API is temporary and is expected to change or disappear in the future!
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\createCDict_advanced2(dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType; cctxParams := input_cctxParams; customMem := input_customMem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1988](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1988) · [zstd.h:1991](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1991)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5af12ec3d6fa4b3b).
+
+- [`archive\createDDict`](../../docs/core_catalog/bindings/archive.lm2#L11613)
+
+  Create a digested dictionary, ready to start decompression operation without startup delay. dictBuffer can be released after DDict creation, as its content is copied inside DDict.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  static ZSTD_DDict* createDict_orDie(const char* dictFileName)
+  {
+      size_t dictSize;
+      printf("loading dictionary %s \n", dictFileName);
+      void* const dictBuffer = mallocAndLoadFile_orDie(dictFileName, &dictSize);
+      ZSTD_DDict* const ddict = ZSTD_createDDict(dictBuffer, dictSize);
+      CHECK(ddict != NULL, "ZSTD_createDDict() failed!");
+      free(dictBuffer);
+      return ddict;
+  }
+
+  static void decompress(const char* fname, const ZSTD_DDict* ddict)
+  {
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
+
+  Источник: [zstd.h:1055](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1055) · [zstd.h:1058](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1058)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6a8ab66afd95b092).
+
+- [`archive\createDDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11785)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\createDDict_advanced(dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType; customMem := input_customMem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1998](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1998)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d7e3c880dff31b96).
+
+- [`archive\estimateCDictSize`](../../docs/core_catalog/bindings/archive.lm2#L13229)
+
+  ZSTD_estimate?DictSize() : ZSTD_estimateCDictSize() will bet that src size is relatively "small", and content is copied, like ZSTD_createCDict(). ZSTD_estimateCDictSize_advanced() makes it possible to control compression parameters precisely, like ZSTD_createCDict_advanced(). These estimates return an error code if dictSize is too large. Check the result with ZSTD_isError(). Note : dictionaries created by reference (`ZSTD_dlm_byRef`) are logically smaller.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\estimateCDictSize(dictSize := input_dictSize; compressionLevel := input_compressionLevel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1884](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1884) · [zstd.h:1891](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1891)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_7b98909dc81e2d4a).
+
+- [`archive\estimateCDictSize_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13201)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\estimateCDictSize_advanced(dictSize := input_dictSize; cParams := input_cParams; dictLoadMethod := input_dictLoadMethod)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1892](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1892)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5af7d6123f171e3b).
+
+- [`archive\estimateDDictSize`](../../docs/core_catalog/bindings/archive.lm2#L13213)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\estimateDDictSize(dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1893](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1893)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e774c65661fac9f3).
+
+- [`archive\freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L13408)
+
+  Function frees memory allocated by ZSTD_createCDict(). If a NULL pointer is passed, no operation is performed.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+          char* const outFilename = createOutFilename_orDie(inFilename);
+          compress(inFilename, outFilename, dictPtr);
+          free(outFilename);
+      }
+
+      ZSTD_freeCDict(dictPtr);
+      printf("All %u files compressed. \n", argc-2);
+      return 0;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
+
+  Источник: [zstd.h:1037](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1037) · [zstd.h:1040](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1040)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b8f26b19fb621e5a).
+
+- [`archive\freeDDict`](../../docs/core_catalog/bindings/archive.lm2#L13464)
+
+  Function frees memory allocated with ZSTD_createDDict() If a NULL pointer is passed, no operation is performed.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      ZSTD_DDict* const dictPtr = createDict_orDie(dictName);
+
+      int u;
+      for (u=1; u<argc-1; u++) decompress(argv[u], dictPtr);
+
+      ZSTD_freeDDict(dictPtr);
+      printf("All %u files correctly decoded (in memory) \n", argc-2);
+      return 0;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
+
+  Источник: [zstd.h:1067](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1067) · [zstd.h:1070](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1070)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8194a25f0ec8d847).
+
+- [`archive\initCStream_usingCDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d73c0b39a455dd4a)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Источник: [zstd.h:2765](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2765)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d73c0b39a455dd4a).
+
+- [`archive\initCStream_usingCDict_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a2f606ed3fcaf549)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Источник: [zstd.h:2781](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2781)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a2f606ed3fcaf549).
+
+- [`archive\initCStream_usingDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_cc19338a9fd0065e)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Источник: [zstd.h:2732](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2732)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_cc19338a9fd0065e).
+
+- [`archive\initDStream_usingDDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_db92c717ae962271)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Источник: [zstd.h:2864](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2864)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_db92c717ae962271).
+
+- [`archive\initDStream_usingDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bf58228fbdd4a13d)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Источник: [zstd.h:2853](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2853)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bf58228fbdd4a13d).
+
+- [`archive\initStaticCDict`](../../docs/core_catalog/bindings/archive.lm2#L12132)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\initStaticCDict(workspace := input_workspace; workspaceSize := input_workspaceSize; dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType; cParams := input_cParams)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1925](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1925)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_fa5375ef900d0d39).
+
+- [`archive\initStaticDDict`](../../docs/core_catalog/bindings/archive.lm2#L12152)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\initStaticDDict(workspace := input_workspace; workspaceSize := input_workspaceSize; dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1932](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1932)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c4f5334b719e9e88).
+
+- [`archive\sizeof_CDict`](../../docs/core_catalog/bindings/archive.lm2#L11429)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\sizeof_CDict(cdict := input_cdict)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1310](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1310)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8fe3f13389cb8466).
+
+- [`archive\sizeof_DDict`](../../docs/core_catalog/bindings/archive.lm2#L11471)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\sizeof_DDict(ddict := input_ddict)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1311](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1311)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_072bdc2ab5be510c).
+
+- [`archive\CCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L12423)
+
+  Same as ZSTD_CCtx_loadDictionary(), but dictionary content is referenced, instead of being copied into CCtx. It saves some memory, but also requires that `dict` outlives its usage within `cctx`
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\CCtx_loadDictionary_byReference(cctx := input_cctx; dict := input_dict; dictSize := input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2086](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2086) · [zstd.h:2089](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2089)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a586a20ce5d40c8b).
+
+- [`archive\DCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L12959)
+
+  Same as ZSTD_DCtx_loadDictionary(), but references `dict` content instead of copying it into `dctx`. This saves memory if `dict` remains around., However, it's imperative that `dict` remains accessible (and unmodified) while being used, so it must outlive decompression.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\DCtx_loadDictionary_byReference(dctx := input_dctx; dict := input_dict; dictSize := input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2525](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2525) · [zstd.h:2530](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2530)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c96cee22f3ba266f).
+
+- [`archive\createCDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L11854)
+
+  Create a digested dictionary for compression Dictionary content is just referenced, not duplicated. As a consequence, `dictBuffer` **must** outlive CDict, and its content must remain unmodified throughout the lifetime of CDict. note: equivalent to ZSTD_createCDict_advanced(), with dictLoadMethod==ZSTD_dlm_byRef
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\createCDict_byReference(dictBuffer := input_dictBuffer; dictSize := input_dictSize; compressionLevel := input_compressionLevel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2009](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2009) · [zstd.h:2015](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2015)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_64643ee7b93df014).
+
+- [`archive\createDDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L11622)
+
+  Requires v1.6.0+ Create a digested dictionary, ready to start decompression operation without startup delay. Dictionary content is referenced, and therefore stays in dictBuffer. It is important that dictBuffer outlives DDict, it must remain read accessible throughout the lifetime of DDict
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\createDDict_byReference(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1060](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1060) · [zstd.h:1065](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1065)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5b939b11f335548d).
 
 ### Описание кадра и блоков
 
@@ -107,28 +981,391 @@
 | `dict`, `dictSize` | Содержимое словаря или префикса и его длина в байтах. В вариантах byReference исходные байты сохраняют до завершения использования контекстом. |
 | `zfhPtr`, `magicVariant`, `frameInfoPtr`, `frameInfo`, `header`, `headerSizeRes`, `blockSizeID`, `format` | Описание кадра или заголовка, в которое читатель помещает параметры формата; идентификатор размера блока и вариант заголовка выбирают нужный режим. |
 
-- [`archive\LZ4F_flush`](../../docs/core_catalog/bindings/archive.lm2#L1589) — Немедленно выдать накопленные данные, не дожидаясь заполнения блока.
-- [`archive\LZ4F_getBlockSize`](../../docs/core_catalog/bindings/archive.lm2#L1876)
-- [`archive\LZ4F_getFrameInfo`](../../docs/core_catalog/bindings/archive.lm2#L1960) — Извлечь параметры кадра, включая максимальный размер блока и `dictID`.
-- [`archive\LZ4F_headerSize`](../../docs/core_catalog/bindings/archive.lm2#L1687) — Получить размер заголовка кадра по `src`; требуется не менее `LZ4F_MIN_SIZE_TO_KNOW_HEADER_LENGTH` байтов.
-- [`archive\LZ4F_resumeFrame`](../../docs/core_catalog/bindings/archive.lm2#L1653)
-- [`archive\MatchFinder_MoveBlock`](../../docs/core_catalog/bindings/archive.lm2#L5074)
-- [`archive\XzBlock_Parse`](../../docs/core_catalog/bindings/archive.lm2#L5412)
-- [`archive\XzBlock_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L3666)
-- [`archive\Xzs_GetNumBlocks`](../../docs/core_catalog/bindings/archive.lm2#L5319)
-- [`archive\estimateDStreamSize_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14689)
-- [`archive\frameHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L14704) — Получить размер заголовка кадра; `srcSize` должен быть не меньше `ZSTD_FRAMEHEADERSIZE_PREFIX`.
-- [`archive\getBlockSize`](../../docs/core_catalog/bindings/archive.lm2#L15188)
-- [`archive\getFrameContentSize`](../../docs/core_catalog/bindings/archive.lm2#L14719)
-- [`archive\getFrameHeader`](../../docs/core_catalog/bindings/archive.lm2#L14212)
-- [`archive\getFrameHeader_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14413) — Прочитать заголовок кадра с явным выбором формата, например `ZSTD_f_zstd1_magicless`.
-- [`archive\getFrameProgression`](../../docs/core_catalog/bindings/archive.lm2#L15193) — Получить объёмы прочитанных, фактически сжатых и выданных данных текущего кадра.
-- [`archive\insertBlock`](../../docs/core_catalog/bindings/archive.lm2#L14154)
-- [`archive\isFrame`](../../docs/core_catalog/bindings/archive.lm2#L14604) — Проверить, начинается ли `buffer` с допустимого идентификатора кадра.
-- [`archive\isSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L14609) — Проверить, начинается ли `buffer` с допустимого идентификатора пропускаемого кадра.
-- [`archive\mergeBlockDelimiters`](../../docs/core_catalog/bindings/archive.lm2#L14668) — Удалить разделители блоков и завершающие литералы из массива `ZSTD_Sequence`, присоединив их к литералам следующей последовательности.
-- [`archive\readSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L14825) — Извлечь содержимое пропускаемого кадра zstd из `src` в `dst`.
-- [`archive\writeSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L14982) — Записать данные `src` в `dst` как пропускаемый кадр zstd.
+- [`archive\LZ4F_flush`](../../docs/core_catalog/bindings/archive.lm2#L1504)
+
+  When data must be generated and sent immediately, without waiting for a block to be completely filled, it's possible to call LZ4_flush(). It will immediately compress any data buffered within cctx. Each invocation fills dstBuffer, or completes the flush (v1.11.0+) : while it returns dstCapacity, output may remain : invoke LZ4F_flush() again, with any dstCapacity. In single-threaded mode, a single invocation completes the flush when dstCapacity >= LZ4F_compressBound(0, prefsPtr). The first invocation compresses buffered input : after it returns, input is no longer read (see LZ4F_srcStableUntilFlush). LZ4F_compressUpdate() may follow an incomplete flush : remaining output comes first. `cOptPtr` is optional : it's possible to provide NULL, all options will be set to default.
+
+  **Результат:** : nb of bytes written into dstBuffer (can be zero, when there is no data stored within cctx)
+  or an error code if it fails (which can be tested using LZ4F_isError())
+  dstCapacity == 0 is rejected (LZ4F_ERROR_dstCapacity_tooSmall) when output remains, without modifying the frame.
+  LZ4F_flush() requires a frame in progress.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\LZ4F_flush(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; cOptPtr := input_cOptPtr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4frame.c:2606](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2606) · [lz4frame.h:434](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L434)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_ec3c95732054f619).
+
+- [`archive\LZ4F_getBlockSize`](../../docs/core_catalog/bindings/archive.lm2#L848)
+
+  **Результат:** , in scalar format (size_t),
+  the maximum block size associated with @blockSizeID,
+  or an error code (can be tested using LZ4F_isError()) if @blockSizeID is invalid.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\LZ4F_getBlockSize(blockSizeID := input_blockSizeID)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4frame.h:821](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L821) · [lz4frame.h:826](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L826)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b5fdfcd9b267dfe1).
+
+- [`archive\LZ4F_getFrameInfo`](../../docs/core_catalog/bindings/archive.lm2#L1722)
+
+  This function extracts frame parameters (max blockSize, dictID, etc.). Its usage is optional: user can also invoke LZ4F_decompress() directly.
+
+  **Результат:** : a hint about how many srcSize bytes LZ4F_decompress() expects for next call,
+  or an error code which can be tested using LZ4F_isError().
+  note 1 : in case of error, dctx is not modified. Decoding operation can resume from beginning safely.
+  note 2 : frame parameters are *copied into* an already allocated LZ4F_frameInfo_t structure.
+
+  : an hint about how many srcSize bytes LZ4F_decompress() expects for next call,
+  or an error code which can be tested using LZ4F_isError()
+  note 1 : in case of error, dctx is not modified. Decoding operations can resume from where they stopped.
+  note 2 : frame parameters are *copied into* an already allocated LZ4F_frameInfo_t structure.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\LZ4F_getFrameInfo(dctx := input_dctx; frameInfoPtr := input_frameInfoPtr; srcBuffer := input_srcBuffer; srcSizePtr := input_srcSizePtr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4frame.c:2946](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2946) · [lz4frame.h:523](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L523)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_81734c5f1e7c9f60).
+
+- [`archive\LZ4F_headerSize`](../../docs/core_catalog/bindings/archive.lm2#L1245)
+
+  v1.9.0+ Provide the header size of a frame starting at `src`. `srcSize` must be >= LZ4F_MIN_SIZE_TO_KNOW_HEADER_LENGTH, which is enough to decode the header length.
+
+  **Результат:** : size of frame header
+  or an error code, which can be tested using LZ4F_isError()
+  note : Frame header size is variable, but is guaranteed to be
+  >= LZ4F_HEADER_SIZE_MIN bytes, and <= LZ4F_HEADER_SIZE_MAX bytes.
+
+  : size of frame header
+  or an error code, which can be tested using LZ4F_isError()
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\LZ4F_headerSize(src := input_src; srcSize := input_srcSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4frame.c:2916](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2916) · [lz4frame.h:512](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L512)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_f89a1e927bcd6da3).
+
+- [`archive\LZ4F_resumeFrame`](../../docs/core_catalog/bindings/archive.lm2#L1637)
+
+  v1.11.0+ Prepares @dctx to decode a frame starting from one of its blocks, instead of from its beginning. Typical use case is random access, using information recorded during a previous decoding pass. Block starts can be located by providing LZ4F_decompress() with exactly the hinted amount of input : decoding then stops right after a block header (the block starts at the beginning of this header). : frame parameters, as provided by LZ4F_getFrameInfo(). : position of the block within the frame's decoded content. , @dictSize : data the block may refer to, which must be saved during the previous decoding pass : - linked blocks : a copy of the (up to) 64 KB decoded right before the block. When less than 64 KB were decoded, they must be preceded by the end of the frame's dictionary, if any. Saving 64 KB per resume point is the cost of random access within frames using linked blocks. - independent blocks : the frame's dictionary if any, or NULL. No history needed. must remain accessible until the end of the frame. Then, provide LZ4F_decompress() with compressed data starting at the block header. Block checksums and content size remain verified, but the content checksum, which covers the whole frame, is skipped. Any decoding in progress within @dctx is abandoned.
+
+  **Результат:** : 0, or an error code (can be tested using LZ4F_isError())
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\LZ4F_resumeFrame(dctx := input_dctx; frameInfo := input_frameInfo; decodedPos := input_decodedPos; dict := input_dict; dictSize := input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4frame.c:3598](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L3598) · [lz4frame.h:850](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L850)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_50eaa9b6efe028c6).
+
+- [`archive\MatchFinder_MoveBlock`](../../docs/core_catalog/bindings/archive.lm2#L5638)
+
+  Byte *MatchFinder_GetPointerToCurrentPos(CMatchFinder *p);
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lzma_sdk\MatchFinder_MoveBlock(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [LzFind.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L68) · [LzFind.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L69)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2f61eaf6328d196d).
+
+- [`archive\XzBlock_Parse`](../../docs/core_catalog/bindings/archive.lm2#L4825)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lzma_sdk\XzBlock_Parse(p := input_p; header := input_header)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [Xz.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L58)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_384306a894335c5d).
+
+- [`archive\XzBlock_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L4813)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lzma_sdk\XzBlock_ReadHeader(p := input_p; inStream := input_inStream; isIndex := input_isIndex; headerSizeRes := input_headerSizeRes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [Xz.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L59)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b5a103ed4d363a4a).
+
+- [`archive\Xzs_GetNumBlocks`](../../docs/core_catalog/bindings/archive.lm2#L2968)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lzma_sdk\Xzs_GetNumBlocks(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [Xz.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L149)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b4022215fd42b336).
+
+- [`archive\estimateDStreamSize_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L11731)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\estimateDStreamSize_fromFrame(src := input_src; srcSize := input_srcSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1882](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1882)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a522d9c627454efb).
+
+- [`archive\frameHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L11752)
+
+  srcSize must be large enough, aka >= ZSTD_FRAMEHEADERSIZE_PREFIX.
+
+  **Результат:** : size of the Frame Header,
+  or an error code (if srcSize is too small)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\frameHeaderSize(src := input_src; srcSize := input_srcSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1594](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1594) · [zstd.h:1598](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1598)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d0600b77263e088d).
+
+- [`archive\getBlockSize`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6d220f0cceac8118)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Источник: [zstd.h:3283](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3283)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6d220f0cceac8118).
+
+- [`archive\getFrameContentSize`](../../docs/core_catalog/bindings/archive.lm2#L11710)
+
+  Returns the decompressed content size stored in a ZSTD frame header.
+
+  **Результат:** The decompressed size in bytes when the value is available in the frame header.
+  ZSTD_CONTENTSIZE_UNKNOWN The frame does not encode a decompressed size (typical for streaming).
+  ZSTD_CONTENTSIZE_ERROR An error occurred (e.g. invalid magic number, `srcSize` too small).
+
+  **Фрагмент исходного примера:**
+
+  ```c
+   * that it is always present. By default, zstd will write the content size
+   * in the header when it is known. If you can't guarantee that the frame
+   * content size is always written into the header, either use streaming
+   * decompression, or ZSTD_decompressBound().
+   */
+  unsigned long long const rSize = ZSTD_getFrameContentSize(cBuff, cSize);
+  CHECK(rSize != ZSTD_CONTENTSIZE_ERROR, "%s: not compressed by zstd!", fname);
+  CHECK(rSize != ZSTD_CONTENTSIZE_UNKNOWN, "%s: original size unknown!", fname);
+
+  void* const rBuff = malloc_orDie((size_t)rSize);
+
+  /* Decompress.
+   * If you are doing many decompressions, you may want to reuse the context
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
+
+  Источник: [zstd.h:179](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L179) · [zstd.h:205](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L205)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_13af5c9a3b508a69).
+
+- [`archive\getFrameHeader`](../../docs/core_catalog/bindings/archive.lm2#L13155)
+
+  Requires v1.6.0+ decode Frame Header into `zfhPtr`, or requires larger `srcSize`.
+
+  **Результат:** : 0 => header is complete, `zfhPtr` is correctly filled,
+  >0 => `srcSize` is too small, @return value is the wanted `srcSize` amount, `zfhPtr` is not filled,
+  or an error code, which can be tested using ZSTD_isError()
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\getFrameHeader(zfhPtr := input_zfhPtr; src := input_src; srcSize := input_srcSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:244](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L244) · [zstd.h:249](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L249)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a271e91beaeb99ec).
+
+- [`archive\getFrameHeader_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13172)
+
+  same as ZSTD_getFrameHeader(), with added capability to select a format (like ZSTD_f_zstd1_magicless)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\getFrameHeader_advanced(zfhPtr := input_zfhPtr; src := input_src; srcSize := input_srcSize; format := input_format)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1600](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1600) · [zstd.h:1603](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1603)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_2346f1c391c9ea22).
+
+- [`archive\getFrameProgression`](../../docs/core_catalog/bindings/archive.lm2#L11393)
+
+  tells how much data has been ingested (read from input) consumed (input actually compressed) and produced (output) for current frame. Note : (ingested - consumed) is amount of input data buffered internally, not yet compressed. Aggregates progression inside active worker threads.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\getFrameProgression(cctx := input_cctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2818](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2818) · [zstd.h:2824](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2824)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_87f801e8240409ad).
+
+- [`archive\insertBlock`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_357cc420a044f45f)
+
+  < insert uncompressed block into `dctx` history. Useful for multi-blocks decompression.
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Источник: [zstd.h:3289](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3289) · [zstd.h:3289](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3289)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_357cc420a044f45f).
+
+- [`archive\isFrame`](../../docs/core_catalog/bindings/archive.lm2#L11593)
+
+  Tells if the content of `buffer` starts with a valid Frame Identifier. Note : Frame Identifier is 4 bytes. If `size < 4`, @return will always be 0. Note 2 : Legacy Frame Identifiers are considered valid only if Legacy Support is enabled. Note 3 : Skippable Frame Identifiers are considered valid.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\isFrame(buffer := input_buffer; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2518](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2518) · [zstd.h:2523](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2523)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e42cdb55c836df41).
+
+- [`archive\isSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L11600)
+
+  Tells if the content of `buffer` starts with a valid Frame Identifier for a skippable frame.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\isSkippableFrame(buffer := input_buffer; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1815](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1815) · [zstd.h:1818](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1818)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9dad9af652a2116d).
+
+- [`archive\mergeBlockDelimiters`](../../docs/core_catalog/bindings/archive.lm2#L13187)
+
+  Given an array of ZSTD_Sequence, remove all sequences that represent block delimiters/last literals by merging them into the literals of the next sequence.
+
+  **Результат:** : number of sequences left after merging
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\mergeBlockDelimiters(sequences := input_sequences; seqsSize := input_seqsSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1699](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1699) · [zstd.h:1710](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1710)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_78817dc0b704ec5a).
+
+- [`archive\readSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L12237)
+
+  Retrieves the content of a zstd skippable frame starting at @src, and writes it to @dst buffer.
+
+  **Результат:** : number of bytes written or a ZSTD error.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\readSkippableFrame(dst := input_dst; dstCapacity := input_dstCapacity; magicVariant := input_magicVariant; src := input_src; srcSize := input_srcSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1800](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1800) · [zstd.h:1811](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1811)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c2bf796aa3e0957d).
+
+- [`archive\writeSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L12217)
+
+  Generates a zstd skippable frame containing data given by src, and writes it to dst buffer.
+
+  **Результат:** : number of bytes written or a ZSTD error.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\writeSkippableFrame(dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; magicVariant := input_magicVariant)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1783](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1783) · [zstd.h:1796](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1796)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8e7ef085db6d9595).
 
 ### Коды и сообщения ошибок
 
@@ -136,9 +1373,53 @@
 | --- | --- |
 | `code`, `functionResult` | Результат операции или выделенный код ошибки. Его проверяют либо преобразуют в имя ошибки тем же семейством LZ4/Zstandard. |
 
-- [`archive\LZ4F_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L2142)
-- [`archive\LZ4F_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L2127)
-- [`archive\LZ4F_isError`](../../docs/core_catalog/bindings/archive.lm2#L2132)
+- [`archive\LZ4F_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L2539)
+
+  former name, kept for compatibility
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\LZ4F_getErrorCode(functionResult := input_functionResult)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4frame.h:812](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L812) · [lz4frame.h:815](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L815)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_9d8371761afd7873).
+
+- [`archive\LZ4F_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L859)
+
+  < return error code string; for debugging
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\LZ4F_getErrorName(code := input_code)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4frame.h:120](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L120) · [lz4frame.h:120](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L120)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_d0700752777414d1).
+
+- [`archive\LZ4F_isError`](../../docs/core_catalog/bindings/archive.lm2#L869)
+
+  < tells when a function result is an error code
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\LZ4F_isError(code := input_code)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4frame.h:119](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L119) · [lz4frame.h:119](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L119)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_961ebc4ec0dc51a1).
 
 ### Параметры, память и версии
 
@@ -149,41 +1430,647 @@
 | `prefix`, `prefixSize`, `dictSize` | Содержимое словаря или префикса и его длина в байтах. В вариантах byReference исходные байты сохраняют до завершения использования контекстом. |
 | `params`, `param`, `value`, `compressionLevel`, `cctxParams`, `cParams`, `cparams`, `fparams` | Набор параметров, идентификатор изменяемого параметра и его значение. Параметры сжатия, кадра и декодирования имеют разные типы. |
 
-- [`archive\LZ4F_cctx_size`](../../docs/core_catalog/bindings/archive.lm2#L1907) — Получить полный объём памяти, занимаемый контекстом.
-- [`archive\LZ4F_dctx_size`](../../docs/core_catalog/bindings/archive.lm2#L1922)
-- [`archive\LZ4F_getMaxNbWorkers`](../../docs/core_catalog/bindings/archive.lm2#L2175)
-- [`archive\LZ4F_getVersion`](../../docs/core_catalog/bindings/archive.lm2#L2177)
-- [`archive\CCtxParams_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L14046)
-- [`archive\CCtxParams_init`](../../docs/core_catalog/bindings/archive.lm2#L13859) — Инициализировать параметры `cctxParams` по уровню сжатия.
-- [`archive\CCtxParams_init_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13906) — Инициализировать параметры сжатия и кадра `cctxParams` из `params`.
-- [`archive\CCtxParams_reset`](../../docs/core_catalog/bindings/archive.lm2#L15332) — Сбросить параметры к значениям по умолчанию.
-- [`archive\CCtxParams_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14009)
-- [`archive\CCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L14022) — Получить параметр сжатия, выбранный через `ZSTD_cParameter`, в `value`.
-- [`archive\CCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L14142)
-- [`archive\CCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14387) — Задать префикс с явным выбором интерпретации: автоматической, сырой или полной.
-- [`archive\CCtx_setCParams`](../../docs/core_catalog/bindings/archive.lm2#L13917) — Применить все параметры `cparams` к рабочему контексту `cctx`.
-- [`archive\CCtx_setFParams`](../../docs/core_catalog/bindings/archive.lm2#L13928) — Применить все параметры `fparams` к рабочему контексту `cctx`.
-- [`archive\CCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L13985) — Задать параметр сжатия, выбранный через `ZSTD_cParameter`.
-- [`archive\CCtx_setParametersUsingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15230) — Применить набор `ZSTD_CCtx_params` к контексту сжатия.
-- [`archive\CCtx_setParams`](../../docs/core_catalog/bindings/archive.lm2#L13939) — Применить все параметры `params` к рабочему контексту `cctx`.
-- [`archive\DCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L14034) — Получить параметр распаковки, выбранный через `ZSTD_dParameter`, в `value`.
-- [`archive\DCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L14188)
-- [`archive\DCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14400) — Задать префикс распаковки с явным выбором интерпретации: автоматической, сырой или полной.
-- [`archive\DCtx_setFormat`](../../docs/core_catalog/bindings/archive.lm2#L13961)
-- [`archive\DCtx_setMaxWindowSize`](../../docs/core_catalog/bindings/archive.lm2#L14620) — Ограничить размер окна распаковки, запретив внутренние буферы для кадров с большим окном.
-- [`archive\DCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L13997) — Задать параметр распаковки, выбранный через `ZSTD_dParameter`.
-- [`archive\adjustCParams`](../../docs/core_catalog/bindings/archive.lm2#L13847) — Подобрать параметры для `srcSize` и `dictSize`, ограничив их допустимыми диапазонами; неизвестный размер — `ZSTD_CONTENTSIZE_UNKNOWN`, отсутствие словаря — `dictSize = 0`.
-- [`archive\cParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L15092) — Получить нижнюю и верхнюю границы параметра; выход за них вызывает ошибку или автоматическое ограничение значения.
-- [`archive\checkCParams`](../../docs/core_catalog/bindings/archive.lm2#L15162) — Проверить допустимость значений параметров сжатия.
-- [`archive\createCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15061)
-- [`archive\dParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L15152) — Получить нижнюю и верхнюю границы параметра; выход за них вызывает ошибку или автоматическое ограничение значения.
-- [`archive\estimateCCtxSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15337)
-- [`archive\estimateCCtxSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L15102)
-- [`archive\estimateCStreamSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15342)
-- [`archive\estimateCStreamSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L15107)
-- [`archive\freeCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15347)
-- [`archive\getCParams`](../../docs/core_catalog/bindings/archive.lm2#L13829)
-- [`archive\getParams`](../../docs/core_catalog/bindings/archive.lm2#L13834) — Получить полный `ZSTD_parameters` вместо отдельного `ZSTD_compressionParameters`.
-- [`archive\gzsetparams`](../../docs/core_catalog/bindings/archive.lm2#L12225) — Изменить уровень и стратегию сжатия файла во время работы.
+- [`archive\LZ4F_cctx_size`](../../docs/core_catalog/bindings/archive.lm2#L880)
+
+  Context size inspection : v1.11.0+ These functions return the total memory footprint of the provided context.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\LZ4F_cctx_size(cctx := input_cctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4frame.h:902](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L902) · [lz4frame.h:905](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L905)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_90399fc52058e896).
+
+- [`archive\LZ4F_dctx_size`](../../docs/core_catalog/bindings/archive.lm2#L890)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\LZ4F_dctx_size(dctx := input_dctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lz4frame.h:906](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L906)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_19025645f5c9748a).
+
+- [`archive\LZ4F_getMaxNbWorkers`](../../docs/core_catalog/bindings/archive.lm2#L2393)
+
+  v1.11.0+ (experimental, see LZ4F_preferences_t.nbWorkers)
+
+  **Результат:** : the maximum nb of worker threads a compression context can employ :
+  0 when this library is compiled without multi-threading support (LZ4F_MULTITHREAD),
+  otherwise the cap applied to LZ4F_preferences_t.nbWorkers (1024, or 128 on 32-bit systems).
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\LZ4F_getMaxNbWorkers()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [lz4frame.h:828](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L828) · [lz4frame.h:833](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L833)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4feb96acae0c09df).
+
+- [`archive\LZ4F_getVersion`](../../docs/core_catalog/bindings/archive.lm2#L2398)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\lz4\LZ4F_getVersion()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [lz4frame.h:337](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L337)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6c992c810a9d4bf8).
+
+- [`archive\CCtxParams_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L11578)
+
+  Similar to ZSTD_CCtx_getParameter. Get the requested value of one compression parameter, selected by enum ZSTD_cParameter.
+
+  **Результат:** : 0, or an error code (which can be tested with ZSTD_isError()).
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\CCtxParams_getParameter(params := input_params; param := input_param; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2484](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2484) · [zstd.h:2489](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2489)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ded0f917ca2b318a).
+
+- [`archive\CCtxParams_init`](../../docs/core_catalog/bindings/archive.lm2#L12519)
+
+  Initializes the compression parameters of cctxParams according to compression level. All other parameters are reset to their default values.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\CCtxParams_init(cctxParams := input_cctxParams; compressionLevel := input_compressionLevel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2462](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2462) · [zstd.h:2466](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2466)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_801eefdd93e7c15b).
+
+- [`archive\CCtxParams_init_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12505)
+
+  Initialize an existing compression-parameter object from a ZSTD_parameters value. Compression parameters and frame parameters are taken from params; all other settings return to their defaults. Apply the parameter object to a compression context with ZSTD_CCtx_setParametersUsingCCtxParams before using that context for compression.
+
+  **Результат:** Zero on success. A size_t error code is returned for a null parameter object or invalid compression parameters; use ZSTD_isError to classify it.
+
+  **Пример LMX:**
+
+  ```lm2
+  Example:
+      return: int
+      run:
+          @c.ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()
+          if: options = 0
+              return: 0
+          c.ZSTD_parameters: parameters c.ZSTD_getParams(3; 0U; 0U)
+          size_t: status archive\zstd\CCtxParams_init_advanced(options; parameters)
+          c.ZSTD_freeCCtxParams(options)
+          return: c.ZSTD_isError(status) = 0
+  ```
+
+  Written LMX example: creates and releases its own native parameter object and checks the native status. Load the zstd binding with its advanced-API native header profile. This configures parameters only; it does not compress data. Execution: NOT_RUN.
+
+  Источник: [zstd.c:23978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L23978) · [zstd.h:2468](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2468)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_69505a85fb6391d9).
+
+- [`archive\CCtxParams_reset`](../../docs/core_catalog/bindings/archive.lm2#L13391)
+
+  Reset params to default values.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\CCtxParams_reset(params := input_params)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2457](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2457) · [zstd.h:2460](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2460)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_f8f424ebeb24753e).
+
+- [`archive\CCtxParams_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12486)
+
+  Requires v1.4.0+ Similar to ZSTD_CCtx_setParameter. Set one compression parameter, selected by enum ZSTD_cParameter. Parameters must be applied to a ZSTD_CCtx using ZSTD_CCtx_setParametersUsingCCtxParams().
+
+  **Результат:** : a code representing success or failure (which can be tested with
+  ZSTD_isError()).
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\CCtxParams_setParameter(params := input_params; param := input_param; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2474](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2474) · [zstd.h:2482](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2482)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_2970801b0014132e).
+
+- [`archive\CCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L11561)
+
+  Get the requested compression parameter value, selected by enum ZSTD_cParameter, and store it into int* value.
+
+  **Результат:** : 0, or an error code (which can be tested with ZSTD_isError()).
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\CCtx_getParameter(cctx := input_cctx; param := input_param; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2429](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2429) · [zstd.h:2434](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2434)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a84059c77d420e5f).
+
+- [`archive\CCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L12448)
+
+  Requires v1.4.0+ Reference a prefix (single-usage dictionary) for next compressed frame. A prefix is **only used once**. Tables are discarded at end of frame (ZSTD_e_end). Decompression will need same prefix to properly regenerate data. Compressing with a prefix is similar in outcome as performing a diff and compressing it, but performs much faster, especially during decompression (compression speed is tunable with compression level). This method is compatible with LDM (long distance mode).
+
+  **Результат:** : 0, or an error code (which can be tested with ZSTD_isError()).
+  Special: Adding any prefix (including NULL) invalidates any previous prefix or dictionary
+  Note 1 : Prefix buffer is referenced. It **must** outlive compression.
+  Its content must remain unmodified during compression.
+  Note 2 : If the intention is to diff some large src data blob with some prior version of itself,
+  ensure that the window size is large enough to contain the entire source.
+  See ZSTD_c_windowLog.
+  Note 3 : Referencing a prefix involves building tables, which are dependent on compression parameters.
+  It's a CPU consuming operation, with non-negligible impact on latency.
+  If there is a need to use the same prefix multiple times, consider loadDictionary instead.
+  Note 4 : By default, the prefix is interpreted as raw content (ZSTD_dct_rawContent).
+  Use experimental ZSTD_CCtx_refPrefix_advanced() to alter dictionary interpretation.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\CCtx_refPrefix(cctx := input_cctx; prefix := input_prefix; prefixSize := input_prefixSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1186](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1186) · [zstd.h:1205](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1205)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_f2b4d49ad6f0de55).
+
+- [`archive\CCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12388)
+
+  Same as ZSTD_CCtx_refPrefix(), but gives finer control over how to interpret prefix content (automatic ? force raw mode (default) ? full mode only ?)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\CCtx_refPrefix_advanced(cctx := input_cctx; prefix := input_prefix; prefixSize := input_prefixSize; dictContentType := input_dictContentType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2091](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2091) · [zstd.h:2094](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2094)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_db33a091ad0af70f).
+
+- [`archive\CCtx_setCParams`](../../docs/core_catalog/bindings/archive.lm2#L12287)
+
+  Set all parameters provided within `cparams` into the working `cctx.` Note : if modifying parameters during compression (MT mode only), note that changes to the .windowLog parameter will be ignored.
+
+  **Результат:** 0 on success, or an error code (can be checked with ZSTD_isError()).
+  On failure, no parameters are updated.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\CCtx_setCParams(cctx := input_cctx; cparams := input_cparams)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2040](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2040) · [zstd.h:2047](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2047)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_743e7d1d99721176).
+
+- [`archive\CCtx_setFParams`](../../docs/core_catalog/bindings/archive.lm2#L12301)
+
+  Set all parameters provided within `fparams` into the working `cctx.`
+
+  **Результат:** 0 on success, or an error code (can be checked with ZSTD_isError()).
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\CCtx_setFParams(cctx := input_cctx; fparams := input_fparams)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2049](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2049) · [zstd.h:2053](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2053)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8e4e9c64711e31fd).
+
+- [`archive\CCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12271)
+
+  Set one compression parameter, selected by enum ZSTD_cParameter. All parameters have valid bounds. Bounds can be queried using ZSTD_cParam_getBounds(). Providing a value beyond bound will either clamp it, or trigger an error (depending on parameter). Setting a parameter is generally only possible during frame initialization (before starting compression). Exception : when using multi-threading mode (nbWorkers >= 1), the following parameters can be updated _during_ compression (within same frame): => compressionLevel, hashLog, chainLog, searchLog, minMatch, targetLength and strategy. new parameters will be active for next job only (after a flush()).
+
+  **Результат:** : an error code (which can be tested using ZSTD_isError()).
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  CHECK(cctx != NULL, "ZSTD_createCCtx() failed!");
+
+  /* Set any parameters you want.
+   * Here we set the compression level, and enable the checksum.
+   */
+  CHECK_ZSTD( ZSTD_CCtx_setParameter(cctx, ZSTD_c_compressionLevel, cLevel) );
+  CHECK_ZSTD( ZSTD_CCtx_setParameter(cctx, ZSTD_c_checksumFlag, 1) );
+  if (nbThreads > 1) {
+      size_t const r = ZSTD_CCtx_setParameter(cctx, ZSTD_c_nbWorkers, nbThreads);
+      if (ZSTD_isError(r)) {
+          fprintf (stderr, "Note: the linked libzstd library doesn't support multithreading. "
+                           "Reverting to single-thread mode. \n");
+      }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
+
+  Источник: [zstd.h:584](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L584) · [zstd.h:595](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L595)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_93c9693e62b6a194).
+
+- [`archive\CCtx_setParametersUsingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L12330)
+
+  Apply a set of ZSTD_CCtx_params to the compression context. This can be done even after compression is started, if nbWorkers==0, this will have no impact until a new compression is started. if nbWorkers>=1, new parameters will be picked up at next job, with a few restrictions (windowLog, pledgedSrcSize, nbWorkers, jobSize, and overlapLog are not updated).
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\CCtx_setParametersUsingCCtxParams(cctx := input_cctx; params := input_params)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2491](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2491) · [zstd.h:2498](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2498)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6d0a56829cd2948f).
+
+- [`archive\CCtx_setParams`](../../docs/core_catalog/bindings/archive.lm2#L12315)
+
+  Set all parameters provided within `params` into the working `cctx.`
+
+  **Результат:** 0 on success, or an error code (can be checked with ZSTD_isError()).
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\CCtx_setParams(cctx := input_cctx; params := input_params)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2055](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2055) · [zstd.h:2059](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2059)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_de4aab0228e56298).
+
+- [`archive\DCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L12863)
+
+  Get the requested decompression parameter value, selected by enum ZSTD_dParameter, and store it into int* value.
+
+  **Результат:** : 0, or an error code (which can be tested with ZSTD_isError()).
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\DCtx_getParameter(dctx := input_dctx; param := input_param; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2548](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2548) · [zstd.h:2553](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2553)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_61a80d3a9f791f59).
+
+- [`archive\DCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L12991)
+
+  Requires v1.4.0+ Reference a prefix (single-usage dictionary) for decompression. This is the reverse operation of ZSTD_CCtx_refPrefix(), and must use the same prefix as the one used during compression. The prefix is **only used once**: - ZSTD_decompressDCtx() uses it for exactly one call, including all frames in concatenated input. The call consumes the prefix even if the input is empty, contains only skippable frames, or produces an error. - ZSTD_decompressStream() uses it until the first frame is completely decoded and flushed, as indicated by a return value of 0. This includes empty and skippable frames, even though they produce no output. The explicit-dictionary functions ZSTD_decompress_usingDict() and ZSTD_decompress_usingDDict() use their dictionary argument instead and do not consume the prefix configured on the DCtx.
+
+  **Результат:** : 0, or an error code (which can be tested with ZSTD_isError()).
+  Note 1 : Adding any prefix (including NULL or a zero-sized prefix) invalidates
+  any previously set prefix or dictionary,
+  including the multiple-DDict reference table.
+  Successfully loading or referencing another dictionary, or calling
+  ZSTD_initDStream(), also discards the prefix.
+  Note 2 : Prefix buffer is referenced. It **must** outlive decompression.
+  It must remain unmodified until the one-shot call returns, the
+  streaming frame completes, or the prefix is explicitly discarded.
+  Note 3 : By default, the prefix is treated as raw content (ZSTD_dct_rawContent).
+  Use ZSTD_DCtx_refPrefix_advanced() to alter dictMode (Experimental section)
+  Note 4 : Referencing a raw content prefix has almost no cpu nor memory cost.
+  A full dictionary is more costly, as it requires building tables.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\DCtx_refPrefix(dctx := input_dctx; prefix := input_prefix; prefixSize := input_prefixSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1260](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1260) · [zstd.h:1298](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1298)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5756e43130beb926).
+
+- [`archive\DCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12905)
+
+  Same as ZSTD_DCtx_refPrefix(), but gives finer control over how to interpret prefix content (automatic ? force raw mode (default) ? full mode only ?). The prefix has the same single-use lifetime and reset behavior described by ZSTD_DCtx_refPrefix().
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\DCtx_refPrefix_advanced(dctx := input_dctx; prefix := input_prefix; prefixSize := input_prefixSize; dictContentType := input_dictContentType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2532](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2532) · [zstd.h:2537](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2537)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_2d37a56a395a1ca0).
+
+- [`archive\DCtx_setFormat`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d3c29a0d00eaf687)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Источник: [zstd.h:2677](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2677)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d3c29a0d00eaf687).
+
+- [`archive\DCtx_setMaxWindowSize`](../../docs/core_catalog/bindings/archive.lm2#L13112)
+
+  Refuses allocating internal buffers for frames requiring a window size larger than provided limit. This protects a decoder context from reserving too much memory for itself (potential attack scenario). This parameter is only useful in streaming mode, since no internal buffer is allocated in single-pass mode. By default, a decompression context accepts all window sizes <= (1 << ZSTD_WINDOWLOG_LIMIT_DEFAULT)
+
+  **Результат:** : 0, or an error code (which can be tested using ZSTD_isError()).
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\DCtx_setMaxWindowSize(dctx := input_dctx; maxWindowSize := input_maxWindowSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2539](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2539) · [zstd.h:2546](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2546)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_80731b804c70b4db).
+
+- [`archive\DCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12847)
+
+  Set one compression parameter, selected by enum ZSTD_dParameter. All parameters have valid bounds. Bounds can be queried using ZSTD_dParam_getBounds(). Providing a value beyond bound will either clamp it, or trigger an error (depending on parameter). Setting a parameter is only possible during frame initialization (before starting decompression).
+
+  **Результат:** : 0, or an error code (which can be tested using ZSTD_isError()).
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\DCtx_setParameter(dctx := input_dctx; param := input_param; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:705](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L705) · [zstd.h:712](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L712)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a93ca57ef335f1e9).
+
+- [`archive\adjustCParams`](../../docs/core_catalog/bindings/archive.lm2#L11545)
+
+  optimize params for a given `srcSize` and `dictSize`. `srcSize` can be unknown, in which case use ZSTD_CONTENTSIZE_UNKNOWN. `dictSize` must be `0` when there is no dictionary. cPar can be invalid : all parameters will be clamped within valid range in the @return struct. This function never fails (wide contract)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\adjustCParams(cPar := input_cPar; srcSize := input_srcSize; dictSize := input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2032](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2032) · [zstd.h:2038](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2038)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_af69013399075e52).
+
+- [`archive\cParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L11303)
+
+  All parameters must belong to an interval with lower and upper bounds, otherwise they will either trigger an error or be automatically clamped.
+
+  **Результат:** : a structure, ZSTD_bounds, which contains
+  - an error status field, which must be tested using ZSTD_isError()
+  - lower and upper bounds, both inclusive
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\cParam_getBounds(cParam := input_cParam)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:575](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L575) · [zstd.h:582](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L582)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0638446e33efbb21).
+
+- [`archive\checkCParams`](../../docs/core_catalog/bindings/archive.lm2#L11329)
+
+  Ensure param values remain within authorized range.
+
+  **Результат:** 0 on success, or an error code (can be checked with ZSTD_isError())
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\checkCParams(params := input_params)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2027](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2027) · [zstd.h:2030](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2030)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b869fe1f5d9a625d).
+
+- [`archive\createCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L13289)
+
+  ZSTD_CCtx_params : Quick howto : - ZSTD_createCCtxParams() : Create a ZSTD_CCtx_params structure - ZSTD_CCtxParams_setParameter() : Push parameters one by one into an existing ZSTD_CCtx_params structure. This is similar to ZSTD_CCtx_setParameter(). - ZSTD_CCtx_setParametersUsingCCtxParams() : Apply parameters to an existing CCtx. These parameters will be applied to all subsequent frames. - ZSTD_compressStream2() : Do compression using the CCtx. - ZSTD_freeCCtxParams() : Free the memory, accept NULL pointer.
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\createCCtxParams()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [zstd.h:2437](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2437) · [zstd.h:2454](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2454)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_3dc4ec7ad278a871).
+
+- [`archive\dParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L11380)
+
+  All parameters must belong to an interval with lower and upper bounds, otherwise they will either trigger an error or be automatically clamped.
+
+  **Результат:** : a structure, ZSTD_bounds, which contains
+  - an error status field, which must be tested using ZSTD_isError()
+  - both lower and upper bounds, inclusive
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\dParam_getBounds(dParam := input_dParam)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:696](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L696) · [zstd.h:703](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L703)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_566072334303ae06).
+
+- [`archive\estimateCCtxSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L11414)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\estimateCCtxSize_usingCCtxParams(params := input_params)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1855](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1855)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_63daf399bfb00f0a).
+
+- [`archive\estimateCCtxSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L11313)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\estimateCCtxSize_usingCParams(cParams := input_cParams)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1854](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1854)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d7d6a878e04b7eca).
+
+- [`archive\estimateCStreamSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L11419)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\estimateCStreamSize_usingCCtxParams(params := input_params)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1880](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1880)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e17b59ec85ca081b).
+
+- [`archive\estimateCStreamSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L11318)
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\estimateCStreamSize_usingCParams(cParams := input_cParams)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:1879](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1879)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_af004c4456b31fea).
+
+- [`archive\freeCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L13397)
+
+  accept NULL pointer
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\freeCCtxParams(params := input_params)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2455](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2455) · [zstd.h:2455](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2455)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a988b594bb4a21c9).
+
+- [`archive\getCParams`](../../docs/core_catalog/bindings/archive.lm2#L11870)
+
+  **Результат:** ZSTD_compressionParameters structure for a selected compression level and estimated srcSize.
+  `estimatedSrcSize` value is optional, select 0 if not known
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\getCParams(compressionLevel := input_compressionLevel; estimatedSrcSize := input_estimatedSrcSize; dictSize := input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2017](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2017) · [zstd.h:2020](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2020)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a3addaaba370fde2).
+
+- [`archive\getParams`](../../docs/core_catalog/bindings/archive.lm2#L11886)
+
+  same as ZSTD_getCParams(), but @return a full `ZSTD_parameters` object instead of sub-component `ZSTD_compressionParameters`. All fields of `ZSTD_frameParameters` are set to default : contentSize=1, checksum=0, noDictID=0
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zstd\getParams(compressionLevel := input_compressionLevel; estimatedSrcSize := input_estimatedSrcSize; dictSize := input_dictSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [zstd.h:2022](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2022) · [zstd.h:2025](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2025)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_622bc55c200ead3e).
+
+- [`archive\gzsetparams`](../../docs/core_catalog/bindings/archive.lm2#L10336)
+
+  Set the internal buffer size used by this library's functions for file to size. The default buffer size is 8192 bytes. This function must be called after gzopen() or gzdopen(), and before any other calls that read or write the file. The buffer memory allocation is always deferred to the first read or write. Three times that size in buffer space is allocated. A larger buffer size of, for example, 64K or 128K bytes will noticeably increase the speed of decompression (reading).
+
+  **Форма вызова:**
+
+  ```lm2
+  archive\zlib\gzsetparams(file := input_file; level := input_level; strategy := input_strategy)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gzwrite.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L664) · [zlib.h:1434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1434)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_f2ad655befc6e27c).
 
 [Все группы операторов](../operators.ru.md) · [Архивы и сжатие](archive.ru.md)

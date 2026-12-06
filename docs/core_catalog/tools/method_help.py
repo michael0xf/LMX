@@ -1,0 +1,762 @@
+#!/usr/bin/env python3
+"""Source-derived method help for the native adapter sources.
+
+This module reads declarations and their adjacent documentation. It does not
+infer ownership from a parameter name, execute examples, or treat a call shape
+as a tested program. Generated files are reviewable projections of pinned input.
+"""
+from __future__ import annotations
+
+from bisect import bisect_right
+from collections import Counter, defaultdict
+from functools import lru_cache
+import gzip
+import hashlib
+import html
+import json
+from pathlib import Path
+import re
+import subprocess
+import textwrap
+
+FORMAT = "lmx.native-method-help.v1"
+COMMENT = re.compile(r"/\*.*?\*/|(?m:^[ \t]*//[^\n]*(?:\n[ \t]*//[^\n]*)*)", re.S)
+PARAM = re.compile(r"^[@\\]param(?:\s*\[([^]]+)\])?\s+([A-Za-z_]\w*)\s*(.*)$")
+GNOME_PARAM = re.compile(r"^@([A-Za-z_]\w*):\s*(.*)$")
+TAG = re.compile(r"^[@\\]([A-Za-z]+)\b\s*(.*)$")
+C_NONCODE = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', re.S)
+CODE_HEADS = {"return", "if", "else", "for", "while", "switch", "case", "goto", "do", "break", "continue", "throw"}
+
+
+def declaration_prefix(value):
+    """A declaration's type/storage lines may precede its census name line."""
+    value = re.sub(r"(?m)^[ \t]*#[^\n]*", "", value).strip()
+    if not value:
+        return True
+    if any(token in CODE_HEADS for token in re.findall(r"[A-Za-z_]\w*", value)):
+        return False
+    return bool(re.fullmatch(r"[A-Za-z_][A-Za-z_0-9\s*]*", value))
+
+
+def split_c_parameters(value):
+    parts, start, depth = [], 0, 0
+    for pos, char in enumerate(value):
+        if char in "([":
+            depth += 1
+        elif char in ")]":
+            depth -= 1
+        elif char == "," and depth == 0:
+            parts.append(value[start:pos].strip())
+            start = pos + 1
+    parts.append(value[start:].strip())
+    if parts == ["void"]:
+        return []
+    return parts
+
+
+def parameter_shape(value):
+    """Read the named formal of a definition; unsupported forms stay unknown."""
+    value = value.strip()
+    callback = re.search(r"\(\s*\*\s*([A-Za-z_]\w*)\s*\)", value)
+    match = callback or re.search(r"\b([A-Za-z_]\w*)\s*(?:\[[^]]*\]\s*)*$", value)
+    if not match:
+        return None
+    name = match[1]
+    begin, end = match.span(1)
+    typ = value[:begin] + value[end:]
+    if not typ.strip():
+        return None
+    return name, typ
+
+
+def normalized_c_type(value):
+    value = re.sub(r"\bregister\s+", "", value)
+    return re.sub(r"\s+", "", value)
+
+
+def comment_definition_index(path):
+    """Index exact C definitions with their own adjacent comment, never uses."""
+    text, offsets, comments, _, _ = source_file(str(path))
+    result = defaultdict(list)
+    for begin, end, raw in comments:
+        own_line = offsets[bisect_right(offsets, begin) - 1]
+        if text[own_line:begin].strip():
+            continue
+        clean = clean_comment(raw)
+        if not re.search(r"[A-Za-z]", clean) or re.search(r"copyright|SPDX-License|permission is hereby|redistribution and use", clean, re.I):
+            continue
+        tail = text[end:end + 8192]
+        # Type/storage prefixes contain no statement, assignment or body edge.
+        boundary = re.search(r"[;{}=]", tail)
+        head = tail[:boundary.start()] if boundary else tail
+        for match in re.finditer(r"\b([A-Za-z_]\w*)\s*\(", head):
+            name = match[1]
+            prefix = head[:match.start()]
+            if not prefix.strip() or not declaration_prefix(prefix):
+                continue
+            depth, position = 1, match.end()
+            while position < len(tail) and depth:
+                depth += (tail[position] == "(") - (tail[position] == ")")
+                position += 1
+            if depth or not re.match(r"\s*\{", tail[position:position + 80]):
+                continue
+            arguments = split_c_parameters(tail[match.end():position - 1])
+            shapes = [parameter_shape(arg) for arg in arguments]
+            if any(shape is None for shape in shapes):
+                continue
+            parsed = parse_comment(raw)
+            if not any((parsed["description"], parsed["parameters"], parsed["returns"], parsed["notes"])):
+                continue
+            result[name].append({"parsed": parsed, "parameters": shapes, "path": str(path),
+                                 "line": bisect_right(offsets, begin),
+                                 "definition_line": bisect_right(offsets, end + match.start())})
+            break
+    return result
+
+
+@lru_cache(maxsize=8)
+def macro_definitions(path):
+    text = source_file(str(path))[0]
+    rows, result, pos = text.splitlines(), {}, 0
+    while pos < len(rows):
+        match = re.match(r"\s*#define\s+([A-Za-z_]\w*)\(([^)]*)\)\s*(.*)", rows[pos])
+        if not match:
+            pos += 1
+            continue
+        name, formals, first = match.groups()
+        line, body = pos + 1, [first.rstrip().removesuffix("\\")]
+        while rows[pos].rstrip().endswith("\\") and pos + 1 < len(rows):
+            pos += 1
+            body.append(rows[pos].rstrip().removesuffix("\\"))
+        result[name] = {"formals": [v.strip() for v in formals.split(",")],
+                        "body": "\n".join(body), "line": line}
+        pos += 1
+    return result
+
+
+def macro_declaration_comment(path, line, symbol, parameters):
+    """Prove simple NAME(suffix) token concatenation at the census invocation.
+
+    The retained liquid-dsp header generates whole families this way. Both the
+    name-mangling macro and its ## concatenator are checked, then the exact
+    generated prototype and its immediately preceding comments are located.
+    """
+    text, offsets, _, _, digest = source_file(str(path))
+    if not 1 <= line <= len(offsets):
+        return None
+    written = text[offsets[line - 1]:offsets[line - 1] + 4096].lstrip()
+    opening = re.match(r"([A-Z_][A-Z_0-9]*)\s*\(", written)
+    if not opening:
+        return None
+    depth, end = 1, opening.end()
+    while end < len(written) and depth:
+        depth += (written[end] == "(") - (written[end] == ")")
+        end += 1
+    invocation = re.fullmatch(r"([A-Z_][A-Z_0-9]*)\s*\((.*)\)", written[:end], re.S) if not depth else None
+    if not invocation:
+        return None
+    macros = macro_definitions(str(path))
+    api = macros.get(invocation[1])
+    actuals = split_c_parameters(invocation[2])
+    if not api or len(api["formals"]) != len(actuals):
+        return None
+    substitutions = dict(zip(api["formals"], actuals))
+    for formal, actual in substitutions.items():
+        mangle = macros.get(actual)
+        if not mangle or len(mangle["formals"]) != 1:
+            continue
+        recipe = re.fullmatch(r"\s*([A-Za-z_]\w*)\s*\(\s*([A-Za-z_]\w*)\s*,\s*([A-Za-z_]\w*)\s*\)\s*", mangle["body"])
+        concat = macros.get(recipe[1]) if recipe else None
+        if not recipe or recipe[3] != mangle["formals"][0] or not concat or len(concat["formals"]) != 2:
+            continue
+        expected_concat = concat["formals"][0] + "##" + concat["formals"][1]
+        if re.sub(r"\s+", "", concat["body"]) != expected_concat or not symbol.startswith(recipe[2]):
+            continue
+        suffix = symbol[len(recipe[2]):]
+        if not re.fullmatch(r"_[A-Za-z_0-9]+", suffix):
+            continue
+        body = api["body"]
+        masked = C_NONCODE.sub(lambda m: re.sub(r"[^\n]", " ", m.group()), body)
+        occurrences = list(re.finditer(r"\b" + re.escape(formal) + r"\(\s*" + re.escape(suffix) + r"\s*\)\s*\(", masked))
+        if len(occurrences) != 1:
+            continue
+        match = occurrences[0]
+        depth, end = 1, match.end()
+        while end < len(masked) and depth:
+            depth += (masked[end] == "(") - (masked[end] == ")")
+            end += 1
+        if depth or not re.match(r"\s*;", masked[end:]):
+            continue
+        raw_arguments = split_c_parameters(body[match.end():end - 1])
+        shapes = [parameter_shape(arg) for arg in raw_arguments]
+        if len(shapes) != len(parameters) or any(shape is None for shape in shapes):
+            continue
+        if [s[0] for s in shapes] != [p.get("name") for p in parameters]:
+            continue
+        start = max(masked.rfind(";", 0, match.start()), masked.rfind("}", 0, match.start())) + 1
+        comments = list(COMMENT.finditer(body, start, match.start()))
+        if not comments:
+            continue
+        prefix = COMMENT.sub(" ", body[start:match.start()])
+        prefix = re.sub(r"\b" + re.escape(formal) + r"\(\s*\)", recipe[2], prefix)
+        if not declaration_prefix(prefix):
+            continue
+        joined = "\n".join(clean_comment(c.group()) for c in comments)
+        parsed = parse_comment("/*\n" + joined + "\n*/")
+        return parsed, api["line"] + body.count("\n", 0, comments[0].start()), digest
+    return None
+
+
+def ident(value):
+    return re.sub(r"[^A-Za-z0-9_]", "_", value)
+
+
+def clean_comment(raw):
+    raw = re.sub(r"^/\*[*!]?", "", raw)
+    raw = re.sub(r"\*/$", "", raw)
+    lines = [re.sub(r"^\s*(?:\* ?|//[/!]?[ ]?)", "", line).rstrip()
+             for line in raw.splitlines()]
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    while lines and not lines[-1].strip():
+        lines.pop()
+    return "\n".join(lines)
+
+
+def prose(value):
+    value = re.sub(r"[@\\](?:a|b|c|e|p)\s+([\w.*]+)", r"`\1`", value)
+    value = re.sub(r"[@\\]ref\s+([\w]+)", r"`\1`", value)
+    value = re.sub(r"</?(?:p|br|pre|b|em|code|strong)[^>]*>", " ", value, flags=re.I)
+    return html.unescape(value).strip()
+
+
+def parse_comment(raw):
+    """Keep parameter and result claims separate from general prose."""
+    lines = clean_comment(raw).splitlines()
+    general, returns, notes, parameters, examples = [], [], [], {}, []
+    target = general
+    code, code_language = None, "c"
+    ignored = False
+    for raw_line in lines:
+        line = raw_line.strip()
+        if re.match(r"^[@\\](?:code|verbatim)\b", line):
+            code, code_language = [], "c"
+            match = re.search(r"\{\.?([^}]+)\}", line)
+            if match:
+                code_language = match[1]
+            continue
+        if code is not None:
+            if re.match(r"^[@\\]end(?:code|verbatim)\b", line):
+                if code:
+                    examples.append({"kind": "upstream_documentation", "language": code_language,
+                                     "code": "\n".join(code),
+                                     "note": "Example included in the pinned source documentation; not executed here."})
+                code = None
+            else:
+                code.append(raw_line)
+            continue
+        param = PARAM.match(line)
+        gnome_param = GNOME_PARAM.match(line)
+        if param or gnome_param:
+            direction, name, description = param.groups() if param else (None, *gnome_param.groups())
+            parameters.setdefault(name, [])
+            target = parameters[name]
+            if direction:
+                description = "[" + direction + "] " + description
+            target.append(prose(description))
+            ignored = False
+            continue
+        plain_return = re.match(r"^(?:Returns?|Return value)\s*:\s*(.*)$", line, re.I)
+        if plain_return:
+            target = returns
+            target.append(prose(plain_return[1]))
+            ignored = False
+            continue
+        tag = TAG.match(line)
+        if tag:
+            name, value = tag.groups()
+            name = name.lower()
+            if name in ("return", "returns", "retval", "result"):
+                target = returns
+            elif name in ("brief", "details", "description"):
+                target = general
+            elif name in ("note", "warning", "attention", "pre", "post", "invariant",
+                          "since", "threadsafety", "sa", "see", "deprecated"):
+                target = notes
+                value = name + ": " + value
+            else:
+                ignored = name in ("file", "author", "copyright", "defgroup", "ingroup", "addtogroup", "name")
+                if not ignored:
+                    target = general
+            if not ignored:
+                target.append(prose(value))
+            continue
+        if not ignored:
+            target.append(prose(raw_line))
+    def joined(parts):
+        value = "\n".join(parts).strip()
+        value = re.sub(r"\n{3,}", "\n\n", value)
+        return value
+    return {"description": joined(general), "parameters": {k: joined(v) for k, v in parameters.items()},
+            "returns": joined(returns), "notes": joined(notes), "examples": examples}
+
+
+@lru_cache(maxsize=24)
+def source_file(path):
+    data = Path(path).read_bytes()
+    text = data.decode("utf-8", errors="replace")
+    offsets = [0] + [m.end() for m in re.finditer("\n", text)]
+    comments = []
+    for match in C_NONCODE.finditer(text):
+        raw = match.group()
+        if not raw.startswith(("/*", "//")):
+            continue
+        if raw.startswith("//") and comments and comments[-1][2].lstrip().startswith("//") and not text[comments[-1][1]:match.start()].strip():
+            begin = comments[-1][0]
+            comments[-1] = (begin, match.end(), text[begin:match.end()])
+        else:
+            comments.append((match.start(), match.end(), raw))
+    return text, offsets, comments, [m[1] for m in comments], hashlib.sha256(data).hexdigest()
+
+
+def declaration_comment(path, line, symbol):
+    """Only an adjacent comment or a comment naming the exact symbol qualifies.
+
+    An intervening declaration is a boundary. This deliberately refuses the
+    tempting but incorrect 'last comment above this line' rule.
+    """
+    text, offsets, comments, ends, digest = source_file(str(path))
+    if not 1 <= line <= len(offsets):
+        return None
+    start = offsets[line - 1]
+    # Census line is the beginning of the declaration, which can span lines.
+    stop = offsets[min(len(offsets) - 1, line + 14)] if line + 14 < len(offsets) else len(text)
+    declaration = text[start:stop]
+    symbol_match = re.search(r"\b" + re.escape(symbol) + r"\s*\(", declaration)
+    if symbol_match is None:
+        return None
+    if re.search(r"[;{}]", declaration[:symbol_match.start()]):
+        return None
+    candidate = bisect_right(ends, start) - 1
+    if candidate >= 0:
+        begin, end, raw = comments[candidate]
+        gap = text[end:start]
+        comment_line_start = offsets[bisect_right(offsets, begin) - 1]
+        trailing_previous_declaration = bool(text[comment_line_start:begin].strip())
+        # Empty lines, linkage/export macros and preprocessor switches can
+        # separate a documentation block from the actual declaration.
+        gap = re.sub(r"(?m)^\s*#.*$", "", gap).strip()
+        if declaration_prefix(gap) and not trailing_previous_declaration:
+            clean = clean_comment(raw)
+            if re.search(r"[A-Za-z]", clean) and not re.search(r"copyright|SPDX-License|permission is hereby|redistribution and use", clean, re.I):
+                parsed = parse_comment(raw)
+                description = parsed["description"]
+                # Section dividers do not describe the first following method.
+                heading_only = bool(re.search(r"={5,}|-{8,}", description)) and not parsed["parameters"] and len(re.sub(r"[^A-Za-z]", "", description)) < 70
+                if not heading_only:
+                    return parsed, bisect_right(offsets, begin), digest
+    # Some APIs put a short contract directly after the prototype.
+    semicolon = declaration.find(";", symbol_match.end())
+    if semicolon >= 0:
+        tail = declaration[semicolon + 1:].split("\n", 1)[0].strip()
+        if tail.startswith("/*") and "*/" in tail:
+            return parse_comment(tail[:tail.index("*/") + 2]), line, digest
+    return None
+
+
+def first_paragraph(value):
+    value = re.sub(r"^\s*[A-Za-z_]\w*\s*\([^\n]*\)\s*:\s*", "", value)
+    parts = [p.strip() for p in value.split("\n\n") if p.strip()]
+    return re.sub(r"\s+", " ", parts[0]) if parts else ""
+
+
+def combine_documentation(left, right):
+    result = {}
+    for key in ("description", "returns", "notes"):
+        parts = list(dict.fromkeys(text for text in (left[key].strip(), right[key].strip()) if text))
+        result[key] = "\n\n".join(parts)
+    result["parameters"] = dict(right["parameters"])
+    result["parameters"].update({name: value for name, value in left["parameters"].items() if value})
+    seen, examples = set(), []
+    for example in left["examples"] + right["examples"]:
+        key = json.dumps(example, sort_keys=True)
+        if key not in seen:
+            examples.append(example)
+            seen.add(key)
+    result["examples"] = examples
+    return result
+
+
+def extract_named_parameter_rows(parsed, names):
+    """Plain `_arg : meaning` rows occur in several retained C APIs."""
+    parsed = dict(parsed, parameters=dict(parsed["parameters"]))
+    remaining = []
+    for line in parsed["description"].splitlines():
+        match = re.match(r"^\s*([A-Za-z_]\w*)\s*:\s*(.+)$", line)
+        if match and match[1] in names:
+            parsed["parameters"].setdefault(match[1], match[2].strip())
+        else:
+            remaining.append(line)
+    parsed["description"] = "\n".join(remaining).strip()
+    return parsed
+
+
+def usage_occurrences(text):
+    """Locate names in usage code without matching comments or string text.
+
+    This indexes occurrences, not a proof of C name resolution. The emitted
+    excerpt is explicitly incomplete and links to its whole source program.
+    """
+    masked = C_NONCODE.sub(lambda m: re.sub(r"[^\n]", " ", m.group()), text)
+    offsets = [0] + [m.end() for m in re.finditer("\n", text)]
+    result = {}
+    for match in re.finditer(r"\b([A-Za-z_]\w*)\s*\(", masked):
+        name = match[1]
+        if name in {"if", "while", "for", "switch", "sizeof", "return"} or name in result:
+            continue
+        line = bisect_right(offsets, match.start())
+        prefix = masked[offsets[line - 1]:match.start()].strip()
+        # Refuse a bare C declaration prefix. Calls at statement start or in
+        # an expression (assignment, condition or return) remain eligible.
+        if prefix.startswith("#"):
+            continue
+        if prefix and re.fullmatch(r"[A-Za-z_*\s][A-Za-z_0-9*\s]*", prefix) and not prefix.startswith("return"):
+            continue
+        depth, end = 1, match.end()
+        while end < len(masked) and depth:
+            depth += (masked[end] == "(") - (masked[end] == ")")
+            end += 1
+        if re.match(r"\s*\{", masked[end: end + 120]):
+            continue
+        result[name] = line
+    return result
+
+
+def declaration_surfaces(entry):
+    """Prefer exact compatible declaration surfaces, including header docs."""
+    result, seen = [], set()
+    parameters = tuple(p.get("c_type") for p in entry.get("parameters", []))
+    for surface in [entry, *entry.get("declarations", [])]:
+        source = surface.get("source", {})
+        key = source.get("path"), source.get("line")
+        if not all(key) or key in seen:
+            continue
+        if surface is not entry and (tuple(p.get("c_type") for p in surface.get("parameters", [])) != parameters or
+                                     surface.get("return_type") != entry.get("return_type")):
+            continue
+        result.append(source)
+        seen.add(key)
+    return result
+
+
+def _md(value):
+    return str(value).replace("|", "\\|").replace("\n", " ")
+
+
+def render_markdown(record, language="en", compact=False):
+    """Render source facts; compact output follows an existing Arguments block."""
+    ru = language.lower().startswith("ru")
+    lines = []
+    if not compact:
+        lines += ['<a id="' + record["help_anchor"] + '"></a>', "## `" + record["symbol"] + "`", "", "### " + ("Аргументы" if ru else "Arguments"), ""]
+        if record["arguments"]:
+            lines += ["| " + ("Имя | Нативный тип | Назначение" if ru else "Name | Native type | Meaning") + " |", "|---|---|---|"]
+            for arg in record["arguments"]:
+                description = arg["description"] or ("Параметр исходного C-объявления." if ru else "Parameter of the source C declaration.")
+                lines.append("| `" + _md(arg["name"]) + "` | `" + _md(arg["c_type"]) + "` | " + _md(description) + " |")
+        elif record.get("argument_contract") == "unspecified":
+            lines.append("C-объявление не задаёт прототип аргументов." if ru else "The C declaration does not specify an argument prototype.")
+        else:
+            lines.append("Без аргументов." if ru else "No arguments.")
+        if record.get("argument_contract") == "variadic":
+            lines += ["", "Дополнительные аргументы вариативны; требуется конкретная нативная специализация." if ru else "Additional arguments are variadic; a concrete native specialization is required."]
+        lines.append("")
+        lines += ["```c", record["signature"], "```", ""]
+    if record.get("native_build_requirements"):
+        lines += [("**Профиль нативной сборки:**" if ru else "**Native build profile:**"), ""]
+        lines += ["- " + requirement for requirement in record["native_build_requirements"]]
+        lines.append("")
+    if record["summary"]:
+        lines += [record["summary"], ""]
+    if record["details"] and not compact:
+        lines += [record["details"], ""]
+    if record["returns"]:
+        lines += [("**Результат:** " if ru else "**Result:** ") + record["returns"], ""]
+    elif not compact:
+        lines += [("**Нативный результат:** `" if ru else "**Native result:** `") + record["return_type"] + "`.", ""]
+    if record.get("notes") and not compact:
+        lines += [record["notes"], ""]
+    if not record["available"]:
+        lines += [("**Форма вызова:** " if ru else "**Call form:** ") + "; ".join(record["limitations"]), ""]
+    if record.get("examples"):
+        for example in record["examples"][:1 if compact else 3]:
+            title = {"upstream_documentation": "Upstream example", "upstream_excerpt": "Upstream usage excerpt", "written_lmx": "LMX example", "written_c": "C usage example", "call_shape": "Call shape"}.get(example["kind"], "Example")
+            if ru:
+                title = {"Upstream example": "Пример из документации", "Upstream usage excerpt": "Фрагмент исходного примера", "LMX example": "Пример LMX", "C usage example": "Пример использования C", "Call shape": "Форма вызова"}.get(title, "Пример")
+            displayed = "\n".join(line if line.rstrip(" \t").endswith("\\") else line.rstrip(" \t")
+                                  for line in example["code"].split("\n"))
+            lines += ["**" + title + ":**", "", "```" + example["language"], displayed, "```", "", example["note"], ""]
+    if record.get("sources"):
+        sources = record["sources"][:2] if compact else record["sources"]
+        lines += [("Источник: " if ru else "Source: ") + " · ".join("[" + (s.get("label") or Path(s["path"]).name + ":" + str(s["line"])) + "](" + s["url"] + ")" for s in sources), ""]
+    if compact:
+        lines += [("[Полная справка](" if ru else "[Full method reference](") + "../../docs/core_catalog/" + record["help_file"] + "#" + record["help_anchor"] + ").", ""]
+    elif record["documentation"] == "declaration_only":
+        lines += ["The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.", ""]
+    return "\n".join(lines)
+
+
+class MethodHelp:
+    def __init__(self, project_root, catalog_root):
+        self.project = Path(project_root).resolve()
+        self.root = Path(catalog_root).resolve()
+        self.records = {}
+        sources_path = self.project / "third_party/lmx_c99_compact/SOURCES.json"
+        self.components = {c["id"]: c for c in json.loads(sources_path.read_text())["components"]}
+        self.supplements_path = self.root / "bindings/method_help_sources.json"
+        supplement = json.loads(self.supplements_path.read_text()) if self.supplements_path.exists() else {}
+        self.supplements = supplement.get("methods", {})
+        self.web_sources = supplement.get("web_sources", [])
+        self.topics = {}
+        topics_path = self.root / "help/library_topics.json"
+        if topics_path.exists():
+            self.topics = {t["call_id"]: t for t in json.loads(topics_path.read_text())["topics"]}
+        self.revision = supplement.get("source_revision", "")
+        if not re.fullmatch(r"[0-9a-f]{40}", self.revision):
+            raise ValueError("Method help requires an explicit source_revision in method_help_sources.json")
+        tree = subprocess.run(["git", "ls-tree", "-r", "-z", self.revision, "--", "third_party/"],
+                              cwd=self.project, check=True, capture_output=True).stdout.decode("utf-8")
+        self.pinned_blobs = {}
+        for row in tree.split("\0"):
+            if row:
+                metadata, path = row.split("\t", 1)
+                self.pinned_blobs[path] = metadata.split()[2]
+        self.verified_sources = set()
+        self.evidence_issues = []
+        self.definition_indexes = {}
+        self.usage = defaultdict(list)
+        manifest_path = self.project / "third_party/lmx_c99_compact/examples/UPSTREAM_SOURCES.json"
+        if manifest_path.is_file():
+            manifest = json.loads(manifest_path.read_text())
+            libraries = manifest["libraries"]
+            for item in manifest["files"]:
+                library = libraries.get(item.get("component"), {})
+                component = library.get("source_id")
+                path = "third_party/lmx_c99_compact/" + item["path"]
+                full = self.project / path
+                if item.get("origin_kind") != "upstream_original" or not component or full.suffix not in (".c", ".cc", ".cpp") or not full.is_file():
+                    continue
+                data = full.read_bytes()
+                actual_sha256 = hashlib.sha256(data).hexdigest()
+                if actual_sha256 != item["sha256"]:
+                    self.evidence_issues.append({"path": path, "expected_sha256": item["sha256"],
+                                                "actual_sha256": actual_sha256,
+                                                "status": "modified_retained_example_not_used_as_upstream"})
+                    continue
+                content = data.decode("utf-8", errors="replace")
+                rows = content.splitlines()
+                for symbol, line in usage_occurrences(content).items():
+                    self.usage[(component, symbol)].append({"path": path, "line": line, "rows": rows,
+                                                          "license": item.get("license", "see source notices"),
+                                                          "prerequisites": item.get("runtime_prerequisites", [])})
+
+    def source_url(self, path, line, component):
+        info = self.components.get(component, {})
+        for prefix in info.get("paths", []):
+            full = "third_party/lmx_c99_compact/" + prefix.rstrip("/") + "/"
+            if not path.startswith(full):
+                continue
+            for url in info.get("urls", []):
+                match = re.search(r"https://(?:codeload\.)?github\.com/([^/]+)/([^/]+)/(?:tar\.gz|releases|archive|tree)", url)
+                if match and info.get("commit"):
+                    return "https://github.com/" + match[1] + "/" + match[2] + "/blob/" + info["commit"] + "/" + path[len(full):] + "#L" + str(line)
+        return "https://github.com/michael0xf/LMX/blob/" + self.revision + "/" + path + "#L" + str(line)
+
+    def _source(self, path, line, component, role):
+        full = self.project / path
+        if full.is_file() and path not in self.verified_sources:
+            data = full.read_bytes()
+            blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+            if self.pinned_blobs.get(path) != blob:
+                raise ValueError("Primary source differs from method-help source_revision; review and update the pin: " + path)
+            self.verified_sources.add(path)
+        digest = source_file(str(full))[4] if full.is_file() else ""
+        return {"path": path, "line": line, "sha256": digest,
+                "url": self.source_url(path, line, component), "role": role}
+
+    def implementation_comment(self, entry):
+        component = entry["component"]
+        if component not in self.definition_indexes:
+            index = defaultdict(list)
+            paths = set()
+            for relative in self.components.get(component, {}).get("paths", []):
+                root = self.project / "third_party/lmx_c99_compact" / relative
+                paths.update(root.rglob("*.c"))
+            for path in sorted(paths):
+                for name, rows in comment_definition_index(path).items():
+                    index[name].extend(rows)
+            self.definition_indexes[component] = index
+        matches = []
+        expected = tuple(normalized_c_type(p.get("c_type", "")) for p in entry.get("parameters", []))
+        for row in self.definition_indexes[component].get(entry["name"], []):
+            observed = tuple(normalized_c_type(typ) for _, typ in row["parameters"])
+            if observed != expected:
+                continue
+            parsed = dict(row["parsed"])
+            parsed["parameters"] = {target["name"]: parsed["parameters"].get(origin, "")
+                                    for target, (origin, _) in zip(entry.get("parameters", []), row["parameters"])}
+            matches.append((parsed, row))
+        # Different conditional definitions may have different contracts.
+        if matches and len({json.dumps(parsed, sort_keys=True) for parsed, _ in matches}) == 1:
+            return matches[0]
+        return None
+
+    def register(self, entry, binding, available=True):
+        eid, component, symbol = entry["id"], entry["component"], entry["name"]
+        binding["help_file"] = "bindings/help/" + ident(component) + ".md"
+        binding["help_anchor"] = "method-" + eid
+        source = entry.get("source", {})
+        source_path, source_line = source.get("path", ""), source.get("line", 1)
+        sources = [self._source(source_path, source_line, component, "native_declaration")] if source_path else []
+        supplied = binding.get("native_implementation")
+        if supplied:
+            location = supplied["source"]
+            sources.append(self._source(location["path"], location["line"], component, "supplied_implementation"))
+        parsed = {"description": "", "parameters": {}, "returns": "", "notes": "", "examples": []}
+        candidates = []
+        for surface in declaration_surfaces(entry):
+            full = self.project / surface["path"]
+            found = declaration_comment(full, surface["line"], symbol) if full.is_file() else None
+            if found:
+                own, doc_line, _ = found
+                score = sum(bool(v) for v in own["parameters"].values()) * 200 + bool(own["returns"]) * 150 + min(100, len(own["description"]))
+                candidates.append((score, own, surface["path"], doc_line))
+        if candidates:
+            _, parsed, doc_path, doc_line = max(candidates, key=lambda item: item[0])
+            sources.insert(0, self._source(doc_path, doc_line, component, "declaration_documentation"))
+        if not candidates and source_path and full.is_file():
+            generated = macro_declaration_comment(self.project / source_path, source_line, symbol, entry.get("parameters", []))
+            if generated:
+                parsed, doc_line, _ = generated
+                sources.insert(0, self._source(source_path, doc_line, component, "macro_declaration_documentation"))
+        implementation = self.implementation_comment(entry)
+        if implementation:
+            own, row = implementation
+            combined = combine_documentation(parsed, own)
+            if combined != parsed:
+                parsed = combined
+                doc_path = Path(row["path"]).relative_to(self.project).as_posix()
+                sources.insert(0, self._source(doc_path, row["line"], component, "implementation_documentation"))
+        parsed = extract_named_parameter_rows(parsed, {p.get("name") for p in entry.get("parameters", [])})
+        supplement = self.supplements.get(component + "|" + symbol, {})
+        for evidence in supplement.get("sources", []):
+            value = self._source(evidence["path"], evidence["line"], component, evidence.get("role", "reviewed_source"))
+            if evidence.get("sha256") and value["sha256"] != evidence["sha256"]:
+                raise ValueError("Method help evidence changed: " + evidence["path"])
+            sources.insert(0, value)
+        description = supplement.get("description", parsed["description"])
+        summary = first_paragraph(description)
+        paragraphs = [p.strip() for p in description.split("\n\n") if p.strip()]
+        details = "\n\n".join(paragraphs[1:])
+        native_formals = binding.get("data", [])
+        arguments = []
+        for pos, parameter in enumerate(entry.get("parameters", [])):
+            formal = native_formals[pos] if pos < len(native_formals) else {}
+            c_name = parameter.get("name") or "arg" + str(pos)
+            arguments.append({"name": formal.get("name", c_name), "type": formal.get("type", ""),
+                              "c_name": c_name, "c_type": parameter.get("c_type") or parameter.get("declaration", ""),
+                              "description": supplement.get("parameters", {}).get(c_name, parsed["parameters"].get(c_name, ""))})
+        examples = list(supplement.get("examples", parsed["examples"]))
+        if self.usage.get((component, symbol)):
+            occurrence = min(self.usage[(component, symbol)], key=lambda x: len(x["rows"]))
+            start, stop = max(0, occurrence["line"] - 6), min(len(occurrence["rows"]), occurrence["line"] + 7)
+            evidence = self._source(occurrence["path"], occurrence["line"], component, "upstream_usage")
+            sources.append(evidence)
+            note = "Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: " + occurrence["license"] + ". Execution: NOT_RUN."
+            if occurrence["prerequisites"]:
+                note += " Source prerequisites: " + "; ".join(occurrence["prerequisites"])
+            examples.append({"kind": "upstream_excerpt", "language": "c",
+                             "code": textwrap.dedent("\n".join(occurrence["rows"][start:stop])), "note": note,
+                             "source": evidence, "start_line": start + 1, "end_line": stop})
+        path = binding.get("public_path") or binding.get("alias_path") or binding.get("body_path", "")
+        topic = self.topics.get(eid)
+        if topic and topic.get("direct_cases") and available:
+            case = topic["direct_cases"][0]
+            if len(case["args_lmx"]) == len(arguments):
+                examples.append({"kind": "written_lmx", "language": "lm2",
+                                 "code": path + "(" + "; ".join(case["args_lmx"]) + ")",
+                                 "note": "Source-grounded example from the component help. Expected result: " + case.get("expected_lmx", topic.get("expected_lmx", "see the component check")) + ". Execution: NOT_RUN."})
+        if available and path:
+            examples.append({"kind": "call_shape", "language": "lm2", "code": path + "(" + "; ".join(a["name"] + " := input_" + a["name"] for a in arguments) + ")",
+                             "note": "Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes." if arguments else "This operation takes no arguments. Its native build profile and documented prerequisites still apply."})
+        record = {"id": eid, "component": component, "symbol": symbol,
+                  "binding_path": path, "arguments": arguments,
+                  "return_type": binding.get("native_return_source") or entry.get("return_type") or "unknown", "lmx_return_type": binding.get("return") or ("void" if entry.get("return_type") == "void" else "unknown"),
+                  "argument_contract": "variadic" if "..." in entry.get("signature", "") else "unspecified" if re.search(r"\b" + re.escape(symbol) + r"\s*\(\s*\)", entry.get("signature", "")) else "fixed",
+                  "summary": summary, "details": details,
+                  "returns": supplement.get("returns", parsed["returns"]),
+                  "notes": supplement.get("notes", parsed["notes"]),
+                  "examples": examples, "sources": sources, "available": available,
+                  "signature": entry.get("signature", ""), "conditions": entry.get("conditions", []),
+                  "limitations": binding.get("requirements", binding.get("reasons", [])),
+                  "native_build_requirements": list(binding.get("native_build_requirements", [])),
+                  "native_implementation": supplied,
+                  "help_file": binding["help_file"], "help_anchor": binding["help_anchor"],
+                  "documentation": "reviewed_supplement" if supplement else "declaration_comment" if any((parsed["description"], parsed["parameters"], parsed["returns"], parsed["notes"])) else "declaration_only"}
+        self.records[eid] = record
+        return record
+
+    def comment_lines(self, entry, binding):
+        record = self.register(entry, binding)
+        lines = ["# Arguments:"]
+        for arg in record["arguments"]:
+            text = arg["name"] + " (" + arg["c_type"] + ")"
+            if arg["description"]:
+                text += ": " + re.sub(r"\s+", " ", arg["description"])
+            lines.extend("#   " + part for part in textwrap.wrap(text, 110))
+        if not record["arguments"]:
+            lines.append("#   Unspecified C prototype." if record["argument_contract"] == "unspecified" else "#   None.")
+        for requirement in record["native_build_requirements"]:
+            lines.extend("# " + part for part in textwrap.wrap("Native build: " + requirement, 112))
+        if record["summary"]:
+            summary = record["summary"]
+            if len(summary) > 340:
+                summary = summary[:337].rsplit(" ", 1)[0] + "..."
+            lines.extend("# " + part for part in textwrap.wrap(summary, 112))
+        if record["returns"]:
+            lines.extend("# " + part for part in textwrap.wrap("Result: " + re.sub(r"\s+", " ", record["returns"]), 112))
+        lines.append("# Usage and sources: help/" + ident(record["component"]) + ".md#" + record["help_anchor"])
+        return lines
+
+    def add_unavailable(self, entry, binding):
+        return self.register(entry, binding, available=False)
+
+    def output_files(self):
+        grouped = defaultdict(list)
+        counts = Counter()
+        for record in self.records.values():
+            grouped[record["component"]].append(record)
+            counts[record["documentation"]] += 1
+            counts["available" if record["available"] else "unavailable"] += 1
+            counts["arguments"] += len(record["arguments"])
+            counts["arguments_with_source_prose"] += sum(bool(a["description"]) for a in record["arguments"])
+            counts["upstream_examples"] += sum(x["kind"] == "upstream_documentation" for x in record["examples"])
+            counts["upstream_usage_excerpts"] += sum(x["kind"] == "upstream_excerpt" for x in record["examples"])
+            counts["written_examples"] += sum(x["kind"].startswith("written_") for x in record["examples"])
+        coverage = {"format": FORMAT, "methods": len(self.records), "components": len(grouped),
+                    "counts": dict(counts), "execution": "NOT_RUN",
+                    "source_revision": self.revision, "evidence_issues": self.evidence_issues,
+                    "definition": "Source prose coverage counts exact declaration comments or individually reviewed supplements, never a generated call shape.",
+                    "gaps": [eid for eid, row in sorted(self.records.items()) if row["documentation"] == "declaration_only"]}
+        outputs = {}
+        for component, rows in sorted(grouped.items()):
+            info = self.components.get(component, {})
+            lines = ["# " + component + " — method reference", "", "Pinned source version: `" + str(info.get("version") or "recorded snapshot") + "`. License: " + info.get("license", "see source notices") + ".", "", "Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.", ""]
+            for record in sorted(rows, key=lambda r: (r["symbol"], r["id"])):
+                lines += [render_markdown(record), ""]
+            outputs["bindings/help/" + ident(component) + ".md"] = "\n".join(lines).rstrip("\n") + "\n"
+        document = {"format": FORMAT, "entries": dict(sorted(self.records.items())), "coverage": coverage,
+                    "web_sources": self.web_sources}
+        outputs["bindings/help/index.json.gz"] = gzip.compress(json.dumps(document, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode(), mtime=0)
+        outputs["bindings/help/coverage.json"] = json.dumps(coverage, ensure_ascii=False, indent=2) + "\n"
+        return outputs

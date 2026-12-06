@@ -1,0 +1,90 @@
+C99Help_extras_cglm:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "extras:cglm"
+    []char: revision "2026-12-06"
+    []char: adapterFile "math.lm2"
+    []char: nativeFile "native/extras_cglm.lmx"
+    []char: methodGuide "help/extras_cglm.md#method-capi_849d06d403a165fa"
+    Brief:
+        []char: title "Quadratic easing"
+        []char: summary "cglm provides C vector, matrix, quaternion and interpolation routines; this sample uses a pure scalar easing entry."
+        []char: operation "Evaluate quadratic ease-in at 0, 0.5 and 1."
+        []char: nativeSymbol "glmc_ease_quad_in"
+        []char: cDeclaration "CGLM_EXPORT float glmc_ease_quad_in ( float t )"
+        []char: nativeResult "float"
+        []char: resultModel "float"
+        []char: adapterResult "float"
+        []char: version "v0.9.7"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Квадратичное сглаживание"
+            []char: summary "cglm содержит C-операции векторов, матриц, кватернионов и интерполяции. В примере используется чистая скалярная функция сглаживания."
+            []char: operation "Вычисление квадратичной функции ease-in в точках 0, 0.5 и 1."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        []char: entry "capi_849d06d403a165fa"
+        []char: adapter "math\\linear\\glmc_ease_quad_in"
+        []char: call "math\\linear\\glmc_ease_quad_in"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "t"
+            []char: meaning "Interpolation input."
+            []char: valueNotation "0.5"
+    ---
+    Examples:
+        usage:
+            float: t 0.5
+            return: float
+            run:
+                return: math\linear\glmc_ease_quad_in(t := t)
+    ---
+    Tests:
+        []char: file "extras_cglm.help.lm2"
+        []char: entry "C99Help_extras_cglm\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_extras_cglm\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Evaluate quadratic ease-in at 0, 0.5 and 1."
+        behavior:
+            return: int
+            check:
+                float: input00_00 0.0
+                float: actual00 C99Help_extras_cglm\Examples\usage\run(t := input00_00)
+                if: actual00 != (0.0)
+                    return: 0
+                float: input01_00 0.5
+                float: actual01 C99Help_extras_cglm\Examples\usage\run(t := input01_00)
+                if: actual01 != (0.25)
+                    return: 0
+                float: input02_00 1.0
+                float: actual02 C99Help_extras_cglm\Examples\usage\run(t := input02_00)
+                if: actual02 != (1.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cglm/src/ease.c"
+            int: line 37
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The exported glmc wrapper calls glm_ease_quad_in."
+            []char: sha256 "3c90f54a5043b2b84c816aa8583bdad46e9cd34e27458a5d6dedc149641da948"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cglm/include/cglm/ease.h"
+            int: line 40
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The quadratic easing body returns t*t."
+            []char: sha256 "b9c510cd26d068b5ae7cf78665fbe359a6f7cfff36893360ba84c7662668bc55"
+        upstream000:
+            []char: url "https://codeload.github.com/recp/cglm/tar.gz/888aca08d5bdf38e873ec23d6cac42d7f23a669c"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/recp/cglm"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

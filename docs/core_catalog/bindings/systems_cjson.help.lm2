@@ -1,0 +1,101 @@
+C99Help_systems_cjson:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "systems:cjson"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/systems_cjson.lmx"
+    []char: methodGuide "help/systems_cjson.md#method-capi_7996a557560719f4"
+    Brief:
+        []char: title "cJSON: parsed array length"
+        []char: summary "JSON parsing and construction use an owned tree of cJSON nodes."
+        []char: operation "Parse [1,2,3] and count the three child items."
+        []char: nativeSymbol "cJSON_GetArraySize"
+        []char: cDeclaration "CJSON_PUBLIC ( int ) cJSON_GetArraySize ( const cJSON * array )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "v1.7.19"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char: upstreamNote00 "Adding an item to an object or array transfers ownership; releasing that container releases its owned children."
+        []char: upstreamNote01 "Use a borrowed lookup result only while its owning tree remains alive."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "cJSON — длина разобранного массива"
+            []char: summary "Разбор и построение JSON через дерево узлов cJSON с явным владением."
+            []char: operation "Разбор [1,2,3] и подсчёт трёх дочерних элементов."
+            []char: upstreamNote00 "Добавление элемента в объект или массив передаёт владение контейнеру. Освобождение контейнера освобождает и принадлежащие ему дочерние элементы."
+            []char: upstreamNote01 "Заимствованным результатом поиска можно пользоваться, только пока существует владеющее им дерево."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "The fixture checks parsing and the array kind before calling the accessor."
+        []char: condition01 "The root owns its array children. Delete the root once with cJSON_Delete after the accessor returns; do not independently delete owned children."
+    ---
+    Fixture:
+        []char: entry "capi_7996a557560719f4"
+        []char: adapter "document\\json\\GetArraySize"
+        []char: call "document\\json\\GetArraySize"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "array"
+            []char: meaning "A nonnull cJSON array returned by a successful parse of the complete JSON text [1,2,3]."
+    ---
+    Examples:
+        usage:
+            c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d: array
+            return: int
+            run:
+                return: document\json\GetArraySize(array := array)
+    ---
+    Tests:
+        []char: file "systems_cjson.help.lm2"
+        []char: entry "C99Help_systems_cjson\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_systems_cjson\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Parse [1,2,3] and count the three child items."
+        behavior:
+            c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d: array
+            return: int
+            check:
+                c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d: input00_00 array
+                int: actual00 C99Help_systems_cjson\Examples\usage\run(array := input00_00)
+                if: actual00 != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cjson/cJSON.h"
+            int: line 174
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for cJSON_GetArraySize."
+            []char: sha256 "25b0145150d500498e4d209cec69c18c42cf818bffcc54690be3b895a2a16dee"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cjson/cJSON.c"
+            int: line 1884
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Walks the child sibling list and returns its item count."
+            []char: sha256 "298581a04a36c0165da4b0aade235c23088cb2faa58651d720ea2f3706ed0b0d"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/examples/upstream/cjson/test.c"
+            int: line 1
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            []char: sha256 "9073e70d626d83f202768c3a486aa5496ac33277b7f265fdba200888fc93941e"
+        local003:
+            []char: file "../../../third_party/lmx_c99_compact/examples/checks/network/systems_json.c"
+            int: line 1
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            []char: sha256 "a2bbd713d2aaad7552f2f1745f0d33e306ac4117e0150461679fdc453baa304f"
+        upstream000:
+            []char: url "https://github.com/DaveGamble/cJSON"
+            []char: review "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream001:
+            []char: url "https://codeload.github.com/DaveGamble/cJSON/tar.gz/v1.7.19"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

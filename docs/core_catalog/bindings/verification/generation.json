@@ -1,0 +1,34 @@
+{
+  "format": "lmx.native-bindings.v2",
+  "status": "NATIVE_SOURCES_GENERATED",
+  "mode": "bindings-only",
+  "components": 181,
+  "counts": {
+    "entries": 54970,
+    "callable": 33256,
+    "parameters": 141770,
+    "typed_facades": 32155,
+    "direct_scalar": 1101
+  },
+  "grouping": {
+    "entries": 32707,
+    "unavailable": 549,
+    "source_candidates": 33256,
+    "data_groups": 22257,
+    "package_files": 26,
+    "default_choices": 84
+  },
+  "source_header_scan": "NOT_RUN",
+  "typed_plans": "GENERATION_PROVENANCE_ONLY_UNCHANGED",
+  "runtime": "NOT_RUN",
+  "native_abi_coverage": "NOT_PROVED_BY_METADATA",
+  "generator_inputs": {
+    "tools/build_adapter_drafts.py": "ff087dcdb7c0e6e8b5738c2387a020798e419d9ca86794c22c7782d4ad326382",
+    "tools/build_c_catalog.py": "b1c5fdf217705d9bcec1f92c8107c972758b97e595ff5e7b35e2e1487d81fa80",
+    "tools/extract_inventory.py": "0f25a175069f77e4d4950d4477a999bc983645dcec327bf83eba3ca889cdbb69",
+    "types/c_abi_types.py": "39324988adad51d959a0e35b656bd2976c0c50ea0b6afa2797f5fa63076292dd",
+    "tools/signature_callbacks.py": "8e1532540ecc20dfad1df5d5fd530ffb3738652d2491f64f0d7a99eb3cf54297",
+    "tools/native_bindings.py": "df00f25fa0d715f369532c96c21ef2e046ffa885707cb2bbe71288ad4b002f28",
+    "tools/method_help.py": "f1e14d8e38dcf09457f360286445daa0f4a34b8f048fb3c28df5d38c6218e3cd"
+  }
+}

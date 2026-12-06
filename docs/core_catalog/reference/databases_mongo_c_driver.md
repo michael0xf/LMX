@@ -1,8 +1,8 @@
 # databases:mongo_c_driver
 
-[Первичный LMX-каталог](../catalog/databases_mongo_c_driver.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Исходные декларации](../bindings/source/catalog/databases_mongo_c_driver.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [db\document](../bindings/db.lm2#L915) · [document\bson](../bindings/document.lm2#L21289).
+Адаптеры: [db\document](../bindings/db.lm2#L769) · [document\bson](../bindings/document.lm2#L16721).
 
 Версия: `2.5.9`.
 Записей: **2466**; кандидатов вызова: **1258**; scalar prototypes: **2**.
@@ -19,9 +19,8 @@ CMake: `LMX::bson`, `LMX::mongoc`.
 | static_inline | 123 |
 | template | 10 |
 
-Имена легко искать в секции `Entries`; первый элемент вложенного `spec` даёт индекс полной C-сигнатуры в `Signatures` (таблицы сгруппированы по 32 записи; формула поиска описана в формате). Все исходные позиции и варианты сохранены. Компонентные таблицы являются DATA, а не аргументами callable. Статус LMX runtime: `NOT_RUN`.
+[Справка по методам](../bindings/help/databases_mongo_c_driver.md) содержит аргументы, описание, форму вызова и источники. Методы используют точные нативные типы и непосредственно вызывают `c.*`; исходная опись служит генерации и проверке происхождения. Доступность выбранного C-заголовка, профиля и реализации проверяется при сборке потребителя. Статус полного исполнения LMX: `NOT_RUN`.
 
-Для одной функции: `python3 tools/build_c_catalog.py --catalog-root . --emit-shim <capi_id> --shim-output /tmp/lmx_one.c` (из `docs/core_catalog`).
 
 ## Типизированные черновики 2026-11-29
 

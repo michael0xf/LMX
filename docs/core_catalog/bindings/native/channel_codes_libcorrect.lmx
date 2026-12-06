@@ -1,0 +1,692 @@
+C99Native_channel_codes_libcorrect:
+    []char: component "channel_codes:libcorrect"
+    Types:
+        lmx_channel_codes_libcorrect_readonly_correct_convolutional_polynomial_t_abd0186d0f:
+            []char: source "const correct_convolutional_polynomial_t *"
+            []char: role "parameter"
+        lmx_channel_codes_libcorrect_readonly_correct_convolutional_soft_t_d05e451b20:
+            []char: source "const correct_convolutional_soft_t *"
+            []char: role "parameter"
+        lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7:
+            []char: source "const uint8_t *"
+            []char: role "parameter"
+        lmx_channel_codes_libcorrect_readonly_unsigned_char_d07518cf1a:
+            []char: source "const unsigned char *"
+            []char: role "parameter"
+        lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5:
+            []char: source "unsigned char *"
+            []char: role "parameter"
+    Entries:
+        capi_9c69bf27d8d6e854:
+            []char: symbol "chainback_viterbi27"
+            []char: header "fec_shim.h"
+            []char: signature "int chainback_viterbi27 ( void * vit , unsigned char * decoded , unsigned int n_decoded_bits , unsigned int _mystery )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 43
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5"
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_56e18e9879de279c:
+            []char: symbol "chainback_viterbi29"
+            []char: header "fec_shim.h"
+            []char: signature "int chainback_viterbi29 ( void * vit , unsigned char * decoded , unsigned int n_decoded_bits , unsigned int _mystery )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 49
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5"
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_973feced513ef94f:
+            []char: symbol "chainback_viterbi39"
+            []char: header "fec_shim.h"
+            []char: signature "int chainback_viterbi39 ( void * vit , unsigned char * decoded , unsigned int n_decoded_bits , unsigned int _mystery )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 55
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5"
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_33f36c148b5822b4:
+            []char: symbol "chainback_viterbi615"
+            []char: header "fec_shim.h"
+            []char: signature "int chainback_viterbi615 ( void * vit , unsigned char * decoded , unsigned int n_decoded_bits , unsigned int _mystery )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 61
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5"
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_474805c5f9d651f6:
+            []char: symbol "correct_convolutional_create"
+            []char: header "correct.h"
+            []char: signature "correct_convolutional * correct_convolutional_create ( size_t inv_rate , size_t order , const correct_convolutional_polynomial_t * poly )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "correct_convolutional *"
+            size_t: line 44
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_readonly_correct_convolutional_polynomial_t_abd0186d0f"
+            Conditions:
+                []char: item0 "ifndef CORRECT_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_993620d9b9309b06:
+            []char: symbol "correct_convolutional_decode"
+            []char: header "correct.h"
+            []char: signature "ssize_t correct_convolutional_decode ( correct_convolutional * conv , const uint8_t * encoded , size_t num_encoded_bits , uint8_t * msg )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ssize_t"
+            size_t: line 99
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7"
+            Conditions:
+                []char: item0 "ifndef CORRECT_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_0798ab870cb95668:
+            []char: symbol "correct_convolutional_decode_soft"
+            []char: header "correct.h"
+            []char: signature "ssize_t correct_convolutional_decode_soft ( correct_convolutional * conv , const correct_convolutional_soft_t * encoded , size_t num_encoded_bits , uint8_t * msg )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ssize_t"
+            size_t: line 123
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_readonly_correct_convolutional_soft_t_d05e451b20"
+            Conditions:
+                []char: item0 "ifndef CORRECT_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_b1249244e2976ccc:
+            []char: symbol "correct_convolutional_destroy"
+            []char: header "correct.h"
+            []char: signature "void correct_convolutional_destroy ( correct_convolutional * conv )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 51
+            Conditions:
+                []char: item0 "ifndef CORRECT_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_128e6e0a854da17b:
+            []char: symbol "correct_convolutional_encode"
+            []char: header "correct.h"
+            []char: signature "size_t correct_convolutional_encode ( correct_convolutional * conv , const uint8_t * msg , size_t msg_len , uint8_t * encoded )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 73
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7"
+            Conditions:
+                []char: item0 "ifndef CORRECT_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_7417b0b7eb49a01f:
+            []char: symbol "correct_convolutional_encode_len"
+            []char: header "correct.h"
+            []char: signature "size_t correct_convolutional_encode_len ( correct_convolutional * conv , size_t msg_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 60
+            Conditions:
+                []char: item0 "ifndef CORRECT_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_3679d2f31b1c9741:
+            []char: symbol "correct_convolutional_sse_create"
+            []char: header "correct-sse.h"
+            []char: signature "correct_convolutional_sse * correct_convolutional_sse_create ( size_t rate , size_t order , const correct_convolutional_polynomial_t * poly )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct-sse.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "correct_convolutional_sse *"
+            size_t: line 13
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_readonly_correct_convolutional_polynomial_t_abd0186d0f"
+            Conditions:
+                []char: item0 "ifndef CORRECT_SSE_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_62ba1c366a2693ac:
+            []char: symbol "correct_convolutional_sse_decode"
+            []char: header "correct-sse.h"
+            []char: signature "ssize_t correct_convolutional_sse_decode ( correct_convolutional_sse * conv , const uint8_t * encoded , size_t num_encoded_bits , uint8_t * msg )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct-sse.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ssize_t"
+            size_t: line 23
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7"
+            Conditions:
+                []char: item0 "ifndef CORRECT_SSE_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_6c101c1e93ca8fc8:
+            []char: symbol "correct_convolutional_sse_decode_soft"
+            []char: header "correct-sse.h"
+            []char: signature "ssize_t correct_convolutional_sse_decode_soft ( correct_convolutional_sse * conv , const correct_convolutional_soft_t * encoded , size_t num_encoded_bits , uint8_t * msg )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct-sse.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ssize_t"
+            size_t: line 26
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_readonly_correct_convolutional_soft_t_d05e451b20"
+            Conditions:
+                []char: item0 "ifndef CORRECT_SSE_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_055b0252dade3088:
+            []char: symbol "correct_convolutional_sse_destroy"
+            []char: header "correct-sse.h"
+            []char: signature "void correct_convolutional_sse_destroy ( correct_convolutional_sse * conv )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct-sse.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 16
+            Conditions:
+                []char: item0 "ifndef CORRECT_SSE_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_dac08bc78825b8dd:
+            []char: symbol "correct_convolutional_sse_encode"
+            []char: header "correct-sse.h"
+            []char: signature "size_t correct_convolutional_sse_encode ( correct_convolutional_sse * conv , const uint8_t * msg , size_t msg_len , uint8_t * encoded )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct-sse.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 20
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7"
+            Conditions:
+                []char: item0 "ifndef CORRECT_SSE_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_35a518dcb32ca340:
+            []char: symbol "correct_convolutional_sse_encode_len"
+            []char: header "correct-sse.h"
+            []char: signature "size_t correct_convolutional_sse_encode_len ( correct_convolutional_sse * conv , size_t msg_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct-sse.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 18
+            Conditions:
+                []char: item0 "ifndef CORRECT_SSE_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_97379cf98839f8c8:
+            []char: symbol "correct_reed_solomon_create"
+            []char: header "correct.h"
+            []char: signature "correct_reed_solomon * correct_reed_solomon_create ( uint16_t primitive_polynomial , uint8_t first_consecutive_root , uint8_t generator_root_gap , size_t num_roots )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "correct_reed_solomon *"
+            size_t: line 198
+            Conditions:
+                []char: item0 "ifndef CORRECT_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_bb61b7190aef74af:
+            []char: symbol "correct_reed_solomon_decode"
+            []char: header "correct.h"
+            []char: signature "ssize_t correct_reed_solomon_decode ( correct_reed_solomon * rs , const uint8_t * encoded , size_t encoded_length , uint8_t * msg )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ssize_t"
+            size_t: line 235
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7"
+            Conditions:
+                []char: item0 "ifndef CORRECT_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_4e1e5b57421ba93e:
+            []char: symbol "correct_reed_solomon_decode_with_erasures"
+            []char: header "correct.h"
+            []char: signature "ssize_t correct_reed_solomon_decode_with_erasures ( correct_reed_solomon * rs , const uint8_t * encoded , size_t encoded_length , const uint8_t * erasure_locations , size_t erasure_length , uint8_t * msg )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ssize_t"
+            size_t: line 265
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7"
+            Conditions:
+                []char: item0 "ifndef CORRECT_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_b72530ca8e8be5f3:
+            []char: symbol "correct_reed_solomon_destroy"
+            []char: header "correct.h"
+            []char: signature "void correct_reed_solomon_destroy ( correct_reed_solomon * rs )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 274
+            Conditions:
+                []char: item0 "ifndef CORRECT_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_320400d09ffa620f:
+            []char: symbol "correct_reed_solomon_encode"
+            []char: header "correct.h"
+            []char: signature "ssize_t correct_reed_solomon_encode ( correct_reed_solomon * rs , const uint8_t * msg , size_t msg_length , uint8_t * encoded )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ssize_t"
+            size_t: line 217
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7"
+            Conditions:
+                []char: item0 "ifndef CORRECT_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_054767d4a3f7c150:
+            []char: symbol "create_viterbi27"
+            []char: header "fec_shim.h"
+            []char: signature "void * create_viterbi27 ( int num_decoded_bits )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 40
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_5c6d0b1cc6364c3d:
+            []char: symbol "create_viterbi29"
+            []char: header "fec_shim.h"
+            []char: signature "void * create_viterbi29 ( int num_decoded_bits )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 46
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_90329349fc535a03:
+            []char: symbol "create_viterbi39"
+            []char: header "fec_shim.h"
+            []char: signature "void * create_viterbi39 ( int num_decoded_bits )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 52
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_5919f728de22d7df:
+            []char: symbol "create_viterbi615"
+            []char: header "fec_shim.h"
+            []char: signature "void * create_viterbi615 ( int num_decoded_bits )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 58
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_5ca74bd1b5fba838:
+            []char: symbol "decode_rs_char"
+            []char: header "fec_shim.h"
+            []char: signature "void decode_rs_char ( void * rs , unsigned char * block , int * erasure_locations , int num_erasures )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 13
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5"
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_6f40a0da46ff3025:
+            []char: symbol "delete_viterbi27"
+            []char: header "fec_shim.h"
+            []char: signature "void delete_viterbi27 ( void * vit )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 44
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_f0bd3dfb5c9cf168:
+            []char: symbol "delete_viterbi29"
+            []char: header "fec_shim.h"
+            []char: signature "void delete_viterbi29 ( void * vit )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 50
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_ed6311cb1c6231d6:
+            []char: symbol "delete_viterbi39"
+            []char: header "fec_shim.h"
+            []char: signature "void delete_viterbi39 ( void * vit )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 56
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_825b0d1b5f0746b8:
+            []char: symbol "delete_viterbi615"
+            []char: header "fec_shim.h"
+            []char: signature "void delete_viterbi615 ( void * vit )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 62
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_8dc624226f7b146c:
+            []char: symbol "encode_rs_char"
+            []char: header "fec_shim.h"
+            []char: signature "void encode_rs_char ( void * rs , const unsigned char * msg , unsigned char * parity )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 12
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_readonly_unsigned_char_d07518cf1a"
+                []char: item1 "lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5"
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_79473fa948ada8b0:
+            []char: symbol "free_rs_char"
+            []char: header "fec_shim.h"
+            []char: signature "void free_rs_char ( void * rs )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 11
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_2368c531b6f44f28:
+            []char: symbol "init_rs_char"
+            []char: header "fec_shim.h"
+            []char: signature "void * init_rs_char ( int symbol_size , int primitive_polynomial , int first_consecutive_root , int root_gap , int number_roots , unsigned int pad )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 9
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_e62b8c064b548fa2:
+            []char: symbol "init_viterbi27"
+            []char: header "fec_shim.h"
+            []char: signature "int init_viterbi27 ( void * vit , int _mystery )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 41
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_0923d6291774812a:
+            []char: symbol "init_viterbi29"
+            []char: header "fec_shim.h"
+            []char: signature "int init_viterbi29 ( void * vit , int _mystery )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 47
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_8b8212a2a0056eef:
+            []char: symbol "init_viterbi39"
+            []char: header "fec_shim.h"
+            []char: signature "int init_viterbi39 ( void * vit , int _mystery )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 53
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_2ea9799492b5ed67:
+            []char: symbol "init_viterbi615"
+            []char: header "fec_shim.h"
+            []char: signature "int init_viterbi615 ( void * vit , int _mystery )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 59
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_3a3fdd65c233230c:
+            []char: symbol "parity"
+            []char: header "fec_shim.h"
+            []char: signature "static inline int parity ( unsigned int x )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 65
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_06465746ed8393b4:
+            []char: symbol "update_viterbi27_blk"
+            []char: header "fec_shim.h"
+            []char: signature "int update_viterbi27_blk ( void * vit , unsigned char * encoded_soft , int n_encoded_groups )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 42
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5"
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_08298eab287c426a:
+            []char: symbol "update_viterbi29_blk"
+            []char: header "fec_shim.h"
+            []char: signature "int update_viterbi29_blk ( void * vit , unsigned char * encoded_soft , int n_encoded_groups )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 48
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5"
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_bfc2c1072983a795:
+            []char: symbol "update_viterbi39_blk"
+            []char: header "fec_shim.h"
+            []char: signature "int update_viterbi39_blk ( void * vit , unsigned char * encoded_soft , int n_encoded_groups )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 54
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5"
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"
+        capi_6fa3f67d6947da85:
+            []char: symbol "update_viterbi615_blk"
+            []char: header "fec_shim.h"
+            []char: signature "int update_viterbi615_blk ( void * vit , unsigned char * encoded_soft , int n_encoded_groups )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 60
+            Aliases:
+                []char: item0 "lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5"
+            Conditions:
+                []char: item0 "ifndef CORRECT_FEC_H"
+            Targets:
+                []char: item0 "LMX::correct"
+                []char: item1 "LMX::correct_fec"

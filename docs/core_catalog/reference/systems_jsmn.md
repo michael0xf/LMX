@@ -1,8 +1,8 @@
 # systems:jsmn
 
-[Первичный LMX-каталог](../catalog/systems_jsmn.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Исходные декларации](../bindings/source/catalog/systems_jsmn.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\json](../bindings/document.lm2#L71190).
+Адаптеры: [document\json](../bindings/document.lm2#L60131).
 
 Версия: `v1.1.0`.
 Записей: **6**; кандидатов вызова: **2**; scalar prototypes: **0**.
@@ -15,9 +15,8 @@ CMake: `LMX::jsmn`.
 | function | 2 |
 | static_header_function | 4 |
 
-Имена легко искать в секции `Entries`; первый элемент вложенного `spec` даёт индекс полной C-сигнатуры в `Signatures` (таблицы сгруппированы по 32 записи; формула поиска описана в формате). Все исходные позиции и варианты сохранены. Компонентные таблицы являются DATA, а не аргументами callable. Статус LMX runtime: `NOT_RUN`.
+[Справка по методам](../bindings/help/systems_jsmn.md) содержит аргументы, описание, форму вызова и источники. Методы используют точные нативные типы и непосредственно вызывают `c.*`; исходная опись служит генерации и проверке происхождения. Доступность выбранного C-заголовка, профиля и реализации проверяется при сборке потребителя. Статус полного исполнения LMX: `NOT_RUN`.
 
-Для одной функции: `python3 tools/build_c_catalog.py --catalog-root . --emit-shim <capi_id> --shim-output /tmp/lmx_one.c` (из `docs/core_catalog`).
 
 ## Типизированные черновики 2026-11-29
 

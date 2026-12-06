@@ -74,7 +74,7 @@ def run(project):
 
     sources = [Path(callbacks.__file__).resolve(), Path(catalog.__file__).resolve(),
                Path(callbacks.adapters.__file__).resolve(), Path(callbacks.census.__file__).resolve(),
-               root / "types/c_abi_types.py", root / "catalog/acoustic_jansson.lmx", Path(__file__).resolve()]
+               root / "types/c_abi_types.py", root / "bindings/source/catalog/acoustic_jansson.lmx", Path(__file__).resolve()]
     inputs = {path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest() for path in sources}
     return {"format": "lmx.signature-callback-boundaries.v1",
             "status": "PASS" if all(check["status"] == "PASS" for check in checks) else "FAIL",

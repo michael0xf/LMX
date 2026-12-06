@@ -10,12 +10,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L83596) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2430) | Работа с PNG и распаковка DEFLATE. |
-| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L78414) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
-| NanoJPEG | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L79912) | Декодирование baseline JPEG в буферы библиотеки. |
-| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L80035) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L81482) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L67935) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L1977) | Работа с PNG и распаковка DEFLATE. |
+| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L63513) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
+| NanoJPEG | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L64743) | Декодирование baseline JPEG в буферы библиотеки. |
+| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L64831) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L66063) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Связанные группы
 
@@ -74,10 +74,78 @@ Pixels:
 | `format` | Представление пикселя: состав и порядок каналов, тип компонента и разрядность. Выбирайте его для фактически передаваемых данных. |
 | `pixels` | Память пикселей для создания поверхности поверх существующего буфера; сохраняйте её до конца использования поверхности. |
 
-- [`image\CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L81501) — Создать поверхность с указанным форматом пикселей.
-- [`image\CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L81575) — Создать поверхность с указанным форматом пикселей на основе существующих данных.
-- [`image\DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L82285)
-- [`image\DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L82290) — Создать копию поверхности.
+- [`image\CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L66527)
+
+  Allocate a new surface with a specific pixel format.
+
+  **Результат:** the new SDL_Surface structure that is created or NULL on failure;
+  call SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\CreateSurface(width := input_width; height := input_height; format := input_format)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L192) · [SDL_surface.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b834c71246af6d5).
+
+- [`image\CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L66637)
+
+  Allocate a new surface with a specific pixel format and existing pixel data.
+
+  **Результат:** the new SDL_Surface structure that is created or NULL on failure;
+  call SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\CreateSurfaceFrom(width := input_width; height := input_height; format := input_format; pixels := input_pixels; pitch := input_pitch)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.c:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L249) · [SDL_surface.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L175)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00e5e79faeab20dc).
+
+- [`image\DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L67494)
+
+  Free a surface.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\DestroySurface(surface := input_surface)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.c:3066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L3066) · [SDL_surface.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L205)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e7e433af554a6353).
+
+- [`image\DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L67399)
+
+  Creates a new surface identical to the existing surface.
+
+  **Результат:** a copy of the surface or NULL on failure; call SDL_GetError() for
+  more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\DuplicateSurface(surface := input_surface)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:1050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1050) · [SDL_surface.h:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1069)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e071683c79ced76).
 
 <a id="family-surfaces-copy"></a>
 ### Копирование и заполнение пикселей
@@ -93,18 +161,224 @@ Pixels:
 | `angle`, `flip`, `scale`, `scaleMode` | Поворот, отражение, масштаб и способ фильтрации при изменении размера. |
 | `top_height`, `bottom_height`, `left_width`, `right_width` | Размеры краёв для девятичастного масштабирования; центральная область масштабируется отдельно. |
 
-- [`image\BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L82260) — Быстро скопировать исходную поверхность в целевую с отсечением.
-- [`image\BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L81997) — Скопировать поверхность с масштабированием по сетке 3×3; формат назначения может отличаться.
-- [`image\BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L82265) — Скопировать поверхность с повторением плиткой; формат назначения может отличаться.
-- [`image\BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L82270)
-- [`image\ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L81722) — Очистить поверхность указанным цветом с компонентами с плавающей точкой.
-- [`image\FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L81856) — Отразить поверхность по вертикали или горизонтали.
-- [`image\RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L81707)
-- [`image\cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2555)
-- [`image\lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L78895)
-- [`image\lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L78900)
-- [`image\olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L80333)
-- [`image\olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L80221)
+- [`image\BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L66987)
+
+  Performs a fast blit from the source surface to the destination surface with clipping.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\BlitSurface(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:1331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1331) · [SDL_surface.h:1402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1402)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8b7fa07421a45bb6).
+
+- [`image\BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L66966)
+
+  Perform a scaled blit using the 9-grid algorithm to a destination surface, which may be of a different format.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\BlitSurface9Grid(src := input_src; srcrect := input_srcrect; left_width := input_left_width; right_width := input_right_width; top_height := input_top_height; bottom_height := input_bottom_height; scale := input_scale; scaleMode := input_scaleMode; dst := input_dst; dstrect := input_dstrect)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:1554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1554) · [SDL_surface.h:1588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1588)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ba0da467e7d1e5b0).
+
+- [`image\BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L66999)
+
+  Perform a tiled blit to a destination surface, which may be of a different format.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\BlitSurfaceTiled(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:1500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1500) · [SDL_surface.h:1523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1523)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6945a99db09cc76b).
+
+- [`image\BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L67010)
+
+  Perform low-level surface blitting only.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\BlitSurfaceUnchecked(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.c:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L1005) · [SDL_surface.h:1404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1404)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_de48f9552a146265).
+
+- [`image\ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L67131)
+
+  Clear a surface with a specific color, with floating point precision.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\ClearSurface(surface := input_surface; r := input_r; g := input_g; b := input_b; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:1252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1252) · [SDL_surface.h:1273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1273)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_85c9bef8f650e14b).
+
+- [`image\FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L66727)
+
+  Flip a surface vertically or horizontally.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\FlipSurface(surface := input_surface; flip := input_flip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:1006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1006) · [SDL_surface.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1019)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bbdb65bfaabc7fe9).
+
+- [`image\RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L67111)
+
+  Return a copy of a surface rotated clockwise a number of degrees.
+
+  **Результат:** a rotated copy of the surface or NULL on failure; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\RotateSurface(surface := input_surface; angle := input_angle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1021) · [SDL_surface.h:1048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1048)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff34f7f20e896699).
+
+- [`image\cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2143)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\cute_png\cp_flip_image_horizontal(img := input_img)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cute_png.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L173)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_87b5c4379f0af786).
+
+- [`image\lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L64210)
+
+  return value is error code (0 means no error)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\lodepng\lodepng_info_copy(dest := input_dest; source := input_source)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lodepng.h:776](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L776) · [lodepng.h:777](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L777)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_bac932605d2c4710).
+
+- [`image\lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L64289)
+
+  return value is error code (0 means no error)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\lodepng\lodepng_state_copy(dest := input_dest; source := input_source)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lodepng.h:975](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L975) · [lodepng.h:976](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L976)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_75c730d77e3b3d6b).
+
+- [`image\olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L64861)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  {
+      angle += 0.25*PI*dt;
+
+      Olivec_Canvas oc = olivec_canvas(pixels, WIDTH, HEIGHT, WIDTH);
+
+      olivec_fill(oc, BACKGROUND_COLOR);
+      for (int ix = 0; ix < GRID_COUNT; ++ix) {
+          for (int iy = 0; iy < GRID_COUNT; ++iy) {
+              for (int iz = 0; iz < GRID_COUNT; ++iz) {
+                  float x = ix*GRID_PAD - GRID_SIZE/2;
+                  float y = iy*GRID_PAD - GRID_SIZE/2;
+                  float z = Z_START + iz*GRID_PAD;
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
+
+  Источник: [olive.c:419](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L419) · [dots3d.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L29)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_df883c9ef71b0a37).
+
+- [`image\olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L64958)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\olive\olivec_sprite_copy(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; sprite := input_sprite)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [olive.c:435](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L435)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_1a8016188a31f69b).
 
 <a id="family-surfaces-access"></a>
 ### Доступ к памяти поверхности
@@ -115,8 +389,40 @@ Pixels:
 | --- | --- |
 | `surface` | Поверхность, память которой блокируется для прямого доступа к пикселям. После работы с пикселями передайте ту же поверхность в UnlockSurface. |
 
-- [`image\LockSurface`](../../docs/core_catalog/bindings/image.lm2#L82310) — Подготовить поверхность к прямому доступу к пикселям.
-- [`image\UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L82335) — Освободить поверхность после прямого доступа к пикселям.
+- [`image\LockSurface`](../../docs/core_catalog/bindings/image.lm2#L67445)
+
+  Set up a surface for directly accessing the pixels.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\LockSurface(surface := input_surface)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.c:1726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L1726) · [SDL_surface.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L469)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e1c11198c5ed9fb).
+
+- [`image\UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L67506)
+
+  Release a surface after directly accessing the pixels.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\UnlockSurface(surface := input_surface)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.c:1753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L1753) · [SDL_surface.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L497)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1c13ec13e3c50459).
 
 <a id="family-surfaces-settings"></a>
 ### Параметры поверхности
@@ -129,16 +435,188 @@ Pixels:
 | `blendMode`, `enabled` | Режим смешивания и включение выбранного свойства поверхности. |
 | `count` | Место для количества возвращённых альтернативных изображений. |
 
-- [`image\AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L82395) — Добавить альтернативную версию поверхности.
-- [`image\GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L82357) — Получить режим смешивания при переносе пикселей.
-- [`image\GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L82368) — Получить массив всех версий поверхности.
-- [`image\GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L82305) — Получить свойства поверхности.
-- [`image\RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L82315) — Удалить все альтернативные версии поверхности.
-- [`image\SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L81834) — Задать режим смешивания при копировании поверхностей.
-- [`image\SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L81671) — Задать использование ускорения RLE для поверхности.
-- [`image\SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L82320)
-- [`image\SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L82330)
-- [`image\njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L79944)
+- [`image\AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L67412)
+
+  Add an alternate version of a surface.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\AddSurfaceAlternateImage(surface := input_surface; image := input_image)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L378) · [SDL_surface.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L404)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da59074a3c2d01ca).
+
+- [`image\GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L67263)
+
+  Get the blend mode used for blit operations.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\GetSurfaceBlendMode(surface := input_surface; blendMode := input_blendMode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L944) · [SDL_surface.h:958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L958)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6fe5c0bdc520fbe2).
+
+- [`image\GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L67377)
+
+  Get an array including all versions of a surface.
+
+  **Результат:** a NULL terminated array of SDL_Surface pointers or NULL on
+  failure; call SDL_GetError() for more information. This should be
+  freed with SDL_free() when it is no longer needed.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\GetSurfaceImages(surface := input_surface; count := input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L422) · [SDL_surface.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L448)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aeba1cf708f9c7a9).
+
+- [`image\GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L67434)
+
+  Get the properties associated with a surface.
+
+  **Результат:** a valid property ID on success or 0 on failure; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\GetSurfaceProperties(surface := input_surface)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L221) · [SDL_surface.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L259)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3ff48f2a9938158).
+
+- [`image\RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L67500)
+
+  Remove all alternate versions of a surface.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\RemoveSurfaceAlternateImages(surface := input_surface)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L450) · [SDL_surface.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L467)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_65f2c0a89ffc67df).
+
+- [`image\SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L66699)
+
+  Set the blend mode used for blit operations.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\SetSurfaceBlendMode(surface := input_surface; blendMode := input_blendMode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L923) · [SDL_surface.h:942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L942)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_adca27232af044f3).
+
+- [`image\SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L66846)
+
+  Set the RLE acceleration hint for a surface.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\SetSurfaceRLE(surface := input_surface; enabled := input_enabled)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L732) · [SDL_surface.h:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L752)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0c766df9738e9d84).
+
+- [`image\SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L67452)
+
+  Return whether a surface has alternate versions available.
+
+  **Результат:** true if alternate versions are available or false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\SurfaceHasAlternateImages(surface := input_surface)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L406) · [SDL_surface.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L420)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9aba7463a927f3be).
+
+- [`image\SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L67466)
+
+  Returns whether the surface is RLE enabled.
+
+  **Результат:** true if the surface is RLE enabled, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\SurfaceHasRLE(surface := input_surface)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L754) · [SDL_surface.h:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L768)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_88c9b1946c8b541d).
+
+- [`image\njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L64786)
+
+  njGetImageSize: Returns the size (in bytes) of the image data returned by njGetImage(). If njDecode() failed, the result of njGetImageSize() is undefined.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\nanojpeg\njGetImageSize()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [nanojpeg.c:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L162) · [nanojpeg.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L165)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#method-capi_6f2a7ce8bcc9359a).
 
 <a id="family-surfaces-canvas"></a>
 ### Холст, подобласти и спрайты
@@ -154,9 +632,71 @@ Pixels:
 | `stride` | Расстояние между строками Olivec в пикселях. |
 | `sprite` | Исходный холст спрайта для смешивания. |
 
-- [`image\olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L80347)
-- [`image\olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L80216)
-- [`image\olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L80096)
+- [`image\olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L65268)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  Olivec_Canvas vc_render(float dt)
+  {
+      angle += 0.25*PI*dt;
+
+      Olivec_Canvas oc = olivec_canvas(pixels, WIDTH, HEIGHT, WIDTH);
+
+      olivec_fill(oc, BACKGROUND_COLOR);
+      for (int ix = 0; ix < GRID_COUNT; ++ix) {
+          for (int iy = 0; iy < GRID_COUNT; ++iy) {
+              for (int iz = 0; iz < GRID_COUNT; ++iz) {
+                  float x = ix*GRID_PAD - GRID_SIZE/2;
+                  float y = iy*GRID_PAD - GRID_SIZE/2;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
+
+  Источник: [olive.c:415](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L415) · [dots3d.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L27)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_4d08bfbc3e4edc02).
+
+- [`image\olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L64948)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\olive\olivec_sprite_blend(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; sprite := input_sprite)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [olive.c:434](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L434)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_53acd31effbfe88a).
+
+- [`image\olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L64910)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      vc_term_resize_char_canvas(oc.width, oc.height);
+  }
+
+  for (size_t y = 0; y < vc_term_scaled_down_height; ++y) {
+      for (size_t x = 0; x < vc_term_scaled_down_width; ++x) {
+          Olivec_Canvas soc = olivec_subcanvas(oc, x*VC_TERM_SCALE_DOWN_FACTOR, y*VC_TERM_SCALE_DOWN_FACTOR, VC_TERM_SCALE_DOWN_FACTOR, VC_TERM_SCALE_DOWN_FACTOR);
+          uint32_t cp = vc_term_compress_pixels_chunk(soc);
+          int r = OLIVEC_RED(cp);
+          int g = OLIVEC_GREEN(cp);
+          int b = OLIVEC_BLUE(cp);
+          int a = OLIVEC_ALPHA(cp);
+          r = a*r/255;
+          g = a*g/255;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+
+  Источник: [olive.c:416](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L416) · [vc.c:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/vc.c#L528)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_7b79d42358deb4c8).
 
 <a id="family-surfaces-stretch"></a>
 ### Растяжение поверхности
@@ -169,7 +709,24 @@ Pixels:
 | `srcrect`, `dstrect` | Координаты и прямоугольники обрабатываемой области. Исходная и целевая области задаются в координатах своих изображений. |
 | `scaleMode` | Фильтр изменения размера: метод применяет его при переносе исходного прямоугольника в целевой. |
 
-- [`image\StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L82049) — Скопировать пиксели между поверхностями с растяжением.
+- [`image\StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L67075)
+
+  Perform a stretched pixel copy from one surface to another.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\StretchSurface(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect; scaleMode := input_scaleMode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:1477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1477) · [SDL_surface.h:1498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1498)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5e151f02904689d3).
 
 <a id="purpose-geometry"></a>
 ## Прямоугольники, области и примитивы
@@ -193,31 +750,453 @@ Pixels:
 | `color` | Цвет или его компоненты. Отдельные каналы и упакованный цвет передаются в представлении, указанном в сигнатуре метода. |
 | `X1`, `Y1`, `X2`, `Y2` | Координаты концов отрезка; операция пересечения с прямоугольником обновляет их. |
 
-- [`image\FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L82024) — Быстро залить прямоугольник заданным цветом.
-- [`image\FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L82011) — Быстро залить набор прямоугольников заданным цветом.
-- [`image\GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L82231) — Вычислить пересечение прямоугольника и отрезка.
-- [`image\GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L82236) — Вычислить пересечение прямоугольника и отрезка с координатами float.
-- [`image\GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L81806) — Вычислить минимальный прямоугольник, охватывающий набор точек.
-- [`image\GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L81811) — Вычислить минимальный прямоугольник, охватывающий набор точек с координатами float.
-- [`image\GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L82125) — Вычислить пересечение двух прямоугольников.
-- [`image\GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L82130) — Вычислить пересечение двух прямоугольников с координатами float.
-- [`image\GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L82135) — Вычислить объединение двух прямоугольников.
-- [`image\GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L82140) — Вычислить объединение двух прямоугольников с координатами float.
-- [`image\GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L82441) — Получить прямоугольник отсечения поверхности.
-- [`image\HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L82108) — Проверить пересечение двух прямоугольников.
-- [`image\HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L82113) — Проверить пересечение двух прямоугольников с координатами float.
-- [`image\PointInRect`](../../docs/core_catalog/bindings/image.lm2#L82187) — Проверить принадлежность точки прямоугольнику.
-- [`image\PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L82192) — Проверить принадлежность точки прямоугольнику с координатами float.
-- [`image\RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L82212) — Проверить, пуст ли прямоугольник.
-- [`image\RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L82217) — Проверить, пуст ли прямоугольник с координатами float.
-- [`image\RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L82247) — Преобразовать SDL_Rect в SDL_FRect.
-- [`image\RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L82151) — Проверить равенство двух прямоугольников.
-- [`image\RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L81947) — Проверить равенство прямоугольников с координатами float с указанным допуском.
-- [`image\RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L82156) — Проверить равенство прямоугольников с координатами float с допуском по умолчанию.
-- [`image\SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L82446) — Задать прямоугольник отсечения поверхности.
-- [`image\olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L80068)
-- [`image\olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L80289)
-- [`image\stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L84779)
+- [`image\FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L66908)
+
+  Perform a fast fill of a rectangle with a specific color.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\FillSurfaceRect(dst := input_dst; rect := input_rect; color := input_color)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_fillrect.c:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_fillrect.c#L299) · [SDL_surface.h:1275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1275)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5529e806cd22aa69).
+
+- [`image\FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L67028)
+
+  Perform a fast fill of a set of rectangles with a specific color.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\FillSurfaceRects(dst := input_dst; rects := input_rects; count := input_count; color := input_color)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:1303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1303) · [SDL_surface.h:1329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1329)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7910f2e5528358cf).
+
+- [`image\GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L66489)
+
+  Calculate the intersection of a rectangle and line segment.
+
+  **Результат:** true if there is an intersection, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\GetRectAndLineIntersection(rect := input_rect; X1 := input_X1; Y1 := input_Y1; X2 := input_X2; Y2 := input_Y2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L285) · [SDL_rect.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L305)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_277bf1ec1ccd3669).
+
+- [`image\GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66358)
+
+  Calculate the intersection of a rectangle and line segment with float precision.
+
+  **Результат:** true if there is an intersection, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\GetRectAndLineIntersectionFloat(rect := input_rect; X1 := input_X1; Y1 := input_Y1; X2 := input_X2; Y2 := input_Y2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L499) · [SDL_rect.h:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L520)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_384d1eda67b1f478).
+
+- [`image\GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L66432)
+
+  Calculate a minimal rectangle enclosing a set of points.
+
+  **Результат:** true if any points were enclosed or false if all the points were
+  outside of the clipping rectangle.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\GetRectEnclosingPoints(points := input_points; count := input_count; clip := input_clip; result := input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L264) · [SDL_rect.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L283)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6360442198ab2ea4).
+
+- [`image\GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L66297)
+
+  Calculate a minimal rectangle enclosing a set of points with float precision.
+
+  **Результат:** true if any points were enclosed or false if all the points were
+  outside of the clipping rectangle.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\GetRectEnclosingPointsFloat(points := input_points; count := input_count; clip := input_clip; result := input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L477) · [SDL_rect.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L497)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b496aa033b88de04).
+
+- [`image\GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L66448)
+
+  Calculate the intersection of two rectangles.
+
+  **Результат:** true if there is an intersection, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\GetRectIntersection(A := input_A; B := input_B; result := input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L229) · [SDL_rect.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L246)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_82ef3dccbbe72076).
+
+- [`image\GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66313)
+
+  Calculate the intersection of two rectangles with float precision.
+
+  **Результат:** true if there is an intersection, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\GetRectIntersectionFloat(A := input_A; B := input_B; result := input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L442) · [SDL_rect.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L459)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4aa595084225e8f0).
+
+- [`image\GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L66457)
+
+  Calculate the union of two rectangles.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\GetRectUnion(A := input_A; B := input_B; result := input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L248) · [SDL_rect.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L262)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b8a445521ecacdcc).
+
+- [`image\GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L66322)
+
+  Calculate the union of two rectangles with float precision.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\GetRectUnionFloat(A := input_A; B := input_B; result := input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L461) · [SDL_rect.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L475)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ca570da01f65227f).
+
+- [`image\GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L67316)
+
+  Get the clipping rectangle for a surface.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\GetSurfaceClipRect(surface := input_surface; rect := input_rect)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L984) · [SDL_surface.h:1004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1004)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af34d5eb8e98567b).
+
+- [`image\HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L66138)
+
+  Determine whether two rectangles intersect.
+
+  **Результат:** true if there is an intersection, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\HasRectIntersection(A := input_A; B := input_B)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L212) · [SDL_rect.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L227)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5c29ab4ea1ee0b0).
+
+- [`image\HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66100)
+
+  Determine whether two rectangles intersect with float precision.
+
+  **Результат:** true if there is an intersection, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\HasRectIntersectionFloat(A := input_A; B := input_B)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L425) · [SDL_rect.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L440)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5dc8582802856e52).
+
+- [`image\PointInRect`](../../docs/core_catalog/bindings/image.lm2#L66414)
+
+  Determine whether a point resides inside a rectangle.
+
+  **Результат:** true if `p` is contained by `r`, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\PointInRect(p := input_p; r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L137) · [SDL_rect.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L158)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_20e87a0d37832af6).
+
+- [`image\PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L66279)
+
+  Determine whether a point resides inside a floating point rectangle.
+
+  **Результат:** true if `p` is contained by `r`, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\PointInRectFloat(p := input_p; r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L310) · [SDL_rect.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L331)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b54baadcfa4eb88e).
+
+- [`image\RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L66162)
+
+  Determine whether a rectangle has no area.
+
+  **Результат:** true if the rectangle is "empty", false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\RectEmpty(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L164) · [SDL_rect.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L182)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5158685a8abf0c25).
+
+- [`image\RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L66124)
+
+  Determine whether a floating point rectangle takes no space.
+
+  **Результат:** true if the rectangle is "empty", false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\RectEmptyFloat(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L337) · [SDL_rect.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L355)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e4b182a7cf6a03c).
+
+- [`image\RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L66469)
+
+  Convert an SDL_Rect to SDL_FRect
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\RectToFRect(rect := input_rect; frect := input_frect)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L118) · [SDL_rect.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L129)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6bfb0453c131512e).
+
+- [`image\RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L66151)
+
+  Determine whether two rectangles are equal.
+
+  **Результат:** true if the rectangles are equal, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\RectsEqual(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L187) · [SDL_rect.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L206)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c8cb12d90c5337b7).
+
+- [`image\RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L66338)
+
+  Determine whether two floating point rectangles are equal, within some given epsilon.
+
+  **Результат:** true if the rectangles are equal, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\RectsEqualEpsilon(a := input_a; b := input_b; epsilon := input_epsilon)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L360) · [SDL_rect.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L385)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1495063b837d3d73).
+
+- [`image\RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L66113)
+
+  Determine whether two floating point rectangles are equal, within a default epsilon.
+
+  **Результат:** true if the rectangles are equal, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\RectsEqualFloat(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_rect.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L395) · [SDL_rect.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L420)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e9ddef1d318fb82d).
+
+- [`image\SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L66891)
+
+  Set the clipping rectangle for a surface.
+
+  **Результат:** true if the rectangle intersects the surface, otherwise false and
+  blits will be completely clipped.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\SetSurfaceClipRect(surface := input_surface; rect := input_rect)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L960) · [SDL_surface.h:982](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L982)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_52532f219bda340f).
+
+- [`image\olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L65240)
+
+  The point of this function is to produce two ranges x1..x2 and y1..y2 that are guaranteed to be safe to iterate over the canvas of size pixels_width by pixels_height without any boundary checks.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\olive\olivec_normalize_rect(x := input_x; y := input_y; w := input_w; h := input_h; canvas_width := input_canvas_width; canvas_height := input_canvas_height; nr := input_nr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [olive.c:449](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L449) · [olive.c:461](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L461)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_40b10d4f82dc2b17).
+
+- [`image\olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L65024)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\olive\olivec_rect(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; color := input_color)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [olive.c:420](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L420)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_259a65bacebe7e97).
+
+- [`image\stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L69675)
+
+  Mostly for internal use, but this is the maximum supported coordinate value.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbrp_pack_rects(context := input_context; rects := input_rects; num_rects := input_num_rects)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_rect_pack.h:89](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L89) · [stb_rect_pack.h:91](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L91)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_7089a08a9068cff7).
 
 <a id="family-geometry-drawing"></a>
 ### Рисование фигур
@@ -235,17 +1214,201 @@ Pixels:
 | `sprite`, `texture` | Исходные пиксели спрайта или текстуры. |
 | `tx1`, `ty1`, `tx2`, `ty2`, `tx3`, `ty3`, `z1`, `z2`, `z3` | Текстурные координаты и глубины вершин для текстурированного треугольника. |
 
-- [`image\olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L80304)
-- [`image\olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L80259)
-- [`image\olivec_line`](../../docs/core_catalog/bindings/image.lm2#L80274)
-- [`image\olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L80381)
-- [`image\olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L80110)
-- [`image\olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L80226)
-- [`image\olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L80180)
-- [`image\olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L80200)
-- [`image\olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L80137)
-- [`image\olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L80142)
-- [`image\olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L80162)
+- [`image\olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L64892)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+              uint32_t r = ix*255/GRID_COUNT;
+              uint32_t g = iy*255/GRID_COUNT;
+              uint32_t b = iz*255/GRID_COUNT;
+              uint32_t color = 0xFF000000 | (r<<(0*8)) | (g<<(1*8)) | (b<<(2*8));
+              olivec_circle(oc, (x + 1)/2*WIDTH, (y + 1)/2*HEIGHT, CIRCLE_RADIUS, color);
+          }
+      }
+  }
+
+  size_t size = 8;
+  olivec_text(oc, "aboba", ABOBA_PADDING, HEIGHT - ABOBA_PADDING - olivec_default_font.height*size, olivec_default_font, size, 0xFFFFFFFF);
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
+
+  Источник: [olive.c:422](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L422) · [dots3d.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L59)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_34da2eadac15f32b).
+
+- [`image\olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L64987)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\olive\olivec_ellipse(oc := input_oc; cx := input_cx; cy := input_cy; rx := input_rx; ry := input_ry; color := input_color)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [olive.c:423](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L423)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_5066820c9d23df8b).
+
+- [`image\olivec_line`](../../docs/core_catalog/bindings/image.lm2#L65006)
+
+  TODO: lines with different thiccness
+
+  **Форма вызова:**
+
+  ```lm2
+  image\olive\olivec_line(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; color := input_color)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [olive.c:643](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L643) · [olive.c:424](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L424)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_f122704adca9e1c9).
+
+- [`image\olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L65300)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\olive\olivec_normalize_triangle(width := input_width; height := input_height; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; lx := input_lx; hx := input_hx; ly := input_ly; hy := input_hy)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [olive.c:426](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L426)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_c48b262c45308fc4).
+
+- [`image\olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L64929)
+
+  TODO: olivec_pixel_bilinear does not check for out-of-bounds But maybe it shouldn't. Maybe it's a responsibility of the caller of the function.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\olive\olivec_pixel_bilinear(sprite := input_sprite; nx := input_nx; ny := input_ny; w := input_w; h := input_h)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [olive.c:955](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L955) · [olive.c:437](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L437)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_4722bec7f1f36495).
+
+- [`image\olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L64968)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\olive\olivec_sprite_copy_bilinear(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; sprite := input_sprite)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [olive.c:436](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L436)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_d78e2fb7afe62b67).
+
+- [`image\olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L65048)
+
+  TODO: AA for triangle
+
+  **Форма вызова:**
+
+  ```lm2
+  image\olive\olivec_triangle(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; color := input_color)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [olive.c:875](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L875) · [olive.c:428](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L428)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_ef98a55772782ac9).
+
+- [`image\olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L65075)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      float x2 = WIDTH/8, y2 = HEIGHT/2;
+      float x3 = WIDTH*7/8, y3 = HEIGHT*7/8;
+      rotate_point(&x1, &y1);
+      rotate_point(&x2, &y2);
+      rotate_point(&x3, &y3);
+      olivec_triangle3c(oc, x1, y1, x2, y2, x3, y3, 0xFF2020FF, 0xFF20FF20, 0xFFFF2020);
+  }
+
+  // Circle
+  {
+      float x = circle_x + circle_dx*dt;
+      if (x - CIRCLE_RADIUS < 0 || x + CIRCLE_RADIUS >= WIDTH) {
+          circle_dx *= -1;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
+
+  Источник: [olive.c:429](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L429) · [triangle.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle.c#L49)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_67b1a70f34528390).
+
+- [`image\olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L65143)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\olive\olivec_triangle3uv(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; tx1 := input_tx1; ty1 := input_ty1; tx2 := input_tx2; ty2 := input_ty2; tx3 := input_tx3; ty3 := input_ty3; z1 := input_z1; z2 := input_z2; z3 := input_z3; texture := input_texture)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [olive.c:431](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L431)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_a3daab9f275e26b5).
+
+- [`image\olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L65164)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\olive\olivec_triangle3uv_bilinear(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; tx1 := input_tx1; ty1 := input_ty1; tx2 := input_tx2; ty2 := input_ty2; tx3 := input_tx3; ty3 := input_ty3; z1 := input_z1; z2 := input_z2; z3 := input_z3; texture := input_texture)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [olive.c:432](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L432)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_1cf1fd9093b0bd61).
+
+- [`image\olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L65102)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+      Vector2 p1 = project_2d_scr(project_3d_2d(v1));
+      Vector2 p2 = project_2d_scr(project_3d_2d(v2));
+      Vector2 p3 = project_2d_scr(project_3d_2d(v3));
+
+      olivec_triangle3z(zb1, p1.x, p1.y, p2.x, p2.y, p3.x, p3.y, 1.0f/v1.z, 1.0f/v2.z, 1.0f/v3.z);
+      olivec_triangle3c(oc1, p1.x, p1.y, p2.x, p2.y, p3.x, p3.y, 0xFF1818FF, 0xFF18FF18, 0xFFFF1818);
+  }
+
+  Olivec_Canvas oc2 = olivec_canvas(pixels2, WIDTH, HEIGHT, WIDTH);
+  olivec_fill(oc2, 0xFF181818);
+  Olivec_Canvas zb2 = olivec_canvas((uint32_t*)zbuffer2, WIDTH, HEIGHT, WIDTH);
+  olivec_fill(zb2, 0);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
+
+  Источник: [olive.c:430](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L430) · [triangle3d.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle3d.c#L73)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_e6b34a0c406fae41).
 
 <a id="family-geometry-points"></a>
 ### Проверка координат
@@ -257,36 +1420,67 @@ Pixels:
 | `oc`, `x`, `y` | Холст и проверяемая точка для olivec_in_bounds. |
 | `mm`, `bounds` | Построитель воксельного mesh и выходной массив границ `bounds[2][3]`. |
 
-- [`image\olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L80081)
-- [`image\stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L84675)
+- [`image\olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L64875)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\olive\olivec_in_bounds(oc := input_oc; x := input_x; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [olive.c:417](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L417)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_72a92ba9e6bc5650).
+
+- [`image\stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L69979)
+
+  Sets the global coordinates for this chunk, such that (0,0,0) relative coordinates will be at (x,y,z) in global coordinates.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbvox_get_bounds(mm := input_mm; bounds := input_bounds)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_voxel_render.h:481](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L481) · [stb_voxel_render.h:484](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L484)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cb83e165e06122e7).
 
 <a id="example-capi_72a92ba9e6bc5650"></a>
-#### Пример: `image\olivec_in_bounds`
+#### Шаблон вызова: `image\olivec_in_bounds`
 
 Проверка, что последняя допустимая координата (1,2) находится внутри холста 2 × 3.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.Olivec_Canvas: oc
+        int: x
+        int: y
+        return: c.bool
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: image\olive\prepared\olivec_in_bounds(request := activeRequest)
+            return: image\olivec_in_bounds(oc := oc; x := x; y := y)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `oc` | Передаваемый по значению `Olivec_Canvas` для живого буфера пикселей 2×3 с корректным шагом строки; требуется нативное размещение полей структуры. |
-| `x` | `1` — Горизонтальная координата пикселя. |
-| `y` | `2` — Вертикальная координата пикселя. |
+| `oc` | By-value Olivec_Canvas for a live 2x3 pixel buffer with a valid stride; admit its native struct layout. |
+| `x` | `1` — Horizontal pixel coordinate. |
+| `y` | `2` — Vertical pixel coordinate. |
 
-В проверке примера ожидается: `1`.
+Проверка ожидает нативный результат: `1`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/graphics_olive.help.lmx#L53) · [Тест на LMX](../../docs/core_catalog/bindings/graphics_olive.help.lmx#L69)
+[Пример LMX](../../docs/core_catalog/bindings/graphics_olive.help.lm2#L55) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_olive.help.lm2#L70)
+
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="family-geometry-packing"></a>
 ### Настройка упаковки прямоугольников
@@ -299,9 +1493,51 @@ Examples:
 | `width`, `height` | Ширина и высота в пикселях. Для преобразования отдельно задаются размеры входного и выходного изображения. |
 | `allow_out_of_mem`, `heuristic` | Разрешение нехватки рабочих узлов и выбранная эвристика размещения. |
 
-- [`image\stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L84438)
-- [`image\stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L83914)
-- [`image\stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L83925)
+- [`image\stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L69660)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbrp_init_target(context := input_context; width := input_width; height := input_height; nodes := input_nodes; num_nodes := input_num_nodes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_rect_pack.h:131](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L131)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8ef482fd5e940770).
+
+- [`image\stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L69631)
+
+  Initialize a rectangle packer to: pack a rectangle that is 'width' by 'height' in dimensions using temporary storage provided by the array 'nodes', which is 'num_nodes' long
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbrp_setup_allow_out_of_mem(context := input_context; allow_out_of_mem := input_allow_out_of_mem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_rect_pack.h:132](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L132) · [stb_rect_pack.h:152](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L152)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cc91fb9034ef88a5).
+
+- [`image\stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L69643)
+
+  Optionally call this function after init but before doing any packing to change the handling of the out-of-temp-memory scenario, described above. If you call init again, this will be reset to the default (false).
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbrp_setup_heuristic(context := input_context; heuristic := input_heuristic)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_rect_pack.h:153](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L153) · [stb_rect_pack.h:158](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L158)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_00aefcbf38860088).
 
 <a id="family-geometry-barycentric"></a>
 ### Барицентрические координаты
@@ -313,7 +1549,21 @@ Examples:
 | `x1`, `y1`, `x2`, `y2`, `x3`, `y3`, `xp`, `yp` | Три вершины треугольника и проверяемая точка. |
 | `u1`, `u2`, `det` | Выходные числители барицентрических координат и определитель. Нормированные координаты получаются делением на det. |
 
-- [`image\olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L80051)
+- [`image\olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L65216)
+
+  NOTE: we imply u3 = det - u1 - u2
+
+  **Форма вызова:**
+
+  ```lm2
+  image\olive\olivec_barycentric(x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; xp := input_xp; yp := input_yp; u1 := input_u1; u2 := input_u2; det := input_det)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [olive.c:743](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L743) · [olive.c:427](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L427)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_c8ba4b084c05d9cb).
 
 <a id="purpose-resize"></a>
 ## Размер, масштаб и фильтрация
@@ -336,23 +1586,253 @@ Examples:
 | `subx`, `suby`, `subw`, `subh`, `s0`, `t0`, `s1`, `t1` | Исходная подобласть, целевая область или масштаб преобразования. |
 | `input_cb`, `output_cb`, `user_data`, `try_splits`, `non_pma_alpha_speed_over_quality` | Обработчики ввода/вывода и их данные, разбиение работы и настройки обработки alpha. Индекс части относится к подготовленному разбиению. |
 
-- [`image\stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L85392)
-- [`image\stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L83985)
-- [`image\stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L85397)
-- [`image\stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L84869)
-- [`image\stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L84900)
-- [`image\stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L84750)
-- [`image\stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L84714)
-- [`image\stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L84621)
-- [`image\stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L84638)
-- [`image\stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L84726)
-- [`image\stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L84701)
-- [`image\stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L83974)
-- [`image\stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L84160)
-- [`image\stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L84651)
-- [`image\stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L84738)
-- [`image\stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L84165)
-- [`image\stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L85413)
+- [`image\stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L70328)
+
+  ===============================================================
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_build_samplers(resize := input_resize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:746](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L746) · [stb_image_resize2.h:757](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L757)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_3af6b0963c29cc16).
+
+- [`image\stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L69171)
+
+  =============================================================== Use these functions for multithreading. 1) You call stbir_build_samplers_with_splits first on the main thread 2) Then stbir_resize_extended_split on each thread 3) stbir_free_samplers when done on the main thread --------------------------------
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_build_samplers_with_splits(resize := input_resize; try_splits := input_try_splits)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:768](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L768) · [stb_image_resize2.h:781](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L781)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0153428a8ff2c4e0).
+
+- [`image\stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L70342)
+
+  You MUST call this, if you call stbir_build_samplers or stbir_build_samplers_with_splits
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_free_samplers(resize := input_resize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:759](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L759) · [stb_image_resize2.h:760](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L760)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4aef9a118ed58a70).
+
+- [`image\stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L69072)
+
+  extended complexity api
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_resize_init(resize := input_resize; input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_layout := input_pixel_layout; data_type := input_data_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:684](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L684) · [stb_image_resize2.h:688](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L688)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1fe61da615a9aed5).
+
+- [`image\stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L69042)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_set_buffer_ptrs(resize := input_resize; input_pixels := input_input_pixels; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_stride_in_bytes := input_output_stride_in_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:700](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L700)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_08200c0bdf2b84ca).
+
+- [`image\stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L69085)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_set_datatypes(resize := input_resize; input_type := input_input_type; output_type := input_output_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:697](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L697)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a51dff097f65b289).
+
+- [`image\stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L69099)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_set_edgemodes(resize := input_resize; horizontal_edge := input_horizontal_edge; vertical_edge := input_vertical_edge)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:710](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L710)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a507970306830b55).
+
+- [`image\stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L69267)
+
+  Old version of the filter callbacks (for backwards compatibility) - please use stbir_set_filter_callbacks_new for new code.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_set_filter_callbacks(resize := input_resize; horizontal_filter := input_horizontal_filter; horizontal_support := input_horizontal_support; vertical_filter := input_vertical_filter; vertical_support := input_vertical_support)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:734](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L734) · [stb_image_resize2.h:735](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L735)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_807d4f994d675e39).
+
+- [`image\stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L69247)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_set_filter_callbacks_new(resize := input_resize; horizontal_filter := input_horizontal_filter; horizontal_support := input_horizontal_support; horizontal_radius := input_horizontal_radius; vertical_filter := input_vertical_filter; vertical_support := input_vertical_support; vertical_radius := input_vertical_radius)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:732](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L732)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_dcf819341bbba78a).
+
+- [`image\stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L69113)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_set_filters(resize := input_resize; horizontal_filter := input_horizontal_filter; vertical_filter := input_vertical_filter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:712](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L712)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_d5f73500c85f6c54).
+
+- [`image\stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L69145)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_set_input_subrect(resize := input_resize; s0 := input_s0; t0 := input_t0; s1 := input_s1; t1 := input_t1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:738](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L738)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a8fd8a9c6520e220).
+
+- [`image\stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L69157)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_set_non_pm_alpha_speed_over_quality(resize := input_resize; non_pma_alpha_speed_over_quality := input_non_pma_alpha_speed_over_quality)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:745](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L745)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_763d5770bb2dd361).
+
+- [`image\stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69205)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_set_output_pixel_subrect(resize := input_resize; subx := input_subx; suby := input_suby; subw := input_subw; subh := input_subh)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:739](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L739)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4aeb4be2ab780d7c).
+
+- [`image\stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L69280)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_set_pixel_callbacks(resize := input_resize; input_cb := input_input_cb; output_cb := input_output_cb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:698](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L698)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9be0ea0f30ac903e).
+
+- [`image\stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L69127)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_set_pixel_layouts(resize := input_resize; input_pixel_layout := input_input_pixel_layout; output_pixel_layout := input_output_pixel_layout)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:709](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L709)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f73351b628826de0).
+
+- [`image\stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69214)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_set_pixel_subrect(resize := input_resize; subx := input_subx; suby := input_suby; subw := input_subw; subh := input_subh)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:737](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L737)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_99465efdbabc57e8).
+
+- [`image\stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L69225)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_set_user_data(resize := input_resize; user_data := input_user_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:699](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cd86b3d562392281).
 
 <a id="family-resize-resize"></a>
 ### Выполнение масштабирования
@@ -370,20 +1850,246 @@ Examples:
 | `src`, `srcrect`, `dst`, `dstrect`, `surface`, `scale` | Исходная подобласть, целевая область или масштаб преобразования. |
 | `split_count`, `split_num`, `split_start`, `out_info` | Обработчики ввода/вывода и их данные, разбиение работы и настройки обработки alpha. Индекс части относится к подготовленному разбиению. |
 
-- [`image\BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L82039) — Скопировать поверхность с масштабированием; формат назначения может отличаться.
-- [`image\BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L81963) — Скопировать поверхность с масштабированием и повторением плиткой; формат назначения может отличаться.
-- [`image\BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L82044)
-- [`image\ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L81770) — Создать копию поверхности с масштабированием до указанного размера.
-- [`image\stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L83617)
-- [`image\stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L83622)
-- [`image\stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L84395)
-- [`image\stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L85357)
-- [`image\stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L85402)
-- [`image\stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L85362)
-- [`image\stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L84047)
-- [`image\stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L84363)
-- [`image\stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L84819)
-- [`image\stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L84368)
-- [`image\stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L84373)
+- [`image\BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L67050)
+
+  Perform a scaled blit to a destination surface, which may be of a different format.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\BlitSurfaceScaled(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect; scaleMode := input_scaleMode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:1428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1428) · [SDL_surface.h:1450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1450)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9ba7c50ea4da61fb).
+
+- [`image\BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L66933)
+
+  Perform a scaled and tiled blit to a destination surface, which may be of a different format.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\BlitSurfaceTiledWithScale(src := input_src; srcrect := input_srcrect; scale := input_scale; scaleMode := input_scaleMode; dst := input_dst; dstrect := input_dstrect)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:1525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1525) · [SDL_surface.h:1552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1552)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_be0742510a002cdc).
+
+- [`image\BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L67062)
+
+  Perform low-level surface scaled blitting only.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\BlitSurfaceUncheckedScaled(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect; scaleMode := input_scaleMode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.c:1244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L1244) · [SDL_surface.h:1452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1452)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56598812b15c060a).
+
+- [`image\ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L67149)
+
+  Creates a new surface identical to the existing surface, scaled to the desired size.
+
+  **Результат:** a copy of the surface or NULL on failure; call SDL_GetError() for
+  more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\sdl\ScaleSurface(surface := input_surface; width := input_width; height := input_height; scaleMode := input_scaleMode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_surface.h:1071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1071) · [SDL_surface.h:1091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1091)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_db260b444aefaaa8).
+
+- [`image\stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L67979)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbi_hdr_to_ldr_scale(scale := input_scale)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image.h:511](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L511)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0017123b4dd58aa7).
+
+- [`image\stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L67984)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbi_ldr_to_hdr_scale(scale := input_scale)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image.h:516](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L516)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_73d10a9ddf44a605).
+
+- [`image\stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L68584)
+
+  medium api
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_resize(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_layout := input_pixel_layout; data_type := input_data_type; edge := input_edge; filter := input_filter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:601](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L601) · [stb_image_resize2.h:602](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L602)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_b014bfb1105a2983).
+
+- [`image\stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69002)
+
+  use after calling stbir_resize_extended (or stbir_build_samplers or stbir_build_samplers_with_splits)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_resize_build_profile_info(out_info := input_out_info; resize := input_resize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:875](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L875) · [stb_image_resize2.h:876](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L876)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1188ed2139a37eec).
+
+- [`image\stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L70333)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_resize_extended(resize := input_resize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:765](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L765)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e256e4651278c9a2).
+
+- [`image\stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69009)
+
+  use after calling stbir_resize_extended
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_resize_extended_profile_info(out_info := input_out_info; resize := input_resize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:878](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L878) · [stb_image_resize2.h:879](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L879)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_815bd6999038b718).
+
+- [`image\stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L69187)
+
+  This function does a split of the resizing (you call this fuction for each split, on multiple threads). A split is a piece of the output resize pixel space.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_resize_extended_split(resize := input_resize; split_start := input_split_start; split_count := input_split_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:783](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L783) · [stb_image_resize2.h:794](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L794)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_03897341e6f0702f).
+
+- [`image\stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L68494)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_resize_float_linear(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_type := input_pixel_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:549](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L549)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_ff6fed144300de9e).
+
+- [`image\stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69025)
+
+  use after calling stbir_resize_extended_split
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_resize_split_profile_info(out_info := input_out_info; resize := input_resize; split_start := input_split_start; split_num := input_split_num)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:881](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L881) · [stb_image_resize2.h:882](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L882)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8fb79974020cb91d).
+
+- [`image\stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L68537)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_resize_uint8_linear(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_type := input_pixel_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:545](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L545)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1819c98f201f7a77).
+
+- [`image\stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L68551)
+
+  =============================================================== Simple-complexity API
+
+  **Форма вызова:**
+
+  ```lm2
+  image\stb\stbir_resize_uint8_srgb(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_type := input_pixel_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stb_image_resize2.h:535](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L535) · [stb_image_resize2.h:541](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L541)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_3d54da49d518a8c2).
 
 [Все группы операторов](../operators.ru.md)

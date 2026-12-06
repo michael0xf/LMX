@@ -1,0 +1,46 @@
+C99Native_embeddings_static_embeddings:
+    []char: component "embeddings:static_embeddings"
+    Types:
+        lmx_embeddings_static_embeddings_readonly_char_2076a29110:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e:
+            []char: source "const lmx_embedding_table *"
+            []char: role "parameter"
+        lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e:
+            []char: source "const uint32_t *"
+            []char: role "parameter"
+    Entries:
+        capi_2d81a5a9e0f0d3cc:
+            []char: symbol "lmx_embedding_status_string"
+            []char: header "lmx_static_embeddings.h"
+            []char: signature "const char * lmx_embedding_status_string ( lmx_embedding_status status )"
+            []char: source "third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 47
+            Aliases:
+                []char: item0 "lmx_embeddings_static_embeddings_readonly_char_2076a29110"
+            Conditions:
+                []char: item0 "ifndef LMX_STATIC_EMBEDDINGS_H"
+            Targets:
+                []char: item0 "LMX::static_embeddings"
+        capi_1366d11eaa6d7b12:
+            []char: symbol "lmx_static_embeddings_encode_ids"
+            []char: header "lmx_static_embeddings.h"
+            []char: signature "lmx_embedding_status lmx_static_embeddings_encode_ids ( const lmx_embedding_table * table , const uint32_t * ids , size_t token_count , int normalize , float * output , size_t output_count )"
+            []char: source "third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "lmx_embedding_status"
+            size_t: line 42
+            Aliases:
+                []char: item0 "lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e"
+                []char: item1 "lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e"
+            Conditions:
+                []char: item0 "ifndef LMX_STATIC_EMBEDDINGS_H"
+            Targets:
+                []char: item0 "LMX::static_embeddings"

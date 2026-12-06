@@ -12,7 +12,7 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libfixmath | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lmx) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L14858) | Signed 16.16 fixed-point arithmetic. |
+| libfixmath | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L11001) | Signed 16.16 fixed-point arithmetic. |
 
 ## Contents
 
@@ -34,56 +34,230 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 | `degrees`, `radians` | Angle in the indicated units, represented as Q16.16. |
 | `buf`, `decimals` | Text buffer and number of fractional digits for formatting. |
 
-- [`number\fixed\fix16_deg_to_rad`](../../docs/core_catalog/bindings/number.lm2#L14932)
-- [`number\fixed\fix16_from_dbl`](../../docs/core_catalog/bindings/number.lm2#L14864)
-- [`number\fixed\fix16_from_float`](../../docs/core_catalog/bindings/number.lm2#L14875)
-- [`number\fixed\fix16_from_int`](../../docs/core_catalog/bindings/number.lm2#L15128)
-- [`number\fixed\fix16_from_str`](../../docs/core_catalog/bindings/number.lm2#L15203) — Convert string to a fix16_t value Ignores spaces at beginning and end.
-- [`number\fixed\fix16_rad_to_deg`](../../docs/core_catalog/bindings/number.lm2#L15049)
-- [`number\fixed\fix16_to_dbl`](../../docs/core_catalog/bindings/number.lm2#L14886)
-- [`number\fixed\fix16_to_float`](../../docs/core_catalog/bindings/number.lm2#L14891)
-- [`number\fixed\fix16_to_int`](../../docs/core_catalog/bindings/number.lm2#L14896)
-- [`number\fixed\fix16_to_str`](../../docs/core_catalog/bindings/number.lm2#L15180) — Convert fix16_t value to a string.
+- [`number\fixed\fix16_deg_to_rad`](../../docs/core_catalog/bindings/number.lm2#L11068)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_deg_to_rad(degrees := input_degrees)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:205](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L205)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_4ced96fa229099f7).
+
+- [`number\fixed\fix16_from_dbl`](../../docs/core_catalog/bindings/number.lm2#L11333)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_from_dbl(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:85](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L85)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_0b74335b08296221).
+
+- [`number\fixed\fix16_from_float`](../../docs/core_catalog/bindings/number.lm2#L11343)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_from_float(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:76](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L76)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_cb945eb05321070c).
+
+- [`number\fixed\fix16_from_int`](../../docs/core_catalog/bindings/number.lm2#L11355)
+
+  Conversion functions between fix16_t and float/integer. These are inlined to allow compiler to optimize away constant numbers
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_from_int(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:54](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L54) · [fix16.h:57](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L57)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_cd4c00569622717f).
+
+- [`number\fixed\fix16_from_str`](../../docs/core_catalog/bindings/number.lm2#L11299)
+
+  Convert string to a fix16_t value Ignores spaces at beginning and end. Returns fix16_overflow if value is too large or there were garbage characters.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_from_str(buf := input_buf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:240](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L240) · [fix16.h:244](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L244)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_98f8c7b426021d21).
+
+- [`number\fixed\fix16_rad_to_deg`](../../docs/core_catalog/bindings/number.lm2#L11199)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_rad_to_deg(radians := input_radians)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:201](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L201)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_0b3b143c38652344).
+
+- [`number\fixed\fix16_to_dbl`](../../docs/core_catalog/bindings/number.lm2#L11009)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_to_dbl(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:59](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L59)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_c269317eb1c9bd72).
+
+- [`number\fixed\fix16_to_float`](../../docs/core_catalog/bindings/number.lm2#L11018)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_to_float(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:58](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L58)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_1dd2bf772f44f74d).
+
+- [`number\fixed\fix16_to_int`](../../docs/core_catalog/bindings/number.lm2#L11027)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_to_int(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:61](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L61)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_52b512171b319b92).
+
+- [`number\fixed\fix16_to_str`](../../docs/core_catalog/bindings/number.lm2#L11412)
+
+  Convert fix16_t value to a string. Required buffer length for largest values is 13 bytes.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_to_str(value := input_value; buf := input_buf; decimals := input_decimals)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:235](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L235) · [fix16.h:238](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L238)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_1cde697f21d1a5fd).
 
 <a id="example-capi_1dd2bf772f44f74d"></a>
-### Example: `number\fixed\fix16_to_float`
+### Call template: `number\fixed\fix16_to_float`
 
 Convert the fixed-point encoding 98304 to the exactly representable float 1.5.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.fix16_t: a
+        return: float
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: number\fixed\libfixmath\prepared\fix16_to_float(request := activeRequest)
+            return: number\fixed\fix16_to_float(a := a)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
-| `arg_a` | `98304` — An admitted fix16_t with raw signed int32_t value 98304, representing 1.5. |
+| `a` | `98304` — An admitted fix16_t with raw signed int32_t value 98304, representing 1.5. |
 
 Conditions of this example:
 
-- Resolve fix16_t to the pinned signed 32-bit typedef before constructing the prepared argument.
+- Use fix16_t from the pinned native header; its value uses signed Q16.16 representation.
 
-The example check expects: `1.5`.
+The check expects the native result: `1.5`.
 
-[LMX example](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lmx#L47) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lmx#L63)
+[LMX example](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2#L60)
 
+Test execution status: `NOT_RUN`.
 
 <a id="purpose-comparison"></a>
 ## Comparison and number classification
 
 **Arguments:** `x`, `y`, `lo`, `hi` — Q16.16 values to compare; `lo`/`hi` specify clamp bounds.
 
-- [`number\fixed\fix16_clamp`](../../docs/core_catalog/bindings/number.lm2#L15096)
-- [`number\fixed\fix16_max`](../../docs/core_catalog/bindings/number.lm2#L15107)
-- [`number\fixed\fix16_min`](../../docs/core_catalog/bindings/number.lm2#L15112)
+- [`number\fixed\fix16_clamp`](../../docs/core_catalog/bindings/number.lm2#L11252)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_clamp(x := input_x; lo := input_lo; hi := input_hi)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:116](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L116)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_bfe4e31e1a1a5f32).
+
+- [`number\fixed\fix16_max`](../../docs/core_catalog/bindings/number.lm2#L11263)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_max(x := input_x; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:114](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L114)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_f1fe33966d5d494f).
+
+- [`number\fixed\fix16_min`](../../docs/core_catalog/bindings/number.lm2#L11269)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_min(x := input_x; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:112](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L112)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_b5ca9808dbb2600b).
 
 <a id="purpose-arithmetic"></a>
 ## Arithmetic
@@ -97,39 +271,337 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 | `inVal` | In `fract32_smul/usmul`, an ordinary integer multiplied by the fraction; the result is also an integer. |
 | `in` | In `fix_abs`, the signed representation whose unsigned magnitude is returned. |
 
-- [`number\fixed\fix16_abs`](../../docs/core_catalog/bindings/number.lm2#L15059)
-- [`number\fixed\fix16_add`](../../docs/core_catalog/bindings/number.lm2#L14907)
-- [`number\fixed\fix16_div`](../../docs/core_catalog/bindings/number.lm2#L14978) — Divides the first given fix16_t by the second and returns the result.
-- [`number\fixed\fix16_lerp16`](../../docs/core_catalog/bindings/number.lm2#L15141)
-- [`number\fixed\fix16_lerp32`](../../docs/core_catalog/bindings/number.lm2#L15154)
-- [`number\fixed\fix16_lerp8`](../../docs/core_catalog/bindings/number.lm2#L15167)
-- [`number\fixed\fix16_mod`](../../docs/core_catalog/bindings/number.lm2#L15117) — Divides the first given fix16_t by the second and returns the result.
-- [`number\fixed\fix16_mul`](../../docs/core_catalog/bindings/number.lm2#L14983) — Multiplies the two given fix16_t's and returns the result.
-- [`number\fixed\fix16_sadd`](../../docs/core_catalog/bindings/number.lm2#L14912)
-- [`number\fixed\fix16_sdiv`](../../docs/core_catalog/bindings/number.lm2#L14988) — Performs a saturated division (overflow-protected) of the first fix16_t by the second and returns the result.
-- [`number\fixed\fix16_smul`](../../docs/core_catalog/bindings/number.lm2#L14993) — Performs a saturated multiplication (overflow-protected) of the two given fix16_t's and returns the result.
-- [`number\fixed\fix16_sq`](../../docs/core_catalog/bindings/number.lm2#L15084)
-- [`number\fixed\fix16_ssub`](../../docs/core_catalog/bindings/number.lm2#L14917)
-- [`number\fixed\fix16_sub`](../../docs/core_catalog/bindings/number.lm2#L14922)
-- [`number\fixed\fix_abs`](../../docs/core_catalog/bindings/number.lm2#L14942)
-- [`number\fixed\fract32_invert`](../../docs/core_catalog/bindings/number.lm2#L15214) — Inverts the given fraction, swapping the numerator and the denominator.
-- [`number\fixed\fract32_smul`](../../docs/core_catalog/bindings/number.lm2#L15192) — Performs saturated (overflow-protected) multiplication with the two given fractions and returns the result as a signed integer.
-- [`number\fixed\fract32_usmul`](../../docs/core_catalog/bindings/number.lm2#L15246) — Performs unsigned saturated (overflow-protected) multiplication with the two given fractions and returns the result as an unsigned integer.
+- [`number\fixed\fix16_abs`](../../docs/core_catalog/bindings/number.lm2#L11211)
+
+  Macro for defining fix16_t constant values. The functions above can't be used from e.g. global variable initializers, and their names are quite long also. This macro is useful for constants springled alongside code, e.g. F16(1.234).
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_abs(x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:95](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L95) · [fix16.h:106](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L106)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_f581149da0d44ac4).
+
+- [`number\fixed\fix16_add`](../../docs/core_catalog/bindings/number.lm2#L11040)
+
+  Subtraction and addition with overflow detection. The versions without overflow detection are inlined in the header.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_add(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.c:5](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.c#L5) · [fix16.h:127](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L127)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_be05e5e850bf4240).
+
+- [`number\fixed\fix16_div`](../../docs/core_catalog/bindings/number.lm2#L11108)
+
+  Divides the first given fix16_t by the second and returns the result.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_div(inArg0 := input_inArg0; inArg1 := input_inArg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.c:374](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.c#L374) · [fix16.h:140](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L140)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_472d068a83364174).
+
+- [`number\fixed\fix16_lerp16`](../../docs/core_catalog/bindings/number.lm2#L11369)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_lerp16(inArg0 := input_inArg0; inArg1 := input_inArg1; inFract := input_inFract)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:163](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L163)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_55ece7578072760e).
+
+- [`number\fixed\fix16_lerp32`](../../docs/core_catalog/bindings/number.lm2#L11383)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_lerp32(inArg0 := input_inArg0; inArg1 := input_inArg1; inFract := input_inFract)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:164](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L164)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_5dcf640c7bc03370).
+
+- [`number\fixed\fix16_lerp8`](../../docs/core_catalog/bindings/number.lm2#L11398)
+
+  Returns the linear interpolation: (inArg0 * (1 - inFract)) + (inArg1 * inFract)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_lerp8(inArg0 := input_inArg0; inArg1 := input_inArg1; inFract := input_inFract)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:160](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L160) · [fix16.h:162](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L162)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_6a73e0cff94b57dd).
+
+- [`number\fixed\fix16_mod`](../../docs/core_catalog/bindings/number.lm2#L11276)
+
+  Divides the first given fix16_t by the second and returns the result.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_mod(x := input_x; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:154](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L154) · [fix16.h:156](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L156)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_498a72045e026dfe).
+
+- [`number\fixed\fix16_mul`](../../docs/core_catalog/bindings/number.lm2#L11115)
+
+  Multiplies the two given fix16_t's and returns the result.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_mul(inArg0 := input_inArg0; inArg1 := input_inArg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:136](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L136) · [fix16.h:138](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L138)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_dd1cc40a9a41698c).
+
+- [`number\fixed\fix16_sadd`](../../docs/core_catalog/bindings/number.lm2#L11047)
+
+  Saturating arithmetic
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_sadd(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.c:39](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.c#L39) · [fix16.h:130](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L130)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_42c3fc7a50803630).
+
+- [`number\fixed\fix16_sdiv`](../../docs/core_catalog/bindings/number.lm2#L11122)
+
+  Performs a saturated division (overflow-protected) of the first fix16_t by the second and returns the result.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_sdiv(inArg0 := input_inArg0; inArg1 := input_inArg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.c:458](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.c#L458) · [fix16.h:149](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L149)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_3767905c9b5ab296).
+
+- [`number\fixed\fix16_smul`](../../docs/core_catalog/bindings/number.lm2#L11129)
+
+  Performs a saturated multiplication (overflow-protected) of the two given fix16_t's and returns the result.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_smul(inArg0 := input_inArg0; inArg1 := input_inArg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.c:257](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.c#L257) · [fix16.h:145](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L145)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_18cdc5209b5d00e9).
+
+- [`number\fixed\fix16_sq`](../../docs/core_catalog/bindings/number.lm2#L11239)
+
+  Returns the square of the given fix16_t.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_sq(x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:214](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L214) · [fix16.h:216](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L216)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_0516cccff336be1e).
+
+- [`number\fixed\fix16_ssub`](../../docs/core_catalog/bindings/number.lm2#L11053)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_ssub(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:132](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L132)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_c0e4bdc947968493).
+
+- [`number\fixed\fix16_sub`](../../docs/core_catalog/bindings/number.lm2#L11059)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_sub(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:128](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L128)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_0844185161ffa34f).
+
+- [`number\fixed\fix_abs`](../../docs/core_catalog/bindings/number.lm2#L11190)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix_abs(in := input_in)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:246](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L246)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_1a4383b698cc066d).
+
+- [`number\fixed\fract32_invert`](../../docs/core_catalog/bindings/number.lm2#L11287)
+
+  Inverts the given fraction, swapping the numerator and the denominator.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fract32_invert(inFract := input_inFract)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fract32.h:24](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L24) · [fract32.h:26](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L26)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_2ba7596543c72b46).
+
+- [`number\fixed\fract32_smul`](../../docs/core_catalog/bindings/number.lm2#L11426)
+
+  Performs saturated (overflow-protected) multiplication with the two given fractions and returns the result as a signed integer.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fract32_smul(inVal := input_inVal; inFract := input_inFract)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fract32.h:33](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L33) · [fract32.h:35](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L35)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_c700a5e255bdb3df).
+
+- [`number\fixed\fract32_usmul`](../../docs/core_catalog/bindings/number.lm2#L11440)
+
+  Performs unsigned saturated (overflow-protected) multiplication with the two given fractions and returns the result as an unsigned integer.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fract32_usmul(inVal := input_inVal; inFract := input_inFract)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fract32.h:29](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L29) · [fract32.h:31](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L31)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_3bb07d635308c741).
 
 <a id="purpose-bits"></a>
 ## Bit operations and shifts
 
 **Arguments:** `inVal` — Unsigned integer for `uint32_log2`; the result is the integer part of its base-2 logarithm.
 
-- [`number\fixed\uint32_log2`](../../docs/core_catalog/bindings/number.lm2#L15235) — Performs an unsigned log-base2 on the specified unsigned integer and returns the result.
+- [`number\fixed\uint32_log2`](../../docs/core_catalog/bindings/number.lm2#L11323)
+
+  Performs an unsigned log-base2 on the specified unsigned integer and returns the result.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\uint32_log2(inVal := input_inVal)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [uint32.h:15](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/uint32.h#L15) · [uint32.h:17](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/uint32.h#L17)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_f94f26a077d4e61b).
 
 <a id="purpose-rounding"></a>
 ## Rounding and precision
 
 **Arguments:** `x` — Q16.16 value; floor/ceil return an integer value still encoded as Q16.16.
 
-- [`number\fixed\fix16_ceil`](../../docs/core_catalog/bindings/number.lm2#L15064)
-- [`number\fixed\fix16_floor`](../../docs/core_catalog/bindings/number.lm2#L15069)
+- [`number\fixed\fix16_ceil`](../../docs/core_catalog/bindings/number.lm2#L11216)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_ceil(x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:110](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L110)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_5c0074ee8322ff16).
+
+- [`number\fixed\fix16_floor`](../../docs/core_catalog/bindings/number.lm2#L11221)
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_floor(x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:108](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L108)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_c3a4ffc35ab3cc8a).
 
 <a id="purpose-trigonometry"></a>
 ## Trigonometric functions
@@ -139,31 +611,240 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 | `inAngle` | Angle in radians, represented as Q16.16. |
 | `inValue`, `inX`, `inY` | Inverse-trigonometric input or atan2 coordinates; the result is radians in Q16.16. |
 
-- [`number\fixed\fix16_acos`](../../docs/core_catalog/bindings/number.lm2#L15003)
-- [`number\fixed\fix16_asin`](../../docs/core_catalog/bindings/number.lm2#L15008)
-- [`number\fixed\fix16_atan`](../../docs/core_catalog/bindings/number.lm2#L15013)
-- [`number\fixed\fix16_atan2`](../../docs/core_catalog/bindings/number.lm2#L15039)
-- [`number\fixed\fix16_cos`](../../docs/core_catalog/bindings/number.lm2#L14952)
-- [`number\fixed\fix16_sin`](../../docs/core_catalog/bindings/number.lm2#L14957)
-- [`number\fixed\fix16_sin_parabola`](../../docs/core_catalog/bindings/number.lm2#L14962)
-- [`number\fixed\fix16_tan`](../../docs/core_catalog/bindings/number.lm2#L14967)
+- [`number\fixed\fix16_acos`](../../docs/core_catalog/bindings/number.lm2#L11139)
+
+  Returns the arccosine of the given fix16_t.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_acos(inValue := input_inValue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:188](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L188) · [fix16.h:190](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L190)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_6054a6a29935a63c).
+
+- [`number\fixed\fix16_asin`](../../docs/core_catalog/bindings/number.lm2#L11145)
+
+  Returns the arcsine of the given fix16_t.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_asin(inValue := input_inValue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:184](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L184) · [fix16.h:186](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L186)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_30833f9368e6b123).
+
+- [`number\fixed\fix16_atan`](../../docs/core_catalog/bindings/number.lm2#L11151)
+
+  Returns the arctangent of the given fix16_t.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_atan(inValue := input_inValue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:192](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L192) · [fix16.h:194](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L194)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_2eb2d97760baedd6).
+
+- [`number\fixed\fix16_atan2`](../../docs/core_catalog/bindings/number.lm2#L11181)
+
+  Returns the arctangent of inY/inX.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_atan2(inY := input_inY; inX := input_inX)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:196](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L196) · [fix16.h:198](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L198)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_faa89674796e4407).
+
+- [`number\fixed\fix16_cos`](../../docs/core_catalog/bindings/number.lm2#L11078)
+
+  Returns the cosine of the given fix16_t.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_cos(inAngle := input_inAngle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:176](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L176) · [fix16.h:178](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L178)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_f2280b5d9af141f7).
+
+- [`number\fixed\fix16_sin`](../../docs/core_catalog/bindings/number.lm2#L11084)
+
+  Returns the sine of the given fix16_t.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_sin(inAngle := input_inAngle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:172](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L172) · [fix16.h:174](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L174)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_fec4d45ce59e88c5).
+
+- [`number\fixed\fix16_sin_parabola`](../../docs/core_catalog/bindings/number.lm2#L11090)
+
+  Returns the sine of the given fix16_t.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_sin_parabola(inAngle := input_inAngle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:168](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L168) · [fix16.h:170](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L170)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_e120abc61c965d4c).
+
+- [`number\fixed\fix16_tan`](../../docs/core_catalog/bindings/number.lm2#L11096)
+
+  Returns the tangent of the given fix16_t.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_tan(inAngle := input_inAngle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:180](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L180) · [fix16.h:182](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L182)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_8627d20720866ff6).
 
 <a id="purpose-transcendental"></a>
 ## Powers, roots and special functions
 
 **Arguments:** `inValue`, `x` — Q16.16 input to exp/log/sqrt; result uses the same format.
 
-- [`number\fixed\fix16_exp`](../../docs/core_catalog/bindings/number.lm2#L15018)
-- [`number\fixed\fix16_log`](../../docs/core_catalog/bindings/number.lm2#L15023)
-- [`number\fixed\fix16_log2`](../../docs/core_catalog/bindings/number.lm2#L15074)
-- [`number\fixed\fix16_slog2`](../../docs/core_catalog/bindings/number.lm2#L15079)
-- [`number\fixed\fix16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L15028)
+- [`number\fixed\fix16_exp`](../../docs/core_catalog/bindings/number.lm2#L11157)
+
+  Returns the exponent (e^) of the given fix16_t.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_exp(inValue := input_inValue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:219](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L219) · [fix16.h:221](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L221)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_e5be00fd202178d4).
+
+- [`number\fixed\fix16_log`](../../docs/core_catalog/bindings/number.lm2#L11163)
+
+  Returns the natural logarithm of the given fix16_t.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_log(inValue := input_inValue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16.h:223](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L223) · [fix16.h:225](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L225)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_bd92956fb2a056d2).
+
+- [`number\fixed\fix16_log2`](../../docs/core_catalog/bindings/number.lm2#L11227)
+
+  Returns the base 2 logarithm of the given fix16_t.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_log2(x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16_exp.c:167](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16_exp.c#L167) · [fix16.h:227](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L227)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_ea6f20bd7953971d).
+
+- [`number\fixed\fix16_slog2`](../../docs/core_catalog/bindings/number.lm2#L11233)
+
+  Returns the saturated base 2 logarithm of the given fix16_t.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_slog2(x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16_exp.c:201](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16_exp.c#L201) · [fix16.h:231](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L231)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_5ead741d9d33ef88).
+
+- [`number\fixed\fix16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L11169)
+
+  Returns the square root of the given fix16_t.
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fix16_sqrt(inValue := input_inValue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fix16_sqrt.c:3](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16_sqrt.c#L3) · [fix16.h:210](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L210)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_160cee2b171c190d).
 
 <a id="purpose-context"></a>
 ## Contexts, memory and diagnostics
 
 **Arguments:** `inNumerator`, `inDenominator` — Unsigned numerator and denominator; `fract32_create` encodes their ratio as a 32-bit fraction.
 
-- [`number\fixed\fract32_create`](../../docs/core_catalog/bindings/number.lm2#L15225) — Creates a fraction using unsigned integers.
+- [`number\fixed\fract32_create`](../../docs/core_catalog/bindings/number.lm2#L11313)
+
+  Creates a fraction using unsigned integers.
+
+  **Result:** a fraction using the given numerator and denominator
+
+  **Call shape:**
+
+  ```lm2
+  number\fixed\libfixmath\fract32_create(inNumerator := input_inNumerator; inDenominator := input_inDenominator)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fract32.h:17](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L17) · [fract32.h:22](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L22)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_618bdcb3cef9e74d).
 
 [All operator groups](../operators.en.md)

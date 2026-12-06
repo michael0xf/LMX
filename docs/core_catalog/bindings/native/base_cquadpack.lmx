@@ -1,0 +1,564 @@
+C99Native_base_cquadpack:
+    []char: component "base:cquadpack"
+    Types:
+        lmx_base_cquadpack_double_0ee9ac2f38:
+            []char: source "double ( )"
+            []char: role "parameter"
+        lmx_base_cquadpack_double_719eda2837:
+            []char: source "double [ ]"
+            []char: role "parameter"
+        lmx_base_cquadpack_int_c4fe8fc2d0:
+            []char: source "int [ ]"
+            []char: role "parameter"
+    Entries:
+        capi_7b935e9c40a7af12:
+            []char: symbol "c99_quad_dqagi"
+            []char: header "c99_quad.h"
+            []char: signature "double c99_quad_dqagi ( c99_quad_1d_func func , double bound , int inf , double epsabs , double epsrel , double * abserr , int * neval , int * ier )"
+            []char: source "third_party/lmx_c99_compact/include/c99_quad.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 23
+            Conditions:
+                []char: item0 "ifndef C99_QUAD_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_38c8a21c4af2c115:
+            []char: symbol "c99_quad_dqags"
+            []char: header "c99_quad.h"
+            []char: signature "double c99_quad_dqags ( c99_quad_1d_func func , double a , double b , double epsabs , double epsrel , double * abserr , int * neval , int * ier )"
+            []char: source "third_party/lmx_c99_compact/include/c99_quad.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 20
+            Conditions:
+                []char: item0 "ifndef C99_QUAD_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_54d41e5bca757aee:
+            []char: symbol "c99_quad_dqk21"
+            []char: header "c99_quad.h"
+            []char: signature "double c99_quad_dqk21 ( c99_quad_1d_func func , double a , double b , double * abserr , double * resabs , double * resasc )"
+            []char: source "third_party/lmx_c99_compact/include/c99_quad.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 26
+            Conditions:
+                []char: item0 "ifndef C99_QUAD_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_bfe184924f58ef50:
+            []char: symbol "c99_quad_qmc_sobol"
+            []char: header "c99_quad.h"
+            []char: signature "double c99_quad_qmc_sobol ( c99_quad_nd_func func , int dim , int num_samples , void * userdata )"
+            []char: source "third_party/lmx_c99_compact/include/c99_quad.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 34
+            Conditions:
+                []char: item0 "ifndef C99_QUAD_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_503910d32201e417:
+            []char: symbol "lmx_quadpack_G_K15"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_G_K15 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 12
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_4ad1d122c9cf0e29:
+            []char: symbol "lmx_quadpack_G_K15I"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_G_K15I ( lmx_quadpack_dq_function_type f , double boun , int inf , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 26
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_e8c5411c6cf317f1:
+            []char: symbol "lmx_quadpack_G_K15W"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_G_K15W ( lmx_quadpack_dq_function_type f , double w ( ) , double p1 , double p2 , double p3 , double p4 , int kp , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 30
+            Aliases:
+                []char: item0 "lmx_base_cquadpack_double_0ee9ac2f38"
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_2e6d36976c9173b7:
+            []char: symbol "lmx_quadpack_G_K21"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_G_K21 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 14
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_eec263c026e1be57:
+            []char: symbol "lmx_quadpack_G_K31"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_G_K31 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 16
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_64922beb7488b62e:
+            []char: symbol "lmx_quadpack_G_K41"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_G_K41 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 18
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_dba2592ecfa43e3e:
+            []char: symbol "lmx_quadpack_G_K51"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_G_K51 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 20
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_eb980b36bb702032:
+            []char: symbol "lmx_quadpack_G_K61"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_G_K61 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 22
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_a382b3fa4037ba3e:
+            []char: symbol "lmx_quadpack_dqag"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqag ( lmx_quadpack_dq_function_type f , double a , double b , double epsabs , double epsrel , int irule , double * abserr , int * neval , int * ier , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 45
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_219e355f12062827:
+            []char: symbol "lmx_quadpack_dqage"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqage ( lmx_quadpack_dq_function_type f , double a , double b , double epsabs , double epsrel , int irule , double * abserr , int * neval , int * ier , int * last , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 47
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_9389898cca6fcde1:
+            []char: symbol "lmx_quadpack_dqagi"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqagi ( lmx_quadpack_dq_function_type f , double bound , int inf , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 37
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_72153020ea6b03ef:
+            []char: symbol "lmx_quadpack_dqagp"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqagp ( lmx_quadpack_dq_function_type f , double a , double b , int npts2 , double * points , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 41
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_81215fa712490452:
+            []char: symbol "lmx_quadpack_dqags"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqags ( lmx_quadpack_dq_function_type f , double a , double b , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 39
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_440b608fb8f9d7e0:
+            []char: symbol "lmx_quadpack_dqawc"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqawc ( lmx_quadpack_dq_function_type f , double a , double b , double c , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 82
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_0f4ff5e7194ca835:
+            []char: symbol "lmx_quadpack_dqawce"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqawce ( lmx_quadpack_dq_function_type f , double a , double b , double c , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 84
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_1fbd99f93a607102:
+            []char: symbol "lmx_quadpack_dqawf"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqawf ( lmx_quadpack_dq_function_type f , double a , double omega , int integr , double epsabs , double * abserr , int * neval , int * ier , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 66
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_aafa8fef1ef45378:
+            []char: symbol "lmx_quadpack_dqawfe"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqawfe ( lmx_quadpack_dq_function_type f , double a , double omega , int integr , double epsabs , int limlst , int maxp1 , double * abserr , int * neval , int * ier , double * rslst , double * erlist , int * ierlst , double * * chebmo , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 63
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_e6e672d3c4396ba9:
+            []char: symbol "lmx_quadpack_dqawo"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqawo ( lmx_quadpack_dq_function_type f , double a , double b , double omega , int integr , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 68
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_a4952e18580db977:
+            []char: symbol "lmx_quadpack_dqaws"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqaws ( lmx_quadpack_dq_function_type f , double a , double b , double alfa , double beta , int wgtfunc , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 70
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_b02dabc0d587e44b:
+            []char: symbol "lmx_quadpack_dqawse"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqawse ( lmx_quadpack_dq_function_type f , double a , double b , double alfa , double beta , int wgtfunc , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 72
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_cd789348e974e9da:
+            []char: symbol "lmx_quadpack_dqc25c"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqc25c ( lmx_quadpack_dq_function_type f , double a , double b , double c , double * abserr , int * krul , int * neval , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 80
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_7aa5e37a0eea92f0:
+            []char: symbol "lmx_quadpack_dqc25o"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqc25o ( lmx_quadpack_dq_function_type f , double a , double b , double omega , int integr , int nrmom , int maxp1 , int ksave , double * abserr , int * neval , double * resabs , double * resasc , int * momcom , double * * chebmo , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 56
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_ac5d8c554e2f2dc9:
+            []char: symbol "lmx_quadpack_dqc25s"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqc25s ( lmx_quadpack_dq_function_type f , double a , double b , double bl , double br , double alfa , double beta , double ri [ ] , double rj [ ] , double rg [ ] , double rh [ ] , double * abserr , double * resasc , int wgtfunc , int * nev , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 77
+            Aliases:
+                []char: item0 "lmx_base_cquadpack_double_719eda2837"
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_cc67f6ee532b4a27:
+            []char: symbol "lmx_quadpack_dqcheb"
+            []char: header "lmx_quadpack.h"
+            []char: signature "void lmx_quadpack_dqcheb ( double * x , double * fval , double * cheb12 , double * cheb24 )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 55
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_77bfb95c3e90f9c8:
+            []char: symbol "lmx_quadpack_dqext"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqext ( int * n , double epstab [ ] , double * abserr , double res3la [ ] , int * nres )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 33
+            Aliases:
+                []char: item0 "lmx_base_cquadpack_double_719eda2837"
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_09e8995e5e6c6360:
+            []char: symbol "lmx_quadpack_dqfour"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqfour ( lmx_quadpack_dq_function_type f , double a , double b , double omega , int integr , double epsabs , double epsrel , int icall , int maxp1 , double * abserr , int * neval , int * ier , int * momcom , double * * chebmo , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 59
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_02c064fd694cb0a5:
+            []char: symbol "lmx_quadpack_dqmomo"
+            []char: header "lmx_quadpack.h"
+            []char: signature "void lmx_quadpack_dqmomo ( double alfa , double beta , double ri [ ] , double rj [ ] , double rg [ ] , double rh [ ] , int wgtfunc )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 75
+            Aliases:
+                []char: item0 "lmx_base_cquadpack_double_719eda2837"
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_aae7fd6985114d60:
+            []char: symbol "lmx_quadpack_dqng"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqng ( lmx_quadpack_dq_function_type f , double a , double b , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 43
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_60c93f9fa0e1d57b:
+            []char: symbol "lmx_quadpack_dqsort"
+            []char: header "lmx_quadpack.h"
+            []char: signature "void lmx_quadpack_dqsort ( int limit , int last , int * maxerr , double * ermax , double elist [ ] , int iord [ ] , int * nrmax )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 35
+            Aliases:
+                []char: item0 "lmx_base_cquadpack_double_719eda2837"
+                []char: item1 "lmx_base_cquadpack_int_c4fe8fc2d0"
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_1ac1cfcc2ebda39f:
+            []char: symbol "lmx_quadpack_dqwgtc"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqwgtc ( double x , double c , double p2 , double p3 , double p4 , int kp )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 49
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_fd00fcd6e99cabca:
+            []char: symbol "lmx_quadpack_dqwgto"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqwgto ( double x , double omega , double p2 , double p3 , double p4 , int integr )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 51
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"
+        capi_33fa07ad58d3ad1a:
+            []char: symbol "lmx_quadpack_dqwgts"
+            []char: header "lmx_quadpack.h"
+            []char: signature "double lmx_quadpack_dqwgts ( double x , double a , double b , double alpha , double beta , int integr )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_quadpack.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 53
+            Conditions:
+                []char: item0 "ifndef LMX_QUADPACK_H"
+            Targets:
+                []char: item0 "LMX::quadpack"
+                []char: item1 "LMX::quadrature"

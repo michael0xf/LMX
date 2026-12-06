@@ -12,8 +12,8 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Fusion | [Help](../../docs/core_catalog/bindings/control_extra_fusion.help.lmx) | [Adapters](../../docs/core_catalog/bindings/sensor.lm2#L5) | Inertial-sensor orientation estimation and vector/quaternion math. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/sensor.lm2#L912) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Fusion | [Help](../../docs/core_catalog/bindings/control_extra_fusion.help.lm2) | [Adapters](../../docs/core_catalog/bindings/sensor.lm2#L5) | Inertial-sensor orientation estimation and vector/quaternion math. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/sensor.lm2#L745) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Contents
 
@@ -31,20 +31,264 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 | `data`, `num_values` | Output float array and its capacity in elements. |
 | `count` | Destination for the device count in the returned list. |
 
-- [`sensor\CloseSensor`](../../docs/core_catalog/bindings/sensor.lm2#L972) — Close a sensor previously opened with SDL_OpenSensor().
-- [`sensor\GetSensorData`](../../docs/core_catalog/bindings/sensor.lm2#L920) — Get the current state of an opened sensor.
-- [`sensor\GetSensorFromID`](../../docs/core_catalog/bindings/sensor.lm2#L931)
-- [`sensor\GetSensorID`](../../docs/core_catalog/bindings/sensor.lm2#L977) — Get the instance ID of a sensor.
-- [`sensor\GetSensorName`](../../docs/core_catalog/bindings/sensor.lm2#L982) — Get the implementation dependent name of a sensor.
-- [`sensor\GetSensorNameForID`](../../docs/core_catalog/bindings/sensor.lm2#L936) — Get the implementation dependent name of a sensor.
-- [`sensor\GetSensorNonPortableType`](../../docs/core_catalog/bindings/sensor.lm2#L987) — Get the platform dependent type of a sensor.
-- [`sensor\GetSensorNonPortableTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L941) — Get the platform dependent type of a sensor.
-- [`sensor\GetSensorProperties`](../../docs/core_catalog/bindings/sensor.lm2#L992) — Get the properties associated with a sensor.
-- [`sensor\GetSensorType`](../../docs/core_catalog/bindings/sensor.lm2#L997) — Get the type of a sensor.
-- [`sensor\GetSensorTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L946) — Get the type of a sensor.
-- [`sensor\GetSensors`](../../docs/core_catalog/bindings/sensor.lm2#L962) — Get a list of currently connected sensors.
-- [`sensor\OpenSensor`](../../docs/core_catalog/bindings/sensor.lm2#L951) — Open a sensor for use.
-- [`sensor\UpdateSensors`](../../docs/core_catalog/bindings/sensor.lm2#L1005) — Update the current state of the open sensors.
+- [`sensor\CloseSensor`](../../docs/core_catalog/bindings/sensor.lm2#L885)
+
+  Close a sensor previously opened with SDL_OpenSensor().
+
+  **Call shape:**
+
+  ```lm2
+  sensor\sdl\CloseSensor(sensor := input_sensor)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_sensor.c:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L492) · [SDL_sensor.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L290)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6550226b781facf6).
+
+- [`sensor\GetSensorData`](../../docs/core_catalog/bindings/sensor.lm2#L811)
+
+  Get the current state of an opened sensor.
+
+  **Result:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\sdl\GetSensorData(sensor := input_sensor; data := input_data; num_values := input_num_values)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_sensor.c:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L475) · [SDL_sensor.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L275)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_35fbd87682928b01).
+
+- [`sensor\GetSensorFromID`](../../docs/core_catalog/bindings/sensor.lm2#L788)
+
+  Return the SDL_Sensor associated with an instance ID.
+
+  **Result:** an SDL_Sensor object or NULL on failure; call SDL_GetError() for
+  more information.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\sdl\GetSensorFromID(instance_id := input_instance_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_sensor.c:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L365) · [SDL_sensor.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L210)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_950165937fc50292).
+
+- [`sensor\GetSensorID`](../../docs/core_catalog/bindings/sensor.lm2#L843)
+
+  Get the instance ID of a sensor.
+
+  **Result:** the sensor instance ID, or 0 on failure; call SDL_GetError() for
+  more information.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\sdl\GetSensorID(sensor := input_sensor)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_sensor.c:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L457) · [SDL_sensor.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L264)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a17c09194c9795fe).
+
+- [`sensor\GetSensorName`](../../docs/core_catalog/bindings/sensor.lm2#L865)
+
+  Get the implementation dependent name of a sensor.
+
+  **Result:** the sensor name or NULL on failure; call SDL_GetError() for more
+  information.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\sdl\GetSensorName(sensor := input_sensor)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_sensor.c:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L403) · [SDL_sensor.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L232)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4a8f8ae1dc5b9b3f).
+
+- [`sensor\GetSensorNameForID`](../../docs/core_catalog/bindings/sensor.lm2#L766)
+
+  Get the implementation dependent name of a sensor.
+
+  **Result:** the sensor name, or NULL if `instance_id` is not valid.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\sdl\GetSensorNameForID(instance_id := input_instance_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_sensor.c:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L242) · [SDL_sensor.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L161)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8966b99c8352ffa6).
+
+- [`sensor\GetSensorNonPortableType`](../../docs/core_catalog/bindings/sensor.lm2#L876)
+
+  Get the platform dependent type of a sensor.
+
+  **Result:** the sensor platform dependent type, or -1 if `sensor` is NULL.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\sdl\GetSensorNonPortableType(sensor := input_sensor)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_sensor.c:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L439) · [SDL_sensor.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L254)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7b5a7a1707768e01).
+
+- [`sensor\GetSensorNonPortableTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L777)
+
+  Get the platform dependent type of a sensor.
+
+  **Result:** the sensor platform dependent type, or -1 if `instance_id` is not
+  valid.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\sdl\GetSensorNonPortableTypeForID(instance_id := input_instance_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_sensor.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L186) · [SDL_sensor.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L197)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79f4dfc052322398).
+
+- [`sensor\GetSensorProperties`](../../docs/core_catalog/bindings/sensor.lm2#L832)
+
+  Get the properties associated with a sensor.
+
+  **Result:** a valid property ID on success or 0 on failure; call
+  SDL_GetError() for more information.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\sdl\GetSensorProperties(sensor := input_sensor)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_sensor.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L221) · [SDL_sensor.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L230)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f36eeb82a091742d).
+
+- [`sensor\GetSensorType`](../../docs/core_catalog/bindings/sensor.lm2#L854)
+
+  Get the type of a sensor.
+
+  **Result:** the SDL_SensorType type, or `SDL_SENSOR_INVALID` if `sensor` is
+  NULL.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\sdl\GetSensorType(sensor := input_sensor)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_sensor.c:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L421) · [SDL_sensor.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L243)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cc37b95b3eb3c10d).
+
+- [`sensor\GetSensorTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L755)
+
+  Get the type of a sensor.
+
+  **Result:** the SDL_SensorType, or `SDL_SENSOR_INVALID` if `instance_id` is
+  not valid.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\sdl\GetSensorTypeForID(instance_id := input_instance_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_sensor.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L173) · [SDL_sensor.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L184)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00f401ece934abd5).
+
+- [`sensor\GetSensors`](../../docs/core_catalog/bindings/sensor.lm2#L898)
+
+  Get a list of currently connected sensors.
+
+  **Result:** a 0 terminated array of sensor instance IDs or NULL on failure;
+  call SDL_GetError() for more information. This should be freed
+  with SDL_free() when it is no longer needed.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\sdl\GetSensors(count := input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_sensor.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L148) · [SDL_sensor.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L159)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b052d524ffee5cf5).
+
+- [`sensor\OpenSensor`](../../docs/core_catalog/bindings/sensor.lm2#L795)
+
+  Open a sensor for use.
+
+  **Result:** an SDL_Sensor object or NULL on failure; call SDL_GetError() for
+  more information.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\sdl\OpenSensor(instance_id := input_instance_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_sensor.c:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L290) · [SDL_sensor.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L199)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e1136487c5b20fe1).
+
+- [`sensor\UpdateSensors`](../../docs/core_catalog/bindings/sensor.lm2#L820)
+
+  Update the current state of the open sensors.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\sdl\UpdateSensors()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [SDL_sensor.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L299) · [SDL_sensor.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L310)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dffc005f58b07d64).
 
 <a id="purpose-fusion"></a>
 ## Sensor fusion and orientation estimation
@@ -59,30 +303,411 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 | `uncalibrated`, `misalignment`, `sensitivity`, `offset`, `softIronMatrix`, `hardIronOffset` | Raw vector and calibration parameters: misalignment/soft-iron matrices, sensitivity and offsets. |
 | `convention` | NWU, ENU or NED coordinate convention. |
 
-- [`sensor\FusionAhrsGetEarthAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L350)
-- [`sensor\FusionAhrsGetFlags`](../../docs/core_catalog/bindings/sensor.lm2#L355)
-- [`sensor\FusionAhrsGetGravity`](../../docs/core_catalog/bindings/sensor.lm2#L360)
-- [`sensor\FusionAhrsGetInternalStates`](../../docs/core_catalog/bindings/sensor.lm2#L365)
-- [`sensor\FusionAhrsGetLinearAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L370)
-- [`sensor\FusionAhrsGetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L375)
-- [`sensor\FusionAhrsInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L380)
-- [`sensor\FusionAhrsRestart`](../../docs/core_catalog/bindings/sensor.lm2#L385)
-- [`sensor\FusionAhrsSetHeading`](../../docs/core_catalog/bindings/sensor.lm2#L46)
-- [`sensor\FusionAhrsSetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L69)
-- [`sensor\FusionAhrsSetSamplePeriod`](../../docs/core_catalog/bindings/sensor.lm2#L57)
-- [`sensor\FusionAhrsSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L401)
-- [`sensor\FusionAhrsSkipStartup`](../../docs/core_catalog/bindings/sensor.lm2#L390)
-- [`sensor\FusionAhrsUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L119)
-- [`sensor\FusionAhrsUpdateExternalHeading`](../../docs/core_catalog/bindings/sensor.lm2#L105)
-- [`sensor\FusionAhrsUpdateNoMagnetometer`](../../docs/core_catalog/bindings/sensor.lm2#L132)
-- [`sensor\FusionBiasGetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L411)
-- [`sensor\FusionBiasInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L416)
-- [`sensor\FusionBiasSetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L91)
-- [`sensor\FusionBiasSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L427)
-- [`sensor\FusionBiasUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L80)
-- [`sensor\FusionCompass`](../../docs/core_catalog/bindings/sensor.lm2#L196)
-- [`sensor\FusionModelInertial`](../../docs/core_catalog/bindings/sensor.lm2#L297) — Gyroscope and accelerometer sensor model.
-- [`sensor\FusionModelMagnetic`](../../docs/core_catalog/bindings/sensor.lm2#L309)
+- [`sensor\FusionAhrsGetEarthAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L81)
+
+  Returns the earth acceleration.
+
+  **Result:** Earth acceleration in g.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionAhrsGetEarthAcceleration(ahrs := input_ahrs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionAhrs.c:506](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L506) · [FusionAhrs.h:127](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L127)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_42ea576fdd179681).
+
+- [`sensor\FusionAhrsGetFlags`](../../docs/core_catalog/bindings/sensor.lm2#L48)
+
+  Returns the flags.
+
+  **Result:** Flags.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionAhrsGetFlags(ahrs := input_ahrs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionAhrs.c:553](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L553) · [FusionAhrs.h:131](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L131)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_8e43735e0344f0a3).
+
+- [`sensor\FusionAhrsGetGravity`](../../docs/core_catalog/bindings/sensor.lm2#L88)
+
+  Returns the direction of gravity.
+
+  **Result:** Direction of gravity as a unit vector.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionAhrsGetGravity(ahrs := input_ahrs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionAhrs.c:488](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L488) · [FusionAhrs.h:123](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L123)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_be1318cb7cc1a833).
+
+- [`sensor\FusionAhrsGetInternalStates`](../../docs/core_catalog/bindings/sensor.lm2#L59)
+
+  Returns the internal states.
+
+  **Result:** Internal states.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionAhrsGetInternalStates(ahrs := input_ahrs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionAhrs.c:536](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L536) · [FusionAhrs.h:129](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L129)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_31623832b395a578).
+
+- [`sensor\FusionAhrsGetLinearAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L95)
+
+  Returns the linear acceleration.
+
+  **Result:** Linear acceleration in g.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionAhrsGetLinearAcceleration(ahrs := input_ahrs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionAhrs.c:497](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L497) · [FusionAhrs.h:125](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L125)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_3271a64aea65db7a).
+
+- [`sensor\FusionAhrsGetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L70)
+
+  Returns the quaternion.
+
+  **Result:** Quaternion.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionAhrsGetQuaternion(ahrs := input_ahrs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionAhrs.c:470](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L470) · [FusionAhrs.h:119](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L119)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_5e37f6e3b0ff843b).
+
+- [`sensor\FusionAhrsInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L13)
+
+  Initialises the AHRS structure.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionAhrsInitialise(ahrs := input_ahrs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionAhrs.c:65](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L65) · [FusionAhrs.h:103](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L103)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_c67c71481b79fcca).
+
+- [`sensor\FusionAhrsRestart`](../../docs/core_catalog/bindings/sensor.lm2#L19)
+
+  Restarts the AHRS algorithm.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionAhrsRestart(ahrs := input_ahrs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionAhrs.c:113](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L113) · [FusionAhrs.h:109](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L109)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_7ff3f79cec07aebb).
+
+- [`sensor\FusionAhrsSetHeading`](../../docs/core_catalog/bindings/sensor.lm2#L446)
+
+  Sets the heading.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionAhrsSetHeading(ahrs := input_ahrs; heading := input_heading)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionAhrs.c:568](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L568) · [FusionAhrs.h:133](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L133)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_f5c7bea81bbc53e6).
+
+- [`sensor\FusionAhrsSetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L470)
+
+  Sets the quaternion.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionAhrsSetQuaternion(ahrs := input_ahrs; quaternion := input_quaternion)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionAhrs.c:479](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L479) · [FusionAhrs.h:121](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L121)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_9fa27daae68e38bf).
+
+- [`sensor\FusionAhrsSetSamplePeriod`](../../docs/core_catalog/bindings/sensor.lm2#L458)
+
+  Sets the sample period. The sample period must be approximately equal to the current settings. This function is intended to be called before each algorithm update to compensate for gyroscope sample clock errors.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionAhrsSetSamplePeriod(ahrs := input_ahrs; samplePeriod := input_samplePeriod)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionAhrs.c:102](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L102) · [FusionAhrs.h:107](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L107)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_e44944b8c962200d).
+
+- [`sensor\FusionAhrsSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L388)
+
+  Sets the settings.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionAhrsSetSettings(ahrs := input_ahrs; settings := input_settings)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionAhrs.c:74](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L74) · [FusionAhrs.h:105](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L105)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_59fca9fc6c8a3e2f).
+
+- [`sensor\FusionAhrsSkipStartup`](../../docs/core_catalog/bindings/sensor.lm2#L26)
+
+  Skips startup. This function is intended to be called before the first algorithm update when the initial orientation is already known.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionAhrsSkipStartup(ahrs := input_ahrs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionAhrs.c:137](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L137) · [FusionAhrs.h:111](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L111)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_78a42c12935d4572).
+
+- [`sensor\FusionAhrsUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L404)
+
+  Updates the AHRS algorithm using the gyroscope, accelerometer, and magnetometer.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionAhrsUpdate(ahrs := input_ahrs; gyroscope := input_gyroscope; accelerometer := input_accelerometer; magnetometer := input_magnetometer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionAhrs.c:147](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L147) · [FusionAhrs.h:113](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L113)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_1cd9124b3ec908f2).
+
+- [`sensor\FusionAhrsUpdateExternalHeading`](../../docs/core_catalog/bindings/sensor.lm2#L420)
+
+  Updates the AHRS algorithm using the gyroscope, accelerometer, and an external measurement of heading.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionAhrsUpdateExternalHeading(ahrs := input_ahrs; gyroscope := input_gyroscope; accelerometer := input_accelerometer; heading := input_heading)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionAhrs.c:442](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L442) · [FusionAhrs.h:117](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L117)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_8c2330c4add6a873).
+
+- [`sensor\FusionAhrsUpdateNoMagnetometer`](../../docs/core_catalog/bindings/sensor.lm2#L434)
+
+  Updates the AHRS algorithm using the gyroscope and accelerometer.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionAhrsUpdateNoMagnetometer(ahrs := input_ahrs; gyroscope := input_gyroscope; accelerometer := input_accelerometer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionAhrs.c:427](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L427) · [FusionAhrs.h:115](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L115)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_54055d5cdb39db85).
+
+- [`sensor\FusionBiasGetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L107)
+
+  Returns the gyroscope offset.
+
+  **Result:** Gyroscope offset in degrees per second.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionBiasGetOffset(bias := input_bias)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionBias.c:85](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.c#L85) · [FusionBias.h:53](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.h#L53)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_be0112f7c0cc6633).
+
+- [`sensor\FusionBiasInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L36)
+
+  Initialises the bias structure.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionBiasInitialise(bias := input_bias)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionBias.c:33](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.c#L33) · [FusionBias.h:47](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.h#L47)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_34fbc5f6932b6c23).
+
+- [`sensor\FusionBiasSetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L497)
+
+  Sets the gyroscope offset.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionBiasSetOffset(bias := input_bias; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionBias.c:94](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.c#L94) · [FusionBias.h:55](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.h#L55)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_9162f777b693ce80).
+
+- [`sensor\FusionBiasSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L509)
+
+  Sets the settings.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionBiasSetSettings(bias := input_bias; settings := input_settings)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionBias.c:43](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.c#L43) · [FusionBias.h:49](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.h#L49)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_dbfb7945985828c5).
+
+- [`sensor\FusionBiasUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L485)
+
+  Updates the bias algorithm and returns the offset-corrected gyroscope. This function must be called for every gyroscope sample at the configured sample rate.
+
+  **Result:** Offset-corrected gyroscope in degrees per second.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionBiasUpdate(bias := input_bias; gyroscope := input_gyroscope)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionBias.c:54](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.c#L54) · [FusionBias.h:51](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.h#L51)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_59c9f5d3e31cdfd0).
+
+- [`sensor\FusionCompass`](../../docs/core_catalog/bindings/sensor.lm2#L643)
+
+  Calculates magnetic heading.
+
+  **Result:** Magnetic heading in degrees.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionCompass(accelerometer := input_accelerometer; magnetometer := input_magnetometer; convention := input_convention)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionCompass.c:16](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionCompass.c#L16) · [FusionCompass.h:19](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionCompass.h#L19)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_6a728d8d6d52e9bc).
+
+- [`sensor\FusionModelInertial`](../../docs/core_catalog/bindings/sensor.lm2#L599)
+
+  Gyroscope and accelerometer sensor model.
+
+  **Result:** Calibrated gyroscope or accelerometer.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionModelInertial(uncalibrated := input_uncalibrated; misalignment := input_misalignment; sensitivity := input_sensitivity; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionModel.h:19](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionModel.h#L19) · [FusionModel.h:27](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionModel.h#L27)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_aa61c5d1e387690f).
+
+- [`sensor\FusionModelMagnetic`](../../docs/core_catalog/bindings/sensor.lm2#L581)
+
+  Magnetometer sensor model.
+
+  **Result:** Calibrated magnetometer.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionModelMagnetic(uncalibrated := input_uncalibrated; softIronMatrix := input_softIronMatrix; hardIronOffset := input_hardIronOffset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionModel.h:31](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionModel.h#L31) · [FusionModel.h:38](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionModel.h#L38)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_4771c47c4edbc4f7).
 
 <a id="purpose-math"></a>
 ## Vectors, matrices and quaternions
@@ -93,63 +718,553 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 | `s`, `value`, `x` | Scalar multiplier or numeric-operation input. |
 | `degrees`, `radians` | Angle in degrees/radians for explicit unit conversion. |
 
-- [`sensor\FusionArcSin`](../../docs/core_catalog/bindings/sensor.lm2#L449) — Returns the arc sine of a value.
-- [`sensor\FusionDegreesToRadians`](../../docs/core_catalog/bindings/sensor.lm2#L437) — Converts degrees to radians.
-- [`sensor\FusionFastInverseSqrt`](../../docs/core_catalog/bindings/sensor.lm2#L455) — Calculates the reciprocal of the square root.
-- [`sensor\FusionMatrixMultiply`](../../docs/core_catalog/bindings/sensor.lm2#L227) — Returns the multiplication of a matrix and a vector: M * v.
-- [`sensor\FusionMatrixScale`](../../docs/core_catalog/bindings/sensor.lm2#L12) — Returns a scaled matrix.
-- [`sensor\FusionQuaternionAdd`](../../docs/core_catalog/bindings/sensor.lm2#L144) — Returns the sum of two quaternions.
-- [`sensor\FusionQuaternionHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L149) — Returns the Hadamard (element-wise) product.
-- [`sensor\FusionQuaternionNorm`](../../docs/core_catalog/bindings/sensor.lm2#L237) — Returns the quaternion norm.
-- [`sensor\FusionQuaternionNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L242) — Returns the quaternion norm squared.
-- [`sensor\FusionQuaternionNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L247) — Returns the normalised quaternion.
-- [`sensor\FusionQuaternionProduct`](../../docs/core_catalog/bindings/sensor.lm2#L154) — Returns the quaternion product: a * b.
-- [`sensor\FusionQuaternionScale`](../../docs/core_catalog/bindings/sensor.lm2#L23) — Returns a scaled quaternion.
-- [`sensor\FusionQuaternionSum`](../../docs/core_catalog/bindings/sensor.lm2#L252) — Returns the sum of the elements.
-- [`sensor\FusionQuaternionToEuler`](../../docs/core_catalog/bindings/sensor.lm2#L257) — Converts a quaternion to Euler angles.
-- [`sensor\FusionQuaternionToMatrix`](../../docs/core_catalog/bindings/sensor.lm2#L262) — Converts a quaternion to a rotation matrix.
-- [`sensor\FusionQuaternionVectorProduct`](../../docs/core_catalog/bindings/sensor.lm2#L273) — Returns the quaternion-vector product: q * v.
-- [`sensor\FusionRadiansToDegrees`](../../docs/core_catalog/bindings/sensor.lm2#L443) — Converts radians to degrees.
-- [`sensor\FusionVectorAdd`](../../docs/core_catalog/bindings/sensor.lm2#L159) — Returns the sum of two vectors.
-- [`sensor\FusionVectorCross`](../../docs/core_catalog/bindings/sensor.lm2#L164) — Returns the cross product: a cross b.
-- [`sensor\FusionVectorDot`](../../docs/core_catalog/bindings/sensor.lm2#L169) — Returns the dot product.
-- [`sensor\FusionVectorEqual`](../../docs/core_catalog/bindings/sensor.lm2#L174) — Returns true if the vectors are equal.
-- [`sensor\FusionVectorHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L179) — Returns the Hadamard (element-wise) product.
-- [`sensor\FusionVectorIsZero`](../../docs/core_catalog/bindings/sensor.lm2#L319) — Returns true if the vector is zero.
-- [`sensor\FusionVectorNorm`](../../docs/core_catalog/bindings/sensor.lm2#L324) — Returns the vector magnitude.
-- [`sensor\FusionVectorNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L329) — Returns the vector magnitude squared.
-- [`sensor\FusionVectorNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L334) — Returns the normalised vector.
-- [`sensor\FusionVectorScale`](../../docs/core_catalog/bindings/sensor.lm2#L34) — Returns a scaled vector.
-- [`sensor\FusionVectorSubtract`](../../docs/core_catalog/bindings/sensor.lm2#L184) — Returns the subtraction of two vectors: a - b.
-- [`sensor\FusionVectorSum`](../../docs/core_catalog/bindings/sensor.lm2#L339) — Returns the sum of the elements.
+- [`sensor\FusionArcSin`](../../docs/core_catalog/bindings/sensor.lm2#L364)
+
+  Returns the arc sine of a value. Out of range values are clamped to avoid a NaN result.
+
+  **Result:** Arc sine of the value.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionArcSin(value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:139](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L139) · [FusionMath.h:145](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L145)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_b18000eeb1985988).
+
+- [`sensor\FusionDegreesToRadians`](../../docs/core_catalog/bindings/sensor.lm2#L342)
+
+  Converts degrees to radians.
+
+  **Result:** Radians.
+
+  **LMX example:**
+
+  ```lm2
+  sensor\fusion\FusionDegreesToRadians(180.0)
+  ```
+
+  Source-grounded example from the component help. Expected result: 3.141592653589793. Execution: NOT_RUN.
+
+  Source: [FusionMath.h:118](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L118) · [FusionMath.h:123](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L123)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_dfee8ba25a523c7d).
+
+- [`sensor\FusionFastInverseSqrt`](../../docs/core_catalog/bindings/sensor.lm2#L376)
+
+  Calculates the reciprocal of the square root. See https://pizer.wordpress.com/2008/10/12/fast-inverse-square-root/
+
+  **Result:** Reciprocal of the square root of x.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionFastInverseSqrt(x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:160](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L160) · [FusionMath.h:166](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L166)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_ec8de1bb8135359f).
+
+- [`sensor\FusionMatrixMultiply`](../../docs/core_catalog/bindings/sensor.lm2#L523)
+
+  Returns the multiplication of a matrix and a vector: M * v.
+
+  **Result:** Multiplication of a matrix and a vector.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionMatrixMultiply(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:506](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L506) · [FusionMath.h:512](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L512)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_759132bf635fd23f).
+
+- [`sensor\FusionMatrixScale`](../../docs/core_catalog/bindings/sensor.lm2#L537)
+
+  Returns a scaled matrix.
+
+  **Result:** Scaled matrix.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionMatrixScale(m := input_m; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:483](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L483) · [FusionMath.h:489](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L489)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_4d7830d7412f265f).
+
+- [`sensor\FusionQuaternionAdd`](../../docs/core_catalog/bindings/sensor.lm2#L133)
+
+  Returns the sum of two quaternions.
+
+  **Result:** Sum of two quaternions.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionQuaternionAdd(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:341](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L341) · [FusionMath.h:347](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L347)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_b4c472f1e46a1b36).
+
+- [`sensor\FusionQuaternionHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L141)
+
+  Returns the Hadamard (element-wise) product.
+
+  **Result:** Hadamard (element-wise) product.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionQuaternionHadamard(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:386](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L386) · [FusionMath.h:392](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L392)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_72c8501d62a919ac).
+
+- [`sensor\FusionQuaternionNorm`](../../docs/core_catalog/bindings/sensor.lm2#L193)
+
+  Returns the quaternion norm.
+
+  **Result:** Quaternion norm.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionQuaternionNorm(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:458](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L458) · [FusionMath.h:463](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L463)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_201b67b38aa81548).
+
+- [`sensor\FusionQuaternionNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L200)
+
+  Returns the quaternion norm squared.
+
+  **Result:** Quaternion norm squared.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionQuaternionNormSquared(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:449](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L449) · [FusionMath.h:454](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L454)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_75befd6da64c69ed).
+
+- [`sensor\FusionQuaternionNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L182)
+
+  Returns the normalised quaternion.
+
+  **Result:** Normalised quaternion.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionQuaternionNormalise(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:467](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L467) · [FusionMath.h:472](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L472)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_57cacfb8e74f78b1).
+
+- [`sensor\FusionQuaternionProduct`](../../docs/core_catalog/bindings/sensor.lm2#L149)
+
+  Returns the quaternion product: a * b.
+
+  **Result:** Quaternion product.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionQuaternionProduct(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:404](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L404) · [FusionMath.h:410](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L410)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_6ae9c3e734513099).
+
+- [`sensor\FusionQuaternionScale`](../../docs/core_catalog/bindings/sensor.lm2#L565)
+
+  Returns a scaled quaternion.
+
+  **Result:** Scaled quaternion.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionQuaternionScale(q := input_q; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:359](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L359) · [FusionMath.h:365](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L365)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_9555842eeb11ffbf).
+
+- [`sensor\FusionQuaternionSum`](../../docs/core_catalog/bindings/sensor.lm2#L207)
+
+  Returns the sum of the elements.
+
+  **Result:** Sum of the elements.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionQuaternionSum(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:377](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L377) · [FusionMath.h:382](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L382)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_2cf6f6c42310e9ac).
+
+- [`sensor\FusionQuaternionToEuler`](../../docs/core_catalog/bindings/sensor.lm2#L160)
+
+  Converts a quaternion to Euler angles.
+
+  **Result:** Euler angles.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionQuaternionToEuler(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:562](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L562) · [FusionMath.h:571](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L571)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_03c4e193bdcaf6ff).
+
+- [`sensor\FusionQuaternionToMatrix`](../../docs/core_catalog/bindings/sensor.lm2#L171)
+
+  Converts a quaternion to a rotation matrix.
+
+  **Result:** Rotation matrix.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionQuaternionToMatrix(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:530](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L530) · [FusionMath.h:539](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L539)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_e0e0ed3c0b0faf65).
+
+- [`sensor\FusionQuaternionVectorProduct`](../../docs/core_catalog/bindings/sensor.lm2#L551)
+
+  Returns the quaternion-vector product: q * v. The vector is treated as a quaternion with w = 0.
+
+  **Result:** Quaternion-vector product.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionQuaternionVectorProduct(q := input_q; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:426](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L426) · [FusionMath.h:433](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L433)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_be35048c3fefb59e).
+
+- [`sensor\FusionRadiansToDegrees`](../../docs/core_catalog/bindings/sensor.lm2#L353)
+
+  Converts radians to degrees.
+
+  **Result:** Degrees.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionRadiansToDegrees(radians := input_radians)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:127](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L127) · [FusionMath.h:132](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L132)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_35c7a1c25d1d4f6d).
+
+- [`sensor\FusionVectorAdd`](../../docs/core_catalog/bindings/sensor.lm2#L233)
+
+  Returns the sum of two vectors.
+
+  **Result:** Sum of two vectors.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionVectorAdd(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:203](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L203) · [FusionMath.h:209](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L209)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_c7ea014fad2437f9).
+
+- [`sensor\FusionVectorCross`](../../docs/core_catalog/bindings/sensor.lm2#L241)
+
+  Returns the cross product: a cross b.
+
+  **Result:** Cross product.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionVectorCross(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:280](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L280) · [FusionMath.h:286](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L286)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_7889087a92396a4d).
+
+- [`sensor\FusionVectorDot`](../../docs/core_catalog/bindings/sensor.lm2#L283)
+
+  Returns the dot product.
+
+  **Result:** Dot product.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionVectorDot(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:297](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L297) · [FusionMath.h:303](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L303)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_b6b28cbf2b9567e5).
+
+- [`sensor\FusionVectorEqual`](../../docs/core_catalog/bindings/sensor.lm2#L270)
+
+  Returns true if the vectors are equal.
+
+  **Result:** True if the vectors are equal.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionVectorEqual(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:191](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L191) · [FusionMath.h:197](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L197)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_44f740c921eef6bc).
+
+- [`sensor\FusionVectorHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L249)
+
+  Returns the Hadamard (element-wise) product.
+
+  **Result:** Hadamard (element-wise) product.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionVectorHadamard(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:263](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L263) · [FusionMath.h:269](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L269)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_20d9d586701c5734).
+
+- [`sensor\FusionVectorIsZero`](../../docs/core_catalog/bindings/sensor.lm2#L305)
+
+  Returns true if the vector is zero.
+
+  **Result:** True if the vector is zero.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionVectorIsZero(v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:182](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L182) · [FusionMath.h:187](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L187)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_dae2363464d74ddf).
+
+- [`sensor\FusionVectorNorm`](../../docs/core_catalog/bindings/sensor.lm2#L316)
+
+  Returns the vector magnitude.
+
+  **Result:** Vector magnitude.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionVectorNorm(v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:316](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L316) · [FusionMath.h:321](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L321)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_a9bea39014c06d51).
+
+- [`sensor\FusionVectorNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L323)
+
+  Returns the vector magnitude squared.
+
+  **Result:** Vector magnitude squared.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionVectorNormSquared(v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:307](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L307) · [FusionMath.h:312](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L312)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_a94df8d27e4f179c).
+
+- [`sensor\FusionVectorNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L294)
+
+  Returns the normalised vector.
+
+  **Result:** Normalised vector.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionVectorNormalise(v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:325](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L325) · [FusionMath.h:330](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L330)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_0b84d7006acb1d6e).
+
+- [`sensor\FusionVectorScale`](../../docs/core_catalog/bindings/sensor.lm2#L627)
+
+  Returns a scaled vector.
+
+  **Result:** Scaled vector.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionVectorScale(v := input_v; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:237](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L237) · [FusionMath.h:243](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L243)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_be8af8241c0f719e).
+
+- [`sensor\FusionVectorSubtract`](../../docs/core_catalog/bindings/sensor.lm2#L257)
+
+  Returns the subtraction of two vectors: a - b.
+
+  **Result:** Subtraction of two vectors.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionVectorSubtract(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:220](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L220) · [FusionMath.h:226](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L226)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_76a3850b6af6b646).
+
+- [`sensor\FusionVectorSum`](../../docs/core_catalog/bindings/sensor.lm2#L330)
+
+  Returns the sum of the elements.
+
+  **Result:** Sum of the elements.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionVectorSum(v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionMath.h:254](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L254) · [FusionMath.h:259](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L259)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_c46b4c0d52f40eed).
 
 <a id="example-capi_dfee8ba25a523c7d"></a>
 ### Example: `sensor\FusionDegreesToRadians`
 
 Convert 180 degrees to radians.
 
-```lmx
+```lm2
 Examples:
     usage:
-        float: degrees 180.0
+        c.lmx_control_extra_fusion_readonly_float_b970c677c6: degrees 180.0
         return: float
         run:
             return: sensor\FusionDegreesToRadians(degrees := degrees)
 ```
 
-In CODE, call this example with concrete arguments:
+With these initialized values, the call in CODE is:
 
-```lmx
-C99Help_control_extra_fusion\Examples\usage\run(180.0)
+```lm2
+C99Help_control_extra_fusion\Examples\usage\run()
 ```
 
-Results in order: `3.141592653589793`. Tolerance: `0.000001`.
+The check expects the native result: `3.141592653589793 ± 0.000001`.
 
+[LMX example](../../docs/core_catalog/bindings/control_extra_fusion.help.lm2#L41) · [LMX test](../../docs/core_catalog/bindings/control_extra_fusion.help.lm2#L53)
 
-The example check expects: `3.141592653589793`.
-
-[LMX example](../../docs/core_catalog/bindings/control_extra_fusion.help.lmx#L43) · [LMX test](../../docs/core_catalog/bindings/control_extra_fusion.help.lmx#L57)
-
+Test execution status: `NOT_RUN`.
 
 <a id="purpose-configuration"></a>
 ## Options and events
@@ -159,8 +1274,58 @@ The example check expects: `3.141592653589793`.
 | `alignment`, `convention` | Sensor axis permutation/directions and coordinate convention; `ToString` functions return their names. |
 | `sensor` | Three-component Fusion measurement vector; `FusionRemap` returns it with the selected axis permutation and signs. |
 
-- [`sensor\FusionConventionToString`](../../docs/core_catalog/bindings/sensor.lm2#L216)
-- [`sensor\FusionRemap`](../../docs/core_catalog/bindings/sensor.lm2#L284) — Remaps the sensor axes to the body frame.
-- [`sensor\FusionRemapAlignmentToString`](../../docs/core_catalog/bindings/sensor.lm2#L206)
+- [`sensor\FusionConventionToString`](../../docs/core_catalog/bindings/sensor.lm2#L119)
+
+  Returns a string representation of the earth axes convention.
+
+  **Result:** String representation of the earth axes convention.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionConventionToString(convention := input_convention)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionConvention.c:15](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionConvention.c#L15) · [FusionConvention.h:26](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionConvention.h#L26)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_05764c99e17b0f39).
+
+- [`sensor\FusionRemap`](../../docs/core_catalog/bindings/sensor.lm2#L613)
+
+  Remaps the sensor axes to the body frame.
+
+  **Result:** Sensor remapped to the body frame.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionRemap(sensor := input_sensor; alignment := input_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionRemap.h:60](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionRemap.h#L60) · [FusionRemap.h:66](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionRemap.h#L66)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_2f13d24f58d1e3fa).
+
+- [`sensor\FusionRemapAlignmentToString`](../../docs/core_catalog/bindings/sensor.lm2#L219)
+
+  Returns a string representation of the alignment.
+
+  **Result:** String representation of the alignment.
+
+  **Call shape:**
+
+  ```lm2
+  sensor\fusion\FusionRemapAlignmentToString(alignment := input_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [FusionRemap.c:15](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionRemap.c#L15) · [FusionRemap.h:55](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionRemap.h#L55)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_6b842cf432c65c1e).
 
 [All operator groups](../operators.en.md)

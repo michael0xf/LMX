@@ -1,0 +1,92 @@
+C99Help_base_mpdecimal:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "base:mpdecimal"
+    []char: revision "2026-12-06"
+    []char: adapterFile "number.lm2"
+    []char: nativeFile "native/base_mpdecimal.lmx"
+    []char: methodGuide "help/base_mpdecimal.md#method-capi_f065b1982630f0cd"
+    Brief:
+        []char: title "mpdecimal arithmetic"
+        []char: summary "Arbitrary-precision decimal arithmetic controlled by explicit rounding and status contexts. Decimal values require the corresponding allocation/cleanup discipline."
+        []char: operation "Query the arithmetic radix."
+        []char: nativeSymbol "mpd_radix"
+        []char: cDeclaration "long mpd_radix ( void )"
+        []char: nativeResult "long"
+        []char: resultModel "c.long"
+        []char: adapterResult "c.long"
+        []char: version "4.0.1"
+        []char: license "BSD-2-Clause"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char: upstreamNote00 "The quiet API writes status flags supplied by the caller; initialize and inspect that status for each independent operation."
+        []char: upstreamNote01 "Release decimal objects with mpd_del and strings allocated by mpdecimal with mpd_free."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "mpdecimal — десятичная арифметика"
+            []char: summary "Десятичная арифметика произвольной точности с явными контекстами округления и состояния. Значения создаются и освобождаются соответствующими операциями библиотеки."
+            []char: operation "Чтение основания системы счисления."
+            []char: upstreamNote00 "Функции quiet записывают флаги состояния в переменную вызывающего кода. Для каждой независимой операции её нужно инициализировать и проверить."
+            []char: upstreamNote01 "Объекты десятичных чисел освобождайте через mpd_del, а строки, выделенные mpdecimal, — через mpd_free."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        []char: entry "capi_f065b1982630f0cd"
+        []char: adapter "number\\decimal\\radix"
+        []char: call "number\\decimal\\radix"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: c.long
+            run:
+                return: number\decimal\radix()
+    ---
+    Tests:
+        []char: file "base_mpdecimal.help.lm2"
+        []char: entry "C99Help_base_mpdecimal\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_base_mpdecimal\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Query the arithmetic radix."
+        behavior:
+            return: int
+            check:
+                c.long: actual00 C99Help_base_mpdecimal\Examples\usage\run()
+                if: actual00 != (10)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c"
+            int: line 397
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "mpd_radix returns the constant 10."
+            []char: sha256 "04f7291a2f132e6faa562f67ed7d59625584ec10e23bcad79c5f7412ac1eab39"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/examples/collection/precision.c"
+            int: line 1
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            []char: sha256 "09909b1ab7f24bfb69ea3f1e6907f04a0130a3abf38d38bdc9b2f2588e3a7194"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/examples/checks/scientific/precision_mpdecimal.c"
+            int: line 1
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            []char: sha256 "745a2d801d822012d3f2014802af0fde921c87c8d5225dffe9998d1a15ad74e5"
+        upstream000:
+            []char: url "https://www.bytereef.org/mpdecimal/doc/libmpdec/decimals.html"
+            []char: review "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream001:
+            []char: url "https://www.bytereef.org/mpdecimal/doc/libmpdec/arithmetic.html"
+            []char: review "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream002:
+            []char: url "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-4.0.1.tar.gz"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream003:
+            []char: url "https://www.bytereef.org/mpdecimal/"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

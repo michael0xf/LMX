@@ -12,7 +12,7 @@ Establish an SSH session, verify the remote peer’s key and authenticate the us
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libssh2 | [Help](../../docs/core_catalog/bindings/systems_libssh2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L31967) | SSH2 connections, remote commands and SCP/SFTP file transfer. |
+| libssh2 | [Help](../../docs/core_catalog/bindings/systems_libssh2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L24650) | SSH2 connections, remote commands and SCP/SFTP file transfer. |
 
 ## Contents
 
@@ -37,14 +37,139 @@ Settings control subsequent work; a callback connects an event to an application
 | `cbtype`, `callback`, `errcode`, `errmsg` | cbtype selects the callback role. Set_last_error stores errcode and errmsg in the session. |
 | `want_reply`, `interval`, `timeout` | want_reply requests a keepalive reply; interval is seconds between checks. Set_timeout takes milliseconds and 0 disables the timeout. Set_read_timeout takes seconds; a value ≤ 0 selects 60 seconds. |
 
-- [`net\ssh\keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L32243)
-- [`net\ssh\session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L33408)
-- [`net\ssh\session_callback_set`](../../docs/core_catalog/bindings/net.lm2#L32146)
-- [`net\ssh\session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L32133)
-- [`net\ssh\session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L32059)
-- [`net\ssh\session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L32158)
-- [`net\ssh\session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L32255)
-- [`net\ssh\session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32260)
+- [`net\ssh\keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L25720)
+
+  libssh2_keepalive_config()
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\keepalive_config(session := input_session; want_reply := input_want_reply; interval := input_interval)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [keepalive.c:43](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/keepalive.c#L43) · [libssh2.h:1459](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1459)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_922b44198dec93cf).
+
+- [`net\ssh\session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L25513)
+
+  libssh2_session_banner_set Set the local banner to use in the server handshake.
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\session_banner_set(session := input_session; banner := input_banner)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [session.c:386](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L386) · [libssh2.h:662](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L662)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d49326b6895bfa61).
+
+- [`net\ssh\session_callback_set`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d434939f4decbffd)
+
+  'type cast': from function pointer to data pointer
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [session.c:569](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L569) · [libssh2.h:660](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L660)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d434939f4decbffd).
+
+- [`net\ssh\session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L25706)
+
+  libssh2_session_callback_set2
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\session_callback_set2(session := input_session; cbtype := input_cbtype; callback := input_callback)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [session.c:485](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L485) · [libssh2.h:656](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L656)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_41d2708655d39350).
+
+- [`net\ssh\session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L25591)
+
+  libssh2_session_set_blocking
+
+  **Upstream usage excerpt:**
+
+  ```c
+      fprintf(stderr, "Could not initialize SSH session.\n");
+      goto shutdown;
+  }
+
+  /* Since we have set non-blocking, tell libssh2 we are blocking */
+  libssh2_session_set_blocking(session, 1);
+
+  /* ... start it up. This will trade welcome banners, exchange keys,
+   * and setup crypto, compression, and MAC layers
+   */
+  rc = libssh2_session_handshake(session, sock);
+  if(rc) {
+      fprintf(stderr, "Failure establishing SSH session: %d\n", rc);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [session.c:1458](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1458) · [libssh2.h:988](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L988)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_dec40dc1cf20fe86).
+
+- [`net\ssh\session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L25645)
+
+  libssh2_session_set_last_error
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\session_set_last_error(session := input_session; errcode := input_errcode; errmsg := input_errmsg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [session.c:1397](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1397) · [libssh2.h:699](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L699)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_08db38349e9ff476).
+
+- [`net\ssh\session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L25560)
+
+  libssh2_session_set_read_timeout
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\session_set_read_timeout(session := input_session; timeout := input_timeout)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [session.c:1501](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1501) · [libssh2.h:999](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L999)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_206ddc39c1b4d003).
+
+- [`net\ssh\session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L25567)
+
+  libssh2_session_set_timeout
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\session_set_timeout(session := input_session; timeout := input_timeout)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [session.c:1480](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1480) · [libssh2.h:995](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L995)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_3c73ef10426fa31a).
 
 ### Operations on working state
 
@@ -57,17 +182,215 @@ The following methods operate on the selected family’s state and data.
 | `errmsg`, `errmsg_len`, `want_buf` | Last_error returns text and its byte length; want_buf requests an allocated copy instead of the internal pointer. Release the copy with libssh2_free. |
 | `method_type`, `prefs`, `algs` | method_type selects an algorithm category. prefs supplies preferences, methods returns the negotiated algorithm, and supported_algs returns available names through algs. |
 
-- [`net\ssh\keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L33464)
-- [`net\ssh\session_abstract`](../../docs/core_catalog/bindings/net.lm2#L33347)
-- [`net\ssh\session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L32196)
-- [`net\ssh\session_flag`](../../docs/core_catalog/bindings/net.lm2#L32105)
-- [`net\ssh\session_handshake`](../../docs/core_catalog/bindings/net.lm2#L32283)
-- [`net\ssh\session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L33382)
-- [`net\ssh\session_last_error`](../../docs/core_catalog/bindings/net.lm2#L32418)
-- [`net\ssh\session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L32182)
-- [`net\ssh\session_methods`](../../docs/core_catalog/bindings/net.lm2#L32081)
-- [`net\ssh\session_startup`](../../docs/core_catalog/bindings/net.lm2#L32092)
-- [`net\ssh\session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L32170)
+- [`net\ssh\keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L25759)
+
+  libssh2_keepalive_send()
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\keepalive_send(session := input_session; seconds_to_next := input_seconds_to_next)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [libssh2.h:1476](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1476) · [libssh2.h:1484](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1484)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b3e06160e6e38e7b).
+
+- [`net\ssh\session_abstract`](../../docs/core_catalog/bindings/net.lm2#L26360)
+
+  libssh2_session_abstract Retrieve a pointer to the abstract property
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\session_abstract(session := input_session)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [session.c:1323](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1323) · [libssh2.h:651](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L651)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_47aa38ff0fa10c0f).
+
+- [`net\ssh\session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L25676)
+
+  libssh2_session_disconnect_ex
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\session_disconnect_ex(session := input_session; reason := input_reason; description := input_description; lang := input_lang)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [session.c:1240](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1240) · [libssh2.h:674](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L674)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b2a6c5a7294a0702).
+
+- [`net\ssh\session_flag`](../../docs/core_catalog/bindings/net.lm2#L25691)
+
+  libssh2_session_flag
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\session_flag(session := input_session; flag := input_flag; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [session.c:1414](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1414) · [libssh2.h:704](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L704)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b1ea56fab3b87cda).
+
+- [`net\ssh\session_handshake`](../../docs/core_catalog/bindings/net.lm2#L25290)
+
+  libssh2_session_handshake
+
+  **Result:** 0 on success, or non-zero on failure
+
+  **Upstream usage excerpt:**
+
+  ```c
+  libssh2_session_set_blocking(session, 1);
+
+  /* ... start it up. This will trade welcome banners, exchange keys,
+   * and setup crypto, compression, and MAC layers
+   */
+  rc = libssh2_session_handshake(session, sock);
+  if(rc) {
+      fprintf(stderr, "Failure establishing SSH session: %d\n", rc);
+      goto shutdown;
+  }
+
+  /* At this point we have not yet authenticated.  The first thing to do
+   * is check the hostkey's fingerprint against our known hosts Your app
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [session.c:865](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L865) · [libssh2.h:672](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L672)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_0f77e79cdd32c328).
+
+- [`net\ssh\session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L26303)
+
+  libssh2_session_last_errno
+
+  **Upstream usage excerpt:**
+
+  ```c
+  fprintf(stderr, "libssh2_sftp_init().\n");
+  do {
+      sftp_session = libssh2_sftp_init(session);
+
+      if(!sftp_session) {
+          if(libssh2_session_last_errno(session) == LIBSSH2_ERROR_EAGAIN) {
+              fprintf(stderr, "non-blocking init\n");
+              waitsocket(sock, session); /* now we wait */
+          }
+          else {
+              fprintf(stderr, "Unable to init SFTP session\n");
+              goto shutdown;
+          }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [session.c:1387](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1387) · [libssh2.h:698](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L698)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_3ec512da8f82916d).
+
+- [`net\ssh\session_last_error`](../../docs/core_catalog/bindings/net.lm2#L25808)
+
+  libssh2_session_last_error
+
+  **Upstream usage excerpt:**
+
+  ```c
+
+  /* Exec non-blocking on the remote host */
+  do {
+      channel = libssh2_channel_open_session(session);
+      if(channel ||
+         libssh2_session_last_error(session, NULL, NULL, 0) !=
+         LIBSSH2_ERROR_EAGAIN)
+          break;
+      waitsocket(sock, session);
+  } while(1);
+  if(!channel) {
+      fprintf(stderr, "Error\n");
+      exit(1);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [session.c:1332](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1332) · [libssh2.h:695](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L695)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_0ce0e800cd9a0091).
+
+- [`net\ssh\session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L25659)
+
+  libssh2_session_method_pref Set preferred method
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\session_method_pref(session := input_session; method_type := input_method_type; prefs := input_prefs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [kex.c:4188](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/kex.c#L4188) · [libssh2.h:690](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L690)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_719b0229e833d928).
+
+- [`net\ssh\session_methods`](../../docs/core_catalog/bindings/net.lm2#L25615)
+
+  libssh2_session_methods
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\session_methods(session := input_session; method_type := input_method_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [session.c:1256](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1256) · [libssh2.h:693](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L693)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_acda8a99e838a70d).
+
+- [`net\ssh\session_startup`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2e7e2cc2bee2615a)
+
+  libssh2_session_startup
+
+  **Result:** 0 on success, or non-zero on failure
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [session.c:884](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L884) · [libssh2.h:670](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L670)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2e7e2cc2bee2615a).
+
+- [`net\ssh\session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L25630)
+
+  libssh2_session_supported_algs()
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\session_supported_algs(session := input_session; method_type := input_method_type; algs := input_algs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [kex.c:4325](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/kex.c#L4325) · [libssh2.h:630](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L630)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_cfa87105ea531c6e).
 
 ### State and parameter queries
 
@@ -75,42 +398,102 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `session` is an existing session; the query returns its banner, blocking mode, or timeout. Get_timeout returns milliseconds; get_read_timeout returns seconds.
 
-- [`net\ssh\session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L33352)
-- [`net\ssh\session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L33367)
-- [`net\ssh\session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L33372)
-- [`net\ssh\session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L33377)
+- [`net\ssh\session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L26259)
+
+  libssh2_session_banner_get Get the remote banner (server ID string)
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\session_banner_get(session := input_session)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [session.c:1943](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1943) · [libssh2.h:706](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L706)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6e6338cbe1ee54d4).
+
+- [`net\ssh\session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L26297)
+
+  libssh2_session_get_blocking
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\session_get_blocking(session := input_session)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [session.c:1469](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1469) · [libssh2.h:990](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L990)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a6a231b558cfc21e).
+
+- [`net\ssh\session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26269)
+
+  libssh2_session_get_read_timeout
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\session_get_read_timeout(session := input_session)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [session.c:1515](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1515) · [libssh2.h:1001](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1001)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4b844768fb82112d).
+
+- [`net\ssh\session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L26275)
+
+  libssh2_session_get_timeout
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\session_get_timeout(session := input_session)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [session.c:1491](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1491) · [libssh2.h:997](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L997)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_9804452fd85ac2ba).
 
 <a id="example-capi_a6a231b558cfc21e"></a>
-#### Example: `net\ssh\session_get_blocking`
+#### Call template: `net\ssh\session_get_blocking`
 
 Set a fresh session to nonblocking mode and read back the mode flag.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        @c.LIBSSH2_SESSION: session
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: net\ssh\libssh2\prepared\session_get_blocking(request := activeRequest)
+            return: net\ssh\session_get_blocking(session := session)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
-| `arg_session` | A valid newly allocated LIBSSH2_SESSION after libssh2_session_set_blocking(session,0). |
+| `session` | A valid newly allocated LIBSSH2_SESSION after libssh2_session_set_blocking(session,0). |
 
 Conditions of this example:
 
 - Initialize the library and allocate the session successfully. No socket, handshake or remote host is needed for this accessor.
 - The fixture owns the session and frees it through libssh2_session_free before ending the library lifecycle.
 
-The example check expects: `0`.
+The check expects the native result: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/systems_libssh2.help.lmx#L47) · [LMX test](../../docs/core_catalog/bindings/systems_libssh2.help.lmx#L63)
+[LMX example](../../docs/core_catalog/bindings/systems_libssh2.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/systems_libssh2.help.lm2#L60)
 
+Test execution status: `NOT_RUN`.
 
 ### Completion and release
 
@@ -118,7 +501,33 @@ Completion operations close an exchange or release resources owned by an object.
 
 `session` is the SSH session to free; a successful return ends its lifetime.
 
-- [`net\ssh\session_free`](../../docs/core_catalog/bindings/net.lm2#L33362)
+- [`net\ssh\session_free`](../../docs/core_catalog/bindings/net.lm2#L26291)
+
+  libssh2_session_free
+
+  **Upstream usage excerpt:**
+
+  ```c
+
+  shutdown:
+
+      if(session) {
+          libssh2_session_disconnect(session, "Normal Shutdown");
+          libssh2_session_free(session);
+      }
+
+      if(sock != LIBSSH2_INVALID_SOCKET) {
+          shutdown(sock, 2);
+          LIBSSH2_SOCKET_CLOSE(sock);
+      }
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [session.c:1169](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1169) · [libssh2.h:682](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L682)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b648ae195fcbd073).
 
 ### State preparation and reset
 
@@ -129,7 +538,15 @@ Creation and initialization prepare working state; reset returns it to the start
 | `my_alloc`, `my_free`, `my_realloc` | Optional allocation, release, and resizing functions for the new session; NULL selects the default function. |
 | `abstract` | User pointer associated with the session and supplied to its callbacks. |
 
-- [`net\ssh\session_init_ex`](../../docs/core_catalog/bindings/net.lm2#L31987)
+- [`net\ssh\session_init_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_1db83bfcf9a7d16e)
+
+  Session API
+
+  **Call form:** argument my_alloc: compound C declarator needs source resolution; argument my_free: compound C declarator needs source resolution; argument my_realloc: compound C declarator needs source resolution
+
+  Source: [session.c:432](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L432) · [libssh2.h:644](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L644)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_1db83bfcf9a7d16e).
 
 <a id="purpose-authentication"></a>
 ## Authentication and keys
@@ -151,36 +568,548 @@ The following methods operate on the selected family’s state and data.
 | `filename`, `line`, `len`, `type`, `known`, `buffer`, `buflen`, `outlen`, `comment`, `commentlen` | Readfile/writeline reads or writes records in format type; line/comment have byte lengths. Writeline formats known into buffer of capacity buflen and reports outlen. For session_hostkey, len/type are key-length/type outputs. |
 | `name`, `name_len`, `blob`, `blob_len`, `attrs`, `num_attrs`, `overwrite`, `num_keys`, `pkey_list`, `banner` | Public-key management takes a name, binary data, and num_attrs attributes; overwrite permits replacement. List_fetch returns num_keys records through pkey_list. Userauth_banner returns a greeting through banner. |
 
-- [`net\ssh\agent_connect`](../../docs/core_catalog/bindings/net.lm2#L33066)
-- [`net\ssh\agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L33071)
-- [`net\ssh\agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L33086)
-- [`net\ssh\agent_sign`](../../docs/core_catalog/bindings/net.lm2#L32512)
-- [`net\ssh\agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L33121)
-- [`net\ssh\channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L33151)
-- [`net\ssh\hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L32070)
-- [`net\ssh\knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L32564)
-- [`net\ssh\knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L32531)
-- [`net\ssh\knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L32547)
-- [`net\ssh\knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L32346)
-- [`net\ssh\knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L33262)
-- [`net\ssh\knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L32308)
-- [`net\ssh\knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L32615)
-- [`net\ssh\knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L32313)
-- [`net\ssh\knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L32463)
-- [`net\ssh\publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L32748)
-- [`net\ssh\publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L33311)
-- [`net\ssh\publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L32730)
-- [`net\ssh\session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L33425)
-- [`net\ssh\userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L33392)
-- [`net\ssh\userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L33413)
-- [`net\ssh\userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L32960)
-- [`net\ssh\userauth_keyboard_interactive_ex`](../../docs/core_catalog/bindings/net.lm2#L32863)
-- [`net\ssh\userauth_list`](../../docs/core_catalog/bindings/net.lm2#L32761)
-- [`net\ssh\userauth_password_ex`](../../docs/core_catalog/bindings/net.lm2#L32830)
-- [`net\ssh\userauth_publickey`](../../docs/core_catalog/bindings/net.lm2#L32479)
-- [`net\ssh\userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L32879)
-- [`net\ssh\userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L32683)
-- [`net\ssh\userauth_publickey_sk`](../../docs/core_catalog/bindings/net.lm2#L32635)
+- [`net\ssh\agent_connect`](../../docs/core_catalog/bindings/net.lm2#L26132)
+
+  libssh2_agent_connect()
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\agent_connect(agent := input_agent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [agent.c:808](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L808) · [libssh2.h:1355](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1355)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f4a34fad7704030c).
+
+- [`net\ssh\agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L26138)
+
+  libssh2_agent_disconnect()
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\agent_disconnect(agent := input_agent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [agent.c:962](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L962) · [libssh2.h:1421](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1421)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_1ecb223bb7401e6e).
+
+- [`net\ssh\agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L26144)
+
+  libssh2_agent_list_identities()
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\agent_list_identities(agent := input_agent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [agent.c:828](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L828) · [libssh2.h:1365](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1365)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_3b175b5881bd333f).
+
+- [`net\ssh\agent_sign`](../../docs/core_catalog/bindings/net.lm2#L24720)
+
+  libssh2_agent_sign()
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\agent_sign(agent := input_agent; identity := input_identity; sig := input_sig; s_len := input_s_len; data := input_data; d_len := input_d_len; method := input_method; method_len := input_method_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [agent.c:911](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L911) · [libssh2.h:1404](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1404)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c14b67e02db40f2d).
+
+- [`net\ssh\agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L24695)
+
+  libssh2_agent_userauth()
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\agent_userauth(agent := input_agent; username := input_username; identity := input_identity)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [agent.c:881](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L881) · [libssh2.h:1392](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1392)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_cef5e4bd797a009c).
+
+- [`net\ssh\channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L26188)
+
+  libssh2_channel_request_auth_agent
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_request_auth_agent(channel := input_channel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:1213](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1213) · [libssh2.h:883](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L883)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_1a92a97867dee381).
+
+- [`net\ssh\hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L25603)
+
+  libssh2_hostkey_hash
+
+  **Upstream usage excerpt:**
+
+  ```c
+  /* At this point we have not yet authenticated.  The first thing to do
+   * is check the hostkey's fingerprint against our known hosts Your app
+   * may have it hard coded, may go to a file, may present it to the
+   * user, that's your call
+   */
+  fingerprint = libssh2_hostkey_hash(session, LIBSSH2_HOSTKEY_HASH_SHA1);
+  fprintf(stderr, "Fingerprint: ");
+  for(i = 0; i < 20; i++) {
+      fprintf(stderr, "%02X ", (unsigned char)fingerprint[i]);
+  }
+  fprintf(stderr, "\n");
+
+  /* check what authentication methods are available */
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [hostkey.c:1383](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1383) · [libssh2.h:684](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L684)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b29d195275c1b6a0).
+
+- [`net\ssh\knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L25089)
+
+  libssh2_knownhost_add
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\knownhost_add(hosts := input_hosts; host := input_host; salt := input_salt; key := input_key; keylen := input_keylen; typemask := input_typemask; store := input_store)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [knownhost.c:261](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L261) · [libssh2.h:1158](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1158)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_25c6910a61a3edcb).
+
+- [`net\ssh\knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L25116)
+
+  libssh2_knownhost_addc()
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\knownhost_addc(hosts := input_hosts; host := input_host; salt := input_salt; key := input_key; keylen := input_keylen; comment := input_comment; commentlen := input_commentlen; typemask := input_typemask; store := input_store)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [knownhost.c:294](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L294) · [libssh2.h:1164](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1164)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b36be01363a6c0ad).
+
+- [`net\ssh\knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L25139)
+
+  libssh2_knownhost_check()
+
+  **Result:** LIBSSH2_KNOWNHOST_CHECK_* values, see below
+
+  LIBSSH2_KNOWNHOST_CHECK_FAILURE
+  LIBSSH2_KNOWNHOST_CHECK_NOTFOUND
+  LIBSSH2_KNOWNHOST_CHECK_MATCH
+  LIBSSH2_KNOWNHOST_CHECK_MISMATCH
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\knownhost_check(hosts := input_hosts; host := input_host; key := input_key; keylen := input_keylen; typemask := input_typemask; knownhost := input_knownhost)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [knownhost.c:499](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L499) · [libssh2.h:1199](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1199)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_7dabfdfc1ca7606c).
+
+- [`net\ssh\knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L25066)
+
+  this function is identital to the above one, but also takes a port argument that allows libssh2 to do a better check
+
+  **Result:** LIBSSH2_KNOWNHOST_CHECK_FAILURE
+  LIBSSH2_KNOWNHOST_CHECK_NOTFOUND
+  LIBSSH2_KNOWNHOST_CHECK_MATCH
+  LIBSSH2_KNOWNHOST_CHECK_MISMATCH
+
+  **Upstream usage excerpt:**
+
+  ```c
+                              LIBSSH2_KNOWNHOST_FILE_OPENSSH);
+
+  fingerprint = libssh2_session_hostkey(session, &len, &type);
+  if(fingerprint) {
+      struct libssh2_knownhost *host;
+      int check = libssh2_knownhost_checkp(nh, hostname, 22,
+                                           fingerprint, len,
+                                           LIBSSH2_KNOWNHOST_TYPE_PLAIN|
+                                           LIBSSH2_KNOWNHOST_KEYENC_RAW,
+                                           &host);
+
+      fprintf(stderr, "Host check: %d, key: %s\n", check,
+              (check <= LIBSSH2_KNOWNHOST_CHECK_MISMATCH) ?
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [knownhost.c:527](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L527) · [libssh2.h:1229](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1229)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4bf9e2b984771692).
+
+- [`net\ssh\knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L25189)
+
+  libssh2_knownhost_del()
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\knownhost_del(hosts := input_hosts; entry := input_entry)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [knownhost.c:562](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L562) · [libssh2.h:1238](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1238)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2bfbf83ba1fdf475).
+
+- [`net\ssh\knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L25015)
+
+  libssh2_knownhost_readfile()
+
+  **Upstream usage excerpt:**
+
+  ```c
+      /* eeek, do cleanup here */
+      return 2;
+  }
+
+  /* read all hosts from here */
+  libssh2_knownhost_readfile(nh, "known_hosts",
+                             LIBSSH2_KNOWNHOST_FILE_OPENSSH);
+
+  /* store all known hosts to here */
+  libssh2_knownhost_writefile(nh, "dumpfile",
+                              LIBSSH2_KNOWNHOST_FILE_OPENSSH);
+
+  fingerprint = libssh2_session_hostkey(session, &len, &type);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [knownhost.c:950](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L950) · [libssh2.h:1270](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1270)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_fb03d0be8dc139a2).
+
+- [`net\ssh\knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L25040)
+
+  libssh2_knownhost_readline()
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\knownhost_readline(hosts := input_hosts; line := input_line; len := input_len; type := input_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [knownhost.c:850](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L850) · [libssh2.h:1258](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1258)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_3d2af56b34609659).
+
+- [`net\ssh\knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L25023)
+
+  libssh2_knownhost_writefile()
+
+  **Upstream usage excerpt:**
+
+  ```c
+  /* read all hosts from here */
+  libssh2_knownhost_readfile(nh, "known_hosts",
+                             LIBSSH2_KNOWNHOST_FILE_OPENSSH);
+
+  /* store all known hosts to here */
+  libssh2_knownhost_writefile(nh, "dumpfile",
+                              LIBSSH2_KNOWNHOST_FILE_OPENSSH);
+
+  fingerprint = libssh2_session_hostkey(session, &len, &type);
+  if(fingerprint) {
+      struct libssh2_knownhost *host;
+      int check = libssh2_knownhost_checkp(nh, hostname, 22,
+                                           fingerprint, len,
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [knownhost.c:1194](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L1194) · [libssh2.h:1306](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1306)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2c138bfd0cd9a675).
+
+- [`net\ssh\knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L25160)
+
+  libssh2_knownhost_writeline()
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\knownhost_writeline(hosts := input_hosts; known := input_known; buffer := input_buffer; buflen := input_buflen; outlen := input_outlen; type := input_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [libssh2.h:1287](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1287) · [libssh2.h:1300](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1300)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_959f615e4685c70b).
+
+- [`net\ssh\publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L25249)
+
+  libssh2_publickey_add_ex
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\publickey_add_ex(pkey := input_pkey; name := input_name; name_len := input_name_len; blob := input_blob; blob_len := input_blob_len; overwrite := input_overwrite; num_attrs := input_num_attrs; attrs := input_attrs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [publickey.c:583](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L583) · [libssh2_publickey.h:90](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L90)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c8fc0a4d736106dd).
+
+- [`net\ssh\publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L25264)
+
+  libssh2_publickey_list_fetch Fetch a list of supported public key from a server
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\publickey_list_fetch(pkey := input_pkey; num_keys := input_num_keys; pkey_list := input_pkey_list)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [publickey.c:818](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L818) · [libssh2_publickey.h:115](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L115)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b5dba35622047202).
+
+- [`net\ssh\publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L25224)
+
+  libssh2_publickey_remove_ex Remove an existing publickey so that authentication can no longer be performed using it
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\publickey_remove_ex(pkey := input_pkey; name := input_name; name_len := input_name_len; blob := input_blob; blob_len := input_blob_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [publickey.c:732](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L732) · [libssh2_publickey.h:104](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L104)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_787cf16e0a8d3973).
+
+- [`net\ssh\session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L25823)
+
+  libssh2_session_hostkey
+
+  **Upstream usage excerpt:**
+
+  ```c
+
+  /* store all known hosts to here */
+  libssh2_knownhost_writefile(nh, "dumpfile",
+                              LIBSSH2_KNOWNHOST_FILE_OPENSSH);
+
+  fingerprint = libssh2_session_hostkey(session, &len, &type);
+  if(fingerprint) {
+      struct libssh2_knownhost *host;
+      int check = libssh2_knownhost_checkp(nh, hostname, 22,
+                                           fingerprint, len,
+                                           LIBSSH2_KNOWNHOST_TYPE_PLAIN|
+                                           LIBSSH2_KNOWNHOST_KEYENC_RAW,
+                                           &host);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [hostkey.c:1472](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1472) · [libssh2.h:687](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L687)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_1ca62bf4663872fe).
+
+- [`net\ssh\userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L26310)
+
+  libssh2_userauth_authenticated
+
+  **Result:** 0 if not yet authenticated
+  1 if already authenticated
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\userauth_authenticated(session := input_session)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [userauth.c:271](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L271) · [libssh2.h:714](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L714)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_dcbe8b7dab6343f5).
+
+- [`net\ssh\userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L25772)
+
+  libssh2_userauth_banner
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\userauth_banner(session := input_session; banner := input_banner)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [userauth.c:247](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L247) · [libssh2.h:712](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L712)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2f63f6fe3c1e96a0).
+
+- [`net\ssh\userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L25397)
+
+  libssh2_userauth_hostbased_fromfile_ex Authenticate using a keypair found in the named files
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\userauth_hostbased_fromfile_ex(session := input_session; username := input_username; username_len := input_username_len; publickey := input_publickey; privatekey := input_privatekey; passphrase := input_passphrase; hostname := input_hostname; hostname_len := input_hostname_len; local_username := input_local_username; local_username_len := input_local_username_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [userauth.c:1235](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L1235) · [libssh2.h:756](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L756)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_7f2103dcb411aac4).
+
+- [`net\ssh\userauth_keyboard_interactive_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5c25bd71c5fa0b69)
+
+  response_callback is provided with filled by library prompts array, but client must allocate and fill individual responses. Responses array is already allocated. Responses data will be freed by libssh2 after callback return, but before subsequent callback invocation.
+
+  **Call form:** argument response_callback: compound C declarator needs source resolution
+
+  Source: [userauth.c:2368](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2368) · [libssh2.h:788](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L788)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5c25bd71c5fa0b69).
+
+- [`net\ssh\userauth_list`](../../docs/core_catalog/bindings/net.lm2#L25528)
+
+  Userauth API
+
+  **Upstream usage excerpt:**
+
+  ```c
+      fprintf(stderr, "%02X ", (unsigned char)fingerprint[i]);
+  }
+  fprintf(stderr, "\n");
+
+  /* check what authentication methods are available */
+  userauthlist = libssh2_userauth_list(session, username,
+                                       (unsigned int)strlen(username));
+  if(userauthlist) {
+      fprintf(stderr, "Authentication methods: %s\n", userauthlist);
+      if(strstr(userauthlist, "password")) {
+          auth_pw |= 1;
+      }
+      if(strstr(userauthlist, "keyboard-interactive")) {
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [userauth.c:230](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L230) · [libssh2.h:708](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L708)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_39c7acb5656ff490).
+
+- [`net\ssh\userauth_password_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6d47999b1b28d253)
+
+  libssh2_userauth_password_ex
+
+  **Call form:** argument passwd_change_cb: compound C declarator needs source resolution
+
+  Source: [userauth.c:541](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L541) · [libssh2.h:717](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L717)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6d47999b1b28d253).
+
+- [`net\ssh\userauth_publickey`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_80c74a563918c3b1)
+
+  libssh2_userauth_publickey_ex Authenticate using an external callback function
+
+  **Call form:** argument sign_callback: compound C declarator needs source resolution
+
+  Source: [userauth.c:2068](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2068) · [libssh2.h:747](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L747)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_80c74a563918c3b1).
+
+- [`net\ssh\userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L25311)
+
+  libssh2_userauth_publickey_fromfile_ex Authenticate using a keypair found in the named files
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\userauth_publickey_fromfile_ex(session := input_session; username := input_username; username_len := input_username_len; publickey := input_publickey; privatekey := input_privatekey; passphrase := input_passphrase)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [userauth.c:2043](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2043) · [libssh2.h:732](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L732)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4c6e8a25c016e258).
+
+- [`net\ssh\userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L25422)
+
+  libssh2_userauth_publickey_frommemory Authenticate using a keypair from memory
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\userauth_publickey_frommemory(session := input_session; username := input_username; username_len := input_username_len; publickeyfiledata := input_publickeyfiledata; publickeyfiledata_len := input_publickeyfiledata_len; privatekeyfiledata := input_privatekeyfiledata; privatekeyfiledata_len := input_privatekeyfiledata_len; passphrase := input_passphrase)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [userauth.c:2013](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2013) · [libssh2.h:779](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L779)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_53d7382f4479ca49).
+
+- [`net\ssh\userauth_publickey_sk`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_440751f915e4f005)
+
+  libssh2_userauth_publickey_sk
+
+  **Call form:** argument sign_callback: compound C declarator needs source resolution
+
+  Source: [userauth.c:2387](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2387) · [libssh2.h:808](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L808)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_440751f915e4f005).
 
 ### Completion and release
 
@@ -191,10 +1120,81 @@ Completion operations close an exchange or release resources owned by an object.
 | `agent`, `hosts` | Agent object or known-host collection released by the corresponding free function. |
 | `pkey`, `pkey_list` | List_free releases pkey_list obtained from subsystem pkey; shutdown closes the subsystem itself. |
 
-- [`net\ssh\agent_free`](../../docs/core_catalog/bindings/net.lm2#L33076)
-- [`net\ssh\knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L33251)
-- [`net\ssh\publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L33322)
-- [`net\ssh\publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L33299)
+- [`net\ssh\agent_free`](../../docs/core_catalog/bindings/net.lm2#L26153)
+
+  libssh2_agent_free()
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\agent_free(agent := input_agent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [agent.c:977](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L977) · [libssh2.h:1431](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1431)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a612651f2d8bd1a7).
+
+- [`net\ssh\knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L26216)
+
+  libssh2_knownhost_free()
+
+  **Upstream usage excerpt:**
+
+  ```c
+  }
+  else {
+      /* eeek, do cleanup here */
+      return 3;
+  }
+  libssh2_knownhost_free(nh);
+
+  if(strlen(password) != 0) {
+      /* We could authenticate via password */
+      while((rc = libssh2_userauth_password(session, username, password)) ==
+            LIBSSH2_ERROR_EAGAIN);
+      if(rc) {
+          fprintf(stderr, "Authentication by password failed.\n");
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [knownhost.c:595](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L595) · [libssh2.h:1249](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1249)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_16a9392296e547b5).
+
+- [`net\ssh\publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L25276)
+
+  libssh2_publickey_list_free Free a previously fetched list of public keys
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\publickey_list_free(pkey := input_pkey; pkey_list := input_pkey_list)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [publickey.c:1218](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L1218) · [libssh2_publickey.h:119](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L119)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_12c83ff6bd789d63).
+
+- [`net\ssh\publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L26248)
+
+  libssh2_publickey_shutdown Shutdown the publickey subsystem
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\publickey_shutdown(pkey := input_pkey)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [publickey.c:1244](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L1244) · [libssh2_publickey.h:122](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L122)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4a312f4dbe0b3300).
 
 ### State and parameter queries
 
@@ -205,9 +1205,61 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `agent`, `hosts` | Agent object or known-host collection to enumerate; get_identity_path returns the agent socket path. |
 | `prev`, `store` | prev is the previous record, or NULL to start enumeration; store receives the next record. |
 
-- [`net\ssh\agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L33109)
-- [`net\ssh\agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L33081)
-- [`net\ssh\knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L33274)
+- [`net\ssh\agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L24736)
+
+  libssh2_agent_get_identity()
+
+  **Result:** 0 if a fine public key was stored in 'store'
+  1 if end of public keys
+  [negative] on errors
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\agent_get_identity(agent := input_agent; store := input_store; prev := input_prev)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [agent.c:844](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L844) · [libssh2.h:1375](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1375)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c8fb2fa8cd8e04e5).
+
+- [`net\ssh\agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L26122)
+
+  libssh2_agent_get_identity_path()
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\agent_get_identity_path(agent := input_agent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [agent.c:1023](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L1023) · [libssh2.h:1450](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1450)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6278d81e00628fa5).
+
+- [`net\ssh\knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L25176)
+
+  libssh2_knownhost_get()
+
+  **Result:** 0 if a fine host was stored in 'store'
+  1 if end of hosts
+  [negative] on errors
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\knownhost_get(hosts := input_hosts; store := input_store; prev := input_prev)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [knownhost.c:1245](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L1245) · [libssh2.h:1319](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1319)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_df235e6d19d02f1c).
 
 ### State preparation and reset
 
@@ -215,9 +1267,65 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `session` is the session associated with the new agent, known-host collection, or public-key subsystem.
 
-- [`net\ssh\agent_init`](../../docs/core_catalog/bindings/net.lm2#L33332)
-- [`net\ssh\knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L33337)
-- [`net\ssh\publickey_init`](../../docs/core_catalog/bindings/net.lm2#L33342)
+- [`net\ssh\agent_init`](../../docs/core_catalog/bindings/net.lm2#L26320)
+
+  libssh2_agent_init()
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\agent_init(session := input_session)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [agent.c:777](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L777) · [libssh2.h:1346](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1346)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_227f387c01fc0796).
+
+- [`net\ssh\knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L26330)
+
+  libssh2_knownhost_init()
+
+  **Upstream usage excerpt:**
+
+  ```c
+  if(rc) {
+      fprintf(stderr, "Failure establishing SSH session: %d\n", rc);
+      goto shutdown;
+  }
+
+  nh = libssh2_knownhost_init(session);
+  if(!nh) {
+      /* eeek, do cleanup here */
+      return 2;
+  }
+
+  /* read all hosts from here */
+  libssh2_knownhost_readfile(nh, "known_hosts",
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [knownhost.c:87](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L87) · [libssh2.h:1103](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1103)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6c838e22d303555a).
+
+- [`net\ssh\publickey_init`](../../docs/core_catalog/bindings/net.lm2#L26340)
+
+  Publickey Subsystem
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\publickey_init(session := input_session)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [publickey.c:566](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L566) · [libssh2_publickey.h:85](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L85)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_46bcbc15085bfab4).
 
 ### Settings and callbacks
 
@@ -225,7 +1333,21 @@ Settings control subsequent work; a callback connects an event to an application
 
 `agent` is the agent object; `path` supplies its socket path for the subsequent connection.
 
-- [`net\ssh\agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L33097)
+- [`net\ssh\agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L24680)
+
+  libssh2_agent_set_identity_path()
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\agent_set_identity_path(agent := input_agent; path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [agent.c:998](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L998) · [libssh2.h:1440](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1440)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_ac1ee00684dbfb77).
 
 <a id="purpose-channels"></a>
 ## Channels and commands
@@ -238,9 +1360,77 @@ Completion operations close an exchange or release resources owned by an object.
 
 `channel` is the channel: close starts closing it, wait_closed waits for completion, and free releases the channel object.
 
-- [`net\ssh\channel_close`](../../docs/core_catalog/bindings/net.lm2#L33131)
-- [`net\ssh\channel_free`](../../docs/core_catalog/bindings/net.lm2#L33141)
-- [`net\ssh\channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L33161)
+- [`net\ssh\channel_close`](../../docs/core_catalog/bindings/net.lm2#L26164)
+
+  libssh2_channel_close
+
+  **Upstream usage excerpt:**
+
+  ```c
+      }
+      else
+          break;
+  }
+  exitcode = 127;
+  while((rc = libssh2_channel_close(channel)) == LIBSSH2_ERROR_EAGAIN)
+      waitsocket(sock, session);
+
+  if(rc == 0) {
+      exitcode = libssh2_channel_get_exit_status(channel);
+      libssh2_channel_get_exit_signal(channel, &exitsignal,
+                                      NULL, NULL, NULL, NULL, NULL);
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [channel.c:2729](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2729) · [libssh2.h:1045](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1045)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_29cb60341dd84180).
+
+- [`net\ssh\channel_free`](../../docs/core_catalog/bindings/net.lm2#L26176)
+
+  libssh2_channel_free
+
+  **Upstream usage excerpt:**
+
+  ```c
+          fprintf(stderr, "\nGot signal: %s\n", exitsignal);
+      else
+          fprintf(stderr, "\nEXIT: %d bytecount: %ld\n",
+                  exitcode, (long)bytecount);
+
+      libssh2_channel_free(channel);
+      channel = NULL;
+
+  shutdown:
+
+      if(session) {
+          libssh2_session_disconnect(session, "Normal Shutdown");
+          libssh2_session_free(session);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [channel.c:2893](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2893) · [libssh2.h:1047](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1047)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f1699f30b1988a24).
+
+- [`net\ssh\channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L26200)
+
+  libssh2_channel_wait_closed
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_wait_closed(channel := input_channel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:2790](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2790) · [libssh2.h:1046](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1046)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_bc98da778b57d7d3).
 
 ### Operations on working state
 
@@ -256,29 +1446,357 @@ The following methods operate on the selected family’s state and data.
 | `term`, `term_len`, `modes`, `modes_len`, `width`, `height`, `width_px`, `height_px` | PTY takes a terminal name and encoded modes with byte lengths; width/height are columns/rows and width_px/height_px are pixels. |
 | `signame`, `signame_len`, `single_connection`, `auth_proto`, `auth_cookie`, `screen_number` | signame identifies the signal to send. For X11, single_connection limits connections, auth_proto/auth_cookie supplies authentication, and screen_number selects the screen. |
 
-- [`net\ssh\channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L32431)
-- [`net\ssh\channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L32375)
-- [`net\ssh\channel_eof`](../../docs/core_catalog/bindings/net.lm2#L33136)
-- [`net\ssh\channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L32037)
-- [`net\ssh\channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L33284)
-- [`net\ssh\channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L33289)
-- [`net\ssh\channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L32361)
-- [`net\ssh\channel_handle_extended_data`](../../docs/core_catalog/bindings/net.lm2#L32021)
-- [`net\ssh\channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L32026)
-- [`net\ssh\channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L32977)
-- [`net\ssh\channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L32910)
-- [`net\ssh\channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L32225)
-- [`net\ssh\channel_receive_window_adjust`](../../docs/core_catalog/bindings/net.lm2#L33018)
-- [`net\ssh\channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L33032)
-- [`net\ssh\channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L32849)
-- [`net\ssh\channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L33156)
-- [`net\ssh\channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L32577)
-- [`net\ssh\channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L33166)
-- [`net\ssh\channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L33194)
-- [`net\ssh\channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L33205)
-- [`net\ssh\channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L32230)
-- [`net\ssh\channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L32211)
-- [`net\ssh\poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L32010)
+- [`net\ssh\channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L25349)
+
+  libssh2_channel_direct_streamlocal_ex
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_direct_streamlocal_ex(session := input_session; socket_path := input_socket_path; shost := input_shost; sport := input_sport)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:515](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L515) · [libssh2.h:856](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L856)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5b4de338abe80f04).
+
+- [`net\ssh\channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L25479)
+
+  libssh2_channel_direct_tcpip_ex
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_direct_tcpip_ex(session := input_session; host := input_host; port := input_port; shost := input_shost; sport := input_sport)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:437](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L437) · [libssh2.h:850](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L850)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_0d07ae9c9df07499).
+
+- [`net\ssh\channel_eof`](../../docs/core_catalog/bindings/net.lm2#L26170)
+
+  libssh2_channel_eof
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_eof(channel := input_channel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:2538](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2538) · [libssh2.h:1043](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1043)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4bbed693c5d12453).
+
+- [`net\ssh\channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L24906)
+
+  libssh2_channel_flush_ex
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_flush_ex(channel := input_channel; streamid := input_streamid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:1761](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1761) · [libssh2.h:1028](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1028)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c7a3771913413b26).
+
+- [`net\ssh\channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L26237)
+
+  libssh2_channel_forward_accept
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_forward_accept(listener := input_listener)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:859](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L859) · [libssh2.h:870](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L870)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a7569e0363015ed4).
+
+- [`net\ssh\channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L26227)
+
+  libssh2_channel_forward_cancel
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_forward_cancel(listener := input_listener)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:800](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L800) · [libssh2.h:867](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L867)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_84ab3728bf1adf4e).
+
+- [`net\ssh\channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L25368)
+
+  libssh2_channel_forward_listen_ex
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_forward_listen_ex(session := input_session; host := input_host; port := input_port; bound_port := input_bound_port; queue_maxsize := input_queue_maxsize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:690](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L690) · [libssh2.h:861](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L861)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_646dc8de5f49b8cb).
+
+- [`net\ssh\channel_handle_extended_data`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a327227147429239)
+
+  libssh2_channel_handle_extended_data (DEPRECATED, DO NOT USE!)
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [channel.c:2042](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2042) · [libssh2.h:1005](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1005)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a327227147429239).
+
+- [`net\ssh\channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L24894)
+
+  libssh2_channel_handle_extended_data2
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_handle_extended_data2(channel := input_channel; ignore_mode := input_ignore_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:2023](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2023) · [libssh2.h:1008](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1008)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_efdfa59577d4b8a1).
+
+- [`net\ssh\channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L25445)
+
+  Returned by any function that would block during a read/write operation
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_open_ex(session := input_session; channel_type := input_channel_type; channel_type_len := input_channel_type_len; window_size := input_window_size; packet_size := input_packet_size; message := input_message; message_len := input_message_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:352](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L352) · [libssh2.h:835](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L835)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_8795cf0e3701a886).
+
+- [`net\ssh\channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L24782)
+
+  libssh2_channel_process_startup
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_process_startup(channel := input_channel; request := input_request; request_len := input_request_len; message := input_message; message_len := input_message_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:1628](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1628) · [libssh2.h:922](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L922)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_ae41489e08b6da18).
+
+- [`net\ssh\channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L24977)
+
+  libssh2_channel_read_ex
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_read_ex(channel := input_channel; stream_id := input_stream_id; buf := input_buf; buflen := input_buflen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:2227](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2227) · [libssh2.h:938](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L938)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_201906a64d697ce9).
+
+- [`net\ssh\channel_receive_window_adjust`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6aca0076577e2710)
+
+  libssh2_channel_receive_window_adjust (DEPRECATED, DO NOT USE!)
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [channel.c:1934](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1934) · [libssh2.h:961](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L961)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6aca0076577e2710).
+
+- [`net\ssh\channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L24858)
+
+  libssh2_channel_receive_window_adjust2
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_receive_window_adjust2(channel := input_channel; adjustment := input_adjustment; force := input_force; storewindow := input_storewindow)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:1967](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1967) · [libssh2.h:966](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L966)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_557b5bc57d5cd720).
+
+- [`net\ssh\channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L24763)
+
+  libssh2_channel_request_pty_ex Duh... Request a PTY
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_request_pty_ex(channel := input_channel; term := input_term; term_len := input_term_len; modes := input_modes; modes_len := input_modes_len; width := input_width; height := input_height; width_px := input_width_px; height_px := input_height_px)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:1267](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1267) · [libssh2.h:885](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L885)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d46838c0bd6285d1).
+
+- [`net\ssh\channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L26194)
+
+  libssh2_channel_send_eof
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_send_eof(channel := input_channel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:2521](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2521) · [libssh2.h:1042](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1042)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c7dea1e9c895aacf).
+
+- [`net\ssh\channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L24814)
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_signal_ex(channel := input_channel; signame := input_signame; signame_len := input_signame_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [libssh2.h:916](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L916)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_617e229cdc8a9574).
+
+- [`net\ssh\channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L26206)
+
+  libssh2_channel_wait_eof
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_wait_eof(channel := input_channel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:2629](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2629) · [libssh2.h:1044](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1044)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f4f7fb14a0a26456).
+
+- [`net\ssh\channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L24828)
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_window_read_ex(channel := input_channel; read_avail := input_read_avail; window_size_initial := input_window_size_initial)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [libssh2.h:952](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L952)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_00a091b3db677d48).
+
+- [`net\ssh\channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L24841)
+
+  libssh2_channel_window_write_ex
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_window_write_ex(channel := input_channel; window_size_initial := input_window_size_initial)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:2969](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2969) · [libssh2.h:983](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L983)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_98c75183f8d2440e).
+
+- [`net\ssh\channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L24942)
+
+  libssh2_channel_write_ex
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_write_ex(channel := input_channel; stream_id := input_stream_id; buf := input_buf; buflen := input_buflen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:2470](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2470) · [libssh2.h:971](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L971)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_33ed26c8697e55d6).
+
+- [`net\ssh\channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L24925)
+
+  libssh2_channel_x11_req_ex Request X11 forwarding
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_x11_req_ex(channel := input_channel; single_connection := input_single_connection; auth_proto := input_auth_proto; auth_cookie := input_auth_cookie; screen_number := input_screen_number)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:1499](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1499) · [libssh2.h:908](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L908)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_313bc317232d20b7).
+
+- [`net\ssh\poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L24882)
+
+  libssh2_poll_channel_read
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\poll_channel_read(channel := input_channel; extended := input_extended)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [session.c:1525](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1525) · [libssh2.h:948](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L948)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_ced40319b1b973c0).
 
 ### State and parameter queries
 
@@ -290,10 +1808,91 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `exitsignal`, `exitsignal_len`, `errmsg`, `errmsg_len`, `langtag`, `langtag_len` | Outputs receive the exit signal, error description, and language with separate byte lengths. |
 | `width`, `height`, `width_px`, `height_px` | Request_pty_size changes terminal dimensions: columns/rows and optional pixel dimensions. |
 
-- [`net\ssh\channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L33182)
-- [`net\ssh\channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L33146)
-- [`net\ssh\channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L32120)
-- [`net\ssh\sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L33474)
+- [`net\ssh\channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L25000)
+
+  libssh2_channel_get_exit_signal
+
+  **Upstream usage excerpt:**
+
+  ```c
+  while((rc = libssh2_channel_close(channel)) == LIBSSH2_ERROR_EAGAIN)
+      waitsocket(sock, session);
+
+  if(rc == 0) {
+      exitcode = libssh2_channel_get_exit_status(channel);
+      libssh2_channel_get_exit_signal(channel, &exitsignal,
+                                      NULL, NULL, NULL, NULL, NULL);
+  }
+
+  if(exitsignal)
+      fprintf(stderr, "\nGot signal: %s\n", exitsignal);
+  else
+      fprintf(stderr, "\nEXIT: %d bytecount: %ld\n",
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [channel.c:1797](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1797) · [libssh2.h:1035](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1035)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c869d83719fe01ea).
+
+- [`net\ssh\channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L26182)
+
+  libssh2_channel_get_exit_status
+
+  **Upstream usage excerpt:**
+
+  ```c
+  exitcode = 127;
+  while((rc = libssh2_channel_close(channel)) == LIBSSH2_ERROR_EAGAIN)
+      waitsocket(sock, session);
+
+  if(rc == 0) {
+      exitcode = libssh2_channel_get_exit_status(channel);
+      libssh2_channel_get_exit_signal(channel, &exitsignal,
+                                      NULL, NULL, NULL, NULL, NULL);
+  }
+
+  if(exitsignal)
+      fprintf(stderr, "\nGot signal: %s\n", exitsignal);
+  else
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [channel.c:1780](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1780) · [libssh2.h:1034](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1034)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_8c6a767239004f0c).
+
+- [`net\ssh\channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L24960)
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_request_pty_size_ex(channel := input_channel; width := input_width; height := input_height; width_px := input_width_px; height_px := input_height_px)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [libssh2.h:901](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L901)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b28aafd557264b20).
+
+- [`net\ssh\sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L26391)
+
+  libssh2_sftp_get_channel Return the channel of sftp, then caller can control the channel's behavior.
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_get_channel(sftp := input_sftp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:3964](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3964) · [libssh2_sftp.h:226](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L226)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_1f9eb3e647267e4f).
 
 ### Settings and callbacks
 
@@ -304,8 +1903,37 @@ Settings control subsequent work; a callback connects an event to an application
 | `channel`, `blocking` | Channel and blocking-mode flag; the mode is associated with the session containing the channel. |
 | `varname`, `varname_len`, `value`, `value_len` | Remote-process environment variable name and value, each with its byte length. |
 
-- [`net\ssh\channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L31999)
-- [`net\ssh\channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L32924)
+- [`net\ssh\channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L24870)
+
+  libssh2_channel_set_blocking
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_set_blocking(channel := input_channel; blocking := input_blocking)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:1650](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1650) · [libssh2.h:992](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L992)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_076f159eff9774af).
+
+- [`net\ssh\channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L24800)
+
+  libssh2_channel_setenv_ex
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\channel_setenv_ex(channel := input_channel; varname := input_varname; varname_len := input_varname_len; value := input_value; value_len := input_value_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [channel.c:986](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L986) · [libssh2.h:872](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L872)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a893b43d8abf410e).
 
 <a id="purpose-files"></a>
 ## File transfer
@@ -325,32 +1953,443 @@ The following methods operate on the selected family’s state and data.
 | `buffer`, `buffer_maxlen`, `count`, `longentry`, `longentry_maxlen`, `offset` | Read/readdir fills buffer with buffer_maxlen capacity; write reads count bytes. Readdir can return a long listing entry in longentry. Seek sets absolute byte offset offset. |
 | `target`, `target_len`, `link_type` | link_type selects link creation, reading, or path resolution; target is an input path when creating or an output buffer of target_len capacity when reading. |
 
-- [`net\ssh\scp_recv`](../../docs/core_catalog/bindings/net.lm2#L33437)
-- [`net\ssh\scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L33442)
-- [`net\ssh\scp_send64`](../../docs/core_catalog/bindings/net.lm2#L32329)
-- [`net\ssh\scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L32391)
-- [`net\ssh\session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L33357)
-- [`net\ssh\sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L32296)
-- [`net\ssh\sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L33241)
-- [`net\ssh\sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L33220)
-- [`net\ssh\sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L33479)
-- [`net\ssh\sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L32814)
-- [`net\ssh\sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L32993)
-- [`net\ssh\sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L32715)
-- [`net\ssh\sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L32698)
-- [`net\ssh\sftp_read`](../../docs/core_catalog/bindings/net.lm2#L32589)
-- [`net\ssh\sftp_readdir_ex`](../../docs/core_catalog/bindings/net.lm2#L32665)
-- [`net\ssh\sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L32940)
-- [`net\ssh\sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L32785)
-- [`net\ssh\sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L33005)
-- [`net\ssh\sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L32272)
-- [`net\ssh\sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L32800)
-- [`net\ssh\sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L32649)
-- [`net\ssh\sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L32895)
-- [`net\ssh\sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L33225)
-- [`net\ssh\sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L33230)
-- [`net\ssh\sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L32773)
-- [`net\ssh\sftp_write`](../../docs/core_catalog/bindings/net.lm2#L32601)
+- [`net\ssh\scp_recv`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f28f18025ebd8d5b)
+
+  libssh2_scp_recv
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [scp.c:796](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L796) · [libssh2.h:1051](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1051)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f28f18025ebd8d5b).
+
+- [`net\ssh\scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L25460)
+
+  Use libssh2_scp_recv2() for large (> 2GB) file support on windows
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\scp_recv2(session := input_session; path := input_path; sb := input_sb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [scp.c:834](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L834) · [libssh2.h:1055](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1055)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_10b582d6f0c5d488).
+
+- [`net\ssh\scp_send64`](../../docs/core_catalog/bindings/net.lm2#L25332)
+
+  libssh2_scp_send64
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\scp_send64(session := input_session; path := input_path; mode := input_mode; size := input_size; mtime := input_mtime; atime := input_atime)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [scp.c:1172](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L1172) · [libssh2.h:1064](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1064)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f7c5ff43bfaa6a6e).
+
+- [`net\ssh\scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L25500)
+
+  libssh2_scp_send_ex
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\scp_send_ex(session := input_session; path := input_path; mode := input_mode; size := input_size; mtime := input_mtime; atime := input_atime)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [scp.c:1156](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L1156) · [libssh2.h:1059](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1059)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_bdd56adb547cf008).
+
+- [`net\ssh\session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L26285)
+
+  libssh2_session_block_directions
+
+  **Upstream usage excerpt:**
+
+  ```c
+  #if defined(__GNUC__)
+  #pragma GCC diagnostic pop
+  #endif
+
+      /* now make sure we wait in the correct direction */
+      dir = libssh2_session_block_directions(session);
+
+      if(dir & LIBSSH2_SESSION_BLOCK_INBOUND)
+          readfd = &fd;
+
+      if(dir & LIBSSH2_SESSION_BLOCK_OUTBOUND)
+          writefd = &fd;
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [session.c:1930](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1930) · [libssh2.h:702](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L702)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_155648a6f97585a5).
+
+- [`net\ssh\sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L25865)
+
+  libssh2_sftp_fstat_ex Get or Set stat on a file
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_fstat_ex(handle := input_handle; attrs := input_attrs; setstat := input_setstat)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:2523](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2523) · [libssh2_sftp.h:283](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L283)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_bcd4fd3e5b3d0d83).
+
+- [`net\ssh\sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L25879)
+
+  libssh2_sftp_fstatvfs Get filesystem space and inode utilization (requires fstatvfs@openssh.com support on the server)
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_fstatvfs(handle := input_handle; st := input_st)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:3272](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3272) · [libssh2_sftp.h:321](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L321)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4271df1d8bf7937a).
+
+- [`net\ssh\sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L26418)
+
+  libssh2_sftp_fsync Commit data on the handle to disk.
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_fsync(handle := input_handle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:2399](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2399) · [libssh2_sftp.h:269](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L269)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_e5b955b2b6204c5a).
+
+- [`net\ssh\sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L26371)
+
+  libssh2_sftp_last_error Returns the last error code reported by SFTP
+
+  **Upstream usage excerpt:**
+
+  ```c
+  /* Request a file via SFTP */
+  sftp_handle = libssh2_sftp_open(sftp_session, sftppath,
+                                  LIBSSH2_FXF_READ, 0);
+  if(!sftp_handle) {
+      fprintf(stderr, "Unable to open file with SFTP: %ld\n",
+              libssh2_sftp_last_error(sftp_session));
+      goto shutdown;
+  }
+
+  fprintf(stderr, "libssh2_sftp_open() is done, now receive data.\n");
+  do {
+      char mem[1024];
+      ssize_t nread;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [sftp.c:3952](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3952) · [libssh2_sftp.h:225](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L225)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2179e8f3ca5e952b).
+
+- [`net\ssh\sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L25952)
+
+  libssh2_sftp_mkdir_ex Create an SFTP directory
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_mkdir_ex(sftp := input_sftp; path := input_path; path_len := input_path_len; mode := input_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:3528](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3528) · [libssh2_sftp.h:329](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L329)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4b193c5b48d3f857).
+
+- [`net\ssh\sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L26057)
+
+  File / Directory Ops
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_open_ex(sftp := input_sftp; filename := input_filename; filename_len := input_filename_len; flags := input_flags; mode := input_mode; open_type := input_open_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:1361](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1361) · [libssh2_sftp.h:228](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L228)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_447cc4fe1e29752f).
+
+- [`net\ssh\sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L25975)
+
+  libssh2_sftp_open_ex_r
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_open_ex_r(sftp := input_sftp; filename := input_filename; filename_len := input_filename_len; flags := input_flags; mode := input_mode; open_type := input_open_type; attrs := input_attrs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:1379](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1379) · [libssh2_sftp.h:244](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L244)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_85130bc48d4a9b2e).
+
+- [`net\ssh\sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L26036)
+
+  libssh2_sftp_posix_rename_ex Rename a file on the remote server using the posix-rename@openssh.com extension.
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_posix_rename_ex(sftp := input_sftp; source_filename := input_source_filename; srouce_filename_len := input_srouce_filename_len; dest_filename := input_dest_filename; dest_filename_len := input_dest_filename_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:3132](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3132) · [libssh2_sftp.h:306](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L306)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_825dc0350b0b3808).
+
+- [`net\ssh\sftp_read`](../../docs/core_catalog/bindings/net.lm2#L25894)
+
+  libssh2_sftp_read Read from an SFTP file handle
+
+  **Upstream usage excerpt:**
+
+  ```c
+      char mem[1024];
+      ssize_t nread;
+
+      /* loop until we fail */
+      fprintf(stderr, "libssh2_sftp_read().\n");
+      nread = libssh2_sftp_read(sftp_handle, mem, sizeof(mem));
+      if(nread > 0) {
+          write(1, mem, (size_t)nread);
+      }
+      else {
+          break;
+      }
+  } while(1);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [sftp.c:1793](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1793) · [libssh2_sftp.h:255](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L255)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_93a9ba4deae5aca9).
+
+- [`net\ssh\sftp_readdir_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_57278a8942ada1d9)
+
+  **Call form:** argument buffer: unsupported C type specifier
+
+  Source: [libssh2_sftp.h:258](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L258)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_57278a8942ada1d9).
+
+- [`net\ssh\sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L26017)
+
+  Miscellaneous Ops
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_rename_ex(sftp := input_sftp; source_filename := input_source_filename; srouce_filename_len := input_srouce_filename_len; dest_filename := input_dest_filename; dest_filename_len := input_dest_filename_len; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:3003](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3003) · [libssh2_sftp.h:291](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L291)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_0a968e5e684d38e2).
+
+- [`net\ssh\sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L25935)
+
+  libssh2_sftp_rmdir_ex Remove a directory
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_rmdir_ex(sftp := input_sftp; path := input_path; path_len := input_path_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:3632](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3632) · [libssh2_sftp.h:335](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L335)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4ad12504d74337fe).
+
+- [`net\ssh\sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L25906)
+
+  libssh2_sftp_seek Set the read/write pointer to an arbitrary position within the file
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_seek(handle := input_handle; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:2565](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2565) · [libssh2_sftp.h:275](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L275)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b6a32bd3b0c4746a).
+
+- [`net\ssh\sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L25835)
+
+  libssh2_sftp_seek64 Set the read/write pointer to an arbitrary position within the file
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_seek64(handle := input_handle; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:2539](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2539) · [libssh2_sftp.h:276](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L276)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5d90aa1cc207e87c).
+
+- [`net\ssh\sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L26094)
+
+  libssh2_sftp_stat_ex Stat a file or symbolic link
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_stat_ex(sftp := input_sftp; path := input_path; path_len := input_path_len; stat_type := input_stat_type; attrs := input_attrs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:3773](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3773) · [libssh2_sftp.h:341](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L341)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5ba3b6e6b339c446).
+
+- [`net\ssh\sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L26075)
+
+  libssh2_sftp_statvfs_ex Get filesystem space and inode utilization (requires statvfs@openssh.com support on the server)
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_statvfs(sftp := input_sftp; path := input_path; path_len := input_path_len; st := input_st)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:3407](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3407) · [libssh2_sftp.h:324](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L324)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_84afa6da9808c7ce).
+
+- [`net\ssh\sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L25996)
+
+  libssh2_sftp_symlink_ex Read or set a symlink
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_symlink_ex(sftp := input_sftp; path := input_path; path_len := input_path_len; target := input_target; target_len := input_target_len; link_type := input_link_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:3935](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3935) · [libssh2_sftp.h:356](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L356)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a3007cba8463940d).
+
+- [`net\ssh\sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L26428)
+
+  libssh2_sftp_tell Return the current read/write pointer's offset
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_tell(handle := input_handle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:2574](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2574) · [libssh2_sftp.h:280](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L280)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_94d3e65703ee3026).
+
+- [`net\ssh\sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L26402)
+
+  libssh2_sftp_tell64 Return the current read/write pointer's offset
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_tell64(handle := input_handle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:2589](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2589) · [libssh2_sftp.h:281](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L281)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b507f35658462b24).
+
+- [`net\ssh\sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L25921)
+
+  libssh2_sftp_unlink_ex Delete a file from the remote server
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_unlink_ex(sftp := input_sftp; filename := input_filename; filename_len := input_filename_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:2864](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2864) · [libssh2_sftp.h:315](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L315)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c5b364146b72541b).
+
+- [`net\ssh\sftp_write`](../../docs/core_catalog/bindings/net.lm2#L25850)
+
+  libssh2_sftp_write Write data to a file handle
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_write(handle := input_handle; buffer := input_buffer; count := input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:2294](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2294) · [libssh2_sftp.h:267](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L267)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f73e2d46aa018fb8).
 
 ### Completion and release
 
@@ -358,8 +2397,49 @@ Completion operations close an exchange or release resources owned by an object.
 
 `handle` is the file/directory to close; `sftp` is the file-transfer subsystem to shut down.
 
-- [`net\ssh\sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L33215)
-- [`net\ssh\sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L33484)
+- [`net\ssh\sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L26412)
+
+  libssh2_sftp_close_handle
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sftp_close_handle(handle := input_handle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sftp.c:2760](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2760) · [libssh2_sftp.h:271](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L271)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_e16496f5ee64722b).
+
+- [`net\ssh\sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L26381)
+
+  libssh2_sftp_shutdown Shutsdown the SFTP subsystem
+
+  **Upstream usage excerpt:**
+
+  ```c
+              break;
+          }
+      } while(1);
+
+      libssh2_sftp_close(sftp_handle);
+      libssh2_sftp_shutdown(sftp_session);
+
+  shutdown:
+
+      if(session) {
+          libssh2_session_disconnect(session, "Normal Shutdown");
+          libssh2_session_free(session);
+      }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [sftp.c:1125](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1125) · [libssh2_sftp.h:224](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L224)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_366f8f706ec4ad61).
 
 ### State preparation and reset
 
@@ -367,7 +2447,33 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `session` is the established SSH session in which the SFTP subsystem is created.
 
-- [`net\ssh\sftp_init`](../../docs/core_catalog/bindings/net.lm2#L33387)
+- [`net\ssh\sftp_init`](../../docs/core_catalog/bindings/net.lm2#L26350)
+
+  SFTP API
+
+  **Upstream usage excerpt:**
+
+  ```c
+          goto shutdown;
+      }
+  }
+
+  fprintf(stderr, "libssh2_sftp_init().\n");
+  sftp_session = libssh2_sftp_init(session);
+
+  if(!sftp_session) {
+      fprintf(stderr, "Unable to init SFTP session\n");
+      goto shutdown;
+  }
+
+  fprintf(stderr, "libssh2_sftp_open().\n");
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [sftp.c:1031](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1031) · [libssh2_sftp.h:222](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L222)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_dcb0478dd26d6763).
 
 <a id="purpose-resources"></a>
 ## Configuration, resources and diagnostics
@@ -382,16 +2488,202 @@ Settings determine operating mode; error codes and text describe session-operati
 | `data`, `data_len`, `sig`, `sig_len`, `abstract` | Security-key signing reads data_len bytes from data, uses abstract state, and returns the signature and length through sig/sig_len. |
 | `bitmask`, `context`, `callback` | bitmask selects trace categories; callback receives messages and user context. |
 
-- [`net\ssh\banner_set`](../../docs/core_catalog/bindings/net.lm2#L33403)
-- [`net\ssh\base64_decode`](../../docs/core_catalog/bindings/net.lm2#L32494)
-- [`net\ssh\crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L33055)
-- [`net\ssh\exit`](../../docs/core_catalog/bindings/net.lm2#L33499)
-- [`net\ssh\free`](../../docs/core_catalog/bindings/net.lm2#L33453)
-- [`net\ssh\init`](../../docs/core_catalog/bindings/net.lm2#L33494)
-- [`net\ssh\poll`](../../docs/core_catalog/bindings/net.lm2#L33045)
-- [`net\ssh\sign_sk`](../../docs/core_catalog/bindings/net.lm2#L32447)
-- [`net\ssh\trace`](../../docs/core_catalog/bindings/net.lm2#L32048)
-- [`net\ssh\trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L32404)
-- [`net\ssh\version`](../../docs/core_catalog/bindings/net.lm2#L31973)
+- [`net\ssh\banner_set`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_cdf0133956abeb3e)
+
+  libssh2_banner_set Set the local banner. DEPRECATED VERSION
+
+  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  Source: [session.c:422](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L422) · [libssh2.h:666](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L666)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_cdf0133956abeb3e).
+
+- [`net\ssh\base64_decode`](../../docs/core_catalog/bindings/net.lm2#L25791)
+
+  DEPRECATED
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\base64_decode(session := input_session; dest := input_dest; dest_len := input_dest_len; src := input_src; src_len := input_src_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [misc.c:356](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/misc.c#L356) · [libssh2.h:1070](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1070)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_cf3ddf31bace3461).
+
+- [`net\ssh\crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L26103)
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\crypto_engine()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [libssh2.h:1088](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1088)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d2ae6c00b02086bd).
+
+- [`net\ssh\exit`](../../docs/core_catalog/bindings/net.lm2#L26111)
+
+  libssh2_exit()
+
+  **Upstream usage excerpt:**
+
+  ```c
+          LIBSSH2_SOCKET_CLOSE(sock);
+      }
+
+      fprintf(stderr, "all done\n");
+
+      libssh2_exit();
+
+  #ifdef _WIN32
+      WSACleanup();
+  #endif
+
+      return 0;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [libssh2.h:616](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L616) · [libssh2.h:621](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L621)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_1b35217636878d6a).
+
+- [`net\ssh\free`](../../docs/core_catalog/bindings/net.lm2#L25732)
+
+  libssh2_free()
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\free(session := input_session; ptr := input_ptr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [misc.c:509](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/misc.c#L509) · [libssh2.h:623](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L623)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_09cc2e799c91c792).
+
+- [`net\ssh\init`](../../docs/core_catalog/bindings/net.lm2#L24659)
+
+  libssh2_init()
+
+  **Upstream usage excerpt:**
+
+  ```c
+  }
+  if(argc > 4) {
+      sftppath = argv[4];
+  }
+
+  rc = libssh2_init(0);
+  if(rc) {
+      fprintf(stderr, "libssh2 initialization failed (%d)\n", rc);
+      return 1;
+  }
+
+  /*
+   * The application code is responsible for creating the socket
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [libssh2.h:600](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L600) · [libssh2.h:614](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L614)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d2e2a72555aba9ee).
+
+- [`net\ssh\poll`](../../docs/core_catalog/bindings/net.lm2#L25204)
+
+  libssh2_poll
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\poll(fds := input_fds; nfds := input_nfds; timeout := input_timeout)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [session.c:1590](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1590) · [libssh2.h:820](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L820)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_11a50de4e7a9fece).
+
+- [`net\ssh\sign_sk`](../../docs/core_catalog/bindings/net.lm2#L25548)
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\sign_sk(session := input_session; sig := input_sig; sig_len := input_sig_len; data := input_data; data_len := input_data_len; abstract := input_abstract)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [libssh2.h:442](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L442)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_bab9f4e3f5f3c953).
+
+- [`net\ssh\trace`](../../docs/core_catalog/bindings/net.lm2#L25580)
+
+  NOTE NOTE NOTE libssh2_trace() has no function in builds that aren't built with debug enabled
+
+  **Upstream usage excerpt:**
+
+  ```c
+              fprintf(stderr, "Authentication by public key failed.\n");
+              goto shutdown;
+          }
+      }
+  #if 0
+      libssh2_trace(session, LIBSSH2_TRACE_CONN);
+  #endif
+      fprintf(stderr, "libssh2_sftp_init().\n");
+      do {
+          sftp_session = libssh2_sftp_init(session);
+
+          if(!sftp_session) {
+              if(libssh2_session_last_errno(session) == LIBSSH2_ERROR_EAGAIN) {
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
+
+  Source: [libssh2.h:1487](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1487) · [libssh2.h:1491](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1491)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b2920da4f2ecf27d).
+
+- [`net\ssh\trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L25746)
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\trace_sethandler(session := input_session; context := input_context; callback := input_callback)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [libssh2.h:1506](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1506)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d3d7d932e64b5a15).
+
+- [`net\ssh\version`](../../docs/core_catalog/bindings/net.lm2#L24668)
+
+  **Call shape:**
+
+  ```lm2
+  net\ssh\libssh2\version(req_version_num := input_req_version_num)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [libssh2.h:1076](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1076)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_9de08b4af9d25c94).
 
 [All operator groups](../operators.en.md)

@@ -1,0 +1,87 @@
+C99Help_numeric_extra_fp16:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "numeric_extra:fp16"
+    []char: revision "2026-12-06"
+    []char: adapterFile "number.lm2"
+    []char: nativeFile "native/numeric_extra_fp16.lmx"
+    []char: methodGuide "help/numeric_extra_fp16.md#method-capi_e39a35e284e54833"
+    Brief:
+        []char: title "FP16: decode IEEE binary16"
+        []char: summary "IEEE and ARM alternative half-precision conversions. Encoded binary16 bits must not be confused with a native float value."
+        []char: operation "Decode IEEE binary16 bit pattern 0x3e00 to the exactly representable float 1.5."
+        []char: nativeSymbol "lmx_fp16_ieee_to_float"
+        []char: cDeclaration "float lmx_fp16_ieee_to_float ( uint16_t encoded )"
+        []char: nativeResult "float"
+        []char: resultModel "float"
+        []char: adapterResult "float"
+        []char: version "snapshot 782eea126dc5"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "FP16 — декодирование IEEE binary16"
+            []char: summary "Преобразования половинной точности IEEE и альтернативного формата ARM. Биты binary16 представляют код числа и обрабатываются отдельно от значения float."
+            []char: operation "Декодирование битов IEEE binary16 0x3e00 в точно представимое float 1.5."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        []char: entry "capi_e39a35e284e54833"
+        []char: adapter "number\\float\\lmx_fp16_ieee_to_float"
+        []char: call "number\\float\\lmx_fp16_ieee_to_float"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "encoded"
+            []char: meaning "The uint16_t IEEE binary16 encoding 0x3e00."
+            []char: valueNotation "15872"
+    ---
+    Examples:
+        usage:
+            c.uint16_t: encoded
+            return: float
+            run:
+                return: number\float\lmx_fp16_ieee_to_float(encoded := encoded)
+    ---
+    Tests:
+        []char: file "numeric_extra_fp16.help.lm2"
+        []char: entry "C99Help_numeric_extra_fp16\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_numeric_extra_fp16\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Decode IEEE binary16 bit pattern 0x3e00 to the exactly representable float 1.5."
+        behavior:
+            c.uint16_t: encoded
+            return: int
+            check:
+                c.uint16_t: input00_00 encoded
+                float: actual00 C99Help_numeric_extra_fp16\Examples\usage\run(encoded := input00_00)
+                if: actual00 != (1.5)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/extensions/numeric_extra/include/lmx_fp16.h"
+            int: line 5
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for lmx_fp16_ieee_to_float."
+            []char: sha256 "c3ee24c0a10e9474e12b83ea599e610ba2f98773c55907b9861e0a2b4c361439"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/extensions/numeric_extra/src/lmx_fp16.c"
+            int: line 3
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The retained C shim calls fp16_ieee_to_fp32_value."
+            []char: sha256 "083cd6ccdabd763baf9c99242b814d00a243bccb8752f3876f4e435e9626f8a6"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/extensions/numeric_extra/tests/numeric_extra_check.c"
+            int: line 90
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The retained native test uses the same exact 1.5 oracle."
+            []char: sha256 "02583bc7b7577b7d536a57a0ffd4b7f6b739e876976ad3ec9a1e4ef2b385333f"
+        upstream000:
+            []char: url "https://codeload.github.com/Maratyszcza/FP16/tar.gz/782eea126dc5c755827be751a099eb01826175cf"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

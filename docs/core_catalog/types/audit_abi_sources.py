@@ -67,7 +67,7 @@ def main():
                   "FILE recognition is not permission to copy a live FILE object by value"],
               "types": [{"c_spelling": name, "positions": counts[name], "examples": examples[name]} for name in sorted(counts)],
               "source_sha256": {"selfbuild/src/l2src/primitive.lm2": hashlib.sha256(primitive_path.read_bytes()).hexdigest(),
-                                "docs/core_catalog/catalog/schema.lmx": hashlib.sha256((CATALOG / "catalog/schema.lmx").read_bytes()).hexdigest()},
+                                "docs/core_catalog/bindings/source/catalog/schema.lmx": hashlib.sha256((CATALOG / "bindings/source/catalog/schema.lmx").read_bytes()).hexdigest()},
               "execution_claim": "No LMX, native target library, or production kernel execution is inferred"}
     (ROOT / "abi_source_audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"entries": entries_count, "positions": positions_count, "standard_positions": sum(counts.values()),

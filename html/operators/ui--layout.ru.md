@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L9) | Построение списков UI-команд с явным контекстом и состоянием прямоугольников. |
-| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L1164) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
+| microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L9) | Построение списков UI-команд с явным контекстом и состоянием прямоугольников. |
+| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L816) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
 
 <a id="purpose-layout"></a>
 ## Размещение и размеры
@@ -33,50 +33,952 @@
 | `vec`, `pos`, `size` | Входной вектор для преобразования локальных/экранных координат либо новая позиция/размер именованного окна. |
 | `arg1` (`b`), `arg2` (`r`) | Nk_push_scissor добавляет прямоугольник отсечения r в буфер команд b. |
 
-- [`ui\mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L297)
-- [`ui\mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L482)
-- [`ui\mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L517)
-- [`ui\mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L522)
-- [`ui\mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L54)
-- [`ui\mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L527)
-- [`ui\mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L158)
-- [`ui\mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L204)
-- [`ui\mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L81)
-- [`ui\nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L1538) — Вычислить долю размера окна по размеру в пикселях.
-- [`ui\nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L5951) — Сбросить минимальную высоту строки к `font_height + text_padding + padding`.
-- [`ui\nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L2190) — Задать столбцы строки массивом размеров или долей ширины окна.
-- [`ui\nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L2175) — Начать динамическую или фиксированную строку с заданными высотой и столбцами.
-- [`ui\nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L1686) — Равномерно распределить ширину строки между `cols` виджетами.
-- [`ui\nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L5956) — Завершить ранее начатую строку.
-- [`ui\nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L1511)
-- [`ui\nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L1700) — Разместить в строке `cols` виджетов одинаковой ширины `item_width`.
-- [`ui\nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L1500)
-- [`ui\nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L5961)
-- [`ui\nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L5966)
-- [`ui\nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L1522)
-- [`ui\nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L1489)
-- [`ui\nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L1478) — Установить минимальную высоту строки.
-- [`ui\nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L2162)
-- [`ui\nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L6438)
-- [`ui\nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L5971)
-- [`ui\nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L2743)
-- [`ui\nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2803)
-- [`ui\nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2808)
-- [`ui\nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L6443) — Получить ширину следующей строки, выделяемой функцией компоновки.
-- [`ui\nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2732)
-- [`ui\nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L6448)
-- [`ui\nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L1782)
-- [`ui\nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L6146)
-- [`ui\nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L6161)
-- [`ui\nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L6166)
-- [`ui\nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L6463)
-- [`ui\nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L6488)
-- [`ui\nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L6498)
-- [`ui\nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L6503)
-- [`ui\nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L6508)
-- [`ui\nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L4733)
-- [`ui\nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L4745)
-- [`ui\nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L4757)
+- [`ui\mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L170)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\microui\mu_begin_panel_ex(ctx := input_ctx; name := input_name; opt := input_opt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [microui.h:293](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L293)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_ec41f61be4d8bbee).
+
+- [`ui\mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L667)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\microui\mu_end_panel(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [microui.h:294](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L294)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_534a833699627fa8).
+
+- [`ui\mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L692)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\microui\mu_layout_begin_column(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [microui.h:258](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L258)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_d64874a26056620f).
+
+- [`ui\mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L697)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\microui\mu_layout_end_column(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [microui.h:259](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L259)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_69e944b2876d0f5c).
+
+- [`ui\mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L371)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\microui\mu_layout_height(ctx := input_ctx; height := input_height)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [microui.h:257](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L257)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_fa663b6afbd37dc8).
+
+- [`ui\mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L640)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\microui\mu_layout_next(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [microui.h:261](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L261)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_9de6aa3e7a91dd8d).
+
+- [`ui\mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L412)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\microui\mu_layout_row(ctx := input_ctx; items := input_items; widths := input_widths; height := input_height)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [microui.h:255](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L255)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_d0157644497f8dfb).
+
+- [`ui\mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L360)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\microui\mu_layout_set_next(ctx := input_ctx; r := input_r; relative := input_relative)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [microui.h:260](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L260)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_dcddca99f811ef86).
+
+- [`ui\mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L397)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\microui\mu_layout_width(ctx := input_ctx; width := input_width)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [microui.h:256](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L256)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_bbe8a353d1a86430).
+
+- [`ui\nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L2376)
+
+  Utility functions to calculate window ratio from pixel size
+
+  **Результат:** `nk_rect` with both position and size of the next row
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_layout_ratio_from_pixel(ctx := input_ctx; pixel_width := input_pixel_width)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:2490](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2490) · [nuklear.h:2503](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2503)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c93a3845fd63d1c1).
+
+- [`ui\nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L1512)
+
+  Reset the currently used minimum row height back to `font_height + text_padding + padding` ```c void nk_layout_reset_min_row_height(struct nk_context*); ```
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_layout_reset_min_row_height(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:2466](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2466) · [nuklear.h:2474](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2474)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0dc5b9531e1e6563).
+
+- [`ui\nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L5266)
+
+  Specifies row columns in array as either window ratio or size
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  nk_layout_row_static(ctx, 30, 80, 3);
+  option_right = nk_option_label_align(ctx, "optionA", option_right == A, NK_WIDGET_RIGHT, NK_TEXT_RIGHT) ? A : option_right;
+  option_right = nk_option_label_align(ctx, "optionB", option_right == B, NK_WIDGET_RIGHT, NK_TEXT_RIGHT) ? B : option_right;
+  option_right = nk_option_label_align(ctx, "optionC", option_right == C, NK_WIDGET_RIGHT, NK_TEXT_RIGHT) ? C : option_right;
+
+  nk_layout_row(ctx, NK_STATIC, 30, 2, ratio);
+  nk_labelf(ctx, NK_TEXT_LEFT, "Slider int");
+  nk_slider_int(ctx, 0, &int_slider, 10, 1);
+
+  nk_label(ctx, "Slider float", NK_TEXT_LEFT);
+  nk_slider_float(ctx, 0, &float_slider, 5.0, 0.5f);
+  nk_labelf(ctx, NK_TEXT_LEFT, "Progressbar: %u" , (int)prog_value);
+  nk_progress(ctx, &prog_value, 100, NK_MODIFIABLE);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:2578](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2578) · [nuklear.h:2591](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2591)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8c322fbaed76900a).
+
+- [`ui\nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4188)
+
+  Starts a new dynamic or fixed row with given height and columns.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  static int mslider = 10;
+  static nk_bool mcheck = nk_true;
+  nk_menubar_begin(ctx);
+
+  /* menu #1 */
+  nk_layout_row_begin(ctx, NK_STATIC, 25, 5);
+  nk_layout_row_push(ctx, 45);
+  if (nk_menu_begin_label(ctx, "MENU", NK_TEXT_LEFT, nk_vec2(120, 200)))
+  {
+      static size_t prog = 40;
+      static int slider = 10;
+      static nk_bool check = nk_true;
+      nk_layout_row_dynamic(ctx, 25, 1);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:2538](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2538) · [nuklear.h:2551](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2551)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_64c50adda544caa5).
+
+- [`ui\nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L6452)
+
+  Sets current row layout to share horizontal space between @cols number of widgets evenly. Once called all subsequent widget calls greater than @cols will allocate a new row with same layout.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  static double *current = &a;
+
+  size_t i = 0;
+  int solve = 0;
+  {int len; char buffer[256];
+  nk_layout_row_dynamic(ctx, 35, 1);
+  len = snprintf(buffer, 256, "%.2f", *current);
+  nk_edit_string(ctx, NK_EDIT_SIMPLE, buffer, &len, 255, nk_filter_float);
+  buffer[len] = 0;
+  *current = atof(buffer);}
+
+  nk_layout_row_dynamic(ctx, 35, 4);
+  for (i = 0; i < 16; ++i) {
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:2505](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2505) · [nuklear.h:2519](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2519)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9ab58dae79083606).
+
+- [`ui\nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L1518)
+
+  Finished previously started row
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      if (sel_date.tm_mon == 11) {
+          sel_date.tm_mon = 0;
+          sel_date.tm_year++;
+      } else sel_date.tm_mon++;
+  }
+  nk_layout_row_end(ctx);
+
+  /* good old week day formula (double because precision) */
+  {int year_n = (sel_date.tm_mon < 2) ? year-1: year;
+  int y = year_n % 100;
+  int c = year_n / 100;
+  int y4 = (int)((float)y / 4);
+  int c4 = (int)((float)c / 4);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:2566](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2566) · [nuklear.h:2576](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2576)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_483b2ca832fbd497).
+
+- [`ui\nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L6366)
+
+  Specifies either window ratio or width of a single column
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  static nk_bool mcheck = nk_true;
+  nk_menubar_begin(ctx);
+
+  /* menu #1 */
+  nk_layout_row_begin(ctx, NK_STATIC, 25, 5);
+  nk_layout_row_push(ctx, 45);
+  if (nk_menu_begin_label(ctx, "MENU", NK_TEXT_LEFT, nk_vec2(120, 200)))
+  {
+      static size_t prog = 40;
+      static int slider = 10;
+      static nk_bool check = nk_true;
+      nk_layout_row_dynamic(ctx, 25, 1);
+      if (nk_menu_item_label(ctx, "Hide", NK_TEXT_LEFT))
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:2553](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2553) · [nuklear.h:2564](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2564)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e924f453a39a8dcf).
+
+- [`ui\nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L6470)
+
+  Sets current row layout to fill @cols number of widgets in row with same @item_width horizontal size. Once called all subsequent widget calls greater than @cols will allocate a new row with same layout.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      nk_label(ctx, "Label aligned right", NK_TEXT_RIGHT);
+      nk_label_colored(ctx, "Blue text", NK_TEXT_LEFT, nk_rgb(0,0,255));
+      nk_label_colored(ctx, "Yellow text", NK_TEXT_LEFT, nk_rgb(255,255,0));
+      nk_text(ctx, "Text without /0", 15, NK_TEXT_RIGHT);
+
+      nk_layout_row_static(ctx, 100, 200, 1);
+      nk_label_wrap(ctx, "This is a very long line to hopefully get this text to be wrapped into multiple lines to show line wrapping");
+      nk_layout_row_dynamic(ctx, 100, 1);
+      nk_label_wrap(ctx, "This is another long text to show dynamic window changes on multiline text");
+      nk_tree_pop(ctx);
+  }
+
+  if (nk_tree_push(ctx, NK_TREE_NODE, "Link", NK_MINIMIZED))
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:2521](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2521) · [nuklear.h:2536](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2536)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d61d31e1c212e3d2).
+
+- [`ui\nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L6354)
+
+  # # nk_layout_row_template_begin Begins the row template declaration ```c void nk_layout_row_template_begin(struct nk_context*, float row_height); ```
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  nk_button_label(ctx, "button");
+  nk_layout_space_end(ctx);
+
+  nk_layout_row_dynamic(ctx, 30, 1);
+  nk_label(ctx, "Row template:", NK_TEXT_LEFT);
+  nk_layout_row_template_begin(ctx, 30);
+  nk_layout_row_template_push_dynamic(ctx);
+  nk_layout_row_template_push_variable(ctx, 80);
+  nk_layout_row_template_push_static(ctx, 80);
+  nk_layout_row_template_end(ctx);
+  nk_button_label(ctx, "button");
+  nk_button_label(ctx, "button");
+  nk_button_label(ctx, "button");
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:2593](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2593) · [nuklear.h:2605](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2605)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_aedf8f97e4515b68).
+
+- [`ui\nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L1525)
+
+  # # nk_layout_row_template_end Marks the end of the row template ```c void nk_layout_row_template_end(struct nk_context*); ```
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      nk_label(ctx, "Row template:", NK_TEXT_LEFT);
+      nk_layout_row_template_begin(ctx, 30);
+      nk_layout_row_template_push_dynamic(ctx);
+      nk_layout_row_template_push_variable(ctx, 80);
+      nk_layout_row_template_push_static(ctx, 80);
+      nk_layout_row_template_end(ctx);
+      nk_button_label(ctx, "button");
+      nk_button_label(ctx, "button");
+      nk_button_label(ctx, "button");
+
+      nk_tree_pop(ctx);
+  }
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:2649](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2649) · [nuklear.h:2660](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2660)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f38025e5bebf887d).
+
+- [`ui\nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L1532)
+
+  # # nk_layout_row_template_push_dynamic Adds a dynamic column that dynamically grows and can go to zero if not enough space ```c void nk_layout_row_template_push_dynamic(struct nk_context*); ```
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  nk_layout_space_end(ctx);
+
+  nk_layout_row_dynamic(ctx, 30, 1);
+  nk_label(ctx, "Row template:", NK_TEXT_LEFT);
+  nk_layout_row_template_begin(ctx, 30);
+  nk_layout_row_template_push_dynamic(ctx);
+  nk_layout_row_template_push_variable(ctx, 80);
+  nk_layout_row_template_push_static(ctx, 80);
+  nk_layout_row_template_end(ctx);
+  nk_button_label(ctx, "button");
+  nk_button_label(ctx, "button");
+  nk_button_label(ctx, "button");
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:2607](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2607) · [nuklear.h:2619](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2619)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_96d583d0b18f9b8a).
+
+- [`ui\nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L6389)
+
+  # # nk_layout_row_template_push_static Adds a static column that does not grow and will always have the same size ```c void nk_layout_row_template_push_static(struct nk_context*, float width); ```
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      nk_layout_row_dynamic(ctx, 30, 1);
+      nk_label(ctx, "Row template:", NK_TEXT_LEFT);
+      nk_layout_row_template_begin(ctx, 30);
+      nk_layout_row_template_push_dynamic(ctx);
+      nk_layout_row_template_push_variable(ctx, 80);
+      nk_layout_row_template_push_static(ctx, 80);
+      nk_layout_row_template_end(ctx);
+      nk_button_label(ctx, "button");
+      nk_button_label(ctx, "button");
+      nk_button_label(ctx, "button");
+
+      nk_tree_pop(ctx);
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:2635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2635) · [nuklear.h:2647](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2647)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5e47731525dc6e69).
+
+- [`ui\nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L6342)
+
+  # # nk_layout_row_template_push_variable Adds a variable column that dynamically grows but does not shrink below specified pixel width ```c void nk_layout_row_template_push_variable(struct nk_context*, float min_width); ```
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  nk_layout_row_dynamic(ctx, 30, 1);
+  nk_label(ctx, "Row template:", NK_TEXT_LEFT);
+  nk_layout_row_template_begin(ctx, 30);
+  nk_layout_row_template_push_dynamic(ctx);
+  nk_layout_row_template_push_variable(ctx, 80);
+  nk_layout_row_template_push_static(ctx, 80);
+  nk_layout_row_template_end(ctx);
+  nk_button_label(ctx, "button");
+  nk_button_label(ctx, "button");
+  nk_button_label(ctx, "button");
+
+  nk_tree_pop(ctx);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:2621](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2621) · [nuklear.h:2633](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2633)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4a052d8a50d0914a).
+
+- [`ui\nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L6330)
+
+  Sets the currently used minimum row height.
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_layout_set_min_row_height(arg1 := input_arg1; height := input_height)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:2452](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2452) · [nuklear.h:2464](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2464)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2b39f40fca9905e4).
+
+- [`ui\nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4172)
+
+  # # nk_layout_space_begin Begins a new layouting space that allows to specify each widgets position and size. ```c void nk_layout_space_begin(struct nk_context*, enum nk_layout_format, float height, int widget_count); ```
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      NK_WINDOW_BORDER|NK_WINDOW_NO_SCROLLBAR|NK_WINDOW_MOVABLE|NK_WINDOW_CLOSABLE))
+  {
+      /* allocate complete window space */
+      canvas = nk_window_get_canvas(ctx);
+      total_space = nk_window_get_content_region(ctx);
+      nk_layout_space_begin(ctx, NK_STATIC, total_space.h, nodedit->node_count);
+      {
+          struct node *it = nodedit->begin;
+          struct nk_rect size = nk_layout_space_bounds(ctx);
+          struct nk_panel *node = 0;
+
+          if (nodedit->show_grid) {
+              /* display grid */
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:2662](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2662) · [nuklear.h:2676](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2676)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f3ec732a44bcf670).
+
+- [`ui\nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1129)
+
+  # # nk_layout_space_bounds Utility function to calculate total space allocated for `nk_layout_space` ```c struct nk_rect nk_layout_space_bounds(struct nk_context*); ```
+
+  **Результат:** `nk_rect` holding the total space allocated
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  canvas = nk_window_get_canvas(ctx);
+  total_space = nk_window_get_content_region(ctx);
+  nk_layout_space_begin(ctx, NK_STATIC, total_space.h, nodedit->node_count);
+  {
+      struct node *it = nodedit->begin;
+      struct nk_rect size = nk_layout_space_bounds(ctx);
+      struct nk_panel *node = 0;
+
+      if (nodedit->show_grid) {
+          /* display grid */
+          float x, y;
+          const float grid_size = 32.0f;
+          const struct nk_color grid_color = nk_rgb(50, 50, 50);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:2705](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2705) · [nuklear.h:2718](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2718)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e36226d25a3be3ff).
+
+- [`ui\nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L1538)
+
+  # # nk_layout_space_end Marks the end of the layout space ```c void nk_layout_space_end(struct nk_context*); ```
+
+  **Фрагмент исходного примера:**
+
+  ```c
+          if (nk_contextual_item_label(ctx, grid_option[nodedit->show_grid],NK_TEXT_CENTERED))
+              nodedit->show_grid = !nodedit->show_grid;
+          nk_contextual_end(ctx);
+      }
+  }
+  nk_layout_space_end(ctx);
+
+  /* window content scrolling */
+  if (nk_input_is_mouse_hovering_rect(in, nk_window_get_bounds(ctx)) &&
+      nk_input_is_mouse_down(in, NK_BUTTON_MIDDLE)) {
+      nodedit->scrolling.x += in->mouse.delta.x;
+      nodedit->scrolling.y += in->mouse.delta.y;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:2692](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2692) · [nuklear.h:2703](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2703)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9371993d4c5c4296).
+
+- [`ui\nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L3798)
+
+  # # nk_layout_space_push Pushes position and size of the next widget in own coordinate space either as pixel or ratio ```c void nk_layout_space_push(struct nk_context *ctx, struct nk_rect bounds); ```
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  }
+
+  /* execute each node as a movable group */
+  while (it) {
+      /* calculate scrolled node window position and size */
+      nk_layout_space_push(ctx, nk_rect(it->bounds.x - nodedit->scrolling.x,
+          it->bounds.y - nodedit->scrolling.y, it->bounds.w, it->bounds.h));
+
+      /* execute node window */
+      if (nk_group_begin(ctx, it->name, NK_WINDOW_MOVABLE|NK_WINDOW_NO_SCROLLBAR|NK_WINDOW_BORDER|NK_WINDOW_TITLE))
+      {
+          /* always have last selected node on top */
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:2678](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2678) · [nuklear.h:2690](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2690)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a9695fa654c36aa6).
+
+- [`ui\nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2228)
+
+  # # nk_layout_space_to_local Converts vector from layout space into screen space ```c struct nk_vec2 nk_layout_space_to_local(struct nk_context*, struct nk_vec2); ```
+
+  **Результат:** transformed `nk_vec2` in layout space coordinates
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_layout_space_to_local(ctx := input_ctx; vec := input_vec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:2736](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2736) · [nuklear.h:2750](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2750)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_337d25efc26bb5b1).
+
+- [`ui\nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2238)
+
+  # # nk_layout_space_to_screen Converts vector from nk_layout_space coordinate space into screen space ```c struct nk_vec2 nk_layout_space_to_screen(struct nk_context*, struct nk_vec2); ```
+
+  **Результат:** transformed `nk_vec2` in screen space coordinates
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  struct node_link *link = &nodedit->links[n];
+  struct node *ni = node_editor_find(nodedit, link->input_id);
+  struct node *no = node_editor_find(nodedit, link->output_id);
+  float spacei = node->bounds.h / (float)((ni->output_count) + 1);
+  float spaceo = node->bounds.h / (float)((no->input_count) + 1);
+  struct nk_vec2 l0 = nk_layout_space_to_screen(ctx,
+      nk_vec2(ni->bounds.x + ni->bounds.w, 3.0f + ni->bounds.y + spacei * (float)(link->input_slot+1)));
+  struct nk_vec2 l1 = nk_layout_space_to_screen(ctx,
+      nk_vec2(no->bounds.x, 3.0f + no->bounds.y + spaceo * (float)(link->output_slot+1)));
+
+  l0.x -= nodedit->scrolling.x;
+  l0.y -= nodedit->scrolling.y;
+  l1.x -= nodedit->scrolling.x;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:2720](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2720) · [nuklear.h:2734](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2734)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c5538d4193524ca5).
+
+- [`ui\nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1137)
+
+  Returns the width of the next row allocate by one of the layouting functions
+
+  **Результат:** `nk_rect` with both position and size of the next row
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_layout_widget_bounds(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:2476](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2476) · [nuklear.h:2488](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2488)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b92f234577a874cc).
+
+- [`ui\nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2963)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_push_scissor(arg1 := input_arg1; arg2 := input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:4918](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4918)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f052dc2bc48cc29e).
+
+- [`ui\nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L1623)
+
+  # # nk_spacer Spacer is a dummy widget that consumes space as usual but doesn't draw anything ```c void nk_spacer(struct nk_context* ); ```
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_spacer(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:2784](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2784) · [nuklear.h:2796](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2796)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ef408c5dbef63637).
+
+- [`ui\nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L6521)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  nk_layout_row_dynamic(ctx, 35, 7);
+  for (i = 0; i < (int)NK_LEN(week_days); ++i)
+      nk_label(ctx, week_days[i], NK_TEXT_CENTERED);
+
+  /* days  */
+  if (week_day > 0) nk_spacing(ctx, week_day);
+  for (i = 1; i <= days; ++i) {
+      sprintf(buffer, "%d", i);
+      if (nk_button_label(ctx, buffer)) {
+          sel_date.tm_mday = i;
+          nk_combo_close(ctx);
+      }
+  }}
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3335](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3335) · [overview.c:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L607)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fe7314f11e816f4e).
+
+- [`ui\nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1055)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  static float delay_timer = 0.0;
+  static nk_bool clicked = nk_false;
+
+  /* menu contextual */
+  nk_layout_row_static(ctx, 30, 160, 1);
+  bounds = nk_widget_bounds(ctx);
+  nk_label(ctx, "Right click me for menu", NK_TEXT_LEFT);
+
+  if (nk_contextual_begin(ctx, 0, nk_vec2(100, 300), bounds)) {
+      static size_t prog = 40;
+      static int slider = 10;
+
+      nk_layout_row_dynamic(ctx, 25, 1);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:3327](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3327) · [overview.c:810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L810)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f82a5e7873553b85).
+
+- [`ui\nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L1064)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_widget_position(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3328](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3328)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_38b1d80646c68ca9).
+
+- [`ui\nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L1069)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_widget_size(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3329](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3329)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5c324c5388a17c3c).
+
+- [`ui\nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1145)
+
+  # # nk_window_get_bounds
+
+  **Результат:** a rectangle with screen position and size of the currently processed window
+
+  a `nk_rect` struct with window upper left window position and size
+
+  **Фрагмент исходного примера:**
+
+  ```c
+          it = it->next;
+      }
+  }
+
+  /* contextual menu */
+  if (nk_contextual_begin(ctx, 0, nk_vec2(100, 220), nk_window_get_bounds(ctx))) {
+      const char *grid_option[] = {"Show Grid", "Hide Grid"};
+      nk_layout_row_dynamic(ctx, 25, 1);
+      if (nk_contextual_item_label(ctx, "New", NK_TEXT_CENTERED))
+          node_editor_add(nodedit, "New", nk_rect(400, 260, 180, 220),
+                  nk_rgb(255, 255, 255), 1, 2);
+      if (nk_contextual_item_label(ctx, grid_option[nodedit->show_grid],NK_TEXT_CENTERED))
+          nodedit->show_grid = !nodedit->show_grid;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:1618](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1618) · [nuklear.h:1635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1635)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e626cb3cee8535f9).
+
+- [`ui\nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L1185)
+
+  # # nk_window_get_content_region_size
+
+  **Результат:** the size of the currently visible and non-clipped space inside the
+  currently processed window
+
+  `nk_vec2` struct with size the visible space inside the current window
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_window_get_content_region_size(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:1796](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1796) · [nuklear.h:1814](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1814)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cf18c435182968e4).
+
+- [`ui\nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L1116)
+
+  # # nk_window_get_panel
+
+  **Результат:** the underlying panel which contains all processing state of the current window.
+
+  a pointer to window internal `nk_panel` state.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  /* execute node window */
+  if (nk_group_begin(ctx, it->name, NK_WINDOW_MOVABLE|NK_WINDOW_NO_SCROLLBAR|NK_WINDOW_BORDER|NK_WINDOW_TITLE))
+  {
+      /* always have last selected node on top */
+
+      node = nk_window_get_panel(ctx);
+      if (nk_input_mouse_clicked(in, NK_BUTTON_LEFT, node->bounds) &&
+          (!(it->prev && nk_input_mouse_clicked(in, NK_BUTTON_LEFT,
+          nk_layout_space_rect_to_screen(ctx, node->bounds)))) &&
+          nodedit->end != it)
+      {
+          updated = it;
+      }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  Источник: [nuklear.h:1712](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1712) · [nuklear.h:1731](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1731)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c526e77ab4497639).
+
+- [`ui\nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L1192)
+
+  # # nk_window_get_position
+
+  **Результат:** the position of the currently processed window.
+
+  a `nk_vec2` struct with window upper left position
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_window_get_position(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:1637](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1637) · [nuklear.h:1654](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1654)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7b960735a66dcc12).
+
+- [`ui\nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L1200)
+
+  # # nk_window_get_size
+
+  **Результат:** the size with width and height of the currently processed window.
+
+  a `nk_vec2` struct with window width and height
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_window_get_size(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:1656](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1656) · [nuklear.h:1673](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1673)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_101be88a5c4fdcf0).
+
+- [`ui\nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L5812)
+
+  # # nk_window_set_bounds Updates position and size of window with passed in name ```c void nk_window_set_bounds(struct nk_context*, const char *name, struct nk_rect bounds); ```
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_window_set_bounds(ctx := input_ctx; name := input_name; bounds := input_bounds)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:1990](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1990) · [nuklear.h:2004](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2004)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a3e72a3af5d11adc).
+
+- [`ui\nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L3633)
+
+  # # nk_window_set_position Updates position of window with passed name ```c void nk_window_set_position(struct nk_context*, const char *name, struct nk_vec2 pos); ```
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_window_set_position(ctx := input_ctx; name := input_name; pos := input_pos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:2006](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2006) · [nuklear.h:2020](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2020)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ea9cbae9607ba08c).
+
+- [`ui\nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L3647)
+
+  # # nk_window_set_size Updates size of window with passed in name ```c void nk_window_set_size(struct nk_context*, const char *name, struct nk_vec2); ```
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_window_set_size(ctx := input_ctx; name := input_name; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:2022](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2022) · [nuklear.h:2036](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2036)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_01ccb98dda8c1abc).
 
 ### Видимая область и прокрутка
 
@@ -90,46 +992,234 @@
 | `id`, `title`, `arg4` (`flags`), `flags` | Id/title выбирает группу, flags задаёт её свойства при начале. |
 | `x_offset`, `y_offset`, `off` (`scroll`), `offset_x`, `offset_y` | Get_* записывает текущую прокрутку через выходные указатели, set_* получает новые значения. Group_scrolled_begin/offset_begin читает и обновляет предоставленное состояние прокрутки. |
 
-- [`ui\mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L170)
-- [`ui\mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L111)
-- [`ui\mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L191)
-- [`ui\nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6363)
-- [`ui\nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L5120)
-- [`ui\nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L5921)
-- [`ui\nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L5231)
-- [`ui\nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5271)
-- [`ui\nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2776) — Передать последнее значение прокрутки мыши.
-- [`ui\nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6375)
-- [`ui\nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L3806)
-- [`ui\nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6581)
-- [`ui\nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L3818)
+- [`ui\mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L300)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\microui\mu_check_clip(ctx := input_ctx; r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [microui.h:230](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L230)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_05763b940ffc14fe).
+
+- [`ui\mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L464)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\microui\mu_input_scroll(ctx := input_ctx; x := input_x; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [microui.h:242](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L242)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_02fc9a66167c1c0b).
+
+- [`ui\mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L327)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\microui\mu_set_clip(ctx := input_ctx; rect := input_rect)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [microui.h:249](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L249)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_237fcdcb8275707e).
+
+- [`ui\nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4717)
+
+  # # nk_group_get_scroll Gets the scroll position of the given group. ```c void nk_group_get_scroll(struct nk_context*, const char *id, nk_uint *x_offset, nk_uint *y_offset); ```
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_group_get_scroll(arg1 := input_arg1; id := input_id; x_offset := input_x_offset; y_offset := input_y_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:2985](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2985) · [nuklear.h:2999](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2999)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_eefeb4575f6b0fd7).
+
+- [`ui\nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L3818)
+
+  # # nk_group_scrolled_begin Starts a new widget group. requires a previous layouting function to specify a size. Does not keep track of scrollbar. ```c nk_bool nk_group_scrolled_begin(struct nk_context*, struct nk_scroll *off, const char *title, nk_flags); ```
+
+  **Результат:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_group_scrolled_begin(arg1 := input_arg1; off := input_off; title := input_title; arg4 := input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:2953](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2953) · [nuklear.h:2970](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2970)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_81bce14f63f5e337).
+
+- [`ui\nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L1491)
+
+  # # nk_group_scrolled_end Ends a widget group after calling nk_group_scrolled_offset_begin or nk_group_scrolled_begin. ```c void nk_group_scrolled_end(struct nk_context*); ```
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_group_scrolled_end(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:2972](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2972) · [nuklear.h:2983](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2983)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_45c6dd959d26dcf9).
+
+- [`ui\nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L6666)
+
+  # # nk_group_scrolled_offset_begin starts a new widget group. requires a previous layouting function to specify a size. Does not keep track of scrollbar. ```c nk_bool nk_group_scrolled_offset_begin(struct nk_context*, nk_uint *x_offset, nk_uint *y_offset, const char *title, nk_flags flags); ```
+
+  **Результат:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_group_scrolled_offset_begin(arg1 := input_arg1; x_offset := input_x_offset; y_offset := input_y_offset; title := input_title; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:2933](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2933) · [nuklear.h:2951](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2951)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f4373d9ab0a3625d).
+
+- [`ui\nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L3293)
+
+  # # nk_group_set_scroll Sets the scroll position of the given group. ```c void nk_group_set_scroll(struct nk_context*, const char *id, nk_uint x_offset, nk_uint y_offset); ```
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_group_set_scroll(arg1 := input_arg1; id := input_id; x_offset := input_x_offset; y_offset := input_y_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3001](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3001) · [nuklear.h:3015](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3015)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_441e904cfc04e35a).
+
+- [`ui\nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4106)
+
+  Copies the last mouse scroll value to nuklear.
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_input_scroll(arg1 := input_arg1; val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:892](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L892) · [nuklear.h:906](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L906)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a5ea3929d14bdd72).
+
+- [`ui\nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2389)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_popup_get_scroll(arg1 := input_arg1; offset_x := input_offset_x; offset_y := input_offset_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3783](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3783)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b7b46ecc70909937).
+
+- [`ui\nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6282)
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_popup_set_scroll(arg1 := input_arg1; offset_x := input_offset_x; offset_y := input_offset_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:3784](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3784)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3a89a06565b455d3).
+
+- [`ui\nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2402)
+
+  # # nk_window_get_scroll Gets the scroll offset for the current window
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_window_get_scroll(ctx := input_ctx; offset_x := input_offset_x; offset_y := input_offset_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:1835](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1835) · [nuklear.h:1851](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1851)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_bca3f8c9d8469224).
+
+- [`ui\nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6295)
+
+  # # nk_window_set_scroll Sets the scroll offset for the current window
+
+  **Форма вызова:**
+
+  ```lm2
+  ui\nuklear\nk_window_set_scroll(ctx := input_ctx; offset_x := input_offset_x; offset_y := input_offset_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nuklear.h:2053](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2053) · [nuklear.h:2069](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2069)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_493d51c4b21bc0a8).
 
 <a id="example-capi_05763b940ffc14fe"></a>
-#### Пример: `ui\mu_check_clip`
+#### Шаблон вызова: `ui\mu_check_clip`
 
 Прямоугольник [20,20,2,2] полностью отсекается областью [0,0,10,10].
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        @c.mu_Context: ctx
+        c.mu_Rect: r
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: ui\microui\prepared\mu_check_clip(request := activeRequest)
+            return: ui\mu_check_clip(ctx := ctx; r := r)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `ctx` | Живой `mu_Context` с непустым стеком отсечения, вершина которого задаёт `x = 0`, `y = 0`, `w = 10`, `h = 10`. |
-| `r` | Передаваемый по значению `mu_Rect` с `x = 20`, `y = 20`, `w = 2`, `h = 2` и размещением полей по выбранному ABI. |
+| `ctx` | Live mu_Context with a nonempty clip stack whose top is x=0,y=0,w=10,h=10. |
+| `r` | By-value mu_Rect with x=20,y=20,w=2,h=2, admitted using the selected ABI layout. |
 
-В проверке примера ожидается: `2`.
+Проверка ожидает нативный результат: `2`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/graphics_microui.help.lmx#L48) · [Тест на LMX](../../docs/core_catalog/bindings/graphics_microui.help.lmx#L64)
+[Пример LMX](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L49) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L63)
 
-
-[Все группы операторов](../operators.ru.md) · [Пользовательский интерфейс](ui.ru.md)
+Статус исполнения проверок: `NOT_RUN`.

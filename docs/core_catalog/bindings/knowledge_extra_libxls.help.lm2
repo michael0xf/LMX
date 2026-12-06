@@ -1,0 +1,88 @@
+C99Help_knowledge_extra_libxls:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "knowledge_extra:libxls"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/knowledge_extra_libxls.lmx"
+    []char: methodGuide "help/knowledge_extra_libxls.md#method-capi_ae34785fdcd44863"
+    Brief:
+        []char: title "Legacy spreadsheet palette"
+        []char: summary "Read legacy XLS workbooks and interpret their formatting and cell data."
+        []char: operation "Map palette index 8 to black RGB value 0."
+        []char: nativeSymbol "xls_getColor"
+        []char: cDeclaration "DWORD xls_getColor ( const WORD color , WORD def )"
+        []char: nativeResult "DWORD"
+        []char: resultModel "c.DWORD"
+        []char: adapterResult "c.DWORD"
+        []char: version "1.6.4"
+        []char: license "BSD-2-Clause"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Палитра XLS"
+            []char: summary "Чтение книг XLS и интерпретация их форматирования и ячеек."
+            []char: operation "Преобразование индекса палитры 8 в чёрный RGB со значением 0."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        []char: entry "capi_ae34785fdcd44863"
+        []char: adapter "document\\sheet\\xls_getColor"
+        []char: call "document\\sheet\\xls_getColor"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "color"
+            []char: meaning "BIFF palette index of black in this retained default table."
+            []char: valueNotation "8"
+        argument01:
+            []char: name "def"
+            []char: meaning "Valid fallback table slot, unused for this index."
+            []char: valueNotation "0"
+    ---
+    Examples:
+        usage:
+            c.lmx_knowledge_extra_libxls_readonly_WORD_c32c966980: color
+            c.WORD: def
+            return: c.DWORD
+            run:
+                return: document\sheet\xls_getColor(color := color; def := def)
+    ---
+    Tests:
+        []char: file "knowledge_extra_libxls.help.lm2"
+        []char: entry "C99Help_knowledge_extra_libxls\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_knowledge_extra_libxls\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Map palette index 8 to black RGB value 0."
+        behavior:
+            c.lmx_knowledge_extra_libxls_readonly_WORD_c32c966980: color
+            c.WORD: def
+            return: int
+            check:
+                c.lmx_knowledge_extra_libxls_readonly_WORD_c32c966980: input00_00 color
+                c.WORD: input00_01 def
+                c.DWORD: actual00 C99Help_knowledge_extra_libxls\Examples\usage\run(color := input00_00; def := input00_01)
+                if: actual00 != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libxls/src/xlstool.c"
+            int: line 79
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The first default palette entry is 0x000000."
+            []char: sha256 "cf9b4e0b8f7b3817ec78017bcee15a88c8bfb1018ae13252ec727b506b90b2b4"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libxls/src/xlstool.c"
+            int: line 465
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Indexes at least 8 are adjusted down by 8 before reading the default palette."
+            []char: sha256 "cf9b4e0b8f7b3817ec78017bcee15a88c8bfb1018ae13252ec727b506b90b2b4"
+        upstream000:
+            []char: url "https://codeload.github.com/libxls/libxls/tar.gz/refs/tags/v1.6.4"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

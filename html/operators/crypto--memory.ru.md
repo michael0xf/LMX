@@ -12,10 +12,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2027) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L9314) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L102) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L23176) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L1744) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L8992) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L7) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L23393) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
 
 <a id="purpose-memory"></a>
 ## Память и очистка секретов
@@ -33,70 +33,525 @@
 | `alloc_count`, `free_count`, `cur_blocks`, `max_blocks`, `cur_used`, `max_used` | Выходная статистика: числа выделений/освобождений и блоков, текущий и максимальный объёмы занятой памяти в байтах. |
 | `verify`, `verbose` | `verify` задаёт режим проверки выделителя; `verbose` включает вывод результатов самопроверки. |
 
-- [`crypto\crypto_equals`](../../docs/core_catalog/bindings/crypto.lm2#L122) — Сравнить буферы с защитой от атак по времени: длительность зависит только от числа байтов, а не от их значений.
-- [`crypto\crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L23603)
-- [`crypto\crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L23608)
-- [`crypto\crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L23613)
-- [`crypto\crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L4894)
-- [`crypto\crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L5641)
-- [`crypto\crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L4899)
-- [`crypto\crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L5643)
-- [`crypto\crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L4904)
-- [`crypto\crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L5645)
-- [`crypto\crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L23499)
-- [`crypto\mbedtls_calloc`](../../docs/core_catalog/bindings/crypto.lm2#L16468)
-- [`crypto\mbedtls_ct_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L11552) — Сравнить буферы за постоянное время без ветвлений.
-- [`crypto\mbedtls_memory_buffer_alloc_count_get`](../../docs/core_catalog/bindings/crypto.lm2#L14702) — Получить число выполненных выделений и освобождений памяти.
-- [`crypto\mbedtls_memory_buffer_alloc_cur_get`](../../docs/core_catalog/bindings/crypto.lm2#L15586) — Получить текущее использование динамической памяти.
-- [`crypto\mbedtls_memory_buffer_alloc_init`](../../docs/core_catalog/bindings/crypto.lm2#L12970) — Инициализировать распределитель памяти, использующий стековый буфер.
-- [`crypto\mbedtls_memory_buffer_alloc_max_get`](../../docs/core_catalog/bindings/crypto.lm2#L15904) — Получить максимальное достигнутое использование динамической памяти.
-- [`crypto\mbedtls_memory_buffer_alloc_max_reset`](../../docs/core_catalog/bindings/crypto.lm2#L16668)
-- [`crypto\mbedtls_memory_buffer_alloc_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L16620)
-- [`crypto\mbedtls_memory_buffer_alloc_status`](../../docs/core_catalog/bindings/crypto.lm2#L16670) — Вывести сведения о выделенной памяти и список неосвобождённых блоков; при `MBEDTLS_MEMORY_BACKTRACE` добавить трассировки стека.
-- [`crypto\mbedtls_memory_buffer_alloc_verify`](../../docs/core_catalog/bindings/crypto.lm2#L16657) — Проверить корректность всех заголовков буфера памяти и содержащихся в них значений.
-- [`crypto\mbedtls_memory_buffer_set_verify`](../../docs/core_catalog/bindings/crypto.lm2#L16649) — Задать условия автоматической проверки всей цепочки метаданных распределителем памяти; по умолчанию `MBEDTLS_MEMORY_VERIFY_NONE`.
-- [`crypto\mbedtls_platform_zeroize`](../../docs/core_catalog/bindings/crypto.lm2#L12975) — Надёжно обнулить буфер.
-- [`crypto\add`](../../docs/core_catalog/bindings/crypto.lm2#L2607)
-- [`crypto\compare`](../../docs/core_catalog/bindings/crypto.lm2#L2624) — Сравнить буферы: `-1` при `b1_ < b2_`, `1` при `b1_ > b2_`, `0` при равенстве; подходит для лексикографического сравнения, nonce и счётчиков в little-endian.
-- [`crypto\increment`](../../docs/core_catalog/bindings/crypto.lm2#L3384)
-- [`crypto\is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L3389)
-- [`crypto\memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L2629)
-- [`crypto\pad`](../../docs/core_catalog/bindings/crypto.lm2#L2803)
-- [`crypto\sub`](../../docs/core_catalog/bindings/crypto.lm2#L2612)
-- [`crypto\unpad`](../../docs/core_catalog/bindings/crypto.lm2#L2788)
+- [`crypto\crypto_equals`](../../docs/core_catalog/bindings/crypto.lm2#L80)
+
+  Timing attacks safe buffers comparison, where the executing time does not depend on the bytes compared but solely on the number of bytes.
+
+  **Результат:** 1 if the buffers are equals, 0 otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\apr_util\crypto_equals(buf1 := input_buf1; buf2 := input_buf2; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_crypto.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L199) · [apr_crypto.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L208)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d550a1a2d4518eb2).
+
+- [`crypto\crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L23403)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\monocypher\crypto_verify16(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [monocypher.h:70](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L70)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_4413cc7f1b85b981).
+
+- [`crypto\crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L23415)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\monocypher\crypto_verify32(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [monocypher.h:71](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L71)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_b5bd910ce5815e10).
+
+- [`crypto\crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L23427)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\monocypher\crypto_verify64(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [monocypher.h:72](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L72)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_ef1a6a609a38235d).
+
+- [`crypto\crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L1787)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_verify_16(x := input_x; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_verify_16.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_verify_16.h#L16)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b6c75ca8553a4d67).
+
+- [`crypto\crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7796)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_verify_16_bytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_verify_16.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_verify_16.h#L13)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ea70b7ae1d6ad8db).
+
+- [`crypto\crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L1793)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_verify_32(x := input_x; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_verify_32.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_verify_32.h#L16)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_38bdeb86fed346cb).
+
+- [`crypto\crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7801)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_verify_32_bytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_verify_32.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_verify_32.h#L13)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b4888334451b8e5b).
+
+- [`crypto\crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L1799)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_verify_64(x := input_x; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [crypto_verify_64.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_verify_64.h#L16)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d563051360da473e).
+
+- [`crypto\crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7806)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\crypto_verify_64_bytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [crypto_verify_64.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_verify_64.h#L13)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_86e069041f382bba).
+
+- [`crypto\crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L23772)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\monocypher\crypto_wipe(secret := input_secret; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [monocypher.h:77](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L77)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_77bf5443b313f4b8).
+
+- [`crypto\mbedtls_calloc`](../../docs/core_catalog/bindings/crypto.lm2#L21953)
+
+  For size_t
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_calloc(n := input_n; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [platform.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L146) · [platform.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L148)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7e9845d51658014e).
+
+- [`crypto\mbedtls_ct_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L12119)
+
+  Constant-time buffer comparison without branches.
+
+  **Результат:** Zero if the contents of the two buffers are the same,
+  otherwise non-zero.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ct_memcmp(a := input_a; b := input_b; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [constant_time.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/constant_time.h#L14) · [constant_time.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/constant_time.h#L32)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3e258986d53fd99d).
+
+- [`crypto\mbedtls_memory_buffer_alloc_count_get`](../../docs/core_catalog/bindings/crypto.lm2#L21916)
+
+  Get the number of alloc/free so far.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_count_get(alloc_count := input_alloc_count; free_count := input_free_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memory_buffer_alloc.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L82) · [memory_buffer_alloc.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L88)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e6dacaf3d584e9ae).
+
+- [`crypto\mbedtls_memory_buffer_alloc_cur_get`](../../docs/core_catalog/bindings/crypto.lm2#L21928)
+
+  Get the current heap usage
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_cur_get(cur_used := input_cur_used; cur_blocks := input_cur_blocks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memory_buffer_alloc.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L105) · [memory_buffer_alloc.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L113)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1b47fc2545001bf3).
+
+- [`crypto\mbedtls_memory_buffer_alloc_init`](../../docs/core_catalog/bindings/crypto.lm2#L12178)
+
+  Initialize use of stack-based memory allocator. The stack-based allocator does memory management inside the presented buffer and does not call calloc() and free(). It sets the global mbedtls_calloc() and mbedtls_free() pointers to its own functions. (Provided mbedtls_calloc() and mbedtls_free() are thread-safe if MBEDTLS_THREADING_C is defined)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_init(buf := input_buf; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memory_buffer_alloc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L41) · [memory_buffer_alloc.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L56)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ee1c8bf06e33265f).
+
+- [`crypto\mbedtls_memory_buffer_alloc_max_get`](../../docs/core_catalog/bindings/crypto.lm2#L21940)
+
+  Get the peak heap usage so far
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_max_get(max_used := input_max_used; max_blocks := input_max_blocks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memory_buffer_alloc.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L90) · [memory_buffer_alloc.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L98)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6ea32c51993d6f71).
+
+- [`crypto\mbedtls_memory_buffer_alloc_max_reset`](../../docs/core_catalog/bindings/crypto.lm2#L20823)
+
+  Reset peak statistics
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_max_reset()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [memory_buffer_alloc.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L100) · [memory_buffer_alloc.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L103)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a0a6828289aab311).
+
+- [`crypto\mbedtls_memory_buffer_alloc_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10210)
+
+  Checkup routine
+
+  **Результат:** 0 if successful, or 1 if a test failed
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose := input_verbose)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memory_buffer_alloc.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L130) · [memory_buffer_alloc.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L135)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d2a1a37b5c874c7e).
+
+- [`crypto\mbedtls_memory_buffer_alloc_status`](../../docs/core_catalog/bindings/crypto.lm2#L20831)
+
+  Print out the status of the allocated memory (primarily for use after a program should have de-allocated all memory) Prints out a list of 'still allocated' blocks and their stack trace if MBEDTLS_MEMORY_BACKTRACE is defined.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_status()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [memory_buffer_alloc.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L74) · [memory_buffer_alloc.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L80)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9084b3e60b9d35f2).
+
+- [`crypto\mbedtls_memory_buffer_alloc_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20799)
+
+  Verifies that all headers in the memory buffer are correct and contain sane values. Helps debug buffer-overflow errors.
+
+  **Результат:** 0 if verified, 1 otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_verify()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [memory_buffer_alloc.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L116) · [memory_buffer_alloc.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L127)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c9a2f27a3239667d).
+
+- [`crypto\mbedtls_memory_buffer_set_verify`](../../docs/core_catalog/bindings/crypto.lm2#L10323)
+
+  Determine when the allocator should automatically verify the state of the entire chain of headers / meta-data. (Default: MBEDTLS_MEMORY_VERIFY_NONE)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_memory_buffer_set_verify(verify := input_verify)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memory_buffer_alloc.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L63) · [memory_buffer_alloc.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L71)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_550053a55b6c1634).
+
+- [`crypto\mbedtls_platform_zeroize`](../../docs/core_catalog/bindings/crypto.lm2#L13975)
+
+  Securely zeroize a buffer
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      CHK(mbedtls_md_hmac_finish(&ctx, out));
+      print_buf("msg2", out, mbedtls_md_get_size(info));
+
+  exit:
+      mbedtls_md_free(&ctx);
+      mbedtls_platform_zeroize(out, sizeof(out));
+
+      return ret;
+  }
+
+  int main(void)
+  {
+      int ret;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [platform_util.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_util.h#L137) · [platform_util.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_util.h#L159)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_079021f9df6cbfc2).
+
+- [`crypto\add`](../../docs/core_catalog/bindings/crypto.lm2#L3743)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\add(a := input_a; b := input_b; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L56)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b343b2679054f5b6).
+
+- [`crypto\compare`](../../docs/core_catalog/bindings/crypto.lm2#L2531)
+
+  sodium_compare() returns -1 if b1_ < b2_, 1 if b1_ > b2_ and 0 if b1_ == b2_ It is suitable for lexicographical comparisons, or to compare nonces and counters stored in little-endian format. However, it is slower than sodium_memcmp().
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\compare(b1_ := input_b1_; b2_ := input_b2_; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L39) · [utils.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L46)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e3048d654678ee29).
+
+- [`crypto\increment`](../../docs/core_catalog/bindings/crypto.lm2#L4264)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\increment(n := input_n; nlen := input_nlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L53)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e95343e13602e7d8).
+
+- [`crypto\is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L2543)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\is_zero(n := input_n; nlen := input_nlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L50)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3b7fa8c38651c23e).
+
+- [`crypto\memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L2559)
+
+  WARNING: sodium_memcmp() must be used to verify if two secret keys are equal, in constant time. It returns 0 if the keys are equal, and -1 if they differ. This function is not designed for lexicographical comparisons.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\memcmp(b1_ := input_b1_; b2_ := input_b2_; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L29) · [utils.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L36)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e4ae2c1100fa775e).
+
+- [`crypto\pad`](../../docs/core_catalog/bindings/crypto.lm2#L5988)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\pad(padded_buflen_p := input_padded_buflen_p; buf := input_buf; unpadded_buflen := input_unpadded_buflen; blocksize := input_blocksize; max_buflen := input_max_buflen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L169)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a453fb7e01628caa).
+
+- [`crypto\sub`](../../docs/core_catalog/bindings/crypto.lm2#L3750)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\sub(a := input_a; b := input_b; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L59)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8b308f12298b51f7).
+
+- [`crypto\unpad`](../../docs/core_catalog/bindings/crypto.lm2#L5970)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\unpad(unpadded_buflen_p := input_unpadded_buflen_p; buf := input_buf; padded_buflen := input_padded_buflen; blocksize := input_blocksize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L173)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a251d085ed9225b6).
 
 <a id="example-capi_4413cc7f1b85b981"></a>
-#### Пример: `crypto\crypto_verify16`
+#### Шаблон вызова: `crypto\crypto_verify16`
 
 Сравнение двух 16-байтовых значений с различием в одном байте и проверка результата -1.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962: a
+        c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962: b
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: crypto\monocypher\prepared\crypto_verify16(request := activeRequest)
+            return: crypto\crypto_verify16(a := a; b := b)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_a` | Доступный для чтения 16-байтовый массив из нулей. |
-| `arg_b` | Доступный для чтения 16-байтовый массив с первым байтом 1 и остальными нулевыми байтами. |
+| `a` | A readable 16-byte all-zero array. |
+| `b` | A readable 16-byte array whose first byte is 1 and whose remaining bytes are zero. |
 
-Условия примера:
+Условия этого примера:
 
-- Обе области содержат не менее 16 доступных для чтения байтов; правила строк с завершающим нулём здесь не применяются.
-- Оба входа заимствуются только для чтения; сравнение не сохраняет указатели.
+- Both regions contain at least 16 readable bytes; no C-string terminator semantics apply.
+- Both inputs are borrowed read-only; the comparison retains no pointer.
 
-В проверке примера ожидается: `-1`.
+Проверка ожидает нативный результат: `-1`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/systems_monocypher.help.lmx#L50) · [Тест на LMX](../../docs/core_catalog/bindings/systems_monocypher.help.lmx#L66)
+[Пример LMX](../../docs/core_catalog/bindings/systems_monocypher.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/systems_monocypher.help.lm2#L65)
 
+Статус исполнения проверок: `NOT_RUN`.
 
 ### Очистка секретов
 
@@ -104,9 +559,51 @@ Examples:
 
 `buffer`/`pnt` — адрес очищаемого участка, `size`/`len` — его длина в байтах. `sodium_stackzero` получает только число очищаемых байтов стека.
 
-- [`crypto\crypto_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L109) — Обнулить буфер так, чтобы компилятор не удалил эту операцию оптимизацией.
-- [`crypto\memzero`](../../docs/core_catalog/bindings/crypto.lm2#L3400)
-- [`crypto\stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L8454)
+- [`crypto\crypto_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L153)
+
+  Always zero out the buffer provided, without being optimized out by the compiler.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\apr_util\crypto_memzero(buffer := input_buffer; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_crypto.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L190) · [apr_crypto.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L197)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_23fe10a3d3c364cd).
+
+- [`crypto\memzero`](../../docs/core_catalog/bindings/crypto.lm2#L5099)
+
+  LCOV_EXCL_STOP
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\memzero(pnt := input_pnt; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.c:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/sodium/utils.c#L120) · [utils.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L24)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_389c19e5a11ae6ca).
+
+- [`crypto\stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L1751)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\stackzero(len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L27)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9d01efda56ef8ca4).
 
 ### Память с контролем доступа
 
@@ -118,18 +615,209 @@ Examples:
 | `size`, `count` | `malloc` получает число байт; `allocarray` — `count` элементов по `size` байт. |
 | `calloc_func`, `free_func` | Пара функций выделения обнулённой памяти и освобождения для Mbed TLS. |
 
-- [`crypto\mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L16378)
-- [`crypto\mbedtls_memory_buffer_alloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L16666) — Освободить mutex потокобезопасного доступа и очистить оставшуюся память.
-- [`crypto\mbedtls_platform_set_calloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L14294)
-- [`crypto\mbedtls_psa_crypto_free`](../../docs/core_catalog/bindings/crypto.lm2#L16672)
-- [`crypto\mbedtls_threading_free_alt`](../../docs/core_catalog/bindings/crypto.lm2#L16674)
-- [`crypto\allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L4953)
-- [`crypto\free`](../../docs/core_catalog/bindings/crypto.lm2#L4531)
-- [`crypto\malloc`](../../docs/core_catalog/bindings/crypto.lm2#L4963)
-- [`crypto\mlock`](../../docs/core_catalog/bindings/crypto.lm2#L3368)
-- [`crypto\mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L4536)
-- [`crypto\mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L4541)
-- [`crypto\mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L4546)
-- [`crypto\munlock`](../../docs/core_catalog/bindings/crypto.lm2#L3373)
+- [`crypto\mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L20864)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_free(ptr := input_ptr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [platform.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L149)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4e1c4e7f30e3f3d0).
+
+- [`crypto\mbedtls_memory_buffer_alloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L20817)
+
+  Free the mutex for thread-safety and clear remaining memory
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_memory_buffer_alloc_free()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [memory_buffer_alloc.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L58) · [memory_buffer_alloc.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L61)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ac387f3c0e2ec5eb).
+
+- [`crypto\mbedtls_platform_set_calloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L12836)
+
+  This function dynamically sets the memory-management functions used by the library, during runtime.
+
+  **Результат:** `0.`
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_platform_set_calloc_free(calloc_func := input_calloc_func; free_func := input_free_func)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [platform.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L151) · [platform.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L160)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_249e120be9073bff).
+
+- [`crypto\mbedtls_psa_crypto_free`](../../docs/core_catalog/bindings/crypto.lm2#L20837)
+
+  Library deinitialization.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+      /* Run the demo */
+      PSA_CHECK(hmac_demo());
+
+      /* Deinitialize the PSA crypto library. */
+      mbedtls_psa_crypto_free();
+
+  exit:
+      return status == PSA_SUCCESS ? EXIT_SUCCESS : EXIT_FAILURE;
+  }
+
+  #endif
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [crypto_extra.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L232) · [crypto_extra.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L242)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fd9ac983416ebc3d).
+
+- [`crypto\mbedtls_threading_free_alt`](../../docs/core_catalog/bindings/crypto.lm2#L20843)
+
+  Free global mutexes.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_threading_free_alt()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [threading.c:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/threading.c#L156) · [threading.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/threading.h#L99)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_093e2d69c5980e26).
+
+- [`crypto\allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L8024)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\allocarray(count := input_count; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L154)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0bdc4cae31a5f6ab).
+
+- [`crypto\free`](../../docs/core_catalog/bindings/crypto.lm2#L7881)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\free(ptr := input_ptr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L157)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9324cacd5eb5c486).
+
+- [`crypto\malloc`](../../docs/core_catalog/bindings/crypto.lm2#L1761)
+
+  WARNING: sodium_malloc() and sodium_allocarray() are not general-purpose allocation functions.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\malloc(size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L116) · [utils.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L151)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b457e144ef0bce0e).
+
+- [`crypto\mlock`](../../docs/core_catalog/bindings/crypto.lm2#L5082)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\mlock(addr := input_addr; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L111)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_03697c8e597209c5).
+
+- [`crypto\mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L7863)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\mprotect_noaccess(ptr := input_ptr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L160)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_69ee2d858cbb870a).
+
+- [`crypto\mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L7868)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\mprotect_readonly(ptr := input_ptr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L163)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_73035ab3af21ae9d).
+
+- [`crypto\mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L7873)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\mprotect_readwrite(ptr := input_ptr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L166)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d0bbf7e9dc7fcec4).
+
+- [`crypto\munlock`](../../docs/core_catalog/bindings/crypto.lm2#L5088)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\munlock(addr := input_addr; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L114)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_014c5d752a960059).
 
 [Все группы операторов](../operators.ru.md) · [Криптография](crypto.ru.md)

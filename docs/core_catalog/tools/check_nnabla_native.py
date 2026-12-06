@@ -71,7 +71,7 @@ def main():
     report = {"schema_version": 1, "status": "PASS", "component": components[0].cid,
         "commit": components[0].info["commit"], "typed_public_functions": len(selected),
         "excluded_metadata_records": len(entries) - len(selected), "native_archive_sha256": sha(args.archive),
-        "catalog_sha256": sha(root / "catalog/nnabla_c_runtime_nnabla_c_runtime.lmx"),
+        "catalog_sha256": sha(root / "bindings/source/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx"),
         "probe_source_sha256": sha(source), "compiler": subprocess.check_output(command[:1] + ["--version"], text=True).splitlines()[0],
         "checks": ["C99 exact function pointer type assignment", "all admitted symbols linked together", "all typed function addresses non-null", "runtime version accessors agree with selected public header macros"],
         "selected_versions": versions,

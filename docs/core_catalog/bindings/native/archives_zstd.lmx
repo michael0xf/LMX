@@ -1,0 +1,2982 @@
+C99Native_archives_zstd:
+    []char: component "archives:zstd"
+    Types:
+        lmx_archives_zstd_ZSTD_CCtx_const_0561fc1a9c:
+            []char: source "ZSTD_CCtx * const"
+            []char: role "parameter"
+        lmx_archives_zstd_ZSTD_frameParameters_const_88d9896050:
+            []char: source "ZSTD_frameParameters const"
+            []char: role "parameter"
+        lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a:
+            []char: source "const ZSTD_CCtx *"
+            []char: role "parameter"
+        lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc:
+            []char: source "const ZSTD_CCtx_params *"
+            []char: role "parameter"
+        lmx_archives_zstd_readonly_ZSTD_CDict_99de3d9312:
+            []char: source "const ZSTD_CDict *"
+            []char: role "result"
+        lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a:
+            []char: source "const ZSTD_CDict *"
+            []char: role "parameter"
+        lmx_archives_zstd_readonly_ZSTD_CDict_const_1e298ba293:
+            []char: source "const ZSTD_CDict * const"
+            []char: role "parameter"
+        lmx_archives_zstd_readonly_ZSTD_CStream_f2e7b957a3:
+            []char: source "const ZSTD_CStream *"
+            []char: role "parameter"
+        lmx_archives_zstd_readonly_ZSTD_DCtx_e9fe7ee755:
+            []char: source "const ZSTD_DCtx *"
+            []char: role "parameter"
+        lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d:
+            []char: source "const ZSTD_DDict *"
+            []char: role "parameter"
+        lmx_archives_zstd_readonly_ZSTD_DDict_9cb75f202f:
+            []char: source "const ZSTD_DDict *"
+            []char: role "result"
+        lmx_archives_zstd_readonly_ZSTD_DStream_9517e6b9ee:
+            []char: source "const ZSTD_DStream *"
+            []char: role "parameter"
+        lmx_archives_zstd_readonly_ZSTD_Sequence_42a1f56c57:
+            []char: source "const ZSTD_Sequence *"
+            []char: role "parameter"
+        lmx_archives_zstd_readonly_char_ded168063a:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_archives_zstd_readonly_size_t_5624c768ed:
+            []char: source "const size_t *"
+            []char: role "parameter"
+        lmx_archives_zstd_readonly_void_aaf0d7300a:
+            []char: source "const void *"
+            []char: role "parameter"
+        lmx_archives_zstd_unsigned_long_long_87deb7ce40:
+            []char: source "unsigned long long"
+            []char: role "result"
+        lmx_archives_zstd_unsigned_long_long_c0da5f00a9:
+            []char: source "unsigned long long"
+            []char: role "parameter"
+        lmx_archives_zstd_unsigned_long_long_const_06b6ef316a:
+            []char: source "unsigned long long const"
+            []char: role "parameter"
+    Entries:
+        capi_cef05ddcb09d3baa:
+            []char: symbol "ZDICT_addEntropyTablesFromBuffer"
+            []char: header "zdict.h"
+            []char: signature "ZDICT_DEPRECATED ( \"use ZDICT_finalizeDictionary() instead\" ) ZDICTLIB_STATIC_API size_t ZDICT_addEntropyTablesFromBuffer ( void * dictBuffer , size_t dictContentSize , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zdict.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZDICT_DEPRECATED ( \"use ZDICT_finalizeDictionary() instead\" ) size_t"
+            size_t: line 474
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_readonly_size_t_5624c768ed"
+            Conditions:
+                []char: item0 "if defined(ZDICT_STATIC_LINKING_ONLY) && !defined(ZSTD_ZDICT_H_STATIC)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_b18c051e098d0327:
+            []char: symbol "ZDICT_finalizeDictionary"
+            []char: header "zdict.h"
+            []char: signature "ZDICTLIB_API size_t ZDICT_finalizeDictionary ( void * dstDictBuffer , size_t maxDictSize , const void * dictContent , size_t dictContentSize , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_params_t parameters )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zdict.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 262
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_readonly_size_t_5624c768ed"
+            Conditions:
+                []char: item0 "ifndef ZSTD_ZDICT_H"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_6db03808d7ca41c3:
+            []char: symbol "ZDICT_getDictHeaderSize"
+            []char: header "zdict.h"
+            []char: signature "ZDICTLIB_API size_t ZDICT_getDictHeaderSize ( const void * dictBuffer , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zdict.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 270
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_ZDICT_H"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_04d3c199196dab74:
+            []char: symbol "ZDICT_getDictID"
+            []char: header "zdict.h"
+            []char: signature "ZDICTLIB_API unsigned ZDICT_getDictID ( const void * dictBuffer , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zdict.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned"
+            size_t: line 269
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_ZDICT_H"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_9a6a17c6da99e008:
+            []char: symbol "ZDICT_getErrorName"
+            []char: header "zdict.h"
+            []char: signature "ZDICTLIB_API const char * ZDICT_getErrorName ( size_t errorCode )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zdict.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 272
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_char_ded168063a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_ZDICT_H"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_b3a9cb40516483b6:
+            []char: symbol "ZDICT_isError"
+            []char: header "zdict.h"
+            []char: signature "ZDICTLIB_API unsigned ZDICT_isError ( size_t errorCode )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zdict.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned"
+            size_t: line 271
+            Conditions:
+                []char: item0 "ifndef ZSTD_ZDICT_H"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_94bd8f06bee54e81:
+            []char: symbol "ZDICT_optimizeTrainFromBuffer_cover"
+            []char: header "zdict.h"
+            []char: signature "ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_cover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_cover_params_t * parameters )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zdict.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 374
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_readonly_size_t_5624c768ed"
+            Conditions:
+                []char: item0 "if defined(ZDICT_STATIC_LINKING_ONLY) && !defined(ZSTD_ZDICT_H_STATIC)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_a95b7bf003875787:
+            []char: symbol "ZDICT_optimizeTrainFromBuffer_fastCover"
+            []char: header "zdict.h"
+            []char: signature "ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_fastCover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_fastCover_params_t * parameters )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zdict.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 418
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_readonly_size_t_5624c768ed"
+            Conditions:
+                []char: item0 "if defined(ZDICT_STATIC_LINKING_ONLY) && !defined(ZSTD_ZDICT_H_STATIC)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_6b3f975322b406cf:
+            []char: symbol "ZDICT_trainFromBuffer"
+            []char: header "zdict.h"
+            []char: signature "ZDICTLIB_API size_t ZDICT_trainFromBuffer ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zdict.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 210
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_readonly_size_t_5624c768ed"
+            Conditions:
+                []char: item0 "ifndef ZSTD_ZDICT_H"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_ea0c70926df0a9f3:
+            []char: symbol "ZDICT_trainFromBuffer_cover"
+            []char: header "zdict.h"
+            []char: signature "ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_cover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_cover_params_t parameters )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zdict.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 352
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_readonly_size_t_5624c768ed"
+            Conditions:
+                []char: item0 "if defined(ZDICT_STATIC_LINKING_ONLY) && !defined(ZSTD_ZDICT_H_STATIC)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_adcd988bc86cb263:
+            []char: symbol "ZDICT_trainFromBuffer_fastCover"
+            []char: header "zdict.h"
+            []char: signature "ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_fastCover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_fastCover_params_t parameters )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zdict.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 395
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_readonly_size_t_5624c768ed"
+            Conditions:
+                []char: item0 "if defined(ZDICT_STATIC_LINKING_ONLY) && !defined(ZSTD_ZDICT_H_STATIC)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_6252951d0241d27c:
+            []char: symbol "ZDICT_trainFromBuffer_legacy"
+            []char: header "zdict.h"
+            []char: signature "ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_legacy ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_legacy_params_t parameters )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zdict.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 443
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_readonly_size_t_5624c768ed"
+            Conditions:
+                []char: item0 "if defined(ZDICT_STATIC_LINKING_ONLY) && !defined(ZSTD_ZDICT_H_STATIC)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_ded0f917ca2b318a:
+            []char: symbol "ZSTD_CCtxParams_getParameter"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_getParameter ( const ZSTD_CCtx_params * params , ZSTD_cParameter param , int * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2489
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_801eefdd93e7c15b:
+            []char: symbol "ZSTD_CCtxParams_init"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init ( ZSTD_CCtx_params * cctxParams , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2466
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_69505a85fb6391d9:
+            []char: symbol "ZSTD_CCtxParams_init_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init_advanced ( ZSTD_CCtx_params * cctxParams , ZSTD_parameters params )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2472
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_ec358fa1f7ee7801:
+            []char: symbol "ZSTD_CCtxParams_registerSequenceProducer"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API void ZSTD_CCtxParams_registerSequenceProducer ( ZSTD_CCtx_params * params , void * sequenceProducerState , ZSTD_sequenceProducer_F sequenceProducer )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 3048
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_f8f424ebeb24753e:
+            []char: symbol "ZSTD_CCtxParams_reset"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_reset ( ZSTD_CCtx_params * params )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2460
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_2970801b0014132e:
+            []char: symbol "ZSTD_CCtxParams_setParameter"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_setParameter ( ZSTD_CCtx_params * params , ZSTD_cParameter param , int value )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2482
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_a84059c77d420e5f:
+            []char: symbol "ZSTD_CCtx_getParameter"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_CCtx_getParameter ( const ZSTD_CCtx * cctx , ZSTD_cParameter param , int * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2434
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_3f17413822328e60:
+            []char: symbol "ZSTD_CCtx_loadDictionary"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1153
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_607374ecf6587de3:
+            []char: symbol "ZSTD_CCtx_loadDictionary_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary_advanced ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1170
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_a586a20ce5d40c8b:
+            []char: symbol "ZSTD_CCtx_loadDictionary_byReference"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_CCtx_loadDictionary_byReference ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2089
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_62bb525677bb6a1d:
+            []char: symbol "ZSTD_CCtx_refCDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_CCtx_refCDict ( ZSTD_CCtx * cctx , const ZSTD_CDict * cdict )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1184
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_f2b4d49ad6f0de55:
+            []char: symbol "ZSTD_CCtx_refPrefix"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_CCtx_refPrefix ( ZSTD_CCtx * cctx , const void * prefix , size_t prefixSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1205
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_db33a091ad0af70f:
+            []char: symbol "ZSTD_CCtx_refPrefix_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refPrefix_advanced ( ZSTD_CCtx * cctx , const void * prefix , size_t prefixSize , ZSTD_dictContentType_e dictContentType )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2094
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_7e3f469b101f525b:
+            []char: symbol "ZSTD_CCtx_refThreadPool"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refThreadPool ( ZSTD_CCtx * cctx , ZSTD_threadPool * pool )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1985
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_d7bc88eb5f8d7f87:
+            []char: symbol "ZSTD_CCtx_reset"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_CCtx_reset ( ZSTD_CCtx * cctx , ZSTD_ResetDirective reset )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 635
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_743e7d1d99721176:
+            []char: symbol "ZSTD_CCtx_setCParams"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setCParams ( ZSTD_CCtx * cctx , ZSTD_compressionParameters cparams )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2047
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_8e4e9c64711e31fd:
+            []char: symbol "ZSTD_CCtx_setFParams"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setFParams ( ZSTD_CCtx * cctx , ZSTD_frameParameters fparams )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2053
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_93c9693e62b6a194:
+            []char: symbol "ZSTD_CCtx_setParameter"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_CCtx_setParameter ( ZSTD_CCtx * cctx , ZSTD_cParameter param , int value )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 595
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_6d0a56829cd2948f:
+            []char: symbol "ZSTD_CCtx_setParametersUsingCCtxParams"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParametersUsingCCtxParams ( ZSTD_CCtx * cctx , const ZSTD_CCtx_params * params )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2498
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_de4aab0228e56298:
+            []char: symbol "ZSTD_CCtx_setParams"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParams ( ZSTD_CCtx * cctx , ZSTD_parameters params )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2059
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_e32c63bc2283ddaf:
+            []char: symbol "ZSTD_CCtx_setPledgedSrcSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_CCtx_setPledgedSrcSize ( ZSTD_CCtx * cctx , unsigned long long pledgedSrcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 612
+            Aliases:
+                []char: item0 "lmx_archives_zstd_unsigned_long_long_c0da5f00a9"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_4ae0e367a636eb2e:
+            []char: symbol "ZSTD_CStreamInSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_CStreamInSize ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 872
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_1ba8316f8ac7e521:
+            []char: symbol "ZSTD_CStreamOutSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_CStreamOutSize ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 873
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_61a80d3a9f791f59:
+            []char: symbol "ZSTD_DCtx_getParameter"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_DCtx_getParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter param , int * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2553
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_cc837f674d445e3a:
+            []char: symbol "ZSTD_DCtx_loadDictionary"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1225
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_7ce5520a8506281b:
+            []char: symbol "ZSTD_DCtx_loadDictionary_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary_advanced ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1232
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_c96cee22f3ba266f:
+            []char: symbol "ZSTD_DCtx_loadDictionary_byReference"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_DCtx_loadDictionary_byReference ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2530
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_32a0586a4f99cba0:
+            []char: symbol "ZSTD_DCtx_refDDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_DCtx_refDDict ( ZSTD_DCtx * dctx , const ZSTD_DDict * ddict )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1258
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_5756e43130beb926:
+            []char: symbol "ZSTD_DCtx_refPrefix"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_DCtx_refPrefix ( ZSTD_DCtx * dctx , const void * prefix , size_t prefixSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1298
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_2d37a56a395a1ca0:
+            []char: symbol "ZSTD_DCtx_refPrefix_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_DCtx_refPrefix_advanced ( ZSTD_DCtx * dctx , const void * prefix , size_t prefixSize , ZSTD_dictContentType_e dictContentType )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2537
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_49eb19328ba53014:
+            []char: symbol "ZSTD_DCtx_reset"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_DCtx_reset ( ZSTD_DCtx * dctx , ZSTD_ResetDirective reset )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 724
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_d3c29a0d00eaf687:
+            []char: symbol "ZSTD_DCtx_setFormat"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"use ZSTD_DCtx_setParameter() instead\" ) ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setFormat ( ZSTD_DCtx * dctx , ZSTD_format_e format )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"use ZSTD_DCtx_setParameter() instead\" ) size_t"
+            size_t: line 2677
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_80731b804c70b4db:
+            []char: symbol "ZSTD_DCtx_setMaxWindowSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setMaxWindowSize ( ZSTD_DCtx * dctx , size_t maxWindowSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2546
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_a93ca57ef335f1e9:
+            []char: symbol "ZSTD_DCtx_setParameter"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_DCtx_setParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter param , int value )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 712
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_4d8d9157edf28331:
+            []char: symbol "ZSTD_DStreamInSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_DStreamInSize ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 983
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_c144a9956e42118b:
+            []char: symbol "ZSTD_DStreamOutSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_DStreamOutSize ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 984
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_af69013399075e52:
+            []char: symbol "ZSTD_adjustCParams"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_adjustCParams ( ZSTD_compressionParameters cPar , unsigned long long srcSize , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_compressionParameters"
+            size_t: line 2038
+            Aliases:
+                []char: item0 "lmx_archives_zstd_unsigned_long_long_c0da5f00a9"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_0638446e33efbb21:
+            []char: symbol "ZSTD_cParam_getBounds"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API ZSTD_bounds ZSTD_cParam_getBounds ( ZSTD_cParameter cParam )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_bounds"
+            size_t: line 582
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_b869fe1f5d9a625d:
+            []char: symbol "ZSTD_checkCParams"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_checkCParams ( ZSTD_compressionParameters params )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2030
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_401975d9a2ff1e21:
+            []char: symbol "ZSTD_compress"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_compress ( void * dst , size_t dstCapacity , const void * src , size_t srcSize , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 160
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_3168cdfe9fad46f0:
+            []char: symbol "ZSTD_compress2"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_compress2 ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 649
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_e7c80db3af5ed6a9:
+            []char: symbol "ZSTD_compressBegin"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"The buffer-less API is deprecated in favor of the normal streaming API. See docs.\" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin ( ZSTD_CCtx * cctx , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"The buffer-less API is deprecated in favor of the normal streaming API. See docs.\" ) size_t"
+            size_t: line 3100
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_ed54e9830079d9da:
+            []char: symbol "ZSTD_compressBegin_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"use advanced API to access custom parameters\" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_advanced ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , ZSTD_parameters params , unsigned long long pledgedSrcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"use advanced API to access custom parameters\" ) size_t"
+            size_t: line 3114
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_unsigned_long_long_c0da5f00a9"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_bbbbd21d58448763:
+            []char: symbol "ZSTD_compressBegin_usingCDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"The buffer-less API is deprecated in favor of the normal streaming API. See docs.\" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingCDict ( ZSTD_CCtx * cctx , const ZSTD_CDict * cdict )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"The buffer-less API is deprecated in favor of the normal streaming API. See docs.\" ) size_t"
+            size_t: line 3104
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_c233b9717fb39d2c:
+            []char: symbol "ZSTD_compressBegin_usingCDict_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"use advanced API to access custom parameters\" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingCDict_advanced ( ZSTD_CCtx * const cctx , const ZSTD_CDict * const cdict , ZSTD_frameParameters const fParams , unsigned long long const pledgedSrcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"use advanced API to access custom parameters\" ) size_t"
+            size_t: line 3117
+            Aliases:
+                []char: item0 "lmx_archives_zstd_ZSTD_CCtx_const_0561fc1a9c"
+                []char: item1 "lmx_archives_zstd_readonly_ZSTD_CDict_const_1e298ba293"
+                []char: item2 "lmx_archives_zstd_ZSTD_frameParameters_const_88d9896050"
+                []char: item3 "lmx_archives_zstd_unsigned_long_long_const_06b6ef316a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_0186d65c5b0142f6:
+            []char: symbol "ZSTD_compressBegin_usingDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"The buffer-less API is deprecated in favor of the normal streaming API. See docs.\" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingDict ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"The buffer-less API is deprecated in favor of the normal streaming API. See docs.\" ) size_t"
+            size_t: line 3102
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_fa9b04f6f2324929:
+            []char: symbol "ZSTD_compressBlock"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"The block API is deprecated in favor of the normal compression API. See docs.\" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBlock ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"The block API is deprecated in favor of the normal compression API. See docs.\" ) size_t"
+            size_t: line 3285
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_c8501e55fe98b393:
+            []char: symbol "ZSTD_compressBound"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_compressBound ( size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 272
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_4d2b4f8b1c29abc9:
+            []char: symbol "ZSTD_compressCCtx"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_compressCCtx ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 314
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_5ce93dc50fcf0be6:
+            []char: symbol "ZSTD_compressContinue"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"The buffer-less API is deprecated in favor of the normal streaming API. See docs.\" ) ZSTDLIB_STATIC_API size_t ZSTD_compressContinue ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"The buffer-less API is deprecated in favor of the normal streaming API. See docs.\" ) size_t"
+            size_t: line 3107
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_f1da51615ff14a8d:
+            []char: symbol "ZSTD_compressEnd"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"The buffer-less API is deprecated in favor of the normal streaming API. See docs.\" ) ZSTDLIB_STATIC_API size_t ZSTD_compressEnd ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"The buffer-less API is deprecated in favor of the normal streaming API. See docs.\" ) size_t"
+            size_t: line 3109
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_6f432648a70fbf44:
+            []char: symbol "ZSTD_compressSequences"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_compressSequences ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const ZSTD_Sequence * inSeqs , size_t inSeqsSize , const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1749
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_Sequence_42a1f56c57"
+                []char: item1 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_35a5ef2b5d261329:
+            []char: symbol "ZSTD_compressSequencesAndLiterals"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_compressSequencesAndLiterals ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const ZSTD_Sequence * inSeqs , size_t nbSequences , const void * literals , size_t litSize , size_t litBufCapacity , size_t decompressedSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1776
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_Sequence_42a1f56c57"
+                []char: item1 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_3f70e5f5fba5fa85:
+            []char: symbol "ZSTD_compressStream"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_compressStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output , ZSTD_inBuffer * input )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 899
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_9f378ce5eb81d8eb:
+            []char: symbol "ZSTD_compressStream2"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_compressStream2 ( ZSTD_CCtx * cctx , ZSTD_outBuffer * output , ZSTD_inBuffer * input , ZSTD_EndDirective endOp )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 853
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_1324394bcea9a01a:
+            []char: symbol "ZSTD_compressStream2_simpleArgs"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_compressStream2_simpleArgs ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , size_t * dstPos , const void * src , size_t srcSize , size_t * srcPos , ZSTD_EndDirective endOp )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2507
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_c95e85baefd4e85b:
+            []char: symbol "ZSTD_compress_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"use ZSTD_compress2\" ) ZSTDLIB_STATIC_API size_t ZSTD_compress_advanced ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const void * dict , size_t dictSize , ZSTD_parameters params )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"use ZSTD_compress2\" ) size_t"
+            size_t: line 2067
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_6769cf30a5489526:
+            []char: symbol "ZSTD_compress_usingCDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_compress_usingCDict ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_CDict * cdict )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1047
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_21ea11cd55880e80:
+            []char: symbol "ZSTD_compress_usingCDict_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"use ZSTD_compress2 with ZSTD_CCtx_loadDictionary\" ) ZSTDLIB_STATIC_API size_t ZSTD_compress_usingCDict_advanced ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_CDict * cdict , ZSTD_frameParameters fParams )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"use ZSTD_compress2 with ZSTD_CCtx_loadDictionary\" ) size_t"
+            size_t: line 2079
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_7a8d2bfc173590cd:
+            []char: symbol "ZSTD_compress_usingDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_compress_usingDict ( ZSTD_CCtx * ctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const void * dict , size_t dictSize , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 997
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_48a996bd5f8619db:
+            []char: symbol "ZSTD_createCCtx"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API ZSTD_CCtx * ZSTD_createCCtx ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_CCtx *"
+            size_t: line 303
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_3dc4ec7ad278a871:
+            []char: symbol "ZSTD_createCCtxParams"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_CCtx_params * ZSTD_createCCtxParams ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_CCtx_params *"
+            size_t: line 2454
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_2ef482ee099ffa8e:
+            []char: symbol "ZSTD_createCCtx_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_CCtx * ZSTD_createCCtx_advanced ( ZSTD_customMem customMem )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_CCtx *"
+            size_t: line 1960
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_06471215fc1afac5:
+            []char: symbol "ZSTD_createCDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API ZSTD_CDict * ZSTD_createCDict ( const void * dictBuffer , size_t dictSize , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_CDict *"
+            size_t: line 1034
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_b6bcc1abbb1b473e:
+            []char: symbol "ZSTD_createCDict_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced ( const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , ZSTD_compressionParameters cParams , ZSTD_customMem customMem )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_CDict *"
+            size_t: line 1965
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_5af12ec3d6fa4b3b:
+            []char: symbol "ZSTD_createCDict_advanced2"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced2 ( const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , const ZSTD_CCtx_params * cctxParams , ZSTD_customMem customMem )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_CDict *"
+            size_t: line 1991
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_64643ee7b93df014:
+            []char: symbol "ZSTD_createCDict_byReference"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_byReference ( const void * dictBuffer , size_t dictSize , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_CDict *"
+            size_t: line 2015
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_de49286640ae8dd7:
+            []char: symbol "ZSTD_createCStream"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API ZSTD_CStream * ZSTD_createCStream ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_CStream *"
+            size_t: line 809
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_0c816f0d0bef0ce0:
+            []char: symbol "ZSTD_createCStream_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_createCStream_advanced ( ZSTD_customMem customMem )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_CStream *"
+            size_t: line 1961
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_9717a8c1ea09e8b2:
+            []char: symbol "ZSTD_createDCtx"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API ZSTD_DCtx * ZSTD_createDCtx ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DCtx *"
+            size_t: line 326
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_b0b8b0ddbe49a107:
+            []char: symbol "ZSTD_createDCtx_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_createDCtx_advanced ( ZSTD_customMem customMem )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DCtx *"
+            size_t: line 1962
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_6a8ab66afd95b092:
+            []char: symbol "ZSTD_createDDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict ( const void * dictBuffer , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DDict *"
+            size_t: line 1058
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_d7e3c880dff31b96:
+            []char: symbol "ZSTD_createDDict_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_DDict * ZSTD_createDDict_advanced ( const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , ZSTD_customMem customMem )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DDict *"
+            size_t: line 1998
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_5b939b11f335548d:
+            []char: symbol "ZSTD_createDDict_byReference"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict_byReference ( const void * dictBuffer , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DDict *"
+            size_t: line 1065
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_27799ab343d77f2b:
+            []char: symbol "ZSTD_createDStream"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API ZSTD_DStream * ZSTD_createDStream ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DStream *"
+            size_t: line 941
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_23d5343fcde9726c:
+            []char: symbol "ZSTD_createDStream_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_createDStream_advanced ( ZSTD_customMem customMem )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DStream *"
+            size_t: line 1963
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_90a57ad6d60eae0c:
+            []char: symbol "ZSTD_createThreadPool"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_threadPool * ZSTD_createThreadPool ( size_t numThreads )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_threadPool *"
+            size_t: line 1983
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_566072334303ae06:
+            []char: symbol "ZSTD_dParam_getBounds"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API ZSTD_bounds ZSTD_dParam_getBounds ( ZSTD_dParameter dParam )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_bounds"
+            size_t: line 703
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_2cf106090bb714d1:
+            []char: symbol "ZSTD_decodingBufferSize_min"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_decodingBufferSize_min ( unsigned long long windowSize , unsigned long long frameContentSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 3197
+            Aliases:
+                []char: item0 "lmx_archives_zstd_unsigned_long_long_c0da5f00a9"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_ad16ae631e328c4a:
+            []char: symbol "ZSTD_decompress"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_decompress ( void * dst , size_t dstCapacity , const void * src , size_t compressedSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 173
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_5274d213365784b7:
+            []char: symbol "ZSTD_decompressBegin"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin ( ZSTD_DCtx * dctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 3206
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_3820e06f91e5ef2a:
+            []char: symbol "ZSTD_decompressBegin_usingDDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDDict ( ZSTD_DCtx * dctx , const ZSTD_DDict * ddict )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 3208
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_a3ef8128b5314c9a:
+            []char: symbol "ZSTD_decompressBegin_usingDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDict ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 3207
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_bf8b1a4f34d984b4:
+            []char: symbol "ZSTD_decompressBlock"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"The block API is deprecated in favor of the normal compression API. See docs.\" ) ZSTDLIB_STATIC_API size_t ZSTD_decompressBlock ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"The block API is deprecated in favor of the normal compression API. See docs.\" ) size_t"
+            size_t: line 3287
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_1f25ccb11bc703ff:
+            []char: symbol "ZSTD_decompressBound"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API unsigned long long ZSTD_decompressBound ( const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned long long"
+            size_t: line 1592
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_unsigned_long_long_87deb7ce40"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_9c211fad7df28e49:
+            []char: symbol "ZSTD_decompressContinue"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_decompressContinue ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 3218
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_bfaccc708e5dbecf:
+            []char: symbol "ZSTD_decompressDCtx"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_decompressDCtx ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 337
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_679d14c1ce5224b2:
+            []char: symbol "ZSTD_decompressStream"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_decompressStream ( ZSTD_DStream * zds , ZSTD_outBuffer * output , ZSTD_inBuffer * input )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 981
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_de82321fd284fd28:
+            []char: symbol "ZSTD_decompressStream_simpleArgs"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_decompressStream_simpleArgs ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , size_t * dstPos , const void * src , size_t srcSize , size_t * srcPos )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2685
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_9300c14320bcd1df:
+            []char: symbol "ZSTD_decompress_usingDDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_decompress_usingDDict ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_DDict * ddict )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1078
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_b3552a02896e9e53:
+            []char: symbol "ZSTD_decompress_usingDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_decompress_usingDict ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const void * dict , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1011
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_e6c5d428dab7e149:
+            []char: symbol "ZSTD_decompressionMargin"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_decompressionMargin ( const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1628
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_dfaf2482220625de:
+            []char: symbol "ZSTD_defaultCLevel"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API int ZSTD_defaultCLevel ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 286
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_fe1d50c3f54854fe:
+            []char: symbol "ZSTD_endStream"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_endStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 903
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_71d2b336e05d254d:
+            []char: symbol "ZSTD_estimateCCtxSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize ( int maxCompressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1853
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_63daf399bfb00f0a:
+            []char: symbol "ZSTD_estimateCCtxSize_usingCCtxParams"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCCtxParams ( const ZSTD_CCtx_params * params )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1855
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_d7d6a878e04b7eca:
+            []char: symbol "ZSTD_estimateCCtxSize_usingCParams"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCParams ( ZSTD_compressionParameters cParams )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1854
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_7b98909dc81e2d4a:
+            []char: symbol "ZSTD_estimateCDictSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize ( size_t dictSize , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1891
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_5af7d6123f171e3b:
+            []char: symbol "ZSTD_estimateCDictSize_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize_advanced ( size_t dictSize , ZSTD_compressionParameters cParams , ZSTD_dictLoadMethod_e dictLoadMethod )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1892
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_54b1dee9d87ca3d2:
+            []char: symbol "ZSTD_estimateCStreamSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize ( int maxCompressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1878
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_e17b59ec85ca081b:
+            []char: symbol "ZSTD_estimateCStreamSize_usingCCtxParams"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCCtxParams ( const ZSTD_CCtx_params * params )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1880
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_af004c4456b31fea:
+            []char: symbol "ZSTD_estimateCStreamSize_usingCParams"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCParams ( ZSTD_compressionParameters cParams )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1879
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_4593046add561c9c:
+            []char: symbol "ZSTD_estimateDCtxSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_estimateDCtxSize ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1856
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_e774c65661fac9f3:
+            []char: symbol "ZSTD_estimateDDictSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_estimateDDictSize ( size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1893
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_b12d9dc9727f1800:
+            []char: symbol "ZSTD_estimateDStreamSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize ( size_t maxWindowSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1881
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_a522d9c627454efb:
+            []char: symbol "ZSTD_estimateDStreamSize_fromFrame"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize_fromFrame ( const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1882
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_b20cfa599edf96bd:
+            []char: symbol "ZSTD_findDecompressedSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API unsigned long long ZSTD_findDecompressedSize ( const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned long long"
+            size_t: line 1576
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_unsigned_long_long_87deb7ce40"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_aa79a7c76921c349:
+            []char: symbol "ZSTD_findFrameCompressedSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_findFrameCompressedSize ( const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 227
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_0edae9e26573f9c2:
+            []char: symbol "ZSTD_flushStream"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_flushStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 901
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_d0600b77263e088d:
+            []char: symbol "ZSTD_frameHeaderSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_frameHeaderSize ( const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1598
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_e3f5c3c6e141fcc6:
+            []char: symbol "ZSTD_freeCCtx"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_freeCCtx ( ZSTD_CCtx * cctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 304
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_a988b594bb4a21c9:
+            []char: symbol "ZSTD_freeCCtxParams"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_freeCCtxParams ( ZSTD_CCtx_params * params )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2455
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_b8f26b19fb621e5a:
+            []char: symbol "ZSTD_freeCDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_freeCDict ( ZSTD_CDict * CDict )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1040
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_e48f3c63ea7fe5c7:
+            []char: symbol "ZSTD_freeCStream"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_freeCStream ( ZSTD_CStream * zcs )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 810
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_9519bc16376e96aa:
+            []char: symbol "ZSTD_freeDCtx"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_freeDCtx ( ZSTD_DCtx * dctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 327
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_8194a25f0ec8d847:
+            []char: symbol "ZSTD_freeDDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_freeDDict ( ZSTD_DDict * ddict )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1070
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_529d7b119ee8f933:
+            []char: symbol "ZSTD_freeDStream"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_freeDStream ( ZSTD_DStream * zds )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 942
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_b625862812a3c2ab:
+            []char: symbol "ZSTD_freeThreadPool"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API void ZSTD_freeThreadPool ( ZSTD_threadPool * pool )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1984
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_90803b6c8419d2ee:
+            []char: symbol "ZSTD_generateSequences"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"For debugging only, will be replaced by ZSTD_extractSequences()\" ) ZSTDLIB_STATIC_API size_t ZSTD_generateSequences ( ZSTD_CCtx * zc , ZSTD_Sequence * outSeqs , size_t outSeqsCapacity , const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"For debugging only, will be replaced by ZSTD_extractSequences()\" ) size_t"
+            size_t: line 1695
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_6d220f0cceac8118:
+            []char: symbol "ZSTD_getBlockSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"The block API is deprecated in favor of the normal compression API. See docs.\" ) ZSTDLIB_STATIC_API size_t ZSTD_getBlockSize ( const ZSTD_CCtx * cctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"The block API is deprecated in favor of the normal compression API. See docs.\" ) size_t"
+            size_t: line 3283
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_a3addaaba370fde2:
+            []char: symbol "ZSTD_getCParams"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_getCParams ( int compressionLevel , unsigned long long estimatedSrcSize , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_compressionParameters"
+            size_t: line 2020
+            Aliases:
+                []char: item0 "lmx_archives_zstd_unsigned_long_long_c0da5f00a9"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_a30eb585b0e111be:
+            []char: symbol "ZSTD_getDecompressedSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"Replaced by ZSTD_getFrameContentSize\" ) ZSTDLIB_API unsigned long long ZSTD_getDecompressedSize ( const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"Replaced by ZSTD_getFrameContentSize\" ) unsigned long long"
+            size_t: line 214
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_1a6f075cf11d4ffb:
+            []char: symbol "ZSTD_getDictID_fromCDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API unsigned ZSTD_getDictID_fromCDict ( const ZSTD_CDict * cdict )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned"
+            size_t: line 1098
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_6ae584679becb71d:
+            []char: symbol "ZSTD_getDictID_fromDDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API unsigned ZSTD_getDictID_fromDDict ( const ZSTD_DDict * ddict )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned"
+            size_t: line 1104
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_041813f41e26ad9d:
+            []char: symbol "ZSTD_getDictID_fromDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API unsigned ZSTD_getDictID_fromDict ( const void * dict , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned"
+            size_t: line 1092
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_c5e192fbf915632c:
+            []char: symbol "ZSTD_getDictID_fromFrame"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API unsigned ZSTD_getDictID_fromFrame ( const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned"
+            size_t: line 1116
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_76814638b8f45501:
+            []char: symbol "ZSTD_getErrorCode"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API ZSTD_ErrorCode ZSTD_getErrorCode ( size_t functionResult )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_ErrorCode"
+            size_t: line 282
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_44bbfeb8d8ce01cb:
+            []char: symbol "ZSTD_getErrorName"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API const char * ZSTD_getErrorName ( size_t result )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 283
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_char_ded168063a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_58f634ae736cf2c3:
+            []char: symbol "ZSTD_getErrorString"
+            []char: header "zstd_errors.h"
+            []char: signature "ZSTDERRORLIB_API const char * ZSTD_getErrorString ( ZSTD_ErrorCode code )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd_errors.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 100
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_char_ded168063a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_ERRORS_H_398273423"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_13af5c9a3b508a69:
+            []char: symbol "ZSTD_getFrameContentSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API unsigned long long ZSTD_getFrameContentSize ( const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned long long"
+            size_t: line 205
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_unsigned_long_long_87deb7ce40"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_a271e91beaeb99ec:
+            []char: symbol "ZSTD_getFrameHeader"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_getFrameHeader ( ZSTD_FrameHeader * zfhPtr , const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 249
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_2346f1c391c9ea22:
+            []char: symbol "ZSTD_getFrameHeader_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_getFrameHeader_advanced ( ZSTD_FrameHeader * zfhPtr , const void * src , size_t srcSize , ZSTD_format_e format )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1603
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_87f801e8240409ad:
+            []char: symbol "ZSTD_getFrameProgression"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_frameProgression ZSTD_getFrameProgression ( const ZSTD_CCtx * cctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_frameProgression"
+            size_t: line 2824
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_622bc55c200ead3e:
+            []char: symbol "ZSTD_getParams"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_parameters ZSTD_getParams ( int compressionLevel , unsigned long long estimatedSrcSize , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_parameters"
+            size_t: line 2025
+            Aliases:
+                []char: item0 "lmx_archives_zstd_unsigned_long_long_c0da5f00a9"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_fe3cad5a76fe302e:
+            []char: symbol "ZSTD_initCStream"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_initCStream ( ZSTD_CStream * zcs , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 892
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_36ff9e540b219002:
+            []char: symbol "ZSTD_initCStream_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"use ZSTD_CCtx_reset, see zstd.h for detailed instructions\" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_advanced ( ZSTD_CStream * zcs , const void * dict , size_t dictSize , ZSTD_parameters params , unsigned long long pledgedSrcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"use ZSTD_CCtx_reset, see zstd.h for detailed instructions\" ) size_t"
+            size_t: line 2750
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_unsigned_long_long_c0da5f00a9"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_e78c155bac5860e5:
+            []char: symbol "ZSTD_initCStream_srcSize"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"use ZSTD_CCtx_reset, see zstd.h for detailed instructions\" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_srcSize ( ZSTD_CStream * zcs , int compressionLevel , unsigned long long pledgedSrcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"use ZSTD_CCtx_reset, see zstd.h for detailed instructions\" ) size_t"
+            size_t: line 2714
+            Aliases:
+                []char: item0 "lmx_archives_zstd_unsigned_long_long_c0da5f00a9"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_d73c0b39a455dd4a:
+            []char: symbol "ZSTD_initCStream_usingCDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions\" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_usingCDict ( ZSTD_CStream * zcs , const ZSTD_CDict * cdict )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions\" ) size_t"
+            size_t: line 2765
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_a2f606ed3fcaf549:
+            []char: symbol "ZSTD_initCStream_usingCDict_advanced"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions\" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_usingCDict_advanced ( ZSTD_CStream * zcs , const ZSTD_CDict * cdict , ZSTD_frameParameters fParams , unsigned long long pledgedSrcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions\" ) size_t"
+            size_t: line 2781
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a"
+                []char: item1 "lmx_archives_zstd_unsigned_long_long_c0da5f00a9"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_cc19338a9fd0065e:
+            []char: symbol "ZSTD_initCStream_usingDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"use ZSTD_CCtx_reset, see zstd.h for detailed instructions\" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_usingDict ( ZSTD_CStream * zcs , const void * dict , size_t dictSize , int compressionLevel )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"use ZSTD_CCtx_reset, see zstd.h for detailed instructions\" ) size_t"
+            size_t: line 2732
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_4b578587d85d89db:
+            []char: symbol "ZSTD_initDStream"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_initDStream ( ZSTD_DStream * zds )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 954
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_db92c717ae962271:
+            []char: symbol "ZSTD_initDStream_usingDDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for detailed instructions\" ) ZSTDLIB_STATIC_API size_t ZSTD_initDStream_usingDDict ( ZSTD_DStream * zds , const ZSTD_DDict * ddict )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for detailed instructions\" ) size_t"
+            size_t: line 2864
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_bf58228fbdd4a13d:
+            []char: symbol "ZSTD_initDStream_usingDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"use ZSTD_DCtx_reset + ZSTD_DCtx_loadDictionary, see zstd.h for detailed instructions\" ) ZSTDLIB_STATIC_API size_t ZSTD_initDStream_usingDict ( ZSTD_DStream * zds , const void * dict , size_t dictSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"use ZSTD_DCtx_reset + ZSTD_DCtx_loadDictionary, see zstd.h for detailed instructions\" ) size_t"
+            size_t: line 2853
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_b674299c1eca324c:
+            []char: symbol "ZSTD_initStaticCCtx"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_CCtx * ZSTD_initStaticCCtx ( void * workspace , size_t workspaceSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_CCtx *"
+            size_t: line 1919
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_fa5375ef900d0d39:
+            []char: symbol "ZSTD_initStaticCDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API const ZSTD_CDict * ZSTD_initStaticCDict ( void * workspace , size_t workspaceSize , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , ZSTD_compressionParameters cParams )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const ZSTD_CDict *"
+            size_t: line 1925
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_readonly_ZSTD_CDict_99de3d9312"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_bcd3b262c5c0ff73:
+            []char: symbol "ZSTD_initStaticCStream"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_initStaticCStream ( void * workspace , size_t workspaceSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_CStream *"
+            size_t: line 1920
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_eb12b2fe87c7e12e:
+            []char: symbol "ZSTD_initStaticDCtx"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_initStaticDCtx ( void * workspace , size_t workspaceSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DCtx *"
+            size_t: line 1922
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_c4f5334b719e9e88:
+            []char: symbol "ZSTD_initStaticDDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API const ZSTD_DDict * ZSTD_initStaticDDict ( void * workspace , size_t workspaceSize , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const ZSTD_DDict *"
+            size_t: line 1932
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+                []char: item1 "lmx_archives_zstd_readonly_ZSTD_DDict_9cb75f202f"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_956e2742c7fd5dd6:
+            []char: symbol "ZSTD_initStaticDStream"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_initStaticDStream ( void * workspace , size_t workspaceSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DStream *"
+            size_t: line 1923
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_357cc420a044f45f:
+            []char: symbol "ZSTD_insertBlock"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"The block API is deprecated in favor of the normal compression API. See docs.\" ) ZSTDLIB_STATIC_API size_t ZSTD_insertBlock ( ZSTD_DCtx * dctx , const void * blockStart , size_t blockSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"The block API is deprecated in favor of the normal compression API. See docs.\" ) size_t"
+            size_t: line 3289
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_b631dccf97cf6f6a:
+            []char: symbol "ZSTD_isDeterministicBuild"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API int ZSTD_isDeterministicBuild ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 3236
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_9dd75f33780541a0:
+            []char: symbol "ZSTD_isError"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API unsigned ZSTD_isError ( size_t result )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned"
+            size_t: line 281
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_e42cdb55c836df41:
+            []char: symbol "ZSTD_isFrame"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API unsigned ZSTD_isFrame ( const void * buffer , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned"
+            size_t: line 2523
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_9dad9af652a2116d:
+            []char: symbol "ZSTD_isSkippableFrame"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API unsigned ZSTD_isSkippableFrame ( const void * buffer , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned"
+            size_t: line 1818
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_4e215c2c331de2c6:
+            []char: symbol "ZSTD_maxCLevel"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API int ZSTD_maxCLevel ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 285
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_78817dc0b704ec5a:
+            []char: symbol "ZSTD_mergeBlockDelimiters"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_mergeBlockDelimiters ( ZSTD_Sequence * sequences , size_t seqsSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1710
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_97ca6b7d954da259:
+            []char: symbol "ZSTD_minCLevel"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API int ZSTD_minCLevel ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 284
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_43befd72b02b80f0:
+            []char: symbol "ZSTD_nextInputType"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API ZSTD_nextInputType_e ZSTD_nextInputType ( ZSTD_DCtx * dctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_nextInputType_e"
+            size_t: line 3222
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_4704d1af4174d333:
+            []char: symbol "ZSTD_nextSrcSizeToDecompress"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_nextSrcSizeToDecompress ( ZSTD_DCtx * dctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 3210
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_c2bf796aa3e0957d:
+            []char: symbol "ZSTD_readSkippableFrame"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_readSkippableFrame ( void * dst , size_t dstCapacity , unsigned * magicVariant , const void * src , size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1811
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_0204a01127fc15e3:
+            []char: symbol "ZSTD_registerSequenceProducer"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API void ZSTD_registerSequenceProducer ( ZSTD_CCtx * cctx , void * sequenceProducerState , ZSTD_sequenceProducer_F sequenceProducer )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 3032
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_29cc3122c194a213:
+            []char: symbol "ZSTD_resetCStream"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"use ZSTD_CCtx_reset, see zstd.h for detailed instructions\" ) ZSTDLIB_STATIC_API size_t ZSTD_resetCStream ( ZSTD_CStream * zcs , unsigned long long pledgedSrcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"use ZSTD_CCtx_reset, see zstd.h for detailed instructions\" ) size_t"
+            size_t: line 2806
+            Aliases:
+                []char: item0 "lmx_archives_zstd_unsigned_long_long_c0da5f00a9"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_8a854b1a8d75c682:
+            []char: symbol "ZSTD_resetDStream"
+            []char: header "zstd.h"
+            []char: signature "ZSTD_DEPRECATED ( \"use ZSTD_DCtx_reset, see zstd.h for detailed instructions\" ) ZSTDLIB_STATIC_API size_t ZSTD_resetDStream ( ZSTD_DStream * zds )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "ZSTD_DEPRECATED ( \"use ZSTD_DCtx_reset, see zstd.h for detailed instructions\" ) size_t"
+            size_t: line 2874
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: C type needs a resolved declaration"
+        capi_7dbefc9b47df67de:
+            []char: symbol "ZSTD_sequenceBound"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_sequenceBound ( size_t srcSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1663
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_94accdbfaea32920:
+            []char: symbol "ZSTD_sizeof_CCtx"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_sizeof_CCtx ( const ZSTD_CCtx * cctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1306
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_8fe3f13389cb8466:
+            []char: symbol "ZSTD_sizeof_CDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_sizeof_CDict ( const ZSTD_CDict * cdict )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1310
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_ca2a92c5df8c382a:
+            []char: symbol "ZSTD_sizeof_CStream"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_sizeof_CStream ( const ZSTD_CStream * zcs )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1308
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_CStream_f2e7b957a3"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_0831aef15fc5b10a:
+            []char: symbol "ZSTD_sizeof_DCtx"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_sizeof_DCtx ( const ZSTD_DCtx * dctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1307
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_DCtx_e9fe7ee755"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_072bdc2ab5be510c:
+            []char: symbol "ZSTD_sizeof_DDict"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_sizeof_DDict ( const ZSTD_DDict * ddict )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1311
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_df7c54bc0fbf57d6:
+            []char: symbol "ZSTD_sizeof_DStream"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API size_t ZSTD_sizeof_DStream ( const ZSTD_DStream * zds )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1309
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_ZSTD_DStream_9517e6b9ee"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_4838977939ca9de9:
+            []char: symbol "ZSTD_toFlushNow"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_toFlushNow ( ZSTD_CCtx * cctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 2839
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_4ff949c990ba23b6:
+            []char: symbol "ZSTD_versionNumber"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API unsigned ZSTD_versionNumber ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned"
+            size_t: line 119
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_fb3d37ab8d5de945:
+            []char: symbol "ZSTD_versionString"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_API const char * ZSTD_versionString ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 128
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_char_ded168063a"
+            Conditions:
+                []char: item0 "ifndef ZSTD_H_235446"
+            Targets:
+                []char: item0 "LMX::zstd"
+        capi_8e7ef085db6d9595:
+            []char: symbol "ZSTD_writeSkippableFrame"
+            []char: header "zstd.h"
+            []char: signature "ZSTDLIB_STATIC_API size_t ZSTD_writeSkippableFrame ( void * dst , size_t dstCapacity , const void * src , size_t srcSize , unsigned magicVariant )"
+            []char: source "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1796
+            Aliases:
+                []char: item0 "lmx_archives_zstd_readonly_void_aaf0d7300a"
+            Conditions:
+                []char: item0 "if defined(ZSTD_STATIC_LINKING_ONLY) && !defined(ZSTD_H_ZSTD_STATIC_LINKING_ONLY)"
+            Targets:
+                []char: item0 "LMX::zstd"

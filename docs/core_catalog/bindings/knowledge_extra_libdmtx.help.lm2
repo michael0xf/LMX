@@ -1,0 +1,74 @@
+C99Help_knowledge_extra_libdmtx:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "knowledge_extra:libdmtx"
+    []char: revision "2026-12-06"
+    []char: adapterFile "image.lm2"
+    []char: nativeFile "native/knowledge_extra_libdmtx.lmx"
+    []char: methodGuide "help/knowledge_extra_libdmtx.md#method-capi_8ce0865f63ab68ef"
+    Brief:
+        []char: title "Data Matrix geometry"
+        []char: summary "Encode and decode Data Matrix symbols and use the supporting two-dimensional geometry routines."
+        []char: operation "The magnitude of vector (3,4) is 5."
+        []char: nativeSymbol "dmtxVector2Mag"
+        []char: cDeclaration "extern double dmtxVector2Mag ( const DmtxVector2 * v )"
+        []char: nativeResult "double"
+        []char: resultModel "double"
+        []char: adapterResult "double"
+        []char: version "0.7.9 snapshot"
+        []char: license "BSD-2-Clause"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Геометрия Data Matrix"
+            []char: summary "Кодирование и декодирование Data Matrix и вспомогательные операции двумерной геометрии."
+            []char: operation "Длина вектора (3,4) равна 5."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        []char: entry "capi_8ce0865f63ab68ef"
+        []char: adapter "image\\barcode\\dmtxVector2Mag"
+        []char: call "image\\barcode\\dmtxVector2Mag"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "v"
+            []char: meaning "Readable DmtxVector2 with X=3.0 and Y=4.0."
+    ---
+    Examples:
+        usage:
+            c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d: v
+            return: double
+            run:
+                return: image\barcode\dmtxVector2Mag(v := v)
+    ---
+    Tests:
+        []char: file "knowledge_extra_libdmtx.help.lm2"
+        []char: entry "C99Help_knowledge_extra_libdmtx\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_knowledge_extra_libdmtx\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "The magnitude of vector (3,4) is 5."
+        behavior:
+            c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d: v
+            return: int
+            check:
+                c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d: input00_00 v
+                double: actual00 C99Help_knowledge_extra_libdmtx\Examples\usage\run(v := input00_00)
+                if: actual00 != (5.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libdmtx/dmtxvector2.c"
+            int: line 135
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Magnitude is sqrt(X*X+Y*Y)."
+            []char: sha256 "743417e3b200786606a9c9609fa06ff98b5b276e097905c818273e8448098fc8"
+        upstream000:
+            []char: url "https://codeload.github.com/dmtx/libdmtx/tar.gz/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

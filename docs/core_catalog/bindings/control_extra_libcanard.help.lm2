@@ -1,0 +1,93 @@
+C99Help_control_extra_libcanard:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "control_extra:libcanard"
+    []char: revision "2026-12-06"
+    []char: adapterFile "net.lm2"
+    []char: nativeFile "native/control_extra_libcanard.lmx"
+    []char: methodGuide "help/control_extra_libcanard.md#method-capi_15f79afcd27ddaef"
+    Brief:
+        []char: title "libcanard Cyphal/CAN"
+        []char: summary "Cyphal/CAN transport and versioned data-type helpers with explicit subscriptions, transfer lifetimes and allocator hooks. Pure CRC helpers need no bus or transport instance."
+        []char: operation "Compute the v0 CRC seed for an all-zero 64-bit data-type signature."
+        []char: nativeSymbol "canard_v0_crc_seed_from_data_type_signature"
+        []char: cDeclaration "uint16_t canard_v0_crc_seed_from_data_type_signature ( const uint64_t data_type_signature )"
+        []char: nativeResult "uint16_t"
+        []char: resultModel "c.uint16_t"
+        []char: adapterResult "c.uint16_t"
+        []char: version "5.0.0"
+        []char: license "MIT AND CC0-1.0 (embedded splitmix64 algorithm)"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "libcanard — Cyphal/CAN"
+            []char: summary "Транспорт Cyphal/CAN и версионированные типы данных с явными подписками, временем жизни передач и аллокаторами. Вычисление CRC не требует шины или объекта транспорта."
+            []char: operation "Вычисление начального CRC v0 для нулевой 64-битной сигнатуры типа."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        []char: entry "capi_15f79afcd27ddaef"
+        []char: adapter "net\\can\\canard_v0_crc_seed_from_data_type_signature"
+        []char: call "net\\can\\canard_v0_crc_seed_from_data_type_signature"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "data_type_signature"
+            []char: meaning "Unsigned 64-bit data-type signature."
+            []char: valueNotation "0"
+    ---
+    Examples:
+        usage:
+            c.lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315: data_type_signature
+            return: c.uint16_t
+            run:
+                return: net\can\canard_v0_crc_seed_from_data_type_signature(data_type_signature := data_type_signature)
+    ---
+    Tests:
+        []char: file "control_extra_libcanard.help.lm2"
+        []char: entry "C99Help_control_extra_libcanard\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_control_extra_libcanard\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Compute the v0 CRC seed for an all-zero 64-bit data-type signature."
+        behavior:
+            c.lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315: data_type_signature
+            return: int
+            check:
+                c.lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315: input00_00 data_type_signature
+                c.uint16_t: actual00 C99Help_control_extra_libcanard\Examples\usage\run(data_type_signature := input00_00)
+                if: actual00 != (12606)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.c"
+            int: line 166
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "CRC starts at 0xFFFF."
+            []char: sha256 "8d877424a4f9477b3c3b9d97e59e09c2e996d42303b3a7c854ebffc87b00bfa7"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.c"
+            int: line 193
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Byte update uses the pinned CRC-CCITT table."
+            []char: sha256 "8d877424a4f9477b3c3b9d97e59e09c2e996d42303b3a7c854ebffc87b00bfa7"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.c"
+            int: line 2097
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Processes eight signature bytes least-significant first; eight zero bytes yield 0x313E."
+            []char: sha256 "8d877424a4f9477b3c3b9d97e59e09c2e996d42303b3a7c854ebffc87b00bfa7"
+        upstream000:
+            []char: url "https://github.com/OpenCyphal/libcanard"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/OpenCyphal/libcanard/commit/f82291298ef19cf2ae1abee75007a5d8fae83801"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://codeload.github.com/OpenCyphal/libcanard/tar.gz/f82291298ef19cf2ae1abee75007a5d8fae83801"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

@@ -1,0 +1,110 @@
+C99Help_netsurf_extra_libnsgif:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "netsurf_extra:libnsgif"
+    []char: revision "2026-12-06"
+    []char: adapterFile "image.lm2"
+    []char: nativeFile "native/netsurf_extra_libnsgif.lmx"
+    []char: methodGuide "help/netsurf_extra_libnsgif.md#method-capi_7824027916fd19fc"
+    Brief:
+        []char: title "GIF local palettes"
+        []char: summary "Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes."
+        []char: operation "A valid frame that uses only the global palette reports no local palette."
+        []char: nativeSymbol "nsgif_local_palette"
+        []char: cDeclaration "bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )"
+        []char: nativeResult "bool"
+        []char: resultModel "c.bool"
+        []char: adapterResult "c.bool"
+        []char: version "1.0.0"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Локальные палитры GIF"
+            []char: summary "Сканирование и декодирование анимированного GIF с различением общей палитры и палитр отдельных кадров."
+            []char: operation "Корректный кадр с одной общей палитрой сообщает об отсутствии локальной."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Keep the scanned GIF input bytes live through palette access; select an actual frame rather than using the out-of-range guard as the example."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_7824027916fd19fc"
+        []char: adapter "image\\nsgif_local_palette"
+        []char: call "image\\nsgif_local_palette"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "gif"
+            []char: meaning "Live nsgif_t after successful scanning of a complete one-frame GIF with a global color table and no local color table."
+        argument01:
+            []char: name "frame"
+            []char: meaning "Existing first frame."
+            []char: valueNotation "0"
+        argument02:
+            []char: name "table"
+            []char: meaning "Writable array of NSGIF_MAX_COLOURS native uint32_t entries, despite the expected no-palette result."
+        argument03:
+            []char: name "entries"
+            []char: meaning "Writable native size_t initialized to sentinel 123."
+    ---
+    Contracts:
+        ObserveEntryCountUnchanged :: (c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850: input0; c.uint32_t: input1; c.lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0: input2; @size_t: input3; c.bool: nativeResult; return: size_t)
+    ---
+    Examples:
+        usage:
+            c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850: gif
+            c.uint32_t: frame
+            c.lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0: table
+            @size_t: entries
+            return: c.bool
+            run:
+                return: image\nsgif_local_palette(gif := gif; frame := frame; table := table; entries := entries)
+    ---
+    Tests:
+        []char: file "netsurf_extra_libnsgif.help.lm2"
+        []char: entry "C99Help_netsurf_extra_libnsgif\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_netsurf_extra_libnsgif\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "A valid frame that uses only the global palette reports no local palette."
+        observationEntryCountUnchanged:
+            []char: argument "observeEntryCountUnchanged"
+            []char: meaning "Observe that the entries sentinel is unchanged when no local palette exists."
+            []char: resultType "size_t"
+            []char: expected "123"
+        behavior:
+            c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850: gif
+            c.uint32_t: frame
+            c.lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0: table
+            @size_t: entries
+            @C99Help_netsurf_extra_libnsgif\Contracts\ObserveEntryCountUnchanged: observeEntryCountUnchanged
+            return: int
+            check:
+                throws: copy(@observeEntryCountUnchanged\throws)
+                @C99Help_netsurf_extra_libnsgif\Contracts\ObserveEntryCountUnchanged: savedEntryCountUnchanged observeEntryCountUnchanged
+                c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850: input00_00 gif
+                c.uint32_t: input00_01 frame
+                c.lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0: input00_02 table
+                @size_t: input00_03 entries
+                c.bool: actual00 C99Help_netsurf_extra_libnsgif\Examples\usage\run(gif := input00_00; frame := input00_01; table := input00_02; entries := input00_03)
+                if: actual00 != (0)
+                    return: 0
+                size_t: observed0EntryCountUnchanged savedEntryCountUnchanged(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                if: observed0EntryCountUnchanged != (123)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libnsgif/src/gif.c"
+            int: line 2018
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Existing frames with info.local_palette=false return false before modifying entries or table."
+            []char: sha256 "5ae6a3afdf4c977e6ce6cde08673fb9d55e5789deb778dba65d36d6e3d05a374"
+        upstream000:
+            []char: url "https://github.com/netsurf-browser/libnsgif/tree/b9e3b0aadce374cce45c34feb55ad73a3381ff98"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

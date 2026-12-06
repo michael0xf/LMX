@@ -1,0 +1,100 @@
+C99Help_tensors_utensil:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "tensors:utensil"
+    []char: revision "2026-12-06"
+    []char: adapterFile "tensor.lm2"
+    []char: nativeFile "native/tensors_utensil.lmx"
+    []char: methodGuide "help/tensors_utensil.md#method-capi_39f1c95ba963d9cb"
+    Brief:
+        []char: title "utensil: mean squared error"
+        []char: summary "Tensor operations and neural-network utilities include a CPU mean-squared-error reduction with an optional gradient destination."
+        []char: operation "Compare prediction [1,3] with target [1,1]; the mean of squared differences is 2."
+        []char: nativeSymbol "ut_mse"
+        []char: cDeclaration "float ut_mse ( ut_tensor * pred , ut_tensor * target , ut_tensor * grad_in )"
+        []char: nativeResult "float"
+        []char: resultModel "float"
+        []char: adapterResult "float"
+        []char: version "pinned upstream snapshot 2026-07-13"
+        []char: license "Apache-2.0"
+        []char: nativeAvailability "application_implementation_required"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "utensil — средняя квадратичная ошибка"
+            []char: summary "Тензорные операции и утилиты нейронных сетей. CPU-операция средней квадратичной ошибки поддерживает необязательный буфер градиента."
+            []char: operation "Сравнение предсказания [1,3] с целью [1,1]: средний квадрат разностей равен 2."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Compile the implementation-bearing utensil header in one translation unit and select UT_CPU."
+        []char: condition01 "Both inputs have the same nonzero element count. No Metal/GPU stub is used."
+        []char: condition02 "The inputs are borrowed; the fixture releases both tensors with the library's reference-count/lifetime API after the call."
+        []char: nativeBuild00 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+        []char: nativeBuild01 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+    ---
+    Fixture:
+        []char: entry "capi_39f1c95ba963d9cb"
+        []char: adapter "tensor\\ut_mse"
+        []char: call "tensor\\ut_mse"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "pred"
+            []char: meaning "A live two-element UT_CPU tensor with data [1.0,3.0]."
+        argument01:
+            []char: name "target"
+            []char: meaning "A distinct live UT_CPU tensor of the same shape with data [1.0,1.0]."
+        argument02:
+            []char: name "grad_in"
+            []char: meaning "An admitted null ut_tensor pointer, selecting loss calculation without a gradient output."
+    ---
+    Examples:
+        usage:
+            @c.ut_tensor: pred
+            @c.ut_tensor: target
+            @c.ut_tensor: grad_in
+            return: float
+            run:
+                return: tensor\ut_mse(pred := pred; target := target; grad_in := grad_in)
+    ---
+    Tests:
+        []char: file "tensors_utensil.help.lm2"
+        []char: entry "C99Help_tensors_utensil\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_tensors_utensil\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Compare prediction [1,3] with target [1,1]; the mean of squared differences is 2."
+        behavior:
+            @c.ut_tensor: pred
+            @c.ut_tensor: target
+            @c.ut_tensor: grad_in
+            return: int
+            check:
+                @c.ut_tensor: input00_00 pred
+                @c.ut_tensor: input00_01 target
+                @c.ut_tensor: input00_02 grad_in
+                float: actual00 C99Help_tensors_utensil\Examples\usage\run(pred := input00_00; target := input00_01; grad_in := input00_02)
+                if: actual00 != (2.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            int: line 2808
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for ut_mse."
+            []char: sha256 "d0bdb947da401033d0861839332c22831ffab142cc5ab5caf0e887b8af9ea742"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            int: line 2808
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Synchronizes the CPU views, sums squared differences and divides by pred->shape.nelem; grad_in is optional."
+            []char: sha256 "d0bdb947da401033d0861839332c22831ffab142cc5ab5caf0e887b8af9ea742"
+        upstream000:
+            []char: url "https://github.com/zserge/utensil"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://codeload.github.com/zserge/utensil/tar.gz/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

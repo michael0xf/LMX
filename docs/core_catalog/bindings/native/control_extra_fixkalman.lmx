@@ -1,0 +1,577 @@
+C99Native_control_extra_fixkalman:
+    []char: component "control_extra:fixkalman"
+    Types:
+        lmx_control_extra_fixkalman_COLD_LEAF_NONNULL_void_22886f3014:
+            []char: source "COLD LEAF NONNULL void"
+            []char: role "result"
+        lmx_control_extra_fixkalman_COLD_NONNULL_void_71f05cda48:
+            []char: source "COLD NONNULL void"
+            []char: role "result"
+        lmx_control_extra_fixkalman_HOT_NONNULL_EXTERN_INLINE_KALMAN_void_92b55a2314:
+            []char: source "HOT NONNULL EXTERN_INLINE_KALMAN void"
+            []char: role "result"
+        lmx_control_extra_fixkalman_HOT_NONNULL_STATIC_INLINE_void_433fe47494:
+            []char: source "HOT NONNULL STATIC_INLINE void"
+            []char: role "result"
+        lmx_control_extra_fixkalman_HOT_NONNULL_void_101033f2d4:
+            []char: source "HOT NONNULL void"
+            []char: role "result"
+        lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540:
+            []char: source "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 *"
+            []char: role "result"
+        lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_PURE_EXTERN_INLINE__b3d8ba4509:
+            []char: source "LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 *"
+            []char: role "result"
+        lmx_control_extra_fixkalman_NONNULL_EXTERN_INLINE_KALMAN_void_f8a822f7f9:
+            []char: source "NONNULL EXTERN_INLINE_KALMAN void"
+            []char: role "result"
+        lmx_control_extra_fixkalman_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_K_b6aaeec6bc:
+            []char: source "RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 *"
+            []char: role "result"
+        lmx_control_extra_fixkalman_kalman16_observation_t_const_f4857787b4:
+            []char: source "kalman16_observation_t * const"
+            []char: role "parameter"
+        lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820:
+            []char: source "kalman16_t * const"
+            []char: role "parameter"
+        lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8:
+            []char: source "kalman16_uc_t * const"
+            []char: role "parameter"
+    Entries:
+        capi_8740c90190cacdde:
+            []char: symbol "kalman_correct"
+            []char: header "fixkalman.h"
+            []char: signature "HOT NONNULL void kalman_correct ( kalman16_t * kf , kalman16_observation_t * kfm )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HOT NONNULL void"
+            size_t: line 268
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_HOT_NONNULL_void_101033f2d4"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_76a11ec9c25b371d:
+            []char: symbol "kalman_correct_uc"
+            []char: header "fixkalman.h"
+            []char: signature "HOT NONNULL STATIC_INLINE void kalman_correct_uc ( kalman16_uc_t * kf , kalman16_observation_t * kfm )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HOT NONNULL STATIC_INLINE void"
+            size_t: line 550
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_HOT_NONNULL_STATIC_INLINE_void_433fe47494"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_UC"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_01542b26020b10d1:
+            []char: symbol "kalman_cpredict_P_uc"
+            []char: header "fixkalman.h"
+            []char: signature "HOT NONNULL void kalman_cpredict_P_uc ( register kalman16_uc_t * const kf , register fix16_t deltaT )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HOT NONNULL void"
+            size_t: line 441
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8"
+                []char: item1 "lmx_control_extra_fixkalman_HOT_NONNULL_void_101033f2d4"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_UC"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_e595a5d704518d8c:
+            []char: symbol "kalman_cpredict_uc"
+            []char: header "fixkalman.h"
+            []char: signature "NONNULL EXTERN_INLINE_KALMAN void kalman_cpredict_uc ( kalman16_uc_t * kf , register fix16_t deltaT )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "NONNULL EXTERN_INLINE_KALMAN void"
+            size_t: line 496
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_NONNULL_EXTERN_INLINE_KALMAN_void_f8a822f7f9"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_UC"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_faeecec4531fbf91:
+            []char: symbol "kalman_cpredict_x_uc"
+            []char: header "fixkalman.h"
+            []char: signature "HOT NONNULL void kalman_cpredict_x_uc ( register kalman16_uc_t * const kf , register fix16_t deltaT )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HOT NONNULL void"
+            size_t: line 420
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8"
+                []char: item1 "lmx_control_extra_fixkalman_HOT_NONNULL_void_101033f2d4"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_UC"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_803c25066ae04fc5:
+            []char: symbol "kalman_filter_initialize"
+            []char: header "fixkalman.h"
+            []char: signature "COLD NONNULL void kalman_filter_initialize ( kalman16_t * const kf , uint_fast8_t num_states , uint_fast8_t num_inputs )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "COLD NONNULL void"
+            size_t: line 165
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820"
+                []char: item1 "lmx_control_extra_fixkalman_COLD_NONNULL_void_71f05cda48"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_C"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_406ef932083b3559:
+            []char: symbol "kalman_filter_initialize_uc"
+            []char: header "fixkalman.h"
+            []char: signature "COLD NONNULL void kalman_filter_initialize_uc ( kalman16_uc_t * const kf , uint_fast8_t num_states )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "COLD NONNULL void"
+            size_t: line 399
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8"
+                []char: item1 "lmx_control_extra_fixkalman_COLD_NONNULL_void_71f05cda48"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_UC"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_5cac032959d295bc:
+            []char: symbol "kalman_get_input_covariance"
+            []char: header "fixkalman.h"
+            []char: signature "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_covariance ( kalman16_t * kf )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 *"
+            size_t: line 333
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_C"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_0be482e1702e9ed3:
+            []char: symbol "kalman_get_input_transition"
+            []char: header "fixkalman.h"
+            []char: signature "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_transition ( kalman16_t * kf )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 *"
+            size_t: line 322
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_C"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_dc9d63e9766d5445:
+            []char: symbol "kalman_get_input_vector"
+            []char: header "fixkalman.h"
+            []char: signature "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_vector ( kalman16_t * kf )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 *"
+            size_t: line 311
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_C"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_eb3263a178f10571:
+            []char: symbol "kalman_get_observation_process_noise"
+            []char: header "fixkalman.h"
+            []char: signature "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_process_noise ( kalman16_observation_t * kfm )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 *"
+            size_t: line 382
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_5db71cdc219d6f46:
+            []char: symbol "kalman_get_observation_transformation"
+            []char: header "fixkalman.h"
+            []char: signature "RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_transformation ( kalman16_observation_t * kfm )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 *"
+            size_t: line 371
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_K_b6aaeec6bc"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_50c7ac983bcc3772:
+            []char: symbol "kalman_get_observation_vector"
+            []char: header "fixkalman.h"
+            []char: signature "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_vector ( kalman16_observation_t * kfm )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 *"
+            size_t: line 360
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_91cfaad17e702608:
+            []char: symbol "kalman_get_state_transition"
+            []char: header "fixkalman.h"
+            []char: signature "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_transition ( kalman16_t * kf )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 *"
+            size_t: line 289
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_C"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_9bd284fa14da9058:
+            []char: symbol "kalman_get_state_transition_uc"
+            []char: header "fixkalman.h"
+            []char: signature "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_transition_uc ( kalman16_uc_t * kf )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 *"
+            size_t: line 573
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_UC"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_a9346de9013bf90a:
+            []char: symbol "kalman_get_state_vector"
+            []char: header "fixkalman.h"
+            []char: signature "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_vector ( kalman16_t * kf )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 *"
+            size_t: line 278
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_C"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_5a3c64675543ae11:
+            []char: symbol "kalman_get_state_vector_uc"
+            []char: header "fixkalman.h"
+            []char: signature "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_vector_uc ( kalman16_uc_t * kf )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 *"
+            size_t: line 562
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_UC"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_d2e869bc22b8ffa1:
+            []char: symbol "kalman_get_system_covariance"
+            []char: header "fixkalman.h"
+            []char: signature "LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_covariance ( kalman16_t * kf )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 *"
+            size_t: line 300
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_PURE_EXTERN_INLINE__b3d8ba4509"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_C"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_479e4bfcdc8e514b:
+            []char: symbol "kalman_get_system_covariance_uc"
+            []char: header "fixkalman.h"
+            []char: signature "LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_covariance_uc ( kalman16_uc_t * kf )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 *"
+            size_t: line 584
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_PURE_EXTERN_INLINE__b3d8ba4509"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_UC"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_be261444cb0a1ffa:
+            []char: symbol "kalman_get_system_process_noise_uc"
+            []char: header "fixkalman.h"
+            []char: signature "LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_process_noise_uc ( kalman16_uc_t * kf )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 *"
+            size_t: line 595
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_PURE_EXTERN_INLINE__b3d8ba4509"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_UC"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_56542ba728e14748:
+            []char: symbol "kalman_observation_initialize"
+            []char: header "fixkalman.h"
+            []char: signature "COLD LEAF NONNULL void kalman_observation_initialize ( kalman16_observation_t * const kfm , uint_fast8_t num_states , uint_fast8_t num_observations )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "COLD LEAF NONNULL void"
+            size_t: line 351
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_kalman16_observation_t_const_f4857787b4"
+                []char: item1 "lmx_control_extra_fixkalman_COLD_LEAF_NONNULL_void_22886f3014"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_22b5f42230814278:
+            []char: symbol "kalman_predict"
+            []char: header "fixkalman.h"
+            []char: signature "HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict ( kalman16_t * kf )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HOT NONNULL EXTERN_INLINE_KALMAN void"
+            size_t: line 212
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_HOT_NONNULL_EXTERN_INLINE_KALMAN_void_92b55a2314"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_C"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_ec6b25e2fc8d4eb2:
+            []char: symbol "kalman_predict_P"
+            []char: header "fixkalman.h"
+            []char: signature "HOT NONNULL void kalman_predict_P ( register kalman16_t * const kf )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HOT NONNULL void"
+            size_t: line 185
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820"
+                []char: item1 "lmx_control_extra_fixkalman_HOT_NONNULL_void_101033f2d4"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_C"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_d6ec0fc5b0c5f488:
+            []char: symbol "kalman_predict_P_tuned"
+            []char: header "fixkalman.h"
+            []char: signature "HOT NONNULL void kalman_predict_P_tuned ( register kalman16_t * const kf , fix16_t lambda )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HOT NONNULL void"
+            size_t: line 197
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820"
+                []char: item1 "lmx_control_extra_fixkalman_HOT_NONNULL_void_101033f2d4"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_C"
+                []char: item2 "ifndef KALMAN_DISABLE_LAMBDA"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_cdb11c268f1cc102:
+            []char: symbol "kalman_predict_P_tuned_uc"
+            []char: header "fixkalman.h"
+            []char: signature "HOT NONNULL void kalman_predict_P_tuned_uc ( register kalman16_uc_t * const kf , fix16_t lambda )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HOT NONNULL void"
+            size_t: line 453
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8"
+                []char: item1 "lmx_control_extra_fixkalman_HOT_NONNULL_void_101033f2d4"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_UC"
+                []char: item2 "ifndef KALMAN_DISABLE_LAMBDA"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_6f6c1cb8184367ef:
+            []char: symbol "kalman_predict_P_uc"
+            []char: header "fixkalman.h"
+            []char: signature "HOT NONNULL void kalman_predict_P_uc ( register kalman16_uc_t * const kf )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HOT NONNULL void"
+            size_t: line 430
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8"
+                []char: item1 "lmx_control_extra_fixkalman_HOT_NONNULL_void_101033f2d4"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_UC"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_3a8b7361528ed6cb:
+            []char: symbol "kalman_predict_tuned"
+            []char: header "fixkalman.h"
+            []char: signature "HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned ( kalman16_t * kf , fix16_t lambda )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HOT NONNULL EXTERN_INLINE_KALMAN void"
+            size_t: line 242
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_HOT_NONNULL_EXTERN_INLINE_KALMAN_void_92b55a2314"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_C"
+                []char: item2 "ifndef KALMAN_DISABLE_LAMBDA"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_8e2230a35053dee4:
+            []char: symbol "kalman_predict_tuned_uc"
+            []char: header "fixkalman.h"
+            []char: signature "HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned_uc ( kalman16_uc_t * kf , fix16_t lambda )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HOT NONNULL EXTERN_INLINE_KALMAN void"
+            size_t: line 526
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_HOT_NONNULL_EXTERN_INLINE_KALMAN_void_92b55a2314"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_UC"
+                []char: item2 "ifndef KALMAN_DISABLE_LAMBDA"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_c4ea6901ad8e7cbc:
+            []char: symbol "kalman_predict_uc"
+            []char: header "fixkalman.h"
+            []char: signature "NONNULL EXTERN_INLINE_KALMAN void kalman_predict_uc ( kalman16_uc_t * kf )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "NONNULL EXTERN_INLINE_KALMAN void"
+            size_t: line 468
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_NONNULL_EXTERN_INLINE_KALMAN_void_f8a822f7f9"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_UC"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_1f78aa14d54ea612:
+            []char: symbol "kalman_predict_x"
+            []char: header "fixkalman.h"
+            []char: signature "HOT NONNULL void kalman_predict_x ( register kalman16_t * const kf )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HOT NONNULL void"
+            size_t: line 175
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820"
+                []char: item1 "lmx_control_extra_fixkalman_HOT_NONNULL_void_101033f2d4"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_C"
+            Targets:
+                []char: item0 "LMX::fixkalman"
+        capi_9b3683e32df50868:
+            []char: symbol "kalman_predict_x_uc"
+            []char: header "fixkalman.h"
+            []char: signature "HOT NONNULL void kalman_predict_x_uc ( register kalman16_uc_t * const kf )"
+            []char: source "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "HOT NONNULL void"
+            size_t: line 409
+            Aliases:
+                []char: item0 "lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8"
+                []char: item1 "lmx_control_extra_fixkalman_HOT_NONNULL_void_101033f2d4"
+            Conditions:
+                []char: item0 "ifndef _KALMAN_H_"
+                []char: item1 "ifndef KALMAN_DISABLE_UC"
+            Targets:
+                []char: item0 "LMX::fixkalman"

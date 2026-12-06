@@ -10,12 +10,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gifdec | [Справка](../../docs/core_catalog/bindings/graphics_gifdec.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2722) | Декодирование кадров GIF и композиция RGB-изображений с использованием действующего декодера и его текущей палитры. |
-| msf_gif | [Справка](../../docs/core_catalog/bindings/graphics_msf_gif.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L79771) | Кодирование кадров анимированного GIF в буферы с явным освобождением кодера и результата. |
-| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L80035) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
-| jo_gif | [Справка](../../docs/core_catalog/bindings/media_jo_gif.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73892) | Запись изображений и анимации в GIF. |
-| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L75638) | Кодирование и декодирование WebP, преобразование цвета и работа с анимацией. |
-| LibNSGIF | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L74147) | Сканирование и декодирование анимированного GIF с различением общей палитры и палитр отдельных кадров. |
+| gifdec | [Справка](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2207) | Декодирование кадров GIF и композиция RGB-изображений с использованием действующего декодера и его текущей палитры. |
+| msf_gif | [Справка](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L64625) | Кодирование кадров анимированного GIF в буферы с явным освобождением кодера и результата. |
+| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L64831) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
+| jo_gif | [Справка](../../docs/core_catalog/bindings/media_jo_gif.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L59766) | Запись изображений и анимации в GIF. |
+| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L61013) | Кодирование и декодирование WebP, преобразование цвета и работа с анимацией. |
+| LibNSGIF | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L59960) | Сканирование и декодирование анимированного GIF с различением общей палитры и палитр отдельных кадров. |
 
 <a id="purpose-animation"></a>
 ## Кадры и анимация
@@ -37,102 +37,601 @@
 | `table`, `entries`, `color`, `bitmap_fmt`, `bitmap_vt`, `feature` | Палитра, формат пикселей, настройки качества/контейнера и способ владения копируемыми данными. |
 | `gif_out`, `area`, `err` | Приёмник записи или места для результата, области изменения и кода ошибки. |
 
-- [`image\WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L76696)
-- [`image\WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L76775)
-- [`image\WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L75989)
-- [`image\WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L75938)
-- [`image\WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L76053)
-- [`image\WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L75952)
-- [`image\WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L76895)
-- [`image\WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L76900)
-- [`image\WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L76707)
-- [`image\WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L76905)
-- [`image\WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L76910)
-- [`image\WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L76915)
-- [`image\WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L76920)
-- [`image\WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L77153)
-- [`image\gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2750)
-- [`image\gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2755)
-- [`image\gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2729)
-- [`image\gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2771)
-- [`image\gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2760)
-- [`image\nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L74168) — Создать объект NSGIF.
-- [`image\nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L74266) — Сообщить libnsgif, что все данные GIF переданы.
-- [`image\nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L74181) — Просканировать исходные данные изображения.
-- [`image\nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L74271) — Освободить объект NSGIF.
-- [`image\nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L74294) — Подготовить показ кадра.
-- [`image\nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L74206) — Получить сведения о GIF из объекта nsgif_t.
-- [`image\nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L74276) — Получить сведения о GIF из объекта nsgif_t.
-- [`image\nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L74155) — Получить глобальную цветовую палитру.
-- [`image\nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L74220) — Получить локальную цветовую палитру кадра.
-- [`image\nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L74281) — Сбросить анимацию GIF.
-- [`image\nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L74194) — Настроить обработку небольших задержек кадров.
-- [`image\nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L74244) — Преобразовать способ удаления кадра в строку.
-- [`image\nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L74255) — Преобразовать код ошибки в строку.
+- [`image\WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L61090)
+
+  Parses the full WebP file given by 'data'. For single images the WebP file header alone or the file header and the chunk header may be absent. Returns a WebPDemuxer object on successful parse, NULL otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPDemux(data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demux.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L94) · [demux.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L97)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_3204c87f4198c840).
+
+- [`image\WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L63099)
+
+  Frees memory associated with 'dmux'.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPDemuxDelete(dmux := input_dmux)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demux.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L114) · [demux.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L115)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_fdd599e080b05f82).
+
+- [`image\WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61385)
+
+  Retrieves the 'chunk_number' instance of the chunk with id 'fourcc' from 'dmux'. 'fourcc' is a character array containing the fourcc of the chunk to return, e.g., "ICCP", "XMP ", "EXIF", etc. Setting 'chunk_number' equal to 0 will return the last chunk in a set. Returns true if the chunk is found, false otherwise. Image related chunk payloads are accessed through WebPDemuxGetFrame() and related functions. Call WebPDemuxReleaseChunkIterator() when use of the iterator is complete. NOTE: 'dmux' must persist for the lifetime of the iterator.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPDemuxGetChunk(dmux := input_dmux; fourcc := input_fourcc; chunk_number := input_chunk_number; iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demux.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L199) · [demux.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L208)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b6c544d4c0221619).
+
+- [`image\WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L61403)
+
+  Retrieves frame 'frame_number' from 'dmux'. 'iter->fragment' points to the frame on return from this function. Setting 'frame_number' equal to 0 will return the last frame of the image. Returns false if 'dmux' is NULL or frame 'frame_number' is not present. Call WebPDemuxReleaseIterator() when use of the iterator is complete. NOTE: 'dmux' must persist for the lifetime of 'iter'.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPDemuxGetFrame(dmux := input_dmux; frame_number := input_frame_number; iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demux.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L164) · [demux.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L170)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_91749a3286fe859c).
+
+- [`image\WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L61365)
+
+  Get the 'feature' value from the 'dmux'. NOTE: values are only valid if WebPDemux() was used or WebPDemuxPartial() returned a state > WEBP_DEMUX_PARSING_HEADER. If 'feature' is WEBP_FF_FORMAT_FLAGS, the returned value is a bit-wise combination of WebPFeatureFlags values. If 'feature' is WEBP_FF_LOOP_COUNT, WEBP_FF_BACKGROUND_COLOR, the returned value is only meaningful if the bitstream is animated.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPDemuxGetI(dmux := input_dmux; feature := input_feature)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demux.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L133) · [demux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L140)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_299a4f1be02a42b0).
+
+- [`image\WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L61320)
+
+  Internal, version-checked, entry point
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPDemuxInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demux.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L90) · [demux.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L91)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7d7641b573db065d).
+
+- [`image\WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L62998)
+
+  Sets 'iter->chunk' to point to the next ('iter->chunk_num' + 1) or previous ('iter->chunk_num' - 1) chunk. These functions do not loop. Returns true on success, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPDemuxNextChunk(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demux.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L213) · [demux.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L216)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_10a1fda2e3ec0ba4).
+
+- [`image\WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L63122)
+
+  Sets 'iter->fragment' to point to the next ('iter->frame_num' + 1) or previous ('iter->frame_num' - 1) frame. These functions do not loop. Returns true on success, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPDemuxNextFrame(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L173) · [demux.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L176)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_5524db8ae23c92ae).
+
+- [`image\WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L61349)
+
+  Parses the possibly incomplete WebP file given by 'data'. If 'state' is non-NULL it will be set to indicate the status of the demuxer. Returns NULL in case of error or if there isn't enough data to start parsing; and a WebPDemuxer object on successful parse. Note that WebPDemuxer keeps internal pointers to 'data' memory segment. If this data is volatile, the demuxer object should be deleted (by calling WebPDemuxDelete()) and WebPDemuxPartial() called again on the new data. This is usually an inexpensive operation.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPDemuxPartial(data := input_data; state := input_state)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demux.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L101) · [demux.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L109)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_8fd0075f38566ecf).
+
+- [`image\WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L63003)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPDemuxPrevChunk(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demux.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L217)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_698356ffdf68dc4a).
+
+- [`image\WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L63127)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPDemuxPrevFrame(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demux.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L177)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_76f0738567f8ad79).
+
+- [`image\WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L63013)
+
+  Releases any memory associated with 'iter'. Must be called before destroying the associated WebPDemuxer with WebPDemuxDelete().
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPDemuxReleaseChunkIterator(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L219) · [demux.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L222)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_20a1b105fc736cfa).
+
+- [`image\WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L63137)
+
+  Releases any memory associated with 'iter'. Must be called before any subsequent calls to WebPDemuxGetChunk() on the same iter. Also, must be called before destroying the associated WebPDemuxer with WebPDemuxDelete().
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPDemuxReleaseIterator(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demux.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L179) · [demux.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L183)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_ad8121c5f1924fc7).
+
+- [`image\WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L62895)
+
+  ------------------------------------------------------------------------------
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPGetDemuxVersion()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [demux.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L73) · [demux.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L77)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_63dd141c89e87558).
+
+- [`image\gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2257)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gifdec\gd_close_gif(gif := input_gif)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gifdec.h:50](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L50)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_4de055fe79192dc9).
+
+- [`image\gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2249)
+
+  Return 1 if got a frame; 0 if got GIF trailer; -1 if error.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gifdec\gd_get_frame(gif := input_gif)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gifdec.c:484](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.c#L484) · [gifdec.h:46](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L46)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_d4936fc32c91ea9e).
+
+- [`image\gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2227)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gifdec\gd_is_bgcolor(gif := input_gif; color := input_color)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gifdec.h:48](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L48)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_f3edcc8f2606fd75).
+
+- [`image\gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2238)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gifdec\gd_render_frame(gif := input_gif; buffer := input_buffer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gifdec.h:47](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L47)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_7201a249ce2ea2f3).
+
+- [`image\gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2262)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\gifdec\gd_rewind(gif := input_gif)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gifdec.h:49](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L49)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_873df9178571cf2c).
+
+- [`image\nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L60010)
+
+  Create the NSGIF object.
+
+  **Результат:** NSGIF_OK on success, or appropriate error otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libnsgif\nsgif_create(bitmap_vt := input_bitmap_vt; bitmap_fmt := input_bitmap_fmt; gif_out := input_gif_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gif.c:1491](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1491) · [nsgif.h:251](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L251)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_98e336c155c20086).
+
+- [`image\nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L60142)
+
+  Tell libnsgif that all the gif data has been provided.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libnsgif\nsgif_data_complete(gif := input_gif)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gif.c:1766](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1766) · [nsgif.h:306](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L306)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_246cd58d9ad18755).
+
+- [`image\nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L60121)
+
+  Scan the source image data.
+
+  **Результат:** NSGIF_OK on success, or appropriate error otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libnsgif\nsgif_data_scan(gif := input_gif; size := input_size; data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gif.c:1611](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1611) · [nsgif.h:272](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L272)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_2c56dfa10ef8b568).
+
+- [`image\nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L60148)
+
+  Free a NSGIF object.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libnsgif\nsgif_destroy(gif := input_gif)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gif.c:1386](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1386) · [nsgif.h:265](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L265)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_f91738f806f53732).
+
+- [`image\nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L60105)
+
+  Prepare to show a frame.
+
+  **Результат:** NSGIF_OK on success, or appropriate error otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libnsgif\nsgif_frame_prepare(gif := input_gif; area := input_area; delay_cs := input_delay_cs; frame_new := input_frame_new)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gif.c:1876](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1876) · [nsgif.h:324](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L324)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_f79d51bb6df6f93e).
+
+- [`image\nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L60056)
+
+  Get information about a GIF from an `nsgif_t` object.
+
+  **Результат:** The gif frame info, or NULL on error.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libnsgif\nsgif_get_frame_info(gif := input_gif; frame := input_frame)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gif.c:1993](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1993) · [nsgif.h:452](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L452)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_033b2f8e2b6ab4f6).
+
+- [`image\nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L59982)
+
+  Get information about a GIF from an `nsgif_t` object.
+
+  **Результат:** The gif info, or NULL on error.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libnsgif\nsgif_get_info(gif := input_gif)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gif.c:1987](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1987) · [nsgif.h:443](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L443)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_ee651b4a8b37800a).
+
+- [`image\nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L60024)
+
+  Get the global colour palette.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libnsgif\nsgif_global_palette(gif := input_gif; table := input_table; entries := input_entries)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gif.c:2005](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2005) · [nsgif.h:464](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L464)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_7ced7007f6340456).
+
+- [`image\nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L60042)
+
+  Get the local colour palette for a frame.
+
+  **Результат:** true if a palette is returned, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libnsgif\nsgif_local_palette(gif := input_gif; frame := input_frame; table := input_table; entries := input_entries)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gif.c:2017](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2017) · [nsgif.h:481](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L481)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_7824027916fd19fc).
+
+- [`image\nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L60133)
+
+  Reset a GIF animation.
+
+  **Результат:** NSGIF_OK on success, or appropriate error otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libnsgif\nsgif_reset(gif := input_gif)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [nsgif.h:363](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L363) · [nsgif.h:375](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L375)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_5acdbee38771f57c).
+
+- [`image\nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L60070)
+
+  Configure handling of small frame delays.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libnsgif\nsgif_set_frame_delay_behaviour(gif := input_gif; delay_min := input_delay_min; delay_default := input_delay_default)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gif.c:1517](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1517) · [nsgif.h:501](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L501)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_d009b30a7b436657).
+
+- [`image\nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L59970)
+
+  Convert a disposal method to a string.
+
+  **Результат:** String representation of given disposal method.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libnsgif\nsgif_str_disposal(disposal := input_disposal)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gif.c:2064](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2064) · [nsgif.h:414](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L414)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_2c8edb29c9478e34).
+
+- [`image\nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L59994)
+
+  Convert an error code to a string.
+
+  **Результат:** String representation of given error code.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libnsgif\nsgif_strerror(err := input_err)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gif.c:2042](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2042) · [nsgif.h:243](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L243)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_8e35f8b1b5e35732).
 
 <a id="example-capi_f3edcc8f2606fd75"></a>
-#### Пример: `image\gd_is_bgcolor`
+#### Шаблон вызова: `image\gd_is_bgcolor`
 
 Распознавание фонового цвета палитры [10, 20, 30].
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        @c.gd_GIF: gif
+        c.lmx_graphics_gifdec_uint8_t_3_e57197659a: color
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: image\gifdec\prepared\gd_is_bgcolor(request := activeRequest)
+            return: image\gd_is_bgcolor(gif := gif; color := color)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `gif` | Живой `gd_GIF`, в активной палитре которого запись `bgindex` содержит RGB-байты `[10,20,30]`. |
-| `color` | Три доступных для чтения байта `uint8_t`: `[10,20,30]`. |
+| `gif` | Live gd_GIF whose active palette entry at bgindex contains RGB bytes [10,20,30]. |
+| `color` | Three readable uint8_t bytes [10,20,30]. |
 
-Условия примера:
+Условия этого примера:
 
-- Декодер и активная палитра должны оставаться живыми. Не подставляйте цвет из другой палитры.
+- Keep the decoder and active palette alive; do not substitute a color from a different palette.
 
-В проверке примера ожидается: `1`.
+Проверка ожидает нативный результат: `1`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/graphics_gifdec.help.lmx#L49) · [Тест на LMX](../../docs/core_catalog/bindings/graphics_gifdec.help.lmx#L65)
+[Пример LMX](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L50) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L64)
+
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="example-capi_7824027916fd19fc"></a>
-#### Пример: `image\nsgif_local_palette`
+#### Шаблон вызова: `image\nsgif_local_palette`
 
 Корректный кадр с одной общей палитрой сообщает об отсутствии локальной.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850: gif
+        c.uint32_t: frame
+        c.lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0: table
+        @size_t: entries
+        return: c.bool
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: image\libnsgif\prepared\nsgif_local_palette(request := activeRequest)
+            return: image\nsgif_local_palette(gif := gif; frame := frame; table := table; entries := entries)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `gif` | Живой `nsgif_t` после успешного сканирования полного однокадрового GIF с глобальной таблицей цветов и без локальной таблицы. |
-| `frame` | `0` — Существующий первый кадр. |
-| `table` | Доступный для записи массив из `NSGIF_MAX_COLOURS` нативных `uint32_t`, даже при ожидаемом отсутствии палитры в результате. |
-| `entries` | Доступный для записи нативный `size_t`, установленный в контрольное значение 123. |
+| `gif` | Live nsgif_t after successful scanning of a complete one-frame GIF with a global color table and no local color table. |
+| `frame` | `0` — Existing first frame. |
+| `table` | Writable array of NSGIF_MAX_COLOURS native uint32_t entries, despite the expected no-palette result. |
+| `entries` | Writable native size_t initialized to sentinel 123. |
 
-Условия примера:
+Условия этого примера:
 
-- Входные байты разобранного GIF должны оставаться живыми во время обращения к палитре. Выберите существующий кадр, а не проверку выхода за границы.
+- Keep the scanned GIF input bytes live through palette access; select an actual frame rather than using the out-of-range guard as the example.
 
-В проверке примера ожидается: `0`.
+Проверка ожидает нативный результат: `0`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lmx#L61) · [Тест на LMX](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lmx#L82)
+Проверка наблюдает результат и выходные данные:
+
+| Наблюдение | Ожидается |
+| --- | --- |
+| Observe that the entries sentinel is unchanged when no local palette exists. | `123` |
+
+[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L64) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L86)
+
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="family-animation-write"></a>
 ### Создание анимации
@@ -148,86 +647,255 @@ Examples:
 | `quality`, `localPalette`, `palSize` | Палитра, формат пикселей, настройки качества/контейнера и способ владения копируемыми данными. |
 | `filePointer`, `filename`, `func`, `result` | Приёмник записи или места для результата, области изменения и кода ошибки. |
 
-- [`image\jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L73927)
-- [`image\jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L73901)
-- [`image\jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L73916)
-- [`image\msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L79779)
-- [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L79794)
-- [`image\msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L79836)
-- [`image\msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L79841)
-- [`image\msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L79809)
-- [`image\msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L79814)
-- [`image\msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L79825)
+- [`image\jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L59812)
+
+  gif | the state (returned from jo_gif_start)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\jo_gif\jo_gif_end(gif := input_gif)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [jo_gif.cpp:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L46) · [jo_gif.cpp:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L47)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_jo_gif.md#method-capi_b51b879aeb0dccae).
+
+- [`image\jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L59802)
+
+  gif | the state (returned from jo_gif_start) rgba | the pixels delayCsec | amount of time in between frames (in centiseconds) localPalette | true if you want a unique palette generated for this frame (does not effect future frames)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\jo_gif\jo_gif_frame(gif := input_gif; rgba := input_rgba; delayCsec := input_delayCsec; localPalette := input_localPalette)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [jo_gif.cpp:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L40) · [jo_gif.cpp:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L44)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_jo_gif.md#method-capi_d0152a072505d0ae).
+
+- [`image\jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L59784)
+
+  width/height | the same for every frame repeat | 0 = loop forever, 1 = loop once, etc... palSize | must be power of 2 - 1. so, 255 not 256.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\jo_gif\jo_gif_start(filename := input_filename; width := input_width; height := input_height; repeat := input_repeat; palSize := input_palSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [jo_gif.cpp:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L35) · [jo_gif.cpp:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L38)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_jo_gif.md#method-capi_004a3b6330597532).
+
+- [`image\msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L64647)
+
+  **Результат:** Non-zero on success, 0 on error.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\msf_gif\msf_gif_begin(handle := input_handle; width := input_width; height := input_height)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [msf_gif.h:114](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L114) · [msf_gif.h:119](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L119)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_a98b7ab22c3a203c).
+
+- [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L64669)
+
+  TO-FILE FUNCTIONS These functions are equivalent to the ones above, but they write results to a file incrementally, instead of building a buffer in memory. This can result in lower memory usage when saving large gifs, because memory usage is bounded by only the size of a single frame, and is not dependent on the number of frames. There is currently no reason to use these unless you are on a memory-constrained platform. If in doubt about which API to use, for now you should use the normal (non-file) functions above. The signature of MsfGifFileWriteFunc matches fwrite for convenience, so that you can use the C file API like so: FILE * fp = fopen("MyGif.gif", "wb"); msf_gif_begin_to_file(&handle, width, height, (MsfGifFileWriteFunc) fwrite, (void *) fp); msf_gif_frame_to_file(...) msf_gif_end_to_file(&handle); fclose(fp); If you use a custom file write function, you must take care to return the same values that fwrite() would return. Note that all three functions will potentially write to the file.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\msf_gif\msf_gif_begin_to_file(handle := input_handle; width := input_width; height := input_height; func := input_func; filePointer := input_filePointer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [msf_gif.h:162](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L162) · [msf_gif.h:176](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L176)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_e2465970a924a42c).
+
+- [`image\msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L64718)
+
+  **Результат:** A block of memory containing the gif file data, or NULL on error.
+  You are responsible for freeing this via `msf_gif_free()`.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\msf_gif\msf_gif_end(handle := input_handle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [msf_gif.h:140](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L140) · [msf_gif.h:144](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L144)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_e362bf5394bf3291).
+
+- [`image\msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L64727)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\msf_gif\msf_gif_end_to_file(handle := input_handle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [msf_gif.h:178](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L178)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_bfd93ef75c1c7915).
+
+- [`image\msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L64697)
+
+  **Результат:** Non-zero on success, 0 on error.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\msf_gif\msf_gif_frame(handle := input_handle; pixelData := input_pixelData; centiSecondsPerFrame := input_centiSecondsPerFrame; quality := input_quality; pitchInBytes := input_pitchInBytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [msf_gif.h:121](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L121) · [msf_gif.h:138](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L138)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_3ceab790ef2a7849).
+
+- [`image\msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L64706)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\msf_gif\msf_gif_frame_to_file(handle := input_handle; pixelData := input_pixelData; centiSecondsPerFrame := input_centiSecondsPerFrame; quality := input_quality; pitchInBytes := input_pitchInBytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [msf_gif.h:177](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L177)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_9736a133ad7c4c13).
+
+- [`image\msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L64632)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\msf_gif\msf_gif_free(result := input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [msf_gif.h:146](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L146) · [msf_gif.h:149](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L149)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_5cc2ad6823eafb44).
 
 <a id="example-capi_004a3b6330597532"></a>
-#### Пример: `image\jo_gif_start`
+#### Шаблон вызова: `image\jo_gif_start`
 
 Создание GIF 16 × 16, добавление кадра, завершение и проверка размеров заголовка GIF89a и конечного маркера.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_media_jo_gif_readonly_char_ba6cb8fedb: filename
+        c.short: width
+        c.short: height
+        c.short: repeat
+        int: palSize
+        return: c.jo_gif_t
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: image\jo_gif\prepared\jo_gif_start(request := activeRequest)
+            return: image\jo_gif_start(filename := filename; width := width; height := height; repeat := repeat; palSize := palSize)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `filename` | Путь с завершающим NUL к новому изолированному выходному файлу проверки, не к существующему пользовательскому документу. |
-| `width` | `16` — Ширина кадра. |
-| `height` | `16` — Высота кадра. |
-| `repeat` | `0` — Бесконечное повторение по правилам используемого GIF API. |
-| `palSize` | `32` — В объявлении параметр называется `palSize`, но реализация принимает число цветов; используйте 32 цвета. |
+| `filename` | NUL-terminated path to a fresh isolated test output file, never an existing user document. |
+| `width` | `16` — Frame width. |
+| `height` | `16` — Frame height. |
+| `repeat` | `0` — Loop forever according to the retained GIF API. |
+| `palSize` | `32` — The declaration names this palSize, but the implementation consumes number of colors; use 32 colors. |
 
-Условия примера:
+Условия этого примера:
 
-- Требуется точное размещение полей возвращаемого по значению `jo_gif_t`; сохранённый план использует `NativeValue`.
-- Проверка примера должна убедиться, что `fp` ненулевой, добавить один живой RGBA-кадр 16×16, ровно один раз завершить запись через `jo_gif_end` и затем прочитать закрытый выходной файл.
-- Используемый кодировщик напрямую записывает байты размеров из нативных `short`, поэтому пример использует поддерживаемый профиль little-endian.
-- После проверок пример удаляет только принадлежащий ему временный выходной файл.
+- Use the by-value jo_gif_t result under the selected C header/build profile.
+- The fixture observer must check fp is non-null, append one live 16x16 RGBA frame, finalize exactly once with jo_gif_end and then inspect the closed output file.
+- The retained encoder writes native short dimension bytes directly, so this fixture uses the supported little-endian profile.
+- The fixture owns and removes only its own temporary output file after checks.
 
-В проверке примера ожидается: `16`.
+Проверка наблюдает результат и выходные данные:
 
-[Пример на LMX](../../docs/core_catalog/bindings/media_jo_gif.help.lmx#L73) · [Тест на LMX](../../docs/core_catalog/bindings/media_jo_gif.help.lmx#L109)
+| Наблюдение | Ожидается |
+| --- | --- |
+| Project returned jo_gif_t.width as int while retaining the same mutable struct instance for frame/end calls. | `16` |
+| Read exactly the first six bytes of the completed GIF file. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[71, 73, 70, 56, 57, 97]` |
+| Decode file header bytes 8..9 as little-endian height. | `16` |
+| The last output byte after jo_gif_end is GIF trailer 0x3b. | `59` |
+
+[Пример LMX](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L77) · [Проверка LMX](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L118)
+
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="example-capi_a98b7ab22c3a203c"></a>
-#### Пример: `image\msf_gif_begin`
+#### Шаблон вызова: `image\msf_gif_begin`
 
 Начало GIF 16 × 16 и проверка сформированного заголовка логического экрана GIF89a.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        @c.MsfGifState: handle
+        int: width
+        int: height
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: image\msf_gif\prepared\msf_gif_begin(request := activeRequest)
+            return: image\msf_gif_begin(handle := handle; width := width; height := height)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `handle` | Доступный для записи `MsfGifState`, заполненный нулями и ещё не владеющий активным кодированием. |
-| `width` | `16` — Ширина логического экрана. |
-| `height` | `16` — Высота логического экрана. |
+| `handle` | Writable zero-initialized MsfGifState not already owning an active encoding. |
+| `width` | `16` — Logical-screen width. |
+| `height` | `16` — Logical-screen height. |
 
-Условия примера:
+Условия этого примера:
 
-- Пример владеет кодировщиком и завершает его через `msf_gif_end`, затем освобождает возвращённый буфер через `msf_gif_free`.
-- Используемый заголовок записывает байты ширины и высоты из нативных целых, поэтому эта побайтовая проверка требует поддерживаемого нативного профиля little-endian.
+- The fixture owns and finalizes the encoder with msf_gif_end, then releases any returned buffer with msf_gif_free.
+- The retained header writes width/height bytes from native integers, so this concrete byte oracle requires the supported little-endian native profile.
 
-В проверке примера ожидается: `1`.
+Проверка ожидает нативный результат: `1`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/graphics_msf_gif.help.lmx#L62) · [Тест на LMX](../../docs/core_catalog/bindings/graphics_msf_gif.help.lmx#L93)
+Проверка наблюдает результат и выходные данные:
+
+| Наблюдение | Ожидается |
+| --- | --- |
+| Read exactly the first six bytes of the completed GIF file. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[71, 73, 70, 56, 57, 97]` |
+| Decode header bytes 6..7 as little-endian unsigned width. | `16` |
+| Decode header bytes 8..9 as little-endian unsigned height. | `16` |
+
+[Пример LMX](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L64) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L97)
+
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="family-animation-data"></a>
 ### Память анимационных данных
@@ -238,9 +906,77 @@ Examples:
 | --- | --- |
 | `webp_data`, `src`, `dst` | Описание массива байтов WebP; src читается при копировании, dst получает собственную копию. Clear освобождает данные выбранного описания. |
 
-- [`image\WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L77076)
-- [`image\WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L77061)
-- [`image\WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L77081)
+- [`image\WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L63036)
+
+  Clears the contents of the 'webp_data' object by calling WebPFree(). Does not deallocate the object itself.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  void ExUtilDeleteCommandLineArguments(CommandLineArguments* const args) {
+    if (args != NULL) {
+      if (args->own_argv) {
+        WebPFree((void*)args->argv);
+        WebPDataClear(&args->argv_data);
+      }
+      ResetCommandLineArguments(0, NULL, args);
+    }
+  }
+
+  #define MAX_ARGC 16384
+  int ExUtilInitCommandLineArguments(int argc, const char* argv[],
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN.
+
+  Источник: [mux_types.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L72) · [mux_types.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L74)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_33279b1754e93e04).
+
+- [`image\WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L61333)
+
+  Allocates necessary storage for 'dst' and copies the contents of 'src'. Returns true on success.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPDataCopy(src := input_src; dst := input_dst)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mux_types.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L81) · [mux_types.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L83)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7144bfcf73b1bf73).
+
+- [`image\WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L63042)
+
+  Initializes the contents of the 'webp_data' object with default values.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+                                        CommandLineArguments* const args) {
+    assert(args != NULL);
+    args->argc = argc;
+    args->argv = argv;
+    args->own_argv = 0;
+    WebPDataInit(&args->argv_data);
+  }
+
+  void ExUtilDeleteCommandLineArguments(CommandLineArguments* const args) {
+    if (args != NULL) {
+      if (args->own_argv) {
+        WebPFree((void*)args->argv);
+        WebPDataClear(&args->argv_data);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN.
+
+  Источник: [mux_types.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L65) · [mux_types.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L66)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_ed404817c844e0d8).
 
 <a id="family-animation-container"></a>
 ### Кадры и части контейнера WebP
@@ -256,26 +992,584 @@ Examples:
 | `frame`, `nth`, `fourcc`, `id`, `num_elements` | Номер кадра/части, идентификатор части и место для её описания или количества. |
 | `params`, `flags`, `copy_data` | Палитра, формат пикселей, настройки качества/контейнера и способ владения копируемыми данными. |
 
-- [`image\WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L77157)
-- [`image\WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L76941)
-- [`image\WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L75728)
-- [`image\WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L75752)
-- [`image\WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L76930)
-- [`image\WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L75975)
-- [`image\WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L76569)
-- [`image\WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L76963)
-- [`image\WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L76980)
-- [`image\WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L76014)
-- [`image\WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L76952)
-- [`image\WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L76593)
-- [`image\WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L76603)
-- [`image\WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L76116)
-- [`image\WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L76158)
-- [`image\WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L76968)
-- [`image\WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L75764)
-- [`image\WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L76041)
-- [`image\WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L76146)
-- [`image\WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L75644)
+- [`image\WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L62908)
+
+  ------------------------------------------------------------------------------
+
+  **Фрагмент исходного примера:**
+
+  ```c
+    PrintHelp();
+    DeleteConfig(config);
+    LOCAL_FREE((W_CHAR** const)unicode_argv);
+    exit(0);
+  } else if (!strcmp(argv[i], "-version")) {
+    const int version = WebPGetMuxVersion();
+    printf("%d.%d.%d\n",
+           (version >> 16) & 0xff, (version >> 8) & 0xff, version & 0xff);
+    DeleteConfig(config);
+    LOCAL_FREE((W_CHAR** const)unicode_argv);
+    exit(0);
+  } else if (!strcmp(argv[i], "--")) {
+    if (i < argc - 1) {
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  Источник: [mux.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L98) · [mux.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L102)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_876e6ad063c417b6).
+
+- [`image\WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L62618)
+
+  Assembles all chunks in WebP RIFF format and returns in 'assembled_data'. This function also validates the mux object. Note: The content of 'assembled_data' will be ignored and overwritten. Also, the content of 'assembled_data' is allocated using WebPMalloc(), and NOT owned by the 'mux' object. It MUST be deallocated by the caller by calling WebPDataClear(). It's always safe to call WebPDataClear() upon return, even in case of error. Parameters: mux - (in/out) object whose chunks are to be assembled assembled_data - (out) assembled WebP data
+
+  **Результат:** WEBP_MUX_BAD_DATA - if mux object is invalid.
+  WEBP_MUX_INVALID_ARGUMENT - if mux or assembled_data is NULL.
+  WEBP_MUX_MEMORY_ERROR - on memory allocation error.
+  WEBP_MUX_OK - on success.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  }
+
+  static int WriteWebP(WebPMux* const mux, const char* filename) {
+    int ok;
+    WebPData webp_data;
+    const WebPMuxError err = WebPMuxAssemble(mux, &webp_data);
+    if (err != WEBP_MUX_OK) {
+      fprintf(stderr, "Error (%s) assembling the WebP file.\n", ErrorString(err));
+      return 0;
+    }
+    ok = WriteData(filename, &webp_data);
+    WebPDataClear(&webp_data);
+    return ok;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  Источник: [mux.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L386) · [mux.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L401)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_92cd8b0256c94397).
+
+- [`image\WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L61287)
+
+  Creates a mux object from raw data given in WebP RIFF format. Parameters: bitstream - (in) the bitstream data in WebP RIFF format copy_data - (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist for the lifetime of the mux object.
+
+  **Результат:** A pointer to the mux object created from given data - on success.
+  NULL - In case of invalid data or memory error.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  static int CreateMux(const char* const filename, WebPMux** mux) {
+    WebPData bitstream;
+    assert(mux != NULL);
+    if (!ExUtilReadFileToWebPData(filename, &bitstream)) return 0;
+    *mux = WebPMuxCreate(&bitstream, 1);
+    WebPDataClear(&bitstream);
+    if (*mux != NULL) return 1;
+    WFPRINTF(stderr, "Failed to create mux object from file %s.\n",
+             (const W_CHAR*)filename);
+    return 0;
+  }
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  Источник: [mux.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L130) · [mux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L140)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_4e495e7a65bdb14b).
+
+- [`image\WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L61303)
+
+  ------------------------------------------------------------------------------ Create a mux object from WebP-RIFF data.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPMuxCreateInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [muxread.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxread.c#L184) · [mux.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L127)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c67f2c99f5ae8dc2).
+
+- [`image\WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L63163)
+
+  Deletes the mux object. Parameters: mux - (in/out) object to be deleted
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      }
+    }
+
+   End:
+    if (!ok) {
+      WebPMuxDelete(new_mux);
+      new_mux = NULL;
+    }
+    return new_mux;
+  }
+
+  static int ParseFrameArgs(const char* args, WebPMuxFrameInfo* const info) {
+    int dispose_method, unused;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  Источник: [mux.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L118) · [mux.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L121)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_4ae08005508cae8b).
+
+- [`image\WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L62548)
+
+  Deletes the chunk with the given 'fourcc' from the mux object. Parameters: mux - (in/out) object from which the chunk is to be deleted fourcc - (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF" etc.
+
+  **Результат:** WEBP_MUX_INVALID_ARGUMENT - if mux or fourcc is NULL
+  or if fourcc corresponds to an image chunk.
+  WEBP_MUX_NOT_FOUND - If mux does not contain a chunk with the given fourcc.
+  WEBP_MUX_OK - on success.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  case ACTION_STRIP: {
+    ok = CreateMux(config->input, &mux);
+    if (!ok) goto Err2;
+    if (config->type == FEATURE_ICCP || config->type == FEATURE_EXIF ||
+        config->type == FEATURE_XMP) {
+      err = WebPMuxDeleteChunk(mux, kFourccList[config->type]);
+      if (err != WEBP_MUX_OK) {
+        ERROR_GOTO3("ERROR (%s): Could not strip the %s.\n",
+                    ErrorString(err), kDescriptions[config->type], Err2);
+      }
+    } else {
+      ERROR_GOTO1("ERROR: Invalid feature for action 'strip'.\n", Err2);
+      break;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  Источник: [muxedit.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L383) · [mux.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L188)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7b617a39a3d0712a).
+
+- [`image\WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L62583)
+
+  Deletes a frame from the mux object. nth=0 has a special meaning - last position. Parameters: mux - (in/out) object from which a frame is to be deleted nth - (in) The position from which the frame is to be deleted
+
+  **Результат:** WEBP_MUX_INVALID_ARGUMENT - if mux is NULL.
+  WEBP_MUX_NOT_FOUND - If there are less than nth frames in the mux object
+  before deletion.
+  WEBP_MUX_OK - on success.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPMuxDeleteFrame(mux := input_mux; nth := input_nth)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mux.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L275) · [mux.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L285)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b1f340c9d7d08b34).
+
+- [`image\WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L61577)
+
+  Gets the animation parameters from the mux object. Parameters: mux - (in) object from which the animation parameters to be fetched params - (out) animation parameters extracted from the ANIM chunk
+
+  **Результат:** WEBP_MUX_INVALID_ARGUMENT - if mux or params is NULL.
+  WEBP_MUX_NOT_FOUND - if ANIM chunk is not present in mux object.
+  WEBP_MUX_OK - on success.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  const WebPChunkId id = WEBP_CHUNK_ANMF;
+  const char* const type_str = "frame";
+  int nFrames;
+
+  WebPMuxAnimParams params;
+  err = WebPMuxGetAnimationParams(mux, &params);
+  assert(err == WEBP_MUX_OK);
+  printf("Background color : 0x%.8X  Loop Count : %d\n",
+         params.bgcolor, params.loop_count);
+
+  err = WebPMuxNumChunks(mux, id, &nFrames);
+  assert(err == WEBP_MUX_OK);
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  Источник: [mux.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L312) · [mux.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L320)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_0d295b5817b0c8a5).
+
+- [`image\WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L61614)
+
+  Gets the canvas size from the mux object. Note: This method assumes that the VP8X chunk, if present, is up-to-date. That is, the mux object hasn't been modified since the last call to WebPMuxAssemble() or WebPMuxCreate(). Parameters: mux - (in) object from which the canvas size is to be fetched width - (out) canvas width height - (out) canvas height
+
+  **Результат:** WEBP_MUX_INVALID_ARGUMENT - if mux, width or height is NULL.
+  WEBP_MUX_BAD_DATA - if VP8X/VP8/VP8L chunk or canvas size is invalid.
+  WEBP_MUX_OK - on success.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  static WebPMuxError DisplayInfo(const WebPMux* mux) {
+    int width, height;
+    uint32_t flag;
+
+    WebPMuxError err = WebPMuxGetCanvasSize(mux, &width, &height);
+    assert(err == WEBP_MUX_OK);  // As WebPMuxCreate() was successful earlier.
+    printf("Canvas size: %d x %d\n", width, height);
+
+    err = WebPMuxGetFeatures(mux, &flag);
+    RETURN_IF_ERROR("Failed to retrieve features\n");
+
+    if (flag == 0) {
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  Источник: [mux.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L344) · [mux.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L356)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_2e8cb8d63b3f2d90).
+
+- [`image\WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61540)
+
+  Gets a reference to the data of the chunk with id 'fourcc' in the mux object. The caller should NOT free the returned data. Parameters: mux - (in) object from which the chunk data is to be fetched fourcc - (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF" etc. chunk_data - (out) returned chunk data
+
+  **Результат:** WEBP_MUX_INVALID_ARGUMENT - if mux, fourcc or chunk_data is NULL
+  or if fourcc corresponds to an image chunk.
+  WEBP_MUX_NOT_FOUND - If mux does not contain a chunk with the given id.
+  WEBP_MUX_OK - on success.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+    }
+  }
+
+  if (flag & ICCP_FLAG) {
+    WebPData icc_profile;
+    err = WebPMuxGetChunk(mux, "ICCP", &icc_profile);
+    assert(err == WEBP_MUX_OK);
+    printf("Size of the ICC profile data: %d\n", (int)icc_profile.size);
+  }
+
+  if (flag & EXIF_FLAG) {
+    WebPData exif;
+    err = WebPMuxGetChunk(mux, "EXIF", &exif);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  Источник: [mux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L173) · [mux.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L185)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_52e3cd93051553c8).
+
+- [`image\WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L61595)
+
+  Gets the feature flags from the mux object. Note: This method assumes that the VP8X chunk, if present, is up-to-date. That is, the mux object hasn't been modified since the last call to WebPMuxAssemble() or WebPMuxCreate(). Parameters: mux - (in) object from which the features are to be fetched flags - (out) the flags specifying which features are present in the mux object. This will be an OR of various flag values. Enum 'WebPFeatureFlags' can be used to test individual flag values.
+
+  **Результат:** WEBP_MUX_INVALID_ARGUMENT - if mux or flags is NULL.
+  WEBP_MUX_BAD_DATA - if VP8X/VP8/VP8L chunk or canvas size is invalid.
+  WEBP_MUX_OK - on success.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  WebPMuxError err = WebPMuxGetCanvasSize(mux, &width, &height);
+  assert(err == WEBP_MUX_OK);  // As WebPMuxCreate() was successful earlier.
+  printf("Canvas size: %d x %d\n", width, height);
+
+  err = WebPMuxGetFeatures(mux, &flag);
+  RETURN_IF_ERROR("Failed to retrieve features\n");
+
+  if (flag == 0) {
+    printf("No features present.\n");
+    return err;
+  }
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  Источник: [mux.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L359) · [mux.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L372)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_8f8c59b620975263).
+
+- [`image\WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L61561)
+
+  Gets the nth frame from the mux object. The content of 'frame->bitstream' is allocated using WebPMalloc(), and NOT owned by the 'mux' object. It MUST be deallocated by the caller by calling WebPDataClear(). nth=0 has a special meaning - last position. Parameters: mux - (in) object from which the info is to be fetched nth - (in) index of the frame in the mux object frame - (out) data of the returned frame
+
+  **Результат:** WEBP_MUX_INVALID_ARGUMENT - if mux or frame is NULL.
+  WEBP_MUX_NOT_FOUND - if there are less than nth frames in the mux object.
+  WEBP_MUX_BAD_DATA - if nth frame chunk in mux is invalid.
+  WEBP_MUX_MEMORY_ERROR - on memory allocation error.
+  WEBP_MUX_OK - on success.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  printf("No.: width height alpha x_offset y_offset ");
+  printf("duration   dispose blend ");
+  printf("image_size  compression\n");
+  for (i = 1; i <= nFrames; i++) {
+    WebPMuxFrameInfo frame;
+    err = WebPMuxGetFrame(mux, i, &frame);
+    if (err == WEBP_MUX_OK) {
+      WebPBitstreamFeatures features;
+      const VP8StatusCode status = WebPGetFeatures(
+          frame.bitstream.bytes, frame.bitstream.size, &features);
+      assert(status == VP8_STATUS_OK);  // Checked by WebPMuxCreate().
+      (void)status;
+      printf("%3d: %5d %5d %5s %8d %8d ", i, features.width,
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  Источник: [mux.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L257) · [mux.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L272)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_546caf516e3a1cb7).
+
+- [`image\WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L62873)
+
+  Creates an empty mux object.
+
+  **Результат:** A pointer to the newly created empty mux object.
+  Or NULL in case of memory error.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+    WebPDataClear(&webp_data);
+    return ok;
+  }
+
+  static WebPMux* DuplicateMuxHeader(const WebPMux* const mux) {
+    WebPMux* new_mux = WebPMuxNew();
+    WebPMuxAnimParams p;
+    WebPMuxError err;
+    int i;
+    int ok = 1;
+
+    if (new_mux == NULL) return NULL;
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  Источник: [mux.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L110) · [mux.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L114)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_98e2050dd796478f).
+
+- [`image\WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L61520)
+
+  Gets number of chunks with the given 'id' in the mux object. Parameters: mux - (in) object from which the info is to be fetched id - (in) chunk id specifying the type of chunk num_elements - (out) number of chunks with the given chunk id
+
+  **Результат:** WEBP_MUX_INVALID_ARGUMENT - if mux, or num_elements is NULL.
+  WEBP_MUX_OK - on success.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  err = WebPMuxGetAnimationParams(mux, &params);
+  assert(err == WEBP_MUX_OK);
+  printf("Background color : 0x%.8X  Loop Count : %d\n",
+         params.bgcolor, params.loop_count);
+
+  err = WebPMuxNumChunks(mux, id, &nFrames);
+  assert(err == WEBP_MUX_OK);
+
+  printf("Number of %ss: %d\n", type_str, nFrames);
+  if (nFrames > 0) {
+    int i;
+    printf("No.: width height alpha x_offset y_offset ");
+    printf("duration   dispose blend ");
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  Источник: [mux.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L375) · [mux.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L383)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_553417cff9b70485).
+
+- [`image\WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L62531)
+
+  Adds a frame at the end of the mux object. Notes: (1) frame.id should be WEBP_CHUNK_ANMF (2) For setting a non-animated image, use WebPMuxSetImage() instead. (3) Type of frame being pushed must be same as the frames in mux. (4) As WebP only supports even offsets, any odd offset will be snapped to an even location using: offset &= ~1 Parameters: mux - (in/out) object to which the frame is to be added frame - (in) frame data. copy_data - (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist until a call to WebPMuxAssemble() is made.
+
+  **Результат:** WEBP_MUX_INVALID_ARGUMENT - if mux or frame is NULL
+  or if content of 'frame' is invalid.
+  WEBP_MUX_MEMORY_ERROR - on memory allocation error.
+  WEBP_MUX_OK - on success.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+    if (!ok) {
+      WebPDataClear(&frame.bitstream);
+      ERROR_GOTO1("ERROR: Could not parse frame properties.\n",
+                  Err2);
+    }
+    err = WebPMuxPushFrame(mux, &frame, 1);
+    WebPDataClear(&frame.bitstream);
+    if (err != WEBP_MUX_OK) {
+      ERROR_GOTO3("ERROR (%s): Could not add a frame at index %d."
+                  "\n", ErrorString(err), i, Err2);
+    }
+    break;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  Источник: [mux.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L236) · [mux.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L254)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b86c576fa2d14c62).
+
+- [`image\WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L62511)
+
+  Sets the animation parameters in the mux object. Any existing ANIM chunks will be removed. Parameters: mux - (in/out) object in which ANIM chunk is to be set/added params - (in) animation parameters.
+
+  **Результат:** WEBP_MUX_INVALID_ARGUMENT - if mux or params is NULL.
+  WEBP_MUX_MEMORY_ERROR - on memory allocation error.
+  WEBP_MUX_OK - on success.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  if (new_mux == NULL) return NULL;
+
+  err = WebPMuxGetAnimationParams(mux, &p);
+  if (err == WEBP_MUX_OK) {
+    err = WebPMuxSetAnimationParams(new_mux, &p);
+    if (err != WEBP_MUX_OK) {
+      ERROR_GOTO2("Error (%s) handling animation params.\n",
+                  ErrorString(err), End);
+    }
+  } else {
+    /* it might not be an animation. Just keep moving. */
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  Источник: [mux.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L300) · [mux.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L309)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_e2f8107d9aa69ed5).
+
+- [`image\WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L62600)
+
+  ------------------------------------------------------------------------------ Misc Utilities.
+
+  **Результат:** WEBP_MUX_INVALID_ARGUMENT - if mux is NULL; or
+  width or height are invalid or out of bounds
+  WEBP_MUX_OK - on success.
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPMuxSetCanvasSize(mux := input_mux; width := input_width; height := input_height)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L323) · [mux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L341)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_71108fe4dc023c97).
+
+- [`image\WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L62567)
+
+  ------------------------------------------------------------------------------ Non-image chunks.
+
+  **Результат:** WEBP_MUX_INVALID_ARGUMENT - if mux, fourcc or chunk_data is NULL
+  or if fourcc corresponds to an image chunk.
+  WEBP_MUX_MEMORY_ERROR - on memory allocation error.
+  WEBP_MUX_OK - on success.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  for (i = 1; i <= 3; ++i) {
+    WebPData metadata;
+    err = WebPMuxGetChunk(mux, kFourccList[i], &metadata);
+    if (err == WEBP_MUX_OK && metadata.size > 0) {
+      err = WebPMuxSetChunk(new_mux, kFourccList[i], &metadata, 1);
+      if (err != WEBP_MUX_OK) {
+        ERROR_GOTO1("Error transferring metadata in DuplicateMuxHeader().",
+                    End);
+      }
+    }
+  }
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  Источник: [muxedit.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L186) · [mux.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L145)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_55e09cd02e043d3a).
+
+- [`image\WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L62495)
+
+  Sets the (non-animated) image in the mux object. Note: Any existing images (including frames) will be removed. Parameters: mux - (in/out) object in which the image is to be set bitstream - (in) can be a raw VP8/VP8L bitstream or a single-image WebP file (non-animated) copy_data - (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist until a call to WebPMuxAssemble() is made.
+
+  **Результат:** WEBP_MUX_INVALID_ARGUMENT - if mux is NULL or bitstream is NULL.
+  WEBP_MUX_MEMORY_ERROR - on memory allocation error.
+  WEBP_MUX_OK - on success.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  if (mux_single == NULL) {
+    err = WEBP_MUX_MEMORY_ERROR;
+    ERROR_GOTO2("ERROR (%s): Could not allocate a mux object.\n",
+                ErrorString(err), ErrGet);
+  }
+  err = WebPMuxSetImage(mux_single, &info.bitstream, 1);
+  if (err != WEBP_MUX_OK) {
+    ERROR_GOTO2("ERROR (%s): Could not create single image mux object.\n",
+                ErrorString(err), ErrGet);
+  }
+
+  ok = WriteWebP(mux_single, config->output);
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+
+  Источник: [mux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L219) · [mux.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L233)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7d7fc335f32bad84).
+
+- [`image\WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L61129)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\libwebp\WebPNewInternal(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mux.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L108)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_5e113a2544a5e9d5).
 
 <a id="family-animation-frame"></a>
 ### Рисование прямоугольной рамки
@@ -289,6 +1583,18 @@ Examples:
 | `color` | Упакованный цвет рамки. |
 | `thiccness` | Толщина рамки в пикселях. |
 
-- [`image\olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L80243)
+- [`image\olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L65185)
+
+  **Форма вызова:**
+
+  ```lm2
+  image\olive\olivec_frame(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; thiccness := input_thiccness; color := input_color)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [olive.c:421](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L421)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_e48062f17698344a).
 
 [Все группы операторов](../operators.ru.md) · [Изображения](image.ru.md)

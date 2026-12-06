@@ -1,9 +1,10 @@
 # nnabla_c_runtime:nnabla_c_runtime — NNabla C Runtime
 
-[Первичный LMX-каталог](../catalog/nnabla_c_runtime_nnabla_c_runtime.lmx) ·
-[LMX-тела](../bindings/ml.lm2#L2789) ·
-[Типизированные планы](../adapter_plans/nnabla_c_runtime_nnabla_c_runtime.lmx) ·
-[Модели данных](../types/nnabla_models.lmx)
+[Исходная опись](../bindings/source/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx) ·
+[LMX-тела](../bindings/ml.lm2#L1864) ·
+[Нативные объявления](../bindings/native/nnabla_c_runtime_nnabla_c_runtime.lmx) ·
+[Справка методов](../bindings/help/nnabla_c_runtime_nnabla_c_runtime.md) ·
+[Планы генерации](../bindings/source/plans/nnabla_c_runtime_nnabla_c_runtime.lmx)
 
 Закреплён release tag **v1.38.0**, commit
 [`8ca090d0ca3e1bf36beec897bde83872ff8f438d`](https://github.com/sony/nnabla-c-runtime/tree/8ca090d0ca3e1bf36beec897bde83872ff8f438d).
@@ -50,22 +51,35 @@ CMake-target **`LMX::nnabla_c_runtime`**, смысловой пакет **`ml\nn
 
 ## LMX-адаптеры и границы проверки
 
-Для каждого допущенного API сохраняется одна точная C-сигнатура, все аргументы,
-возвращаемый тип, исходная позиция и выбранное ABI-имя. Сложные вызовы получают
-группированный метод в `ml\nnabla\nnabla_c_runtime`, который формирует точный позиционный запрос и использует свой метод группы `prepared` с конкретным `c.*`. Единственный scalar-only entry `rt_nnb_version`
-использует прямой `c.lmx_nnabla_rt_nnb_version`.
+Для каждого допущенного API сохраняются точная C-сигнатура, все аргументы,
+возвращаемый тип, исходная позиция и выбранное ABI-имя. Группированные методы
+в `ml\nnabla\nnabla_c_runtime` используют общий DATA одинаковых полных
+объявлений. Их CODE передаёт нативные значения непосредственно конкретным
+`c.*`. Например, `rt_nnb_version` вызывает `c.lmx_nnabla_rt_nnb_version`;
+у этой операции нет аргументов. В CODE её вызов записывается так:
 
-`BridgeLower\open/finish/release` остаются явной задачей интеграции L3/L2.
-Черновики не объявляют эту инфраструктуру реализованной. Формальные аргументы
-находятся в DATA-родителе CODE, передаются явно и подчиняются обычному правилу
-повторного использования активного DATA. Нативный ресурс не копируется вместе
-с кадром и не становится общим изменяемым singleton.
+```lm2
+ml\nnabla\nnabla_c_runtime\rt_nnb_version()
+```
 
-[Квитанция импорта](../validation/nnabla_catalog_20261130.json) фиксирует
+Нативные объявления и необходимые заголовки находятся в `bindings/native/`.
+Указатели, callbacks и значения C-структур сохраняют свои точные типы.
+Опись и планы в `bindings/source/` используются генератором и проверками
+происхождения. Для вызова подключаются выбранные определения `bindings/`
+и соответствующий нативный профиль NNabla.
+
+Формальные аргументы находятся в DATA-родителе CODE и подчиняются обычному
+правилу повторного использования активного DATA. Вызывающий передаёт свои
+значения к отдельному DATA явными actuals; методы одного активного
+лексического DATA используют его общие места. Нативный ресурс сохраняет
+собственное владение и время жизни. [Пример компонента и исходники проверок](../bindings/nnabla_c_runtime_nnabla_c_runtime.help.lm2)
+содержат конкретный сценарий; его исполнение имеет отдельный статус.
+
+[Квитанция импорта 30 ноября 2026](../validation/nnabla_catalog_20261130.json) зафиксировала
 lossless roundtrip каталога и typed plans, ограниченную статическую проверку
-LMX и сохранность прежних компонентных файлов. [Проверка C-прототипов](../validation/nnabla_native_gates_20261130.json)
-компилирует типизированные адреса всех допущенных функций и линкует их с
-выбранным native-архивом. Она не запускает каждый оператор.
+LMX и сохранность прежних компонентных файлов. [Проверка C-прототипов того снимка](../validation/nnabla_native_gates_20261130.json)
+скомпилировала типизированные адреса допущенных функций и связала их с
+выбранным native-архивом. Она не запускала каждый оператор.
 **Production LMX runtime: `NOT_RUN`.**
 
 Нативные функциональные проверки и исправления build view описаны отдельно в
@@ -100,7 +114,8 @@ LMX и сохранность прежних компонентных файло
   process-global состояние. Согласованная пара устанавливается до создания
   context и сохраняется до освобождения всех её allocations. Прикладной LMX
   owner-сервис должен поддерживать это правило; namespace символов его не заменяет.
-- **Ошибки.** Native status и успешность самого bridge различаются. Отказ
+- **Ошибки.** Native status возвращается согласно точной C-сигнатуре;
+  вызывающий проверяет его и состояние ресурса. Отказ
   initialization не означает готовый context: вызывающий по-прежнему владеет
   уже выделенным context и обязан завершить его жизненный цикл.
 
@@ -112,30 +127,28 @@ LMX и сохранность прежних компонентных файло
 и конкретного адаптера. Договор находится в самом
 [lmx_nnabla_nnb.h](../../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/include/lmx_nnabla_nnb.h).
 
-Общие `Buffer`, `Tensor`, `Resource` и `Callback` используются повторно.
-[NNablaData](../types/nnabla_models.lmx) добавляет только составные модели.
-Новых примитивных типов LMX для этого API не требуется; native enum,
-параметры fixed-point и C typedef остаются в типизированных планах.
+Прикладные обёртки могут использовать общие модели `Buffer`, `Tensor`,
+`Resource` и `Callback`. [NNablaData](../types/nnabla_models.lmx) содержит
+такие составные модели. Прямой адаптер принимает нативные значения;
+прикладная модель не подменяет C-раскладку. Native enum, параметры
+fixed-point и C typedef сохраняются в объявлениях выбранного профиля.
 
 ## Воспроизведение
 
-Из корня LMX, после сборки выбранного native-профиля:
+Порядок генерации адаптеров, справки и выбранных нативных объявлений
+приведён в [общем руководстве](../GROUPED_ADAPTERS.ru.md#справка-и-воспроизведение).
+Проверка C-прототипов после сборки выбранного native-профиля, из корня LMX:
 
 ```sh
-python3 docs/core_catalog/tools/add_nnabla_catalog.py --project . \
-  --symbols docs/core_catalog/validation/nnabla_selected_symbols_20261130.json
-python3 docs/core_catalog/tools/check_adapter_drafts.py \
-  --catalog-root docs/core_catalog \
-  --report docs/core_catalog/validation/adapter_consistency_nnabla_20261130.json
 python3 docs/core_catalog/tools/check_nnabla_native.py --project . \
   --archive /path/to/build/liblmx_nnabla_c_runtime.a \
   --include /path/to/build/c99_view/include \
   --include third_party/lmx_c99_compact/extensions/nnabla_c_runtime/include \
-  --work /tmp/lmx-nnabla-catalog-check \
-  --report docs/core_catalog/validation/nnabla_native_gates_20261130.json
+  --work build2/nnabla-native-check \
+  --report build2/nnabla-native-check.json
 ```
 
 Пути к native `.a` и generated include берутся из фактической CMake-сборки.
-Импорт сохраняет 180 прежних каталогов, 180 binding-файлов и 180 typed plans
-побайтно. Общие индексы и статистика пересчитываются; поиск по заглушкам
-продолжает работать, но неподдерживаемые entry не публикуются как вызовы.
+Генерация пересчитывает производные индексы и статистику по сохранённым
+исходным декларациям. Поиск по заглушкам сохраняется в карточках методов;
+неподдерживаемые entry получают источник и причину отсутствия вызываемого тела.

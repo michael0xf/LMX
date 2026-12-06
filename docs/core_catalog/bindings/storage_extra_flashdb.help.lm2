@@ -1,0 +1,101 @@
+C99Help_storage_extra_flashdb:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "storage_extra:flashdb"
+    []char: revision "2026-12-06"
+    []char: adapterFile "db.lm2"
+    []char: nativeFile "native/storage_extra_flashdb.lmx"
+    []char: methodGuide "help/storage_extra_flashdb.md#method-capi_53cb14645e095a52"
+    Brief:
+        []char: title "FlashDB: incremental record CRC"
+        []char: summary "Embedded key/value and time-series storage with CRC protection for persisted records."
+        []char: operation "Compute the standard CRC-32 of the nine ASCII bytes 123456789, starting a fresh calculation at zero."
+        []char: nativeSymbol "fdb_calc_crc32"
+        []char: cDeclaration "uint32_t fdb_calc_crc32 ( uint32_t crc , const void * buf , size_t size )"
+        []char: nativeResult "uint32_t"
+        []char: resultModel "c.uint32_t"
+        []char: adapterResult "c.uint32_t"
+        []char: version "2.2.99 header version at pinned snapshot"
+        []char: license "Apache-2.0"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "FlashDB — пошаговый CRC записи"
+            []char: summary "Встраиваемое хранилище ключ/значение и временных рядов с CRC-защитой сохранённых записей."
+            []char: operation "Вычисление стандартной CRC-32 девяти ASCII-байтов 123456789 с начальным значением 0."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "The input is borrowed read-only; CRC calculation does not open or change a FlashDB database."
+    ---
+    Fixture:
+        []char: entry "capi_53cb14645e095a52"
+        []char: adapter "db\\flash\\fdb_calc_crc32"
+        []char: call "db\\flash\\fdb_calc_crc32"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "crc"
+            []char: meaning "Initial CRC value for the first call."
+            []char: valueNotation "0"
+        argument01:
+            []char: name "buf"
+            []char: meaning "An admitted readable nine-byte buffer containing ASCII 123456789."
+        argument02:
+            []char: name "size"
+            []char: meaning "Byte count excluding the source terminator."
+            []char: valueNotation "9"
+    ---
+    Examples:
+        usage:
+            c.uint32_t: crc
+            c.lmx_storage_extra_flashdb_readonly_void_0460b1d34e: buf
+            size_t: size
+            return: c.uint32_t
+            run:
+                return: db\flash\fdb_calc_crc32(crc := crc; buf := buf; size := size)
+    ---
+    Tests:
+        []char: file "storage_extra_flashdb.help.lm2"
+        []char: entry "C99Help_storage_extra_flashdb\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_storage_extra_flashdb\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Compute the standard CRC-32 of the nine ASCII bytes 123456789, starting a fresh calculation at zero."
+        behavior:
+            c.uint32_t: crc
+            c.lmx_storage_extra_flashdb_readonly_void_0460b1d34e: buf
+            size_t: size
+            return: int
+            check:
+                c.uint32_t: input00_00 crc
+                c.lmx_storage_extra_flashdb_readonly_void_0460b1d34e: input00_01 buf
+                size_t: input00_02 size
+                c.uint32_t: actual00 C99Help_storage_extra_flashdb\Examples\usage\run(crc := input00_00; buf := input00_01; size := input00_02)
+                if: actual00 != (3421780262)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            int: line 74
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for fdb_calc_crc32."
+            []char: sha256 "9acc8d35fa9124af2c4a0de30e8c387fa6dcedc7239040da3ddb321a468680f2"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/flashdb/src/fdb_utils.c"
+            int: line 77
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Xors the accumulator before and after the reflected CRC update; the first-call CRC is documented as zero."
+            []char: sha256 "9932b0da91487d744718796164724f1bbe865a7be8e7d5458ca956364eaa3a00"
+        upstream000:
+            []char: url "https://github.com/armink/FlashDB"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/armink/FlashDB/commit/6c722f169f27f99f96670ee00c27b2f59b1505e2"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://codeload.github.com/armink/FlashDB/tar.gz/6c722f169f27f99f96670ee00c27b2f59b1505e2"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

@@ -1,0 +1,2467 @@
+C99Native_network_extra_cares:
+    []char: component "network_extra:cares"
+    Types:
+        lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90:
+            []char: source "const ares_channel_t *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c:
+            []char: source "const ares_dns_record_t *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_ares_dns_rr_key_t_73881fa17e:
+            []char: source "const ares_dns_rr_key_t *"
+            []char: role "result"
+        lmx_network_extra_cares_readonly_ares_dns_rr_t_3cc8acc5b3:
+            []char: source "const ares_dns_rr_t *"
+            []char: role "result"
+        lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f:
+            []char: source "const ares_dns_rr_t *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_ares_fd_events_t_b0ad1c39fe:
+            []char: source "const ares_fd_events_t *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_char_0fe7ee42a3:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_char_1830a98fd6:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_network_extra_cares_readonly_char_f1b58f7c06:
+            []char: source "const char * *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_struct_ares_addr_82e754e7f0:
+            []char: source "const struct ares_addr *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_struct_ares_addr_node_583a79608b:
+            []char: source "const struct ares_addr_node *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_struct_ares_addr_port_node_8f0e779ea3:
+            []char: source "const struct ares_addr_port_node *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_struct_ares_addrinfo_hints_6f65a56872:
+            []char: source "const struct ares_addrinfo_hints *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_struct_ares_in6_addr_5ebaa406a2:
+            []char: source "const struct ares_in6_addr *"
+            []char: role "result"
+        lmx_network_extra_cares_readonly_struct_ares_in6_addr_daf675fa51:
+            []char: source "const struct ares_in6_addr *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_struct_ares_options_c3490ee41c:
+            []char: source "const struct ares_options *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_struct_ares_socket_functions_995bb39aa2:
+            []char: source "const struct ares_socket_functions *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_struct_ares_socket_functions_ex_6172c24334:
+            []char: source "const struct ares_socket_functions_ex *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_struct_in_addr_3767b7b642:
+            []char: source "const struct in_addr *"
+            []char: role "result"
+        lmx_network_extra_cares_readonly_struct_in_addr_8fe8aed042:
+            []char: source "const struct in_addr *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_struct_sockaddr_147d10d84f:
+            []char: source "const struct sockaddr *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_unsigned_char_27e5c5998d:
+            []char: source "const unsigned char *"
+            []char: role "result"
+        lmx_network_extra_cares_readonly_unsigned_char_510c318123:
+            []char: source "const unsigned char *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_unsigned_char_713db2b324:
+            []char: source "const unsigned char * *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_void_28c9004bd2:
+            []char: source "const void *"
+            []char: role "parameter"
+        lmx_network_extra_cares_readonly_void_e576a9c2ee:
+            []char: source "const void *"
+            []char: role "result"
+        lmx_network_extra_cares_struct_ares_addr6ttl_817827b6d4:
+            []char: source "struct ares_addr6ttl *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_ares_addr_b0434f025b:
+            []char: source "struct ares_addr *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_ares_addr_node_179658917b:
+            []char: source "struct ares_addr_node * *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_ares_addr_port_node_0b45f2752b:
+            []char: source "struct ares_addr_port_node * *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_ares_addrinfo_e9d0f588d7:
+            []char: source "struct ares_addrinfo *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_ares_addrttl_6774534a4f:
+            []char: source "struct ares_addrttl *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_ares_caa_reply_a116d03c82:
+            []char: source "struct ares_caa_reply * *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_ares_mx_reply_f321356f68:
+            []char: source "struct ares_mx_reply * *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_ares_naptr_reply_d93b3332fc:
+            []char: source "struct ares_naptr_reply * *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_ares_options_fcf31e049a:
+            []char: source "struct ares_options *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_ares_soa_reply_0184a09d45:
+            []char: source "struct ares_soa_reply * *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_ares_srv_reply_b84645e418:
+            []char: source "struct ares_srv_reply * *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_ares_txt_ext_d9cbff769b:
+            []char: source "struct ares_txt_ext * *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_ares_txt_reply_61982af07f:
+            []char: source "struct ares_txt_reply * *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_ares_uri_reply_a433f1ad81:
+            []char: source "struct ares_uri_reply * *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_hostent_3866dc66e1:
+            []char: source "struct hostent * *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_hostent_e2738080c6:
+            []char: source "struct hostent *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_timeval_500b8cbee9:
+            []char: source "struct timeval *"
+            []char: role "parameter"
+        lmx_network_extra_cares_struct_timeval_c1dbf6877e:
+            []char: source "struct timeval *"
+            []char: role "result"
+        lmx_network_extra_cares_unsigned_char_13ed73bcd8:
+            []char: source "unsigned char"
+            []char: role "result"
+        lmx_network_extra_cares_unsigned_char_5b6777e0c4:
+            []char: source "unsigned char"
+            []char: role "parameter"
+        lmx_network_extra_cares_unsigned_char_bb33d2b1df:
+            []char: source "unsigned char * *"
+            []char: role "parameter"
+        lmx_network_extra_cares_unsigned_short_44e2163c4b:
+            []char: source "unsigned short"
+            []char: role "result"
+        lmx_network_extra_cares_unsigned_short_72bb1968b1:
+            []char: source "unsigned short *"
+            []char: role "parameter"
+        lmx_network_extra_cares_unsigned_short_e93dc31bc6:
+            []char: source "unsigned short"
+            []char: role "parameter"
+        lmx_network_extra_cares_void_size_t_size_b9b8e22604:
+            []char: source "void * ( * ) ( size_t size )"
+            []char: role "parameter"
+        lmx_network_extra_cares_void_void_ptr_b417d82a98:
+            []char: source "void ( * ) ( void * ptr )"
+            []char: role "parameter"
+        lmx_network_extra_cares_void_void_ptr_size_t_size_d3d666ed29:
+            []char: source "void * ( * ) ( void * ptr , size_t size )"
+            []char: role "parameter"
+    Entries:
+        capi_83856ee6421bfdc5:
+            []char: symbol "ares_cancel"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_cancel ( ares_channel_t * channel )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 513
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_d3385e7b78e22336:
+            []char: symbol "ares_create_query"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_create_query ( const char * name , int dnsclass , int type , unsigned short id , int rd , unsigned char * * buf , int * buflen , int max_udp_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_dns_record_create ) int"
+            size_t: line 965
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+                []char: item1 "lmx_network_extra_cares_unsigned_short_e93dc31bc6"
+                []char: item2 "lmx_network_extra_cares_unsigned_char_bb33d2b1df"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_792ff55d21c6ae27:
+            []char: symbol "ares_destroy"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_destroy ( ares_channel_t * channel )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 511
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_091731932eef1916:
+            []char: symbol "ares_destroy_options"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_destroy_options ( struct ares_options * options )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 505
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_struct_ares_options_fcf31e049a"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_95809b6660a7f8f9:
+            []char: symbol "ares_dns_addr_to_ptr"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN char * ares_dns_addr_to_ptr ( const struct ares_addr * addr )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 505
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_struct_ares_addr_82e754e7f0"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_61f2a9a5a248f604:
+            []char: symbol "ares_dns_class_fromstr"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_bool_t ares_dns_class_fromstr ( ares_dns_class_t * qclass , const char * str )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_bool_t"
+            size_t: line 467
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_879a54335204b2d6:
+            []char: symbol "ares_dns_class_tostr"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN const char * ares_dns_class_tostr ( ares_dns_class_t qclass )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 438
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_1830a98fd6"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_98de33338fcca3e0:
+            []char: symbol "ares_dns_opcode_tostr"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN const char * ares_dns_opcode_tostr ( ares_dns_opcode_t opcode )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 445
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_1830a98fd6"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_5e31b73e9347383e:
+            []char: symbol "ares_dns_opt_get_datatype"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_dns_opt_datatype_t ares_dns_opt_get_datatype ( ares_dns_rr_key_t key , unsigned short opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_dns_opt_datatype_t"
+            size_t: line 517
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_unsigned_short_e93dc31bc6"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_540c65abe4f2515c:
+            []char: symbol "ares_dns_opt_get_name"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN const char * ares_dns_opt_get_name ( ares_dns_rr_key_t key , unsigned short opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 526
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_unsigned_short_e93dc31bc6"
+                []char: item1 "lmx_network_extra_cares_readonly_char_1830a98fd6"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_9b15b418c478e2b5:
+            []char: symbol "ares_dns_parse"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_parse ( const unsigned char * buf , size_t buf_len , unsigned int flags , ares_dns_record_t * * dnsrec )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 1088
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_96d1bd314071e312:
+            []char: symbol "ares_dns_pton"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN const void * ares_dns_pton ( const char * ipaddr , struct ares_addr * addr , size_t * out_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const void *"
+            size_t: line 497
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+                []char: item1 "lmx_network_extra_cares_struct_ares_addr_b0434f025b"
+                []char: item2 "lmx_network_extra_cares_readonly_void_e576a9c2ee"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_1ad890c4da890955:
+            []char: symbol "ares_dns_rcode_tostr"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN const char * ares_dns_rcode_tostr ( ares_dns_rcode_t rcode )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 485
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_1830a98fd6"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_b3d075c874774e31:
+            []char: symbol "ares_dns_rec_type_fromstr"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_bool_t ares_dns_rec_type_fromstr ( ares_dns_rec_type_t * qtype , const char * str )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_bool_t"
+            size_t: line 476
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_49cb5484744d2db5:
+            []char: symbol "ares_dns_rec_type_tostr"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN const char * ares_dns_rec_type_tostr ( ares_dns_rec_type_t type )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 431
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_1830a98fd6"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_d7c7020a8feffb51:
+            []char: symbol "ares_dns_record_create"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_record_create ( ares_dns_record_t * * dnsrec , unsigned short id , unsigned short flags , ares_dns_opcode_t opcode , ares_dns_rcode_t rcode )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 587
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_unsigned_short_e93dc31bc6"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_3a08efdb6d63d01c:
+            []char: symbol "ares_dns_record_destroy"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN void ares_dns_record_destroy ( ares_dns_record_t * dnsrec )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 597
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_e2c34a778b222905:
+            []char: symbol "ares_dns_record_duplicate"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_dns_record_t * ares_dns_record_duplicate ( const ares_dns_record_t * dnsrec )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_dns_record_t *"
+            size_t: line 1111
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_2d64466ec580d39c:
+            []char: symbol "ares_dns_record_get_flags"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN unsigned short ares_dns_record_get_flags ( const ares_dns_record_t * dnsrec )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned short"
+            size_t: line 622
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c"
+                []char: item1 "lmx_network_extra_cares_unsigned_short_44e2163c4b"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_fbe2e96ca80ea351:
+            []char: symbol "ares_dns_record_get_id"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN unsigned short ares_dns_record_get_id ( const ares_dns_record_t * dnsrec )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned short"
+            size_t: line 605
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c"
+                []char: item1 "lmx_network_extra_cares_unsigned_short_44e2163c4b"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_25afe6be428f43fe:
+            []char: symbol "ares_dns_record_get_opcode"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_dns_opcode_t ares_dns_record_get_opcode ( const ares_dns_record_t * dnsrec )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_dns_opcode_t"
+            size_t: line 630
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_11b9d00c9dbfb9d6:
+            []char: symbol "ares_dns_record_get_rcode"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_dns_rcode_t ares_dns_record_get_rcode ( const ares_dns_record_t * dnsrec )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_dns_rcode_t"
+            size_t: line 638
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_8f93739099bd771c:
+            []char: symbol "ares_dns_record_query_add"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_record_query_add ( ares_dns_record_t * dnsrec , const char * name , ares_dns_rec_type_t qtype , ares_dns_class_t qclass )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 649
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_4218afbeac84ae3a:
+            []char: symbol "ares_dns_record_query_cnt"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN size_t ares_dns_record_query_cnt ( const ares_dns_record_t * dnsrec )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 685
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_feb5df27859f4cd1:
+            []char: symbol "ares_dns_record_query_get"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_record_query_get ( const ares_dns_record_t * dnsrec , size_t idx , const char * * name , ares_dns_rec_type_t * qtype , ares_dns_class_t * qclass )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 698
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c"
+                []char: item1 "lmx_network_extra_cares_readonly_char_f1b58f7c06"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_7b3036322d12205c:
+            []char: symbol "ares_dns_record_query_set_name"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_record_query_set_name ( ares_dns_record_t * dnsrec , size_t idx , const char * name )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 665
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_e1adc67dd016803f:
+            []char: symbol "ares_dns_record_query_set_type"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_record_query_set_type ( ares_dns_record_t * dnsrec , size_t idx , ares_dns_rec_type_t qtype )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 677
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_78cd562107992c9e:
+            []char: symbol "ares_dns_record_rr_add"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_record_rr_add ( ares_dns_rr_t * * rr_out , ares_dns_record_t * dnsrec , ares_dns_section_t sect , const char * name , ares_dns_rec_type_t type , ares_dns_class_t rclass , unsigned int ttl )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 725
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_93fa1976bf4969f0:
+            []char: symbol "ares_dns_record_rr_cnt"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN size_t ares_dns_record_rr_cnt ( const ares_dns_record_t * dnsrec , ares_dns_section_t sect )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 708
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_358a6f7ab279bd96:
+            []char: symbol "ares_dns_record_rr_del"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_record_rr_del ( ares_dns_record_t * dnsrec , ares_dns_section_t sect , size_t idx )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 760
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_7945c9ae1a81faf1:
+            []char: symbol "ares_dns_record_rr_get"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_dns_rr_t * ares_dns_record_rr_get ( ares_dns_record_t * dnsrec , ares_dns_section_t sect , size_t idx )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_dns_rr_t *"
+            size_t: line 737
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_c2cd2732de18ff7f:
+            []char: symbol "ares_dns_record_rr_get_const"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN const ares_dns_rr_t * ares_dns_record_rr_get_const ( const ares_dns_record_t * dnsrec , ares_dns_section_t sect , size_t idx )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const ares_dns_rr_t *"
+            size_t: line 749
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c"
+                []char: item1 "lmx_network_extra_cares_readonly_ares_dns_rr_t_3cc8acc5b3"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_94a9d522015c7d62:
+            []char: symbol "ares_dns_record_set_id"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_bool_t ares_dns_record_set_id ( ares_dns_record_t * dnsrec , unsigned short id )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_bool_t"
+            size_t: line 613
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_unsigned_short_e93dc31bc6"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_6da5cbfe3dd8e37a:
+            []char: symbol "ares_dns_rr_add_abin"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_rr_add_abin ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const unsigned char * val , size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 889
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_a4e765215250b1c0:
+            []char: symbol "ares_dns_rr_del_abin"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_rr_del_abin ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t idx )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 903
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_777c43a0f5fc5d04:
+            []char: symbol "ares_dns_rr_del_opt_byid"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_rr_del_opt_byid ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 929
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_unsigned_short_e93dc31bc6"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_8fbd989b9fbc671a:
+            []char: symbol "ares_dns_rr_get_abin"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN const unsigned char * ares_dns_rr_get_abin ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t idx , size_t * len )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const unsigned char *"
+            size_t: line 1030
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f"
+                []char: item1 "lmx_network_extra_cares_readonly_unsigned_char_27e5c5998d"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_8a052f9607f2f9ec:
+            []char: symbol "ares_dns_rr_get_abin_cnt"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN size_t ares_dns_rr_get_abin_cnt ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1014
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_2204be01d024ac10:
+            []char: symbol "ares_dns_rr_get_addr"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN const struct in_addr * ares_dns_rr_get_addr ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const struct in_addr *"
+            size_t: line 941
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f"
+                []char: item1 "lmx_network_extra_cares_readonly_struct_in_addr_3767b7b642"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_d0a7c50d45265781:
+            []char: symbol "ares_dns_rr_get_addr6"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN const struct ares_in6_addr * ares_dns_rr_get_addr6 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const struct ares_in6_addr *"
+            size_t: line 951
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f"
+                []char: item1 "lmx_network_extra_cares_readonly_struct_ares_in6_addr_5ebaa406a2"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_c8514c8a7bc40dc7:
+            []char: symbol "ares_dns_rr_get_bin"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN const unsigned char * ares_dns_rr_get_bin ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t * len )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const unsigned char *"
+            size_t: line 1004
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f"
+                []char: item1 "lmx_network_extra_cares_readonly_unsigned_char_27e5c5998d"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_1a51fa52f61f403b:
+            []char: symbol "ares_dns_rr_get_class"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_dns_class_t ares_dns_rr_get_class ( const ares_dns_rr_t * rr )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_dns_class_t"
+            size_t: line 784
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_85f538d133a7931c:
+            []char: symbol "ares_dns_rr_get_keys"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN const ares_dns_rr_key_t * ares_dns_rr_get_keys ( ares_dns_rec_type_t type , size_t * cnt )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const ares_dns_rr_key_t *"
+            size_t: line 538
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_rr_key_t_73881fa17e"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_4868370ad7e232c1:
+            []char: symbol "ares_dns_rr_get_name"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN const char * ares_dns_rr_get_name ( const ares_dns_rr_t * rr )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 770
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f"
+                []char: item1 "lmx_network_extra_cares_readonly_char_1830a98fd6"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_f9aed0058419a873:
+            []char: symbol "ares_dns_rr_get_opt"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN unsigned short ares_dns_rr_get_opt ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t idx , const unsigned char * * val , size_t * val_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned short"
+            size_t: line 1057
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f"
+                []char: item1 "lmx_network_extra_cares_readonly_unsigned_char_713db2b324"
+                []char: item2 "lmx_network_extra_cares_unsigned_short_44e2163c4b"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_68caaf0ae8f9f305:
+            []char: symbol "ares_dns_rr_get_opt_byid"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_bool_t ares_dns_rr_get_opt_byid ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short opt , const unsigned char * * val , size_t * val_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_bool_t"
+            size_t: line 1073
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f"
+                []char: item1 "lmx_network_extra_cares_unsigned_short_e93dc31bc6"
+                []char: item2 "lmx_network_extra_cares_readonly_unsigned_char_713db2b324"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_70f991f790b56231:
+            []char: symbol "ares_dns_rr_get_opt_cnt"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN size_t ares_dns_rr_get_opt_cnt ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1040
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_a4adb4b74aeb9a31:
+            []char: symbol "ares_dns_rr_get_str"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN const char * ares_dns_rr_get_str ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 960
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f"
+                []char: item1 "lmx_network_extra_cares_readonly_char_1830a98fd6"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_4226932c0c050588:
+            []char: symbol "ares_dns_rr_get_ttl"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN unsigned int ares_dns_rr_get_ttl ( const ares_dns_rr_t * rr )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned int"
+            size_t: line 791
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_f70f85b99395bb80:
+            []char: symbol "ares_dns_rr_get_type"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_get_type ( const ares_dns_rr_t * rr )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_dns_rec_type_t"
+            size_t: line 777
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_68cb4a1d8764fbf1:
+            []char: symbol "ares_dns_rr_get_u16"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN unsigned short ares_dns_rr_get_u16 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned short"
+            size_t: line 980
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f"
+                []char: item1 "lmx_network_extra_cares_unsigned_short_44e2163c4b"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_93ce5fc85bf98ea8:
+            []char: symbol "ares_dns_rr_get_u32"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN unsigned int ares_dns_rr_get_u32 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned int"
+            size_t: line 990
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_4fdc58ba6fd48bd9:
+            []char: symbol "ares_dns_rr_get_u8"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN unsigned char ares_dns_rr_get_u8 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned char"
+            size_t: line 970
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_rr_t_4739b7967f"
+                []char: item1 "lmx_network_extra_cares_unsigned_char_13ed73bcd8"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_f99422192939846c:
+            []char: symbol "ares_dns_rr_key_datatype"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_dns_datatype_t ares_dns_rr_key_datatype ( ares_dns_rr_key_t key )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_dns_datatype_t"
+            size_t: line 546
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_e0cb70d9a0b6cc87:
+            []char: symbol "ares_dns_rr_key_to_rec_type"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_key_to_rec_type ( ares_dns_rr_key_t key )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_dns_rec_type_t"
+            size_t: line 554
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_c128aed7d890fa57:
+            []char: symbol "ares_dns_rr_key_tostr"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN const char * ares_dns_rr_key_tostr ( ares_dns_rr_key_t key )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 452
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_1830a98fd6"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_ea14c86843b97f38:
+            []char: symbol "ares_dns_rr_set_addr"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_rr_set_addr ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const struct in_addr * addr )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 801
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_struct_in_addr_8fe8aed042"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_e8a43ab044c688a9:
+            []char: symbol "ares_dns_rr_set_addr6"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_rr_set_addr6 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const struct ares_in6_addr * addr )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 814
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_struct_ares_in6_addr_daf675fa51"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_6ff1a0624ffafe35:
+            []char: symbol "ares_dns_rr_set_bin"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_rr_set_bin ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const unsigned char * val , size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 874
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_2f32d2f215d6b02f:
+            []char: symbol "ares_dns_rr_set_opt"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_rr_set_opt ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short opt , const unsigned char * val , size_t val_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 916
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_unsigned_short_e93dc31bc6"
+                []char: item1 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_8c8b5e2d0478c77e:
+            []char: symbol "ares_dns_rr_set_str"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_rr_set_str ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const char * val )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 825
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_f1f3015036ab5d79:
+            []char: symbol "ares_dns_rr_set_u16"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_rr_set_u16 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short val )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 849
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_unsigned_short_e93dc31bc6"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_1d710394ee00f7a6:
+            []char: symbol "ares_dns_rr_set_u32"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_rr_set_u32 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned int val )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 861
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_394d3770ab292d20:
+            []char: symbol "ares_dns_rr_set_u8"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_rr_set_u8 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned char val )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 837
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_unsigned_char_5b6777e0c4"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_a83a786e726ddfe5:
+            []char: symbol "ares_dns_section_tostr"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN const char * ares_dns_section_tostr ( ares_dns_section_t section )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 459
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_1830a98fd6"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_9ee4bebf729fdf66:
+            []char: symbol "ares_dns_write"
+            []char: header "ares_dns_record.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_dns_write ( const ares_dns_record_t * dnsrec , unsigned char * * buf , size_t * buf_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 1100
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c"
+                []char: item1 "lmx_network_extra_cares_unsigned_char_bb33d2b1df"
+            Conditions:
+                []char: item0 "ifndef __ARES_DNS_RECORD_H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_15b5ce8c9d6d8513:
+            []char: symbol "ares_dup"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN int ares_dup ( ares_channel_t * * dest , const ares_channel_t * src )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 507
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_cdc4f4f22f9795a8:
+            []char: symbol "ares_expand_name"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN int ares_expand_name ( const unsigned char * encoded , const unsigned char * abuf , int alen , char * * s , long * enclen )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 973
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_c486dcf8191f6586:
+            []char: symbol "ares_expand_string"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN int ares_expand_string ( const unsigned char * encoded , const unsigned char * abuf , int alen , unsigned char * * s , long * enclen )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 977
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+                []char: item1 "lmx_network_extra_cares_unsigned_char_bb33d2b1df"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_a0a0c8239d43796e:
+            []char: symbol "ares_fds"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE_CB ) int ares_fds ( const ares_channel_t * channel , fd_set * read_fds , fd_set * write_fds )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE_CB ) int"
+            size_t: line 906
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_b1064b31d55f5f3a:
+            []char: symbol "ares_free_data"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_free_data ( void * dataptr )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1149
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_68fdf2dc52c98222:
+            []char: symbol "ares_free_hostent"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_free_hostent ( struct hostent * host )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1147
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_struct_hostent_e2738080c6"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_c49114d93684ea26:
+            []char: symbol "ares_free_string"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_free_string ( void * str )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1145
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_5f018e78b7c0d450:
+            []char: symbol "ares_freeaddrinfo"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_freeaddrinfo ( struct ares_addrinfo * ai )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 556
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_struct_ares_addrinfo_e9d0f588d7"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_3a76d772a579a006:
+            []char: symbol "ares_get_servers"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers ( const ares_channel_t * channel , struct ares_addr_node * * servers )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int"
+            size_t: line 1191
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90"
+                []char: item1 "lmx_network_extra_cares_struct_ares_addr_node_179658917b"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_d9e2d1f368565667:
+            []char: symbol "ares_get_servers_csv"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN char * ares_get_servers_csv ( const ares_channel_t * channel )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 1189
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_de6cfc047109d74b:
+            []char: symbol "ares_get_servers_ports"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers_ports ( const ares_channel_t * channel , struct ares_addr_port_node * * servers )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int"
+            size_t: line 1196
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90"
+                []char: item1 "lmx_network_extra_cares_struct_ares_addr_port_node_0b45f2752b"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_15f3c8db47e42d04:
+            []char: symbol "ares_getaddrinfo"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_getaddrinfo ( ares_channel_t * channel , const char * node , const char * service , const struct ares_addrinfo_hints * hints , ares_addrinfo_callback callback , void * arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 551
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+                []char: item1 "lmx_network_extra_cares_readonly_struct_ares_addrinfo_hints_6f65a56872"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_89577fdb87e71175:
+            []char: symbol "ares_gethostbyaddr"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_gethostbyaddr ( ares_channel_t * channel , const void * addr , int addrlen , int family , ares_host_callback callback , void * arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 895
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_void_28c9004bd2"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_8b4dcaf574db13d7:
+            []char: symbol "ares_gethostbyname"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_getaddrinfo ) void ares_gethostbyname ( ares_channel_t * channel , const char * name , int family , ares_host_callback callback , void * arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_getaddrinfo ) void"
+            size_t: line 887
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_029ba1da4ebb3bdf:
+            []char: symbol "ares_gethostbyname_file"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN int ares_gethostbyname_file ( ares_channel_t * channel , const char * name , int family , struct hostent * * host )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 891
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+                []char: item1 "lmx_network_extra_cares_struct_hostent_3866dc66e1"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_e9c711fad2fb8f29:
+            []char: symbol "ares_getnameinfo"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_getnameinfo ( ares_channel_t * channel , const struct sockaddr * sa , ares_socklen_t salen , int flags , ares_nameinfo_callback callback , void * arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 899
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_struct_sockaddr_147d10d84f"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_288ca4cd988aecea:
+            []char: symbol "ares_getsock"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE_CB ) int ares_getsock ( const ares_channel_t * channel , ares_socket_t * socks , int numsocks )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE_CB ) int"
+            size_t: line 911
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_2a1d5121729b5dcd:
+            []char: symbol "ares_inet_ntop"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN const char * ares_inet_ntop ( int af , const void * src , char * dst , ares_socklen_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 1199
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_void_28c9004bd2"
+                []char: item1 "lmx_network_extra_cares_readonly_char_1830a98fd6"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_fff5ee4c01044ed1:
+            []char: symbol "ares_inet_pton"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN int ares_inet_pton ( int af , const char * src , void * dst )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1202
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_59e2ba490163eff2:
+            []char: symbol "ares_init"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_init_options ) int ares_init ( ares_channel_t * * channelptr )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_init_options ) int"
+            size_t: line 495
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_991c18a082ed5e40:
+            []char: symbol "ares_init_options"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN int ares_init_options ( ares_channel_t * * channelptr , const struct ares_options * options , int optmask )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 498
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_struct_ares_options_c3490ee41c"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_e8addecd50cc7713:
+            []char: symbol "ares_library_android_initialized"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN int ares_library_android_initialized ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 483
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+                []char: item1 "if defined(ANDROID) || defined(__ANDROID__)"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_d80d92fb038d9e2e:
+            []char: symbol "ares_library_cleanup"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_library_cleanup ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 491
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_3a55036aae11e3df:
+            []char: symbol "ares_library_init"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN int ares_library_init ( int flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 473
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_6baf33201308c6cb:
+            []char: symbol "ares_library_init_android"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN int ares_library_init_android ( jobject connectivity_manager )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 482
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+                []char: item1 "if defined(ANDROID) || defined(__ANDROID__)"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_698a5eec775b2fb5:
+            []char: symbol "ares_library_init_jvm"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_library_init_jvm ( JavaVM * jvm )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 481
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+                []char: item1 "if defined(ANDROID) || defined(__ANDROID__)"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_fc92568cc42f1100:
+            []char: symbol "ares_library_init_mem"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN int ares_library_init_mem ( int flags , void * ( * amalloc ) ( size_t size ) , void ( * afree ) ( void * ptr ) , void * ( * arealloc ) ( void * ptr , size_t size ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 475
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_void_size_t_size_b9b8e22604"
+                []char: item1 "lmx_network_extra_cares_void_void_ptr_b417d82a98"
+                []char: item2 "lmx_network_extra_cares_void_void_ptr_size_t_size_d3d666ed29"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_cd8b686efdaccac9:
+            []char: symbol "ares_library_initialized"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN int ares_library_initialized ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 489
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_34f55336748dadb8:
+            []char: symbol "ares_mkquery"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_mkquery ( const char * name , int dnsclass , int type , unsigned short id , int rd , unsigned char * * buf , int * buflen )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_dns_record_create ) int"
+            size_t: line 969
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+                []char: item1 "lmx_network_extra_cares_unsigned_short_e93dc31bc6"
+                []char: item2 "lmx_network_extra_cares_unsigned_char_bb33d2b1df"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_444979bf6982a56c:
+            []char: symbol "ares_parse_a_reply"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_a_reply ( const unsigned char * abuf , int alen , struct hostent * * host , struct ares_addrttl * addrttls , int * naddrttls )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_dns_parse ) int"
+            size_t: line 1106
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+                []char: item1 "lmx_network_extra_cares_struct_hostent_3866dc66e1"
+                []char: item2 "lmx_network_extra_cares_struct_ares_addrttl_6774534a4f"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_ff85b05e2a514ba7:
+            []char: symbol "ares_parse_aaaa_reply"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_aaaa_reply ( const unsigned char * abuf , int alen , struct hostent * * host , struct ares_addr6ttl * addrttls , int * naddrttls )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_dns_parse ) int"
+            size_t: line 1110
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+                []char: item1 "lmx_network_extra_cares_struct_hostent_3866dc66e1"
+                []char: item2 "lmx_network_extra_cares_struct_ares_addr6ttl_817827b6d4"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_4e93763143f1ac53:
+            []char: symbol "ares_parse_caa_reply"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_caa_reply ( const unsigned char * abuf , int alen , struct ares_caa_reply * * caa_out )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_dns_parse ) int"
+            size_t: line 1114
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+                []char: item1 "lmx_network_extra_cares_struct_ares_caa_reply_a116d03c82"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_2d2e1fe3150272c1:
+            []char: symbol "ares_parse_mx_reply"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_mx_reply ( const unsigned char * abuf , int alen , struct ares_mx_reply * * mx_out )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_dns_parse ) int"
+            size_t: line 1127
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+                []char: item1 "lmx_network_extra_cares_struct_ares_mx_reply_f321356f68"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_865b1ce5110a50f5:
+            []char: symbol "ares_parse_naptr_reply"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_naptr_reply ( const unsigned char * abuf , int alen , struct ares_naptr_reply * * naptr_out )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_dns_parse ) int"
+            size_t: line 1136
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+                []char: item1 "lmx_network_extra_cares_struct_ares_naptr_reply_d93b3332fc"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_d8c54d3ac76afb16:
+            []char: symbol "ares_parse_ns_reply"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ns_reply ( const unsigned char * abuf , int alen , struct hostent * * host )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_dns_parse ) int"
+            size_t: line 1121
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+                []char: item1 "lmx_network_extra_cares_struct_hostent_3866dc66e1"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_b7ade3b482baad48:
+            []char: symbol "ares_parse_ptr_reply"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ptr_reply ( const unsigned char * abuf , int alen , const void * addr , int addrlen , int family , struct hostent * * host )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_dns_parse ) int"
+            size_t: line 1117
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+                []char: item1 "lmx_network_extra_cares_readonly_void_28c9004bd2"
+                []char: item2 "lmx_network_extra_cares_struct_hostent_3866dc66e1"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_fc4340bd09fcf4f5:
+            []char: symbol "ares_parse_soa_reply"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_soa_reply ( const unsigned char * abuf , int alen , struct ares_soa_reply * * soa_out )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_dns_parse ) int"
+            size_t: line 1139
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+                []char: item1 "lmx_network_extra_cares_struct_ares_soa_reply_0184a09d45"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_944c47b59f462df1:
+            []char: symbol "ares_parse_srv_reply"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_srv_reply ( const unsigned char * abuf , int alen , struct ares_srv_reply * * srv_out )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_dns_parse ) int"
+            size_t: line 1124
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+                []char: item1 "lmx_network_extra_cares_struct_ares_srv_reply_b84645e418"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_905a01a7abffc3f0:
+            []char: symbol "ares_parse_txt_reply"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply ( const unsigned char * abuf , int alen , struct ares_txt_reply * * txt_out )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_dns_parse ) int"
+            size_t: line 1130
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+                []char: item1 "lmx_network_extra_cares_struct_ares_txt_reply_61982af07f"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_5731d24b8dfd6562:
+            []char: symbol "ares_parse_txt_reply_ext"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply_ext ( const unsigned char * abuf , int alen , struct ares_txt_ext * * txt_out )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_dns_parse ) int"
+            size_t: line 1133
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+                []char: item1 "lmx_network_extra_cares_struct_ares_txt_ext_d9cbff769b"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_c9145241c3e6e291:
+            []char: symbol "ares_parse_uri_reply"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_uri_reply ( const unsigned char * abuf , int alen , struct ares_uri_reply * * uri_out )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_dns_parse ) int"
+            size_t: line 1142
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+                []char: item1 "lmx_network_extra_cares_struct_ares_uri_reply_a433f1ad81"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_86dbe5150ff40109:
+            []char: symbol "ares_process"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_process_fds ) void ares_process ( ares_channel_t * channel , fd_set * read_fds , fd_set * write_fds )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_process_fds ) void"
+            size_t: line 918
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_3a37d80311d6830f:
+            []char: symbol "ares_process_fd"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_process_fd ( ares_channel_t * channel , ares_socket_t read_fd , ares_socket_t write_fd )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 961
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_b34497ee63110d14:
+            []char: symbol "ares_process_fds"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_process_fds ( ares_channel_t * channel , const ares_fd_events_t * events , size_t nevents , unsigned int flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 957
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_fd_events_t_b0ad1c39fe"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_43e22a64386cf964:
+            []char: symbol "ares_process_pending_write"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_process_pending_write ( ares_channel_t * channel )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 546
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_53cf74c128c6a1db:
+            []char: symbol "ares_query"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_query_dnsrec ) void ares_query ( ares_channel_t * channel , const char * name , int dnsclass , int type , ares_callback callback , void * arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_query_dnsrec ) void"
+            size_t: line 844
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_11409c9d5a38c999:
+            []char: symbol "ares_query_dnsrec"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_query_dnsrec ( ares_channel_t * channel , const char * name , ares_dns_class_t dnsclass , ares_dns_rec_type_t type , ares_callback_dnsrec callback , void * arg , unsigned short * qid )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 860
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+                []char: item1 "lmx_network_extra_cares_unsigned_short_72bb1968b1"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_699c3c3096d1aba2:
+            []char: symbol "ares_queue_active_queries"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN size_t ares_queue_active_queries ( const ares_channel_t * channel )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 1231
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_71af72266a23225e:
+            []char: symbol "ares_queue_wait_empty"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_queue_wait_empty ( ares_channel_t * channel , int timeout_ms )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 1220
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_741974da32c24070:
+            []char: symbol "ares_reinit"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_reinit ( ares_channel_t * channel )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 509
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_7ebe9fafc20a6270:
+            []char: symbol "ares_save_options"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN int ares_save_options ( const ares_channel_t * channel , struct ares_options * options , int * optmask )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 502
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90"
+                []char: item1 "lmx_network_extra_cares_struct_ares_options_fcf31e049a"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_1e5f90fa5f6dcce2:
+            []char: symbol "ares_search"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void ares_search ( ares_channel_t * channel , const char * name , int dnsclass , int type , ares_callback callback , void * arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void"
+            size_t: line 867
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_02347021975fa015:
+            []char: symbol "ares_search_dnsrec"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_search_dnsrec ( ares_channel_t * channel , const ares_dns_record_t * dnsrec , ares_callback_dnsrec callback , void * arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 882
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_46361b7488313b91:
+            []char: symbol "ares_send"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_send_dnsrec ) void ares_send ( ares_channel_t * channel , const unsigned char * qbuf , int qlen , ares_callback callback , void * arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_send_dnsrec ) void"
+            size_t: line 824
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_fe47db7a87993a61:
+            []char: symbol "ares_send_dnsrec"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_send_dnsrec ( ares_channel_t * channel , const ares_dns_record_t * dnsrec , ares_callback_dnsrec callback , void * arg , unsigned short * qid )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 839
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_dns_record_t_b7e90a761c"
+                []char: item1 "lmx_network_extra_cares_unsigned_short_72bb1968b1"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_14f8ddbc0fe0c1be:
+            []char: symbol "ares_set_local_dev"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_set_local_dev ( ares_channel_t * channel , const char * local_dev_name )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 527
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_c5996966a624fd1e:
+            []char: symbol "ares_set_local_ip4"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_set_local_ip4 ( ares_channel_t * channel , unsigned int local_ip )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 519
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_5a81d39361521666:
+            []char: symbol "ares_set_local_ip6"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_set_local_ip6 ( ares_channel_t * channel , const unsigned char * local_ip6 )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 523
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_unsigned_char_510c318123"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_95ed920f8fd47384:
+            []char: symbol "ares_set_pending_write_cb"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_set_pending_write_cb ( ares_channel_t * channel , ares_pending_write_cb callback , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 542
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_b75362b8fd7ff0dd:
+            []char: symbol "ares_set_server_state_callback"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_set_server_state_callback ( ares_channel_t * channel , ares_server_state_callback callback , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 538
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_b1ad1ac624ed6bd5:
+            []char: symbol "ares_set_servers"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int ares_set_servers ( ares_channel_t * channel , const struct ares_addr_node * servers )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int"
+            size_t: line 1176
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_struct_ares_addr_node_583a79608b"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_715108815d0e7412:
+            []char: symbol "ares_set_servers_csv"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN int ares_set_servers_csv ( ares_channel_t * channel , const char * servers )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1185
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_9e7d233b6a4276af:
+            []char: symbol "ares_set_servers_ports"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_ports_csv ) int ares_set_servers_ports ( ares_channel_t * channel , const struct ares_addr_port_node * servers )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_set_servers_ports_csv ) int"
+            size_t: line 1181
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_struct_ares_addr_port_node_8f0e779ea3"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_25b6328d8178cc30:
+            []char: symbol "ares_set_servers_ports_csv"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN int ares_set_servers_ports_csv ( ares_channel_t * channel , const char * servers )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1187
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_8fdfc5ebc0e98255:
+            []char: symbol "ares_set_socket_callback"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_set_socket_callback ( ares_channel_t * channel , ares_sock_create_callback callback , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 530
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_e8f5e9ed10e6718d:
+            []char: symbol "ares_set_socket_configure_callback"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN void ares_set_socket_configure_callback ( ares_channel_t * channel , ares_sock_config_callback callback , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 534
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_6d43c933f0fe6dc6:
+            []char: symbol "ares_set_socket_functions"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_socket_functions_ex ) void ares_set_socket_functions ( ares_channel_t * channel , const struct ares_socket_functions * funcs , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "CARES_DEPRECATED_FOR ( ares_set_socket_functions_ex ) void"
+            size_t: line 579
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_struct_ares_socket_functions_995bb39aa2"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_8ed3763acd42b9f5:
+            []char: symbol "ares_set_socket_functions_ex"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN ares_status_t ares_set_socket_functions_ex ( ares_channel_t * channel , const struct ares_socket_functions_ex * funcs , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_status_t"
+            size_t: line 819
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_struct_ares_socket_functions_ex_6172c24334"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_2d16246768afc03b:
+            []char: symbol "ares_set_sortlist"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN int ares_set_sortlist ( ares_channel_t * channel , const char * sortstr )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 548
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_0fe7ee42a3"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_62a605ecb60b1bde:
+            []char: symbol "ares_strerror"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN const char * ares_strerror ( int code )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 1151
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_1830a98fd6"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_a168d376a044b0de:
+            []char: symbol "ares_threadsafety"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN ares_bool_t ares_threadsafety ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ares_bool_t"
+            size_t: line 1208
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_aba9e7c6d99a1a4c:
+            []char: symbol "ares_timeout"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN struct timeval * ares_timeout ( const ares_channel_t * channel , struct timeval * maxtv , struct timeval * tv )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "struct timeval *"
+            size_t: line 914
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_ares_channel_t_f8a8932e90"
+                []char: item1 "lmx_network_extra_cares_struct_timeval_500b8cbee9"
+                []char: item2 "lmx_network_extra_cares_struct_timeval_c1dbf6877e"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"
+        capi_c3ac82fe01cec1dd:
+            []char: symbol "ares_version"
+            []char: header "ares.h"
+            []char: signature "CARES_EXTERN const char * ares_version ( int * version )"
+            []char: source "third_party/lmx_c99_compact/vendor/cares/include/ares.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 493
+            Aliases:
+                []char: item0 "lmx_network_extra_cares_readonly_char_1830a98fd6"
+            Conditions:
+                []char: item0 "ifndef ARES__H"
+            Targets:
+                []char: item0 "LMX::cares"

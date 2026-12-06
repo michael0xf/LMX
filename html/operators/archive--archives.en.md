@@ -10,13 +10,13 @@ Group: `archive`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| zip | [Help](../../docs/core_catalog/bindings/archives_kuba_zip.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L242) | Create, read and append ZIP archives through an archive handle and an explicitly opened current entry. |
-| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L3111) | LZMA/LZMA2 coding, archive primitives and checksums. |
-| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L12116) | DEFLATE/zlib compression with checksums and streaming state. |
-| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L1010) | Fast lossless block compression. |
-| microtar | [Help](../../docs/core_catalog/bindings/systems_microtar.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8110) | A small TAR reader/writer with explicit read, write, seek and close callbacks. |
-| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8374) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
-| MiniZip | [Help](../../docs/core_catalog/bindings/xlsxio_minizip.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L10933) | Reading and writing ZIP archives and finding named entries. |
+| zip | [Help](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L189) | Create, read and append ZIP archives through an archive handle and an explicitly opened current entry. |
+| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L2748) | LZMA/LZMA2 coding, archive primitives and checksums. |
+| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L9878) | DEFLATE/zlib compression with checksums and streaming state. |
+| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L838) | Fast lossless block compression. |
+| microtar | [Help](../../docs/core_catalog/bindings/systems_microtar.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L6589) | A small TAR reader/writer with explicit read, write, seek and close callbacks. |
+| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L6768) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
+| MiniZip | [Help](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8789) | Reading and writing ZIP archives and finding named entries. |
 
 <a id="purpose-archives"></a>
 ## Archive entries and files
@@ -35,94 +35,991 @@ An archive contains named entries with sizes and data. Open the archive, then se
 | `comment`, `extrafield_local`, `size_extrafield_local`, `extrafield_global`, `size_extrafield_global`, `pComment`, `comment_size` | A ZIP comment and extra fields. Each field is supplied with its own length. |
 | `pCallback`, `pOpaque`, `read_callback`, `callback_opaque`, `on_extract`, `arg` | A read or extraction callback and the data passed back to that callback by the archive API. |
 
-- [`archive\mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L8242)
-- [`archive\mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L8186)
-- [`archive\mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L8153)
-- [`archive\mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L8214)
-- [`archive\mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L8129)
-- [`archive\mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L8230)
-- [`archive\mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L8141)
-- [`archive\mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L8219)
-- [`archive\mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9026)
-- [`archive\mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L8776)
-- [`archive\mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8579)
-- [`archive\mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L8566)
-- [`archive\mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8592)
-- [`archive\mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8744)
-- [`archive\mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L8761)
-- [`archive\mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L9643)
-- [`archive\mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9381)
-- [`archive\mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L8959)
-- [`archive\mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9258)
-- [`archive\mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9329)
-- [`archive\mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L9342)
-- [`archive\mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9368)
-- [`archive\mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9315)
-- [`archive\mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9300)
-- [`archive\mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8798)
-- [`archive\mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L8814)
-- [`archive\mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L9048)
-- [`archive\mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L8730)
-- [`archive\mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L8850)
-- [`archive\mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L8946)
-- [`archive\mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L8906)
-- [`archive\unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11435)
-- [`archive\unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11465)
-- [`archive\unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L11293)
-- [`archive\unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L11076)
-- [`archive\unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L11006)
-- [`archive\unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L10946)
-- [`archive\zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11266)
-- [`archive\zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L11097)
-- [`archive\zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L11166)
-- [`archive\zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L11061)
-- [`archive\zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L11144)
-- [`archive\zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L11194)
-- [`archive\zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L11223)
-- [`archive\zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L11117)
-- [`archive\zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L513) — Closes a zip entry, flushes buffer and releases resources.
-- [`archive\zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L341) — Extracts the current zip entry using a callback function (on_extract).
-- [`archive\zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L617) — Extracts the current zip entry into output file.
-- [`archive\zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L622) — Compresses a file for the current zip entry.
-- [`archive\zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L398) — Extracts the current zip entry into a memory buffer using no memory allocation.
-- [`archive\zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L487) — Extracts the part of the current zip entry into a memory buffer using no memory allocation for the buffer.
-- [`archive\zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L601) — Opens an entry by name in the zip archive.
-- [`archive\zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L415) — Opens a new entry by index in the zip archive.
-- [`archive\zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L606) — Opens an entry by name in the zip archive.
-- [`archive\zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L585) — Extracts the current zip entry into output buffer.
-- [`archive\zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L403) — Compresses an input buffer for the current zip entry.
+- [`archive\mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L6637)
+
+  **Call shape:**
+
+  ```lm2
+  archive\microtar\mtar_find(tar := input_tar; name := input_name; h := input_h)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [microtar.h:71](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L71)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_11a12f4594220cea).
+
+- [`archive\mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L6735)
+
+  **Call shape:**
+
+  ```lm2
+  archive\microtar\mtar_next(tar := input_tar)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [microtar.h:70](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L70)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_d1ae9b003cb45e02).
+
+- [`archive\mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L6691)
+
+  **Call shape:**
+
+  ```lm2
+  archive\microtar\mtar_read_data(tar := input_tar; ptr := input_ptr; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [microtar.h:73](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L73)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_423c7d59fa1ed388).
+
+- [`archive\mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L6703)
+
+  **Call shape:**
+
+  ```lm2
+  archive\microtar\mtar_read_header(tar := input_tar; h := input_h)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [microtar.h:72](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L72)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_77ed8f2eca2347c3).
+
+- [`archive\mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L6677)
+
+  **Call shape:**
+
+  ```lm2
+  archive\microtar\mtar_write_data(tar := input_tar; data := input_data; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [microtar.h:78](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L78)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_a77791e16179c5fb).
+
+- [`archive\mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L6609)
+
+  **Call shape:**
+
+  ```lm2
+  archive\microtar\mtar_write_dir_header(tar := input_tar; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [microtar.h:77](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L77)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_5d1c70396ff66794).
+
+- [`archive\mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L6651)
+
+  **Call shape:**
+
+  ```lm2
+  archive\microtar\mtar_write_file_header(tar := input_tar; name := input_name; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [microtar.h:76](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L76)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_b20585f4eb9815a5).
+
+- [`archive\mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L6663)
+
+  **Call shape:**
+
+  ```lm2
+  archive\microtar\mtar_write_header(tar := input_tar; h := input_h)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [microtar.h:75](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L75)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_6d312216e6c118e2).
+
+- [`archive\mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L7466)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_extract_file_iter_new(pZip := input_pZip; pFilename := input_pFilename; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:313](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L313)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0a7e6b12cbd734fc).
+
+- [`archive\mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7718)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_extract_file_to_callback(pZip := input_pZip; pFilename := input_pFilename; pCallback := input_pCallback; pOpaque := input_pOpaque; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:309](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L309)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3c403419bfe8ba2d).
+
+- [`archive\mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L7528)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_extract_file_to_cfile(pZip := input_pZip; pArchive_filename := input_pArchive_filename; pFile := input_pFile; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:325](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L325)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_274a0399d14e2618).
+
+- [`archive\mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L7622)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_extract_file_to_file(pZip := input_pZip; pArchive_filename := input_pArchive_filename; pDst_filename := input_pDst_filename; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:321](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L321)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d0ba2680377fa30b).
+
+- [`archive\mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L7512)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_extract_file_to_heap(pZip := input_pZip; pFilename := input_pFilename; pSize := input_pSize; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:305](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L305)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_256f055ca4bbe4ac).
+
+- [`archive\mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L7787)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_extract_file_to_mem(pZip := input_pZip; pFilename := input_pFilename; pBuf := input_pBuf; buf_size := input_buf_size; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:299](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L299)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d66a0a92147ec435).
+
+- [`archive\mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L7568)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_extract_file_to_mem_no_alloc(pZip := input_pZip; pFilename := input_pFilename; pBuf := input_pBuf; buf_size := input_buf_size; flags := input_flags; pUser_read_buf := input_pUser_read_buf; user_read_buf_size := input_user_read_buf_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:295](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L295)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_8bfd2ca7927e2929).
+
+- [`archive\mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L8518)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_extract_iter_free(pState := input_pState)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:315](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L315)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_1e1886203588749f).
+
+- [`archive\mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L8023)
+
+  Extract a file iteratively
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_extract_iter_new(pZip := input_pZip; file_index := input_file_index; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:311](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L311) · [miniz_zip.h:312](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L312)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_787cc5e02ce1c355).
+
+- [`archive\mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L8252)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_extract_iter_read(pState := input_pState; pvBuf := input_pvBuf; buf_size := input_buf_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:314](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L314)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0ea483ef97211220).
+
+- [`archive\mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7993)
+
+  Extracts a archive file using a callback function to output the file's data.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_extract_to_callback(pZip := input_pZip; file_index := input_file_index; pCallback := input_pCallback; pOpaque := input_pOpaque; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:307](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L307) · [miniz_zip.h:308](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L308)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_a70757ed9760c2f4).
+
+- [`archive\mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8082)
+
+  Extracts a archive file starting at the current position in the destination FILE stream.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_extract_to_cfile(pZip := input_pZip; file_index := input_file_index; File := input_File; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:323](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L323) · [miniz_zip.h:324](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L324)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c50dc4a3c9cd1dc9).
+
+- [`archive\mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L7974)
+
+  This function only extracts files, not archive directory records.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_extract_to_file(pZip := input_pZip; file_index := input_file_index; pDst_filename := input_pDst_filename; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:319](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L319) · [miniz_zip.h:320](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L320)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_1ef9142980cb1ef6).
+
+- [`archive\mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8132)
+
+  Returns NULL and sets the last error on failure.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_extract_to_heap(pZip := input_pZip; file_index := input_file_index; pSize := input_pSize; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:303](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L303) · [miniz_zip.h:304](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L304)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_b6d82fc62d83f0ad).
+
+- [`archive\mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8042)
+
+  Extracts a archive file to a memory buffer.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_extract_to_mem(pZip := input_pZip; file_index := input_file_index; pBuf := input_pBuf; buf_size := input_buf_size; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:297](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L297) · [miniz_zip.h:298](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L298)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_5f7cff571d993140).
+
+- [`archive\mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L8065)
+
+  There must be at least enough room on the stack to store the inflator's state (~34KB or so).
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(pZip := input_pZip; file_index := input_file_index; pBuf := input_pBuf; buf_size := input_buf_size; flags := input_flags; pUser_read_buf := input_pUser_read_buf; user_read_buf_size := input_user_read_buf_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:293](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L293) · [miniz_zip.h:294](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L294)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_4557f8f117573eef).
+
+- [`archive\mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L7751)
+
+  Like mz_zip_writer_add_file(), except the file data is read from the specified FILE stream.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_add_cfile(pZip := input_pZip; pArchive_name := input_pArchive_name; pSrc_file := input_pSrc_file; max_size := input_max_size; pFile_time := input_pFile_time; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags; user_extra_data_local := input_user_extra_data_local; user_extra_data_local_len := input_user_extra_data_local_len; user_extra_data_central := input_user_extra_data_central; user_extra_data_central_len := input_user_extra_data_central_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:408](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L408) · [miniz_zip.h:409](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L409)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_4b395dcb01a81447).
+
+- [`archive\mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L7590)
+
+  level_and_flags - compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_add_file(pZip := input_pZip; pArchive_name := input_pArchive_name; pSrc_filename := input_pSrc_filename; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:405](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L405) · [miniz_zip.h:406](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L406)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_9c7988bc4af24edd).
+
+- [`archive\mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L8193)
+
+  This function fully clones the source file's compressed data (no recompression), along with its full filename, extra data (it may add or modify the zip64 local header extra data field), and the optional descriptor following the compressed data.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_add_from_zip_reader(pZip := input_pZip; pSource_zip := input_pSource_zip; src_file_index := input_src_file_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.c:4043](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L4043) · [miniz_zip.h:415](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L415)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f8f87816cfd0bfa6).
+
+- [`archive\mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L7807)
+
+  level_and_flags - compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_add_mem(pZip := input_pZip; pArchive_name := input_pArchive_name; pBuf := input_pBuf; buf_size := input_buf_size; level_and_flags := input_level_and_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.c:3080](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L3080) · [miniz_zip.h:385](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L385)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ad54bcfb5a8e1925).
+
+- [`archive\mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L7665)
+
+  uncomp_size/uncomp_crc32 are only used if the MZ_ZIP_FLAG_COMPRESSED_DATA flag is specified.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_add_mem_ex(pZip := input_pZip; pArchive_name := input_pArchive_name; pBuf := input_pBuf; buf_size := input_buf_size; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags; uncomp_size := input_uncomp_size; uncomp_crc32 := input_uncomp_crc32)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:389](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L389) · [miniz_zip.h:390](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L390)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ef1b429c0f61b7f1).
+
+- [`archive\mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L7843)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_add_mem_ex_v2(pZip := input_pZip; pArchive_name := input_pArchive_name; pBuf := input_pBuf; buf_size := input_buf_size; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags; uncomp_size := input_uncomp_size; uncomp_crc32 := input_uncomp_crc32; last_modified := input_last_modified; user_extra_data_local := input_user_extra_data_local; user_extra_data_local_len := input_user_extra_data_local_len; user_extra_data_central := input_user_extra_data_central; user_extra_data_central_len := input_user_extra_data_central_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:393](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L393)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c56c3269c554a3e3).
+
+- [`archive\mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L7700)
+
+  File data is supplied via a read callback function. User mz_zip_writer_add_(c)file to add a file directly.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_add_read_buf_callback(pZip := input_pZip; pArchive_name := input_pArchive_name; read_callback := input_read_callback; callback_opaque := input_callback_opaque; max_size := input_max_size; pFile_time := input_pFile_time; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags; user_extra_data_local := input_user_extra_data_local; user_extra_data_local_len := input_user_extra_data_local_len; user_extra_data_central := input_user_extra_data_central; user_extra_data_central_len := input_user_extra_data_central_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:398](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L398) · [miniz_zip.h:399](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L399)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_dc9aa06dd54011f6).
+
+- [`archive\unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L8871)
+
+  Same than unzOpenCurrentFile, but open for read raw the file (not uncompress) if raw==1 method will receive method of compression, *level will receive level of compression note : you can set level parameter as NULL (if you did not want known level, but you CANNOT set method parameter as NULL
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzCloseCurrentFile(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.c:1863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1863) · [unzip.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L369)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_060bf366faa7d41b).
+
+- [`archive\unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L8890)
+
+  for reading the content of the current zipfile, you can open it, read data from it, and close it (you can close it before reading all the file)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzOpenCurrentFile(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L333) · [unzip.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L337)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_92019bb2d44087d9).
+
+- [`archive\unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L9327)
+
+  Open for reading data the current file in the zipfile. password is a crypting password If there is no error, the return value is UNZ_OK.
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzOpenCurrentFile2(file := input_file; method := input_method; level := input_level; raw := input_raw)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L345) · [unzip.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L351)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_4bb39c54ace803a6).
+
+- [`archive\unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L9348)
+
+  Same than unzOpenCurrentFile, but open for read raw the file (not uncompress) if raw==1 method will receive method of compression, *level will receive level of compression note : you can set level parameter as NULL (if you did not want known level, but you CANNOT set method parameter as NULL
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzOpenCurrentFile3(file := input_file; method := input_method; level := input_level; raw := input_raw; password := input_password)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1336) · [unzip.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L355)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_783ed20d27140428).
+
+- [`archive\unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L9116)
+
+  Open for reading data the current file in the zipfile. If there is no error, the return value is UNZ_OK.
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzOpenCurrentFilePassword(file := input_file; password := input_password)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L338) · [unzip.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L343)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_ef97593434351b20).
+
+- [`archive\unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L9182)
+
+  Close the file in zip opened with unzOpenCurrentFile Return UNZ_CRCERROR if all the file was read but the CRC is not good
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzReadCurrentFile(file := input_file; buf := input_buf; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.c:1539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1539) · [unzip.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L380)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_09af489c1808d665).
+
+- [`archive\zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L9501)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipOpenNewFileInZip(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L153)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_7a03b01b20c55bee).
+
+- [`archive\zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L9660)
+
+  Open a file in the ZIP for writing. zipfi contain supplemental information if extrafield_local!=NULL and size_extrafield_local>0, extrafield_local contains the extrafield data for the local header if extrafield_global!=NULL and size_extrafield_global>0, extrafield_global contains the extrafield data for the global header size_extrafield_local and size_extrafield_global are limited to 65535 by the format, or less depending on the presence of Zip64 subfields -- size_extrafield_local needs to leave room for a 20-byte Zip64 subfield if zip64 is true, and size_extrafield_global needs to leave room for a 12 to 28 byte Zip64 subfield in case the offset or length exceeds 2^32-1 if comment != NULL, comment contains the comment string method contains the compression method (0 for store, Z_DEFLATED for deflate) level contains the level of compression (can be Z_DEFAULT_COMPRESSION) zip64 is set to 1 if a zip64 extended information block should be added to the local file header. this MUST be '1' if the uncompressed size is >= 0xffffffff.
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipOpenNewFileInZip2(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L176) · [zip.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L198)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_84de1cc0699c54b6).
+
+- [`archive\zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L9533)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipOpenNewFileInZip2_64(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw; zip64 := input_zip64)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L211)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_5075e2554c4099b3).
+
+- [`archive\zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L9431)
+
+  Same than zipOpenNewFileInZip, except if raw=1, we write raw file
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipOpenNewFileInZip3(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw; windowBits := input_windowBits; memLevel := input_memLevel; strategy := input_strategy; password := input_password; crcForCrypting := input_crcForCrypting)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L223) · [zip.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L227)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_0a60ca66d565f827).
+
+- [`archive\zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L9473)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipOpenNewFileInZip3_64(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw; windowBits := input_windowBits; memLevel := input_memLevel; strategy := input_strategy; password := input_password; crcForCrypting := input_crcForCrypting; zip64 := input_zip64)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L244)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_7534e31f1393b419).
+
+- [`archive\zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L9578)
+
+  Same than zipOpenNewFileInZip2, except windowBits,memLevel,,strategy : see parameter strategy in deflateInit2
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipOpenNewFileInZip4(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw; windowBits := input_windowBits; memLevel := input_memLevel; strategy := input_strategy; password := input_password; crcForCrypting := input_crcForCrypting; versionMadeBy := input_versionMadeBy; flagBase := input_flagBase)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L262) · [zip.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L269)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_1a19b90f198dc304).
+
+- [`archive\zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L9626)
+
+  NOTE. When writing RAW the ZIP64 extended information in extrafield_local and extrafield_global needs to be stripped before calling this function it can be done with zipRemoveExtraInfoBlock
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipOpenNewFileInZip4_64(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw; windowBits := input_windowBits; memLevel := input_memLevel; strategy := input_strategy; password := input_password; crcForCrypting := input_crcForCrypting; versionMadeBy := input_versionMadeBy; flagBase := input_flagBase; zip64 := input_zip64)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.c:1267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.c#L1267) · [zip.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L289)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_3ef6beb11dd92c2a).
+
+- [`archive\zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L9689)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipOpenNewFileInZip64(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; zip64 := input_zip64)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L164)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_780c5fa16b887faa).
+
+- [`archive\zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L268)
+
+  Closes a zip entry, flushes buffer and releases resources.
+
+  **Result:** the return code - 0 on success, negative number (< 0) on error.
+
+  **Upstream usage excerpt:**
+
+  ```c
+      zip_close(zip);
+      return 1;
+    }
+    if (zip_entry_fwrite(zip, fname) != 0) {
+      fprintf(stderr, "Error: cannot write '%s'\n", fname);
+      zip_entry_close(zip);
+      zip_close(zip);
+      return 1;
+    }
+    zip_entry_close(zip);
+
+    printf("  adding: %s\n", fname);
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
+
+  Source: [zip.h:280](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L280) · [zip.h:287](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L287)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_a9d9a36d16d6e7df).
+
+- [`archive\zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L601)
+
+  Extracts the current zip entry using a callback function (on_extract).
+
+  **Result:** the return code - 0 on success, negative number (< 0) on error.
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_extract(zip := input_zip; on_extract := input_on_extract; arg := input_arg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:487](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L487) · [zip.h:498](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L498)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_2c6db1713f7cb10c).
+
+- [`archive\zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L576)
+
+  Extracts the current zip entry into output file.
+
+  **Result:** the return code - 0 on success, negative number (< 0) on error.
+
+  **Upstream usage excerpt:**
+
+  ```c
+    }
+    fwrite(buf, 1, (size_t)n, fp);
+    fclose(fp);
+    free(buf);
+  } else {
+    if (zip_entry_fread(zip, fullpath) != 0) {
+      fprintf(stderr, "  error: cannot extract '%s'\n", name);
+      zip_entry_close(zip);
+      continue;
+    }
+  }
+
+  unsigned long long sz = zip_entry_size(zip);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
+
+  Source: [zip.h:477](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L477) · [zip.h:485](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L485)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_a5c7a6280c53f37b).
+
+- [`archive\zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L584)
+
+  Compresses a file for the current zip entry.
+
+  **Result:** the return code - 0 on success, negative number (< 0) on error.
+
+  **Upstream usage excerpt:**
+
+  ```c
+  if (zip_entry_open(zip, fname) != 0) {
+    fprintf(stderr, "Error: cannot create entry '%s'\n", fname);
+    zip_close(zip);
+    return 1;
+  }
+  if (zip_entry_fwrite(zip, fname) != 0) {
+    fprintf(stderr, "Error: cannot write '%s'\n", fname);
+    zip_entry_close(zip);
+    zip_close(zip);
+    return 1;
+  }
+  zip_entry_close(zip);
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
+
+  Source: [zip.h:404](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L404) · [zip.h:412](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L412)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_53802a76bc6d0a84).
+
+- [`archive\zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L650)
+
+  Extracts the current zip entry into a memory buffer using no memory allocation.
+
+  **Result:** the return code - the number of bytes actually read on success.
+  Otherwise a negative number (< 0) on error (e.g. bufsize is not
+  large enough).
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_noallocread(zip := input_zip; buf := input_buf; bufsize := input_bufsize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:436](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L436) · [zip.h:453](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L453)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_2f6646e260c16e97).
+
+- [`archive\zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L723)
+
+  Extracts the part of the current zip entry into a memory buffer using no memory allocation for the buffer.
+
+  **Result:** the return code - the number of bytes actually read on success.
+  Otherwise a negative number (< 0) on error (e.g. offset is too
+  large).
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_noallocreadwithoffset(zip := input_zip; offset := input_offset; size := input_size; buf := input_buf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:456](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L456) · [zip.h:472](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L472)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_365c13157eb57695).
+
+- [`archive\zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L555)
+
+  Opens an entry by name in the zip archive.
+
+  **Result:** the return code - 0 on success, negative number (< 0) on error.
+
+  **Upstream usage excerpt:**
+
+  ```c
+  }
+
+  for (i = file_start; i < argc; i++) {
+    const char *fname = argv[i];
+
+    if (zip_entry_open(zip, fname) != 0) {
+      fprintf(stderr, "Error: cannot create entry '%s'\n", fname);
+      zip_close(zip);
+      return 1;
+    }
+    if (zip_entry_fwrite(zip, fname) != 0) {
+      fprintf(stderr, "Error: cannot write '%s'\n", fname);
+      zip_entry_close(zip);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
+
+  Source: [zip.h:238](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L238) · [zip.h:250](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L250)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_6b944e7fb95e80e3).
+
+- [`archive\zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L704)
+
+  Opens a new entry by index in the zip archive.
+
+  **Result:** the return code - 0 on success, negative number (< 0) on error.
+
+  **Upstream usage excerpt:**
+
+  ```c
+  printf(" %-11s %-11s %-5s  %s\n", "Size", "Compressed", "CRC32", "Name");
+  printf(" %-11s %-11s %-5s  %s\n", "-----------", "-----------", "--------",
+         "----");
+
+  for (i = 0; i < total; i++) {
+    if (zip_entry_openbyindex(zip, (size_t)i) != 0)
+      continue;
+
+    const char *name = zip_entry_name(zip);
+    if (!should_process(name, entries, nentries)) {
+      zip_entry_close(zip);
+      continue;
+    }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
+
+  Source: [zip.h:267](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L267) · [zip.h:278](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L278)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_2395e31527190e2f).
+
+- [`archive\zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L563)
+
+  Opens an entry by name in the zip archive.
+
+  **Result:** the return code - 0 on success, negative number (< 0) on error.
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_opencasesensitive(zip := input_zip; entryname := input_entryname)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:252](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L252) · [zip.h:264](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L264)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_b9101252565df1f9).
+
+- [`archive\zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L681)
+
+  Extracts the current zip entry into output buffer.
+
+  **Result:** the return code - the number of bytes actually read on success.
+  Otherwise a negative number (< 0) on error.
+
+  **Upstream usage excerpt:**
+
+  ```c
+  }
+
+  if (password) {
+    void *buf = NULL;
+    size_t bufsize = 0;
+    ssize_t n = zip_entry_read(zip, &buf, &bufsize);
+    if (n < 0) {
+      fprintf(stderr, "  error: %s: %s\n", name, zip_strerror((int)n));
+      zip_entry_close(zip);
+      continue;
+    }
+    FILE *fp = fopen(fullpath, "wb");
+    if (!fp) {
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
+
+  Source: [zip.h:418](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L418) · [zip.h:433](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L433)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_4f17861b68c605b4).
+
+- [`archive\zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L617)
+
+  Compresses an input buffer for the current zip entry.
+
+  **Result:** the return code - 0 on success, negative number (< 0) on error.
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_write(zip := input_zip; buf := input_buf; bufsize := input_bufsize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:392](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L392) · [zip.h:401](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L401)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_7a31ad0555924465).
 
 <a id="example-capi_77ed8f2eca2347c3"></a>
-#### Example: `archive\mtar_read_header`
+#### Call template: `archive\mtar_read_header`
 
 Read an all-zero TAR header block and distinguish normal end-of-archive from a data header.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        @c.mtar_t: tar
+        @c.mtar_header_t: h
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: archive\microtar\prepared\mtar_read_header(request := activeRequest)
+            return: archive\mtar_read_header(tar := tar; h := h)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
-| `arg_tar` | A valid mtar_t with position zero and synchronous in-memory read/seek callbacks over at least 512 zero bytes. |
-| `arg_h` | An admitted writable mtar_header_t output object whose contents are ignored for MTAR_ENULLRECORD. |
+| `tar` | A valid mtar_t with position zero and synchronous in-memory read/seek callbacks over at least 512 zero bytes. |
+| `h` | An admitted writable mtar_header_t output object whose contents are ignored for MTAR_ENULLRECORD. |
 
 Conditions of this example:
 
 - The read callback supplies the entire requested header and returns MTAR_ESUCCESS; the seek callback accepts rewind to offset zero.
 - The fixture owns both the memory-backed archive and output structure; no filesystem or network access is necessary.
 
-The example check expects: `-7`.
+The check expects the native result: `-7`.
 
-[LMX example](../../docs/core_catalog/bindings/systems_microtar.help.lmx#L50) · [LMX test](../../docs/core_catalog/bindings/systems_microtar.help.lmx#L66)
+[LMX example](../../docs/core_catalog/bindings/systems_microtar.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/systems_microtar.help.lm2#L65)
+
+Test execution status: `NOT_RUN`.
 
 ### Entry names, sizes and lookup
 
@@ -134,96 +1031,740 @@ The example check expects: `-7`.
 | `szFileName`, `pfile_info`, `pglobal_info`, `fileNameBufferSize`, `szComment`, `commentBufferSize`, `pStat` | Entry or archive headers and metadata. Get operations receive result storage; text-buffer capacity bounds the written name or comment. |
 | `file_pos`, `pos`, `folderIndex`, `offset`, `indexInFolder` | A saved position or index in the archive structure, used to revisit an entry or locate its contents. |
 
-- [`archive\SzArEx_GetFileNameUtf16`](../../docs/core_catalog/bindings/archive.lm2#L4366)
-- [`archive\SzArEx_GetFolderFullPackSize`](../../docs/core_catalog/bindings/archive.lm2#L3966)
-- [`archive\SzArEx_GetFolderStreamPos`](../../docs/core_catalog/bindings/archive.lm2#L3912)
-- [`archive\mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L9663)
-- [`archive\mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L9283)
-- [`archive\mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L9355)
-- [`archive\mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L9713)
-- [`archive\mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L9222)
-- [`archive\mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L9227)
-- [`archive\mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L9232)
-- [`archive\mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L9243)
-- [`archive\mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L9386)
-- [`archive\mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L9271)
-- [`archive\mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L9210)
-- [`archive\unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L11241)
-- [`archive\unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11246)
-- [`archive\unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L10958)
-- [`archive\unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L10963)
-- [`archive\unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L11017)
-- [`archive\unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11022)
-- [`archive\unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11445)
-- [`archive\unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L11450)
-- [`archive\unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L10968)
-- [`archive\unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L10973)
-- [`archive\unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L11455)
-- [`archive\unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L11460)
-- [`archive\unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L11035)
-- [`archive\unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11496)
-- [`archive\unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L11501)
-- [`archive\unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L11394)
-- [`archive\zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L518)
-- [`archive\zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L528)
-- [`archive\zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L533)
-- [`archive\zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L538)
-- [`archive\zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L543) — Determines if the current zip entry is a directory entry.
-- [`archive\zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L548) — Determines if the current zip entry is a symlink.
-- [`archive\zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L553)
-- [`archive\zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L558)
-- [`archive\zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L563)
-- [`archive\zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L633)
+- [`archive\SzArEx_GetFileNameUtf16`](../../docs/core_catalog/bindings/archive.lm2#L3561)
+
+  if dest == NULL, the return value specifies the required size of the buffer, in 16-bit characters, including the null-terminating character. if dest != NULL, the return value specifies the number of 16-bit characters that are written to the dest, including the null-terminating character.
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\SzArEx_GetFileNameUtf16(p := input_p; fileIndex := input_fileIndex; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7z.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L140) · [7z.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L146)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_7915902e2274ebd4).
+
+- [`archive\SzArEx_GetFolderFullPackSize`](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_891e9f66a39807ee)
+
+  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+
+  Source: [7z.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L138)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_891e9f66a39807ee).
+
+- [`archive\SzArEx_GetFolderStreamPos`](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_402528a16b0f02bc)
+
+  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+
+  Source: [7z.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L137)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_402528a16b0f02bc).
+
+- [`archive\mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L8437)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_get_archive_file_start_offset(pZip := input_pZip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:248](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L248)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ac5ab639c45b18fd).
+
+- [`archive\mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L8097)
+
+  Returns detailed information about an archive file entry.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_file_stat(pZip := input_pZip; file_index := input_file_index; pStat := input_pStat)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:281](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L281) · [miniz_zip.h:282](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L282)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_4eb6730c2964e017).
+
+- [`archive\mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L8115)
+
+  Returns the number of bytes written to pFilename, or if filename_buf_size is 0 this function returns the number of bytes needed to fully store the filename.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_get_filename(pZip := input_pZip; file_index := input_file_index; pFilename := input_pFilename; filename_buf_size := input_filename_buf_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:272](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L272) · [miniz_zip.h:273](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L273)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_50d8d4d64180a519).
+
+- [`archive\mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L8428)
+
+  Returns the total number of files in the archive.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_get_num_files(pZip := input_pZip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:244](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L244) · [miniz_zip.h:245](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L245)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_e7b8bf4625e1259b).
+
+- [`archive\mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L7872)
+
+  MZ_TRUE if the archive file entry is a directory entry.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_is_file_a_directory(pZip := input_pZip; file_index := input_file_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:262](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L262) · [miniz_zip.h:263](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L263)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_32cb31bb1efc3d54).
+
+- [`archive\mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L7879)
+
+  MZ_TRUE if the file is encrypted/strong encrypted.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_is_file_encrypted(pZip := input_pZip; file_index := input_file_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:265](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L265) · [miniz_zip.h:266](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L266)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_68da552852528ac2).
+
+- [`archive\mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L7887)
+
+  MZ_TRUE if the compression method is supported, and the file is not encrypted, and the file is not a compressed patch file.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_is_file_supported(pZip := input_pZip; file_index := input_file_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:268](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L268) · [miniz_zip.h:269](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L269)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_cb8be476965a67ec).
+
+- [`archive\mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L7899)
+
+  Validates an entire archive by calling mz_zip_validate_file() on each file.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_validate_archive(pZip := input_pZip; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:343](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L343) · [miniz_zip.h:344](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L344)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f8fbc6c1d3c1e544).
+
+- [`archive\mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L8009)
+
+  It also validates that each file can be successfully uncompressed unless the MZ_ZIP_FLAG_VALIDATE_HEADERS_ONLY is specified.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_validate_file(pZip := input_pZip; file_index := input_file_index; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:340](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L340) · [miniz_zip.h:341](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L341)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_40fd7c8600304036).
+
+- [`archive\mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L6985)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_validate_file_archive(pFilename := input_pFilename; flags := input_flags; pErr := input_pErr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:349](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L349)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_2b04a0b726419578).
+
+- [`archive\mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L7062)
+
+  Misc utils/helpers, valid for ZIP reading or writing
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_validate_mem_archive(pMem := input_pMem; size := input_size; flags := input_flags; pErr := input_pErr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:346](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L346) · [miniz_zip.h:347](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L347)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_6149d9992cf253b7).
+
+- [`archive\unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L9246)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzGetCurrentFileInfo(file := input_file; pfile_info := input_pfile_info; szFileName := input_szFileName; fileNameBufferSize := input_fileNameBufferSize; extraField := input_extraField; extraFieldBufferSize := input_extraFieldBufferSize; szComment := input_szComment; commentBufferSize := input_commentBufferSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L298)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_658d1495b170d3e4).
+
+- [`archive\unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L9222)
+
+  Write info about the ZipFile in the *pglobal_info structure. No preparation of the structure is needed return UNZ_OK if there is no problem.
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzGetCurrentFileInfo64(file := input_file; pfile_info := input_pfile_info; szFileName := input_szFileName; fileNameBufferSize := input_fileNameBufferSize; extraField := input_extraField; extraFieldBufferSize := input_extraFieldBufferSize; szComment := input_szComment; commentBufferSize := input_commentBufferSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.c:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1003) · [unzip.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L289)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_e4570cbb5862b97d).
+
+- [`archive\unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L9258)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzGetFilePos(file := input_file; file_pos := input_file_pos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L265)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_33db17ed768f4f15).
+
+- [`archive\unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L9196)
+
+  typedef struct unz_file_pos_s { ZPOS64_T pos_in_zip_directory; // offset in file ZPOS64_T num_of_file; // # of file } unz_file_pos;
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzGetFilePos64(file := input_file; file_pos := input_file_pos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.c:1178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1178) · [unzip.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L279)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_96ab2e37489b222f).
+
+- [`archive\unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L9279)
+
+  Close a ZipFile opened with unzOpen. If there is files inside the .Zip opened with unzOpenCurrentFile (see later), these files MUST be closed with unzCloseCurrentFile before call unzClose. return UNZ_OK if there is no problem.
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzGetGlobalInfo(file := input_file; pglobal_info := input_pglobal_info)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L200) · [unzip.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L206)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_b6d41243e73d8c91).
+
+- [`archive\unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L9293)
+
+  Write info about the ZipFile in the *pglobal_info structure. No preparation of the structure is needed return UNZ_OK if there is no problem.
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzGetGlobalInfo64(file := input_file; pglobal_info := input_pglobal_info)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L683) · [unzip.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L209)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_466001e5c810b993).
+
+- [`archive\unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L8841)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzGetOffset(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L431)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_f620c092b8f55548).
+
+- [`archive\unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L8827)
+
+  Get the current file offset
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzGetOffset64(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.c:1939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1939) · [unzip.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L429)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_696813c9ed34092e).
+
+- [`archive\unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L9264)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzGoToFilePos(file := input_file; file_pos := input_file_pos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L269)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_0032e1989976e501).
+
+- [`archive\unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L9146)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzGoToFilePos64(file := input_file; file_pos := input_file_pos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L283)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_84bd2d59413cb3ba).
+
+- [`archive\unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L8877)
+
+  Unzip package allow you browse the directory of the zipfile
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzGoToFirstFile(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.c:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1056) · [unzip.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L228)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_d0f4c7de13fd12e0).
+
+- [`archive\unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L8883)
+
+  Set the current file of the zipfile to the first file. return UNZ_OK if there is no problem
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzGoToNextFile(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.c:1075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1075) · [unzip.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L231)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_a7d25b7166257f0e).
+
+- [`archive\unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L9134)
+
+  Set the current file of the zipfile to the next file. return UNZ_OK if there is no problem return UNZ_END_OF_LIST_OF_FILE if the actual file was the latest.
+
+  **Result:** UNZ_OK if the file is found. It becomes the current file.
+  UNZ_END_OF_LIST_OF_FILE if the file is not found
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzLocateFile(file := input_file; szFileName := input_szFileName; iCaseSensitivity := input_iCaseSensitivity)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.c:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1104) · [unzip.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L237)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_66e0e9bcdded63f0).
+
+- [`archive\unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L9158)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzSetOffset(file := input_file; pos := input_pos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L435)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_7168f26e441cb5a5).
+
+- [`archive\unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L9103)
+
+  Set the current file offset
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzSetOffset64(file := input_file; pos := input_pos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L433) · [unzip.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L434)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_97d995308904cca8).
+
+- [`archive\unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L8943)
+
+  Compare two filenames (fileName1,fileName2). If iCaseSensitivity = 1, comparison is case sensitive (like strcmp) If iCaseSensitivity = 2, comparison is not case sensitive (like strcmpi or strcasecmp) If iCaseSensitivity = 0, case sensitivity is default of your operating system (like 1 on Unix, 2 on Windows)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzStringFileNameCompare(fileName1 := input_fileName1; fileName2 := input_fileName2; iCaseSensitivity := input_iCaseSensitivity)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L292) · [unzip.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L154)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_7663e78276659375).
+
+- [`archive\zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L210)
+
+  Returns the compressed size of the current zip entry.
+
+  **Result:** the compressed size in bytes.
+
+  **Upstream usage excerpt:**
+
+  ```c
+    zip_entry_close(zip);
+    continue;
+  }
+
+  unsigned long long uncomp = zip_entry_size(zip);
+  unsigned long long comp = zip_entry_comp_size(zip);
+  unsigned int crc = zip_entry_crc32(zip);
+  int isdir = zip_entry_isdir(zip);
+
+  size_human(uncomp, sbuf, sizeof(sbuf));
+  printf(" %11s", sbuf);
+  size_human(comp, sbuf, sizeof(sbuf));
+  printf(" %11s", sbuf);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
+
+  Source: [zip.h:353](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L353) · [zip.h:360](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L360)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_00c60ebb8e58b467).
+
+- [`archive\zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L217)
+
+  Returns byte offset of the current zip entry in the archive's central directory.
+
+  **Result:** the offset in bytes.
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_dir_offset(zip := input_zip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:371](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L371) · [zip.h:379](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L379)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_2beb7545f08ce267).
+
+- [`archive\zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L224)
+
+  Returns the current zip entry's local header file offset in bytes.
+
+  **Result:** the entry's local header file offset in bytes.
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_header_offset(zip := input_zip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:381](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L381) · [zip.h:388](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L388)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_2e8ec1f70a1f0c9b).
+
+- [`archive\zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L257)
+
+  Returns an index of the current zip entry.
+
+  **Result:** the index on success, negative number (< 0) on error.
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_index(zip := input_zip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:305](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L305) · [zip.h:312](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L312)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_a6c3caf17c7afbd3).
+
+- [`archive\zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L275)
+
+  Determines if the current zip entry is a directory entry.
+
+  **Result:** the return code - 1 (true), 0 (false), negative number (< 0) on
+  error.
+
+  **Upstream usage excerpt:**
+
+  ```c
+  }
+
+  unsigned long long uncomp = zip_entry_size(zip);
+  unsigned long long comp = zip_entry_comp_size(zip);
+  unsigned int crc = zip_entry_crc32(zip);
+  int isdir = zip_entry_isdir(zip);
+
+  size_human(uncomp, sbuf, sizeof(sbuf));
+  printf(" %11s", sbuf);
+  size_human(comp, sbuf, sizeof(sbuf));
+  printf(" %11s", sbuf);
+  printf(" %08x", crc);
+  printf("  %s%s\n", name, isdir ? "/" : "");
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
+
+  Source: [zip.h:314](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L314) · [zip.h:322](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L322)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_912de4f45cdab70e).
+
+- [`archive\zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L282)
+
+  Determines if the current zip entry is a symlink.
+
+  **Result:** the return code - 1 (true), 0 (false), negative number (< 0) on
+  error.
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_issymlink(zip := input_zip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:324](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L324) · [zip.h:332](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L332)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_24fc15f4a09683db).
+
+- [`archive\zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L199)
+
+  Returns a local name of the current zip entry.
+
+  **Result:** the pointer to the current zip entry name, or NULL on error.
+
+  **Upstream usage excerpt:**
+
+  ```c
+
+  for (i = 0; i < total; i++) {
+    if (zip_entry_openbyindex(zip, (size_t)i) != 0)
+      continue;
+
+    const char *name = zip_entry_name(zip);
+    if (!should_process(name, entries, nentries)) {
+      zip_entry_close(zip);
+      continue;
+    }
+
+    unsigned long long uncomp = zip_entry_size(zip);
+    unsigned long long comp = zip_entry_comp_size(zip);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
+
+  Source: [zip.h:289](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L289) · [zip.h:303](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L303)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_3b5826a9745bb4f1).
+
+- [`archive\zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L232)
+
+  Returns the uncompressed size of the current zip entry. Alias for zip_entry_uncomp_size (for backward compatibility).
+
+  **Result:** the uncompressed size in bytes.
+
+  **Upstream usage excerpt:**
+
+  ```c
+  if (!should_process(name, entries, nentries)) {
+    zip_entry_close(zip);
+    continue;
+  }
+
+  unsigned long long uncomp = zip_entry_size(zip);
+  unsigned long long comp = zip_entry_comp_size(zip);
+  unsigned int crc = zip_entry_crc32(zip);
+  int isdir = zip_entry_isdir(zip);
+
+  size_human(uncomp, sbuf, sizeof(sbuf));
+  printf(" %11s", sbuf);
+  size_human(comp, sbuf, sizeof(sbuf));
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
+
+  Source: [zip.h:334](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L334) · [zip.h:342](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L342)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_f65ca532064869ff).
+
+- [`archive\zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L239)
+
+  Returns the uncompressed size of the current zip entry.
+
+  **Result:** the uncompressed size in bytes.
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_uncomp_size(zip := input_zip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:344](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L344) · [zip.h:351](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L351)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_229c88073ab9303c).
+
+- [`archive\zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L664)
+
+  Returns the offset in the stream where the zip header is located.
+
+  **Result:** the return code - 0 if successful, negative number (< 0) on error.
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_offset(zip := input_zip; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:228](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L228) · [zip.h:236](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L236)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_9d75fc1847b88a41).
 
 <a id="example-capi_7663e78276659375"></a>
-#### Example: `archive\unzStringFileNameCompare`
+#### Call template: `archive\unzStringFileNameCompare`
 
 Compare Report.xml and report.XML using explicit case-insensitive matching.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_xlsxio_minizip_readonly_char_89fe709c25: fileName1
+        c.lmx_xlsxio_minizip_readonly_char_89fe709c25: fileName2
+        int: iCaseSensitivity
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: archive\minizip\prepared\unzStringFileNameCompare(request := activeRequest)
+            return: archive\unzStringFileNameCompare(fileName1 := fileName1; fileName2 := fileName2; iCaseSensitivity := iCaseSensitivity)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
-| `arg_fileName1` | A readable NUL-terminated string Report.xml. |
-| `arg_fileName2` | A readable NUL-terminated string report.XML. |
-| `arg_iCaseSensitivity` | `2` — Explicit case-insensitive comparison mode; do not use platform-dependent mode zero. |
+| `fileName1` | A readable NUL-terminated string Report.xml. |
+| `fileName2` | A readable NUL-terminated string report.XML. |
+| `iCaseSensitivity` | `2` — Explicit case-insensitive comparison mode; do not use platform-dependent mode zero. |
 
 Conditions of this example:
 
 - Both names are borrowed read-only. The helper does not open a ZIP archive.
 
-The example check expects: `0`.
+The check expects the native result: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/xlsxio_minizip.help.lmx#L53) · [LMX test](../../docs/core_catalog/bindings/xlsxio_minizip.help.lmx#L69)
+[LMX example](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2#L55) · [LMX test](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2#L70)
+
+Test execution status: `NOT_RUN`.
 
 <a id="example-capi_f65ca532064869ff"></a>
-#### Example: `archive\zip_entry_size`
+#### Call template: `archive\zip_entry_size`
 
 Read the uncompressed size of an in-memory ZIP entry containing abc.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338: zip
+        return: c.lmx_archives_kuba_zip_unsigned_long_long_defbd7650f
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: archive\kuba_zip\prepared\zip_entry_size(request := activeRequest)
+            return: archive\zip_entry_size(zip := zip)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
@@ -233,9 +1774,11 @@ Conditions of this example:
 
 - Build or load an in-memory ZIP fixture with sample.txt containing exactly three bytes; retain the archive and its backing buffer during the query.
 
-The example check expects: `3`.
+The check expects the native result: `3`.
 
-[LMX example](../../docs/core_catalog/bindings/archives_kuba_zip.help.lmx#L46) · [LMX test](../../docs/core_catalog/bindings/archives_kuba_zip.help.lmx#L62)
+[LMX example](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2#L59)
+
+Test execution status: `NOT_RUN`.
 
 ### Archive state and diagnostics
 
@@ -247,32 +1790,468 @@ The example check expects: `3`.
 | `szComment`, `uSizeBuf`, `buf`, `len` | Storage for a comment or extra field and the permitted write length. |
 | `level`, `mode`, `stream`, `zipname`, `password`, `size` | ZIP-stream settings: source, open mode, compression level and password; size specifies the length of an in-memory source. |
 
-- [`archive\gzerror`](../../docs/core_catalog/bindings/archive.lm2#L12392)
-- [`archive\mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L8116)
-- [`archive\mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L9653)
-- [`archive\mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L9668)
-- [`archive\mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L9673)
-- [`archive\mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9678)
-- [`archive\mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L9503)
-- [`archive\mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L9683)
-- [`archive\mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L9688)
-- [`archive\mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L9693)
-- [`archive\mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L9698)
-- [`archive\mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L9703)
-- [`archive\mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8552)
-- [`archive\unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L11440)
-- [`archive\unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L11279)
-- [`archive\unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L10941)
-- [`archive\unzeof`](../../docs/core_catalog/bindings/archive.lm2#L11470)
-- [`archive\unztell`](../../docs/core_catalog/bindings/archive.lm2#L11475)
-- [`archive\unztell64`](../../docs/core_catalog/bindings/archive.lm2#L11480)
-- [`archive\zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L287) — Opens zip archive from existing FILE stream with compression level using the given mode.
-- [`archive\zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L508)
-- [`archive\zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L568) — Determines if the archive has a zip64 end of central directory headers.
-- [`archive\zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L328) — Opens zip archive with a password, additionally returning an error code.
-- [`archive\zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L300) — Opens zip archive with compression level using the given mode.
-- [`archive\zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L444) — Opens zip archive stream into memory.
-- [`archive\zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L248) — Looks up the error message string corresponding to an error number.
+- [`archive\gzerror`](../../docs/core_catalog/bindings/archive.lm2#L10367)
+
+  Same as gzclose(), but gzclose_r() is only for use when reading, and gzclose_w() is only for use when writing or appending. The advantage to using these instead of gzclose() is that they avoid linking in zlib compression or decompression code that is not used when only reading or only writing respectively. If gzclose() is used, then both compression and decompression code will be included the application when linking to a static zlib library.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzerror(file := input_file; errnum := input_errnum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzlib.c:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L516) · [zlib.h:1774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1774)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_2e5cfd16b44b5c42).
+
+- [`archive\mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L6597)
+
+  **Call shape:**
+
+  ```lm2
+  archive\microtar\mtar_strerror(err := input_err)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [microtar.h:63](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L63)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_e87b93434283606d).
+
+- [`archive\mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8451)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_clear_last_error(pZip := input_pZip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:258](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L258)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_099c57af46554ca3).
+
+- [`archive\mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L8442)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_get_archive_size(pZip := input_pZip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:247](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L247)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f720f9c2ca0bc019).
+
+- [`archive\mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L8499)
+
+  The current max supported size is <= MZ_UINT32_MAX.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_get_central_dir_size(pZip := input_pZip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:289](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L289) · [miniz_zip.h:290](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L290)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_677316e56f9910b4).
+
+- [`archive\mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8489)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_get_cfile(pZip := input_pZip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:249](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L249)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3df01b7b32766438).
+
+- [`archive\mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L6856)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_get_error_string(mz_err := input_mz_err)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:260](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L260)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_6df54e900dd639c6).
+
+- [`archive\mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8456)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_get_last_error(pZip := input_pZip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:259](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L259)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ea8d3f33599b4797).
+
+- [`archive\mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L8471)
+
+  ------------------- Misc utils
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_get_mode(pZip := input_pZip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.c:4671](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L4671) · [miniz_zip.h:241](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L241)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c95dbd979ed5591f).
+
+- [`archive\mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L8480)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_get_type(pZip := input_pZip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:242](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L242)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_6d359dfce558031b).
+
+- [`archive\mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L8398)
+
+  A file is considered zip64 if it contained a zip64 end of central directory marker, or if it contained any zip64 extended file information fields in the central directory.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_is_zip64(pZip := input_pZip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.c:4799](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L4799) · [miniz_zip.h:285](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L285)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_fc118c6b35ce121c).
+
+- [`archive\mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8461)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_peek_last_error(pZip := input_pZip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:257](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L257)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_e9df8140cd0e9383).
+
+- [`archive\mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8145)
+
+  Note that the m_last_error functionality is not thread safe.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_set_last_error(pZip := input_pZip; err_num := input_err_num)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:255](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L255) · [miniz_zip.h:256](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L256)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_77f6932b6bb735b5).
+
+- [`archive\unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L8821)
+
+  Addition for GDAL : START
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzGetCurrentFileZStreamPos64(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.c:1522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1522) · [unzip.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L325)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_fa8be89d24bf47e5).
+
+- [`archive\unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L9309)
+
+  Write info about the ZipFile in the *pglobal_info structure. No preparation of the structure is needed return UNZ_OK if there is no problem.
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzGetGlobalComment(file := input_file; szComment := input_szComment; uSizeBuf := input_uSizeBuf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.c:1908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1908) · [unzip.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L211)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_e1c12f37dd13b9a3).
+
+- [`archive\unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L9173)
+
+  return 1 if the end of file was reached, 0 elsewhere
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzGetLocalExtrafield(file := input_file; buf := input_buf; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.c:1808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1808) · [unzip.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L407)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_0b2b96eeee1a3952).
+
+- [`archive\unzeof`](../../docs/core_catalog/bindings/archive.lm2#L8896)
+
+  Give the current position in uncompressed data
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzeof(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.c:1786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1786) · [unzip.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L402)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_1ee9a514ffe55428).
+
+- [`archive\unztell`](../../docs/core_catalog/bindings/archive.lm2#L8852)
+
+  Read bytes from the current file (opened by unzOpenCurrentFile) buf contain buffer where data must be copied len the size of buf.
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unztell(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.c:1753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1753) · [unzip.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L388)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_77e0ca4e49272a13).
+
+- [`archive\unztell64`](../../docs/core_catalog/bindings/archive.lm2#L8832)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unztell64(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L401)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_3cab8238d2b9846a).
+
+- [`archive\zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L762)
+
+  Opens zip archive from existing FILE stream with compression level using the given mode. The function additionally returns @param errnum - The stream will not be closed when calling zip_close.
+
+  **Result:** the zip archive handler or NULL on error
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_cstream_openwitherror(stream := input_stream; level := input_level; mode := input_mode; errnum := input_errnum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:662](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L662) · [zip.h:678](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L678)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_e02077be556131c7).
+
+- [`archive\zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L250)
+
+  Returns the number of all entries (files and directories) in the zip archive.
+
+  **Result:** the return code - the number of entries on success, negative number
+  (< 0) on error.
+
+  **Upstream usage excerpt:**
+
+  ```c
+  #endif
+  }
+
+  /* Lists archive entries in a tabular format (size, compressed, CRC, name). */
+  static int list_archive(struct zip_t *zip, char *const *entries, int nentries) {
+    ssize_t total = zip_entries_total(zip);
+    ssize_t i;
+    unsigned long long total_uncomp = 0, total_comp = 0;
+    int count = 0;
+    char sbuf[32];
+
+    printf(" %-11s %-11s %-5s  %s\n", "Size", "Compressed", "CRC32", "Name");
+    printf(" %-11s %-11s %-5s  %s\n", "-----------", "-----------", "--------",
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
+
+  Source: [zip.h:505](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L505) · [zip.h:514](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L514)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_cafd60720e1ee524).
+
+- [`archive\zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L289)
+
+  Determines if the archive has a zip64 end of central directory headers.
+
+  **Result:** the return code - 1 (true), 0 (false), negative number (< 0) on
+  error.
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_is64(zip := input_zip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:218](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L218) · [zip.h:226](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L226)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_530dcb56943e3feb).
+
+- [`archive\zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L405)
+
+  Opens zip archive with a password, additionally returning an error code.
+
+  **Result:** the zip archive handler or NULL on error
+
+  **Upstream usage excerpt:**
+
+  ```c
+    usage(argv[0]);
+    return 1;
+  }
+
+  if (password) {
+    zip = zip_open_with_password_and_error(outname, level, mode, password,
+                                           &errnum);
+  } else {
+    zip = zip_openwitherror(outname, level, mode, &errnum);
+  }
+  if (!zip) {
+    fprintf(stderr, "Error: cannot open '%s': %s\n", outname,
+            zip_strerror(errnum));
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
+
+  Source: [zip.h:195](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L195) · [zip.h:208](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L208)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_4c9bd5bcf68436db).
+
+- [`archive\zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L443)
+
+  Opens zip archive with compression level using the given mode. The function additionally returns @param errnum -
+
+  **Result:** the zip archive handler or NULL on error
+
+  **Upstream usage excerpt:**
+
+  ```c
+
+  if (password) {
+    zip = zip_open_with_password_and_error(outname, level, mode, password,
+                                           &errnum);
+  } else {
+    zip = zip_openwitherror(outname, level, mode, &errnum);
+  }
+  if (!zip) {
+    fprintf(stderr, "Error: cannot open '%s': %s\n", outname,
+            zip_strerror(errnum));
+    return 1;
+  }
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
+
+  Source: [zip.h:162](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L162) · [zip.h:177](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L177)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_91d8527519970d95).
+
+- [`archive\zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L525)
+
+  Opens zip archive stream into memory. The function additionally returns @param errnum -
+
+  **Result:** the zip archive handler or NULL on error
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_stream_openwitherror(stream := input_stream; size := input_size; level := input_level; mode := input_mode; errnum := input_errnum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:602](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L602) · [zip.h:619](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L619)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_954666ac4401e4b1).
+
+- [`archive\zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L333)
+
+  Looks up the error message string corresponding to an error number.
+
+  **Result:** error message string corresponding to errnum or NULL if error is
+  not found.
+
+  **Upstream usage excerpt:**
+
+  ```c
+  } else {
+    zip = zip_openwitherror(outname, level, mode, &errnum);
+  }
+  if (!zip) {
+    fprintf(stderr, "Error: cannot open '%s': %s\n", outname,
+            zip_strerror(errnum));
+    return 1;
+  }
+
+  for (i = file_start; i < argc; i++) {
+    const char *fname = argv[i];
+
+    if (zip_entry_open(zip, fname) != 0) {
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
+
+  Source: [zip.h:131](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L131) · [zip.h:137](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L137)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_28d1d364fc475166).
 
 ### Extracting and modifying entries
 
@@ -286,15 +2265,153 @@ The example check expects: `3`.
 | `outBuffer`, `outBufferSize`, `offset`, `outSizeProcessed`, `blockIndex` | In SzArEx_Extract, the buffer and its size retain the decompressed block; offset and outSizeProcessed identify the requested file within it. blockIndex allows that block to be reused. |
 | `entries`, `len`, `dir` | Entries to delete and their count, or an extraction destination directory and filename. |
 
-- [`archive\SzArEx_Extract`](../../docs/core_catalog/bindings/archive.lm2#L3722) — SzArEx_Extract extracts file from archive
-- [`archive\mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L8867)
-- [`archive\mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L8665)
-- [`archive\mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8618)
-- [`archive\mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8883)
-- [`archive\zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L354) — Deletes zip archive entries.
-- [`archive\zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L359) — Deletes zip archive entries.
-- [`archive\zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L385) — Extracts a zip archive file into directory.
-- [`archive\zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L473) — Extracts a zip archive stream into directory.
+- [`archive\SzArEx_Extract`](../../docs/core_catalog/bindings/archive.lm2#L3544)
+
+  SzArEx_Extract extracts file from archive
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\SzArEx_Extract(db := input_db; inStream := input_inStream; fileIndex := input_fileIndex; blockIndex := input_blockIndex; outBuffer := input_outBuffer; outBufferSize := input_outBufferSize; offset := input_offset; outSizeProcessed := input_outSizeProcessed; allocMain := input_allocMain; allocTemp := input_allocTemp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7z.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L155) · [7z.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L175)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_129fb708ed963e15).
+
+- [`archive\mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L6927)
+
+  TODO: Perhaps add an option to leave the existing central dir in place in case the add dies? We could then truncate the file (so the old central dir would be at the end) if something goes wrong.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_add_mem_to_archive_file_in_place(pZip_filename := input_pZip_filename; pArchive_name := input_pArchive_name; pBuf := input_pBuf; buf_size := input_buf_size; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:436](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L436) · [miniz_zip.h:437](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L437)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_a41c31a5fb0745bc).
+
+- [`archive\mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L6951)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_add_mem_to_archive_file_in_place_v2(pZip_filename := input_pZip_filename; pArchive_name := input_pArchive_name; pBuf := input_pBuf; buf_size := input_buf_size; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags; pErr := input_pErr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:438](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L438)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_aa4632b7dca09c00).
+
+- [`archive\mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L6903)
+
+  Returns NULL on failure.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_extract_archive_file_to_heap(pZip_filename := input_pZip_filename; pArchive_name := input_pArchive_name; pSize := input_pSize; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:443](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L443) · [miniz_zip.h:444](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L444)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_606d07360d716d0f).
+
+- [`archive\mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L6971)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_extract_archive_file_to_heap_v2(pZip_filename := input_pZip_filename; pArchive_name := input_pArchive_name; pComment := input_pComment; pSize := input_pSize; flags := input_flags; pErr := input_pErr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:445](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L445)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_8e41cdb6c3e1f423).
+
+- [`archive\zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L541)
+
+  Deletes zip archive entries.
+
+  **Result:** the number of deleted entries, or negative number (< 0) on error.
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_entries_delete(zip := input_zip; entries := input_entries; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:518](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L518) · [zip.h:526](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L526)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_58c22a1bf46c20dd).
+
+- [`archive\zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L633)
+
+  Deletes zip archive entries.
+
+  **Result:** the number of deleted entries, or negative number (< 0) on error.
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_entries_deletebyindex(zip := input_zip; entries := input_entries; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:529](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L529) · [zip.h:537](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L537)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_7310ee83d2f9a8a6).
+
+- [`archive\zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L367)
+
+  Extracts a zip archive file into directory.
+
+  **Result:** the return code - 0 on success, negative number (< 0) on error.
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_extract(zipname := input_zipname; dir := input_dir; on_extract_entry := input_on_extract_entry; arg := input_arg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:706](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L706) · [zip.h:722](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L722)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_d77a201e748c0329).
+
+- [`archive\zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L463)
+
+  Extracts a zip archive stream into directory.
+
+  **Result:** the return code - 0 on success, negative number (< 0) on error.
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_stream_extract(stream := input_stream; size := input_size; dir := input_dir; on_extract := input_on_extract; arg := input_arg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:545](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L545) · [zip.h:563](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L563)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_4fa962875eff8aa2).
 
 ### Opening and finalizing archives
 
@@ -307,53 +2424,771 @@ The example check expects: `3`.
 | `size_to_reserve_at_beginning`, `initial_allocation_size`, `file_start_ofs`, `file_ofs`, `ppBuf`, `pSize` | Allocation reserves and offsets control archive placement. When finalizing a heap archive, ppBuf and pSize receive its buffer and size. |
 | `p`, `pzlib_filefunc_def`, `alloc`, `allocMain`, `allocTemp` | Archive API state and its allocators or file callbacks. Cleanup uses the same set of functions as creation. |
 
-- [`archive\SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L3583)
-- [`archive\SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L5229)
-- [`archive\SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L3751) — SzArEx_Open Errors: SZ_ERROR_NO_ARCHIVE SZ_ERROR_ARCHIVE SZ_ERROR_UNSUPPORTED SZ_ERROR_MEM SZ_ERROR_CRC SZ_ERROR_INPUT_EOF SZ_ERROR_FAIL
-- [`archive\mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L8176)
-- [`archive\mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L8181)
-- [`archive\mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L8203)
-- [`archive\mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L8191)
-- [`archive\mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L8165)
-- [`archive\mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L9658)
-- [`archive\mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L9412)
-- [`archive\mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L9708)
-- [`archive\mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L9437)
-- [`archive\mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9090)
-- [`archive\mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9031)
-- [`archive\mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9063)
-- [`archive\mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L9001)
-- [`archive\mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L8605)
-- [`archive\mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L8695)
-- [`archive\mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L9718)
-- [`archive\mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L9723)
-- [`archive\mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L9751)
-- [`archive\mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L9398)
-- [`archive\mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9014)
-- [`archive\mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9076)
-- [`archive\mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9103)
-- [`archive\mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L9739)
-- [`archive\mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L9036)
-- [`archive\mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L9182)
-- [`archive\mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L9196)
-- [`archive\mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L9425)
-- [`archive\mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L9728)
-- [`archive\unzClose`](../../docs/core_catalog/bindings/archive.lm2#L11430)
-- [`archive\unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L11554)
-- [`archive\unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L11570)
-- [`archive\unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L11575)
-- [`archive\unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L11559)
-- [`archive\unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L11533)
-- [`archive\zip_close`](../../docs/core_catalog/bindings/archive.lm2#L498) — Closes the zip archive, releases resources - always finalize.
-- [`archive\zip_create`](../../docs/core_catalog/bindings/archive.lm2#L371) — Creates a new archive and puts files into a single zip archive.
-- [`archive\zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L503) — Closes the zip archive, releases resources - always finalize.
-- [`archive\zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L261) — Opens zip archive from existing FILE stream with compression level using the given mode.
-- [`archive\zip_open`](../../docs/core_catalog/bindings/archive.lm2#L273) — Opens zip archive with compression level using the given mode.
-- [`archive\zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L313) — Opens zip archive with a password for encryption/decryption using Traditional PKWARE Encryption.
-- [`archive\zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L573) — Close zip archive releases resources.
-- [`archive\zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L590) — Copy zip archive stream output buffer.
-- [`archive\zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L429) — Opens zip archive stream into memory.
-- [`archive\zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L458) — Opens zip archive stream into memory with a password.
+- [`archive\SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L4616)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\SzArEx_Free(p := input_p; alloc := input_alloc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7z.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L136)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_045ea1790a6ee0bc).
+
+- [`archive\SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L5896)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\SzArEx_Init(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7z.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L135)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e593529153a14804).
+
+- [`archive\SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L4605)
+
+  SzArEx_Open Errors: SZ_ERROR_NO_ARCHIVE SZ_ERROR_ARCHIVE SZ_ERROR_UNSUPPORTED SZ_ERROR_MEM SZ_ERROR_CRC SZ_ERROR_INPUT_EOF SZ_ERROR_FAIL
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\SzArEx_Open(p := input_p; inStream := input_inStream; allocMain := input_allocMain; allocTemp := input_allocTemp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7z.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L188) · [7z.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L199)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_095cda4e784a1bfd).
+
+- [`archive\mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L6725)
+
+  **Call shape:**
+
+  ```lm2
+  archive\microtar\mtar_close(tar := input_tar)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [microtar.h:66](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L66)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_cca171f37c2023c0).
+
+- [`archive\mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L6730)
+
+  **Call shape:**
+
+  ```lm2
+  archive\microtar\mtar_finalize(tar := input_tar)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [microtar.h:79](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L79)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_111876a16fbcacac).
+
+- [`archive\mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L6623)
+
+  **Call shape:**
+
+  ```lm2
+  archive\microtar\mtar_open(tar := input_tar; filename := input_filename; mode := input_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [microtar.h:65](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L65)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_0ee291788cf66b28).
+
+- [`archive\mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L6740)
+
+  **Call shape:**
+
+  ```lm2
+  archive\microtar\mtar_rewind(tar := input_tar)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [microtar.h:69](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L69)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_06b4c6c00e0ad7a1).
+
+- [`archive\mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L6715)
+
+  **Call shape:**
+
+  ```lm2
+  archive\microtar\mtar_seek(tar := input_tar; pos := input_pos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [microtar.h:68](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L68)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_a978d58cd6b21922).
+
+- [`archive\mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L8391)
+
+  Universal end function - calls either mz_zip_reader_end() or mz_zip_writer_end().
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_end(pZip := input_pZip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:352](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L352) · [miniz_zip.h:353](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L353)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_21edc3a5dfdb25e9).
+
+- [`archive\mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L7957)
+
+  Reads n bytes of raw archive data, starting at file offset file_ofs, to pBuf.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_read_archive_data(pZip := input_pZip; file_ofs := input_file_ofs; pBuf := input_pBuf; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:251](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L251) · [miniz_zip.h:252](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L252)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_cfe6ba38ba6a2fd1).
+
+- [`archive\mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L8405)
+
+  Ends archive reading, freeing all allocations, and closing the input archive file if mz_zip_reader_init_file() was used.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_end(pZip := input_pZip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:232](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L232) · [miniz_zip.h:233](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L233)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_df964912ef8e0cf4).
+
+- [`archive\mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L7940)
+
+  These functions read and validate the archive's central directory.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_init(pZip := input_pZip; size := input_size; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:214](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L214) · [miniz_zip.h:215](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L215)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_e4c7bf92a2047e04).
+
+- [`archive\mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8176)
+
+  The FILE will NOT be closed when mz_zip_reader_end() is called.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_init_cfile(pZip := input_pZip; pFile := input_pFile; archive_size := input_archive_size; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:228](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L228) · [miniz_zip.h:229](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L229)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_7636df47a151009c).
+
+- [`archive\mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L7482)
+
+  actual_archive_size is the true total size of the archive, which may be smaller than the file's actual size on disk. If zero the entire file is treated as the archive.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_init_file(pZip := input_pZip; pFilename := input_pFilename; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:222](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L222) · [miniz_zip.h:223](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L223)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3d02419a21deb369).
+
+- [`archive\mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7546)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_init_file_v2(pZip := input_pZip; pFilename := input_pFilename; flags := input_flags; file_start_ofs := input_file_start_ofs; archive_size := input_archive_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:224](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L224)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0fa82d35d7c05e01).
+
+- [`archive\mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L7859)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_init_mem(pZip := input_pZip; pMem := input_pMem; size := input_size; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:217](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L217)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_292fc6aa020da570).
+
+- [`archive\mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L7638)
+
+  Returns -1 if the file cannot be found.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_locate_file(pZip := input_pZip; pName := input_pName; pComment := input_pComment; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:277](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L277) · [miniz_zip.h:278](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L278)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_84c7483c28731ef1).
+
+- [`archive\mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7769)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_reader_locate_file_v2(pZip := input_pZip; pName := input_pName; pComment := input_pComment; flags := input_flags; file_index := input_file_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:279](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L279)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f4f78a04726e62a3).
+
+- [`archive\mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L8412)
+
+  Note for the archive to be valid, it *must* have been finalized before ending (this function will not do it for you).
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_end(pZip := input_pZip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:428](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L428) · [miniz_zip.h:429](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L429)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_20b479f72a9b9e72).
+
+- [`archive\mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L8418)
+
+  An archive must be manually finalized by calling this function for it to be valid.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_finalize_archive(pZip := input_pZip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:420](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L420) · [miniz_zip.h:421](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L421)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_70e24b1555acbb44).
+
+- [`archive\mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L8208)
+
+  The heap block will be allocated using the mz_zip_archive's alloc/realloc callbacks.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_finalize_heap_archive(pZip := input_pZip; ppBuf := input_ppBuf; pSize := input_pSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:424](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L424) · [miniz_zip.h:425](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L425)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_9aa063607a9573ca).
+
+- [`archive\mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L7912)
+
+  The output is streamable, i.e. file_ofs in mz_file_write_func always increases only by n
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_init(pZip := input_pZip; existing_size := input_existing_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:361](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L361) · [miniz_zip.h:362](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L362)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_5d3c30f1d34ec896).
+
+- [`archive\mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8159)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_init_cfile(pZip := input_pZip; pFile := input_pFile; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:371](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L371)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d3f3879afaa98d9e).
+
+- [`archive\mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L7496)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_init_file(pZip := input_pZip; pFilename := input_pFilename; size_to_reserve_at_beginning := input_size_to_reserve_at_beginning)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:369](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L369)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_67c431d4531c4df0).
+
+- [`archive\mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7606)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_init_file_v2(pZip := input_pZip; pFilename := input_pFilename; size_to_reserve_at_beginning := input_size_to_reserve_at_beginning; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:370](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L370)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_99d878f08204a54f).
+
+- [`archive\mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L7439)
+
+  the archive is finalized the file's central directory will be hosed.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_init_from_reader(pZip := input_pZip; pFilename := input_pFilename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:379](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L379) · [miniz_zip.h:380](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L380)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d5809562365996a8).
+
+- [`archive\mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L7453)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_init_from_reader_v2(pZip := input_pZip; pFilename := input_pFilename; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:381](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L381)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f3820213b9243617).
+
+- [`archive\mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L8222)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_init_heap(pZip := input_pZip; size_to_reserve_at_beginning := input_size_to_reserve_at_beginning; initial_allocation_size := input_initial_allocation_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:365](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L365)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ea7a21b05a1a8db5).
+
+- [`archive\mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8238)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_init_heap_v2(pZip := input_pZip; size_to_reserve_at_beginning := input_size_to_reserve_at_beginning; initial_allocation_size := input_initial_allocation_size; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:366](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L366)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d44c78959e5cd605).
+
+- [`archive\mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L7926)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_writer_init_v2(pZip := input_pZip; existing_size := input_existing_size; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:363](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L363)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_db91236935cc660b).
+
+- [`archive\mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L8508)
+
+  Important: This must be done before passing the struct to any mz_zip functions.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\mz_zip_zero_struct(pZip := input_pZip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_zip.h:238](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L238) · [miniz_zip.h:239](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L239)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0719b95f14a76238).
+
+- [`archive\unzClose`](../../docs/core_catalog/bindings/archive.lm2#L8863)
+
+  Open a Zip file, like unz64Open, but provide a set of file low level API for read/write the zip file (see ioapi.h)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzClose(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.c:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L663) · [unzip.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L194)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_e62997b436c6391e).
+
+- [`archive\unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L8800)
+
+  Compare two filenames (fileName1,fileName2). If iCaseSensitivity = 1, comparison is case sensitive (like strcmp) If iCaseSensitivity = 2, comparison is not case sensitive (like strcmpi or strcasecmp) If iCaseSensitivity = 0, case sensitivity is default of your operating system (like 1 on Unix, 2 on Windows)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzOpen(path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L157) · [unzip.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L167)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_7ffb05db4a74ddd6).
+
+- [`archive\unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L8989)
+
+  Open a Zip file. path contain the full pathname (by example, on a Windows XP computer "c:\\zlib\\zlib113.zip" or on an Unix computer "zlib/zlib113.zip". If the zipfile cannot be opened (file don't exist or in not valid), the return value is NULL. Else, the return value is a unzFile Handle, usable with other function of this unzip package. the "64" function take a const void* pointer, because the path is just the value passed to the open64_file_func callback. Under Windows, if UNICODE is defined, using fill_fopen64_filefunc, the path is a pointer to a wide unicode string (LPCTSTR is LPCWSTR), so const char* does not describe the reality
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzOpen2(path := input_path; pzlib_filefunc_def := input_pzlib_filefunc_def)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L169) · [unzip.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L185)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_26f05af6945b412b).
+
+- [`archive\unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L9046)
+
+  Open a Zip file, like unzOpen, but provide a set of file low level API for read/write the zip file (see ioapi.h)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzOpen2_64(path := input_path; pzlib_filefunc_def := input_pzlib_filefunc_def)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L187) · [unzip.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L192)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_0cef6383b6d85974).
+
+- [`archive\unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L8810)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzOpen64(path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [unzip.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L168)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_df6cfdd7f86c6f30).
+
+- [`archive\unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L8926)
+
+  Repair a ZIP file (missing central directory)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\unzRepair(file := input_file; fileOut := input_fileOut; fileOutTmp := input_fileOutTmp; nRecovered := input_nRecovered; bytesRecovered := input_bytesRecovered)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mztools.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/mztools.h#L20) · [mztools.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/mztools.h#L25)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_8eee807b56a7a573).
+
+- [`archive\zip_close`](../../docs/core_catalog/bindings/archive.lm2#L309)
+
+  Closes the zip archive, releases resources - always finalize.
+
+  **Upstream usage excerpt:**
+
+  ```c
+  for (i = file_start; i < argc; i++) {
+    const char *fname = argv[i];
+
+    if (zip_entry_open(zip, fname) != 0) {
+      fprintf(stderr, "Error: cannot create entry '%s'\n", fname);
+      zip_close(zip);
+      return 1;
+    }
+    if (zip_entry_fwrite(zip, fname) != 0) {
+      fprintf(stderr, "Error: cannot write '%s'\n", fname);
+      zip_entry_close(zip);
+      zip_close(zip);
+      return 1;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
+
+  Source: [zip.h:211](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L211) · [zip.h:216](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L216)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_8ac385023df4bdf0).
+
+- [`archive\zip_create`](../../docs/core_catalog/bindings/archive.lm2#L349)
+
+  Creates a new archive and puts files into a single zip archive.
+
+  **Result:** the return code - 0 on success, negative number (< 0) on error.
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_create(zipname := input_zipname; filenames := input_filenames; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:690](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L690) · [zip.h:699](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L699)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_cd79a07b71af3108).
+
+- [`archive\zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L315)
+
+  Closes the zip archive, releases resources - always finalize. This function is an alias for zip_close function.
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_cstream_close(zip := input_zip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:680](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L680) · [zip.h:686](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L686)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_51d14c89a1023d41).
+
+- [`archive\zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L742)
+
+  Opens zip archive from existing FILE stream with compression level using the given mode. The stream will not be closed when calling zip_close.
+
+  **Result:** the zip archive handler or NULL on error
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_cstream_open(stream := input_stream; level := input_level; mode := input_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:645](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L645) · [zip.h:659](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L659)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_605708a1f79615e9).
+
+- [`archive\zip_open`](../../docs/core_catalog/bindings/archive.lm2#L384)
+
+  Opens zip archive with compression level using the given mode.
+
+  **Result:** the zip archive handler or NULL on error
+
+  **Upstream usage excerpt:**
+
+  ```c
+  char **entry_filters = (nentries > 0) ? &argv[entry_start] : NULL;
+
+  if (password) {
+    zip = zip_open_with_password(archive, 0, 'r', password);
+  } else {
+    zip = zip_open(archive, 0, 'r');
+  }
+  if (!zip) {
+    fprintf(stderr, "Error: cannot open '%s'\n", archive);
+    return 1;
+  }
+
+  printf("Archive:  %s\n", archive);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
+
+  Source: [zip.h:147](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L147) · [zip.h:159](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L159)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_04eb4cc70b84b6f0).
+
+- [`archive\zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L424)
+
+  Opens zip archive with a password for encryption/decryption using Traditional PKWARE Encryption.
+
+  **Result:** the zip archive handler or NULL on error
+
+  **Upstream usage excerpt:**
+
+  ```c
+  int entry_start = positional_start + 1;
+  int nentries = argc - entry_start;
+  char **entry_filters = (nentries > 0) ? &argv[entry_start] : NULL;
+
+  if (password) {
+    zip = zip_open_with_password(archive, 0, 'r', password);
+  } else {
+    zip = zip_open(archive, 0, 'r');
+  }
+  if (!zip) {
+    fprintf(stderr, "Error: cannot open '%s'\n", archive);
+    return 1;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
+
+  Source: [zip.h:179](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L179) · [zip.h:191](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L191)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_91cecfc8b91873e3).
+
+- [`archive\zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L321)
+
+  Close zip archive releases resources.
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_stream_close(zip := input_zip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:636](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L636) · [zip.h:643](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L643)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_852d4628b1e51572).
+
+- [`archive\zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L690)
+
+  Copy zip archive stream output buffer.
+
+  **Result:** copy size
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_stream_copy(zip := input_zip; buf := input_buf; bufsize := input_bufsize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:624](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L624) · [zip.h:633](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L633)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_3e8e7542a5e49038).
+
+- [`archive\zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L503)
+
+  Opens zip archive stream into memory.
+
+  **Result:** the zip archive handler or NULL on error
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_stream_open(stream := input_stream; size := input_size; level := input_level; mode := input_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:569](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L569) · [zip.h:584](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L584)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_6cf5f7a2e65c7a2d).
+
+- [`archive\zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L483)
+
+  Opens zip archive stream into memory with a password.
+
+  **Result:** the zip archive handler or NULL on error
+
+  **Call shape:**
+
+  ```lm2
+  archive\kuba_zip\zip_stream_open_with_password(stream := input_stream; size := input_size; level := input_level; mode := input_mode; password := input_password)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:587](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L587) · [zip.h:599](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L599)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_f55c5dab39ed07d4).
 
 ### Files and byte streams
 
@@ -364,46 +3199,613 @@ The example check expects: `3`.
 | `file`, `p`, `stream` | File, stream or match-finder state. Pass the object prepared by the matching open/init operation and retain it between successive operations. |
 | `name`, `path`, `mode`, `pos`, `origin`, `offset`, `processedSize`, `flush` | The name and open mode select a file; position and origin specify a seek. processedSize reports transferred bytes, while flush controls buffered-write completion. |
 
-- [`archive\FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4969)
-- [`archive\FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4974)
-- [`archive\FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4979)
-- [`archive\File_Close`](../../docs/core_catalog/bindings/archive.lm2#L4984)
-- [`archive\File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L4989)
-- [`archive\File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L5434)
-- [`archive\File_Read`](../../docs/core_catalog/bindings/archive.lm2#L5364)
-- [`archive\File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L3991)
-- [`archive\File_Write`](../../docs/core_catalog/bindings/archive.lm2#L5369)
-- [`archive\InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5445)
-- [`archive\InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5450)
-- [`archive\LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L3308)
-- [`archive\LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L3338)
-- [`archive\LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L3364)
-- [`archive\LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L4760)
-- [`archive\OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5455)
-- [`archive\OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5460)
-- [`archive\SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L3219)
-- [`archive\SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L3296)
-- [`archive\gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L12803) — Clear the error and end-of-file flags for file.
-- [`archive\gzclose`](../../docs/core_catalog/bindings/archive.lm2#L12808) — Flush all pending output for file, if necessary, close file and deallocate the (de)compression state.
-- [`archive\gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L12813)
-- [`archive\gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L12818) — Same as gzclose(), but gzclose_r() is only for use when reading, and gzclose_w() is only for use when writing or appending.
-- [`archive\gzeof`](../../docs/core_catalog/bindings/archive.lm2#L12828)
-- [`archive\gzflush`](../../docs/core_catalog/bindings/archive.lm2#L12185)
-- [`archive\gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L12833) — Read and decompress one byte from file. gzgetc returns this byte or -1 in case of end of file or error.
-- [`archive\gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L12838)
-- [`archive\gzopen`](../../docs/core_catalog/bindings/archive.lm2#L12932)
-- [`archive\gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L12937)
-- [`archive\gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L12966)
-- [`archive\gzprintf`](../../docs/core_catalog/bindings/archive.lm2#L12427)
-- [`archive\gzputc`](../../docs/core_catalog/bindings/archive.lm2#L12174) — Compress and write c, converted to an unsigned char, into file. gzputc returns the value that was written, or -1 in case of error.
-- [`archive\gzputs`](../../docs/core_catalog/bindings/archive.lm2#L12403) — Compress and write the given null-terminated string s to file, excluding the terminating null character.
-- [`archive\gzread`](../../docs/core_catalog/bindings/archive.lm2#L12375) — Read and decompress up to len uncompressed bytes from file into buf.
-- [`archive\gzseek`](../../docs/core_catalog/bindings/archive.lm2#L12357)
-- [`archive\gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L12362)
-- [`archive\gztell`](../../docs/core_catalog/bindings/archive.lm2#L12739)
-- [`archive\gztell64`](../../docs/core_catalog/bindings/archive.lm2#L12744)
-- [`archive\gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L12380) — Compress and write the len uncompressed bytes at buf to file. gzwrite returns the number of uncompressed bytes written, or 0 in case of error or if len is 0.
-- [`archive\zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11306)
+- [`archive\FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5513)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\FileInStream_CreateVTable(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zFile.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L77)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1ae921a255d716a5).
+
+- [`archive\FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5522)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\FileOutStream_CreateVTable(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zFile.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L87)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e5c38d8c75813511).
+
+- [`archive\FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5531)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\FileSeqInStream_CreateVTable(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zFile.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L67)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ba03e4c3ec966d20).
+
+- [`archive\File_Close`](../../docs/core_catalog/bindings/archive.lm2#L5906)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\File_Close(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zFile.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L46)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bfcf00c1bb1e0d60).
+
+- [`archive\File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5918)
+
+  ReadFile and WriteFile functions in Windows have BUG: If you Read or Write 64MB or more (probably min_failure_size = 64MB - 32KB + 1) from/to Network file, it returns ERROR_NO_SYSTEM_RESOURCES (Insufficient system resources exist to complete the requested service). Probably in some version of Windows there are problems with other sizes: for 32 MB (maybe also for 16 MB). And message can be "Network connection was lost"
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\File_Construct(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zFile.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.c#L26) · [7zFile.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L37)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_cef4c69fcb86a3ed).
+
+- [`archive\File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L4708)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\File_GetLength(p := input_p; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zFile.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L55)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1c281f14de85fefe).
+
+- [`archive\File_Read`](../../docs/core_catalog/bindings/archive.lm2#L4682)
+
+  reads max(*size, remain file's size) bytes
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\File_Read(p := input_p; data := input_data; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zFile.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L48) · [7zFile.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L49)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_88b7ec68c55a7bc7).
+
+- [`archive\File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L4696)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\File_Seek(p := input_p; pos := input_pos; origin := input_origin)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zFile.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L54)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_8adcec46ac4d9fed).
+
+- [`archive\File_Write`](../../docs/core_catalog/bindings/archive.lm2#L4667)
+
+  writes *size bytes
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\File_Write(p := input_p; data := input_data; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zFile.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L51) · [7zFile.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L52)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2ac31661116890ca).
+
+- [`archive\InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L4646)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\InFile_Open(p := input_p; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zFile.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L39)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_9230b9fb3288f6ac).
+
+- [`archive\InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L4628)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\InFile_OpenW(p := input_p; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zFile.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L43)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b9e19c1fd3036a0a).
+
+- [`archive\LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L3272)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LookInStream_LookRead(stream := input_stream; buf := input_buf; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zTypes.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L402)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_601d0a1570807f6a).
+
+- [`archive\LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L3286)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LookInStream_Read(stream := input_stream; buf := input_buf; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zTypes.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L407)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5d8f69b62c82dc20).
+
+- [`archive\LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L3303)
+
+  reads via ILookInStream::Read
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LookInStream_Read2(stream := input_stream; buf := input_buf; size := input_size; errorType := input_errorType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zTypes.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L405) · [7zTypes.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L406)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_56f634c61f74c9bb).
+
+- [`archive\LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L3258)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LookInStream_SeekTo(stream := input_stream; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zTypes.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L403)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_abcac241f253cb48).
+
+- [`archive\OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L4652)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\OutFile_Open(p := input_p; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zFile.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L40)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bb3fcdeabc8cc937).
+
+- [`archive\OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L4634)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\OutFile_OpenW(p := input_p; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zFile.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L44)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_28118bd0c223b982).
+
+- [`archive\SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L3332)
+
+  SRes SeqInStream_Read(ISeqInStreamPtr stream, void *buf, size_t size); SRes SeqInStream_Read2(ISeqInStreamPtr stream, void *buf, size_t size, SRes errorType);
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\SeqInStream_ReadByte(stream := input_stream; buf := input_buf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zStream.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zStream.c#L30) · [7zTypes.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L353)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3af223889aafd1b0).
+
+- [`archive\SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L3318)
+
+  try to read as much as avail in stream and limited by (*processedSize)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\SeqInStream_ReadMax(stream := input_stream; buf := input_buf; processedSize := input_processedSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zStream.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zStream.c#L1) · [7zTypes.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L350)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e604efaf8baf89a2).
+
+- [`archive\gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L9980)
+
+  Return the error message for the last error which occurred on file. If errnum is not NULL, *errnum is set to zlib error number. If an error occurred in the file system and not in the compression library, *errnum is set to Z_ERRNO and the application may consult errno to get the exact error code. The error is reported by gzerror() as soon as it is detected, which may be before all of the data read prior to the error has been returned.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzclearerr(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzlib.c:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L534) · [zlib.h:1785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1785)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_1810fb9c7e729028).
+
+- [`archive\gzclose`](../../docs/core_catalog/bindings/archive.lm2#L9920)
+
+  Return true (1) if file is being copied directly while reading, or false (0) if file is a gzip stream being decompressed.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzclose(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzclose.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzclose.c#L8) · [zlib.h:1736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1736)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_6d54667e67cd07d8).
+
+- [`archive\gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L9928)
+
+  Flush all pending output for file, if necessary, close file and deallocate the (de)compression state. Note that once file is closed, you cannot call gzerror with file, since its structures have been deallocated. gzclose must not be called more than once on the same file, just as free must not be called more than once on the same allocation.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzclose_r(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzread.c:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzread.c#L703) · [zlib.h:1760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1760)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_79a3d1a6a6c1cc3e).
+
+- [`archive\gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L9934)
+
+  -- see zlib.h --
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzclose_w(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzwrite.c:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L701) · [zlib.h:1773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1773)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_031f6828d460df24).
+
+- [`archive\gzeof`](../../docs/core_catalog/bindings/archive.lm2#L9949)
+
+  ZEXTERN z_off_t ZEXPORT gzoffset(gzFile file);
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzeof(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzlib.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L501) · [zlib.h:1710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1710)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_170b26f56b8111e3).
+
+- [`archive\gzflush`](../../docs/core_catalog/bindings/archive.lm2#L10318)
+
+  Push c back onto the stream for file to be read as the first character on the next read. At least one character of push-back is always allowed. gzungetc() returns the character pushed, or -1 on failure. gzungetc() will fail if c is -1, and may fail if a character has been pushed but not read yet. If gzungetc is used immediately after gzopen or gzdopen, at least the output buffer size of pushed characters is allowed. (See gzbuffer above.) The pushed character will be discarded if the stream is repositioned with gzseek() or gzrewind().
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzflush(file := input_file; flush := input_flush)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzwrite.c:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L637) · [zlib.h:1638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1638)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_39c9b673b8c6afb6).
+
+- [`archive\gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L9956)
+
+  Compress and write c, converted to an unsigned char, into file. gzputc returns the value that was written, or -1 in case of error.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzgetc(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzread.c:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzread.c#L509) · [zlib.h:1615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1615)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_be5fc5f0501c8383).
+
+- [`archive\gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L9962)
+
+  backward compatibility
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzgetc_(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zlib.h:1971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1971) · [zlib.h:1971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1971)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_d9c28913cbc51c6e).
+
+- [`archive\gzopen`](../../docs/core_catalog/bindings/archive.lm2#L9993)
+
+  -- see zlib.h --
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzopen(arg1 := input_arg1; arg2 := input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzlib.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L292) · [zlib.h:2026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2026)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_17cd3a7d21342928).
+
+- [`archive\gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L10002)
+
+  provide 64-bit offset functions if _LARGEFILE64_SOURCE defined, and/or change the regular functions to 64 bits if _FILE_OFFSET_BITS is 64 (if both are true, the application gets the *64 functions, and the regular functions are changed to 64 bits) -- in case these are set on systems without large file support, _LFS64_LARGEFILE must also be true, except on native Windows, where 64-bit offsets are always available
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzopen64(arg1 := input_arg1; arg2 := input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzlib.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L297) · [zlib.h:1981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1981)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_51bf3d064f33db40).
+
+- [`archive\gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L10396)
+
+  -- see zlib.h --
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzopen_w(path := input_path; mode := input_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzlib.c:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L319) · [zlib.h:2053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2053)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_08c1d54b709ca484).
+
+- [`archive\gzprintf`](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_5b87b4f410281082)
+
+  Compress and write nitems items of size size from buf to file, duplicating the interface of stdio's fwrite(), with size_t request and return types. If the library defines size_t, then z_size_t is identical to size_t. If not, then z_size_t is an unsigned integer type that can contain a pointer.
+
+  **Call form:** variadic arguments require a finite typed specialization
+
+  Source: [zlib.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1538) · [zlib.h:1556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1556)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_5b87b4f410281082).
+
+- [`archive\gzputc`](../../docs/core_catalog/bindings/archive.lm2#L10303)
+
+  Read and decompress bytes from file into buf, until len-1 characters are read, or until a newline character is read and transferred to buf, or an end-of-file condition is encountered. If any characters are read or if len is one, the string is terminated with a null character. If no characters are read due to an end-of-file or len is less than one, then the buffer is left untouched.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzputc(file := input_file; c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzwrite.c:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L321) · [zlib.h:1596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1596)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_3d5b0067bcb615e0).
+
+- [`archive\gzputs`](../../docs/core_catalog/bindings/archive.lm2#L10208)
+
+  Convert, format, compress, and write the arguments (...) to file under control of the string format, as in fprintf. gzprintf returns the number of uncompressed bytes actually written, or a negative zlib error code in case of error. The number of uncompressed bytes written is limited to 8191, or one less than the buffer size given to gzbuffer(). The caller should assure that this limit is not exceeded. If it is exceeded, then gzprintf() will return an error (0) with nothing written.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzputs(file := input_file; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzwrite.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L364) · [zlib.h:1560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1560)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_35d590cff62f0579).
+
+- [`archive\gzread`](../../docs/core_catalog/bindings/archive.lm2#L10239)
+
+  Dynamically update the compression level and strategy for file. See the description of deflateInit2 for the meaning of these parameters. Previously provided data is flushed before applying the parameter changes.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzread(file := input_file; buf := input_buf; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzread.c:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzread.c#L424) · [zlib.h:1450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1450)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_7dbf06d55aafa756).
+
+- [`archive\gzseek`](../../docs/core_catalog/bindings/archive.lm2#L10287)
+
+  -- see zlib.h --
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzseek(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzlib.c:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L441) · [zlib.h:2027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2027)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_87e00f770687a721).
+
+- [`archive\gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L10272)
+
+  -- see zlib.h --
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzseek64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzlib.c:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L371) · [zlib.h:1990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1990)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0b19132193476a02).
+
+- [`archive\gztell`](../../docs/core_catalog/bindings/archive.lm2#L9909)
+
+  -- see zlib.h --
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gztell(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzlib.c:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L464) · [zlib.h:2028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2028)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_298564dd244a2d0a).
+
+- [`archive\gztell64`](../../docs/core_catalog/bindings/archive.lm2#L9893)
+
+  -- see zlib.h --
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gztell64(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzlib.c:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L449) · [zlib.h:1991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1991)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_d7b505a2f7facb20).
+
+- [`archive\gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L10257)
+
+  Read and decompress up to nitems items of size size from file into buf, otherwise operating as gzread() does. This duplicates the interface of stdio's fread(), with size_t request and return types. If the library defines size_t, then z_size_t is identical to size_t. If not, then z_size_t is an unsigned integer type that can contain a pointer.
+
+  **Call shape:**
+
+  ```lm2
+  archive\zlib\gzwrite(file := input_file; buf := input_buf; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gzwrite.c:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L269) · [zlib.h:1498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1498)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_941515acb3004feb).
+
+- [`archive\zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L9705)
+
+  Same than zipOpenNewFileInZip4, except versionMadeBy : value for Version made by field flag : value for flag field (compression level info will be added)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipWriteInFileInZip(file := input_file; buf := input_buf; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L308) · [zip.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L315)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_47af86519d9a5e47).
 
 ### Buffers and repeated-sequence matching
 
@@ -415,54 +3817,753 @@ The example check expects: `3`.
 | `distances`, `num`, `lim`, `lookahead`, `offset`, `origin` | For a match finder, distances receives match lengths and distances, and num specifies positions to skip. In seek operations, offset and origin specify the stream position. |
 | `pImage`, `w`, `h`, `num_chans`, `pLen_out`, `flip` | The PNG helper takes pixels, width, height, channel count and row direction; pLen_out receives the encoded image length. |
 
-- [`archive\Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5396)
-- [`archive\Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L3631)
-- [`archive\Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L4353)
-- [`archive\Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L3548)
-- [`archive\Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L4929)
-- [`archive\DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L4939)
-- [`archive\DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L3553)
-- [`archive\DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L4944)
-- [`archive\DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L4241)
-- [`archive\Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5401)
-- [`archive\Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L3636)
-- [`archive\LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1509) — Read lz4file content to buffer. `lz4f` must use LZ4_readOpen to set first. `buf` read data buffer. `size` read data buffer size.
-- [`archive\LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L1986) — Close lz4file handle. `lz4f` must use LZ4_readOpen to set first.
-- [`archive\LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2002) — Opens an LZ4 file for reading.
-- [`archive\LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1296) — v1.11.0+ Same as LZ4F_readOpen(), with all allocations performed by @customMem : the handle, its buffers, and its decompression context, up to LZ4F_readClose().
-- [`archive\LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1087) — v1.11.0+ Moves the reading position within decoded data, like fseek(). @origin : SEEK_SET (from the beginning) or SEEK_CUR (from current position).
-- [`archive\LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L1991)
-- [`archive\LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L1521) — Write buffer to lz4file. `lz4f` must use LZ4F_writeOpen to set first. `buf` write data buffer. `size` write data buffer size.
-- [`archive\LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2012) — Close lz4file handle. `lz4f` must use LZ4F_writeOpen to set first.
-- [`archive\LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2024) — Opens an LZ4 file for writing.
-- [`archive\LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1366) — v1.11.0+ Same as LZ4F_writeOpen(), with all allocations performed by @customMem : the handle, its buffer, and its compression context, up to LZ4F_writeClose().
-- [`archive\LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L3442)
-- [`archive\Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L5352)
-- [`archive\Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L5179)
-- [`archive\Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L5184)
-- [`archive\SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5194)
-- [`archive\SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5199)
-- [`archive\SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L3376)
-- [`archive\SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L3381)
-- [`archive\SzFree`](../../docs/core_catalog/bindings/archive.lm2#L3182)
-- [`archive\SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L3187)
-- [`archive\SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L4840)
-- [`archive\fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11585)
-- [`archive\fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11590)
-- [`archive\fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L11544)
-- [`archive\tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L8397)
-- [`archive\tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L8509)
-- [`archive\tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L8526)
-- [`archive\zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L10995)
-- [`archive\zipClose`](../../docs/core_catalog/bindings/archive.lm2#L10984)
-- [`archive\zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11485)
-- [`archive\zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L11513)
-- [`archive\zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L11518)
-- [`archive\zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L11318)
-- [`archive\zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L11350)
-- [`archive\zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L11355)
-- [`archive\zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L11337)
-- [`archive\zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L11323)
-- [`archive\zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L11419)
+- [`archive\Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L4397)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Bt3Zip_MatchFinder_GetMatches(p := input_p; distances := input_distances)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [LzFind.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L150)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f66efaa964e1378f).
+
+- [`archive\Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L4348)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Bt3Zip_MatchFinder_Skip(p := input_p; num := input_num)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [LzFind.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L153)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f5de13fc57269c4c).
+
+- [`archive\Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L4040)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Buf_Create(p := input_p; size := input_size; alloc := input_alloc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zBuf.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L18)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0c38f24d9a2682f0).
+
+- [`archive\Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L4026)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Buf_Free(p := input_p; alloc := input_alloc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zBuf.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L19)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1b70b6dc7a2d51c0).
+
+- [`archive\Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L5436)
+
+  7zBuf.c -- Byte Buffer 2017-04-03 : Igor Pavlov : Public domain
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Buf_Init(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zBuf.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.c#L1) · [7zBuf.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L17)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_63c5cf29c35b6006).
+
+- [`archive\DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5474)
+
+  7zBuf2.c -- Byte Buffer 2017-04-03 : Igor Pavlov : Public domain
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\DynBuf_Construct(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zBuf2.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf2.c#L1) · [7zBuf.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L28)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c48af674e304c716).
+
+- [`archive\DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L4051)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\DynBuf_Free(p := input_p; alloc := input_alloc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zBuf.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L31)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_80f32b08facb9c83).
+
+- [`archive\DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L5479)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\DynBuf_SeekToBeg(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zBuf.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L29)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_14104f65dd6358ab).
+
+- [`archive\DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L4067)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\DynBuf_Write(p := input_p; buf := input_buf; size := input_size; alloc := input_alloc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zBuf.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L30)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_98a720ba8fdfaefb).
+
+- [`archive\Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L4403)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Hc3Zip_MatchFinder_GetMatches(p := input_p; distances := input_distances)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [LzFind.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L151)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5d5cb52426b75b50).
+
+- [`archive\Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L4354)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Hc3Zip_MatchFinder_Skip(p := input_p; num := input_num)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [LzFind.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L154)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3dc5590b434607c3).
+
+- [`archive\LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1761)
+
+  Read lz4file content to buffer. `lz4f` must use LZ4_readOpen to set first. `buf` read data buffer. `size` read data buffer size.
+
+  **Result:** : number of bytes read, 0 at end of file, or an error code (can be tested using LZ4F_isError()).
+  A file ending within a frame (truncated) is reported as an error (ERROR_io_read).
+  After a decoding error (corrupted data), it keeps returning that error, until a backward LZ4F_seek().
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_read(lz4fRead := input_lz4fRead; buf := input_buf; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4file.h:74](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L74) · [lz4file.h:83](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L83)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_be6f4b92f91ba64e).
+
+- [`archive\LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L2455)
+
+  Close lz4file handle. `lz4f` must use LZ4_readOpen to set first.
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_readClose(lz4fRead := input_lz4fRead)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4file.h:104](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L104) · [lz4file.h:108](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L108)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_67cb41926cdfbb18).
+
+- [`archive\LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2201)
+
+  Opens an LZ4 file for reading. Note that the FILE* handle `fp` must be opened in binary mode.
+
+  **Result:** LZ4F_OK_NoError on success, or error code on failure.
+  Can be tested with LZ4F_isError().
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_readOpen(lz4fRead := input_lz4fRead; fp := input_fp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4file.h:51](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L51) · [lz4file.h:66](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L66)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_32e69b164d929bb7).
+
+- [`archive\LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2217)
+
+  v1.11.0+ Same as LZ4F_readOpen(), with all allocations performed by @customMem : the handle, its buffers, and its decompression context, up to LZ4F_readClose().
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_readOpen_advanced(lz4fRead := input_lz4fRead; fp := input_fp; customMem := input_customMem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4file.h:68](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L68) · [lz4file.h:72](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L72)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_027bf0813a7a4eb3).
+
+- [`archive\LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1742)
+
+  v1.11.0+ Moves the reading position within decoded data, like fseek(). : SEEK_SET (from the beginning) or SEEK_CUR (from current position). SEEK_END is not supported. Seeking forward decodes and discards data up to the requested position. Seeking backward requires the FILE* to be seekable : decoding restarts from the closest preceding resume point, recorded automatically while reading : frame starts, and block starts within frames using independent blocks. Within frames using linked blocks, decoding restarts from the frame start : prefer independent blocks for files meant for random access.
+
+  **Result:** : 0 on success, or an error code (can be tested using LZ4F_isError()).
+  Seeking beyond the end of decoded data stops at the end, and returns an error.
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_seek(lz4fRead := input_lz4fRead; offset := input_offset; origin := input_origin)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4file.h:85](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L85) · [lz4file.h:97](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L97)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_66bf90bcd786c72d).
+
+- [`archive\LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L902)
+
+  v1.11.0+
+
+  **Result:** : current reading position within decoded data.
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_tell(lz4fRead := input_lz4fRead)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4file.h:99](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L99) · [lz4file.h:102](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L102)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_c34335bc4eeab175).
+
+- [`archive\LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L2052)
+
+  Write buffer to lz4file. `lz4f` must use LZ4F_writeOpen to set first. `buf` write data buffer. `size` write data buffer size.
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_write(lz4fWrite := input_lz4fWrite; buf := input_buf; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4file.h:136](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L136) · [lz4file.h:142](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L142)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_f695ee67bdc6b0ed).
+
+- [`archive\LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2508)
+
+  Close lz4file handle. `lz4f` must use LZ4F_writeOpen to set first.
+
+  **Result:** LZ4F_OK_NoError on success, or error code on failure,
+  including one from a previous LZ4F_write() : the frame is then incomplete.
+  Resources are released in all cases.
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_writeClose(lz4fWrite := input_lz4fWrite)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4file.h:144](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L144) · [lz4file.h:151](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L151)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_ca77e4e57f45a637).
+
+- [`archive\LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2235)
+
+  Opens an LZ4 file for writing. Note that the FILE* handle `fp` must be opened in write binary mode.
+
+  **Result:** LZ4F_OK_NoError on success, or error code on failure.
+  Can be tested with LZ4F_isError().
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_writeOpen(lz4fWrite := input_lz4fWrite; fp := input_fp; prefsPtr := input_prefsPtr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4file.h:112](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L112) · [lz4file.h:127](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L127)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_9f7c9d1543b4b367).
+
+- [`archive\LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2253)
+
+  v1.11.0+ Same as LZ4F_writeOpen(), with all allocations performed by @customMem : the handle, its buffer, and its compression context, up to LZ4F_writeClose().
+
+  **Call shape:**
+
+  ```lm2
+  archive\lz4\LZ4F_writeOpen_advanced(lz4fWrite := input_lz4fWrite; fp := input_fp; prefsPtr := input_prefsPtr; customMem := input_customMem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lz4file.h:129](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L129) · [lz4file.h:133](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L133)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_01133ac1c3853fb0).
+
+- [`archive\LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4078)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\LookToRead2_CreateVTable(p := input_p; lookahead := input_lookahead)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zTypes.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L423)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e185c0c5cb4c4dcc).
+
+- [`archive\Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L4490)
+
+  void Ppmd7z_EncodeSymbol(CPpmd7 *p, int symbol);
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Ppmd7z_EncodeSymbols(p := input_p; buf := input_buf; lim := input_lim)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Ppmd7.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L176) · [Ppmd7.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L177)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_cffad1c5bc3d1803).
+
+- [`archive\Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L5813)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Ppmd7z_Flush_RangeEnc(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Ppmd7.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L175)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_7a7443e8c6e09c65).
+
+- [`archive\Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L5818)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\Ppmd7z_Init_RangeEnc(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [Ppmd7.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L174)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_dc4661165c5a4a2b).
+
+- [`archive\SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5844)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\SecToLook_CreateVTable(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zTypes.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L434)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c83bc8c5436dd03e).
+
+- [`archive\SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5853)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\SecToRead_CreateVTable(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zTypes.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L444)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6c3761bb2a237aab).
+
+- [`archive\SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L3378)
+
+  7zAlloc.h -- Allocation functions 2023-03-04 : Igor Pavlov : Public domain
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\SzAlloc(p := input_p; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zAlloc.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zAlloc.h#L1) · [7zAlloc.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zAlloc.h#L11)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_46dd6a691edb7b39).
+
+- [`archive\SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L3389)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\SzAllocTemp(p := input_p; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zAlloc.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zAlloc.h#L14)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a8513a999a59f4c9).
+
+- [`archive\SzFree`](../../docs/core_catalog/bindings/archive.lm2#L3359)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\SzFree(p := input_p; address := input_address)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zAlloc.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zAlloc.h#L12)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0fde5807fe2e6492).
+
+- [`archive\SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L3365)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\SzFreeTemp(p := input_p; address := input_address)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7zAlloc.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zAlloc.h#L15)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6380116b057a9c7a).
+
+- [`archive\SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L4720)
+
+  **Call shape:**
+
+  ```lm2
+  archive\lzma_sdk\SzGetNextFolderItem(f := input_f; sd := input_sd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [7z.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L54)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b7c78653b4b87f51).
+
+- [`archive\fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L9755)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\fill_fopen64_filefunc(pzlib_filefunc_def := input_pzlib_filefunc_def)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ioapi.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L149)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_f85d4a1843b7361c).
+
+- [`archive\fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L9764)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\fill_fopen_filefunc(pzlib_filefunc_def := input_pzlib_filefunc_def)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ioapi.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L150)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_36a8aa57a3417ebf).
+
+- [`archive\fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L9731)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(p_filefunc64_32 := input_p_filefunc64_32; p_filefunc32 := input_p_filefunc32)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ioapi.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L173)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_9bd14a0bfea4b759).
+
+- [`archive\tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L6886)
+
+  strategy may be either MZ_DEFAULT_STRATEGY, MZ_FILTERED, MZ_HUFFMAN_ONLY, MZ_RLE, or MZ_FIXED
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\tdefl_create_comp_flags_from_zip_params(level := input_level; window_bits := input_window_bits; strategy := input_strategy)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_tdef.c:1461](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.c#L1461) · [miniz_tdef.h:184](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L184)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_fe101b284fd175d5).
+
+- [`archive\tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L7027)
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\tdefl_write_image_to_png_file_in_memory(pImage := input_pImage; w := input_w; h := input_h; num_chans := input_num_chans; pLen_out := input_pLen_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_tdef.h:73](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L73)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_8874763e3c9bfeae).
+
+- [`archive\tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L7009)
+
+  The caller must mz_free() the returned heap block (which will typically be larger than *pLen_out) when it's no longer needed.
+
+  **Call shape:**
+
+  ```lm2
+  archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(pImage := input_pImage; w := input_w; h := input_h; num_chans := input_num_chans; pLen_out := input_pLen_out; level := input_level; flip := input_flip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [miniz_tdef.c:1487](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.c#L1487) · [miniz_tdef.h:71](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L71)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_cb266e447308f882).
+
+- [`archive\zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L9376)
+
+  Return 0 if name is not in the central directory so far, 1 if it is, -1 if the central directory is invalid, -2 if out of memory, or ZIP_PARAMERROR if file is NULL.
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipAlreadyThere(file := input_file; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.c:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.c#L467) · [zip.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L335)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_117b749d313fa3eb).
+
+- [`archive\zipClose`](../../docs/core_catalog/bindings/archive.lm2#L9390)
+
+  Close the current file in the zipfile, for file opened with parameter raw=1 in zipOpenNewFileInZip2 uncompressed_size and crc32 are value for the uncompressed size
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipClose(file := input_file; global_comment := input_global_comment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L341) · [zip.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L347)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_b6ce2a1878178583).
+
+- [`archive\zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L8907)
+
+  Write data in the zipfile
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipCloseFileInZip(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L318) · [zip.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L322)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_ba5531c475088d1b).
+
+- [`archive\zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L9720)
+
+  Close the current file in the zipfile
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipCloseFileInZipRaw(file := input_file; uncompressed_size := input_uncompressed_size; crc32 := input_crc32)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L323) · [zip.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L327)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_33523d0cb3332d3e).
+
+- [`archive\zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L9362)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipCloseFileInZipRaw64(file := input_file; uncompressed_size := input_uncompressed_size; crc32 := input_crc32)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L331)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_cbfb00ff16015f23).
+
+- [`archive\zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L8955)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipOpen(pathname := input_pathname; append := input_append)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L117)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_1cd9d54730ac100a).
+
+- [`archive\zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L8974)
+
+  Note : there is no delete function into a zipfile. If you want delete file into a zipfile, you must open a zipfile, and create another Of course, you can use RAW reading and writing to copy the file you did not want delete
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipOpen2(pathname := input_pathname; append := input_append; globalcomment := input_globalcomment; pzlib_filefunc_def := input_pzlib_filefunc_def)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L133) · [zip.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L138)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_e6d33797337cf63e).
+
+- [`archive\zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L9033)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipOpen2_64(pathname := input_pathname; append := input_append; globalcomment := input_globalcomment; pzlib_filefunc_def := input_pzlib_filefunc_def)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L143)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_178e1f0e96ece663).
+
+- [`archive\zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L9017)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipOpen3(pathname := input_pathname; append := input_append; globalcomment := input_globalcomment; pzlib_filefunc64_32_def := input_pzlib_filefunc64_32_def)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L148)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_f83ead02103c95db).
+
+- [`archive\zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L9001)
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipOpen64(pathname := input_pathname; append := input_append)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L118)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_88278fe620d004fc).
+
+- [`archive\zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L9746)
+
+  Close the zipfile
+
+  **Call shape:**
+
+  ```lm2
+  archive\minizip\zipRemoveExtraInfoBlock(pData := input_pData; dataLen := input_dataLen; sHeader := input_sHeader)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [zip.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L349) · [zip.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L354)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_23b4d34b529f338e).
 
 [All operator groups](../operators.en.md) · [Archives and compression](archive.en.md)

@@ -10,8 +10,8 @@ Group: `image\sprite`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_aseprite | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L83269) | Load Aseprite animation documents into an owned ase_t containing frames, layers and pixel data. |
-| cute_spritebatch | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L83336) | Texture atlas bookkeeping and sprite batching through host-supplied texture and submission callbacks. |
+| cute_aseprite | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67680) | Load Aseprite animation documents into an owned ase_t containing frames, layers and pixel data. |
+| cute_spritebatch | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67722) | Texture atlas bookkeeping and sprite batching through host-supplied texture and submission callbacks. |
 
 ## Contents
 
@@ -31,7 +31,21 @@ An atlas packs several images into one texture. Register a premade atlas when av
 | `texture_id`, `w`, `h` | Existing atlas texture ID and dimensions. |
 | `sprites`, `sprite_count` | Atlas sprite descriptions and their count. |
 
-- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L83386)
+- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L67793)
+
+  Registers a premade atlas into the sprite batcher. This function is provided here mostly for convenience. Sometimes you may already have a pre-created atlas and want a simple way to draw all sprites through spritebatch.
+
+  **Call shape:**
+
+  ```lm2
+  image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(sb := input_sb; texture_id := input_texture_id; w := input_w; h := input_h; sprite_count := input_sprite_count; sprites := input_sprites)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_spritebatch.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L292) · [cute_spritebatch.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L301)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_d9a2f8c667816cf8).
 
 <a id="purpose-sprites"></a>
 ## Sprites and animation
@@ -47,39 +61,254 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 | `generate_texture_callback`, `delete_texture_callback`, `get_pixels_callback`, `batch_callback`, `sprites_sorter_callback`, `udata` | Callbacks for texture creation/release, pixel access, batch output and sorting; udata carries application data. |
 | `aseprite`, `memory`, `size`, `path`, `mem_ctx` | Aseprite document, memory/file source and allocation context. |
 
-- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L83288)
-- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L83299)
-- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L83277)
-- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L83426)
-- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L83431)
-- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L83400)
-- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L83436)
-- [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L83458)
-- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L83359)
-- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L83405)
-- [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L83370)
-- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L83347)
-- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L83416)
-- [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L83441)
-- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L83446)
+- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L67713)
+
+  **Call shape:**
+
+  ```lm2
+  image\sprite\cute_aseprite\cute_aseprite_free(aseprite := input_aseprite)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_aseprite.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_aseprite.h#L109)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.md#method-capi_eb71cc28916198ee).
+
+- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L67690)
+
+  **Call shape:**
+
+  ```lm2
+  image\sprite\cute_aseprite\cute_aseprite_load_from_file(path := input_path; mem_ctx := input_mem_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_aseprite.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_aseprite.h#L107)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.md#method-capi_b2567857a78fadec).
+
+- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L67704)
+
+  **Call shape:**
+
+  ```lm2
+  image\sprite\cute_aseprite\cute_aseprite_load_from_memory(memory := input_memory; size := input_size; mem_ctx := input_mem_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_aseprite.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_aseprite.h#L108)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.md#method-capi_99b452c5565428c3).
+
+- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L67882)
+
+  Clears buffers from `spritebatch_flush` in case you need to bail on rendering for any reason, such as working with deferred contexts.
+
+  **Call shape:**
+
+  ```lm2
+  image\sprite\cute_spritebatch\spritebatch_clear(sb := input_sb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_spritebatch.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L266) · [cute_spritebatch.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L268)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_4ed153e8708e1d06).
+
+- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L67863)
+
+  All textures created so far by `spritebatch_flush` will be considered as candidates for creating new internal texture atlases. Internal texture atlases compress images together inside of one texture to dramatically reduce draw calls. When an atlas is created, the most recently used `image_id` instances are prioritized, to ensure atlases are filled with images all drawn at the same time. As some textures cease to draw on screen, they "decay" over time. Once enough images in an atlas decay, the atlas is removed, and any "live" images in the atlas are used to create new atlases. Can be called every 1/N times `spritebatch_flush` is called.
+
+  **Call shape:**
+
+  ```lm2
+  image\sprite\cute_spritebatch\spritebatch_defrag(sb := input_sb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_spritebatch.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L270) · [cute_spritebatch.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L277)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_fecf3aa8bb805184).
+
+- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L67753)
+
+  If a match for `image_id` is found, the texture id and uv coordinates are looked up and returned as a sprite instance. This is sometimes useful to render sprites through an external mechanism, such as Dear ImGui. The return result will be valid until the next call to `spritebatch_defrag`.
+
+  **Call shape:**
+
+  ```lm2
+  image\sprite\cute_spritebatch\spritebatch_fetch(sb := input_sb; image_id := input_image_id; w := input_w; h := input_h)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_spritebatch.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L251) · [cute_spritebatch.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L254)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_2192b2a42c554c8c).
+
+- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L67872)
+
+  Sorts the internal sprites and flushes the buffer built by `spritebatch_push`. Will call the `submit_batch_fn` function for each batch of sprites and return them as an array. Any `image_id` within the `spritebatch_push` buffer that do not yet have a texture handle will request pixels from the image via `get_pixels_fn` and request a texture handle via `generate_texture_handle_fn`. Returns the number of batches created and submitted.
+
+  **Call shape:**
+
+  ```lm2
+  image\sprite\cute_spritebatch\spritebatch_flush(sb := input_sb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_spritebatch.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L259) · [cute_spritebatch.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L264)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_edf027e54d5ea7ce).
+
+- [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L67819)
+
+  **Call shape:**
+
+  ```lm2
+  image\sprite\cute_spritebatch\spritebatch_init(sb := input_sb; config := input_config; udata := input_udata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_spritebatch.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L279)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_a71dca423fcf2f97).
+
+- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L67734)
+
+  Useful for re-uploading pixels to the GPU. Invalidates the internal cache for a specific sprite. If this sprite resides in a texture atlas the entire atlas is recompiled. If the sprite resides in the lonely buffer only the individual texture gets recreated. You may want to beef up `lonely_buffer_count_till_flush` in the config `spritebatch_config_t` if you want to invalidate sprites often -- this can help prevent constantly invalidating internal atlases and recompiling them, and instead get your dynamic textures into the lonely buffer.
+
+  **Call shape:**
+
+  ```lm2
+  image\sprite\cute_spritebatch\spritebatch_invalidate(sb := input_sb; image_id := input_image_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_spritebatch.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L242) · [cute_spritebatch.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L249)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_65f09563ddaca1b9).
+
+- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L67771)
+
+  Ensures the image associated with your unique `image_id` is loaded up into spritebatch. This function pretends to draw a sprite referencing `image_id` but doesn't actually do any drawing at all. Use this function as an optimization to pre-load images you know will be drawn very soon, e.g. prefetch all ten images within a single animation just as it starts playing.
+
+  **Call shape:**
+
+  ```lm2
+  image\sprite\cute_spritebatch\spritebatch_prefetch(sb := input_sb; image_id := input_image_id; w := input_w; h := input_h)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_spritebatch.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L235) · [cute_spritebatch.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L240)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_30fa220f414eded9).
+
+- [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L67805)
+
+  Pushes a sprite onto an internal buffer. Does no other logic.
+
+  **Call shape:**
+
+  ```lm2
+  image\sprite\cute_spritebatch\spritebatch_push(sb := input_sb; sprite := input_sprite)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_spritebatch.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L232) · [cute_spritebatch.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L233)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_91dda54fc45d72ef).
+
+- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L67840)
+
+  Sets all function pointers originally defined in the `config` struct when calling `spritebatch_init`. Useful if DLL's are reloaded, or swapped, etc.
+
+  **Call shape:**
+
+  ```lm2
+  image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(sb := input_sb; batch_callback := input_batch_callback; get_pixels_callback := input_get_pixels_callback; generate_texture_callback := input_generate_texture_callback; delete_texture_callback := input_delete_texture_callback; sprites_sorter_callback := input_sprites_sorter_callback)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_spritebatch.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L345) · [cute_spritebatch.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L347)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_a4cd6d1af5ae1d8f).
+
+- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L67850)
+
+  Initializes a set of good default paramaters. The users must still set the four callbacks inside of `config`.
+
+  **Call shape:**
+
+  ```lm2
+  image\sprite\cute_spritebatch\spritebatch_set_default_config(config := input_config)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_spritebatch.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L349) · [cute_spritebatch.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L351)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_ae053d8d071335f5).
+
+- [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L67887)
+
+  **Call shape:**
+
+  ```lm2
+  image\sprite\cute_spritebatch\spritebatch_term(sb := input_sb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_spritebatch.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L280)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_5465e17ef7c86d30).
+
+- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L67893)
+
+  Increments internal timestamps on all textures, for use in `spritebatch_defrag`.
+
+  **Call shape:**
+
+  ```lm2
+  image\sprite\cute_spritebatch\spritebatch_tick(sb := input_sb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_spritebatch.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L256) · [cute_spritebatch.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L257)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_14dc1957bc8d46f2).
 
 <a id="example-capi_b2567857a78fadec"></a>
-### Example: `image\sprite\cute_aseprite_load_from_file`
+### Call template: `image\sprite\cute_aseprite_load_from_file`
 
 Verify that a guaranteed absent input file returns a native null document.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_bundles_extra_cute_aseprite_readonly_char_c40be75f2c: path
+        @: mem_ctx
+        return: @c.ase_t
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: image\sprite\cute_aseprite\prepared\cute_aseprite_load_from_file(request := activeRequest)
+            return: image\sprite\cute_aseprite_load_from_file(path := path; mem_ctx := mem_ctx)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
@@ -90,27 +319,29 @@ Conditions of this example:
 
 - Use a fixture directory where the named file is known not to exist; do not feed malformed memory to this loader because its parser contains assertions.
 
-The example check expects: `1`.
+The check expects the native result: `NULL`.
 
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx#L55) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx#L76)
+[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2#L65)
+
+Test execution status: `NOT_RUN`.
 
 <a id="example-capi_edf027e54d5ea7ce"></a>
-### Example: `image\sprite\spritebatch_flush`
+### Call template: `image\sprite\spritebatch_flush`
 
 Flush an initialized batch with no submitted sprites and verify that it emits zero batches.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        @c.spritebatch_t: sb
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: image\sprite\cute_spritebatch\prepared\spritebatch_flush(request := activeRequest)
+            return: image\sprite\spritebatch_flush(sb := sb)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
@@ -120,8 +351,14 @@ Conditions of this example:
 
 - Use spritebatch_init with a valid configuration and live synchronous callback registrations; no callback should run for this empty fixture. Terminate the batch after the test.
 
-The example check expects: `0`.
+The check expects the native result: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx#L51) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx#L72)
+The check observes the result and output data:
 
-[All operator groups](../operators.en.md)
+| Observation | Expected |
+| --- | --- |
+| Read the actual number of batch_callback invocations during this operation. | `0` |
+
+[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2#L70)
+
+Test execution status: `NOT_RUN`.

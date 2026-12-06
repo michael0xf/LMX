@@ -1,0 +1,72 @@
+C99Help_base_wavelib:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "base:wavelib"
+    []char: revision "2026-12-06"
+    []char: adapterFile "math.lm2"
+    []char: nativeFile "native/base_wavelib.lmx"
+    []char: methodGuide "help/base_wavelib.md#method-capi_083f8084ae837c48"
+    Brief:
+        []char: title "wavelib wavelets"
+        []char: summary "Discrete, packet and continuous wavelet transforms. Transform objects retain their selected wavelet, size and output layout."
+        []char: operation "Compute the default CWT scale count for eight input samples."
+        []char: nativeSymbol "getCWTScaleLength"
+        []char: cDeclaration "int getCWTScaleLength ( int N )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "snapshot 2025-12-12"
+        []char: license "BSD-3-Clause"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "wavelib — вейвлеты"
+            []char: summary "Дискретные, пакетные и непрерывные вейвлет-преобразования. Объект преобразования сохраняет выбранный вейвлет, размер и формат результата."
+            []char: operation "Вычисление стандартного числа масштабов CWT для восьми входных отсчётов."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        []char: entry "capi_083f8084ae837c48"
+        []char: adapter "math\\transform\\getCWTScaleLength"
+        []char: call "math\\transform\\getCWTScaleLength"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            int: N 8
+            return: int
+            run:
+                return: math\transform\getCWTScaleLength(N := N)
+    ---
+    Tests:
+        []char: file "base_wavelib.help.lm2"
+        []char: entry "C99Help_base_wavelib\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_base_wavelib\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Compute the default CWT scale count for eight input samples."
+        behavior:
+            return: int
+            check:
+                int: input00_00 8
+                int: actual00 C99Help_base_wavelib\Examples\usage\run(N := input00_00)
+                if: actual00 != (4)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c"
+            int: line 1506
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Returns int(log2(N/2)/0.4875); N = 8 gives int(2/0.4875)=4."
+            []char: sha256 "abedbddca76a6cd2a74a0b14eab2ce49fce13d482d4003b75f83bf7442a88e40"
+        upstream000:
+            []char: url "https://codeload.github.com/rafat/wavelib/tar.gz/7f61bf592f3c470b2a7d8199431fde821d7253ac"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/rafat/wavelib"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

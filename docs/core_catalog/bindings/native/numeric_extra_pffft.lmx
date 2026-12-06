@@ -1,0 +1,736 @@
+C99Native_numeric_extra_pffft:
+    []char: component "numeric_extra:pffft"
+    Types:
+        lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb:
+            []char: source "const PFFFTD_Setup *"
+            []char: role "parameter"
+        lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3:
+            []char: source "const PFFFT_Setup *"
+            []char: role "parameter"
+        lmx_numeric_extra_pffft_readonly_char_42fa51ed09:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_numeric_extra_pffft_readonly_double_4e3de740b5:
+            []char: source "const double *"
+            []char: role "parameter"
+        lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe:
+            []char: source "const float *"
+            []char: role "parameter"
+        lmx_numeric_extra_pffft_void_PFFFT_DEPRECATED_ca1a77dcd5:
+            []char: source "void PFFFT_DEPRECATED"
+            []char: role "result"
+    Entries:
+        capi_8e7e537cd920f1cf:
+            []char: symbol "pffastconv_apply"
+            []char: header "pffft/pffastconv.h"
+            []char: signature "PFFASTCONV_EXPORT int pffastconv_apply ( PFFASTCONV_Setup * s , const float * input , int inputLen , float * output , int applyFlush )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffastconv.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 174
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe"
+            Conditions:
+                []char: item0 "ifndef PFFASTCONV_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_afff1c9f7173eae8:
+            []char: symbol "pffastconv_destroy_setup"
+            []char: header "pffft/pffastconv.h"
+            []char: signature "PFFASTCONV_EXPORT void pffastconv_destroy_setup ( PFFASTCONV_Setup * )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffastconv.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 147
+            Conditions:
+                []char: item0 "ifndef PFFASTCONV_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_23848ec2258efce2:
+            []char: symbol "pffastconv_free"
+            []char: header "pffft/pffastconv.h"
+            []char: signature "PFFASTCONV_EXPORT void pffastconv_free ( void * )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffastconv.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 177
+            Conditions:
+                []char: item0 "ifndef PFFASTCONV_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_096bbfdadcade5ba:
+            []char: symbol "pffastconv_malloc"
+            []char: header "pffft/pffastconv.h"
+            []char: signature "PFFASTCONV_EXPORT void * pffastconv_malloc ( size_t nb_bytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffastconv.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 176
+            Conditions:
+                []char: item0 "ifndef PFFASTCONV_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_0a335932014b1ae5:
+            []char: symbol "pffastconv_new_setup"
+            []char: header "pffft/pffastconv.h"
+            []char: signature "PFFASTCONV_EXPORT PFFASTCONV_Setup * pffastconv_new_setup ( const float * filterCoeffs , int filterLen , int * blockLen , int flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffastconv.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PFFASTCONV_Setup *"
+            size_t: line 145
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe"
+            Conditions:
+                []char: item0 "ifndef PFFASTCONV_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_9c5dbab43042a659:
+            []char: symbol "pffastconv_simd_size"
+            []char: header "pffft/pffastconv.h"
+            []char: signature "PFFASTCONV_EXPORT int pffastconv_simd_size ( )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffastconv.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 180
+            Conditions:
+                []char: item0 "ifndef PFFASTCONV_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+            Requirements:
+                []char: item0 "C99 f() does not establish the argument contract"
+        capi_625135b660c577ff:
+            []char: symbol "pffft_aligned_free"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT void pffft_aligned_free ( void * )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 320
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_3c43fd9c8cec40c2:
+            []char: symbol "pffft_aligned_malloc"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT void * pffft_aligned_malloc ( size_t nb_bytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 319
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_bb07286e208ce8a1:
+            []char: symbol "pffft_destroy_setup"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT void pffft_destroy_setup ( PFFFT_Setup * )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 135
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_188a6ab40bb54de2:
+            []char: symbol "pffft_is_power_of_two"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT int pffft_is_power_of_two ( int N )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 300
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_a3e174b4f11c18dc:
+            []char: symbol "pffft_is_valid_size"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT int pffft_is_valid_size ( int N , pffft_transform_t cplx )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 306
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_9e60a93b1dd3493c:
+            []char: symbol "pffft_min_fft_size"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT int pffft_min_fft_size ( pffft_transform_t transform )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 292
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_f1cd2a169f04671b:
+            []char: symbol "pffft_nearest_transform_size"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT int pffft_nearest_transform_size ( int N , pffft_transform_t cplx , int higher )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 312
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_c3302ee56493b5a8:
+            []char: symbol "pffft_new_setup"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT PFFFT_Setup * pffft_new_setup ( int N , pffft_transform_t transform )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PFFFT_Setup *"
+            size_t: line 134
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_59749e9a3e6b7a49:
+            []char: symbol "pffft_next_power_of_two"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT int pffft_next_power_of_two ( int N )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 297
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_ac88ada43f30995a:
+            []char: symbol "pffft_simd_arch"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT const char * pffft_simd_arch ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 286
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_char_42fa51ed09"
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_e894367463387d6e:
+            []char: symbol "pffft_simd_size"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT int pffft_simd_size ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 283
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_33ae0ce19380a7d3:
+            []char: symbol "pffft_transform"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT void pffft_transform ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 169
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe"
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_b49ad375cea68ddd:
+            []char: symbol "pffft_transform_ordered"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT void pffft_transform_ordered ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 178
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe"
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_7a606ef8e29c59c0:
+            []char: symbol "pffft_zconvert_zp"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT int pffft_zconvert_zp ( const PFFFT_Setup * setup , const float * in , float * out , float scaling )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 261
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe"
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_db5b7a515f1cb600:
+            []char: symbol "pffft_zconvolve"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT void pffft_zconvolve ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 234
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe"
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_b4aee48f806e89dc:
+            []char: symbol "pffft_zconvolve_accumulate"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT void pffft_zconvolve_accumulate ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 206
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe"
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_0e75a16e23f8f315:
+            []char: symbol "pffft_zconvolve_no_accu"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT void PFFFT_DEPRECATED pffft_zconvolve_no_accu ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void PFFFT_DEPRECATED"
+            size_t: line 280
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe"
+                []char: item2 "lmx_numeric_extra_pffft_void_PFFFT_DEPRECATED_ca1a77dcd5"
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_9a3fe418ccbf59b2:
+            []char: symbol "pffft_zconvolve_scale"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT void pffft_zconvolve_scale ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 220
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe"
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_dad96c7b27d27536:
+            []char: symbol "pffft_zconvolve_zp"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT int pffft_zconvolve_zp ( const PFFFT_Setup * setup , const float * dft_x , const float * dft_hzp , float * dft_ab )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 275
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe"
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_83cd2482efaad04e:
+            []char: symbol "pffft_zreorder"
+            []char: header "pffft/pffft.h"
+            []char: signature "PFFFT_EXPORT void pffft_zreorder ( const PFFFT_Setup * setup , const float * input , float * output , pffft_direction_t direction )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 192
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe"
+            Conditions:
+                []char: item0 "ifndef PFFFT_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_00bd0b300b25ffa7:
+            []char: symbol "pffftd_aligned_free"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT void pffftd_aligned_free ( void * )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 314
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_ba4a1fea26e1dd13:
+            []char: symbol "pffftd_aligned_malloc"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT void * pffftd_aligned_malloc ( size_t nb_bytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 312
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_111168c5ab8ee2d3:
+            []char: symbol "pffftd_destroy_setup"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT void pffftd_destroy_setup ( PFFFTD_Setup * )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 140
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_a99734d03a6e4910:
+            []char: symbol "pffftd_is_power_of_two"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT int pffftd_is_power_of_two ( int N )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 304
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_4829caf128e34c20:
+            []char: symbol "pffftd_is_valid_size"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT int pffftd_is_valid_size ( int N , pffft_transform_t cplx )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 286
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_cf0de83186bac8aa:
+            []char: symbol "pffftd_min_fft_size"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT int pffftd_min_fft_size ( pffft_transform_t transform )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 281
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_584b5da861efd983:
+            []char: symbol "pffftd_nearest_transform_size"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT int pffftd_nearest_transform_size ( int N , pffft_transform_t cplx , int higher )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 292
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_ea58aafe997c0eef:
+            []char: symbol "pffftd_new_setup"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT PFFFTD_Setup * pffftd_new_setup ( int N , pffft_transform_t transform )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PFFFTD_Setup *"
+            size_t: line 139
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_7485ae620a95019d:
+            []char: symbol "pffftd_next_power_of_two"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT int pffftd_next_power_of_two ( int N )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 300
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_781b5fb639d7cc5f:
+            []char: symbol "pffftd_simd_arch"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT const char * pffftd_simd_arch ( )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 278
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_char_42fa51ed09"
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+            Requirements:
+                []char: item0 "C99 f() does not establish the argument contract"
+        capi_08308df63450de47:
+            []char: symbol "pffftd_simd_size"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT int pffftd_simd_size ( )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 275
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+            Requirements:
+                []char: item0 "C99 f() does not establish the argument contract"
+        capi_5362253430a56a22:
+            []char: symbol "pffftd_transform"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT void pffftd_transform ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 161
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_double_4e3de740b5"
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_a8d6ae5f8030bab3:
+            []char: symbol "pffftd_transform_ordered"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT void pffftd_transform_ordered ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 170
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_double_4e3de740b5"
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_cfd896b40ad5fd76:
+            []char: symbol "pffftd_zconvert_zp"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT int pffftd_zconvert_zp ( const PFFFTD_Setup * setup , const double * in , double * out , double scaling )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 253
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_double_4e3de740b5"
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_5da5784b4b91239c:
+            []char: symbol "pffftd_zconvolve"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT void pffftd_zconvolve ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 226
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_double_4e3de740b5"
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_d6952572548f3dd4:
+            []char: symbol "pffftd_zconvolve_accumulate"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT void pffftd_zconvolve_accumulate ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 198
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_double_4e3de740b5"
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_cf0edb3ec8e6e267:
+            []char: symbol "pffftd_zconvolve_no_accu"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT void PFFFT_DEPRECATED pffftd_zconvolve_no_accu ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void PFFFT_DEPRECATED"
+            size_t: line 272
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_double_4e3de740b5"
+                []char: item2 "lmx_numeric_extra_pffft_void_PFFFT_DEPRECATED_ca1a77dcd5"
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_abc7542406b96db3:
+            []char: symbol "pffftd_zconvolve_scale"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT void pffftd_zconvolve_scale ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 212
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_double_4e3de740b5"
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_a1632329012c18dc:
+            []char: symbol "pffftd_zconvolve_zp"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT int pffftd_zconvolve_zp ( const PFFFTD_Setup * setup , const double * dft_x , const double * dft_hzp , double * dft_ab )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 267
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_double_4e3de740b5"
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"
+        capi_6d8f51fef65e0cd6:
+            []char: symbol "pffftd_zreorder"
+            []char: header "pffft/pffft_double.h"
+            []char: signature "PFFFT_EXPORT void pffftd_zreorder ( const PFFFTD_Setup * setup , const double * input , double * output , pffft_direction_t direction )"
+            []char: source "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft_double.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 184
+            Aliases:
+                []char: item0 "lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb"
+                []char: item1 "lmx_numeric_extra_pffft_readonly_double_4e3de740b5"
+            Conditions:
+                []char: item0 "ifndef PFFFT_DOUBLE_H"
+            Targets:
+                []char: item0 "LMX::pffft"

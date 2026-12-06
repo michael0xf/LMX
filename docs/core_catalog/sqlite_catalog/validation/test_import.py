@@ -15,14 +15,17 @@ def main():
     catalog=Path(__file__).resolve().parents[2]
     component='genann:genann'
     paths=['tools/build_c_catalog.py','tools/build_adapter_drafts.py','tools/extract_inventory.py',
-           'types/c_abi_types.py','catalog/schema.lmx','catalog/genann_genann.lmx',
-           'adapter_plans/genann_genann.lmx','bindings/genann_genann.lm3']
+           'tools/native_bindings.py','tools/method_help.py','tools/signature_callbacks.py',
+           'types/c_abi_types.py','bindings/source/catalog/schema.lmx','bindings/source/catalog/genann_genann.lmx',
+           'bindings/source/plans/genann_genann.lmx','bindings/ml.lm2']
     assertions=0
     def check(condition,description):
         nonlocal assertions
         assertions+=1
         if not condition: raise AssertionError(description)
-    with tempfile.TemporaryDirectory(prefix='lmx-catalog-import-') as directory:
+    outputs=catalog.parents[1]/'build2/adapter-consolidation'
+    outputs.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='sqlite-import-',dir=outputs) as directory:
         workspace=Path(directory);root=workspace/'catalog';root.mkdir()
         for relative in paths:
             destination=root/relative;destination.parent.mkdir(parents=True,exist_ok=True)
@@ -36,7 +39,8 @@ def main():
         check(first['counts']['symbols']==first['counts']['adapter_plans'],'plan exact coverage')
         check(first['counts']['abi_descriptors']<first['counts']['adapter_parameters'],'ABI pooling')
         result=inspect(output,'fixture','genann',100,workspace/'export',root)
-        check(result['source_roundtrip']['files_verified']==len(paths)-4+1,'source file count')
+        source_count=sum(Path(p).suffix in {'.lmx','.lm2','.lm3'} for p in paths)+1
+        check(result['source_roundtrip']['files_verified']==source_count,'source file count')
         check((workspace/'export/raw.lm3').read_bytes()==extra.read_bytes(),'NUL/invalidUTF8 raw source')
         db=connect(output);tables=names('fixture')
         reader=module(root/'tools/build_c_catalog.py','import_fixture_reader')
@@ -69,7 +73,7 @@ def main():
                 'counts':first['counts'],'exact_source_export':'PASS','all_entry_fields':'PASS',
                 'all_plan_fields':'PASS','lmx_execution':'NOT_RUN',
                 'schema_sha256':hashlib.sha256((catalog/'sqlite_catalog/schema.sql').read_bytes()).hexdigest()}
-        Path(__file__).with_name('host_import_report.json').write_text(json.dumps(report,indent=2)+'\n')
+        (outputs/'sqlite-import.json').write_text(json.dumps(report,indent=2)+'\n')
         print(json.dumps(report,indent=2))
 
 if __name__=='__main__': main()

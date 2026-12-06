@@ -1,0 +1,90 @@
+C99Help_bundles_extra_cute_sync:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "bundles_extra:cute_sync"
+    []char: revision "2026-12-06"
+    []char: adapterFile "os.lm2"
+    []char: nativeFile "native/bundles_extra_cute_sync.lmx"
+    []char: methodGuide "help/bundles_extra_cute_sync.md#method-capi_1485a27592554898"
+    Brief:
+        []char: title "cute_sync native concurrency"
+        []char: summary "Native atomic, mutex, semaphore and thread-pool primitives for low-level integration. These C primitives are distinct from the LMX Message model."
+        []char: operation "Read an isolated native atomic integer initialized to 42."
+        []char: nativeSymbol "cute_atomic_get"
+        []char: cDeclaration "int cute_atomic_get ( cute_atomic_int_t * atomic )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "1.02"
+        []char: license "zlib (selected alternative; public-domain alternative also retained)"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "cute_sync — нативные примитивы многопоточности"
+            []char: summary "Нативные атомарные операции, мьютексы, семафоры и пулы потоков для низкоуровневой интеграции. Эти примитивы C не относятся к модели Message в LMX."
+            []char: operation "Чтение изолированного атомарного целого, инициализированного значением 42."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Use the selected platform atomic implementation; this value test intentionally starts no threads and acquires no locks."
+    ---
+    Fixture:
+        []char: entry "capi_1485a27592554898"
+        []char: adapter "os\\thread\\cute_atomic_get"
+        []char: call "os\\thread\\cute_atomic_get"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "atomic"
+            []char: meaning "A correctly aligned cute_atomic_int_t initialized by cute_atomic_set to 42; no other thread changes it during this test."
+    ---
+    Examples:
+        usage:
+            @c.cute_atomic_int_t: atomic
+            return: int
+            run:
+                return: os\thread\cute_atomic_get(atomic := atomic)
+    ---
+    Tests:
+        []char: file "bundles_extra_cute_sync.help.lm2"
+        []char: entry "C99Help_bundles_extra_cute_sync\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_bundles_extra_cute_sync\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Read an isolated native atomic integer initialized to 42."
+        behavior:
+            @c.cute_atomic_int_t: atomic
+            return: int
+            check:
+                @c.cute_atomic_int_t: input00_00 atomic
+                int: actual00 C99Help_bundles_extra_cute_sync\Examples\usage\run(atomic := input00_00)
+                if: actual00 != (42)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            int: line 409
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "SDL branch reads its atomic value."
+            []char: sha256 "8fe24410cf17b56bdbc77f3434baaefc08a9ee77d6ad6a6340619e85196b97d5"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            int: line 446
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Windows branch reads with compare-exchange without changing the value."
+            []char: sha256 "8fe24410cf17b56bdbc77f3434baaefc08a9ee77d6ad6a6340619e85196b97d5"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            int: line 499
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "GCC branch fetch-adds zero and returns the current value."
+            []char: sha256 "8fe24410cf17b56bdbc77f3434baaefc08a9ee77d6ad6a6340619e85196b97d5"
+        upstream000:
+            []char: url "https://github.com/RandyGaul/cute_headers/tree/476d688d8cdcaf1c3890a106a6421849a29ed988"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://codeload.github.com/RandyGaul/cute_headers/tar.gz/476d688d8cdcaf1c3890a106a6421849a29ed988"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

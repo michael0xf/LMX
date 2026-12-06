@@ -1,8 +1,8 @@
 # bundles_extra:ea_libc
 
-[Первичный LMX-каталог](../catalog/bundles_extra_ea_libc.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Исходные декларации](../bindings/source/catalog/bundles_extra_ea_libc.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math](../bindings/math.lm2#L1099) · [os\memory](../bindings/os.lm2#L4968) · [random](../bindings/random.lm2#L260) · [seq](../bindings/seq.lm2#L2322) · [text](../bindings/text.lm2#L1394) · [text\unicode](../bindings/text.lm2#L9861).
+Адаптеры: [math](../bindings/math.lm2#L1268) · [os\memory](../bindings/os.lm2#L3589) · [random](../bindings/random.lm2#L190) · [seq](../bindings/seq.lm2#L1929) · [text](../bindings/text.lm2#L1219) · [text\unicode](../bindings/text.lm2#L8457).
 
 Версия: `snapshot 6f23cc0848d1`.
 Записей: **80**; кандидатов вызова: **80**; scalar prototypes: **22**.
@@ -14,9 +14,8 @@ CMake: `LMX::ea_libc`.
 |---|---:|
 | function | 80 |
 
-Имена легко искать в секции `Entries`; первый элемент вложенного `spec` даёт индекс полной C-сигнатуры в `Signatures` (таблицы сгруппированы по 32 записи; формула поиска описана в формате). Все исходные позиции и варианты сохранены. Компонентные таблицы являются DATA, а не аргументами callable. Статус LMX runtime: `NOT_RUN`.
+[Справка по методам](../bindings/help/bundles_extra_ea_libc.md) содержит аргументы, описание, форму вызова и источники. Методы используют точные нативные типы и непосредственно вызывают `c.*`; исходная опись служит генерации и проверке происхождения. Доступность выбранного C-заголовка, профиля и реализации проверяется при сборке потребителя. Статус полного исполнения LMX: `NOT_RUN`.
 
-Для одной функции: `python3 tools/build_c_catalog.py --catalog-root . --emit-shim <capi_id> --shim-output /tmp/lmx_one.c` (из `docs/core_catalog`).
 
 ## Типизированные черновики 2026-11-29
 

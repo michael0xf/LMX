@@ -1,8 +1,8 @@
 # base:cephes
 
-[Первичный LMX-каталог](../catalog/base_cephes.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Исходные декларации](../bindings/source/catalog/base_cephes.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math](../bindings/math.lm2#L17).
+Адаптеры: [math](../bindings/math.lm2#L22).
 
 Версия: `Netlib Cephes double suite (release 2.8-era sources; primary archives verified 2026-11-25)`.
 Записей: **135**; кандидатов вызова: **135**; scalar prototypes: **101**.
@@ -14,9 +14,8 @@ CMake: `LMX::cephes`.
 |---|---:|
 | function | 135 |
 
-Имена легко искать в секции `Entries`; первый элемент вложенного `spec` даёт индекс полной C-сигнатуры в `Signatures` (таблицы сгруппированы по 32 записи; формула поиска описана в формате). Все исходные позиции и варианты сохранены. Компонентные таблицы являются DATA, а не аргументами callable. Статус LMX runtime: `NOT_RUN`.
+[Справка по методам](../bindings/help/base_cephes.md) содержит аргументы, описание, форму вызова и источники. Методы используют точные нативные типы и непосредственно вызывают `c.*`; исходная опись служит генерации и проверке происхождения. Доступность выбранного C-заголовка, профиля и реализации проверяется при сборке потребителя. Статус полного исполнения LMX: `NOT_RUN`.
 
-Для одной функции: `python3 tools/build_c_catalog.py --catalog-root . --emit-shim <capi_id> --shim-output /tmp/lmx_one.c` (из `docs/core_catalog`).
 
 ## Типизированные черновики 2026-11-29
 

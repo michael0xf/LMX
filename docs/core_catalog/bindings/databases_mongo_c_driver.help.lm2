@@ -1,0 +1,76 @@
+C99Help_databases_mongo_c_driver:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "databases:mongo_c_driver"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/databases_mongo_c_driver.lmx"
+    []char: methodGuide "help/databases_mongo_c_driver.md#method-capi_198a741c0cd2d423"
+    Brief:
+        []char: title "MongoDB C driver and BSON"
+        []char: summary "BSON document construction plus MongoDB client APIs. BSON values and client handles have explicit owners and initialization requirements."
+        []char: operation "Read the major version of the pinned BSON library."
+        []char: nativeSymbol "bson_get_major_version"
+        []char: cDeclaration "BSON_BEGIN_DECLS BSON_EXPORT ( int ) bson_get_major_version ( void )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "2.5.9"
+        []char: license "Apache-2.0 plus bundled third-party notices"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "MongoDB C Driver — BSON и MongoDB"
+            []char: summary "Построение BSON-документов и клиентский API MongoDB. BSON-значения и клиентские дескрипторы имеют явных владельцев и требования инициализации."
+            []char: operation "Чтение старшей части версии библиотеки BSON."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        []char: entry "capi_198a741c0cd2d423"
+        []char: adapter "document\\bson\\bson_get_major_version"
+        []char: call "document\\bson\\bson_get_major_version"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: int
+            run:
+                return: document\bson\bson_get_major_version()
+    ---
+    Tests:
+        []char: file "databases_mongo_c_driver.help.lm2"
+        []char: entry "C99Help_databases_mongo_c_driver\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_databases_mongo_c_driver\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Read the major version of the pinned BSON library."
+        behavior:
+            return: int
+            check:
+                int: actual00 C99Help_databases_mongo_c_driver\Examples\usage\run()
+                if: actual00 != (2)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/mongo_c_driver/VERSION_CURRENT"
+            int: line 1
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned build version is 2.5.9."
+            []char: sha256 "067469e390f26227a9d84bb5d304fe59be7efbd46fd9d1ba0337d6fa2579e6f7"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-version-functions.c"
+            int: line 27
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Returns BSON_MAJOR_VERSION."
+            []char: sha256 "12cb69b088dc4ca405a2dc6c721179403f97b6539851788547902a297981fb4f"
+        upstream000:
+            []char: url "https://codeload.github.com/mongodb/mongo-c-driver/tar.gz/2.5.9"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/mongodb/mongo-c-driver/releases/tag/2.5.9"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

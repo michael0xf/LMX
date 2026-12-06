@@ -139,7 +139,7 @@ def extract(project, info, profile):
 
 
 def update_schema(root, models, new_headers, manifest_hash):
-    file = root / "catalog/schema.lmx"
+    file = root / "bindings/source/catalog/schema.lmx"
     before = file.read_text().split("\nC99SourceCoverage:\n", 1)[0]
     before = re.sub(r'^    \[\]char: sourceManifestSha256 .*$',
                     "    []char: sourceManifestSha256 " + catalog.q(manifest_hash), before, flags=re.M)
@@ -173,14 +173,14 @@ def projections(root, components, new_alias_count):
         for eid, row in c.entries.items():
             e, p = c.decode_entry(eid, row)
             entries.append(e); placements[eid] = p
-        for number, line in enumerate((root / "catalog" / (c.ci + ".lmx")).read_text().splitlines(), 1):
+        for number, line in enumerate((root / "bindings/source/catalog" / (c.ci + ".lmx")).read_text().splitlines(), 1):
             m = re.match(r"        @: (capi_[A-Za-z0-9_]+) ", line)
             if m: line_numbers[m[1]] = number
     names, collisions = catalog.publication_names(entries, placements)
     index = {"schema_version": 2, "columns": ["id", "symbol", "component", "package", "status", "catalogLine", "publicationPath"],
         "rows": [[e["id"], e["name"], e["component"], placements[e["id"]]["package"], catalog.status_of(e), line_numbers[e["id"]], names.get(e["id"], "")] for e in entries]}
     (root / "catalog_index.json.gz").write_bytes(gzip.compress(json.dumps(index, ensure_ascii=False, separators=(",", ":")).encode(), compresslevel=9, mtime=0))
-    catalog.write(root / "catalog_index.json", json.dumps({"schema_version": 2, "projection": "catalog_index.json.gz", "primary": "catalog/*.lmx", "entries": len(entries), "reader": "tools/build_c_catalog.py --catalog-root . --export-json FILE"}, indent=2) + "\n")
+    catalog.write(root / "catalog_index.json", json.dumps({"schema_version": 2, "projection": "catalog_index.json.gz", "primary": "bindings/source/catalog/*.lmx", "entries": len(entries), "reader": "tools/build_c_catalog.py --catalog-root . --export-json FILE"}, indent=2) + "\n")
     groups = defaultdict(list)
     packages = defaultdict(lambda: {"entries": 0, "callables": 0})
     for e in entries:
@@ -190,7 +190,7 @@ def projections(root, components, new_alias_count):
     component_rows = [{"component": c.cid, "entries": len(groups[c.cid]),
         "callables": sum(catalog.is_callable(e) for e in groups[c.cid]),
         "direct_scalar": sum(catalog.is_callable(e) and catalog.direct_scalar(e) for e in groups[c.cid]),
-        "counts": dict(Counter(e["classification"] for e in groups[c.cid])), "catalog": "catalog/" + c.ci + ".lmx",
+        "counts": dict(Counter(e["classification"] for e in groups[c.cid])), "catalog": "bindings/source/catalog/" + c.ci + ".lmx",
         "packages": sorted({placements[e["id"]]["package"] for e in groups[c.cid]})} for c in components]
     file = root / "catalog_summary.json"; summary = json.loads(file.read_text())
     summary.update(components=component_rows, entries=len(entries), callable_candidates=sum(catalog.is_callable(e) for e in entries),
@@ -212,7 +212,7 @@ def projections(root, components, new_alias_count):
         "base_source_scalar_aliases": base_alias_count, "incremental_source_scalar_aliases": new_alias_count,
         "source_scalar_aliases": base_alias_count + new_alias_count, **dict(counts)}
     summary["binding_source_revision"] = {"mode": "incremental-nnabla", "report": REPORT, "previous_components": "PRESERVED_BYTE_FOR_BYTE", "runtime": "NOT_RUN"}
-    summary["generated_bytes"] = {name: sum(p.stat().st_size for p in (root / name).rglob("*") if p.is_file()) for name in ("catalog", "bindings", "reference", "c_shims", "adapter_plans")}
+    summary["generated_bytes"] = {name: sum(p.stat().st_size for p in (root / name).rglob("*") if p.is_file()) for name in ("bindings/source/catalog", "bindings", "reference", "c_shims", "bindings/source/plans")}
     summary["generated_bytes"]["catalog_index.json.gz"] = (root / "catalog_index.json.gz").stat().st_size
     catalog.write(file, json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
     pub = root / "publication.lmx"; preamble = pub.read_text().split("    Exceptions:\n", 1)[0]
@@ -252,14 +252,14 @@ def main():
     selected = {e["name"] for e in entries if e["publish_candidate"]}
     if selected != set(info["selected_public_symbols"]):
         raise ValueError("Selected manifest names differ from implemented native archive intersection")
-    preserved = {p: digest(p) for directory, suffix in (("catalog", ".lmx"), ("bindings", ".lm3"), ("adapter_plans", ".lmx")) for p in (root / directory).glob("*" + suffix) if p.stem not in {CI, "schema"}}
+    preserved = {p: digest(p) for directory, suffix in (("bindings/source/catalog", ".lmx"), ("bindings", ".lm3"), ("bindings/source/plans", ".lmx")) for p in (root / directory).glob("*" + suffix) if p.stem not in {CI, "schema"}}
     components, models = catalog.read_catalog(root)
     models.lookup = {catalog.frozen(row): index for index, row in enumerate(models.rows)}
     component = catalog.Component(info, models)
     placement = {"component": CID, "package": "ml\\nnabla", "primaryModel": "Tensor", "publication": "proposal_only"}
     for e in entries: component.add_entry(e, placement)
     update_package_plan(root)
-    catalog_file = root / "catalog" / (CI + ".lmx")
+    catalog_file = root / "bindings/source/catalog" / (CI + ".lmx")
     catalog.write(catalog_file, component.text())
     update_schema(root, models, coverage, digest(manifest_file))
     reread, _ = catalog.read_catalog(root, CID)
@@ -279,7 +279,7 @@ def main():
         if not p["callable"] and e["classification"] in CALLABLE_KINDS:
             p["status"] = p["profile"]["status"] = "UNAVAILABLE_IN_SELECTED_PROFILE"
         plans.append(p)
-    plan_file = root / "adapter_plans" / (CI + ".lmx")
+    plan_file = root / "bindings/source/plans" / (CI + ".lmx")
     catalog.write(plan_file, adapters.encode_component(component, plans))
     if list(adapters._read_component(plan_file)) != plans: raise ValueError("Typed plan roundtrip failed")
     adapters.generate_bindings_only(root)

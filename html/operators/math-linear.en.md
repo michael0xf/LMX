@@ -12,27 +12,39 @@ Named matrix methods operate on an entire matrix. Vector and matrix adapters spe
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L8117) | Vectors, matrices, quaternions and graphics transforms. |
-| libfixmatrix | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L39944) | Small matrices, vectors and quaternions built on libfixmath Q16.16 values. |
+| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L7752) | Vectors, matrices, quaternions and graphics transforms. |
+| libfixmatrix | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L30890) | Small matrices, vectors and quaternions built on libfixmath Q16.16 values. |
 
 <a id="adapter-examples"></a>
 ## Adapter examples in LMX
 
-- [Matrix multiplication through `MatrixNativePrepared\liquidFloatMul`](../../docs/core_catalog/signatures/examples/usage.lm2#L42)
+### Native matrix multiplication template
 
-### A shared signature for a prepared matrix call
+This uses liquid-dsp's `matrixf_mul`. The caller prepares three native `float` buffers and keeps them alive until the call returns.
 
-The `request` argument holds the prepared native arguments for matrix multiplication. The `Prepared` signature describes the call, while `@MatrixNativePrepared\liquidFloatMul` selects its method.
+| Arguments | Meaning |
+| --- | --- |
+| `x` | Input matrix with `rows × inner` elements. |
+| `y` | Input matrix with `inner × columns` elements. |
+| `z` | Separate writable storage for `rows × columns` result elements. |
+| `rows`, `inner`, `columns` | Matrix dimensions in elements; the call uses the same shared dimension for both inputs. |
 
-```lmx
-PreparedSignatureExample:
-    @BridgeData\CallRequest: request
-    return: @BridgeData\CallResult
+```lm2
+MatrixProduct:
+    @float: x
+    @float: y
+    @float: z
+    unsigned: rows
+    unsigned: inner
+    unsigned: columns
+    return: int
     run:
-        throws: BridgeLowerError
-        @C99MatrixSignatures\Prepared: multiply @MatrixNativePrepared\liquidFloatMul
-        return: multiply(request := request)
+        return: audio\dsp\liquid_dsp\matrixf_mul(_x := x; _rx := rows; _cx := inner; _y := y; _ry := inner; _cy := columns; _z := z; _rz := rows; _cz := columns)
 ```
+
+The template forwards pointers and dimensions directly into the adapter DATA and returns its native `int`; it does not allocate these buffers. Execution status: `NOT_RUN`.
+
+[`audio\dsp\liquid_dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L27108) · [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87521c170ed40a54).
 
 ## Matrix methods
 
@@ -96,8 +108,37 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
 **Arguments:** `rgb` — Three RGB components; the function returns scalar luminance.
 
-- [`math\linear\luminance`](../../docs/core_catalog/bindings/math.lm2#L19570) — averages the color channels into one value
-- [`math\linear\glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L19565) — averages the color channels into one value
+- [`math\linear\luminance`](../../docs/core_catalog/bindings/math.lm2#L13016)
+
+  averages the color channels into one value
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\luminance(rgb := input_rgb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [color.h:14](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/color.h#L14) · [color.h:21](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/color.h#L21)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_16b5adbc4650f446).
+
+- [`math\linear\glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L13964)
+
+  averages the color channels into one value
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_luminance(rgb := input_rgb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [color.h:16](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/color.h#L16) · [color.h:23](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/color.h#L23)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a1674b50997c9926).
 
 <a id="purpose-utilities"></a>
 ## Numeric conversions and comparisons
@@ -109,30 +150,402 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 | `from`, `to`, `current`, `minVal`, `maxVal`, `edge`, `value` | Interval bounds, the current value or the operation’s threshold. |
 | `vector`, `matrix`, `quat`, `stream`, `ostream`, `width`, `decimals` | Object and output stream; for Q16.16, `width` sets field width and `decimals` the decimal places. |
 
-- [`math\linear\arch_print`](../../docs/core_catalog/bindings/math.lm2#L21081) — prints current SIMD path in general
-- [`math\linear\arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L21086) — prints current SIMD path in general
-- [`math\linear\clamp`](../../docs/core_catalog/bindings/math.lm2#L8711) — clamp a number between min and max
-- [`math\linear\clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L8669) — clamp a number to zero and one
-- [`math\linear\deg`](../../docs/core_catalog/bindings/math.lm2#L8437) — convert radians to degree
-- [`math\linear\eq`](../../docs/core_catalog/bindings/math.lm2#L8124) — check if two float equal with using EPSILON
-- [`math\linear\imax`](../../docs/core_catalog/bindings/math.lm2#L8746) — find maximum of given two values
-- [`math\linear\imin`](../../docs/core_catalog/bindings/math.lm2#L8751) — find minimum of given two values
-- [`math\linear\make_deg`](../../docs/core_catalog/bindings/math.lm2#L21096) — convert existing radians to degree. this will override radians value
-- [`math\linear\make_rad`](../../docs/core_catalog/bindings/math.lm2#L21071) — convert existing degree to radians. this will override degrees value
-- [`math\linear\max`](../../docs/core_catalog/bindings/math.lm2#L8129) — find maximum of given two values
-- [`math\linear\min`](../../docs/core_catalog/bindings/math.lm2#L8134) — find minimum of given two values
-- [`math\linear\percent`](../../docs/core_catalog/bindings/math.lm2#L8321) — percentage of current value between start and end value
-- [`math\linear\percentc`](../../docs/core_catalog/bindings/math.lm2#L8326) — clamped percentage of current value between start and end value
-- [`math\linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L8721) — multiplies given parameter with itself = x * x or powf(x, 2)
-- [`math\linear\rad`](../../docs/core_catalog/bindings/math.lm2#L8253) — convert degree to radians
-- [`math\linear\sign`](../../docs/core_catalog/bindings/math.lm2#L8771) — get sign of 32 bit integer as +1, -1, 0
-- [`math\linear\signf`](../../docs/core_catalog/bindings/math.lm2#L8699) — get sign of 32 bit float as +1, -1, 0
-- [`math\linear\step`](../../docs/core_catalog/bindings/math.lm2#L8276)
-- [`math\linear\swapf`](../../docs/core_catalog/bindings/math.lm2#L21061) — swap two float values
-- [`math\linear\print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L39998)
-- [`math\linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L40386)
-- [`math\linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L40397)
-- [`math\linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L40408)
-- [`math\linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L40413)
+- [`math\linear\arch_print`](../../docs/core_catalog/bindings/math.lm2#L9499)
+
+  prints current SIMD path in general
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\arch_print(ostream := input_ostream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [io.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/io.h#L75) · [io.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/io.h#L82)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4369e74c7573a9c1).
+
+- [`math\linear\arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L9505)
+
+  prints current SIMD path in general
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\arch_print_name(ostream := input_ostream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [io.h:105](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/io.h#L105) · [io.h:112](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/io.h#L112)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7ea3957ebcddba47).
+
+- [`math\linear\clamp`](../../docs/core_catalog/bindings/math.lm2#L16673)
+
+  clamp a number between min and max
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\clamp(val := input_val; minVal := input_minVal; maxVal := input_maxVal)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:182](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L182) · [util.h:191](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L191)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6b9c75118d6b4929).
+
+- [`math\linear\clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L16653)
+
+  clamp a number to zero and one
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\clamp_zo(val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:195](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L195) · [util.h:202](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L202)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_eb5cb30a5258e6fa).
+
+- [`math\linear\deg`](../../docs/core_catalog/bindings/math.lm2#L16224)
+
+  convert radians to degree
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\deg(rad := input_rad)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L78) · [util.h:85](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L85)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa2c1a7627ff263c).
+
+- [`math\linear\eq`](../../docs/core_catalog/bindings/math.lm2#L15748)
+
+  check if two float equal with using EPSILON
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\eq(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:315](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L315) · [util.h:323](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L323)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ea397df27d00e438).
+
+- [`math\linear\imax`](../../docs/core_catalog/bindings/math.lm2#L16749)
+
+  find maximum of given two values
+
+  **Result:** largest of the two values
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\imax(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:166](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L166) · [util.h:176](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L176)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3041c9f6ae823a45).
+
+- [`math\linear\imin`](../../docs/core_catalog/bindings/math.lm2#L16757)
+
+  find minimum of given two values
+
+  **Result:** smallest of the two values
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\imin(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:150](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L150) · [util.h:160](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L160)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c08bf4a226025e09).
+
+- [`math\linear\make_deg`](../../docs/core_catalog/bindings/math.lm2#L27823)
+
+  convert existing radians to degree. this will override radians value
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\make_deg(rad := input_rad)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:100](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L100) · [util.h:107](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L107)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1e365e07fc78c2c1).
+
+- [`math\linear\make_rad`](../../docs/core_catalog/bindings/math.lm2#L27814)
+
+  convert existing degree to radians. this will override degrees value
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\make_rad(deg := input_deg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:89](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L89) · [util.h:96](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L96)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d35a809b957ef7b7).
+
+- [`math\linear\max`](../../docs/core_catalog/bindings/math.lm2#L15729)
+
+  find maximum of given two values
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\max(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:136](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L136) · [util.h:144](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L144)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4655a1a723e649f8).
+
+- [`math\linear\min`](../../docs/core_catalog/bindings/math.lm2#L15736)
+
+  find minimum of given two values
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\min(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:122](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L122) · [util.h:130](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L130)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ba1f1e5c7bb04976).
+
+- [`math\linear\percent`](../../docs/core_catalog/bindings/math.lm2#L16011)
+
+  percentage of current value between start and end value
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\percent(from := input_from; to := input_to; current := input_current)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:327](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L327) · [util.h:338](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L338)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_db998023a8d4af9b).
+
+- [`math\linear\percentc`](../../docs/core_catalog/bindings/math.lm2#L16019)
+
+  clamped percentage of current value between start and end value
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\percentc(from := input_from; to := input_to; current := input_current)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:347](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L347) · [util.h:356](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L356)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b3c8f7775dde7b04).
+
+- [`math\linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L16720)
+
+  multiplies given parameter with itself = x * x or powf(x, 2)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\pow2(x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:111](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L111) · [util.h:118](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L118)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_79a6696ba8eccf8f).
+
+- [`math\linear\rad`](../../docs/core_catalog/bindings/math.lm2#L15913)
+
+  convert degree to radians
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\rad(deg := input_deg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:67](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L67) · [util.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L74)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c92b1e964bf1b08f).
+
+- [`math\linear\sign`](../../docs/core_catalog/bindings/math.lm2#L16767)
+
+  get sign of 32 bit integer as +1, -1, 0
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\sign(val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L41) · [util.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L50)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e6a42943e1541c55).
+
+- [`math\linear\signf`](../../docs/core_catalog/bindings/math.lm2#L16659)
+
+  get sign of 32 bit float as +1, -1, 0
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\signf(val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L54) · [util.h:63](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L63)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f804af333bd69550).
+
+- [`math\linear\step`](../../docs/core_catalog/bindings/math.lm2#L15940)
+
+  threshold function
+
+  **Result:** returns 0.0 if x < edge, else 1.0
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\step(edge := input_edge; x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:236](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L236) · [util.h:245](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L245)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e36f5d7584ee4b2).
+
+- [`math\linear\swapf`](../../docs/core_catalog/bindings/math.lm2#L9517)
+
+  swap two float values
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\swapf(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [util.h:360](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L360) · [util.h:368](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L368)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_271834d97495eeef).
+
+- [`math\linear\print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L31026)
+
+  All print_*() functions have interface similar to fprintf().
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\print_fix16_t(stream := input_stream; value := input_value; width := input_width; decimals := input_decimals)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixstring.h:13](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixstring.h#L13) · [fixstring.h:15](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixstring.h#L15)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_53fa2f5972d1b2e0).
+
+- [`math\linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L31037)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\print_mf16(stream := input_stream; matrix := input_matrix)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixstring.h:16](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixstring.h#L16)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_a489ae06ca7ad3c9).
+
+- [`math\linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L31048)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\print_qf16(stream := input_stream; quat := input_quat)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixstring.h:17](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixstring.h#L17)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_2025b4c3e6e2cbd4).
+
+- [`math\linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L31059)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\print_v2d(stream := input_stream; vector := input_vector)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixstring.h:19](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixstring.h#L19)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_c621a06c648f2082).
+
+- [`math\linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L31070)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\print_v3d(stream := input_stream; vector := input_vector)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixstring.h:18](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixstring.h#L18)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_e8fd47bd9eae80d1).
 
 [All operator groups](../operators.en.md)

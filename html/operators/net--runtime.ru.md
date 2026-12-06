@@ -12,9 +12,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L4310) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
-| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L19968) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
-| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L9234) | Надёжная передача пакетов по UDP и управление соединениями. |
+| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L2784) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L15240) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
+| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L6434) | Надёжная передача пакетов по UDP и управление соединениями. |
 
 <a id="purpose-runtime"></a>
 ## Буферы, таймеры и системные службы
@@ -25,12 +25,93 @@
 
 `details`, `result`, `err` — Details задаёт сообщение Cute Net failure; result проверяется через is_error. Err — код lwIP для преобразования в errno или текст. Success и запрос версии ENet аргументов не принимают.
 
-- [`net\cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L4654)
-- [`net\cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L4521)
-- [`net\cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L4558)
-- [`net\enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L9637) — Получить версию подключённой библиотеки ENet.
-- [`net\err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L22615)
-- [`net\lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L22620)
+- [`net\cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L2834)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\cute_net\cn_error_failure(details := input_details)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cute_net.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L576)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_819d63a9f80afa8d).
+
+- [`net\cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L3201)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\cute_net\cn_error_success()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [cute_net.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_06b89b8b3690784a).
+
+- [`net\cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L2814)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\cute_net\cn_is_error(result := input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cute_net.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L575)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_53e1bb4634ea748a).
+
+- [`net\enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L7135)
+
+  Gives the linked version of the ENet library.
+
+  **Результат:** the version number
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_linked_version()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [enet.h:476](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L476) · [enet.h:480](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L480)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_e9f8f3732a9cfb93).
+
+- [`net\err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L15257)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\err_to_errno(err := input_err)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [err.h:110](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/err.h#L110)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3e31f01f279eae09).
+
+- [`net\lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L15248)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_strerr(err := input_err)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [err.h:104](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/err.h#L104)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1e67ba3633783fca).
 
 ### Подготовка и сброс состояния
 
@@ -44,43 +125,557 @@
 | `proto`, `name`, `sys` | Proto/sys содержит выводимые счётчики; name задаёт подпись группы протокола. |
 | `sem`, `mutex`, `count`, `timeout`, `ms`, `pval` | Sem/mutex — объект синхронизации; count задаёт начальное состояние semaphore. Timeout и ms измеряются в миллисекундах; нулевой timeout ждёт без ограничения. Unprotect восстанавливает состояние pval, полученное от protect. |
 
-- [`net\enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L9881) — Завершить работу ENet во всём процессе.
-- [`net\enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L9877)
-- [`net\enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L9622)
-- [`net\lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L22482)
-- [`net\lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L22467)
-- [`net\lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L23100)
-- [`net\lwip_init`](../../docs/core_catalog/bindings/net.lm2#L24474)
-- [`net\lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L21801)
-- [`net\lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L21369)
-- [`net\lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L21374)
-- [`net\netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L23048)
-- [`net\netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L22768)
-- [`net\netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L22741)
-- [`net\netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L22746)
-- [`net\netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L22497)
-- [`net\netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L22756)
-- [`net\netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L21470)
-- [`net\stats_display`](../../docs/core_catalog/bindings/net.lm2#L22527)
-- [`net\stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L24215)
-- [`net\stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L24293)
-- [`net\stats_init`](../../docs/core_catalog/bindings/net.lm2#L22532)
-- [`net\sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L22537)
-- [`net\sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L22021) — Блокировать поток в ожидании сигнала семафора.
-- [`net\sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L22645)
-- [`net\sys_init`](../../docs/core_catalog/bindings/net.lm2#L24490) — Вызвать `sys_init()` до остальных операций.
-- [`net\sys_jiffies`](../../docs/core_catalog/bindings/net.lm2#L22547) — Получить число тиков с момента включения.
-- [`net\sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L24335) — Приостановить выполнение на указанное число миллисекунд.
-- [`net\sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L23286) — Блокировать поток до возможности захватить mutex.
-- [`net\sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L23291) — Создать mutex.
-- [`net\sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L23296) — Сделать mutex недействительным, чтобы `sys_mutex_valid()` возвращал 0.
-- [`net\sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L23301) — Освободить mutex, захваченный через `sys_mutex_lock()`.
-- [`net\sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L23306) — Вернуть 1 для действительного mutex и 0 для недействительного.
-- [`net\sys_now`](../../docs/core_catalog/bindings/net.lm2#L22552) — Получить текущее время в миллисекундах на основе `sys_jiffies`.
-- [`net\sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L22162) — Создать семафор.
-- [`net\sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24230) — Сделать семафор недействительным, чтобы `sys_sem_valid()` возвращал 0.
-- [`net\sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L24235)
-- [`net\sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L24240) — Вернуть 1 для действительного семафора и 0 для недействительного.
+- [`net\enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L7175)
+
+  Shuts down ENet globally. Should be called when a program that has initialized ENet exits.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_deinitialize()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [enet.h:470](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L470) · [enet.h:474](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L474)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_d687bcd92a334e83).
+
+- [`net\enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L7159)
+
+  Initializes ENet globally. Must be called prior to using any functions in ENet.
+
+  **Результат:** 0 on success, < 0 on failure
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_initialize()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [enet.h:454](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L454) · [enet.h:459](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L459)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_0999b4a7787886f9).
+
+- [`net\enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L6679)
+
+  Initializes ENet globally and supplies user-overridden callbacks. Must be called prior to using any functions in ENet. Do not use enet_initialize() if you use this variant. Make sure the ENetCallbacks structure is zeroed out so that any additional callbacks added in future versions will be properly ignored.
+
+  **Результат:** 0 on success, < 0 on failure
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_initialize_with_callbacks(version := input_version; inits := input_inits)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [enet.h:461](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L461) · [enet.h:468](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L468)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_f2b4f130166b8ba7).
+
+- [`net\lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L20675)
+
+  Use a special, reproducible version of rand() for fuzz tests?
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_fuzz_rand()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [arch.h:385](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/arch.h#L385) · [arch.h:390](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/arch.h#L390)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9c006489c5b24766).
+
+- [`net\lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L20612)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_if_indextoname(ifindex := input_ifindex; ifname := input_ifname)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [if_api.h:56](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/if_api.h#L56)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fe891894cfd73e9e).
+
+- [`net\lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L15289)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_if_nametoindex(ifname := input_ifname)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [if_api.h:57](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/if_api.h#L57)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d280d3375f0e4b2d).
+
+- [`net\lwip_init`](../../docs/core_catalog/bindings/net.lm2#L20793)
+
+  Modules initialization
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_init()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [init.h:93](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/init.h#L93) · [init.h:94](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/init.h#L94)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7a3848ee657db89c).
+
+- [`net\lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L20582)
+
+  This can be #defined to itoa() or snprintf(result, bufsize, "%d", number) depending on your platform
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_itoa(result := input_result; bufsize := input_bufsize; number := input_number)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [def.h:132](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L132) · [def.h:133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L133)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a5ff621174d189d5).
+
+- [`net\lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L16485)
+
+  This can be #defined to strnistr() depending on your platform
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_strnistr(buffer := input_buffer; token := input_token; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [def.h:148](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L148) · [def.h:149](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L149)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b7f012a70b2ead63).
+
+- [`net\lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L16493)
+
+  This can be #defined to strnstr() depending on your platform
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_strnstr(buffer := input_buffer; token := input_token; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [def.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L144) · [def.h:145](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L145)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_53dca5ee3d28554f).
+
+- [`net\netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L15681)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netbuf_chain(head := input_head; tail := input_tail)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netbuf.h:80](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netbuf.h#L80)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_eca6672811c8f4e1).
+
+- [`net\netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L17368)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netbuf_data(buf := input_buf; dataptr := input_dataptr; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netbuf.h:82](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netbuf.h#L82)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_962fee5476d1c7ff).
+
+- [`net\netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L15661)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netbuf_delete(buf := input_buf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netbuf.h:75](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netbuf.h#L75)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b6580e29311a747d).
+
+- [`net\netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L15666)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netbuf_first(buf := input_buf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netbuf.h:85](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netbuf.h#L85)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_075ad22dedd9fce6).
+
+- [`net\netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L20622)
+
+  Network buffer functions:
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netbuf_new()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [netbuf.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netbuf.h#L73) · [netbuf.h:74](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netbuf.h#L74)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f21d2c06975cb73a).
+
+- [`net\netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L15653)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netbuf_next(buf := input_buf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netbuf.h:84](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netbuf.h#L84)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ec275e8d8faa3d80).
+
+- [`net\netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L17342)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netbuf_ref(buf := input_buf; dataptr := input_dataptr; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netbuf.h:78](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netbuf.h#L78)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f685b13f3d0e5a82).
+
+- [`net\stats_display`](../../docs/core_catalog/bindings/net.lm2#L20868)
+
+  Display of statistics
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\stats_display()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [stats.h:473](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L473) · [stats.h:475](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L475)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_bd7f92798e4874c1).
+
+- [`net\stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L19265)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\stats_display_proto(proto := input_proto; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stats.h:476](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L476)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d20c7c752dc413df).
+
+- [`net\stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L16065)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\stats_display_sys(sys := input_sys)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stats.h:480](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L480)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9a20318f3b938bea).
+
+- [`net\stats_init`](../../docs/core_catalog/bindings/net.lm2#L20874)
+
+  Init statistics
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\stats_init()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [stats.h:309](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L309) · [stats.h:310](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L310)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f3748e20a5b3694e).
+
+- [`net\sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L20666)
+
+  sys_prot_t sys_arch_protect(void)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_arch_protect()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [sys_arch.c:772](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/contrib/ports/unix/port/sys_arch.c#L772) · [sys.h:496](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L496)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b01eb6845331da9e).
+
+- [`net\sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L20555)
+
+  semaphores are 1-based because RAM is initialized as 0, which would be valid
+
+  **Результат:** SYS_ARCH_TIMEOUT on timeout, any other value on success
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_arch_sem_wait(sem := input_sem; timeout := input_timeout)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys_arch.c:96](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/test/unit/arch/sys_arch.c#L96) · [sys.h:202](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L202)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_24ff033e527926f4).
+
+- [`net\sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L16232)
+
+  void sys_arch_unprotect(sys_prot_t pval)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_arch_unprotect(pval := input_pval)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys_arch.c:806](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/contrib/ports/unix/port/sys_arch.c#L806) · [sys.h:508](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L508)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5e558bcc9f8ac685).
+
+- [`net\sys_init`](../../docs/core_catalog/bindings/net.lm2#L20879)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_init()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [sys.h:434](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L434) · [sys.h:439](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L439)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_70f6adfc0f1d0923).
+
+- [`net\sys_jiffies`](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_db6dc9cb9846d4fb)
+
+  Ticks/jiffies since power up.
+
+  **Форма вызова:** application/port-owned hook requires an explicit owner implementation
+
+  Источник: [sys.h:442](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L442) · [sys.h:445](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L445)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_db6dc9cb9846d4fb).
+
+- [`net\sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L16254)
+
+  Sleep for some ms. Timeouts are NOT processed while sleeping.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_msleep(ms := input_ms)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.c:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/sys.c#L129) · [sys.h:262](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L262)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_80bd15115e920c42).
+
+- [`net\sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L21006)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_mutex_lock(mutex := input_mutex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:138](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L138) · [sys.h:143](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L143)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3a1a17bd4483e701).
+
+- [`net\sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L20984)
+
+  Create a new mutex
+
+  **Результат:** ERR_OK if successful, another err_t otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_mutex_new(mutex := input_mutex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys_arch.c:198](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/contrib/ports/freertos/sys_arch.c#L198) · [sys.h:123](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L123)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_99239eb2c34ee346).
+
+- [`net\sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L21011)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_mutex_set_invalid(mutex := input_mutex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:167](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L167) · [sys.h:174](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L174)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_52b65579d984d10b).
+
+- [`net\sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L21016)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_mutex_unlock(mutex := input_mutex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L144) · [sys.h:149](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L149)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a72fac059250d58a).
+
+- [`net\sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L20993)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_mutex_valid(mutex := input_mutex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:157](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L157) · [sys.h:164](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L164)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_209d7e1a46008e60).
+
+- [`net\sys_now`](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a863350c59bb80f6)
+
+  Time
+
+  **Форма вызова:** application/port-owned hook requires an explicit owner implementation
+
+  Источник: [sys_arch.c:734](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/contrib/ports/unix/port/sys_arch.c#L734) · [sys.h:453](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L453)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a863350c59bb80f6).
+
+- [`net\sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L20568)
+
+  **Результат:** ERR_OK if successful, another err_t otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_sem_new(sem := input_sem; count := input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:180](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L180) · [sys.h:195](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L195)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2def166d35437e7a).
+
+- [`net\sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L21039)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_sem_set_invalid(sem := input_sem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:239](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L239) · [sys.h:246](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L246)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e1d0ceb7cdca95fa).
+
+- [`net\sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L21044)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_sem_signal(sem := input_sem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:196](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L196) · [sys.h:201](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L201)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5053e23d837036d9).
+
+- [`net\sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L21026)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_sem_valid(sem := input_sem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:229](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L229) · [sys.h:236](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L236)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1d84b6040dc76b8d).
 
 ### Выделение и изменение размера
 
@@ -93,24 +688,265 @@
 | `buf`, `mutex`, `sem` | Buf — netbuf, для которого alloc/free создаёт/освобождает payload. Mutex/sem — освобождаемый объект синхронизации. |
 | `name`, `index` | Stats_display читает статистику mem; name подписывает память, index выбирает номер pool. |
 
-- [`net\enet_free`](../../docs/core_catalog/bindings/net.lm2#L9706)
-- [`net\enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L9846)
-- [`net\mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L22605)
-- [`net\mem_free`](../../docs/core_catalog/bindings/net.lm2#L23240)
-- [`net\mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L23184)
-- [`net\mem_init`](../../docs/core_catalog/bindings/net.lm2#L24476)
-- [`net\mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L22655)
-- [`net\mem_trim`](../../docs/core_catalog/bindings/net.lm2#L20894)
-- [`net\memp_free`](../../docs/core_catalog/bindings/net.lm2#L20393)
-- [`net\memp_init`](../../docs/core_catalog/bindings/net.lm2#L24478)
-- [`net\memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L22665)
-- [`net\memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L20406)
-- [`net\netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L21847)
-- [`net\netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L22751)
-- [`net\stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L23251)
-- [`net\stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L20568)
-- [`net\sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L23281)
-- [`net\sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L24225)
+- [`net\enet_free`](../../docs/core_catalog/bindings/net.lm2#L7184)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_free(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [callbacks.h:22](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/callbacks.h#L22)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_d538aad89a218910).
+
+- [`net\enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L7311)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_malloc(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [callbacks.h:17](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/callbacks.h#L17) · [callbacks.h:21](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/callbacks.h#L21)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_6934a297d9649cfd).
+
+- [`net\mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L16183)
+
+  Contiguously allocates enough space for count objects that are size bytes of memory each and returns a pointer to the allocated memory.
+
+  **Результат:** pointer to allocated memory / NULL pointer if there is an error
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\mem_calloc(count := input_count; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mem.c:975](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/mem.c#L975) · [mem.h:75](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L75)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c6d6a60caddff84e).
+
+- [`net\mem_free`](../../docs/core_catalog/bindings/net.lm2#L20925)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\mem_free(mem := input_mem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mem.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L76)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_439a7381a42e9d3b).
+
+- [`net\mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L20917)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\mem_free_callback(m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [tcpip.h:97](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcpip.h#L97)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e4f0f881c014efef).
+
+- [`net\mem_init`](../../docs/core_catalog/bindings/net.lm2#L20810)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\mem_init()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [mem.h:72](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L72)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a865ab7c4b82827b).
+
+- [`net\mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L16192)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\mem_malloc(size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mem.h:74](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L74)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_cbe7736a80237456).
+
+- [`net\mem_trim`](../../docs/core_catalog/bindings/net.lm2#L20409)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\mem_trim(mem := input_mem; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mem.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L73)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1643c0af6b43b612).
+
+- [`net\memp_free`](../../docs/core_catalog/bindings/net.lm2#L19741)
+
+  Put an element back into its pool.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\memp_free(type := input_type; mem := input_mem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memp.c:413](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/memp.c#L413) · [memp.h:149](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/memp.h#L149)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1ee5a71cf5d3ada7).
+
+- [`net\memp_init`](../../docs/core_catalog/bindings/net.lm2#L20816)
+
+  Initializes lwIP built-in pools. Related functions: memp_malloc, memp_free
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\memp_init()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [memp.c:217](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/memp.c#L217) · [memp.h:141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/memp.h#L141)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0752c30bcd369819).
+
+- [`net\memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L16202)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\memp_malloc(type := input_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memp.h:147](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/memp.h#L147)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3c6ce8233a3e4a1c).
+
+- [`net\memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L19729)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\memp_malloc_fn(type := input_type; file := input_file; line := input_line)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memp.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/memp.h#L144)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c34b2a1a395fafed).
+
+- [`net\netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L17354)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netbuf_alloc(buf := input_buf; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netbuf.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netbuf.h#L76)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7bd11d13b0541704).
+
+- [`net\netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L15671)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\netbuf_free(buf := input_buf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [netbuf.h:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netbuf.h#L77)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3d15ad666277e384).
+
+- [`net\stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L19243)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\stats_display_mem(mem := input_mem; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stats.h:478](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L478)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2c2cc174bd8ab8bc).
+
+- [`net\stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L19254)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\stats_display_memp(mem := input_mem; index := input_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stats.h:479](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L479)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3e1c0bbbca1f3803).
+
+- [`net\sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L21001)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_mutex_free(mutex := input_mutex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:150](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L150) · [sys.h:155](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_49382c0187396a41).
+
+- [`net\sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L21034)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_sem_free(sem := input_sem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:220](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L220) · [sys.h:225](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L225)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_74dac9b2ba17e33b).
 
 ### Очереди и обслуживание событий
 
@@ -121,52 +957,241 @@
 | `list`, `position`, `data`, `dataFirst`, `dataLast` | List — ENet-список. Insert помещает data перед position; move переносит диапазон dataFirst…dataLast перед position. Remove удаляет элемент position. |
 | `mbox`, `size`, `msg`, `timeout` | Mbox — очередь сообщений ёмкостью size элементов. Post передаёт указатель msg; fetch возвращает его через msg. Timeout — миллисекунды ожидания, ноль означает неограниченное ожидание. |
 
-- [`net\enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L9731)
-- [`net\enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L9279)
-- [`net\enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L9345)
-- [`net\enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L9658)
-- [`net\enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L9736)
-- [`net\sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L21668) — Блокировать поток до поступления сообщения в почтовый ящик, но не дольше `timeout` миллисекунд, аналогично `sys_arch_sem_wait()`.
-- [`net\sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L23215) — Получить сообщение как в `sys_arch_mbox_fetch`; если очередь пуста, немедленно вернуть `SYS_MBOX_EMPTY`.
-- [`net\sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L23194)
-- [`net\sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L20557) — Создать пустой почтовый ящик вместимостью до `size` элементов.
-- [`net\sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L23220) — Поместить сообщение в `mbox`; при заполнении ждать свободного места. Допустимо из задач, но не из ISR.
-- [`net\sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L23199) — Сделать почтовый ящик недействительным, чтобы `sys_mbox_valid()` возвращал 0.
-- [`net\sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L23225) — Попытаться отправить сообщение в `mbox`; при заполненной очереди операция может завершиться неудачей.
-- [`net\sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L23230) — Попытаться отправить сообщение в `mbox`; при заполненной очереди операция может завершиться неудачей.
-- [`net\sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L23204) — Вернуть 1 для действительного почтового ящика и 0 для недействительного.
+- [`net\enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L7248)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_list_clear(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [list.h:23](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/list.h#L23)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_d53b4e0c569f3d19).
+
+- [`net\enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L6493)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_list_insert(arg1 := input_arg1; arg2 := input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [list.h:25](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/list.h#L25)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_a4023ab55bfbac26).
+
+- [`net\enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L6507)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_list_move(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [list.h:27](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/list.h#L27)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_12239a8a449f4f6a).
+
+- [`net\enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L6442)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_list_remove(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [list.h:26](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/list.h#L26)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_a378d1f975619f59).
+
+- [`net\enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L7240)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_list_size(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [list.h:29](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/list.h#L29)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_7c035c48814806b1).
+
+- [`net\sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L20541)
+
+  **Результат:** SYS_ARCH_TIMEOUT on timeout, any other value if a message has been received
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_arch_mbox_fetch(mbox := input_mbox; msg := input_msg; timeout := input_timeout)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:315](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L315) · [sys.h:336](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L336)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_98852c67b43f6429).
+
+- [`net\sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L20526)
+
+  **Результат:** 0 (milliseconds) if a message has been received
+  or SYS_MBOX_EMPTY if the mailbox is empty
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_arch_mbox_tryfetch(mbox := input_mbox; msg := input_msg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:339](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L339) · [sys.h:355](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L355)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_38419793c2274e7f).
+
+- [`net\sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L20967)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_mbox_free(mbox := input_mbox)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:361](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L361) · [sys.h:369](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L369)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c2f3868ad2a59d53).
+
+- [`net\sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L20485)
+
+  **Результат:** ERR_OK if successful, another err_t otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_mbox_new(mbox := input_mbox; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:271](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L271) · [sys.h:285](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L285)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f37375bafa236685).
+
+- [`net\sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L20513)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_mbox_post(mbox := input_mbox; msg := input_msg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:286](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L286) · [sys.h:294](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L294)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a6990bc9af7d707d).
+
+- [`net\sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L20972)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_mbox_set_invalid(mbox := input_mbox)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:382](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L382) · [sys.h:389](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L389)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5afab5e4af7617e0).
+
+- [`net\sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L20497)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_mbox_trypost(mbox := input_mbox; msg := input_msg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:295](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L295) · [sys.h:304](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L304)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1e72565c69fbb3e9).
+
+- [`net\sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L20503)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_mbox_trypost_fromisr(mbox := input_mbox; msg := input_msg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:305](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L305) · [sys.h:314](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L314)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_cf19824a7ab09058).
+
+- [`net\sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L20959)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_mbox_valid(mbox := input_mbox)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sys.h:372](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L372) · [sys.h:379](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L379)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0d88fc9c0d0eaf71).
 
 <a id="example-capi_7c035c48814806b1"></a>
-#### Пример: `net\enet_list_size`
+#### Шаблон вызова: `net\enet_list_size`
 
 Подсчёт трёх узлов в инициализированном списке ENet.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        @c.ENetList: arg1
+        return: size_t
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: net\enet\prepared\enet_list_size(request := activeRequest)
+            return: net\enet_list_size(arg1 := arg1)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_arg1` | Живой `ENetList`, инициализированный через `enet_list_clear`, с тремя различными живыми `ENetListNode`, вставленными перед сторожевым узлом. |
+| `arg1` | A live ENetList initialized by enet_list_clear, with three distinct live ENetListNode objects inserted before the sentinel. |
 
-Условия примера:
+Условия этого примера:
 
-- Каждый узел вставлен один раз и принадлежит этому списку. Во время подсчёта пример не меняет список.
-- Список заимствует хранилище узлов и не освобождает их. Сторожевой узел и все связанные узлы должны жить до удаления или очистки примера.
+- Each node is inserted only once and belongs to this list. The fixture does not modify the list during counting.
+- The list borrows node storage and does not free nodes. Keep the sentinel and every linked node alive until removal or fixture cleanup.
 
-В проверке примера ожидается: `3`.
+Проверка ожидает нативный результат: `3`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/systems_enet.help.lmx#L47) · [Тест на LMX](../../docs/core_catalog/bindings/systems_enet.help.lmx#L63)
+[Пример LMX](../../docs/core_catalog/bindings/systems_enet.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/systems_enet.help.lm2#L60)
 
+Статус исполнения проверок: `NOT_RUN`.
 
 ### Таймеры и время
 
@@ -177,18 +1202,189 @@ Examples:
 | `newTimeBase`, `msecs`, `handler`, `arg`, `handler_name` | NewTimeBase задаёт часы ENet в миллисекундах. Timeout назначает handler(arg) через msecs миллисекунд; untimeout отменяет ту же пару. Handler_name — диагностическое имя; cyclic_timer получает описание циклического таймера как arg. |
 | `s1`, `s2`, `len` | Memcmp_consttime сравнивает len байтов двух участков s1/s2. |
 
-- [`net\enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L9647)
-- [`net\enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L9868) — Задать текущее календарное время в миллисекундах.
-- [`net\lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L22731)
-- [`net\lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L21386)
-- [`net\sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L22542)
-- [`net\sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L24492)
-- [`net\sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L22351)
-- [`net\sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L22365)
-- [`net\sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L22557)
-- [`net\sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L24494)
-- [`net\sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L22562)
-- [`net\sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L20333)
+- [`net\enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L7149)
+
+  Returns the wall-time in milliseconds. Its initial value is unspecified unless otherwise set.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_time_get()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [enet.h:486](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L486) · [enet.h:490](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L490)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_ba04ff619bdb43b3).
+
+- [`net\enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L6471)
+
+  Sets the current wall-time in milliseconds.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\enet\enet_time_set(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [enet.h:491](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L491) · [enet.h:494](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L494)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_c7933224b6c69530).
+
+- [`net\lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L20908)
+
+  Timer callback function that calls cyclic->handler() and reschedules itself.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_cyclic_timer(arg := input_arg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [timeouts.c:223](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/timeouts.c#L223) · [timeouts.h:119](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/timeouts.h#L119)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_928f37af39f05c8d).
+
+- [`net\lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L17013)
+
+  This could be #defined to something existing on your platform The goal of this function is to compare memory with constant runtime in order to prevent timing attacks to various parts in the stack. To do that, in contrast to memcmp(), it only returns: 0: equal != 0: not equal
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_memcmp_consttime(s1 := input_s1; s2 := input_s2; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [def.h:152](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L152) · [def.h:159](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L159)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5225f3cc3b280df5).
+
+- [`net\sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L20680)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_check_timeouts()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [timeouts.h:114](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/timeouts.h#L114)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_25626c6cddee5a1d).
+
+- [`net\sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L20886)
+
+  Rebase the timeout times to the current time. This is necessary if sys_check_timeouts() hasn't been called for a long time (e.g. while saving energy) to prevent all timer functions of that period being called.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_restart_timeouts()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [timeouts.c:403](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/timeouts.c#L403) · [timeouts.h:113](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/timeouts.h#L113)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fd04b7af1384e231).
+
+- [`net\sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L19956)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_timeout(msecs := input_msecs; handler := input_handler; arg := input_arg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [timeouts.h:109](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/timeouts.h#L109)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3d6ab7288210ac79).
+
+- [`net\sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L19971)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_timeout_debug(msecs := input_msecs; handler := input_handler; arg := input_arg; handler_name := input_handler_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [timeouts.h:106](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/timeouts.h#L106)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5e2f5a19580707ce).
+
+- [`net\sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L20638)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_timeouts_get_next_timeout()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [timeouts.h:118](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/timeouts.h#L118)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b3ff98232ccc4863).
+
+- [`net\sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L20892)
+
+  Initialize this module
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_timeouts_init()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [timeouts.c:263](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/timeouts.c#L263) · [timeouts.h:103](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/timeouts.h#L103)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e561a089aebeabfd).
+
+- [`net\sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L20686)
+
+  Return the time left before the next timeout is due. If no timeouts are enqueued, returns 0xffffffff
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_timeouts_sleeptime()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [timeouts.c:427](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/timeouts.c#L427) · [timeouts.h:115](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/timeouts.h#L115)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1c1b01f223e6cbe1).
+
+- [`net\sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L19870)
+
+  Go through timeout list (for this task only) and remove the first matching entry (subsequent entries remain untouched), even though the timeout has not triggered yet.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\sys_untimeout(handler := input_handler; arg := input_arg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [timeouts.c:308](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/timeouts.c#L308) · [timeouts.h:112](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/timeouts.h#L112)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0441da45e245430f).
 
 ### Порядок байтов
 
@@ -196,7 +1392,40 @@ Examples:
 
 `x` — Целое слово для преобразования между host и network byte order; htons обрабатывает 16 бит, htonl — 32.
 
-- [`net\lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L24355)
-- [`net\lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L24324)
+- [`net\lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L16276)
+
+  Convert an u32_t from host- to network byte order.
+
+  **Результат:** n in network byte order
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_htonl(x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [def.c:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/def.c#L83) · [def.h:101](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L101)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d95e7e07688ff430).
+
+- [`net\lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L16244)
+
+  Convert an u16_t from host- to network byte order.
+
+  **Результат:** n in network byte order
+
+  **Форма вызова:**
+
+  ```lm2
+  net\lwip\lwip_htons(x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [def.c:69](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/def.c#L69) · [def.h:96](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L96)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ca767eec311ea079).
 
 [Все группы операторов](../operators.ru.md) · [Сетевые операции](net.ru.md)

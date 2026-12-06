@@ -1,0 +1,78 @@
+C99Help_documents_tomlc99:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "documents:tomlc99"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/documents_tomlc99.lmx"
+    []char: methodGuide "help/documents_tomlc99.md#method-capi_f17a05b71ce615c8"
+    Brief:
+        []char: title "TOML arrays"
+        []char: summary "Parse TOML configuration tables and inspect their typed values; parsed arrays borrow their owning TOML table."
+        []char: operation "Count the three elements in values = [1, 2, 3]."
+        []char: nativeSymbol "toml_array_nelem"
+        []char: cDeclaration "TOML_EXTERN int toml_array_nelem ( const toml_array_t * arr )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "62ce93ceb713"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Массивы TOML"
+            []char: summary "Разбор конфигурационных таблиц TOML и чтение типизированных значений. Разобранные массивы заимствуют данные владеющей ими TOML-таблицы."
+            []char: operation "Подсчёт трёх элементов в values = [1, 2, 3]."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Keep the parsed root alive through the call; release it with toml_free after all borrowed arrays are finished."
+    ---
+    Fixture:
+        []char: entry "capi_f17a05b71ce615c8"
+        []char: adapter "document\\config\\toml_array_nelem"
+        []char: call "document\\config\\toml_array_nelem"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "arr"
+            []char: meaning "Non-null toml_array_t returned by toml_array_in(root, \"values\") after successfully parsing values = [1, 2, 3]."
+    ---
+    Examples:
+        usage:
+            c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e: arr
+            return: int
+            run:
+                return: document\config\toml_array_nelem(arr := arr)
+    ---
+    Tests:
+        []char: file "documents_tomlc99.help.lm2"
+        []char: entry "C99Help_documents_tomlc99\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_documents_tomlc99\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Count the three elements in values = [1, 2, 3]."
+        behavior:
+            c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e: arr
+            return: int
+            check:
+                c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e: input00_00 arr
+                int: actual00 C99Help_documents_tomlc99\Examples\usage\run(arr := input00_00)
+                if: actual00 != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tomlc99/toml.c"
+            int: line 1940
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The element count is arr->nitem."
+            []char: sha256 "1ed386df52a6d7a9ee8341c35af6689e15ecc78e053e246ede1a2eb937171e26"
+        upstream000:
+            []char: url "https://codeload.github.com/cktan/tomlc99/tar.gz/62ce93ceb713dc49909d0fef1411f9d37bef83f2"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/cktan/tomlc99"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

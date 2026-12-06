@@ -1,0 +1,102 @@
+C99Help_storage_extra_littlefs:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "storage_extra:littlefs"
+    []char: revision "2026-12-06"
+    []char: adapterFile "fs.lm2"
+    []char: nativeFile "native/storage_extra_littlefs.lmx"
+    []char: methodGuide "help/storage_extra_littlefs.md#method-capi_f288d7d026fe4d39"
+    Brief:
+        []char: title "littlefs: metadata CRC accumulator"
+        []char: summary "A small power-loss-resilient filesystem whose metadata uses an incremental CRC helper."
+        []char: operation "Update a CRC initialized to 0xffffffff with ASCII 123456789; retain the uncomplemented accumulator."
+        []char: nativeSymbol "lfs_crc"
+        []char: cDeclaration "uint32_t lfs_crc ( uint32_t crc , const void * buffer , size_t size )"
+        []char: nativeResult "uint32_t"
+        []char: resultModel "c.uint32_t"
+        []char: adapterResult "c.uint32_t"
+        []char: version "2.11 (LFS_VERSION 0x0002000b; disk 2.1)"
+        []char: license "BSD-3-Clause"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "littlefs — накопительный CRC метаданных"
+            []char: summary "Компактная файловая система, устойчивая к потере питания. Метаданные используют пошаговый расчёт CRC."
+            []char: operation "Обновление CRC с начальным значением 0xffffffff байтами ASCII 123456789 с сохранением неинвертированного аккумулятора."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Use the retained default lfs_crc implementation, or an admitted LFS_CRC override that satisfies the same contract."
+        []char: condition01 "The input buffer is read-only and is not retained. This calculation performs no filesystem I/O."
+    ---
+    Fixture:
+        []char: entry "capi_f288d7d026fe4d39"
+        []char: adapter "fs\\lfs_crc"
+        []char: call "fs\\lfs_crc"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "crc"
+            []char: meaning "Initial unsigned 32-bit CRC state."
+            []char: valueNotation "4294967295"
+        argument01:
+            []char: name "buffer"
+            []char: meaning "A readable contiguous buffer containing the nine ASCII digits 123456789."
+        argument02:
+            []char: name "size"
+            []char: meaning "Number of input bytes."
+            []char: valueNotation "9"
+    ---
+    Examples:
+        usage:
+            c.uint32_t: crc
+            c.lmx_storage_extra_littlefs_readonly_void_e7650b1416: buffer
+            size_t: size
+            return: c.uint32_t
+            run:
+                return: fs\lfs_crc(crc := crc; buffer := buffer; size := size)
+    ---
+    Tests:
+        []char: file "storage_extra_littlefs.help.lm2"
+        []char: entry "C99Help_storage_extra_littlefs\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_storage_extra_littlefs\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Update a CRC initialized to 0xffffffff with ASCII 123456789; retain the uncomplemented accumulator."
+        behavior:
+            c.uint32_t: crc
+            c.lmx_storage_extra_littlefs_readonly_void_e7650b1416: buffer
+            size_t: size
+            return: int
+            check:
+                c.uint32_t: input00_00 crc
+                c.lmx_storage_extra_littlefs_readonly_void_e7650b1416: input00_01 buffer
+                size_t: input00_02 size
+                c.uint32_t: actual00 C99Help_storage_extra_littlefs\Examples\usage\run(crc := input00_00; buffer := input00_01; size := input00_02)
+                if: actual00 != (873187033)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h"
+            int: line 238
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for lfs_crc."
+            []char: sha256 "548d46aa524dc7449e16739286c1a422a52f9de727ff0be0c2ffc5593f5ca981"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/littlefs/lfs_util.c"
+            int: line 17
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Runs the reflected 0xedb88320 update without initial or final xor; the result is 0x340bc6d9, unlike a finalized CRC-32 API."
+            []char: sha256 "f2fbde533670560434bd9f5a547174cc7c5a4670a02c47b4bd85180dced8b2ec"
+        upstream000:
+            []char: url "https://github.com/littlefs-project/littlefs"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/littlefs-project/littlefs/commit/6cb4e86540eca0d9ba62500a298385c9d863c8be"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://codeload.github.com/littlefs-project/littlefs/tar.gz/6cb4e86540eca0d9ba62500a298385c9d863c8be"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

@@ -1,0 +1,133 @@
+C99Native_science_extra_liblsoda:
+    []char: component "science_extra:liblsoda"
+    Types:
+        lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b:
+            []char: source "struct lsoda_context_t *"
+            []char: role "parameter"
+        lmx_science_extra_liblsoda_struct_lsoda_context_t_e143b6b54b:
+            []char: source "struct lsoda_context_t *"
+            []char: role "result"
+        lmx_science_extra_liblsoda_struct_lsoda_opt_t_581517e4ff:
+            []char: source "struct lsoda_opt_t *"
+            []char: role "result"
+        lmx_science_extra_liblsoda_struct_lsoda_opt_t_8f30ed7455:
+            []char: source "struct lsoda_opt_t *"
+            []char: role "parameter"
+    Entries:
+        capi_beaed5e4b0c57a46:
+            []char: symbol "lsoda"
+            []char: header "lsoda.h"
+            []char: signature "int lsoda ( struct lsoda_context_t * ctx , double * y , double * t , double tout )"
+            []char: source "third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 39
+            Aliases:
+                []char: item0 "lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b"
+            Conditions:
+                []char: item0 "ifndef _LSODA_H_"
+            Targets:
+                []char: item0 "LMX::lsoda"
+        capi_186995b9895bbc05:
+            []char: symbol "lsoda_create_ctx"
+            []char: header "lsoda.h"
+            []char: signature "struct lsoda_context_t * lsoda_create_ctx ( )"
+            []char: source "third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "struct lsoda_context_t *"
+            size_t: line 43
+            Aliases:
+                []char: item0 "lmx_science_extra_liblsoda_struct_lsoda_context_t_e143b6b54b"
+            Conditions:
+                []char: item0 "ifndef _LSODA_H_"
+            Targets:
+                []char: item0 "LMX::lsoda"
+            Requirements:
+                []char: item0 "C99 f() does not establish the argument contract"
+        capi_989a0dc62724e5e0:
+            []char: symbol "lsoda_create_opt"
+            []char: header "lsoda.h"
+            []char: signature "struct lsoda_opt_t * lsoda_create_opt ( )"
+            []char: source "third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "struct lsoda_opt_t *"
+            size_t: line 44
+            Aliases:
+                []char: item0 "lmx_science_extra_liblsoda_struct_lsoda_opt_t_581517e4ff"
+            Conditions:
+                []char: item0 "ifndef _LSODA_H_"
+            Targets:
+                []char: item0 "LMX::lsoda"
+            Requirements:
+                []char: item0 "C99 f() does not establish the argument contract"
+        capi_fce998da4c5b1e9d:
+            []char: symbol "lsoda_free"
+            []char: header "lsoda.h"
+            []char: signature "void lsoda_free ( struct lsoda_context_t * ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 40
+            Aliases:
+                []char: item0 "lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b"
+            Conditions:
+                []char: item0 "ifndef _LSODA_H_"
+            Targets:
+                []char: item0 "LMX::lsoda"
+        capi_8a5ab182ea4a8ad6:
+            []char: symbol "lsoda_free_opt"
+            []char: header "lsoda.h"
+            []char: signature "void lsoda_free_opt ( struct lsoda_opt_t * opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 41
+            Aliases:
+                []char: item0 "lmx_science_extra_liblsoda_struct_lsoda_opt_t_8f30ed7455"
+            Conditions:
+                []char: item0 "ifndef _LSODA_H_"
+            Targets:
+                []char: item0 "LMX::lsoda"
+        capi_a540549d3eed5b8a:
+            []char: symbol "lsoda_prepare"
+            []char: header "lsoda.h"
+            []char: signature "int lsoda_prepare ( struct lsoda_context_t * ctx , struct lsoda_opt_t * opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 37
+            Aliases:
+                []char: item0 "lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b"
+                []char: item1 "lmx_science_extra_liblsoda_struct_lsoda_opt_t_8f30ed7455"
+            Conditions:
+                []char: item0 "ifndef _LSODA_H_"
+            Targets:
+                []char: item0 "LMX::lsoda"
+        capi_d9932705793db47b:
+            []char: symbol "lsoda_reset"
+            []char: header "lsoda.h"
+            []char: signature "void lsoda_reset ( struct lsoda_context_t * ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 38
+            Aliases:
+                []char: item0 "lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b"
+            Conditions:
+                []char: item0 "ifndef _LSODA_H_"
+            Targets:
+                []char: item0 "LMX::lsoda"

@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LMX Static Embeddings | [Справка](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L248) | Усреднение векторов из таблицы с необязательной L2-нормализацией. |
+| LMX Static Embeddings | [Справка](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L179) | Усреднение векторов из таблицы с необязательной L2-нормализацией. |
 
 <a id="purpose-utilities"></a>
 ## Средний вектор и результат операции
@@ -27,44 +27,81 @@
 | `output`, `output_count` | Буфер минимум из `dimensions` float-элементов; вместимость задаётся в элементах. |
 | `status` | Код результата для текстового описания. |
 
-- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L270)
-- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L259)
+- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L187)
+
+  **Форма вызова:**
+
+  ```lm2
+  ml\embedding\static_embeddings\lmx_embedding_status_string(status := input_status)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_static_embeddings.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L47)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.md#method-capi_2d81a5a9e0f0d3cc).
+
+- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L208)
+
+  Arithmetic mean of the rows selected by ids, optionally L2-normalized.
+
+  **Форма вызова:**
+
+  ```lm2
+  ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(table := input_table; ids := input_ids; token_count := input_token_count; normalize := input_normalize; output := input_output; output_count := input_output_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_static_embeddings.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L27) · [lmx_static_embeddings.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L42)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.md#method-capi_1366d11eaa6d7b12).
 
 <a id="example-capi_1366d11eaa6d7b12"></a>
-### Пример: `ml\embedding\lmx_static_embeddings_encode_ids`
+### Шаблон вызова: `ml\embedding\lmx_static_embeddings_encode_ids`
 
 Усреднение строк [1, 0] и [0, 1] по ID [0, 1] без нормализации даёт [0.5, 0.5].
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e: table
+        c.lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e: ids
+        size_t: token_count
+        int: normalize
+        @float: output
+        size_t: output_count
+        return: c.lmx_embedding_status
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: ml\embedding\static_embeddings\prepared\lmx_static_embeddings_encode_ids(request := activeRequest)
+            return: ml\embedding\lmx_static_embeddings_encode_ids(table := table; ids := ids; token_count := token_count; normalize := normalize; output := output; output_count := output_count)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `table` | `lmx_embedding_table` со значениями `[1, 0, 0, 1]`, `value_count = 4`, `vocabulary_size = 2` и `dimensions = 2`. |
-| `ids` | Два элемента `uint32_t`: `[0, 1]`. |
-| `token_count` | `2` — Число идентификаторов токенов. |
-| `normalize` | `0` — Сохранить среднее арифметическое без L2-нормализации. |
-| `output` | Доступный для записи буфер двух нативных `float`, не перекрывающийся с входом. |
-| `output_count` | `2` — Ёмкость выходного буфера в элементах `float`. |
+| `table` | lmx_embedding_table with values [1, 0, 0, 1], value_count=4, vocabulary_size=2 and dimensions=2. |
+| `ids` | Two uint32_t elements [0, 1]. |
+| `token_count` | `2` — Number of token IDs. |
+| `normalize` | `0` — Keep the arithmetic mean without L2 normalization. |
+| `output` | Writable non-overlapping buffer for two native floats. |
+| `output_count` | `2` — Output capacity in float elements. |
 
-Условия примера:
+Условия этого примера:
 
-- Для перечисления `lmx_embedding_status` требуется явное типизированное извлечение: сохранённый план предоставляет `NativeValue`.
-- Хранилища таблицы, идентификаторов и выхода должны жить до завершения операции. Выход не должен перекрываться с входами.
+- All table, ID and output storage remains live until completion; output must not overlap inputs.
 
-В проверке примера ожидается: `0`.
+Проверка ожидает нативный результат: `0`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx#L72) · [Тест на LMX](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx#L103)
+Проверка наблюдает результат и выходные данные:
 
+| Наблюдение | Ожидается |
+| --- | --- |
+| Read output[0] through an admitted float-buffer observer. | `0.5` |
+| Read output[1] through an admitted float-buffer observer. | `0.5` |
 
-[Все группы операторов](../operators.ru.md)
+[Пример LMX](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2#L75) · [Проверка LMX](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2#L105)
+
+Статус исполнения проверок: `NOT_RUN`.

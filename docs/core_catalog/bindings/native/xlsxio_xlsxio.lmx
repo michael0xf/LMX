@@ -1,0 +1,648 @@
+C99Native_xlsxio_xlsxio:
+    []char: component "xlsxio:xlsxio"
+    Types:
+        lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_XLSXIOCHAR_a75e908425:
+            []char: source "DLL_EXPORT_XLSXIO XLSXIOCHAR *"
+            []char: role "result"
+        lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_int_e22636779b:
+            []char: source "DLL_EXPORT_XLSXIO int"
+            []char: role "result"
+        lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_readonly_XLSXIOCHAR_1e155bcece:
+            []char: source "DLL_EXPORT_XLSXIO const XLSXIOCHAR *"
+            []char: role "result"
+        lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_readonly_char_b85f9ef32b:
+            []char: source "DLL_EXPORT_XLSXIO const char *"
+            []char: role "result"
+        lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_size_t_8e8b186669:
+            []char: source "DLL_EXPORT_XLSXIO size_t"
+            []char: role "result"
+        lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_unsigned_int_9fc17cdc22:
+            []char: source "DLL_EXPORT_XLSXIO unsigned int"
+            []char: role "result"
+        lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_void_b4569d2a3d:
+            []char: source "DLL_EXPORT_XLSXIO void"
+            []char: role "result"
+        lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_xlsxioreader_eee43a6289:
+            []char: source "DLL_EXPORT_XLSXIO xlsxioreader"
+            []char: role "result"
+        lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_xlsxioreadersheet_9b643773aa:
+            []char: source "DLL_EXPORT_XLSXIO xlsxioreadersheet"
+            []char: role "result"
+        lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_xlsxioreadersheetlist_ea65a90a9d:
+            []char: source "DLL_EXPORT_XLSXIO xlsxioreadersheetlist"
+            []char: role "result"
+        lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_xlsxiowriter_b8a155b458:
+            []char: source "DLL_EXPORT_XLSXIO xlsxiowriter"
+            []char: role "result"
+        lmx_xlsxio_xlsxio_readonly_XLSXIOCHAR_5c804486cf:
+            []char: source "const XLSXIOCHAR *"
+            []char: role "parameter"
+        lmx_xlsxio_xlsxio_readonly_char_4850a29cb7:
+            []char: source "const char *"
+            []char: role "parameter"
+    Entries:
+        capi_11a525c6caed3e82:
+            []char: symbol "xlsxioread_close"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO void xlsxioread_close ( xlsxioreader handle )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO void"
+            size_t: line 124
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_void_b4569d2a3d"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_2eb5cd088f181547:
+            []char: symbol "xlsxioread_free"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO void xlsxioread_free ( XLSXIOCHAR * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO void"
+            size_t: line 320
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_void_b4569d2a3d"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_0e69d1224d59f5f8:
+            []char: symbol "xlsxioread_get_version"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO void xlsxioread_get_version ( int * pmajor , int * pminor , int * pmicro )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO void"
+            size_t: line 86
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_void_b4569d2a3d"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_1c4ef32bf739d583:
+            []char: symbol "xlsxioread_get_version_string"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_get_version_string ( )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO const XLSXIOCHAR *"
+            size_t: line 92
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_readonly_XLSXIOCHAR_1e155bcece"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+            Requirements:
+                []char: item0 "C99 f() does not establish the argument contract"
+        capi_e87ef7dcf5091c48:
+            []char: symbol "xlsxioread_list_sheets"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO void xlsxioread_list_sheets ( xlsxioreader handle , xlsxioread_list_sheets_callback_fn callback , void * callbackdata )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO void"
+            size_t: line 142
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_void_b4569d2a3d"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_210bdec5f25235a8:
+            []char: symbol "xlsxioread_open"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open ( const char * filename )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO xlsxioreader"
+            size_t: line 102
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_readonly_char_4850a29cb7"
+                []char: item1 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_xlsxioreader_eee43a6289"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_c8d6d5641837eaad:
+            []char: symbol "xlsxioread_open_filehandle"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_filehandle ( int filehandle )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO xlsxioreader"
+            size_t: line 109
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_xlsxioreader_eee43a6289"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_107dec41e596c56e:
+            []char: symbol "xlsxioread_open_memory"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_memory ( void * data , uint64_t datalen , int freedata )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO xlsxioreader"
+            size_t: line 118
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_xlsxioreader_eee43a6289"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_849fdb384d78db55:
+            []char: symbol "xlsxioread_process"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO int xlsxioread_process ( xlsxioreader handle , const XLSXIOCHAR * sheetname , unsigned int flags , xlsxioread_process_cell_callback_fn cell_callback , xlsxioread_process_row_callback_fn row_callback , void * callbackdata )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO int"
+            size_t: line 197
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_readonly_XLSXIOCHAR_5c804486cf"
+                []char: item1 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_int_e22636779b"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_d8589d412f9b74a6:
+            []char: symbol "xlsxioread_sheet_close"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO void xlsxioread_sheet_close ( xlsxioreadersheet sheethandle )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO void"
+            size_t: line 261
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_void_b4569d2a3d"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_df3a4842457b8333:
+            []char: symbol "xlsxioread_sheet_flags"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO unsigned int xlsxioread_sheet_flags ( xlsxioreadersheet sheethandle )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO unsigned int"
+            size_t: line 245
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_unsigned_int_9fc17cdc22"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_85ce5360743d7f46:
+            []char: symbol "xlsxioread_sheet_last_column_index"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_column_index ( xlsxioreadersheet sheethandle )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO size_t"
+            size_t: line 239
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_size_t_8e8b186669"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_cf1e0de7a69dedbd:
+            []char: symbol "xlsxioread_sheet_last_row_index"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_row_index ( xlsxioreadersheet sheethandle )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO size_t"
+            size_t: line 233
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_size_t_8e8b186669"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_c33f072b8320031d:
+            []char: symbol "xlsxioread_sheet_next_cell"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO XLSXIOCHAR * xlsxioread_sheet_next_cell ( xlsxioreadersheet sheethandle )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO XLSXIOCHAR *"
+            size_t: line 276
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_XLSXIOCHAR_a75e908425"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_78083f17b8e27f2e:
+            []char: symbol "xlsxioread_sheet_next_cell_datetime"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_datetime ( xlsxioreadersheet sheethandle , time_t * pvalue )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO int"
+            size_t: line 313
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_int_e22636779b"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_f6720120dacee81d:
+            []char: symbol "xlsxioread_sheet_next_cell_float"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_float ( xlsxioreadersheet sheethandle , double * pvalue )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO int"
+            size_t: line 304
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_int_e22636779b"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_c91a313c73523c8a:
+            []char: symbol "xlsxioread_sheet_next_cell_int"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_int ( xlsxioreadersheet sheethandle , int64_t * pvalue )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO int"
+            size_t: line 295
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_int_e22636779b"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_47be77d0787c74b8:
+            []char: symbol "xlsxioread_sheet_next_cell_string"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_string ( xlsxioreadersheet sheethandle , XLSXIOCHAR * * pvalue )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO int"
+            size_t: line 286
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_int_e22636779b"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_93109e54cdf2bc27:
+            []char: symbol "xlsxioread_sheet_next_row"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_row ( xlsxioreadersheet sheethandle )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO int"
+            size_t: line 268
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_int_e22636779b"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_dba8273eb57c1e31:
+            []char: symbol "xlsxioread_sheet_open"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO xlsxioreadersheet xlsxioread_sheet_open ( xlsxioreader handle , const XLSXIOCHAR * sheetname , unsigned int flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO xlsxioreadersheet"
+            size_t: line 255
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_readonly_XLSXIOCHAR_5c804486cf"
+                []char: item1 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_xlsxioreadersheet_9b643773aa"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_9d6dda828b04ad51:
+            []char: symbol "xlsxioread_sheetlist_close"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO void xlsxioread_sheetlist_close ( xlsxioreadersheetlist sheetlisthandle )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO void"
+            size_t: line 215
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_void_b4569d2a3d"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_a10b1e417d45444b:
+            []char: symbol "xlsxioread_sheetlist_next"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_sheetlist_next ( xlsxioreadersheetlist sheetlisthandle )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO const XLSXIOCHAR *"
+            size_t: line 222
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_readonly_XLSXIOCHAR_1e155bcece"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_18754a1dc848a110:
+            []char: symbol "xlsxioread_sheetlist_open"
+            []char: header "xlsxio_read.h"
+            []char: signature "DLL_EXPORT_XLSXIO xlsxioreadersheetlist xlsxioread_sheetlist_open ( xlsxioreader handle )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO xlsxioreadersheetlist"
+            size_t: line 209
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_xlsxioreadersheetlist_ea65a90a9d"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_READ_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_a4b155b0a97fc12b:
+            []char: symbol "xlsxiowrite_add_cell_datetime"
+            []char: header "xlsxio_write.h"
+            []char: signature "DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_datetime ( xlsxiowriter handle , time_t value )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO void"
+            size_t: line 152
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_void_b4569d2a3d"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_WRITE_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_a01ed746aff697cb:
+            []char: symbol "xlsxiowrite_add_cell_float"
+            []char: header "xlsxio_write.h"
+            []char: signature "DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_float ( xlsxiowriter handle , double value )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO void"
+            size_t: line 145
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_void_b4569d2a3d"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_WRITE_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_941cc99e6c74759c:
+            []char: symbol "xlsxiowrite_add_cell_int"
+            []char: header "xlsxio_write.h"
+            []char: signature "DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_int ( xlsxiowriter handle , int64_t value )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO void"
+            size_t: line 138
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_void_b4569d2a3d"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_WRITE_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_b8cc93078719cbc4:
+            []char: symbol "xlsxiowrite_add_cell_string"
+            []char: header "xlsxio_write.h"
+            []char: signature "DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_string ( xlsxiowriter handle , const char * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO void"
+            size_t: line 131
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_readonly_char_4850a29cb7"
+                []char: item1 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_void_b4569d2a3d"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_WRITE_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_ab90d0aeee5f2d07:
+            []char: symbol "xlsxiowrite_add_column"
+            []char: header "xlsxio_write.h"
+            []char: signature "DLL_EXPORT_XLSXIO void xlsxiowrite_add_column ( xlsxiowriter handle , const char * name , int width )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO void"
+            size_t: line 124
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_readonly_char_4850a29cb7"
+                []char: item1 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_void_b4569d2a3d"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_WRITE_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_c7dab37e1f0e013c:
+            []char: symbol "xlsxiowrite_close"
+            []char: header "xlsxio_write.h"
+            []char: signature "DLL_EXPORT_XLSXIO int xlsxiowrite_close ( xlsxiowriter handle )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO int"
+            size_t: line 95
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_int_e22636779b"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_WRITE_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_7532dd7e7737976d:
+            []char: symbol "xlsxiowrite_get_version"
+            []char: header "xlsxio_write.h"
+            []char: signature "DLL_EXPORT_XLSXIO void xlsxiowrite_get_version ( int * pmajor , int * pminor , int * pmicro )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO void"
+            size_t: line 71
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_void_b4569d2a3d"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_WRITE_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_17dde5691e77b755:
+            []char: symbol "xlsxiowrite_get_version_string"
+            []char: header "xlsxio_write.h"
+            []char: signature "DLL_EXPORT_XLSXIO const char * xlsxiowrite_get_version_string ( )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO const char *"
+            size_t: line 77
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_readonly_char_b85f9ef32b"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_WRITE_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+            Requirements:
+                []char: item0 "C99 f() does not establish the argument contract"
+        capi_08dda6b982f5c8e4:
+            []char: symbol "xlsxiowrite_next_row"
+            []char: header "xlsxio_write.h"
+            []char: signature "DLL_EXPORT_XLSXIO void xlsxiowrite_next_row ( xlsxiowriter handle )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO void"
+            size_t: line 158
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_void_b4569d2a3d"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_WRITE_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_1dadf87a7cf6a4cc:
+            []char: symbol "xlsxiowrite_open"
+            []char: header "xlsxio_write.h"
+            []char: signature "DLL_EXPORT_XLSXIO xlsxiowriter xlsxiowrite_open ( const char * filename , const char * sheetname )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO xlsxiowriter"
+            size_t: line 88
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_readonly_char_4850a29cb7"
+                []char: item1 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_xlsxiowriter_b8a155b458"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_WRITE_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_9607109599d02be9:
+            []char: symbol "xlsxiowrite_set_detection_rows"
+            []char: header "xlsxio_write.h"
+            []char: signature "DLL_EXPORT_XLSXIO void xlsxiowrite_set_detection_rows ( xlsxiowriter handle , size_t rows )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO void"
+            size_t: line 104
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_void_b4569d2a3d"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_WRITE_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"
+        capi_4157a6593ace0f67:
+            []char: symbol "xlsxiowrite_set_row_height"
+            []char: header "xlsxio_write.h"
+            []char: signature "DLL_EXPORT_XLSXIO void xlsxiowrite_set_row_height ( xlsxiowriter handle , size_t height )"
+            []char: source "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DLL_EXPORT_XLSXIO void"
+            size_t: line 112
+            Aliases:
+                []char: item0 "lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_void_b4569d2a3d"
+            Conditions:
+                []char: item0 "ifndef INCLUDED_XLSXIO_WRITE_H"
+            Targets:
+                []char: item0 "LMX::xlsxio_read"
+                []char: item1 "LMX::xlsxio_write"

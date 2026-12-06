@@ -1,0 +1,1694 @@
+C99Native_base_sljit:
+    []char: component "base:sljit"
+    Types:
+        lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_readonly_char_4ea1e12b83:
+            []char: source "SLJIT_API_FUNC_ATTRIBUTE const char *"
+            []char: role "result"
+        lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf:
+            []char: source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            []char: role "result"
+        lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_u8_SLJIT_FUNC_f334ff25d0:
+            []char: source "SLJIT_API_FUNC_ATTRIBUTE sljit_u8 * SLJIT_FUNC"
+            []char: role "result"
+        lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_uw_3bcde6cbf7:
+            []char: source "SLJIT_API_FUNC_ATTRIBUTE sljit_uw *"
+            []char: role "result"
+        lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_uw_dbbd533232:
+            []char: source "SLJIT_API_FUNC_ATTRIBUTE sljit_uw"
+            []char: role "result"
+        lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_compiler_4b7335003e:
+            []char: source "SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler *"
+            []char: role "result"
+        lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_const_9581d9512b:
+            []char: source "SLJIT_API_FUNC_ATTRIBUTE struct sljit_const *"
+            []char: role "result"
+        lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump_3576101ae4:
+            []char: source "SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *"
+            []char: role "result"
+        lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label_dc8fa75c73:
+            []char: source "SLJIT_API_FUNC_ATTRIBUTE struct sljit_label *"
+            []char: role "result"
+        lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_stack_SLJI_53e38f00c1:
+            []char: source "SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC"
+            []char: role "result"
+        lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_87da91fefc:
+            []char: source "SLJIT_API_FUNC_ATTRIBUTE void *"
+            []char: role "result"
+        lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b:
+            []char: source "SLJIT_API_FUNC_ATTRIBUTE void"
+            []char: role "result"
+        lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_SLJIT_FUNC_22301ff131:
+            []char: source "SLJIT_API_FUNC_ATTRIBUTE void SLJIT_FUNC"
+            []char: role "result"
+        lmx_base_sljit_struct_sljit_compiler_781c7a28b8:
+            []char: source "struct sljit_compiler *"
+            []char: role "parameter"
+        lmx_base_sljit_struct_sljit_const_04ca580cf1:
+            []char: source "struct sljit_const *"
+            []char: role "parameter"
+        lmx_base_sljit_struct_sljit_const_7c140ef15a:
+            []char: source "struct sljit_const *"
+            []char: role "result"
+        lmx_base_sljit_struct_sljit_function_context_b731d47ab0:
+            []char: source "struct sljit_function_context *"
+            []char: role "parameter"
+        lmx_base_sljit_struct_sljit_jump_4ee7ef99f1:
+            []char: source "struct sljit_jump *"
+            []char: role "result"
+        lmx_base_sljit_struct_sljit_jump_5c10bdbbcc:
+            []char: source "struct sljit_jump *"
+            []char: role "parameter"
+        lmx_base_sljit_struct_sljit_label_3a523c2ee1:
+            []char: source "struct sljit_label *"
+            []char: role "result"
+        lmx_base_sljit_struct_sljit_label_7a3d0ba353:
+            []char: source "struct sljit_label *"
+            []char: role "parameter"
+        lmx_base_sljit_struct_sljit_read_only_buffer_f59aae9795:
+            []char: source "struct sljit_read_only_buffer *"
+            []char: role "parameter"
+        lmx_base_sljit_struct_sljit_stack_3d5ac2aa22:
+            []char: source "struct sljit_stack *"
+            []char: role "parameter"
+        lmx_base_sljit_void_void_30956c1c07:
+            []char: source "void ( * ) ( void )"
+            []char: role "parameter"
+    Entries:
+        capi_e89b0a52ecf8cbb8:
+            []char: symbol "sljit_alloc_memory"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE void * sljit_alloc_memory ( struct sljit_compiler * compiler , sljit_s32 size )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE void *"
+            size_t: line 699
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_87da91fefc"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_c0d0ccc561e36951:
+            []char: symbol "sljit_allocate_stack"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC sljit_allocate_stack ( sljit_uw start_size , sljit_uw max_size , void * allocator_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC"
+            size_t: line 2716
+            Aliases:
+                []char: item0 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_stack_SLJI_53e38f00c1"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+                []char: item1 "if (defined SLJIT_UTIL_STACK && SLJIT_UTIL_STACK)"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_242972bdfcc2c16c:
+            []char: symbol "sljit_cmp_info"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_cmp_info ( sljit_s32 type )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 828
+            Aliases:
+                []char: item0 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_fe7cf6c412eca20e:
+            []char: symbol "sljit_compiler_get_allocator_data"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE void * sljit_compiler_get_allocator_data ( struct sljit_compiler * compiler )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE void *"
+            size_t: line 702
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_b1e07e9c1248f388:
+            []char: symbol "sljit_compiler_get_user_data"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE void * sljit_compiler_get_user_data ( struct sljit_compiler * compiler )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE void *"
+            size_t: line 705
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_48c07dc146d75ffa:
+            []char: symbol "sljit_compiler_set_user_data"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE void sljit_compiler_set_user_data ( struct sljit_compiler * compiler , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE void"
+            size_t: line 704
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_06b5b0ec035a99da:
+            []char: symbol "sljit_compiler_verbose"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE void sljit_compiler_verbose ( struct sljit_compiler * compiler , FILE * verbose )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE void"
+            size_t: line 709
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+                []char: item1 "if (defined SLJIT_VERBOSE && SLJIT_VERBOSE)"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_a4af95035a7ed909:
+            []char: symbol "sljit_create_compiler"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler * sljit_create_compiler ( void * allocator_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler *"
+            size_t: line 670
+            Aliases:
+                []char: item0 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_compiler_4b7335003e"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_872a5a2a475c00bb:
+            []char: symbol "sljit_deserialize_compiler"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler * sljit_deserialize_compiler ( sljit_uw * buffer , sljit_uw size , sljit_s32 options , void * allocator_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler *"
+            size_t: line 2661
+            Aliases:
+                []char: item0 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_compiler_4b7335003e"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_296c709d002e404d:
+            []char: symbol "sljit_emit_aligned_label"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE struct sljit_label * sljit_emit_aligned_label ( struct sljit_compiler * compiler , sljit_s32 alignment , struct sljit_read_only_buffer * buffers )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE struct sljit_label *"
+            size_t: line 1711
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_struct_sljit_read_only_buffer_f59aae9795"
+                []char: item2 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label_dc8fa75c73"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_6aa5a5f908f7baf1:
+            []char: symbol "sljit_emit_atomic_load"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_atomic_load ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_reg , sljit_s32 mem_reg )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2401
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_22365a0f0e1ca400:
+            []char: symbol "sljit_emit_atomic_store"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_atomic_store ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src_reg , sljit_s32 mem_reg , sljit_s32 temp_reg )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2422
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_6b9ddf9c8f47f674:
+            []char: symbol "sljit_emit_call"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_call ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 arg_types )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *"
+            size_t: line 1864
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump_3576101ae4"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_bf11b4c3cd5e9b56:
+            []char: symbol "sljit_emit_cmp"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_cmp ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *"
+            size_t: line 1875
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump_3576101ae4"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_f8269fd3ab88345d:
+            []char: symbol "sljit_emit_const"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE struct sljit_const * sljit_emit_const ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_sw init_value )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE struct sljit_const *"
+            size_t: line 2450
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_const_9581d9512b"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_b9e11618c06dbbf5:
+            []char: symbol "sljit_emit_enter"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_enter ( struct sljit_compiler * compiler , sljit_s32 options , sljit_s32 arg_types , sljit_s32 scratches , sljit_s32 saveds , sljit_s32 local_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 937
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_e0c4f88879c156c9:
+            []char: symbol "sljit_emit_fcmp"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_fcmp ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *"
+            size_t: line 1889
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump_3576101ae4"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_57c4dfc0095f6ae5:
+            []char: symbol "sljit_emit_fcopy"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fcopy ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 freg , sljit_s32 reg )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1662
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_12710799cc4f94d4:
+            []char: symbol "sljit_emit_fmem"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fmem ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 freg , sljit_s32 mem , sljit_sw memw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2116
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_58369f4d532d513e:
+            []char: symbol "sljit_emit_fmem_update"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fmem_update ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 freg , sljit_s32 mem , sljit_sw memw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2130
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_83b455229edfb9da:
+            []char: symbol "sljit_emit_fop1"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop1 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src , sljit_sw srcw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1582
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_b340ec0317bbb8ec:
+            []char: symbol "sljit_emit_fop2"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop2 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1602
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_b9f62ba062960d38:
+            []char: symbol "sljit_emit_fop2r"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop2r ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_freg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1615
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_731e65a0d6314bfa:
+            []char: symbol "sljit_emit_fselect"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fselect ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 dst_freg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2_freg )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2015
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_a9ad0efac3ae5827:
+            []char: symbol "sljit_emit_fset32"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset32 ( struct sljit_compiler * compiler , sljit_s32 freg , sljit_f32 value )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1622
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_6da5fc994adf04f6:
+            []char: symbol "sljit_emit_fset64"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset64 ( struct sljit_compiler * compiler , sljit_s32 freg , sljit_f64 value )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1624
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_49bae83f20a9a67e:
+            []char: symbol "sljit_emit_icall"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_icall ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 arg_types , sljit_s32 src , sljit_sw srcw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1937
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_749a507ea3af7d07:
+            []char: symbol "sljit_emit_ijump"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_ijump ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 src , sljit_sw srcw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1927
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_13cfe4257a58a99d:
+            []char: symbol "sljit_emit_jump"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_jump ( struct sljit_compiler * compiler , sljit_s32 type )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *"
+            size_t: line 1856
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump_3576101ae4"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_d88ccb833f6ff19b:
+            []char: symbol "sljit_emit_label"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE struct sljit_label * sljit_emit_label ( struct sljit_compiler * compiler )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE struct sljit_label *"
+            size_t: line 1669
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label_dc8fa75c73"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_ddc85f4a8ee2b31e:
+            []char: symbol "sljit_emit_mem"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_mem ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 reg , sljit_s32 mem , sljit_sw memw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2079
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_e53b20a91e5cd4b5:
+            []char: symbol "sljit_emit_mem_update"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_mem_update ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 reg , sljit_s32 mem , sljit_sw memw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2100
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_3d0c4359f8810532:
+            []char: symbol "sljit_emit_op0"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op0 ( struct sljit_compiler * compiler , sljit_s32 op )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1230
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_e9f435b919df9c97:
+            []char: symbol "sljit_emit_op1"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op1 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src , sljit_sw srcw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1319
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_cee8276803d6605e:
+            []char: symbol "sljit_emit_op2"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1400
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_cd75c21c3dc411b2:
+            []char: symbol "sljit_emit_op2_shift"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2_shift ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w , sljit_sw shift_arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1482
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_6544ad6fbf9e7e21:
+            []char: symbol "sljit_emit_op2cmpz"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_op2cmpz ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *"
+            size_t: line 1911
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump_3576101ae4"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_e65778ab4885b559:
+            []char: symbol "sljit_emit_op2r"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2r ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_reg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1420
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_7c9af844d1b221d1:
+            []char: symbol "sljit_emit_op2u"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2u ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1408
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_b5375daf8329889f:
+            []char: symbol "sljit_emit_op_addr"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_op_addr ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *"
+            size_t: line 2465
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump_3576101ae4"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_bada82f2c1c0695b:
+            []char: symbol "sljit_emit_op_custom"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_custom ( struct sljit_compiler * compiler , void * instruction , sljit_u32 size )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2540
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_505ea03dc1f47d16:
+            []char: symbol "sljit_emit_op_dst"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_dst ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1538
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_74952049f64c7b61:
+            []char: symbol "sljit_emit_op_flags"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_flags ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 type )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1951
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_b018c06c5401ee25:
+            []char: symbol "sljit_emit_op_src"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_src ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src , sljit_sw srcw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1525
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_27c67c56ff6514d4:
+            []char: symbol "sljit_emit_return"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src , sljit_sw srcw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 967
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_37a2c9f6df6f1bf7:
+            []char: symbol "sljit_emit_return_to"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_to ( struct sljit_compiler * compiler , sljit_s32 src , sljit_sw srcw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 978
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_f57e898c45e43f9c:
+            []char: symbol "sljit_emit_return_void"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_void ( struct sljit_compiler * compiler )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 965
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_710286f6686cd228:
+            []char: symbol "sljit_emit_select"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_select ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 dst_reg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2_reg )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1995
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_32703b839d146144:
+            []char: symbol "sljit_emit_shift_into"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_shift_into ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_reg , sljit_s32 src1_reg , sljit_s32 src2_reg , sljit_s32 src3 , sljit_sw src3w )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 1464
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_24434f760eb220a0:
+            []char: symbol "sljit_emit_simd_extend"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_extend ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 src , sljit_sw srcw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2313
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_f4e79027b1601892:
+            []char: symbol "sljit_emit_simd_lane_mov"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_lane_mov ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 lane_index , sljit_s32 srcdst , sljit_sw srcdstw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2261
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_35d416cd69e0bd0f:
+            []char: symbol "sljit_emit_simd_lane_replicate"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_lane_replicate ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 src , sljit_s32 src_lane_index )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2280
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_fe406532e63186fd:
+            []char: symbol "sljit_emit_simd_mov"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_mov ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 srcdst , sljit_sw srcdstw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2201
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_44249766b2c6bf1a:
+            []char: symbol "sljit_emit_simd_op2"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_op2 ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 dst_vreg , sljit_s32 src1_vreg , sljit_s32 src2 , sljit_sw src2w )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2361
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_62fad6277fa678c6:
+            []char: symbol "sljit_emit_simd_replicate"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_replicate ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 src , sljit_sw srcw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2223
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_df1a6fd74c14c05f:
+            []char: symbol "sljit_emit_simd_sign"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_sign ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 dst , sljit_sw dstw )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2331
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_9501204662de9933:
+            []char: symbol "sljit_free_code"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE void sljit_free_code ( void * code , void * exec_allocator_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE void"
+            size_t: line 735
+            Aliases:
+                []char: item0 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_7dfaf473734e3b73:
+            []char: symbol "sljit_free_compiler"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE void sljit_free_compiler ( struct sljit_compiler * compiler )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE void"
+            size_t: line 673
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_4f0fb179182bcbb8:
+            []char: symbol "sljit_free_stack"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE void SLJIT_FUNC sljit_free_stack ( struct sljit_stack * stack , void * allocator_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE void SLJIT_FUNC"
+            size_t: line 2717
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_stack_3d5ac2aa22"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_SLJIT_FUNC_22301ff131"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+                []char: item1 "if (defined SLJIT_UTIL_STACK && SLJIT_UTIL_STACK)"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_56bef411404977c5:
+            []char: symbol "sljit_free_unused_memory_exec"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE void sljit_free_unused_memory_exec ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE void"
+            size_t: line 2781
+            Aliases:
+                []char: item0 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+                []char: item1 "if (defined SLJIT_EXECUTABLE_ALLOCATOR && SLJIT_EXECUTABLE_ALLOCATOR)"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_19caaac27d8c7c51:
+            []char: symbol "sljit_generate_code"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE void * sljit_generate_code ( struct sljit_compiler * compiler , sljit_s32 options , void * exec_allocator_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE void *"
+            size_t: line 731
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_87da91fefc"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_b9a63a4225f0c477:
+            []char: symbol "sljit_get_compiler_error"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE sljit_s32 sljit_get_compiler_error ( struct sljit_compiler * compiler )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE sljit_s32"
+            size_t: line 680
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_15d73ba7aaf58862:
+            []char: symbol "sljit_get_const_addr"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE sljit_uw sljit_get_const_addr ( struct sljit_const * const_ )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE sljit_uw"
+            size_t: line 2488
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_const_04ca580cf1"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_37f7766a0f632dd7:
+            []char: symbol "sljit_get_executable_offset"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE sljit_sw sljit_get_executable_offset ( struct sljit_compiler * compiler )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE sljit_sw"
+            size_t: line 746
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_46300508dc8ab139:
+            []char: symbol "sljit_get_first_const"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE struct sljit_const * sljit_get_first_const ( struct sljit_compiler * compiler )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE struct sljit_const *"
+            size_t: line 2579
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_struct_sljit_const_7c140ef15a"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_5a839b5f4ebd55b6:
+            []char: symbol "sljit_get_first_jump"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE struct sljit_jump * sljit_get_first_jump ( struct sljit_compiler * compiler )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE struct sljit_jump *"
+            size_t: line 2578
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_struct_sljit_jump_4ee7ef99f1"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_d095412b00b097f6:
+            []char: symbol "sljit_get_first_label"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE struct sljit_label * sljit_get_first_label ( struct sljit_compiler * compiler )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE struct sljit_label *"
+            size_t: line 2577
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_struct_sljit_label_3a523c2ee1"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_406080f344b99a1e:
+            []char: symbol "sljit_get_generated_code_size"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE sljit_uw sljit_get_generated_code_size ( struct sljit_compiler * compiler )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE sljit_uw"
+            size_t: line 752
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_aee8914cb283a0d3:
+            []char: symbol "sljit_get_jump_addr"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE sljit_uw sljit_get_jump_addr ( struct sljit_jump * jump )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE sljit_uw"
+            size_t: line 2487
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_jump_5c10bdbbcc"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_0f1a0192338594a0:
+            []char: symbol "sljit_get_label_abs_addr"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE sljit_uw sljit_get_label_abs_addr ( struct sljit_label * label )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE sljit_uw"
+            size_t: line 2478
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_label_7a3d0ba353"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+                []char: item1 "if (defined SLJIT_CONFIG_ARM_THUMB2 && SLJIT_CONFIG_ARM_THUMB2)"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_1d168eeab7ab7dd9:
+            []char: symbol "sljit_get_label_addr"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE sljit_uw sljit_get_label_addr ( struct sljit_label * label )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE sljit_uw"
+            size_t: line 2476
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_label_7a3d0ba353"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_3e1db3cf0361fb88:
+            []char: symbol "sljit_get_label_index"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_uw sljit_get_label_index ( struct sljit_label * label )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_uw"
+            size_t: line 2594
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_label_7a3d0ba353"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_uw_dbbd533232"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_a59a49327611f990:
+            []char: symbol "sljit_get_local_base"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_get_local_base ( struct sljit_compiler * compiler , sljit_s32 dst , sljit_sw dstw , sljit_sw offset )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2438
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_15e35a565499d4c7:
+            []char: symbol "sljit_get_next_const"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE struct sljit_const * sljit_get_next_const ( struct sljit_const * const_ )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE struct sljit_const *"
+            size_t: line 2583
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_const_04ca580cf1"
+                []char: item1 "lmx_base_sljit_struct_sljit_const_7c140ef15a"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_2f7cc0cfca1c0862:
+            []char: symbol "sljit_get_next_jump"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE struct sljit_jump * sljit_get_next_jump ( struct sljit_jump * jump )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE struct sljit_jump *"
+            size_t: line 2582
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_jump_5c10bdbbcc"
+                []char: item1 "lmx_base_sljit_struct_sljit_jump_4ee7ef99f1"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_0f5e97140ac38178:
+            []char: symbol "sljit_get_next_label"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE struct sljit_label * sljit_get_next_label ( struct sljit_label * label )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE struct sljit_label *"
+            size_t: line 2581
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_label_7a3d0ba353"
+                []char: item1 "lmx_base_sljit_struct_sljit_label_3a523c2ee1"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_33ffb3378d7e33f7:
+            []char: symbol "sljit_get_platform_name"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE const char * sljit_get_platform_name ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE const char *"
+            size_t: line 2671
+            Aliases:
+                []char: item0 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_readonly_char_4ea1e12b83"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_c1043f8d4f46cc27:
+            []char: symbol "sljit_get_register_index"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_get_register_index ( sljit_s32 type , sljit_s32 reg )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2527
+            Aliases:
+                []char: item0 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_fa5718aae5b7d38b:
+            []char: symbol "sljit_has_cpu_feature"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_has_cpu_feature ( sljit_s32 feature_type )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 816
+            Aliases:
+                []char: item0 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_20f5537baa7c3a08:
+            []char: symbol "sljit_jump_get_label"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE struct sljit_label * sljit_jump_get_label ( struct sljit_jump * jump )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE struct sljit_label *"
+            size_t: line 2601
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_jump_5c10bdbbcc"
+                []char: item1 "lmx_base_sljit_struct_sljit_label_3a523c2ee1"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_b4def31a1a0d27b6:
+            []char: symbol "sljit_jump_get_target"
+            []char: header "sljitLir.h"
+            []char: signature "static SLJIT_INLINE sljit_uw sljit_jump_get_target ( struct sljit_jump * jump )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_INLINE sljit_uw"
+            size_t: line 2603
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_jump_5c10bdbbcc"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_2fd3eb74e4e623bc:
+            []char: symbol "sljit_jump_has_label"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_has_label ( struct sljit_jump * jump )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2600
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_jump_5c10bdbbcc"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_32cc30e5e6f91921:
+            []char: symbol "sljit_jump_has_target"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_has_target ( struct sljit_jump * jump )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2602
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_jump_5c10bdbbcc"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_2d956b71920baa4d:
+            []char: symbol "sljit_jump_is_mov_addr"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_is_mov_addr ( struct sljit_jump * jump )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 2604
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_jump_5c10bdbbcc"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_a79ca1cd787517cf:
+            []char: symbol "sljit_read_only_buffer_end_writing"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE void sljit_read_only_buffer_end_writing ( sljit_uw addr , sljit_uw size , sljit_sw executable_offset )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE void"
+            size_t: line 2499
+            Aliases:
+                []char: item0 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_ce2eda03dea317c4:
+            []char: symbol "sljit_read_only_buffer_start_writing"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE void * sljit_read_only_buffer_start_writing ( sljit_uw addr , sljit_uw size , sljit_sw executable_offset )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE void *"
+            size_t: line 2498
+            Aliases:
+                []char: item0 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_87da91fefc"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_e2201e439a5d8198:
+            []char: symbol "sljit_serialize_compiler"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_uw * sljit_serialize_compiler ( struct sljit_compiler * compiler , sljit_s32 options , sljit_uw * size )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_uw *"
+            size_t: line 2634
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_uw_3bcde6cbf7"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_7c032810fffdca05:
+            []char: symbol "sljit_set_compiler_memory_error"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE void sljit_set_compiler_memory_error ( struct sljit_compiler * compiler )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE void"
+            size_t: line 688
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_2cd05aab0b797262:
+            []char: symbol "sljit_set_const"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE void sljit_set_const ( sljit_uw addr , sljit_s32 op , sljit_sw new_constant , sljit_sw executable_offset )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE void"
+            size_t: line 2494
+            Aliases:
+                []char: item0 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_0e16c90d30ed64b3:
+            []char: symbol "sljit_set_context"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_set_context ( struct sljit_compiler * compiler , sljit_s32 options , sljit_s32 arg_types , sljit_s32 scratches , sljit_s32 saveds , sljit_s32 local_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+            size_t: line 954
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_bfc39a8d1d233241:
+            []char: symbol "sljit_set_current_flags"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE void sljit_set_current_flags ( struct sljit_compiler * compiler , sljit_s32 current_flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE void"
+            size_t: line 2565
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_compiler_781c7a28b8"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_97843b57a7cf1127:
+            []char: symbol "sljit_set_function_context"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE void sljit_set_function_context ( void * * func_ptr , struct sljit_function_context * context , sljit_uw addr , void ( * func ) ( void ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE void"
+            size_t: line 2771
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_function_context_b731d47ab0"
+                []char: item1 "lmx_base_sljit_void_void_30956c1c07"
+                []char: item2 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+                []char: item1 "else /* !(defined SLJIT_INDIRECT_CALL && SLJIT_INDIRECT_CALL) */"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_47e5e6375a190554:
+            []char: symbol "sljit_set_jump_addr"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE void sljit_set_jump_addr ( sljit_uw addr , sljit_uw new_target , sljit_sw executable_offset )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE void"
+            size_t: line 2492
+            Aliases:
+                []char: item0 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_4c91f95f854e2630:
+            []char: symbol "sljit_set_label"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE void sljit_set_label ( struct sljit_jump * jump , struct sljit_label * label )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE void"
+            size_t: line 1917
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_jump_5c10bdbbcc"
+                []char: item1 "lmx_base_sljit_struct_sljit_label_7a3d0ba353"
+                []char: item2 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_d811d6781fc64e0e:
+            []char: symbol "sljit_set_target"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE void sljit_set_target ( struct sljit_jump * jump , sljit_uw target )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE void"
+            size_t: line 1919
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_jump_5c10bdbbcc"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+            Targets:
+                []char: item0 "LMX::sljit"
+        capi_118ab28167165076:
+            []char: symbol "sljit_stack_resize"
+            []char: header "sljitLir.h"
+            []char: signature "SLJIT_API_FUNC_ATTRIBUTE sljit_u8 * SLJIT_FUNC sljit_stack_resize ( struct sljit_stack * stack , sljit_u8 * new_start , sljit_uw extra_allocation )"
+            []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SLJIT_API_FUNC_ATTRIBUTE sljit_u8 * SLJIT_FUNC"
+            size_t: line 2743
+            Aliases:
+                []char: item0 "lmx_base_sljit_struct_sljit_stack_3d5ac2aa22"
+                []char: item1 "lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_u8_SLJIT_FUNC_f334ff25d0"
+            Conditions:
+                []char: item0 "ifndef SLJIT_LIR_H_"
+                []char: item1 "if (defined SLJIT_UTIL_STACK && SLJIT_UTIL_STACK)"
+            Targets:
+                []char: item0 "LMX::sljit"

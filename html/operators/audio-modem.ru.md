@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Quiet | [Справка](../../docs/core_catalog/bindings/acoustic_quiet.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L59760) | Кодирование кадров данных в звуковые отсчёты и обратное декодирование по настраиваемым профилям модема. |
+| Quiet | [Справка](../../docs/core_catalog/bindings/acoustic_quiet.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L50257) | Кодирование кадров данных в звуковые отсчёты и обратное декодирование по настраиваемым профилям модема. |
 
 ## Содержание
 
@@ -34,78 +34,670 @@
 | `sample_rate` | Частота аудиосигнала в Hz. |
 | `sec`, `nano` | Timeout ожидания: секунды и наносекунды. |
 
-- [`audio\modem\constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L60044)
-- [`audio\modem\demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L60315)
-- [`audio\modem\demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L60081)
-- [`audio\modem\demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L60158)
-- [`audio\modem\demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L60086)
-- [`audio\modem\demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L59893)
-- [`audio\modem\encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L59981)
-- [`audio\modem\encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L60168)
-- [`audio\modem\encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L60352)
-- [`audio\modem\encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L60357)
-- [`audio\modem\modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L60320)
-- [`audio\modem\modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L60284)
-- [`audio\modem\modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L59906) — Выдать отсчёты в буфер ёмкостью не менее `symbol_len * samples_per_symbol`; вернуть число записанных отсчётов.
-- [`audio\modem\modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L60305)
-- [`audio\modem\modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L60289)
-- [`audio\modem\modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L60294)
-- [`audio\modem\modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L60014)
-- [`audio\modem\modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L60003)
-- [`audio\modem\quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L59992) — Ограничить длину кадра максимальным значением для заданной длины сигнала.
-- [`audio\modem\quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L60173)
-- [`audio\modem\quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L59772)
-- [`audio\modem\quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L60178)
-- [`audio\modem\quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L59838)
-- [`audio\modem\quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L60183) — Получить длину кадра кодировщика.
-- [`audio\modem\quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L60220) — Прочитать профиль кодировщика из файла.
-- [`audio\modem\quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L60247) — Прочитать профиль кодировщика по имени файла.
-- [`audio\modem\quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L60274) — Прочитать профиль кодировщика из строки.
-- [`audio\modem\quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L59970)
-- [`audio\modem\quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L59826) — Отправить один кадр.
-- [`audio\modem\quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L59936) — Задать блокирующий режим `quiet_encoder_send`.
-- [`audio\modem\quiet_encoder_set_emit_blocking`](../../docs/core_catalog/bindings/audio.lm2#L59941) — Задать блокирующий режим `quiet_encoder_emit`.
-- [`audio\modem\quiet_encoder_set_emit_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L60188) — Задать неблокирующий режим `quiet_encoder_emit`.
-- [`audio\modem\quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L60193) — Задать неблокирующий режим `quiet_encoder_send`.
-- [`audio\modem\ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L59958)
-- [`audio\modem\ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L60397)
-- [`audio\modem\ring_write`](../../docs/core_catalog/bindings/audio.lm2#L59850)
-- [`audio\modem\ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L59855)
-- [`audio\modem\ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L60402)
-- [`audio\modem\ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L60030)
-- [`audio\modem\ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L60407)
-- [`audio\modem\ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L60412)
+- [`audio\modem\constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L50984)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\constrained_write(src := input_src; src_len := input_src_len; dst := input_dst; dest_len := input_dest_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [common.h:39](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/common.h#L39)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_9a2d321a9ed965e3).
+
+- [`audio\modem\demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50340)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\demodulator_create(opt := input_opt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demodulator.h:5](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L5)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_fd889c1c40dec4e1).
+
+- [`audio\modem\demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51003)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\demodulator_destroy(d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demodulator.h:9](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L9)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_3c31c1e8402d1976).
+
+- [`audio\modem\demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50631)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\demodulator_flush(d := input_d; symbols := input_symbols)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demodulator.h:8](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L8)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_3c19bf963eba24b6).
+
+- [`audio\modem\demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50330)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\demodulator_flush_symbol_len(d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demodulator.h:10](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L10)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_dacde40c894fc75f).
+
+- [`audio\modem\demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L50647)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\demodulator_recv(d := input_d; samples := input_samples; sample_len := input_sample_len; symbols := input_symbols)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [demodulator.h:6](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L6)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_9eef1bfd920a1ec3).
+
+- [`audio\modem\encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L50659)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\encoder_fillsymbols(e := input_e; requested_length := input_requested_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [encoder.h:56](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L56)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_315b95c4a19a7db9).
+
+- [`audio\modem\encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L51013)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\encoder_is_assembled(e := input_e)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [encoder.h:55](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L55)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c67cceae77bb1d7a).
+
+- [`audio\modem\encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50455)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\encoder_modem_create(opt := input_opt; e := input_e)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [encoder.h:54](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L54)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_4e27ed8befbe9208).
+
+- [`audio\modem\encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50461)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\encoder_ofdm_create(opt := input_opt; e := input_e)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [encoder.h:53](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L53)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_d1ba5239c587908a).
+
+- [`audio\modem\modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50350)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\modulator_create(opt := input_opt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [modulator.h:3](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L3)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_7048fe1bb98890e1).
+
+- [`audio\modem\modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51031)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\modulator_destroy(m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [modulator.h:14](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L14)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_1ff71332100634c9).
+
+- [`audio\modem\modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L50677)
+
+  modulator_emit assumes that samples is large enough to store symbol_len * samples_per_symbol samples returns number of samples written to *samples
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\modulator_emit(m := input_m; symbols := input_symbols; symbol_len := input_symbol_len; samples := input_samples)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [modulator.c:47](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/modulator.c#L47) · [modulator.h:6](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L6)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_45da342ff200580f).
+
+- [`audio\modem\modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50689)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\modulator_flush(m := input_m; samples := input_samples)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [modulator.h:12](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L12)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_18ca618c9d3453c1).
+
+- [`audio\modem\modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L51023)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\modulator_flush_sample_len(m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [modulator.h:11](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L11)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_9c69919fed5f4ddd).
+
+- [`audio\modem\modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L51036)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\modulator_reset(m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [modulator.h:13](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L13)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_0785965b2c132645).
+
+- [`audio\modem\modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50484)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\modulator_sample_len(m := input_m; symbol_len := input_symbol_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [modulator.h:4](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L4)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c31771ff710cb99b).
+
+- [`audio\modem\modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50473)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\modulator_symbol_len(m := input_m; sample_len := input_sample_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [modulator.h:5](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L5)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_22afed423bac5b92).
+
+- [`audio\modem\quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L50885)
+
+  Clamp frame length to largest possible for sample length
+
+  **Результат:** the new frame length
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_encoder_clamp_frame_len(e := input_e; sample_len := input_sample_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:822](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L822) · [quiet.h:842](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L842)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_bf1513a5b19bd7f6).
+
+- [`audio\modem\quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L51133)
+
+  Close encoder
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_encoder_close(e := input_e)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:895](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L895) · [quiet.h:905](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L905)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_04c6aa9866c0aebf).
+
+- [`audio\modem\quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L50516)
+
+  Create encoder
+
+  **Результат:** pointer to a new encoder object, or NULL if creation failed
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_encoder_create(opt := input_opt; sample_rate := input_sample_rate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:708](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L708) · [quiet.h:720](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L720)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_0cf4aaedea334428).
+
+- [`audio\modem\quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51141)
+
+  Destroy encoder
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_encoder_destroy(e := input_e)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:907](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L907) · [quiet.h:915](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L915)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_fd0caecb7e4273ca).
+
+- [`audio\modem\quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L50853)
+
+  Emit samples foo bar baz qux quuux
+
+  **Результат:** the number of samples written to samplebuf, which shall never
+  exceed samplebuf_len. If the returned number of samples written is less
+  than samplebuf_len, then the encoder has finished encoding the payload
+  (its transmit queue is empty and all state has been flushed out). The user
+  should 0-fill any remaining length if the block is to be transmitted.
+
+  If quiet_encoder_emit returns a negative length, then it will set the
+  quiet error. Most commonly, this will happen when the transmit queue
+  is empty and there are no frames ready to send, but the queue is still
+  open. If and only if the queue is *closed* and has been completely read,
+  quiet_encoder_emit will return 0 to signal EOF.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_encoder_emit(e := input_e; samplebuf := input_samplebuf; samplebuf_len := input_samplebuf_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:853](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L853) · [quiet.h:893](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L893)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_9cccdb2085f8c4f3).
+
+- [`audio\modem\quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L50385)
+
+  Retrieve encoder frame length
+
+  **Результат:** encoder's maximum frame length, e.g. the largest length that can
+  be passed to quiet_encoder_send
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_encoder_get_frame_len(e := input_e)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:844](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L844) · [quiet.h:851](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L851)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c3ffab0581b752ae).
+
+- [`audio\modem\quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L50602)
+
+  Get encoder profile from file
+
+  **Результат:** a pointer to an initialized quiet_encoder_options or NULL if
+  decoding failed. must be freed by caller (with free()).
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_encoder_profile_file(f := input_f; profilename := input_profilename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:611](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L611) · [quiet.h:622](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L622)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_96c829dc57bc8c24).
+
+- [`audio\modem\quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L50290)
+
+  Get encoder profile from filename
+
+  **Результат:** a pointer to an initialized quiet_encoder_options or NULL if
+  decoding failed. must be freed by caller (with free()).
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_encoder_profile_filename(fname := input_fname; profilename := input_profilename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:625](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L625) · [quiet.h:638](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L638)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_7b5d017764978fc6).
+
+- [`audio\modem\quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L50320)
+
+  Get encoder profile from string
+
+  **Результат:** a pointer to an initialized quiet_encoder_options or NULL if
+  decoding failed. must be freed by caller (with free()).
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_encoder_profile_str(input := input_input; profilename := input_profilename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:641](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L641) · [quiet.h:652](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L652)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_024e421095b591bb).
+
+- [`audio\modem\quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50865)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_encoder_sample_len(e := input_e; data_len := input_data_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [encoder.h:57](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L57)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_0e21f3df7db26238).
+
+- [`audio\modem\quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L50804)
+
+  Send a single frame
+
+  **Результат:** the number of bytes copied from the buffer, 0 if the queue
+  is closed, or -1 if sending failed
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_encoder_send(e := input_e; buf := input_buf; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:722](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L722) · [quiet.h:754](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L754)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f89c64e4ade5c11f).
+
+- [`audio\modem\quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50822)
+
+  Set blocking mode of quiet_encoder_send
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_encoder_set_blocking(e := input_e; sec := input_sec; nano := input_nano)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:756](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L756) · [quiet.h:774](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L774)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_d0957d499448584d).
+
+- [`audio\modem\quiet_encoder_set_emit_blocking`](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_92bd1a36c7925ba7)
+
+  Set blocking mode of quiet_encoder_emit
+
+  **Форма вызова:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+
+  Источник: [quiet.h:788](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L788) · [quiet.h:809](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L809)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_92bd1a36c7925ba7).
+
+- [`audio\modem\quiet_encoder_set_emit_nonblocking`](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f012e4e3e11e5ee1)
+
+  Set nonblocking mode of quiet_encoder_emit
+
+  **Форма вызова:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+
+  Источник: [quiet.h:811](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L811) · [quiet.h:820](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L820)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f012e4e3e11e5ee1).
+
+- [`audio\modem\quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51149)
+
+  Set nonblocking mode of quiet_encoder_send
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_encoder_set_nonblocking(e := input_e)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:776](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L776) · [quiet.h:786](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L786)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_8810d6f56293753f).
+
+- [`audio\modem\ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50929)
+
+  must be called with lock held
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_set_writer_blocking(r := input_r; sec := input_sec; nano := input_nano)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring_blocking.c:116](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L116) · [ring_blocking.h:62](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L62)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_bbfd7803707643d4).
+
+- [`audio\modem\ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51207)
+
+  must be called with lock held
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_set_writer_nonblocking(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring_blocking.c:121](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L121) · [ring_blocking.h:64](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L64)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_9723e856999ee46c).
+
+- [`audio\modem\ring_write`](../../docs/core_catalog/bindings/audio.lm2#L50900)
+
+  must be called with lock held
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_write(r := input_r; buf := input_buf; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring_blocking.c:126](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L126) · [ring_blocking.h:43](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L43)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_ce916305adad7817).
+
+- [`audio\modem\ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L50907)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_write_partial(r := input_r; buf := input_buf; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring.h:25](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L25)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_4d3da08581ea7e5a).
+
+- [`audio\modem\ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L51169)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_write_partial_commit(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring.h:26](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L26)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_399beb87027a9a63).
+
+- [`audio\modem\ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L50957)
+
+  must be called with lock held
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_write_partial_init(r := input_r; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring_blocking.c:192](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L192) · [ring.h:24](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L24)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_3389c9d9dc929d62).
+
+- [`audio\modem\ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L51215)
+
+  lock functions ring_atomic supports one reader and one writer simultaneously without any locking if there will be more than 1 simultaneous writers, then every writer must use ring_writer_lock/ring_writer_unlock if there will be more than 1 simultaneous readers, then every reader must use ring_reader_lock/ring_reader_unlock
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_writer_lock(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring_atomic.h:46](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_atomic.h#L46) · [ring.h:35](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L35)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_ac1e1fa6bd4b09d2).
+
+- [`audio\modem\ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51220)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_writer_unlock(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring.h:36](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L36)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_24c942741dff2696).
 
 <a id="example-capi_c3ffab0581b752ae"></a>
-### Пример: `audio\modem\quiet_encoder_get_frame_len`
+### Шаблон вызова: `audio\modem\quiet_encoder_get_frame_len`
 
 Чтение настроенной длины полезных данных подготовленного кодера.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_acoustic_quiet_readonly_quiet_encoder_faa4b1bb8a: e
+        return: size_t
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: audio\modem\quiet\prepared\quiet_encoder_get_frame_len(request := activeRequest)
+            return: audio\modem\quiet_encoder_get_frame_len(e := e)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `e` | Живой `quiet_encoder`, созданный по корректному профилю с `frame_len = 64`; ограничение длины ещё не выполнялось. |
+| `e` | A live quiet_encoder created from a valid profile with frame_len set to 64; no clamp operation has run. |
 
-Условия примера:
+Условия этого примера:
 
-- Создайте корректный кодировщик с `frame_len = 64` и владейте им до завершения запроса. Аудиоустройство и поток PortAudio не используются.
+- Prepare and own a valid encoder with frame_len = 64; use no audio device or PortAudio stream. Keep it alive until the query returns.
 
-В проверке примера ожидается: `64`.
+Проверка ожидает нативный результат: `64`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/acoustic_quiet.help.lmx#L46) · [Тест на LMX](../../docs/core_catalog/bindings/acoustic_quiet.help.lmx#L62)
+[Пример LMX](../../docs/core_catalog/bindings/acoustic_quiet.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/acoustic_quiet.help.lm2#L59)
 
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="purpose-receive"></a>
 ## Приём и декодирование сигнала
@@ -120,43 +712,505 @@ Examples:
 | `header`, `header_valid`, `payload_valid`, `stats` | Заголовок, признаки успешной проверки и статистика принятого кадра. |
 | `sec`, `nano` | Timeout ожидания в секундах и наносекундах. |
 
-- [`audio\modem\decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L60076)
-- [`audio\modem\decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L60336)
-- [`audio\modem\decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L60341)
-- [`audio\modem\decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L59789)
-- [`audio\modem\quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L60091)
-- [`audio\modem\quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L60096)
-- [`audio\modem\quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L59814) — Передать принятые звуковые отсчёты декодеру.
-- [`audio\modem\quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L60147) — Получить статистику последнего `quiet_decoder_consume`.
-- [`audio\modem\quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L59767)
-- [`audio\modem\quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L60101)
-- [`audio\modem\quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L60106)
-- [`audio\modem\quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L60111)
-- [`audio\modem\quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L60116) — Обработать остаточное состояние декодера.
-- [`audio\modem\quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L60121) — Проверить, идёт ли предположительно приём кадра.
-- [`audio\modem\quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L60215) — Прочитать профиль декодера из файла.
-- [`audio\modem\quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L60242) — Прочитать профиль декодера по имени файла.
-- [`audio\modem\quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L60269) — Прочитать профиль декодера из строки.
-- [`audio\modem\quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L59802) — Попытаться получить один кадр.
-- [`audio\modem\quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L60126)
-- [`audio\modem\quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L59919) — Задать блокирующий режим `quiet_decoder_recv`.
-- [`audio\modem\quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L60131) — Задать неблокирующий режим `quiet_decoder_recv`.
-- [`audio\modem\quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L59924)
-- [`audio\modem\quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L60136)
-- [`audio\modem\ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L60025)
-- [`audio\modem\ring_read`](../../docs/core_catalog/bindings/audio.lm2#L59867)
-- [`audio\modem\ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L60382)
-- [`audio\modem\ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L60387)
-- [`audio\modem\ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L59953)
-- [`audio\modem\ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L60392)
+- [`audio\modem\decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L50994)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\decoder_max_len(d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [decoder.h:62](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/decoder.h#L62)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_ad517e877569b058).
+
+- [`audio\modem\decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50438)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\decoder_modem_create(opt := input_opt; d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [decoder.h:61](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/decoder.h#L61)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_52fa8c626a83b4a8).
+
+- [`audio\modem\decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50444)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\decoder_ofdm_create(opt := input_opt; d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [decoder.h:60](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/decoder.h#L60)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_b20186b8f100856a).
+
+- [`audio\modem\decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L50566)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\decoder_on_decode(header := input_header; header_valid := input_header_valid; payload := input_payload; payload_len := input_payload_len; payload_valid := input_payload_valid; stats := input_stats; dvoid := input_dvoid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [decoder.h:57](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/decoder.h#L57)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_8389ebb082ab214c).
+
+- [`audio\modem\quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L50373)
+
+  Return number of failed frames
+
+  **Результат:** Total number of frames received with failed checksums
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_checksum_fails(d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:1074](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1074) · [quiet.h:1083](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1083)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_bdecd1db82e8fb92).
+
+- [`audio\modem\quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L51075)
+
+  Close decoder
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_close(d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:1060](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1060) · [quiet.h:1072](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1072)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_fe5577b0148ecc62).
+
+- [`audio\modem\quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L50709)
+
+  Feed received sound samples to decoder
+
+  **Результат:** number of samples consumed, or 0 if the decoder is closed
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_consume(d := input_d; samplebuf := input_samplebuf; sample_len := input_sample_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:1008](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1008) · [quiet.h:1025](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1025)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c6f5cf553f50c19e).
+
+- [`audio\modem\quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L50779)
+
+  Fetch stats from last call to quiet_decoder_consume
+
+  **Результат:** quiet_decoder_frame_stats which is an array of structs containing
+  stats info, num_frames long
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_consume_stats(d := input_d; num_frames := input_num_frames)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:1085](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1085) · [quiet.h:1106](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1106)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_db2a165a7edcd4a0).
+
+- [`audio\modem\quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L50500)
+
+  Create decoder
+
+  **Результат:** pointer to new decoder object, or NULL if creation failed.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_create(opt := input_opt; sample_rate := input_sample_rate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:924](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L924) · [quiet.h:937](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L937)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_ba4d7f20467a9a84).
+
+- [`audio\modem\quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51083)
+
+  Destroy decoder
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_destroy(d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:1137](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1137) · [quiet.h:1145](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1145)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f1c752e91ae89f36).
+
+- [`audio\modem\quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L51090)
+
+  Disable stats collection
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_disable_stats(d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:1124](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1124) · [quiet.h:1131](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1131)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c980e43f2e54ca8b).
+
+- [`audio\modem\quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L51099)
+
+  Enable stats collection
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_enable_stats(d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:1110](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1110) · [quiet.h:1122](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1122)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_6fab40cb7b8d23ca).
+
+- [`audio\modem\quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L51108)
+
+  Flush existing state through decoder
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_flush(d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:1047](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1047) · [quiet.h:1058](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1058)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_cc7c34e4bb9b11a3).
+
+- [`audio\modem\quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L51053)
+
+  Check if a frame is likely being received
+
+  **Результат:** true if a frame is likely being received
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_frame_in_progress(d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:1027](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1027) · [quiet.h:1045](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1045)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_e38f27c7853fe360).
+
+- [`audio\modem\quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L50587)
+
+  Get decoder profile from file
+
+  **Результат:** a pointer to an initialized quiet_decoder_options or NULL if
+  decoding failed. must be freed by caller (with free()).
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_profile_file(f := input_f; profilename := input_profilename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:557](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L557) · [quiet.h:578](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_116906d8215329f8).
+
+- [`audio\modem\quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L50273)
+
+  Get decoder profile from filename
+
+  **Результат:** a pointer to an initialized quiet_decoder_options or NULL if
+  decoding failed. must be freed by caller (with free()).
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_profile_filename(fname := input_fname; profilename := input_profilename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:581](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L581) · [quiet.h:594](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L594)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_fce922f326d371fb).
+
+- [`audio\modem\quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L50305)
+
+  Get decoder profile from string
+
+  **Результат:** a pointer to an initialized quiet_decoder_options or NULL if
+  decoding failed. must be freed by caller (with free()).
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_profile_str(input := input_input; profilename := input_profilename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:597](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L597) · [quiet.h:608](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L608)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_cb9d5f4e8999fd09).
+
+- [`audio\modem\quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L50760)
+
+  Try to receive a single frame
+
+  **Результат:** number of bytes written to buffer, 0 at EOF, or -1 if no frames
+  available
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_recv(d := input_d; data := input_data; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:939](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L939) · [quiet.h:974](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L974)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_25304eb5bd013e0e).
+
+- [`audio\modem\quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L51062)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_recv_stats(d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:1108](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1108)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_209876bbc360b3d2).
+
+- [`audio\modem\quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50727)
+
+  Set blocking mode of quiet_decoder_recv
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_set_blocking(d := input_d; sec := input_sec; nano := input_nano)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:976](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L976) · [quiet.h:994](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L994)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_a069770c8eb9942b).
+
+- [`audio\modem\quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51116)
+
+  Set nonblocking mode of quiet_decoder_recv
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_set_nonblocking(d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:996](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L996) · [quiet.h:1006](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1006)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_cc0dd1c4e0d9d505).
+
+- [`audio\modem\quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50734)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_set_stats_blocking(d := input_d; sec := input_sec; nano := input_nano)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:1133](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1133)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_0ba3cb5deca45c8a).
+
+- [`audio\modem\quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51121)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_decoder_set_stats_nonblocking(d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:1135](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1135)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c7b5de3b0577df43).
+
+- [`audio\modem\ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L50968)
+
+  must be called with lock held
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_advance_reader(r := input_r; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring_blocking.c:353](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L353) · [ring_blocking.h:51](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L51)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_6a1831984dcd9879).
+
+- [`audio\modem\ring_read`](../../docs/core_catalog/bindings/audio.lm2#L50944)
+
+  must be called with lock held
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_read(r := input_r; dst := input_dst; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring_blocking.c:292](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L292) · [ring_blocking.h:45](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L45)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_5ad96b39223401c1).
+
+- [`audio\modem\ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L51190)
+
+  there's only one mutex here, but this api allows us to mimic atomic ring
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_reader_lock(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring_blocking.h:67](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L67) · [ring.h:37](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L37)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_8ba6a8b3130faf4f).
+
+- [`audio\modem\ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51195)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_reader_unlock(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring.h:38](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L38)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_e2d472afd3dc9949).
+
+- [`audio\modem\ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50921)
+
+  must be called with lock held
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_set_reader_blocking(r := input_r; sec := input_sec; nano := input_nano)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring_blocking.c:106](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L106) · [ring_blocking.h:58](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L58)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c834c70651edaae6).
+
+- [`audio\modem\ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51201)
+
+  must be called with lock held
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_set_reader_nonblocking(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring_blocking.c:111](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L111) · [ring_blocking.h:60](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L60)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_aed6be02968ea959).
 
 <a id="purpose-framing"></a>
 ## Кадры, синхронизация и ошибки
 
 **Аргументы:** `err` — Код ошибки для сохранения текущего состояния; getter без аргументов возвращает последнюю ошибку.
 
-- [`audio\modem\quiet_get_last_error`](../../docs/core_catalog/bindings/audio.lm2#L60054) — Получить последнюю ошибку libquiet.
-- [`audio\modem\quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L60065)
+- [`audio\modem\quiet_get_last_error`](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f56657d99d0acccc)
+
+  Get last error set by libquiet
+
+  **Форма вызова:** C99 f() does not establish the argument contract
+
+  Источник: [quiet.h:32](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L32) · [quiet.h:39](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L39)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f56657d99d0acccc).
+
+- [`audio\modem\quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L50394)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_set_last_error(err := input_err)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [error.h:7](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/error.h#L7)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_d204261396b003a6).
 
 <a id="purpose-configuration"></a>
 ## Контексты и параметры модема
@@ -167,15 +1221,168 @@ Examples:
 | `src`, `dst`, `length` | Исходный/целевой буферы и длина копирования в байтах. |
 | `f`, `fname`, `input`, `numkeys`, `opt` | Источник профилей, число найденных ключей и настройки модема. |
 
-- [`audio\modem\ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L60325)
-- [`audio\modem\quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L60204) — Прочитать список ключей профиля из файла.
-- [`audio\modem\quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L60231) — Прочитать список ключей профиля по имени файла.
-- [`audio\modem\quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L60258) — Прочитать список ключей профиля из строки.
-- [`audio\modem\ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L59879)
-- [`audio\modem\ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L60424)
-- [`audio\modem\ring_close`](../../docs/core_catalog/bindings/audio.lm2#L60367)
-- [`audio\modem\ring_create`](../../docs/core_catalog/bindings/audio.lm2#L60435)
-- [`audio\modem\ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L60372)
-- [`audio\modem\ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L60377)
+- [`audio\modem\ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L50360)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ofdm_subcarriers_create(opt := input_opt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [common.h:38](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/common.h#L38)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f4085ccd11cfc023).
+
+- [`audio\modem\quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L50619)
+
+  Get list of profile keys from file
+
+  **Результат:** an array of strings with key names or NULL if JSON parsing failed.
+  must be freed by caller (with free()). the length of this array will be
+  written to numkeys.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_profile_keys_file(f := input_f; numkeys := input_numkeys)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:655](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L655) · [quiet.h:668](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L668)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_46a44a880fe38e18).
+
+- [`audio\modem\quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L50411)
+
+  Get list of profile keys from filename
+
+  **Результат:** an array of strings with key names or NULL if JSON parsing failed.
+  must be freed by caller (with free()). the length of this array will be
+  written to numkeys.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_profile_keys_filename(fname := input_fname; numkeys := input_numkeys)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:670](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L670) · [quiet.h:684](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L684)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_8a4f9dcad6189c63).
+
+- [`audio\modem\quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L50427)
+
+  Get list of profile keys from string
+
+  **Результат:** an array of strings with key names or NULL if JSON parsing failed.
+  must be freed by caller (with free()). the length of this array will be
+  written to numkeys.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\quiet_profile_keys_str(input := input_input; numkeys := input_numkeys)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [quiet.h:686](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L686) · [quiet.h:699](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_69f4f83cb92fc607).
+
+- [`audio\modem\ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L50544)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_calculate_advance(r := input_r; p := input_p; adv := input_adv)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring.h:17](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L17)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_3fc302e92b57ec10).
+
+- [`audio\modem\ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L50530)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_calculate_distance(r := input_r; src := input_src; dst := input_dst)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring.h:16](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L16)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_d19f3a99be573f06).
+
+- [`audio\modem\ring_close`](../../docs/core_catalog/bindings/audio.lm2#L51178)
+
+  must be called with lock held
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_close(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring_blocking.c:346](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L346) · [ring_blocking.h:47](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L47)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_82672a658ef653fe).
+
+- [`audio\modem\ring_create`](../../docs/core_catalog/bindings/audio.lm2#L51230)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_create(length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring.h:14](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L14)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_4b09f9d6e2f37df2).
+
+- [`audio\modem\ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51184)
+
+  pointers equal -- can write all, read none write == read - 1 -- can read all, write none
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_destroy(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring.c:19](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring.c#L19) · [ring.h:15](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L15)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_7b4316fe0baabaf9).
+
+- [`audio\modem\ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L51160)
+
+  must be called with lock held
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\modem\quiet\ring_is_closed(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ring_blocking.c:358](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L358) · [ring_blocking.h:49](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L49)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_3cd48b2be2d8226b).
 
 [Все группы операторов](../operators.ru.md)

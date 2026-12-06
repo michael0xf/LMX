@@ -1,0 +1,704 @@
+# extras:qrcodegen — method reference
+
+Pinned source version: `v1.8.0`. License: MIT.
+
+Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+
+<a id="method-capi_32335b1553244aae"></a>
+## `qrcodegen_calcSegmentBufferSize`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `mode` | `enum qrcodegen_Mode` | Parameter of the source C declaration. |
+| `numChars` | `size_t` | Parameter of the source C declaration. |
+
+```c
+size_t qrcodegen_calcSegmentBufferSize ( enum qrcodegen_Mode mode , size_t numChars )
+```
+
+Returns the number of bytes (uint8_t) needed for the data buffer of a segment containing the given number of characters using the given mode. Notes: - Returns SIZE_MAX on failure, i.e. numChars > INT16_MAX or the internal calculation of the number of needed bits exceeds INT16_MAX (i.e. 32767). - Otherwise, all valid results are in the range [0, ceil(INT16_MAX / 8)], i.e. at most 4096. - It is okay for the user to allocate more bytes for the buffer than needed. - For byte mode, numChars measures the number of bytes, not Unicode code points. - For ECI mode, numChars must be 0, and the worst-case number of bytes is returned. An actual ECI segment can have shorter data. For non-ECI modes, the result is exact.
+
+Public function - see documentation comment in header file.
+
+**Native result:** `size_t`.
+
+**Upstream usage excerpt:**
+
+```c
+	if (ok)
+		printQr(qrcode);
+	free(concat);
+}
+{
+	uint8_t *segBuf0 = malloc(qrcodegen_calcSegmentBufferSize(qrcodegen_Mode_ALPHANUMERIC, strlen(silver0)) * sizeof(uint8_t));
+	uint8_t *segBuf1 = malloc(qrcodegen_calcSegmentBufferSize(qrcodegen_Mode_NUMERIC, strlen(silver1)) * sizeof(uint8_t));
+	if (segBuf0 == NULL || segBuf1 == NULL) {
+		perror("malloc");
+		exit(EXIT_FAILURE);
+	}
+	struct qrcodegen_Segment segs[] = {
+		qrcodegen_makeAlphanumeric(silver0, segBuf0),
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+
+**Call shape:**
+
+```lm2
+image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(mode := input_mode; numChars := input_numChars)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [qrcodegen.c:831](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L831) · [qrcodegen.h:321](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L321) · [qrcodegen.h:332](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L332) · [qrcodegen-demo.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L144)
+
+
+<a id="method-capi_65187046eaffcf92"></a>
+## `qrcodegen_encodeBinary`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `dataAndTemp` | `uint8_t [ ]` | Parameter of the source C declaration. |
+| `dataLen` | `size_t` | Parameter of the source C declaration. |
+| `qrcode` | `uint8_t [ ]` | Parameter of the source C declaration. |
+| `ecl` | `enum qrcodegen_Ecc` | Parameter of the source C declaration. |
+| `minVersion` | `int` | Parameter of the source C declaration. |
+| `maxVersion` | `int` | Parameter of the source C declaration. |
+| `mask` | `enum qrcodegen_Mask` | Parameter of the source C declaration. |
+| `boostEcl` | `bool` | Parameter of the source C declaration. |
+
+```c
+bool qrcodegen_encodeBinary ( uint8_t dataAndTemp [ ] , size_t dataLen , uint8_t qrcode [ ] , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl )
+```
+
+Encodes the given binary data to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
+
+Requires 1 <= minVersion <= maxVersion <= 40.
+
+The smallest possible QR Code version within the given range is automatically
+chosen for the output. Iff boostEcl is true, then the ECC level of the result
+may be higher than the ecl argument if it can be done without increasing the
+version. The mask is either between qrcodegen_Mask_0 to 7 to force that mask, or
+qrcodegen_Mask_AUTO to automatically choose an appropriate mask (which may be slow).
+
+About the arrays, letting len = qrcodegen_BUFFER_LEN_FOR_VERSION(maxVersion):
+- Before calling the function:
+- The array ranges dataAndTemp[0 : len] and qrcode[0 : len] must allow
+reading and writing; hence each array must have a length of at least len.
+- The two ranges must not overlap (aliasing).
+- The input array range dataAndTemp[0 : dataLen] should normally be
+valid UTF-8 text, but is not required by the QR Code standard.
+- The initial state of dataAndTemp[dataLen : len] and qrcode[0 : len]
+can be uninitialized because the function always writes before reading.
+- After the function returns:
+- Both ranges have no guarantee on which elements are initialized and what values are stored.
+- dataAndTemp contains no useful data and should be treated as entirely uninitialized.
+- If successful, qrcode can be passed into qrcodegen_getSize() and qrcodegen_getModule().
+
+If successful, the resulting QR Code will use byte mode to encode the data.
+
+In the most optimistic case, a QR Code at version 40 with low ECC can hold any byte
+sequence up to length 2953. This is the hard upper limit of the QR Code standard.
+
+Please consult the QR Code specification for information on
+data capacities per version, ECC level, and text encoding mode.
+
+Public function - see documentation comment in header file.
+
+**Native result:** `bool`.
+
+**Call shape:**
+
+```lm2
+image\code\qrcodegen\qrcodegen_encodeBinary(dataAndTemp := input_dataAndTemp; dataLen := input_dataLen; qrcode := input_qrcode; ecl := input_ecl; minVersion := input_minVersion; maxVersion := input_maxVersion; mask := input_mask; boostEcl := input_boostEcl)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [qrcodegen.c:166](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L166) · [qrcodegen.h:191](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L191) · [qrcodegen.h:226](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L226)
+
+
+<a id="method-capi_d3a76b5635b38a20"></a>
+## `qrcodegen_encodeSegments`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `segs` | `const struct qrcodegen_Segment [ ]` | Parameter of the source C declaration. |
+| `len` | `size_t` | Parameter of the source C declaration. |
+| `ecl` | `enum qrcodegen_Ecc` | Parameter of the source C declaration. |
+| `tempBuffer` | `uint8_t [ ]` | Parameter of the source C declaration. |
+| `qrcode` | `uint8_t [ ]` | Parameter of the source C declaration. |
+
+```c
+bool qrcodegen_encodeSegments ( const struct qrcodegen_Segment segs [ ] , size_t len , enum qrcodegen_Ecc ecl , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] )
+```
+
+Encodes the given segments to a QR Code, returning true if successful. If the data is too long to fit in any version at the given ECC level, then false is returned.
+
+The smallest possible QR Code version is automatically chosen for
+the output. The ECC level of the result may be higher than the
+ecl argument if it can be done without increasing the version.
+
+About the byte arrays, letting len = qrcodegen_BUFFER_LEN_FOR_VERSION(qrcodegen_VERSION_MAX):
+- Before calling the function:
+- The array ranges tempBuffer[0 : len] and qrcode[0 : len] must allow
+reading and writing; hence each array must have a length of at least len.
+- The two ranges must not overlap (aliasing).
+- The initial state of both ranges can be uninitialized
+because the function always writes before reading.
+- The input array segs can contain segments whose data buffers overlap with tempBuffer.
+- After the function returns:
+- Both ranges have no guarantee on which elements are initialized and what values are stored.
+- tempBuffer contains no useful data and should be treated as entirely uninitialized.
+- Any segment whose data buffer overlaps with tempBuffer[0 : len]
+must be treated as having invalid values in that array.
+- If successful, qrcode can be passed into qrcodegen_getSize() and qrcodegen_getModule().
+
+Please consult the QR Code specification for information on
+data capacities per version, ECC level, and text encoding mode.
+
+This function allows the user to create a custom sequence of segments that switches
+between modes (such as alphanumeric and byte) to encode text in less space.
+This is a low-level API; the high-level API is qrcodegen_encodeText() and qrcodegen_encodeBinary().
+
+Public function - see documentation comment in header file.
+
+**Native result:** `bool`.
+
+**Upstream usage excerpt:**
+
+```c
+		}
+		struct qrcodegen_Segment segs[] = {
+			qrcodegen_makeAlphanumeric(silver0, segBuf0),
+			qrcodegen_makeNumeric(silver1, segBuf1),
+		};
+		ok = qrcodegen_encodeSegments(segs, sizeof(segs) / sizeof(segs[0]), qrcodegen_Ecc_LOW, tempBuffer, qrcode);
+		free(segBuf0);
+		free(segBuf1);
+		if (ok)
+			printQr(qrcode);
+	}
+}
+
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+
+**Call shape:**
+
+```lm2
+image\code\qrcodegen\qrcodegen_encodeSegments(segs := input_segs; len := input_len; ecl := input_ecl; tempBuffer := input_tempBuffer; qrcode := input_qrcode)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [qrcodegen.c:195](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L195) · [qrcodegen.h:232](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L232) · [qrcodegen.h:263](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L263) · [qrcodegen-demo.c:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L154)
+
+
+<a id="method-capi_7f218d1787f90060"></a>
+## `qrcodegen_encodeSegmentsAdvanced`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `segs` | `const struct qrcodegen_Segment [ ]` | Parameter of the source C declaration. |
+| `len` | `size_t` | Parameter of the source C declaration. |
+| `ecl` | `enum qrcodegen_Ecc` | Parameter of the source C declaration. |
+| `minVersion` | `int` | Parameter of the source C declaration. |
+| `maxVersion` | `int` | Parameter of the source C declaration. |
+| `mask` | `enum qrcodegen_Mask` | Parameter of the source C declaration. |
+| `boostEcl` | `bool` | Parameter of the source C declaration. |
+| `tempBuffer` | `uint8_t [ ]` | Parameter of the source C declaration. |
+| `qrcode` | `uint8_t [ ]` | Parameter of the source C declaration. |
+
+```c
+bool qrcodegen_encodeSegmentsAdvanced ( const struct qrcodegen_Segment segs [ ] , size_t len , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] )
+```
+
+Encodes the given segments to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
+
+Requires 1 <= minVersion <= maxVersion <= 40.
+
+The smallest possible QR Code version within the given range is automatically
+chosen for the output. Iff boostEcl is true, then the ECC level of the result
+may be higher than the ecl argument if it can be done without increasing the
+version. The mask is either between qrcodegen_Mask_0 to 7 to force that mask, or
+qrcodegen_Mask_AUTO to automatically choose an appropriate mask (which may be slow).
+
+About the byte arrays, letting len = qrcodegen_BUFFER_LEN_FOR_VERSION(qrcodegen_VERSION_MAX):
+- Before calling the function:
+- The array ranges tempBuffer[0 : len] and qrcode[0 : len] must allow
+reading and writing; hence each array must have a length of at least len.
+- The two ranges must not overlap (aliasing).
+- The initial state of both ranges can be uninitialized
+because the function always writes before reading.
+- The input array segs can contain segments whose data buffers overlap with tempBuffer.
+- After the function returns:
+- Both ranges have no guarantee on which elements are initialized and what values are stored.
+- tempBuffer contains no useful data and should be treated as entirely uninitialized.
+- Any segment whose data buffer overlaps with tempBuffer[0 : len]
+must be treated as having invalid values in that array.
+- If successful, qrcode can be passed into qrcodegen_getSize() and qrcodegen_getModule().
+
+Please consult the QR Code specification for information on
+data capacities per version, ECC level, and text encoding mode.
+
+This function allows the user to create a custom sequence of segments that switches
+between modes (such as alphanumeric and byte) to encode text in less space.
+This is a low-level API; the high-level API is qrcodegen_encodeText() and qrcodegen_encodeBinary().
+
+Public function - see documentation comment in header file.
+
+**Native result:** `bool`.
+
+**Call shape:**
+
+```lm2
+image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(segs := input_segs; len := input_len; ecl := input_ecl; minVersion := input_minVersion; maxVersion := input_maxVersion; mask := input_mask; boostEcl := input_boostEcl; tempBuffer := input_tempBuffer; qrcode := input_qrcode)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [qrcodegen.c:203](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L203) · [qrcodegen.h:267](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L267) · [qrcodegen.h:302](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L302)
+
+
+<a id="method-capi_8accdad006b01311"></a>
+## `qrcodegen_encodeText`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `text` | `const char *` | Parameter of the source C declaration. |
+| `tempBuffer` | `uint8_t [ ]` | Parameter of the source C declaration. |
+| `qrcode` | `uint8_t [ ]` | Parameter of the source C declaration. |
+| `ecl` | `enum qrcodegen_Ecc` | Parameter of the source C declaration. |
+| `minVersion` | `int` | Parameter of the source C declaration. |
+| `maxVersion` | `int` | Parameter of the source C declaration. |
+| `mask` | `enum qrcodegen_Mask` | Parameter of the source C declaration. |
+| `boostEcl` | `bool` | Parameter of the source C declaration. |
+
+```c
+bool qrcodegen_encodeText ( const char * text , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl )
+```
+
+Encodes the given text string to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
+
+The input text must be encoded in UTF-8 and contain no NULs.
+Requires 1 <= minVersion <= maxVersion <= 40.
+
+The smallest possible QR Code version within the given range is automatically
+chosen for the output. Iff boostEcl is true, then the ECC level of the result
+may be higher than the ecl argument if it can be done without increasing the
+version. The mask is either between qrcodegen_Mask_0 to 7 to force that mask, or
+qrcodegen_Mask_AUTO to automatically choose an appropriate mask (which may be slow).
+
+About the arrays, letting len = qrcodegen_BUFFER_LEN_FOR_VERSION(maxVersion):
+- Before calling the function:
+- The array ranges tempBuffer[0 : len] and qrcode[0 : len] must allow
+reading and writing; hence each array must have a length of at least len.
+- The two ranges must not overlap (aliasing).
+- The initial state of both ranges can be uninitialized
+because the function always writes before reading.
+- After the function returns:
+- Both ranges have no guarantee on which elements are initialized and what values are stored.
+- tempBuffer contains no useful data and should be treated as entirely uninitialized.
+- If successful, qrcode can be passed into qrcodegen_getSize() and qrcodegen_getModule().
+
+If successful, the resulting QR Code may use numeric,
+alphanumeric, or byte mode to encode the text.
+
+In the most optimistic case, a QR Code at version 40 with low ECC
+can hold any UTF-8 string up to 2953 bytes, or any alphanumeric string
+up to 4296 characters, or any digit string up to 7089 characters.
+These numbers represent the hard upper limit of the QR Code standard.
+
+Please consult the QR Code specification for information on
+data capacities per version, ECC level, and text encoding mode.
+
+Public function - see documentation comment in header file.
+
+**Native result:** `bool`.
+
+**Upstream usage excerpt:**
+
+```c
+	enum qrcodegen_Ecc errCorLvl = qrcodegen_Ecc_LOW;  // Error correction level
+
+	// Make and print the QR Code symbol
+	uint8_t qrcode[qrcodegen_BUFFER_LEN_MAX];
+	uint8_t tempBuffer[qrcodegen_BUFFER_LEN_MAX];
+	bool ok = qrcodegen_encodeText(text, tempBuffer, qrcode, errCorLvl,
+		qrcodegen_VERSION_MIN, qrcodegen_VERSION_MAX, qrcodegen_Mask_AUTO, true);
+	if (ok)
+		printQr(qrcode);
+}
+
+
+// Creates a variety of QR Codes that exercise different features of the library, and prints each one to the console.
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+
+**Call shape:**
+
+```lm2
+image\code\qrcodegen\qrcodegen_encodeText(text := input_text; tempBuffer := input_tempBuffer; qrcode := input_qrcode; ecl := input_ecl; minVersion := input_minVersion; maxVersion := input_maxVersion; mask := input_mask; boostEcl := input_boostEcl)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [qrcodegen.c:128](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L128) · [qrcodegen.h:150](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L150) · [qrcodegen.h:187](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L187) · [qrcodegen-demo.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L64)
+
+
+<a id="method-capi_a122e965b5e2274b"></a>
+## `qrcodegen_getModule`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `qrcode` | `const uint8_t [ ]` | Parameter of the source C declaration. |
+| `x` | `int` | Parameter of the source C declaration. |
+| `y` | `int` | Parameter of the source C declaration. |
+
+```c
+bool qrcodegen_getModule ( const uint8_t qrcode [ ] , int x , int y )
+```
+
+Returns the color of the module (pixel) at the given coordinates, which is false for light or true for dark. The top left corner has the coordinates (x=0, y=0). If the given coordinates are out of bounds, then false (light) is returned.
+
+Public function - see documentation comment in header file.
+
+**Native result:** `bool`.
+
+**Upstream usage excerpt:**
+
+```c
+static void printQr(const uint8_t qrcode[]) {
+	int size = qrcodegen_getSize(qrcode);
+	int border = 4;
+	for (int y = -border; y < size + border; y++) {
+		for (int x = -border; x < size + border; x++) {
+			fputs((qrcodegen_getModule(qrcode, x, y) ? "##" : "  "), stdout);
+		}
+		fputs("\n", stdout);
+	}
+	fputs("\n", stdout);
+}
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+
+**Call shape:**
+
+```lm2
+image\code\qrcodegen\qrcodegen_getModule(qrcode := input_qrcode; x := input_x; y := input_y)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [qrcodegen.c:761](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L761) · [qrcodegen.h:375](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L375) · [qrcodegen.h:380](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L380) · [qrcodegen-demo.c:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L330)
+
+
+<a id="method-capi_be22a293de9daf6d"></a>
+## `qrcodegen_getSize`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `qrcode` | `const uint8_t [ ]` | Parameter of the source C declaration. |
+
+```c
+int qrcodegen_getSize ( const uint8_t qrcode [ ] )
+```
+
+Returns the side length of the given QR Code, assuming that encoding succeeded. The result is in the range [21, 177]. Note that the length of the array buffer is related to the side length - every 'uint8_t qrcode[]' must have length at least qrcodegen_BUFFER_LEN_FOR_VERSION(version), which equals ceil(size^2 / 8 + 1).
+
+Public function - see documentation comment in header file.
+
+**Native result:** `int`.
+
+**Upstream usage excerpt:**
+
+```c
+
+/*---- Utilities ----*/
+
+// Prints the given QR Code to the console.
+static void printQr(const uint8_t qrcode[]) {
+	int size = qrcodegen_getSize(qrcode);
+	int border = 4;
+	for (int y = -border; y < size + border; y++) {
+		for (int x = -border; x < size + border; x++) {
+			fputs((qrcodegen_getModule(qrcode, x, y) ? "##" : "  "), stdout);
+		}
+		fputs("\n", stdout);
+	}
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+
+**Call shape:**
+
+```lm2
+image\code\qrcodegen\qrcodegen_getSize(qrcode := input_qrcode)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [qrcodegen.c:751](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L751) · [qrcodegen.h:366](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L366) · [qrcodegen.h:372](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L372) · [qrcodegen-demo.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L326)
+
+
+<a id="method-capi_afdcdccab64f388a"></a>
+## `qrcodegen_isAlphanumeric`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `text` | `const char *` | Parameter of the source C declaration. |
+
+```c
+bool qrcodegen_isAlphanumeric ( const char * text )
+```
+
+Tests whether the given string can be encoded as a segment in alphanumeric mode. A string is encodable iff each character is in the following set: 0 to 9, A to Z (uppercase only), space, dollar, percent, asterisk, plus, hyphen, period, slash, colon.
+
+Public function - see documentation comment in header file.
+
+**Native result:** `bool`.
+
+**Call shape:**
+
+```lm2
+image\code\qrcodegen\qrcodegen_isAlphanumeric(text := input_text)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [qrcodegen.c:820](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L820) · [qrcodegen.h:313](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L313) · [qrcodegen.h:318](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L318)
+
+
+<a id="method-capi_4768e115539dce6b"></a>
+## `qrcodegen_isNumeric`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `text` | `const char *` | Parameter of the source C declaration. |
+
+```c
+bool qrcodegen_isNumeric ( const char * text )
+```
+
+Tests whether the given string can be encoded as a segment in numeric mode. A string is encodable iff each character is in the range 0 to 9.
+
+Public function - see documentation comment in header file.
+
+**Native result:** `bool`.
+
+**Call shape:**
+
+```lm2
+image\code\qrcodegen\qrcodegen_isNumeric(text := input_text)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [qrcodegen.c:809](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L809) · [qrcodegen.h:306](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L306) · [qrcodegen.h:310](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L310)
+
+
+<a id="method-capi_b8f00c94c4a07583"></a>
+## `qrcodegen_makeAlphanumeric`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `text` | `const char *` | Parameter of the source C declaration. |
+| `buf` | `uint8_t [ ]` | Parameter of the source C declaration. |
+
+```c
+struct qrcodegen_Segment qrcodegen_makeAlphanumeric ( const char * text , uint8_t buf [ ] )
+```
+
+Returns a segment representing the given text string encoded in alphanumeric mode. The characters allowed are: 0 to 9, A to Z (uppercase only), space, dollar, percent, asterisk, plus, hyphen, period, slash, colon.
+
+Public function - see documentation comment in header file.
+
+**Native result:** `struct qrcodegen_Segment`.
+
+**Upstream usage excerpt:**
+
+```c
+if (segBuf0 == NULL || segBuf1 == NULL) {
+	perror("malloc");
+	exit(EXIT_FAILURE);
+}
+struct qrcodegen_Segment segs[] = {
+	qrcodegen_makeAlphanumeric(silver0, segBuf0),
+	qrcodegen_makeNumeric(silver1, segBuf1),
+};
+ok = qrcodegen_encodeSegments(segs, sizeof(segs) / sizeof(segs[0]), qrcodegen_Ecc_LOW, tempBuffer, qrcode);
+free(segBuf0);
+free(segBuf1);
+if (ok)
+	printQr(qrcode);
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+
+**Call shape:**
+
+```lm2
+image\code\qrcodegen\qrcodegen_makeAlphanumeric(text := input_text; buf := input_buf)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [qrcodegen.c:924](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L924) · [qrcodegen.h:349](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L349) · [qrcodegen.h:354](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L354) · [qrcodegen-demo.c:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L151)
+
+
+<a id="method-capi_0fd95e0845734005"></a>
+## `qrcodegen_makeBytes`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `data` | `const uint8_t [ ]` | Parameter of the source C declaration. |
+| `len` | `size_t` | Parameter of the source C declaration. |
+| `buf` | `uint8_t [ ]` | Parameter of the source C declaration. |
+
+```c
+struct qrcodegen_Segment qrcodegen_makeBytes ( const uint8_t data [ ] , size_t len , uint8_t buf [ ] )
+```
+
+Returns a segment representing the given binary data encoded in byte mode. All input byte arrays are acceptable. Any text string can be converted to UTF-8 bytes and encoded as a byte mode segment.
+
+Public function - see documentation comment in header file.
+
+**Native result:** `struct qrcodegen_Segment`.
+
+**Upstream usage excerpt:**
+
+```c
+if (segBuf0 == NULL || segBuf1 == NULL || segBuf2 == NULL) {
+	perror("malloc");
+	exit(EXIT_FAILURE);
+}
+struct qrcodegen_Segment segs[] = {
+	qrcodegen_makeBytes(bytes, strlen(golden0), segBuf0),
+	qrcodegen_makeNumeric(golden1, segBuf1),
+	qrcodegen_makeAlphanumeric(golden2, segBuf2),
+};
+free(bytes);
+ok = qrcodegen_encodeSegments(segs, sizeof(segs) / sizeof(segs[0]), qrcodegen_Ecc_LOW, tempBuffer, qrcode);
+free(segBuf0);
+free(segBuf1);
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+
+**Call shape:**
+
+```lm2
+image\code\qrcodegen\qrcodegen_makeBytes(data := input_data; len := input_len; buf := input_buf)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [qrcodegen.c:875](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L875) · [qrcodegen.h:335](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L335) · [qrcodegen.h:340](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L340) · [qrcodegen-demo.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L200)
+
+
+<a id="method-capi_56f12dbc5a34ae1f"></a>
+## `qrcodegen_makeEci`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `assignVal` | `long` | Parameter of the source C declaration. |
+| `buf` | `uint8_t [ ]` | Parameter of the source C declaration. |
+
+```c
+struct qrcodegen_Segment qrcodegen_makeEci ( long assignVal , uint8_t buf [ ] )
+```
+
+Returns a segment representing an Extended Channel Interpretation (ECI) designator with the given assignment value.
+
+Public function - see documentation comment in header file.
+
+**Native result:** `struct qrcodegen_Segment`.
+
+**Call shape:**
+
+```lm2
+image\code\qrcodegen\qrcodegen_makeEci(assignVal := input_assignVal; buf := input_buf)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [qrcodegen.c:958](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L958) · [qrcodegen.h:357](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L357) · [qrcodegen.h:361](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L361)
+
+
+<a id="method-capi_d61d105219a1b755"></a>
+## `qrcodegen_makeNumeric`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `digits` | `const char *` | Parameter of the source C declaration. |
+| `buf` | `uint8_t [ ]` | Parameter of the source C declaration. |
+
+```c
+struct qrcodegen_Segment qrcodegen_makeNumeric ( const char * digits , uint8_t buf [ ] )
+```
+
+Returns a segment representing the given string of decimal digits encoded in numeric mode.
+
+Public function - see documentation comment in header file.
+
+**Native result:** `struct qrcodegen_Segment`.
+
+**Upstream usage excerpt:**
+
+```c
+		perror("malloc");
+		exit(EXIT_FAILURE);
+	}
+	struct qrcodegen_Segment segs[] = {
+		qrcodegen_makeAlphanumeric(silver0, segBuf0),
+		qrcodegen_makeNumeric(silver1, segBuf1),
+	};
+	ok = qrcodegen_encodeSegments(segs, sizeof(segs) / sizeof(segs[0]), qrcodegen_Ecc_LOW, tempBuffer, qrcode);
+	free(segBuf0);
+	free(segBuf1);
+	if (ok)
+		printQr(qrcode);
+}
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+
+**Call shape:**
+
+```lm2
+image\code\qrcodegen\qrcodegen_makeNumeric(digits := input_digits; buf := input_buf)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [qrcodegen.c:890](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L890) · [qrcodegen.h:343](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L343) · [qrcodegen.h:346](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L346) · [qrcodegen-demo.c:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L152)

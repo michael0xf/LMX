@@ -1,0 +1,860 @@
+C99Native_numeric_extra_libfixmatrix:
+    []char: component "numeric_extra:libfixmatrix"
+    Types:
+        lmx_numeric_extra_libfixmatrix_readonly_fix16_t_8d04d60b42:
+            []char: source "const fix16_t *"
+            []char: role "parameter"
+        lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358:
+            []char: source "const mf16 *"
+            []char: role "parameter"
+        lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923:
+            []char: source "const qf16 *"
+            []char: role "parameter"
+        lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11:
+            []char: source "const v2d *"
+            []char: role "parameter"
+        lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255:
+            []char: source "const v3d *"
+            []char: role "parameter"
+    Entries:
+        capi_b300240bbb38e718:
+            []char: symbol "fa16_dot"
+            []char: header "fixarray.h"
+            []char: signature "fix16_t fa16_dot ( const fix16_t * a , uint_fast8_t a_stride , const fix16_t * b , uint_fast8_t b_stride , uint_fast8_t n )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixarray.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fix16_t"
+            size_t: line 10
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_fix16_t_8d04d60b42"
+            Conditions:
+                []char: item0 "ifndef _FIXARRAY_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_c894517d45a4f507:
+            []char: symbol "fa16_norm"
+            []char: header "fixarray.h"
+            []char: signature "fix16_t fa16_norm ( const fix16_t * a , uint_fast8_t a_stride , uint_fast8_t n )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixarray.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fix16_t"
+            size_t: line 15
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_fix16_t_8d04d60b42"
+            Conditions:
+                []char: item0 "ifndef _FIXARRAY_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_4640c8884ca5e34b:
+            []char: symbol "fa16_unalias"
+            []char: header "fixarray.h"
+            []char: signature "void fa16_unalias ( void * dest , void * * a , void * * b , void * tmp , unsigned size )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixarray.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 19
+            Conditions:
+                []char: item0 "ifndef _FIXARRAY_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_9b5f724e8d4e66de:
+            []char: symbol "mf16_add"
+            []char: header "fixmatrix.h"
+            []char: signature "void mf16_add ( mf16 * dest , const mf16 * a , const mf16 * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 81
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358"
+            Conditions:
+                []char: item0 "ifndef __fixmatrix_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_eeddb47ff9c38534:
+            []char: symbol "mf16_cholesky"
+            []char: header "fixmatrix.h"
+            []char: signature "void mf16_cholesky ( mf16 * dest , const mf16 * matrix )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 139
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358"
+            Conditions:
+                []char: item0 "ifndef __fixmatrix_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_8fe3b7524ccf3b09:
+            []char: symbol "mf16_div_s"
+            []char: header "fixmatrix.h"
+            []char: signature "void mf16_div_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 91
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358"
+            Conditions:
+                []char: item0 "ifndef __fixmatrix_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_d47daf5b099cb261:
+            []char: symbol "mf16_fill"
+            []char: header "fixmatrix.h"
+            []char: signature "void mf16_fill ( mf16 * dest , fix16_t value )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 66
+            Conditions:
+                []char: item0 "ifndef __fixmatrix_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_815efb4ef6d87d4e:
+            []char: symbol "mf16_fill_diagonal"
+            []char: header "fixmatrix.h"
+            []char: signature "void mf16_fill_diagonal ( mf16 * dest , fix16_t value )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 69
+            Conditions:
+                []char: item0 "ifndef __fixmatrix_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_dabeddf574585582:
+            []char: symbol "mf16_invert_lt"
+            []char: header "fixmatrix.h"
+            []char: signature "void mf16_invert_lt ( mf16 * dest , const mf16 * matrix )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 152
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358"
+            Conditions:
+                []char: item0 "ifndef __fixmatrix_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_6cf9b89544559a6a:
+            []char: symbol "mf16_mul"
+            []char: header "fixmatrix.h"
+            []char: signature "void mf16_mul ( mf16 * dest , const mf16 * a , const mf16 * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 72
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358"
+            Conditions:
+                []char: item0 "ifndef __fixmatrix_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_1b658dde67f7005f:
+            []char: symbol "mf16_mul_at"
+            []char: header "fixmatrix.h"
+            []char: signature "void mf16_mul_at ( mf16 * dest , const mf16 * at , const mf16 * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 75
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358"
+            Conditions:
+                []char: item0 "ifndef __fixmatrix_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_e750a3b914e05c59:
+            []char: symbol "mf16_mul_bt"
+            []char: header "fixmatrix.h"
+            []char: signature "void mf16_mul_bt ( mf16 * dest , const mf16 * a , const mf16 * bt )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 78
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358"
+            Conditions:
+                []char: item0 "ifndef __fixmatrix_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_8b99ed3c63cc877c:
+            []char: symbol "mf16_mul_s"
+            []char: header "fixmatrix.h"
+            []char: signature "void mf16_mul_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 90
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358"
+            Conditions:
+                []char: item0 "ifndef __fixmatrix_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_430c6b6cd34a0b11:
+            []char: symbol "mf16_qr_decomposition"
+            []char: header "fixmatrix.h"
+            []char: signature "void mf16_qr_decomposition ( mf16 * q , mf16 * r , const mf16 * matrix , int reorthogonalize )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 112
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358"
+            Conditions:
+                []char: item0 "ifndef __fixmatrix_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_3ad3cbe1f15c479f:
+            []char: symbol "mf16_solve"
+            []char: header "fixmatrix.h"
+            []char: signature "void mf16_solve ( mf16 * dest , const mf16 * q , const mf16 * r , const mf16 * matrix )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 123
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358"
+            Conditions:
+                []char: item0 "ifndef __fixmatrix_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_8efd1b3e777d52e6:
+            []char: symbol "mf16_sub"
+            []char: header "fixmatrix.h"
+            []char: signature "void mf16_sub ( mf16 * dest , const mf16 * a , const mf16 * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 82
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358"
+            Conditions:
+                []char: item0 "ifndef __fixmatrix_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_19748d40ecea5ec3:
+            []char: symbol "mf16_transpose"
+            []char: header "fixmatrix.h"
+            []char: signature "void mf16_transpose ( mf16 * dest , const mf16 * matrix )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 86
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358"
+            Conditions:
+                []char: item0 "ifndef __fixmatrix_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_53fa2f5972d1b2e0:
+            []char: symbol "print_fix16_t"
+            []char: header "fixstring.h"
+            []char: signature "void print_fix16_t ( FILE * stream , fix16_t value , uint_fast8_t width , uint_fast8_t decimals )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 15
+            Conditions:
+                []char: item0 "ifndef _FIXSTRING_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_a489ae06ca7ad3c9:
+            []char: symbol "print_mf16"
+            []char: header "fixstring.h"
+            []char: signature "void print_mf16 ( FILE * stream , const mf16 * matrix )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 16
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358"
+            Conditions:
+                []char: item0 "ifndef _FIXSTRING_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_2025b4c3e6e2cbd4:
+            []char: symbol "print_qf16"
+            []char: header "fixstring.h"
+            []char: signature "void print_qf16 ( FILE * stream , const qf16 * quat )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 17
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923"
+            Conditions:
+                []char: item0 "ifndef _FIXSTRING_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_c621a06c648f2082:
+            []char: symbol "print_v2d"
+            []char: header "fixstring.h"
+            []char: signature "void print_v2d ( FILE * stream , const v2d * vector )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 19
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11"
+            Conditions:
+                []char: item0 "ifndef _FIXSTRING_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_e8fd47bd9eae80d1:
+            []char: symbol "print_v3d"
+            []char: header "fixstring.h"
+            []char: signature "void print_v3d ( FILE * stream , const v3d * vector )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 18
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255"
+            Conditions:
+                []char: item0 "ifndef _FIXSTRING_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_7e5420bcffd72436:
+            []char: symbol "qf16_add"
+            []char: header "fixquat.h"
+            []char: signature "void qf16_add ( qf16 * dest , const qf16 * q , const qf16 * r )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixquat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 24
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923"
+            Conditions:
+                []char: item0 "ifndef _FIXQUAT_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_2449dd299436a853:
+            []char: symbol "qf16_avg"
+            []char: header "fixquat.h"
+            []char: signature "void qf16_avg ( qf16 * dest , const qf16 * q1 , const qf16 * q2 , fix16_t weight )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixquat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 46
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923"
+            Conditions:
+                []char: item0 "ifndef _FIXQUAT_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_424ff4a7a943b459:
+            []char: symbol "qf16_conj"
+            []char: header "fixquat.h"
+            []char: signature "void qf16_conj ( qf16 * dest , const qf16 * q )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixquat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 18
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923"
+            Conditions:
+                []char: item0 "ifndef _FIXQUAT_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_0d7ed99fafeb573e:
+            []char: symbol "qf16_div_s"
+            []char: header "fixquat.h"
+            []char: signature "void qf16_div_s ( qf16 * dest , const qf16 * q , fix16_t s )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixquat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 30
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923"
+            Conditions:
+                []char: item0 "ifndef _FIXQUAT_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_b8b10c164bbc214e:
+            []char: symbol "qf16_dot"
+            []char: header "fixquat.h"
+            []char: signature "fix16_t qf16_dot ( const qf16 * q , const qf16 * r )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixquat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fix16_t"
+            size_t: line 33
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923"
+            Conditions:
+                []char: item0 "ifndef _FIXQUAT_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_46412928403c9f3d:
+            []char: symbol "qf16_from_axis_angle"
+            []char: header "fixquat.h"
+            []char: signature "void qf16_from_axis_angle ( qf16 * dest , const v3d * axis , fix16_t angle )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixquat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 50
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255"
+            Conditions:
+                []char: item0 "ifndef _FIXQUAT_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_caf67d397fb6d1ba:
+            []char: symbol "qf16_from_v3d"
+            []char: header "fixquat.h"
+            []char: signature "static inline void qf16_from_v3d ( qf16 * q , const v3d * v , fix16_t a )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixquat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 58
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255"
+            Conditions:
+                []char: item0 "ifndef _FIXQUAT_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_8ec9bb6f01782916:
+            []char: symbol "qf16_mul"
+            []char: header "fixquat.h"
+            []char: signature "void qf16_mul ( qf16 * dest , const qf16 * q , const qf16 * r )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixquat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 21
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923"
+            Conditions:
+                []char: item0 "ifndef _FIXQUAT_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_7c4add17fbb1e0a8:
+            []char: symbol "qf16_mul_s"
+            []char: header "fixquat.h"
+            []char: signature "void qf16_mul_s ( qf16 * dest , const qf16 * q , fix16_t s )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixquat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 27
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923"
+            Conditions:
+                []char: item0 "ifndef _FIXQUAT_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_5ca2106055515a97:
+            []char: symbol "qf16_norm"
+            []char: header "fixquat.h"
+            []char: signature "fix16_t qf16_norm ( const qf16 * q )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixquat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fix16_t"
+            size_t: line 36
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923"
+            Conditions:
+                []char: item0 "ifndef _FIXQUAT_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_ab3d6b934ae953d0:
+            []char: symbol "qf16_normalize"
+            []char: header "fixquat.h"
+            []char: signature "void qf16_normalize ( qf16 * dest , const qf16 * q )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixquat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 39
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923"
+            Conditions:
+                []char: item0 "ifndef _FIXQUAT_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_f7e0c40787bdfe37:
+            []char: symbol "qf16_pow"
+            []char: header "fixquat.h"
+            []char: signature "void qf16_pow ( qf16 * dest , const qf16 * q , fix16_t power )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixquat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 42
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923"
+            Conditions:
+                []char: item0 "ifndef _FIXQUAT_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_adf80ad7aeb7cb19:
+            []char: symbol "qf16_rotate"
+            []char: header "fixquat.h"
+            []char: signature "void qf16_rotate ( v3d * dest , const qf16 * q , const v3d * v )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixquat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 56
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923"
+                []char: item1 "lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255"
+            Conditions:
+                []char: item0 "ifndef _FIXQUAT_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_e895db2fac699dbc:
+            []char: symbol "qf16_to_matrix"
+            []char: header "fixquat.h"
+            []char: signature "void qf16_to_matrix ( mf16 * dest , const qf16 * q )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixquat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 53
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923"
+            Conditions:
+                []char: item0 "ifndef _FIXQUAT_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_0080df7c5e529414:
+            []char: symbol "qf16_to_v3d"
+            []char: header "fixquat.h"
+            []char: signature "static inline void qf16_to_v3d ( v3d * v , const qf16 * q )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixquat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 66
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923"
+            Conditions:
+                []char: item0 "ifndef _FIXQUAT_H_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_bb07c74937b31e4f:
+            []char: symbol "v2d_add"
+            []char: header "fixvector2d.h"
+            []char: signature "void v2d_add ( v2d * dest , const v2d * a , const v2d * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector2d.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 14
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11"
+            Conditions:
+                []char: item0 "ifndef _fixvector2d_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_fd8c7329fd804b48:
+            []char: symbol "v2d_div_s"
+            []char: header "fixvector2d.h"
+            []char: signature "void v2d_div_s ( v2d * dest , const v2d * a , fix16_t b )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector2d.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 17
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11"
+            Conditions:
+                []char: item0 "ifndef _fixvector2d_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_0200870c1a405c7c:
+            []char: symbol "v2d_dot"
+            []char: header "fixvector2d.h"
+            []char: signature "fix16_t v2d_dot ( const v2d * a , const v2d * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector2d.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fix16_t"
+            size_t: line 24
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11"
+            Conditions:
+                []char: item0 "ifndef _fixvector2d_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_cabe3f5691f8419f:
+            []char: symbol "v2d_mul_s"
+            []char: header "fixvector2d.h"
+            []char: signature "void v2d_mul_s ( v2d * dest , const v2d * a , fix16_t b )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector2d.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 16
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11"
+            Conditions:
+                []char: item0 "ifndef _fixvector2d_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_116d8407d7e2e312:
+            []char: symbol "v2d_norm"
+            []char: header "fixvector2d.h"
+            []char: signature "fix16_t v2d_norm ( const v2d * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector2d.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fix16_t"
+            size_t: line 20
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11"
+            Conditions:
+                []char: item0 "ifndef _fixvector2d_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_acaedb4ac69e43da:
+            []char: symbol "v2d_normalize"
+            []char: header "fixvector2d.h"
+            []char: signature "void v2d_normalize ( v2d * dest , const v2d * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector2d.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 21
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11"
+            Conditions:
+                []char: item0 "ifndef _fixvector2d_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_8e0f0da3ab9f40da:
+            []char: symbol "v2d_rotate"
+            []char: header "fixvector2d.h"
+            []char: signature "void v2d_rotate ( v2d * dest , const v2d * a , fix16_t angle )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector2d.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 27
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11"
+            Conditions:
+                []char: item0 "ifndef _fixvector2d_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_5c8c60e05182f6b8:
+            []char: symbol "v2d_sub"
+            []char: header "fixvector2d.h"
+            []char: signature "void v2d_sub ( v2d * dest , const v2d * a , const v2d * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector2d.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 15
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11"
+            Conditions:
+                []char: item0 "ifndef _fixvector2d_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_001a2a64d8f1e3ef:
+            []char: symbol "v3d_add"
+            []char: header "fixvector3d.h"
+            []char: signature "void v3d_add ( v3d * dest , const v3d * a , const v3d * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector3d.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 15
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255"
+            Conditions:
+                []char: item0 "ifndef _fixvector3d_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_b0f9f67632c9f374:
+            []char: symbol "v3d_cross"
+            []char: header "fixvector3d.h"
+            []char: signature "void v3d_cross ( v3d * dest , const v3d * a , const v3d * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector3d.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 28
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255"
+            Conditions:
+                []char: item0 "ifndef _fixvector3d_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_ad09d934997d9760:
+            []char: symbol "v3d_div_s"
+            []char: header "fixvector3d.h"
+            []char: signature "void v3d_div_s ( v3d * dest , const v3d * a , fix16_t b )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector3d.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 18
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255"
+            Conditions:
+                []char: item0 "ifndef _fixvector3d_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_d2a7f51042d2c690:
+            []char: symbol "v3d_dot"
+            []char: header "fixvector3d.h"
+            []char: signature "fix16_t v3d_dot ( const v3d * a , const v3d * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector3d.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fix16_t"
+            size_t: line 25
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255"
+            Conditions:
+                []char: item0 "ifndef _fixvector3d_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_2eca95d81c0327c1:
+            []char: symbol "v3d_mul_s"
+            []char: header "fixvector3d.h"
+            []char: signature "void v3d_mul_s ( v3d * dest , const v3d * a , fix16_t b )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector3d.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 17
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255"
+            Conditions:
+                []char: item0 "ifndef _fixvector3d_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_b0bf8822bf94a129:
+            []char: symbol "v3d_norm"
+            []char: header "fixvector3d.h"
+            []char: signature "fix16_t v3d_norm ( const v3d * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector3d.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fix16_t"
+            size_t: line 21
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255"
+            Conditions:
+                []char: item0 "ifndef _fixvector3d_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_41ba0c60e8b9e45e:
+            []char: symbol "v3d_normalize"
+            []char: header "fixvector3d.h"
+            []char: signature "void v3d_normalize ( v3d * dest , const v3d * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector3d.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 22
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255"
+            Conditions:
+                []char: item0 "ifndef _fixvector3d_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"
+        capi_9674cd49e2002f6a:
+            []char: symbol "v3d_sub"
+            []char: header "fixvector3d.h"
+            []char: signature "void v3d_sub ( v3d * dest , const v3d * a , const v3d * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector3d.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 16
+            Aliases:
+                []char: item0 "lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255"
+            Conditions:
+                []char: item0 "ifndef _fixvector3d_h_"
+            Targets:
+                []char: item0 "LMX::fixmatrix"

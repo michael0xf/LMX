@@ -14,7 +14,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| liblsoda | [Справка](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L44421) | Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач. |
+| liblsoda | [Справка](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L34845) | Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач. |
 
 ## Содержание
 
@@ -32,9 +32,37 @@
 | `ctx` | Контекст: `neq` задаёт число уравнений, `function` — синхронное вычисление производных, `data` — его данные; `state = 1` начинает задачу. |
 | `opt` | Параметры solver: массивы `rtol`/`atol` по `neq` элементов, режим `itask`, ограничения шага и числа шагов. |
 
-- [`math\ode\lsoda_create_ctx`](../../docs/core_catalog/bindings/math.lm2#L44440) — Выделить память для контекста решателя.
-- [`math\ode\lsoda_create_opt`](../../docs/core_catalog/bindings/math.lm2#L44445) — Выделить память для параметров решателя.
-- [`math\ode\lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L44472) — Проверить параметры и выделить рабочую память решателя.
+- [`math\ode\lsoda_create_ctx`](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_186995b9895bbc05)
+
+  **Форма вызова:** C99 f() does not establish the argument contract
+
+  Источник: [lsoda.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L43)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_186995b9895bbc05).
+
+- [`math\ode\lsoda_create_opt`](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_989a0dc62724e5e0)
+
+  **Форма вызова:** C99 f() does not establish the argument contract
+
+  Источник: [lsoda.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L44)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_989a0dc62724e5e0).
+
+- [`math\ode\lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L34899)
+
+  prepares a lsoda_context_t with options. use lsoda_free on the context after the context is no longer used.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\ode\liblsoda\lsoda_prepare(ctx := input_ctx; opt := input_opt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lsoda.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.c#L427) · [lsoda.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L37)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_a540549d3eed5b8a).
 
 <a id="purpose-integration"></a>
 ## Интегрирование системы уравнений
@@ -47,43 +75,68 @@
 | `y` | Изменяемый массив из `ctx.neq` значений: начальное состояние на входе, найденное решение на выходе. |
 | `t`, `tout` | `t` — изменяемое текущее время, `tout` — целевое. Их единицы должны совпадать с независимой переменной callback. |
 
-- [`math\ode\lsoda`](../../docs/core_catalog/bindings/math.lm2#L44430) — Численно интегрировать систему обыкновенных дифференциальных уравнений до указанного времени.
+- [`math\ode\lsoda`](../../docs/core_catalog/bindings/math.lm2#L34886)
+
+  integrate from t towards tout on context ctx.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\ode\liblsoda\lsoda(ctx := input_ctx; y := input_y; t := input_t; tout := input_tout)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lsoda.c:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.c#L490) · [lsoda.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L39)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_beaed5e4b0c57a46).
 
 <a id="example-capi_beaed5e4b0c57a46"></a>
-### Пример: `math\ode\lsoda`
+### Шаблон вызова: `math\ode\lsoda`
 
 Интегрирование y'=-y от y(0)=1 до t=1 для одного уравнения и проверка кода завершения 2.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b: ctx
+        @double: y
+        @double: t
+        double: tout
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: math\ode\liblsoda\prepared\lsoda(request := activeRequest)
+            return: math\ode\lsoda(ctx := ctx; y := y; t := t; tout := tout)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_ctx` | Подготовленный `lsoda_context_t` с `neq = 1`, `state = 1`, синхронным callback производной `ydot[0] = -y[0]` и успешно подготовленным блоком параметров. |
-| `arg_y` | Доступный для записи массив из одного `double`, первоначально содержащий 1.0. |
-| `arg_t` | Доступный для записи нативный `double`, первоначально равный 0.0. |
-| `arg_tout` | `1.0` — Требуемая конечная точка. |
+| `ctx` | A prepared lsoda_context_t with neq=1, state=1, synchronous derivative callback ydot[0]=-y[0], and a successfully prepared option block. |
+| `y` | A writable one-double array initially containing 1.0. |
+| `t` | A writable native double initially containing 0.0. |
+| `tout` | `1.0` — Requested endpoint. |
 
-Условия примера:
+Условия этого примера:
 
-- Задайте `itask = 1`, сохраните `rtol[0] = 1e-9` и `atol[0] = 1e-12` в массивах допусков. Остальные поля параметров заполните нулями и проверьте результат `lsoda_prepare`.
-- Callback синхронно вычисляет производную и записывает результат во время вызова нативной функции.
-- Контекст, callback, блок параметров и массивы сохраняются на время вычисления; после него вызывается `lsoda_free`. Callback получает массивы `y` и `ydot` во временное пользование.
+- Set itask=1, rtol[0]=1e-9 and atol[0]=1e-12 in live arrays; zero-initialize remaining option fields and check lsoda_prepare.
+- The derivative callback writes its output and returns during the C call; it cannot depend on an asynchronous Message result.
+- The fixture keeps the context, callback, option block and arrays live, then calls lsoda_free. The callback receives borrowed y and ydot arrays.
 
-В проверке примера ожидается: `2`.
+Проверка ожидает нативный результат: `2`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx#L64) · [Тест на LMX](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx#L90)
+Проверка наблюдает результат и выходные данные:
 
+| Наблюдение | Ожидается |
+| --- | --- |
+| Integrated solution e^(-1). | `0.36787944117144233 ± 0.00000001` |
+| Requested output time. | `1.0` |
+
+[Пример LMX](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L67) · [Проверка LMX](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L95)
+
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="purpose-cleanup"></a>
 ## Сброс и освобождение ресурсов
@@ -95,8 +148,50 @@ Examples:
 | `ctx` | Контекст для reset либо освобождения внутренней рабочей памяти; сам блок контекста остаётся у вызывающего. |
 | `opt` | Блок параметров; `lsoda_free_opt` освобождает также принадлежащие ему массивы допусков. |
 
-- [`math\ode\lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L44456) — Освободить рабочую память решателя; сам объект контекста остаётся у вызывающего.
-- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L44482) — Освободить массивы допусков `atol`, `rtol` и блок параметров.
-- [`math\ode\lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L44461) — Подготовить контекст к новой задаче, сохранив параметры и выделенную память.
+- [`math\ode\lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L34854)
+
+  destory a context, notice that the memory holding the context is not freed, since it may be an auto variable on the caller's stack.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\ode\liblsoda\lsoda_free(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lsoda.c:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.c#L463) · [lsoda.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L40)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_fce998da4c5b1e9d).
+
+- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L34869)
+
+  **Форма вызова:**
+
+  ```lm2
+  math\ode\liblsoda\lsoda_free_opt(opt := input_opt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lsoda.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L41)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_8a5ab182ea4a8ad6).
+
+- [`math\ode\lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L34860)
+
+  To reuse a context for a different problem (not continuing the current problem!), call lsoda_reset.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\ode\liblsoda\lsoda_reset(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lsoda.c:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.c#L450) · [lsoda.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L38)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_d9932705793db47b).
 
 [Все группы операторов](../operators.ru.md)

@@ -1,0 +1,101 @@
+C99Help_systems_miniz:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "systems:miniz"
+    []char: revision "2026-12-06"
+    []char: adapterFile "archive.lm2"
+    []char: nativeFile "native/systems_miniz.lmx"
+    []char: methodGuide "help/systems_miniz.md#method-capi_21c948acc80dbbdd"
+    Brief:
+        []char: title "miniz: CRC-32 known answer"
+        []char: summary "Deflate, zlib-compatible compression and ZIP support include standalone checksums."
+        []char: operation "Calculate the finalized CRC-32 of ASCII 123456789."
+        []char: nativeSymbol "mz_crc32"
+        []char: cDeclaration "MINIZ_EXPORT mz_ulong mz_crc32 ( mz_ulong crc , const unsigned char * ptr , size_t buf_len )"
+        []char: nativeResult "mz_ulong"
+        []char: resultModel "c.mz_ulong"
+        []char: adapterResult "c.mz_ulong"
+        []char: version "3.1.2"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "miniz — контрольное значение CRC-32"
+            []char: summary "Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм."
+            []char: operation "Вычисление окончательного CRC-32 для ASCII-строки 123456789."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "The checksum call borrows the bytes and allocates no archive or compressor state."
+    ---
+    Fixture:
+        []char: entry "capi_21c948acc80dbbdd"
+        []char: adapter "archive\\mz_crc32"
+        []char: call "archive\\mz_crc32"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "crc"
+            []char: meaning "Initial CRC accumulator for a new input."
+            []char: valueNotation "0"
+        argument01:
+            []char: name "ptr"
+            []char: meaning "A readable byte buffer containing the nine ASCII digits 123456789."
+        argument02:
+            []char: name "buf_len"
+            []char: meaning "Exact input byte length."
+            []char: valueNotation "9"
+    ---
+    Examples:
+        usage:
+            c.mz_ulong: crc
+            c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab: ptr
+            size_t: buf_len
+            return: c.mz_ulong
+            run:
+                return: archive\mz_crc32(crc := crc; ptr := ptr; buf_len := buf_len)
+    ---
+    Tests:
+        []char: file "systems_miniz.help.lm2"
+        []char: entry "C99Help_systems_miniz\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_systems_miniz\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Calculate the finalized CRC-32 of ASCII 123456789."
+        behavior:
+            c.mz_ulong: crc
+            c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab: ptr
+            size_t: buf_len
+            return: int
+            check:
+                c.mz_ulong: input00_00 crc
+                c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab: input00_01 ptr
+                size_t: input00_02 buf_len
+                c.mz_ulong: actual00 C99Help_systems_miniz\Examples\usage\run(crc := input00_00; ptr := input00_01; buf_len := input00_02)
+                if: actual00 != (3421780262)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            int: line 254
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for mz_crc32."
+            []char: sha256 "f0b67217bdd8e45b74eb9b7c2c7ae20ed6760a1d76f3276b93617039ebd082df"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/miniz/miniz.h"
+            int: line 254
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The checksum API takes an accumulator, byte pointer and explicit size."
+            []char: sha256 "f0b67217bdd8e45b74eb9b7c2c7ae20ed6760a1d76f3276b93617039ebd082df"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/miniz/miniz.c"
+            int: line 137
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The active table implementation uses the reflected CRC-32 update and a final complement."
+            []char: sha256 "f23204efee2bfaffb72a974d2e28c64c3c1d9787144b5c5890f129c465e467bd"
+        upstream000:
+            []char: url "https://codeload.github.com/richgel999/miniz/tar.gz/3.1.2"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

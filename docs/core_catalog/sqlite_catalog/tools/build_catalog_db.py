@@ -32,9 +32,14 @@ def source_files(root):
                   if p.is_file() and p.suffix in ('.lmx', '.lm3', '.lm2'))
 
 def role(path):
+    if path.parts[:3] == ('bindings', 'source', 'catalog'):
+        return 'canonical-api-metadata'
+    if path.parts[:3] == ('bindings', 'source', 'plans'):
+        return 'typed-adapter-plan'
+    if path.parts[:2] == ('bindings', 'native'):
+        return 'native-declaration-facts'
     first = path.parts[0]
-    return {'catalog': 'canonical-api-metadata', 'bindings': 'draft-code',
-            'adapter_plans': 'typed-adapter-plan', 'types': 'shared-type-model',
+    return {'bindings': 'draft-code', 'types': 'shared-type-model',
             'new_primitives': 'primitive-proposal'}.get(first, 'lmx-source')
 
 def type_key(component, spelling):
@@ -52,12 +57,12 @@ def add_type(snapshot, seen, component, entry_id, role_name, ordinal, spelling):
 def build(root, output, table='lmx_catalog', owner='core_catalog', only=None,
           include_plans=True, fail_after=None):
     root = Path(root).resolve()
-    if not (root / 'catalog/schema.lmx').is_file():
-        raise ValueError('catalog root must contain catalog/schema.lmx')
+    if not (root / 'bindings/source/catalog/schema.lmx').is_file():
+        raise ValueError('catalog root must contain bindings/source/catalog/schema.lmx')
     builder = module(root / 'tools/build_c_catalog.py', 'lmx_canonical_catalog_reader')
     # Read models once; subsequent components are released after insertion.
     models = builder.Pool()
-    for line in (root / 'catalog/schema.lmx').read_text(encoding='utf-8').splitlines():
+    for line in (root / 'bindings/source/catalog/schema.lmx').read_text(encoding='utf-8').splitlines():
         match = re.fullmatch(r'        @: m[0-9]+ (.*)', line)
         if match:
             models.rows.append(builder.NativeReader(match[1]).read())
@@ -99,7 +104,7 @@ def build(root, output, table='lmx_catalog', owner='core_catalog', only=None,
                 snap.file(relative.as_posix(), content, role(relative))
                 counts['files'] += 1
             seen_types, known_entries = set(), set()
-            component_paths = [p for p in sorted((root / 'catalog').glob('*.lmx'))
+            component_paths = [p for p in sorted((root / 'bindings/source/catalog').glob('*.lmx'))
                                if p.name != 'schema.lmx']
             for path in component_paths:
                 if only and path.stem != builder.ident(only):

@@ -1,0 +1,106 @@
+C99Help_core_helpers_ryu:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "core_helpers:ryu"
+    []char: revision "2026-12-06"
+    []char: adapterFile "text.lm2"
+    []char: nativeFile "native/core_helpers_ryu.lmx"
+    []char: methodGuide "help/core_helpers_ryu.md#method-capi_03546f11cfae0158"
+    Brief:
+        []char: title "Ryu number formatting"
+        []char: summary "Shortest round-trip binary-floating-point conversion plus fixed/exponential formatting. Buffered functions write to caller-owned storage and return the length without a terminating zero."
+        []char: operation "Format the double value 1 into scientific shortest-round-trip form."
+        []char: nativeSymbol "d2s_buffered_n"
+        []char: cDeclaration "int d2s_buffered_n ( double f , char * result )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "pinned snapshot 2026-02-09 (upstream CMake version 2.0)"
+        []char: license "Apache-2.0"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Ryu — форматирование чисел"
+            []char: summary "Кратчайшая запись числа с плавающей точкой, восстанавливающая исходное значение, а также фиксированный и экспоненциальный форматы. Буферные функции пишут в память вызывающего и возвращают длину без завершающего нуля."
+            []char: operation "Запись double со значением 1 в кратчайшем экспоненциальном формате с точным обратным преобразованием."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_03546f11cfae0158"
+        []char: adapter "text\\d2s_buffered_n"
+        []char: call "text\\d2s_buffered_n"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "f"
+            []char: meaning "An exactly representable double value."
+            []char: valueNotation "1.0"
+        argument01:
+            []char: name "result"
+            []char: meaning "A writable native char buffer with at least 25 bytes of capacity."
+    ---
+    Contracts:
+        ObserveOutputBytes :: (double: input0; @char: input1; int: nativeResult; return: []u8)
+    ---
+    Examples:
+        usage:
+            double: f
+            @char: result
+            return: int
+            run:
+                return: text\d2s_buffered_n(f := f; result := result)
+    ---
+    Tests:
+        []char: file "core_helpers_ryu.help.lm2"
+        []char: entry "C99Help_core_helpers_ryu\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_core_helpers_ryu\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Format the double value 1 into scientific shortest-round-trip form."
+        observationOutputBytes:
+            []char: argument "observeOutputBytes"
+            []char: meaning "The first three bytes are ASCII 1E0; no terminator is promised by d2s_buffered_n. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
+            []char: resultType "[]u8"
+            []char: expected "[49, 69, 48]"
+        behavior:
+            double: f
+            @char: result
+            @C99Help_core_helpers_ryu\Contracts\ObserveOutputBytes: observeOutputBytes
+            return: int
+            check:
+                throws: copy(@observeOutputBytes\throws)
+                @C99Help_core_helpers_ryu\Contracts\ObserveOutputBytes: savedOutputBytes observeOutputBytes
+                double: input00_00 f
+                @char: input00_01 result
+                int: actual00 C99Help_core_helpers_ryu\Examples\usage\run(f := input00_00; result := input00_01)
+                if: actual00 != (3)
+                    return: 0
+                []u8: observed0OutputBytes savedOutputBytes(input0 := input00_00; input1 := input00_01; nativeResult := actual00)
+                if: length(observed0OutputBytes) != 3
+                    return: 0
+                if: observed0OutputBytes[0] != 49
+                    return: 0
+                if: observed0OutputBytes[1] != 69
+                    return: 0
+                if: observed0OutputBytes[2] != 48
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/ryu/ryu/d2s.c"
+            int: line 454
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The buffered conversion returns the number of produced characters; 1 is formatted as 1E0."
+            []char: sha256 "d24323c7eb77d63f1e52c415212b50060b776f0883525d907d04954fcd48cf64"
+        upstream000:
+            []char: url "https://github.com/ulfjack/ryu"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://codeload.github.com/ulfjack/ryu/tar.gz/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

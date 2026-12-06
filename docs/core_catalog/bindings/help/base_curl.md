@@ -1,0 +1,4862 @@
+# base:curl — method reference
+
+Pinned source version: `8.23.0`. License: curl; COPYING retained.
+
+Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+
+<a id="method-capi_71867c21a4060fd2"></a>
+## `Wcurl_easy_getinfo_err_curl_certinfo`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer to " "'struct curl_certinfo *'" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_curl_certinfo ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L384)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_46f10466f2814998"></a>
+## `Wcurl_easy_getinfo_err_curl_off_t`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer to curl_off_t" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_curl_off_t ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L389)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_5bd8bd198bc578b7"></a>
+## `Wcurl_easy_getinfo_err_curl_slist`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer to 'struct curl_slist *'" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_curl_slist ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L379)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_041bb469d3981de5"></a>
+## `Wcurl_easy_getinfo_err_curl_socket`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer to curl_socket_t" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_curl_socket ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L387)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_1c543750085015d0"></a>
+## `Wcurl_easy_getinfo_err_curl_tlssessioninfo`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer to " "'struct curl_tlssessioninfo *'" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_curl_tlssessioninfo ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L381)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_24ad6ec9182dd704"></a>
+## `Wcurl_easy_getinfo_err_double`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer to double" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_double ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L377)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_cf6f10ba3fefb776"></a>
+## `Wcurl_easy_getinfo_err_long`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer to long" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_long ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L375)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_7b203014f78d8912"></a>
+## `Wcurl_easy_getinfo_err_string`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_getinfo expects a pointer to 'char *'" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_getinfo_err_string ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L373)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_02e8c04c6270368e"></a>
+## `Wcurl_easy_setopt_err_CURLSH`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a CURLSH* argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_CURLSH ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L371)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_a73dcead24380559"></a>
+## `Wcurl_easy_setopt_err_FILE`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'FILE *' argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_FILE ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L359)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_39d6a2a49c67622e"></a>
+## `Wcurl_easy_setopt_err_cb_data`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "private data pointer as argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_cb_data ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L327)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_2586e6260bf390c4"></a>
+## `Wcurl_easy_setopt_err_chunk_bgn_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_chunk_bgn_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_chunk_bgn_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L330)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_62f13ac2eff6708f"></a>
+## `Wcurl_easy_setopt_err_chunk_end_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_chunk_end_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_chunk_end_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L332)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_e42afc6b152f409e"></a>
+## `Wcurl_easy_setopt_err_close_socket_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_closesocket_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_close_socket_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L334)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_92b588d04ba30ab4"></a>
+## `Wcurl_easy_setopt_err_conv_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_conv_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_conv_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L323)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_4abbf7a853f41760"></a>
+## `Wcurl_easy_setopt_err_curl`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'CURL *' argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curl ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L357)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_ad73eb4bd142e7b3"></a>
+## `Wcurl_easy_setopt_err_curl_httpost`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'struct curl_httppost *' " "argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curl_httpost ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L363)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_7c8e58db67765ab8"></a>
+## `Wcurl_easy_setopt_err_curl_mimepost`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'curl_mime *' " "argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curl_mimepost ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L366)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_cb22c5eb1211a1a3"></a>
+## `Wcurl_easy_setopt_err_curl_off_t`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_off_t argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curl_off_t ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L296)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_cd8c5be376c57fe5"></a>
+## `Wcurl_easy_setopt_err_curl_slist`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'struct curl_slist *' argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curl_slist ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L369)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_1faa1ea1b41eda07"></a>
+## `Wcurl_easy_setopt_err_curlu`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'CURLU *' argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_curlu ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L355)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_dddcfdf81bdd6edd"></a>
+## `Wcurl_easy_setopt_err_debug_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_debug_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_debug_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L319)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_2c770dc064774799"></a>
+## `Wcurl_easy_setopt_err_error_buffer`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "char buffer of CURL_ERROR_SIZE as argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_error_buffer ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L352)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_d1a8d3c433beab28"></a>
+## `Wcurl_easy_setopt_err_fnmatch_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_fnmatch_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_fnmatch_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L336)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_e183e38a563c16a1"></a>
+## `Wcurl_easy_setopt_err_hstsread_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_hstsread_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_hstsread_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L338)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_42f6fb76f9a66ed1"></a>
+## `Wcurl_easy_setopt_err_hstswrite_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_hstswrite_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_hstswrite_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L340)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_b62388d25c4691ec"></a>
+## `Wcurl_easy_setopt_err_interleave_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_interleave_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_interleave_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L346)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_eb3aaa15c7b77d2b"></a>
+## `Wcurl_easy_setopt_err_ioctl_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_ioctl_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_ioctl_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L308)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_4917216838ac4ff3"></a>
+## `Wcurl_easy_setopt_err_long`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a long argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_long ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L294)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_b9f3ab5aa48bb728"></a>
+## `Wcurl_easy_setopt_err_opensocket_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "curl_opensocket_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_opensocket_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L312)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_df65aac35b6dd71d"></a>
+## `Wcurl_easy_setopt_err_postfields`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a 'void *' or 'char *' argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_postfields ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L361)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_851ec29a8dbf6da2"></a>
+## `Wcurl_easy_setopt_err_prereq_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_prereq_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_prereq_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L348)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_f8c099c40fe319ba"></a>
+## `Wcurl_easy_setopt_err_progress_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_progress_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_progress_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L315)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_a84a3d416eff9faa"></a>
+## `Wcurl_easy_setopt_err_read_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_read_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_read_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L306)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_bb21757badaa54e4"></a>
+## `Wcurl_easy_setopt_err_resolver_start_callback`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "curl_resolver_start_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_resolver_start_callback ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L303)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_f66d72a3126c2e4c"></a>
+## `Wcurl_easy_setopt_err_seek_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_seek_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_seek_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L325)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_fff172a9e68896d7"></a>
+## `Wcurl_easy_setopt_err_sockopt_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_sockopt_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_sockopt_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L310)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_1655242d77493420"></a>
+## `Wcurl_easy_setopt_err_ssh_hostkey_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_sshhostkeycallback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_ssh_hostkey_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L344)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_cba389d5d1d9133d"></a>
+## `Wcurl_easy_setopt_err_ssh_key_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_sshkeycallback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_ssh_key_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L342)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_20bddeea57719574"></a>
+## `Wcurl_easy_setopt_err_ssl_ctx_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_ssl_ctx_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_ssl_ctx_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L321)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_979a7bf098201461"></a>
+## `Wcurl_easy_setopt_err_string`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "string ('char *' or []char) argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_string ( void )
+```
+
+**Native result:** `void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a " "string ('char *' or []char) argument" ) ) )`.
+
+**Call form:** result: C type needs a resolved declaration
+
+Source: [typecheck-gcc.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L298)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_fc270ae18b6eaf82"></a>
+## `Wcurl_easy_setopt_err_trailer_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_trailerfunc_ok argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_trailer_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L350)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_f3bffa7b9a42dd97"></a>
+## `Wcurl_easy_setopt_err_write_callback`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_write_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_write_callback ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L301)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_7dc95a54224e822a"></a>
+## `Wcurl_easy_setopt_err_xferinfo_cb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_easy_setopt expects a curl_xferinfo_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_easy_setopt_err_xferinfo_cb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L317)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_6d10a95f27f1aaf7"></a>
+## `Wcurl_multi_setopt_err_cb_data`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a 'void *' argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_cb_data ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L281)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_64fb6b4273df88e3"></a>
+## `Wcurl_multi_setopt_err_charpp`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a 'char **' argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_charpp ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L283)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_190857a67dbf4492"></a>
+## `Wcurl_multi_setopt_err_curl_off_t`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_off_t argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_curl_off_t ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L279)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_0df37b342782d84a"></a>
+## `Wcurl_multi_setopt_err_long`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a long argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_long ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L277)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_ff9b392e35f0d885"></a>
+## `Wcurl_multi_setopt_err_notifycb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_notify_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_notifycb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L287)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_c0d61211967ca896"></a>
+## `Wcurl_multi_setopt_err_pushcb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_push_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_pushcb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L285)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_ee648cfb5e74f23a"></a>
+## `Wcurl_multi_setopt_err_socketcb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_socket_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_socketcb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L289)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_43d9c9c1dd3b5942"></a>
+## `Wcurl_multi_setopt_err_timercb`
+
+### Arguments
+
+No arguments.
+
+```c
+static void __attribute__ ( ( __warning__ ( "curl_multi_setopt expects a curl_multi_timer_callback argument" ) ) ) __attribute__ ( ( __unused__ ) ) __attribute__ ( ( __noinline__ ) ) Wcurl_multi_setopt_err_timercb ( void )
+```
+
+**Native result:** `void )`.
+
+**Call form:** result: unbalanced C declarator
+
+Source: [typecheck-gcc.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L291)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_225046a52fbf3ea1"></a>
+## `curl_easy_cleanup`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN void curl_easy_cleanup ( CURL * curl )
+```
+
+curl_easy_cleanup() is the external interface to cleaning/freeing the given easy handle.
+
+**Native result:** `void`.
+
+**Upstream usage excerpt:**
+
+```c
+    if(result != CURLE_OK)
+      fprintf(stderr, "curl_easy_perform() failed: %s\n",
+              curl_easy_strerror(result));
+
+    /* always cleanup */
+    curl_easy_cleanup(curl);
+  }
+  curl_global_cleanup();
+  return (int)result;
+}
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_cleanup(curl := input_curl)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [easy.c:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L879) · [easy.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L44) · [http-post.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L59)
+
+
+<a id="method-capi_beaf9af516f52561"></a>
+## `curl_easy_duphandle`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURL * curl_easy_duphandle ( CURL * curl )
+```
+
+NAME curl_easy_duphandle()
+
+DESCRIPTION
+
+Creates a new curl session handle with the same options set for the handle
+passed in. Duplicating a handle could only be a matter of cloning data and
+options, internal state info and things like persistent connections cannot
+be transferred. It is useful in multi-threaded applications when you can run
+curl_easy_duphandle() for each new thread to avoid a series of identical
+curl_easy_setopt() invokes in every thread.
+
+curl_easy_duphandle() is an external interface to allow duplication of a
+given input easy handle. The returned handle will be a new working handle
+with all options set exactly as the input source handle.
+
+**Native result:** `CURL *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_duphandle(curl := input_curl)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [easy.c:997](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L997) · [easy.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L61) · [easy.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L73)
+
+
+<a id="method-capi_d906f296f48c763b"></a>
+## `curl_easy_escape`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+| `string` | `const char *` | Parameter of the source C declaration. |
+| `length` | `int` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN char * curl_easy_escape ( CURL * curl , const char * string , int length )
+```
+
+NAME curl_easy_escape()
+
+DESCRIPTION
+
+Escapes URL strings (converts all letters consider illegal in URLs to their
+%XX versions). This function returns a new allocated string or NULL if an
+error occurred.
+
+Escapes for URL the given unescaped string of given length.
+'data' is ignored since 7.82.0.
+
+**Native result:** `char *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_escape(curl := input_curl; string := input_string; length := input_length)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [escape.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L153) · [curl.h:2719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2719) · [curl.h:2728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2728)
+
+
+<a id="method-capi_64e04b4d26bae66b"></a>
+## `curl_easy_getinfo`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+| `info` | `CURLINFO` | Parameter of the source C declaration. |
+| `varargs` | `...` | Parameter of the source C declaration. |
+
+Additional arguments are variadic; a concrete native specialization is required.
+
+```c
+CURL_EXTERN CURLcode curl_easy_getinfo ( CURL * curl , CURLINFO info , ... )
+```
+
+NAME curl_easy_getinfo()
+
+DESCRIPTION
+
+Request internal information from the curl session with this function.
+The third argument MUST be pointing to the specific type of the used option
+which is documented in each man page of the option. The data pointed to
+is filled in accordingly and can be relied upon only if the function
+returns CURLE_OK. This function is intended to get used *AFTER* a performed
+transfer, all results from this function are undefined until the transfer
+is completed.
+
+**Native result:** `CURLcode`.
+
+**Call form:** variadic arguments require a finite typed specialization
+
+**Upstream usage excerpt:**
+
+```c
+{
+  struct myprogress *myp = (struct myprogress *)p;
+  CURL *curl = myp->curl;
+  curl_off_t curtime = 0;
+
+  curl_easy_getinfo(curl, CURLINFO_TOTAL_TIME_T, &curtime);
+
+  /* under certain circumstances it may be desirable for certain functionality
+     to only run every N seconds, in order to do this the transaction time can
+     be used */
+  if((curtime - myp->lastruntime) >= MINIMAL_PROGRESS_FUNCTIONALITY_INTERVAL) {
+    myp->lastruntime = curtime;
+    fprintf(stderr, "TOTAL TIME: %" CURL_FORMAT_CURL_OFF_T
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+
+Source: [easy.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L46) · [easy.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L59) · [progressfunc.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/progressfunc.c#L50)
+
+
+<a id="method-capi_d0c2ec1b38c6544e"></a>
+## `curl_easy_header`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+| `name` | `const char *` | Parameter of the source C declaration. |
+| `nameindex` | `size_t` | Parameter of the source C declaration. |
+| `origin` | `unsigned int` | Parameter of the source C declaration. |
+| `request` | `int` | Parameter of the source C declaration. |
+| `hout` | `struct curl_header * *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLHcode curl_easy_header ( CURL * curl , const char * name , size_t nameindex , unsigned int origin , int request , struct curl_header * * hout )
+```
+
+public API
+
+**Native result:** `CURLHcode`.
+
+**Upstream usage excerpt:**
+
+```c
+/* Check for errors */
+if(result != CURLE_OK)
+  fprintf(stderr, "curl_easy_perform() failed: %s\n",
+          curl_easy_strerror(result));
+
+if(CURLHE_OK == curl_easy_header(curl, "Content-Type", 0, CURLH_HEADER,
+                                 -1, &header))
+  printf("Got content-type: %s\n", header->value);
+
+printf("All server headers:\n");
+{
+  struct curl_header *h;
+  struct curl_header *prev = NULL;
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_header(curl := input_curl; name := input_name; nameindex := input_nameindex; origin := input_origin; request := input_request; hout := input_hout)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [headers.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/headers.c#L55) · [header.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/header.h#L58) · [headerapi.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/headerapi.c#L65)
+
+
+<a id="method-capi_bb3a1e7def17c747"></a>
+## `curl_easy_init`
+
+### Arguments
+
+No arguments.
+
+```c
+CURL_EXTERN CURL * curl_easy_init ( void )
+```
+
+curl_easy_init() is the external interface to alloc, setup and init an easy handle that is returned. If anything goes wrong, NULL is returned.
+
+**Native result:** `CURL *`.
+
+**Upstream usage excerpt:**
+
+```c
+result = curl_global_init(CURL_GLOBAL_ALL);
+if(result != CURLE_OK)
+  return (int)result;
+
+/* get a curl handle */
+curl = curl_easy_init();
+if(curl) {
+  /* First set the URL that is about to receive our POST. This URL can
+     be an https:// URL if that is what should receive the data. */
+  curl_easy_setopt(curl, CURLOPT_URL, "http://postit.example.com/moo.cgi");
+  /* Now specify the POST data */
+  curl_easy_setopt(curl, CURLOPT_POSTFIELDS, "name=daniel&project=curl");
+
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_init()
+```
+
+This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+Source: [easy.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L364) · [easy.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L41) · [http-post.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L43)
+
+
+<a id="method-capi_2a234657cd441322"></a>
+## `curl_easy_nextheader`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+| `origin` | `unsigned int` | Parameter of the source C declaration. |
+| `request` | `int` | Parameter of the source C declaration. |
+| `prev` | `struct curl_header *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN struct curl_header * curl_easy_nextheader ( CURL * curl , unsigned int origin , int request , struct curl_header * prev )
+```
+
+public API
+
+**Native result:** `struct curl_header *`.
+
+**Upstream usage excerpt:**
+
+```c
+printf("All server headers:\n");
+{
+  struct curl_header *h;
+  struct curl_header *prev = NULL;
+  do {
+    h = curl_easy_nextheader(curl, CURLH_HEADER, -1, prev);
+    if(h)
+      printf(" %s: %s (%u)\n", h->name, h->value, (unsigned int)h->amount);
+    prev = h;
+  } while(h);
+}
+/* always cleanup */
+curl_easy_cleanup(curl);
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_nextheader(curl := input_curl; origin := input_origin; request := input_request; prev := input_prev)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [headers.c:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/headers.c#L217) · [header.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/header.h#L65) · [headerapi.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/headerapi.c#L74)
+
+
+<a id="method-capi_d83f346608fa9c1c"></a>
+## `curl_easy_option_by_id`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `id` | `CURLoption` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_id ( CURLoption id )
+```
+
+**Native result:** `const struct curl_easyoption *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_option_by_id(id := input_id)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [options.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L62)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_aaf3d553857445ad"></a>
+## `curl_easy_option_by_name`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `name` | `const char *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_name ( const char * name )
+```
+
+**Native result:** `const struct curl_easyoption *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_option_by_name(name := input_name)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [options.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L59)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_3631c6d89d8fbb87"></a>
+## `curl_easy_option_next`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `prev` | `const struct curl_easyoption *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN const struct curl_easyoption * curl_easy_option_next ( const struct curl_easyoption * prev )
+```
+
+Iterates over available options
+
+**Native result:** `const struct curl_easyoption *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_option_next(prev := input_prev)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [easygetopt.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easygetopt.c#L64) · [options.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L65)
+
+
+<a id="method-capi_ab559074f9c3151d"></a>
+## `curl_easy_pause`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+| `action` | `int` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_easy_pause ( CURL * curl , int action )
+```
+
+NAME curl_easy_pause()
+
+DESCRIPTION
+
+The curl_easy_pause function pauses or unpauses transfers. Select the new
+state by setting the action bitmask, use the convenience defines below.
+
+curl_easy_pause() allows an application to pause or unpause a specific
+transfer and direction. This function sets the full new state for the
+current connection this easy handle operates on.
+
+NOTE: if you have the receiving paused and you call this function to remove
+the pausing, you may get your write callback called at this point.
+
+Action is a bitmask consisting of CURLPAUSE_* bits in curl/curl.h
+
+NOTE: This is one of few API functions that are allowed to be called from
+within a callback.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_pause(curl := input_curl; action := input_action)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [easy.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L1181) · [curl.h:3273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3273) · [curl.h:3282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3282)
+
+
+<a id="method-capi_e6f36bbff10761af"></a>
+## `curl_easy_perform`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_easy_perform ( CURL * curl )
+```
+
+curl_easy_perform() is the external interface that performs a blocking transfer as previously setup.
+
+**Native result:** `CURLcode`.
+
+**Upstream usage excerpt:**
+
+```c
+curl_easy_setopt(curl, CURLOPT_URL, "http://postit.example.com/moo.cgi");
+/* Now specify the POST data */
+curl_easy_setopt(curl, CURLOPT_POSTFIELDS, "name=daniel&project=curl");
+
+/* Perform the request, result gets the return code */
+result = curl_easy_perform(curl);
+/* Check for errors */
+if(result != CURLE_OK)
+  fprintf(stderr, "curl_easy_perform() failed: %s\n",
+          curl_easy_strerror(result));
+
+/* always cleanup */
+curl_easy_cleanup(curl);
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_perform(curl := input_curl)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [easy.c:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L845) · [easy.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L43) · [http-post.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L52)
+
+
+<a id="method-capi_92223f22e4fb4985"></a>
+## `curl_easy_recv`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+| `buffer` | `void *` | Parameter of the source C declaration. |
+| `buflen` | `size_t` | Parameter of the source C declaration. |
+| `n` | `size_t *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_easy_recv ( CURL * curl , void * buffer , size_t buflen , size_t * n )
+```
+
+NAME curl_easy_recv()
+
+DESCRIPTION
+
+Receives data from the connected socket. Use after successful
+curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_recv(curl := input_curl; buffer := input_buffer; buflen := input_buflen; n := input_n)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [easy.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L88) · [easy.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L96)
+
+
+<a id="method-capi_3a658951007c2916"></a>
+## `curl_easy_reset`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN void curl_easy_reset ( CURL * curl )
+```
+
+NAME curl_easy_reset()
+
+DESCRIPTION
+
+Re-initializes a curl handle to the default values. This puts back the
+handle to the same state as it was in when it was created.
+
+It does keep: live connections, the Session ID cache, the DNS cache and the
+cookies.
+
+curl_easy_reset() is an external interface that allows an app to re-
+initialize a session handle to the default values.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_reset(curl := input_curl)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [easy.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L1138) · [easy.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L75) · [easy.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L86)
+
+
+<a id="method-capi_b9ff88788ecc8aaf"></a>
+## `curl_easy_send`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+| `buffer` | `const void *` | Parameter of the source C declaration. |
+| `buflen` | `size_t` | Parameter of the source C declaration. |
+| `n` | `size_t *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_easy_send ( CURL * curl , const void * buffer , size_t buflen , size_t * n )
+```
+
+NAME curl_easy_send()
+
+DESCRIPTION
+
+Sends data over the connected socket. Use after successful
+curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
+
+Sends data over the connected socket. Use after successful
+curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_send(curl := input_curl; buffer := input_buffer; buflen := input_buflen; n := input_n)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [easy.c:1367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L1367) · [easy.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L99) · [easy.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L107)
+
+
+<a id="method-capi_0aa67a0801ca23dc"></a>
+## `curl_easy_setopt`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+| `option` | `CURLoption` | Parameter of the source C declaration. |
+| `varargs` | `...` | Parameter of the source C declaration. |
+
+Additional arguments are variadic; a concrete native specialization is required.
+
+```c
+CURL_EXTERN CURLcode curl_easy_setopt ( CURL * curl , CURLoption option , ... )
+```
+
+**Native result:** `CURLcode`.
+
+**Call form:** variadic arguments require a finite typed specialization
+
+**Upstream usage excerpt:**
+
+```c
+/* get a curl handle */
+curl = curl_easy_init();
+if(curl) {
+  /* First set the URL that is about to receive our POST. This URL can
+     be an https:// URL if that is what should receive the data. */
+  curl_easy_setopt(curl, CURLOPT_URL, "http://postit.example.com/moo.cgi");
+  /* Now specify the POST data */
+  curl_easy_setopt(curl, CURLOPT_POSTFIELDS, "name=daniel&project=curl");
+
+  /* Perform the request, result gets the return code */
+  result = curl_easy_perform(curl);
+  /* Check for errors */
+  if(result != CURLE_OK)
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+
+Source: [easy.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L42) · [http-post.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L47)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_fbe67489847645ac"></a>
+## `curl_easy_ssls_export`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+| `export_fn` | `curl_ssls_export_cb *` | Parameter of the source C declaration. |
+| `userptr` | `void *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_easy_ssls_export ( CURL * curl , curl_ssls_export_cb * export_fn , void * userptr )
+```
+
+NAME curl_easy_ssls_export()
+
+DESCRIPTION
+
+The curl_easy_ssls_export function iterates over all SSL sessions stored
+in the easy handle (or underlying share) and invokes the passed
+callback.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_ssls_export(curl := input_curl; export_fn := input_export_fn; userptr := input_userptr)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [curl.h:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3322) · [curl.h:3332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3332)
+
+
+<a id="method-capi_b214fdcd95bfb5d9"></a>
+## `curl_easy_ssls_import`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+| `session_key` | `const char *` | Parameter of the source C declaration. |
+| `shmac` | `const unsigned char *` | Parameter of the source C declaration. |
+| `shmac_len` | `size_t` | Parameter of the source C declaration. |
+| `sdata` | `const unsigned char *` | Parameter of the source C declaration. |
+| `sdata_len` | `size_t` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_easy_ssls_import ( CURL * curl , const char * session_key , const unsigned char * shmac , size_t shmac_len , const unsigned char * sdata , size_t sdata_len )
+```
+
+NAME curl_easy_ssls_import()
+
+DESCRIPTION
+
+The curl_easy_ssls_import function adds a previously exported SSL session
+to the SSL session cache of the easy handle (or the underlying share).
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_ssls_import(curl := input_curl; session_key := input_session_key; shmac := input_shmac; shmac_len := input_shmac_len; sdata := input_sdata; sdata_len := input_sdata_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [curl.h:3293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3293) · [curl.h:3301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3301)
+
+
+<a id="method-capi_2f7fae68b63fb233"></a>
+## `curl_easy_strerror`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `error` | `CURLcode` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN const char * curl_easy_strerror ( CURLcode error )
+```
+
+NAME curl_easy_strerror()
+
+DESCRIPTION
+
+The curl_easy_strerror function may be used to turn a CURLcode value
+into the equivalent human readable error string. This is useful
+for printing meaningful error messages.
+
+**Native result:** `const char *`.
+
+**Upstream usage excerpt:**
+
+```c
+    /* Perform the request, result gets the return code */
+    result = curl_easy_perform(curl);
+    /* Check for errors */
+    if(result != CURLE_OK)
+      fprintf(stderr, "curl_easy_perform() failed: %s\n",
+              curl_easy_strerror(result));
+
+    /* always cleanup */
+    curl_easy_cleanup(curl);
+  }
+  curl_global_cleanup();
+  return (int)result;
+}
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_strerror(error := input_error)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [curl.h:3251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3251) · [curl.h:3260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3260) · [http-post.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L56)
+
+
+<a id="method-capi_31b6df92ceabde26"></a>
+## `curl_easy_unescape`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+| `string` | `const char *` | Parameter of the source C declaration. |
+| `inlength` | `int` | Parameter of the source C declaration. |
+| `outlength` | `int *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN char * curl_easy_unescape ( CURL * curl , const char * string , int inlength , int * outlength )
+```
+
+NAME curl_easy_unescape()
+
+DESCRIPTION
+
+Unescapes URL encoding in strings (converts all %XX codes to their 8-bit
+versions). This function returns a new allocated string or NULL if an error
+occurred.
+Conversion Note: On non-ASCII platforms the ASCII %XX codes are
+converted into the host encoding.
+
+Unescapes the given URL escaped string of given length. Returns a
+pointer to a malloced string with length given in *olen.
+If length == 0, the length is assumed to be strlen(string).
+If olen == NULL, no output length is stored.
+'data' is ignored since 7.82.0.
+
+**Native result:** `char *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_unescape(curl := input_curl; string := input_string; inlength := input_inlength; outlength := input_outlength)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [escape.c:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L305) · [curl.h:2736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2736) · [curl.h:2747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2747)
+
+
+<a id="method-capi_e4c4e2223f807aab"></a>
+## `curl_easy_upkeep`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_easy_upkeep ( CURL * curl )
+```
+
+NAME curl_easy_upkeep()
+
+DESCRIPTION
+
+Performs connection upkeep for the given session handle.
+
+Performs connection upkeep for the given session handle.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_easy_upkeep(curl := input_curl)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [easy.c:1393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L1393) · [easy.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L110) · [easy.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L117)
+
+
+<a id="method-capi_da64c0f3926c796e"></a>
+## `curl_escape`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `string` | `const char *` | Parameter of the source C declaration. |
+| `length` | `int` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN char * curl_escape ( const char * string , int length )
+```
+
+the previous version:
+
+for ABI-compatibility with previous versions
+
+**Native result:** `char *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_escape(string := input_string; length := input_length)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [escape.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L35) · [curl.h:2732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2732) · [curl.h:2733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2733)
+
+
+<a id="method-capi_d7429ac70a754f82"></a>
+## `curl_formadd`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `httppost` | `struct curl_httppost * *` | Parameter of the source C declaration. |
+| `last_post` | `struct curl_httppost * *` | Parameter of the source C declaration. |
+| `varargs` | `...` | Parameter of the source C declaration. |
+
+Additional arguments are variadic; a concrete native specialization is required.
+
+```c
+CURL_EXTERN CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_init()" ) curl_formadd ( struct curl_httppost * * httppost , struct curl_httppost * * last_post , ... )
+```
+
+**Native result:** `CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_init()" )`.
+
+**Call form:** variadic arguments require a finite typed specialization; the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+Source: [curl.h:2662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2662)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_ca5c02049f0b8508"></a>
+## `curl_formfree`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `form` | `struct curl_httppost *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" ) curl_formfree ( struct curl_httppost * form )
+```
+
+curl_formfree() is an external function to free up a whole form post chain
+
+**Native result:** `void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" )`.
+
+**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+Source: [formdata.c:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/formdata.c#L667) · [curl.h:2698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2698)
+
+
+<a id="method-capi_5d96da4dee86cf7b"></a>
+## `curl_formget`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `form` | `struct curl_httppost *` | Parameter of the source C declaration. |
+| `arg` | `void *` | Parameter of the source C declaration. |
+| `append` | `curl_formget_callback` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN int CURL_DEPRECATED ( 7.56 . 0 , "" ) curl_formget ( struct curl_httppost * form , void * arg , curl_formget_callback append )
+```
+
+curl_formget() Serialize a curl_httppost struct. Returns 0 on success.
+
+**Native result:** `int CURL_DEPRECATED ( 7.56 . 0 , "" )`.
+
+**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+Source: [formdata.c:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/formdata.c#L626) · [curl.h:2688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2688)
+
+
+<a id="method-capi_570104005b07b024"></a>
+## `curl_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `p` | `void *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN void curl_free ( void * p )
+```
+
+NAME curl_free()
+
+DESCRIPTION
+
+Provided for de-allocation in the same translation unit that did the
+allocation. Added in libcurl 7.10
+
+For operating systems/environments that use different malloc/free
+systems for the app and for this library, we provide a free that uses
+the library's memory system
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_free(p := input_p)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [escape.c:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L336) · [curl.h:2756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2756) · [curl.h:2764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2764)
+
+
+<a id="method-capi_025e62202beef778"></a>
+## `curl_getdate`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `p` | `const char *` | Parameter of the source C declaration. |
+| `unused` | `const time_t *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN time_t curl_getdate ( const char * p , const time_t * unused )
+```
+
+NAME curl_getdate()
+
+DESCRIPTION
+
+Returns the time, in seconds since 1 Jan 1970 of the time string given in
+the first argument. The time argument in the second parameter is unused
+and should be set to NULL.
+
+**Native result:** `time_t`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_getdate(p := input_p; unused := input_unused)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [curl.h:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2890) · [curl.h:2899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2899)
+
+
+<a id="method-capi_c02ce1a818ab347d"></a>
+## `curl_getenv`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `variable` | `const char *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN char * curl_getenv ( const char * variable )
+```
+
+NAME curl_getenv()
+
+DESCRIPTION
+
+Returns a malloc()'ed string that MUST be curl_free()ed after usage is
+complete. DEPRECATED - see lib/README.curlx
+
+**Native result:** `char *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_getenv(variable := input_variable)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [curl.h:2700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2700) · [curl.h:2708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2708)
+
+
+<a id="method-capi_393d7668044fb391"></a>
+## `curl_global_cleanup`
+
+### Arguments
+
+No arguments.
+
+```c
+CURL_EXTERN void curl_global_cleanup ( void )
+```
+
+NAME curl_global_cleanup()
+
+DESCRIPTION
+
+curl_global_cleanup() should be invoked exactly once for each application
+that uses libcurl
+
+curl_global_cleanup() globally cleanups curl.
+
+**Native result:** `void`.
+
+**Upstream usage excerpt:**
+
+```c
+              curl_easy_strerror(result));
+
+    /* always cleanup */
+    curl_easy_cleanup(curl);
+  }
+  curl_global_cleanup();
+  return (int)result;
+}
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_global_cleanup()
+```
+
+This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+Source: [easy.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L286) · [curl.h:2799](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2799) · [curl.h:2807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2807) · [http-post.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L61)
+
+
+<a id="method-capi_0f3b55fc07f96b64"></a>
+## `curl_global_init`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `flags` | `long` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_global_init ( long flags )
+```
+
+NAME curl_global_init()
+
+DESCRIPTION
+
+curl_global_init() should be invoked exactly once for each application that
+uses libcurl and before any call of other libcurl functions.
+
+This function is thread-safe if CURL_VERSION_THREADSAFE is set in the
+curl_version_info_data.features flag (fetch by curl_version_info()).
+
+curl_global_init() globally initializes curl given a bitwise set of the
+different features of what to initialize.
+
+**Native result:** `CURLcode`.
+
+**Upstream usage excerpt:**
+
+```c
+{
+  CURL *curl;
+  CURLcode result;
+
+  /* In Windows, this inits the Winsock stuff */
+  result = curl_global_init(CURL_GLOBAL_ALL);
+  if(result != CURLE_OK)
+    return (int)result;
+
+  /* get a curl handle */
+  curl = curl_easy_init();
+  if(curl) {
+    /* First set the URL that is about to receive our POST. This URL can
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_global_init(flags := input_flags)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [easy.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L229) · [curl.h:2766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2766) · [curl.h:2777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2777) · [http-post.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L38)
+
+
+<a id="method-capi_963668ef3b257294"></a>
+## `curl_global_init_mem`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `flags` | `long` | Parameter of the source C declaration. |
+| `m` | `curl_malloc_callback` | Parameter of the source C declaration. |
+| `f` | `curl_free_callback` | Parameter of the source C declaration. |
+| `r` | `curl_realloc_callback` | Parameter of the source C declaration. |
+| `s` | `curl_strdup_callback` | Parameter of the source C declaration. |
+| `c` | `curl_calloc_callback` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_global_init_mem ( long flags , curl_malloc_callback m , curl_free_callback f , curl_realloc_callback r , curl_strdup_callback s , curl_calloc_callback c )
+```
+
+NAME curl_global_init_mem()
+
+DESCRIPTION
+
+curl_global_init() or curl_global_init_mem() should be invoked exactly once
+for each application that uses libcurl. This function can be used to
+initialize libcurl and set user defined memory management callback
+functions. Users can implement memory management routines to check for
+memory leaks, check for misuse of the curl library etc. User registered
+callback routines is invoked by this library instead of the system
+memory management routines like malloc, free etc.
+
+curl_global_init_mem() globally initializes curl and also registers the
+user provided callback routines.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_global_init_mem(flags := input_flags; m := input_m; f := input_f; r := input_r; s := input_s; c := input_c)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [easy.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L245) · [curl.h:2779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2779) · [curl.h:2792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2792)
+
+
+<a id="method-capi_a4f0df4269109bcd"></a>
+## `curl_global_sslset`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `id` | `curl_sslbackend` | Parameter of the source C declaration. |
+| `name` | `const char *` | Parameter of the source C declaration. |
+| `avail` | `const curl_ssl_backend * * *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLsslset curl_global_sslset ( curl_sslbackend id , const char * name , const curl_ssl_backend * * * avail )
+```
+
+curl_global_sslset() globally initializes the SSL backend to use.
+
+**Native result:** `CURLsslset`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_global_sslset(id := input_id; name := input_name; avail := input_avail)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [easy.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L347) · [curl.h:2867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2867)
+
+
+<a id="method-capi_9b1e58ae188d4e29"></a>
+## `curl_global_trace`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `config` | `const char *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_global_trace ( const char * config )
+```
+
+NAME curl_global_trace()
+
+DESCRIPTION
+
+curl_global_trace() can be invoked at application start to
+configure which components in curl should participate in tracing.
+
+This function is thread-safe if CURL_VERSION_THREADSAFE is set in the
+curl_version_info_data.features flag (fetch by curl_version_info()).
+
+curl_global_trace() globally initializes curl logging.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_global_trace(config := input_config)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [easy.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L327) · [curl.h:2809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2809) · [curl.h:2820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2820)
+
+
+<a id="method-capi_c617cd188add3188"></a>
+## `curl_maprintf`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `format` | `const char *` | Parameter of the source C declaration. |
+| `varargs` | `...` | Parameter of the source C declaration. |
+
+Additional arguments are variadic; a concrete native specialization is required.
+
+```c
+CURL_EXTERN char * curl_maprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 , 2 )
+```
+
+**Native result:** `char *`.
+
+**Call form:** variadic arguments require a finite typed specialization
+
+Source: [mprintf.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L74)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_edabcf503cdc9b8e"></a>
+## `curl_mfprintf`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `fd` | `FILE *` | Parameter of the source C declaration. |
+| `format` | `const char *` | Parameter of the source C declaration. |
+| `varargs` | `...` | Parameter of the source C declaration. |
+
+Additional arguments are variadic; a concrete native specialization is required.
+
+```c
+CURL_EXTERN int curl_mfprintf ( FILE * fd , const char * format , ... ) CURL_TEMP_PRINTF ( 2 , 3 )
+```
+
+**Native result:** `int`.
+
+**Call form:** variadic arguments require a finite typed specialization
+
+Source: [mprintf.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L58)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_9b1e48e1140819a7"></a>
+## `curl_mime_addpart`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `mime` | `curl_mime *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN curl_mimepart * curl_mime_addpart ( curl_mime * mime )
+```
+
+NAME curl_mime_addpart()
+
+DESCRIPTION
+
+Append a new empty part to the given mime context and return a handle to
+the created part.
+
+Create a mime part and append it to a mime handle's part list.
+
+**Native result:** `curl_mimepart *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_mime_addpart(mime := input_mime)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [mime.c:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1277) · [curl.h:2482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2482) · [curl.h:2490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2490)
+
+
+<a id="method-capi_6cc3058b3d13ee35"></a>
+## `curl_mime_data`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `part` | `curl_mimepart *` | Parameter of the source C declaration. |
+| `data` | `const char *` | Parameter of the source C declaration. |
+| `datasize` | `size_t` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_mime_data ( curl_mimepart * part , const char * data , size_t datasize )
+```
+
+NAME curl_mime_data()
+
+DESCRIPTION
+
+Set mime part data source from memory data,
+
+Set mime part content from memory data.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_mime_data(part := input_part; data := input_data; datasize := input_datasize)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [mime.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1336) · [curl.h:2530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2530) · [curl.h:2537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2537)
+
+
+<a id="method-capi_91ae41d0baab0760"></a>
+## `curl_mime_data_cb`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `part` | `curl_mimepart *` | Parameter of the source C declaration. |
+| `datasize` | `curl_off_t` | Parameter of the source C declaration. |
+| `readfunc` | `curl_read_callback` | Parameter of the source C declaration. |
+| `seekfunc` | `curl_seek_callback` | Parameter of the source C declaration. |
+| `freefunc` | `curl_free_callback` | Parameter of the source C declaration. |
+| `arg` | `void *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_mime_data_cb ( curl_mimepart * part , curl_off_t datasize , curl_read_callback readfunc , curl_seek_callback seekfunc , curl_free_callback freefunc , void * arg )
+```
+
+NAME curl_mime_data_cb()
+
+DESCRIPTION
+
+Set mime part data source from callback function.
+
+Set mime part content from callback.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_mime_data_cb(part := input_part; datasize := input_datasize; readfunc := input_readfunc; seekfunc := input_seekfunc; freefunc := input_freefunc; arg := input_arg)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [mime.c:1478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1478) · [curl.h:2550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2550) · [curl.h:2557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2557)
+
+
+<a id="method-capi_930fa55d6f440a7f"></a>
+## `curl_mime_encoder`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `part` | `curl_mimepart *` | Parameter of the source C declaration. |
+| `encoding` | `const char *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_mime_encoder ( curl_mimepart * part , const char * encoding )
+```
+
+NAME curl_mime_encoder()
+
+DESCRIPTION
+
+Set mime data transfer encoder.
+
+Set mime data transfer encoder.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_mime_encoder(part := input_part; encoding := input_encoding)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [mime.c:1437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1437) · [curl.h:2520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2520) · [curl.h:2527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2527)
+
+
+<a id="method-capi_09ee675dbb504652"></a>
+## `curl_mime_filedata`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `part` | `curl_mimepart *` | Parameter of the source C declaration. |
+| `filename` | `const char *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_mime_filedata ( curl_mimepart * part , const char * filename )
+```
+
+NAME curl_mime_filedata()
+
+DESCRIPTION
+
+Set mime part data source from named file.
+
+Set mime part content from named local file.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_mime_filedata(part := input_part; filename := input_filename)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [mime.c:1363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1363) · [curl.h:2540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2540) · [curl.h:2547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2547)
+
+
+<a id="method-capi_702a710aae35a2f4"></a>
+## `curl_mime_filename`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `part` | `curl_mimepart *` | Parameter of the source C declaration. |
+| `filename` | `const char *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_mime_filename ( curl_mimepart * part , const char * filename )
+```
+
+NAME curl_mime_filename()
+
+DESCRIPTION
+
+Set mime part remote filename.
+
+Set mime part remote filename.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_mime_filename(part := input_part; filename := input_filename)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [mime.c:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1319) · [curl.h:2501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2501) · [curl.h:2508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2508)
+
+
+<a id="method-capi_b481787d032f339a"></a>
+## `curl_mime_free`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `mime` | `curl_mime *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN void curl_mime_free ( curl_mime * mime )
+```
+
+NAME curl_mime_free()
+
+DESCRIPTION
+
+release a mime handle and its substructures.
+
+Non-recursively delete a mime handle and its parts.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_mime_free(mime := input_mime)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [mime.c:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1093) · [curl.h:2473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2473) · [curl.h:2480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2480)
+
+
+<a id="method-capi_830f31febd312f8f"></a>
+## `curl_mime_headers`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `part` | `curl_mimepart *` | Parameter of the source C declaration. |
+| `headers` | `struct curl_slist *` | Parameter of the source C declaration. |
+| `take_ownership` | `int` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_mime_headers ( curl_mimepart * part , struct curl_slist * headers , int take_ownership )
+```
+
+NAME curl_mime_headers()
+
+DESCRIPTION
+
+Set mime part headers.
+
+Set mime part headers.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_mime_headers(part := input_part; headers := input_headers; take_ownership := input_take_ownership)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [mime.c:1460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1460) · [curl.h:2573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2573) · [curl.h:2580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2580)
+
+
+<a id="method-capi_3632f1ce8af6a479"></a>
+## `curl_mime_init`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `easy` | `CURL *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN curl_mime * curl_mime_init ( CURL * easy )
+```
+
+NAME curl_mime_init()
+
+DESCRIPTION
+
+Create a mime context and return its handle. The easy parameter is the
+target handle.
+
+Mime not compiled in: define stubs for externally-referenced functions.
+
+**Native result:** `curl_mime *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_mime_init(easy := input_easy)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [mime.c:2233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L2233) · [curl.h:2463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2463) · [curl.h:2471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2471)
+
+
+<a id="method-capi_e64a5792f2125256"></a>
+## `curl_mime_name`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `part` | `curl_mimepart *` | Parameter of the source C declaration. |
+| `name` | `const char *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_mime_name ( curl_mimepart * part , const char * name )
+```
+
+NAME curl_mime_name()
+
+DESCRIPTION
+
+Set mime/form part name.
+
+Set mime part name.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_mime_name(part := input_part; name := input_name)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [mime.c:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1302) · [curl.h:2492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2492) · [curl.h:2499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2499)
+
+
+<a id="method-capi_af47510b16345f1c"></a>
+## `curl_mime_subparts`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `part` | `curl_mimepart *` | Parameter of the source C declaration. |
+| `subparts` | `curl_mime *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_mime_subparts ( curl_mimepart * part , curl_mime * subparts )
+```
+
+NAME curl_mime_subparts()
+
+DESCRIPTION
+
+Set mime part data source from subparts.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_mime_subparts(part := input_part; subparts := input_subparts)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [curl.h:2564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2564) · [curl.h:2571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2571)
+
+
+<a id="method-capi_09eb18e37e6575a5"></a>
+## `curl_mime_type`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `part` | `curl_mimepart *` | Parameter of the source C declaration. |
+| `mimetype` | `const char *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_mime_type ( curl_mimepart * part , const char * mimetype )
+```
+
+NAME curl_mime_type()
+
+DESCRIPTION
+
+Set mime part type.
+
+Set mime part type.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_mime_type(part := input_part; mimetype := input_mimetype)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [mime.c:1411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1411) · [curl.h:2511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2511) · [curl.h:2518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2518)
+
+
+<a id="method-capi_861cfc914dec0395"></a>
+## `curl_mprintf`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `format` | `const char *` | Parameter of the source C declaration. |
+| `varargs` | `...` | Parameter of the source C declaration. |
+
+Additional arguments are variadic; a concrete native specialization is required.
+
+```c
+CURL_EXTERN int curl_mprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 , 2 )
+```
+
+**Native result:** `int`.
+
+**Call form:** variadic arguments require a finite typed specialization
+
+Source: [mprintf.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L56)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_6e51b34b7b5738b3"></a>
+## `curl_msnprintf`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `buffer` | `char *` | Parameter of the source C declaration. |
+| `maxlength` | `size_t` | Parameter of the source C declaration. |
+| `format` | `const char *` | Parameter of the source C declaration. |
+| `varargs` | `...` | Parameter of the source C declaration. |
+
+Additional arguments are variadic; a concrete native specialization is required.
+
+```c
+CURL_EXTERN int curl_msnprintf ( char * buffer , size_t maxlength , const char * format , ... ) CURL_TEMP_PRINTF ( 3 , 4 )
+```
+
+**Native result:** `int`.
+
+**Call form:** variadic arguments require a finite typed specialization
+
+Source: [mprintf.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L62)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_33c81082a283eab3"></a>
+## `curl_msprintf`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `buffer` | `char *` | Parameter of the source C declaration. |
+| `format` | `const char *` | Parameter of the source C declaration. |
+| `varargs` | `...` | Parameter of the source C declaration. |
+
+Additional arguments are variadic; a concrete native specialization is required.
+
+```c
+CURL_EXTERN int curl_msprintf ( char * buffer , const char * format , ... ) CURL_TEMP_PRINTF ( 2 , 3 )
+```
+
+**Native result:** `int`.
+
+**Call form:** variadic arguments require a finite typed specialization
+
+Source: [mprintf.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L60)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_6221abd410beecac"></a>
+## `curl_multi_add_handle`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMcode curl_multi_add_handle ( CURLM * m , CURL * curl )
+```
+
+Name: curl_multi_add_handle()
+
+Desc:    add a standard curl handle to the multi stack
+
+**Result:** CURLMcode type, general multi error code.
+
+**Upstream usage excerpt:**
+
+```c
+/* init a multi stack */
+multi = curl_multi_init();
+if(multi) {
+
+  /* add the individual transfers */
+  curl_multi_add_handle(multi, curl);
+
+  do {
+    CURLMcode mresult = curl_multi_perform(multi, &still_running);
+
+    if(!mresult)
+      /* wait for activity, timeout or "nothing" */
+      mresult = curl_multi_poll(multi, NULL, 0, 1000, NULL);
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_add_handle(m := input_m; curl := input_curl)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L128) · [multi.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L135) · [multi-single.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L59)
+
+
+<a id="method-capi_cb05bf14aa944f2f"></a>
+## `curl_multi_assign`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+| `sockfd` | `curl_socket_t` | Parameter of the source C declaration. |
+| `sockp` | `void *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMcode curl_multi_assign ( CURLM * m , curl_socket_t sockfd , void * sockp )
+```
+
+Name: curl_multi_assign()
+
+Desc:    This function sets an association in the multi handle between the
+given socket and a private pointer of the application. This is
+(only) useful for curl_multi_socket uses.
+
+**Result:** CURLM error code.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_assign(m := input_m; sockfd := input_sockfd; sockp := input_sockp)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L441) · [multi.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L450)
+
+
+<a id="method-capi_2b628589caaae459"></a>
+## `curl_multi_cleanup`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMcode curl_multi_cleanup ( CURLM * m )
+```
+
+Name: curl_multi_cleanup()
+
+Desc:    Cleans up and removes a whole multi stack. It does not free or
+touch any individual easy handles in any way. We need to define
+in what state those handles are going to be if this function is
+called in the middle of a transfer.
+
+**Result:** CURLMcode type, general multi error code.
+
+**Upstream usage excerpt:**
+
+```c
+
+    } while(still_running);
+
+    curl_multi_remove_handle(multi, curl);
+
+    curl_multi_cleanup(multi);
+  }
+
+  curl_easy_cleanup(curl);
+}
+
+curl_global_cleanup();
+
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_cleanup(m := input_m)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L219) · [multi.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L229) · [multi-single.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L78)
+
+
+<a id="method-capi_6894d80b99b9bf51"></a>
+## `curl_multi_fdset`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+| `read_fd_set` | `fd_set *` | Parameter of the source C declaration. |
+| `write_fd_set` | `fd_set *` | Parameter of the source C declaration. |
+| `exc_fd_set` | `fd_set *` | Parameter of the source C declaration. |
+| `max_fd` | `int *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMcode curl_multi_fdset ( CURLM * m , fd_set * read_fd_set , fd_set * write_fd_set , fd_set * exc_fd_set , int * max_fd )
+```
+
+Name: curl_multi_fdset()
+
+Desc:    Ask curl for its fd_set sets. The app can use these to select() or
+poll() on. We want curl_multi_perform() called as soon as one of
+them are ready.
+
+**Result:** CURLMcode type, general multi error code.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_fdset(m := input_m; read_fd_set := input_read_fd_set; write_fd_set := input_write_fd_set; exc_fd_set := input_exc_fd_set; max_fd := input_max_fd)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L148) · [multi.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L157)
+
+
+<a id="method-capi_8a04cab82b5f6cf5"></a>
+## `curl_multi_get_handles`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURL * * curl_multi_get_handles ( CURLM * m )
+```
+
+Name: curl_multi_get_handles()
+
+Desc:    Returns an allocated array holding all handles currently added to
+the multi handle. Marks the final entry with a NULL pointer. If
+there is no easy handle added to the multi handle, this function
+returns an array with the first entry as a NULL pointer.
+
+**Result:** NULL on failure, otherwise a CURL **array pointer
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_get_handles(m := input_m)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L453) · [multi.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L463)
+
+
+<a id="method-capi_76cacf19caab702f"></a>
+## `curl_multi_get_offt`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+| `info` | `CURLMinfo_offt` | Parameter of the source C declaration. |
+| `pvalue` | `curl_off_t *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMcode curl_multi_get_offt ( CURLM * m , CURLMinfo_offt info , curl_off_t * pvalue )
+```
+
+Name: curl_multi_get_offt()
+
+Desc:    Retrieves a numeric value for the `CURLMINFO_*` enums.
+
+**Result:** CULRM_OK or error when value could not be obtained.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_get_offt(m := input_m; info := input_info; pvalue := input_pvalue)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L485) · [multi.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L492)
+
+
+<a id="method-capi_4f4cb555673f7a53"></a>
+## `curl_multi_info_read`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+| `msgs_in_queue` | `int *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMsg * curl_multi_info_read ( CURLM * m , int * msgs_in_queue )
+```
+
+Name: curl_multi_info_read()
+
+Desc:    Ask the multi handle if there is any messages/informationals from
+the individual transfers. Messages include informationals such as
+error code from the transfer or the fact that a transfer is
+completed. More details on these should be written down as well.
+
+Repeated calls to this function return a new struct each time,
+until a special "end of msgs" struct is returned as a signal that
+there is no more to get at this point.
+
+The data the returned pointer points to does not survive calling
+curl_multi_cleanup().
+
+The 'CURLMsg' struct is meant to be simple and only contain basic
+information. If more involved information is wanted, we provide
+the particular "transfer handle" in that struct and that
+should/could/would be used in subsequent curl_easy_getinfo() calls
+(or similar). The point being that we must never expose complex
+structs to applications, as then we undoubtably get backwards
+compatibility problems in the future.
+
+curl_multi_info_read()
+
+This function is the primary way for a multi/multi_socket application to
+figure out if a transfer has ended.
+
+**Result:** A pointer to a filled-in struct, or NULL if it failed or ran out
+of structs. It also writes the number of messages left in the
+queue (after this read) in the integer the second argument points
+to.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_info_read(m := input_m; msgs_in_queue := input_msgs_in_queue)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.c:3087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/multi.c#L3087) · [multi.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L231) · [multi.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L259)
+
+
+<a id="method-capi_75f95689eb694736"></a>
+## `curl_multi_init`
+
+### Arguments
+
+No arguments.
+
+```c
+CURL_EXTERN CURLM * curl_multi_init ( void )
+```
+
+Name: curl_multi_init()
+
+Desc:    initialize multi-style curl usage
+
+**Result:** a new CURLM handle to use in all 'curl_multi' functions.
+
+**Upstream usage excerpt:**
+
+```c
+
+/* set the options (I left out a few, you get the point anyway) */
+curl_easy_setopt(curl, CURLOPT_URL, "https://www.example.com/");
+
+/* init a multi stack */
+multi = curl_multi_init();
+if(multi) {
+
+  /* add the individual transfers */
+  curl_multi_add_handle(multi, curl);
+
+  do {
+    CURLMcode mresult = curl_multi_perform(multi, &still_running);
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_init()
+```
+
+This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+Source: [multi.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L119) · [multi.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L126) · [multi-single.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L55)
+
+
+<a id="method-capi_cbe9e8522921dcf7"></a>
+## `curl_multi_notify_disable`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+| `notification` | `unsigned int` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMcode curl_multi_notify_disable ( CURLM * m , unsigned int notification )
+```
+
+**Native result:** `CURLMcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_notify_disable(m := input_m; notification := input_notification)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L551)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_c0f53e28574d6bb9"></a>
+## `curl_multi_notify_enable`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+| `notification` | `unsigned int` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMcode curl_multi_notify_enable ( CURLM * m , unsigned int notification )
+```
+
+**Native result:** `CURLMcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_notify_enable(m := input_m; notification := input_notification)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L554)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_eaefb387b512de84"></a>
+## `curl_multi_perform`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+| `running_handles` | `int *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMcode curl_multi_perform ( CURLM * m , int * running_handles )
+```
+
+Name: curl_multi_perform()
+
+Desc: When the app thinks there is data available for curl it calls this
+function to read/write whatever there is right now. This returns
+as soon as the reads and writes are done. This function does not
+require that there actually is data available for reading or that
+data can be written, it can be called. It returns the number of
+handles that still transfer data in the second argument's
+integer-pointer.
+
+**Result:** CURLMcode type, general multi error code. *NOTE* that this only
+returns errors etc regarding the whole multi stack. There might
+still have occurred problems on individual transfers even when
+this returns OK.
+
+**Upstream usage excerpt:**
+
+```c
+
+/* add the individual transfers */
+curl_multi_add_handle(multi, curl);
+
+do {
+  CURLMcode mresult = curl_multi_perform(multi, &still_running);
+
+  if(!mresult)
+    /* wait for activity, timeout or "nothing" */
+    mresult = curl_multi_poll(multi, NULL, 0, 1000, NULL);
+
+  if(mresult) {
+    fprintf(stderr, "curl_multi_poll() failed, code %d.\n",
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_perform(m := input_m; running_handles := input_running_handles)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L200) · [multi.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L216) · [multi-single.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L62)
+
+
+<a id="method-capi_d0627e579b718477"></a>
+## `curl_multi_poll`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+| `extra_fds` | `struct curl_waitfd [ ]` | Parameter of the source C declaration. |
+| `extra_nfds` | `unsigned int` | Parameter of the source C declaration. |
+| `timeout_ms` | `int` | Parameter of the source C declaration. |
+| `ret` | `int *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMcode curl_multi_poll ( CURLM * m , struct curl_waitfd extra_fds [ ] , unsigned int extra_nfds , int timeout_ms , int * ret )
+```
+
+Name: curl_multi_poll()
+
+Desc:     Poll on all fds within a CURLM set as well as any
+additional fds passed to the function.
+
+**Result:** CURLMcode type, general multi error code.
+
+**Upstream usage excerpt:**
+
+```c
+do {
+  CURLMcode mresult = curl_multi_perform(multi, &still_running);
+
+  if(!mresult)
+    /* wait for activity, timeout or "nothing" */
+    mresult = curl_multi_poll(multi, NULL, 0, 1000, NULL);
+
+  if(mresult) {
+    fprintf(stderr, "curl_multi_poll() failed, code %d.\n",
+            (int)mresult);
+    break;
+  }
+
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_poll(m := input_m; extra_fds := input_extra_fds; extra_nfds := input_extra_nfds; timeout_ms := input_timeout_ms; ret := input_ret)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L177) · [multi.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L185) · [multi-single.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L66)
+
+
+<a id="method-capi_834406933edd29b2"></a>
+## `curl_multi_remove_handle`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMcode curl_multi_remove_handle ( CURLM * m , CURL * curl )
+```
+
+Name: curl_multi_remove_handle()
+
+Desc:    removes a curl handle from the multi stack again
+
+**Result:** CURLMcode type, general multi error code.
+
+**Upstream usage excerpt:**
+
+```c
+        break;
+      }
+
+    } while(still_running);
+
+    curl_multi_remove_handle(multi, curl);
+
+    curl_multi_cleanup(multi);
+  }
+
+  curl_easy_cleanup(curl);
+}
+
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_remove_handle(m := input_m; curl := input_curl)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L138) · [multi.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L145) · [multi-single.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L76)
+
+
+<a id="method-capi_e68ae901e3f85f95"></a>
+## `curl_multi_setopt`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+| `option` | `CURLMoption` | Parameter of the source C declaration. |
+| `varargs` | `...` | Parameter of the source C declaration. |
+
+Additional arguments are variadic; a concrete native specialization is required.
+
+```c
+CURL_EXTERN CURLMcode curl_multi_setopt ( CURLM * m , CURLMoption option , ... )
+```
+
+Name: curl_multi_setopt()
+
+Desc:    Sets options for the multi handle.
+
+**Result:** CURLM error code.
+
+**Call form:** variadic arguments require a finite typed specialization
+
+Source: [multi.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L431) · [multi.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L438)
+
+
+<a id="method-capi_dcd9e803d8780000"></a>
+## `curl_multi_socket`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+| `s` | `curl_socket_t` | Parameter of the source C declaration. |
+| `running_handles` | `int *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" ) curl_multi_socket ( CURLM * m , curl_socket_t s , int * running_handles )
+```
+
+we define curl_multi_socket() in the public multi.h header
+
+**Native result:** `CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" )`.
+
+**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+Source: [multi.c:3461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/multi.c#L3461) · [multi.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L317)
+
+
+<a id="method-capi_522636ed3c383508"></a>
+## `curl_multi_socket_action`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+| `s` | `curl_socket_t` | Parameter of the source C declaration. |
+| `ev_bitmask` | `int` | Parameter of the source C declaration. |
+| `running_handles` | `int *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMcode curl_multi_socket_action ( CURLM * m , curl_socket_t s , int ev_bitmask , int * running_handles )
+```
+
+**Native result:** `CURLMcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_socket_action(m := input_m; s := input_s; ev_bitmask := input_ev_bitmask; running_handles := input_running_handles)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L319)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_2f751f4889c267db"></a>
+## `curl_multi_socket_all`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+| `running_handles` | `int *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" ) curl_multi_socket_all ( CURLM * m , int * running_handles )
+```
+
+**Native result:** `CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" )`.
+
+**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+Source: [multi.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L325)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_27f1032fcae3c447"></a>
+## `curl_multi_strerror`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `error` | `CURLMcode` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN const char * curl_multi_strerror ( CURLMcode error )
+```
+
+Name: curl_multi_strerror()
+
+Desc:    The curl_multi_strerror function may be used to turn a CURLMcode
+value into the equivalent human readable error string. This is
+useful for printing meaningful error messages.
+
+**Result:** A pointer to a null-terminated error message.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_strerror(error := input_error)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L262) · [multi.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L271)
+
+
+<a id="method-capi_5ce1f93c1fee37d8"></a>
+## `curl_multi_timeout`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+| `timeout_ms` | `long *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMcode curl_multi_timeout ( CURLM * m , long * timeout_ms )
+```
+
+Name: curl_multi_timeout()
+
+Desc:    Returns the maximum number of milliseconds the app is allowed to
+wait before curl_multi_socket() or curl_multi_perform() must be
+called (to allow libcurl's timed events to take place).
+
+**Result:** CURLM error code.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_timeout(m := input_m; timeout_ms := input_timeout_ms)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L334) · [multi.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L343)
+
+
+<a id="method-capi_ba9e42482d3e61cd"></a>
+## `curl_multi_wait`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+| `extra_fds` | `struct curl_waitfd [ ]` | Parameter of the source C declaration. |
+| `extra_nfds` | `unsigned int` | Parameter of the source C declaration. |
+| `timeout_ms` | `int` | Parameter of the source C declaration. |
+| `ret` | `int *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMcode curl_multi_wait ( CURLM * m , struct curl_waitfd extra_fds [ ] , unsigned int extra_nfds , int timeout_ms , int * ret )
+```
+
+Name: curl_multi_wait()
+
+Desc:     Poll on all fds within a CURLM set as well as any
+additional fds passed to the function.
+
+**Result:** CURLMcode type, general multi error code.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_wait(m := input_m; extra_fds := input_extra_fds; extra_nfds := input_extra_nfds; timeout_ms := input_timeout_ms; ret := input_ret)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L163) · [multi.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L171)
+
+
+<a id="method-capi_b5834e5ab3ef66e6"></a>
+## `curl_multi_waitfds`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+| `ufds` | `struct curl_waitfd *` | Parameter of the source C declaration. |
+| `size` | `unsigned int` | Parameter of the source C declaration. |
+| `fd_count` | `unsigned int *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMcode curl_multi_waitfds ( CURLM * m , struct curl_waitfd * ufds , unsigned int size , unsigned int * fd_count )
+```
+
+Name: curl_multi_waitfds()
+
+Desc:    Ask curl for fds for polling. The app can use these to poll on.
+We want curl_multi_perform() called as soon as one of them are
+ready. Passing zero size allows to get a number of fds.
+
+**Result:** CURLMcode type, general multi error code.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_waitfds(m := input_m; ufds := input_ufds; size := input_size; fd_count := input_fd_count)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L522) · [multi.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L531)
+
+
+<a id="method-capi_469c91b150b07d33"></a>
+## `curl_multi_wakeup`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `m` | `CURLM *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLMcode curl_multi_wakeup ( CURLM * m )
+```
+
+Name: curl_multi_wakeup()
+
+Desc:     wakes up a sleeping curl_multi_poll call.
+
+**Result:** CURLMcode type, general multi error code.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_multi_wakeup(m := input_m)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L191) · [multi.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L198)
+
+
+<a id="method-capi_b6cb9c4558a62f17"></a>
+## `curl_mvaprintf`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `format` | `const char *` | Parameter of the source C declaration. |
+| `args` | `va_list` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN char * curl_mvaprintf ( const char * format , va_list args ) CURL_TEMP_PRINTF ( 1 , 0 )
+```
+
+**Native result:** `char *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_mvaprintf(format := input_format; args := input_args)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [mprintf.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L76)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_2c55277186ea4d38"></a>
+## `curl_mvfprintf`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `fd` | `FILE *` | Parameter of the source C declaration. |
+| `format` | `const char *` | Parameter of the source C declaration. |
+| `args` | `va_list` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN int curl_mvfprintf ( FILE * fd , const char * format , va_list args ) CURL_TEMP_PRINTF ( 2 , 0 )
+```
+
+**Native result:** `int`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_mvfprintf(fd := input_fd; format := input_format; args := input_args)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [mprintf.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L67)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_b47b652328fdee2b"></a>
+## `curl_mvprintf`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `format` | `const char *` | Parameter of the source C declaration. |
+| `args` | `va_list` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN int curl_mvprintf ( const char * format , va_list args ) CURL_TEMP_PRINTF ( 1 , 0 )
+```
+
+**Native result:** `int`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_mvprintf(format := input_format; args := input_args)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [mprintf.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L65)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_d2cc9e88a0d69e8e"></a>
+## `curl_mvsnprintf`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `buffer` | `char *` | Parameter of the source C declaration. |
+| `maxlength` | `size_t` | Parameter of the source C declaration. |
+| `format` | `const char *` | Parameter of the source C declaration. |
+| `args` | `va_list` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN int curl_mvsnprintf ( char * buffer , size_t maxlength , const char * format , va_list args ) CURL_TEMP_PRINTF ( 3 , 0 )
+```
+
+**Native result:** `int`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_mvsnprintf(buffer := input_buffer; maxlength := input_maxlength; format := input_format; args := input_args)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [mprintf.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L71)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_57feed99c313c3b5"></a>
+## `curl_mvsprintf`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `buffer` | `char *` | Parameter of the source C declaration. |
+| `format` | `const char *` | Parameter of the source C declaration. |
+| `args` | `va_list` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN int curl_mvsprintf ( char * buffer , const char * format , va_list args ) CURL_TEMP_PRINTF ( 2 , 0 )
+```
+
+**Native result:** `int`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_mvsprintf(buffer := input_buffer; format := input_format; args := input_args)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [mprintf.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L69)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_3f88402d7ade763e"></a>
+## `curl_pushheader_byname`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `h` | `struct curl_pushheaders *` | Parameter of the source C declaration. |
+| `name` | `const char *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN char * curl_pushheader_byname ( struct curl_pushheaders * h , const char * name )
+```
+
+push header access function. Only to be used from within the push callback
+
+**Native result:** `char *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_pushheader_byname(h := input_h; name := input_name)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [http2.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/http2.c#L693) · [multi.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L513)
+
+
+<a id="method-capi_51bbd504ea7aa380"></a>
+## `curl_pushheader_bynum`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `h` | `struct curl_pushheaders *` | Parameter of the source C declaration. |
+| `num` | `size_t` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN char * curl_pushheader_bynum ( struct curl_pushheaders * h , size_t num )
+```
+
+**Native result:** `char *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_pushheader_bynum(h := input_h; num := input_num)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [multi.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L511)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_688125b227f6fc79"></a>
+## `curl_share_cleanup`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `sh` | `CURLSH *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLSHcode curl_share_cleanup ( CURLSH * sh )
+```
+
+**Native result:** `CURLSHcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_share_cleanup(sh := input_sh)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [curl.h:3111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3111)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_d160282d49209f43"></a>
+## `curl_share_init`
+
+### Arguments
+
+No arguments.
+
+```c
+CURL_EXTERN CURLSH * curl_share_init ( void )
+```
+
+**Native result:** `CURLSH *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_share_init()
+```
+
+This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+Source: [curl.h:3109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3109)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_81698f100422a8a8"></a>
+## `curl_share_setopt`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `sh` | `CURLSH *` | Parameter of the source C declaration. |
+| `option` | `CURLSHoption` | Parameter of the source C declaration. |
+| `varargs` | `...` | Parameter of the source C declaration. |
+
+Additional arguments are variadic; a concrete native specialization is required.
+
+```c
+CURL_EXTERN CURLSHcode curl_share_setopt ( CURLSH * sh , CURLSHoption option , ... )
+```
+
+**Native result:** `CURLSHcode`.
+
+**Call form:** variadic arguments require a finite typed specialization
+
+Source: [curl.h:3110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3110)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_1696662a194137b0"></a>
+## `curl_share_strerror`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `error` | `CURLSHcode` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN const char * curl_share_strerror ( CURLSHcode error )
+```
+
+NAME curl_share_strerror()
+
+DESCRIPTION
+
+The curl_share_strerror function may be used to turn a CURLSHcode value
+into the equivalent human readable error string. This is useful
+for printing meaningful error messages.
+
+**Native result:** `const char *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_share_strerror(error := input_error)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [curl.h:3262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3262) · [curl.h:3271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3271)
+
+
+<a id="method-capi_77ed6ee7f7815598"></a>
+## `curl_slist_append`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `list` | `struct curl_slist *` | Parameter of the source C declaration. |
+| `data` | `const char *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN struct curl_slist * curl_slist_append ( struct curl_slist * list , const char * data )
+```
+
+NAME curl_slist_append()
+
+DESCRIPTION
+
+Appends a string to a linked list. If no list exists, it is created first.
+Returns the new list, after appending.
+
+curl_slist_append() appends a string to the linked list. It always returns
+the address of the first record, so that you can use this function as an
+initialization function as well as an append function. If you find this
+bothersome, then create a separate _init function and call it
+appropriately from within the program.
+
+**Native result:** `struct curl_slist *`.
+
+**Upstream usage excerpt:**
+
+```c
+curl = curl_easy_init();
+if(curl) {
+  struct curl_slist *chunk = NULL;
+
+  /* Remove a header curl would otherwise add by itself */
+  chunk = curl_slist_append(chunk, "Accept:");
+
+  /* Add a custom header */
+  chunk = curl_slist_append(chunk, "Another: yes");
+
+  /* Modify a header curl otherwise adds differently */
+  chunk = curl_slist_append(chunk, "Host: example.com");
+
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Локальный HTTP-сервер либо заменённый адрес localhost.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_slist_append(list := input_list; data := input_data)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [slist.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/slist.c#L78) · [curl.h:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2870) · [curl.h:2878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2878) · [httpcustomheader.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/httpcustomheader.c#L45)
+
+
+<a id="method-capi_92dbb5fb8e17cde2"></a>
+## `curl_slist_free_all`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `list` | `struct curl_slist *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN void curl_slist_free_all ( struct curl_slist * list )
+```
+
+NAME curl_slist_free_all()
+
+DESCRIPTION
+
+free a previously built curl_slist.
+
+be nice and clean up resources
+
+**Native result:** `void`.
+
+**Upstream usage excerpt:**
+
+```c
+
+    /* always cleanup */
+    curl_easy_cleanup(curl);
+
+    /* free the custom headers */
+    curl_slist_free_all(chunk);
+  }
+  curl_global_cleanup();
+  return (int)result;
+}
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Локальный HTTP-сервер либо заменённый адрес localhost.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_slist_free_all(list := input_list)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [slist.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/slist.c#L123) · [curl.h:2881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2881) · [curl.h:2888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2888) · [httpcustomheader.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/httpcustomheader.c#L73)
+
+
+<a id="method-capi_24a6fc47304e058f"></a>
+## `curl_strequal`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `s1` | `const char *` | Parameter of the source C declaration. |
+| `s2` | `const char *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN int curl_strequal ( const char * s1 , const char * s2 )
+```
+
+curl_strequal() and curl_strnequal() are subject for removal in a future release
+
+--- public function ---
+
+**Native result:** `int`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_strequal(s1 := input_s1; s2 := input_s2)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [strequal.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/strequal.c#L75) · [curl.h:2451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2451) · [curl.h:2453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2453)
+
+
+<a id="method-capi_fbbdc53a0aa06eeb"></a>
+## `curl_strnequal`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `s1` | `const char *` | Parameter of the source C declaration. |
+| `s2` | `const char *` | Parameter of the source C declaration. |
+| `n` | `size_t` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN int curl_strnequal ( const char * s1 , const char * s2 , size_t n )
+```
+
+--- public function ---
+
+**Native result:** `int`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_strnequal(s1 := input_s1; s2 := input_s2; n := input_n)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [strequal.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/strequal.c#L86) · [curl.h:2454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2454)
+
+
+<a id="method-capi_9c8f34182d0750e1"></a>
+## `curl_unescape`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `string` | `const char *` | Parameter of the source C declaration. |
+| `length` | `int` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN char * curl_unescape ( const char * string , int length )
+```
+
+the previous version
+
+for ABI-compatibility with previous versions
+
+**Native result:** `char *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_unescape(string := input_string; length := input_length)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [escape.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L41) · [curl.h:2752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2752) · [curl.h:2753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2753)
+
+
+<a id="method-capi_c6d8a63c6aafabe5"></a>
+## `curl_url`
+
+### Arguments
+
+No arguments.
+
+```c
+CURL_EXTERN CURLU * curl_url ( void )
+```
+
+curl_url() creates a new CURLU handle and returns a pointer to it. Must be freed with curl_url_cleanup().
+
+**Native result:** `CURLU *`.
+
+**Upstream usage excerpt:**
+
+```c
+CURLcode result = curl_global_init(CURL_GLOBAL_ALL);
+if(result != CURLE_OK)
+  return (int)result;
+
+/* init curl URL */
+urlp = curl_url();
+uc = curl_url_set(urlp, CURLUPART_URL,
+                  "http://example.com/path/index.html", 0);
+
+if(uc) {
+  fprintf(stderr, "curl_url_set() failed: %s", curl_url_strerror(uc));
+  goto cleanup;
+}
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_url()
+```
+
+This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+Source: [urlapi.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L110) · [urlapi.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L114) · [urlapi.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/urlapi.c#L46)
+
+
+<a id="method-capi_4c6a748e9b425ef1"></a>
+## `curl_url_cleanup`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `u` | `CURLU *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN void curl_url_cleanup ( CURLU * u )
+```
+
+curl_url_cleanup() frees the CURLU handle and related resources used for the URL parsing. It does not free strings previously returned with the URL API.
+
+**Native result:** `void`.
+
+**Upstream usage excerpt:**
+
+```c
+      fprintf(stderr, "curl_easy_perform() failed: %s\n",
+              curl_easy_strerror(result));
+  }
+
+cleanup:
+  curl_url_cleanup(urlp);
+  curl_easy_cleanup(curl);
+  curl_global_cleanup();
+  return (int)result;
+}
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_url_cleanup(u := input_u)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [urlapi.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L116) · [urlapi.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L121) · [urlapi.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/urlapi.c#L73)
+
+
+<a id="method-capi_d77164632747734a"></a>
+## `curl_url_dup`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `in` | `const CURLU *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLU * curl_url_dup ( const CURLU * in )
+```
+
+curl_url_dup() duplicates a CURLU handle and returns a new copy. The new handle must also be freed with curl_url_cleanup().
+
+**Native result:** `CURLU *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_url_dup(in := input_in)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [urlapi.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L123) · [urlapi.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L127)
+
+
+<a id="method-capi_9361f87c1683fde4"></a>
+## `curl_url_get`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `u` | `const CURLU *` | Parameter of the source C declaration. |
+| `what` | `CURLUPart` | Parameter of the source C declaration. |
+| `part` | `char * *` | Parameter of the source C declaration. |
+| `flags` | `unsigned int` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLUcode curl_url_get ( const CURLU * u , CURLUPart what , char * * part , unsigned int flags )
+```
+
+curl_url_get() extracts a specific part of the URL from a CURLU handle. Returns error code. The returned pointer MUST be freed with curl_free() afterwards.
+
+**Native result:** `CURLUcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_url_get(u := input_u; what := input_what; part := input_part; flags := input_flags)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [urlapi.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L129) · [urlapi.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L134)
+
+
+<a id="method-capi_f5e5d0ca05df4fe6"></a>
+## `curl_url_set`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `u` | `CURLU *` | Parameter of the source C declaration. |
+| `what` | `CURLUPart` | Parameter of the source C declaration. |
+| `part` | `const char *` | Parameter of the source C declaration. |
+| `flags` | `unsigned int` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLUcode curl_url_set ( CURLU * u , CURLUPart what , const char * part , unsigned int flags )
+```
+
+curl_url_set() sets a specific part of the URL in a CURLU handle. Returns error code. The passed in string is copied. Passing a NULL instead of a part string, clears that part.
+
+**Native result:** `CURLUcode`.
+
+**Upstream usage excerpt:**
+
+```c
+if(result != CURLE_OK)
+  return (int)result;
+
+/* init curl URL */
+urlp = curl_url();
+uc = curl_url_set(urlp, CURLUPART_URL,
+                  "http://example.com/path/index.html", 0);
+
+if(uc) {
+  fprintf(stderr, "curl_url_set() failed: %s", curl_url_strerror(uc));
+  goto cleanup;
+}
+
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_url_set(u := input_u; what := input_what; part := input_part; flags := input_flags)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [urlapi.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L137) · [urlapi.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L142) · [urlapi.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/urlapi.c#L47)
+
+
+<a id="method-capi_f8fddac1b197a527"></a>
+## `curl_url_strerror`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `error` | `CURLUcode` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN const char * curl_url_strerror ( CURLUcode error )
+```
+
+curl_url_strerror() turns a CURLUcode value into the equivalent human readable error string. This is useful for printing meaningful error messages.
+
+**Native result:** `const char *`.
+
+**Upstream usage excerpt:**
+
+```c
+urlp = curl_url();
+uc = curl_url_set(urlp, CURLUPART_URL,
+                  "http://example.com/path/index.html", 0);
+
+if(uc) {
+  fprintf(stderr, "curl_url_set() failed: %s", curl_url_strerror(uc));
+  goto cleanup;
+}
+
+/* get a curl handle */
+curl = curl_easy_init();
+if(curl) {
+  /* set urlp to use as working URL */
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_url_strerror(error := input_error)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [urlapi.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L145) · [urlapi.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L150) · [urlapi.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/urlapi.c#L51)
+
+
+<a id="method-capi_73b66e32017748d9"></a>
+## `curl_version`
+
+### Arguments
+
+No arguments.
+
+```c
+CURL_EXTERN char * curl_version ( void )
+```
+
+NAME curl_version()
+
+DESCRIPTION
+
+Returns a static ASCII string of the libcurl version.
+
+curl_version() returns a pointer to a static buffer.
+
+It is implemented to work multi-threaded by making sure repeated invokes
+generate the exact same string and never write any temporary data like
+zeros in the data.
+
+**Native result:** `char *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_version()
+```
+
+This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+Source: [version.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/version.c#L130) · [curl.h:2710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2710) · [curl.h:2717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2717)
+
+
+<a id="method-capi_8de366afb6fc7876"></a>
+## `curl_version_info`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `stamp` | `CURLversion` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN curl_version_info_data * curl_version_info ( CURLversion stamp )
+```
+
+NAME curl_version_info()
+
+DESCRIPTION
+
+This function returns a pointer to a static copy of the version info
+struct. See above.
+
+**Native result:** `curl_version_info_data *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_version_info(stamp := input_stamp)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [curl.h:3241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3241) · [curl.h:3249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3249)
+
+
+<a id="method-capi_c968663621a573d8"></a>
+## `curl_ws_meta`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN const struct curl_ws_frame * curl_ws_meta ( CURL * curl )
+```
+
+bits for the CURLOPT_WS_OPTIONS bitmask:
+
+**Native result:** `const struct curl_ws_frame *`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_ws_meta(curl := input_curl)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [websockets.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L88) · [websockets.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L92)
+
+
+<a id="method-capi_7269e28ba48a2bf5"></a>
+## `curl_ws_recv`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+| `buffer` | `void *` | Parameter of the source C declaration. |
+| `buflen` | `size_t` | Parameter of the source C declaration. |
+| `recv` | `size_t *` | Parameter of the source C declaration. |
+| `metap` | `const struct curl_ws_frame * *` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_ws_recv ( CURL * curl , void * buffer , size_t buflen , size_t * recv , const struct curl_ws_frame * * metap )
+```
+
+NAME curl_ws_recv()
+
+DESCRIPTION
+
+Receives data from the websocket connection. Use after successful
+curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_ws_recv(curl := input_curl; buffer := input_buffer; buflen := input_buflen; recv := input_recv; metap := input_metap)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [websockets.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L47) · [websockets.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L55)
+
+
+<a id="method-capi_bf206ba5de51853b"></a>
+## `curl_ws_send`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+| `buffer_arg` | `const void *` | Parameter of the source C declaration. |
+| `buflen` | `size_t` | Parameter of the source C declaration. |
+| `sent` | `size_t *` | Parameter of the source C declaration. |
+| `fragsize` | `curl_off_t` | Parameter of the source C declaration. |
+| `flags` | `unsigned int` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_ws_send ( CURL * curl , const void * buffer_arg , size_t buflen , size_t * sent , curl_off_t fragsize , unsigned int flags )
+```
+
+NAME curl_ws_send()
+
+DESCRIPTION
+
+Sends data over the websocket connection. Use after successful
+curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_ws_send(curl := input_curl; buffer_arg := input_buffer_arg; buflen := input_buflen; sent := input_sent; fragsize := input_fragsize; flags := input_flags)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [websockets.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L62) · [websockets.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L70)
+
+
+<a id="method-capi_9583a41df0c18242"></a>
+## `curl_ws_start_frame`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `curl` | `CURL *` | Parameter of the source C declaration. |
+| `flags` | `unsigned int` | Parameter of the source C declaration. |
+| `frame_len` | `curl_off_t` | Parameter of the source C declaration. |
+
+```c
+CURL_EXTERN CURLcode curl_ws_start_frame ( CURL * curl , unsigned int flags , curl_off_t frame_len )
+```
+
+NAME curl_ws_start_frame()
+
+DESCRIPTION
+
+Buffers a websocket frame header with the given flags and length.
+Errors when a previous frame is not complete, e.g. not all its
+payload has been added.
+
+**Native result:** `CURLcode`.
+
+**Call shape:**
+
+```lm2
+net\curl\curl_ws_start_frame(curl := input_curl; flags := input_flags; frame_len := input_frame_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [websockets.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L75) · [websockets.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L84)
+
+
+<a id="method-capi_0163eb10f6af60f4"></a>
+## `fread`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `arg1` | `void *` | Parameter of the source C declaration. |
+| `arg2` | `size_t` | Parameter of the source C declaration. |
+| `arg3` | `size_t` | Parameter of the source C declaration. |
+| `arg4` | `FILE *` | Parameter of the source C declaration. |
+
+```c
+size_t fread ( void * , size_t , size_t , FILE * )
+```
+
+**Native result:** `size_t`.
+
+**Call shape:**
+
+```lm2
+net\curl\fread(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stdcheaders.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L29)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_91398fd9669fc0ef"></a>
+## `fwrite`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `arg1` | `const void *` | Parameter of the source C declaration. |
+| `arg2` | `size_t` | Parameter of the source C declaration. |
+| `arg3` | `size_t` | Parameter of the source C declaration. |
+| `arg4` | `FILE *` | Parameter of the source C declaration. |
+
+```c
+size_t fwrite ( const void * , size_t , size_t , FILE * )
+```
+
+**Native result:** `size_t`.
+
+**Upstream usage excerpt:**
+
+```c
+    /* open file for writing */
+    out->stream = fopen(out->filename, "wb");
+    if(!out->stream)
+      return 0; /* failure, cannot open file to write */
+  }
+  return fwrite(buffer, size, nmemb, out->stream);
+}
+
+int main(void)
+{
+  CURL *curl;
+  struct FtpFile ftpfile = {
+    "yourfile.bin", /* name to store the file as if successful */
+```
+
+Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный SSH/SFTP-сервер, учётная запись и SSH-agent с поддерживаемым libssh2 ключом.
+
+**Call shape:**
+
+```lm2
+net\curl\fwrite(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stdcheaders.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L30) · [sftpget.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/sftpget.c#L62)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_1899621977d001ce"></a>
+## `strcasecmp`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `arg1` | `const char *` | Parameter of the source C declaration. |
+| `arg2` | `const char *` | Parameter of the source C declaration. |
+
+```c
+int strcasecmp ( const char * , const char * )
+```
+
+**Native result:** `int`.
+
+**Call shape:**
+
+```lm2
+net\curl\strcasecmp(arg1 := input_arg1; arg2 := input_arg2)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stdcheaders.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L32)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_b62ca0d2b02e9f8c"></a>
+## `strncasecmp`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `arg1` | `const char *` | Parameter of the source C declaration. |
+| `arg2` | `const char *` | Parameter of the source C declaration. |
+| `arg3` | `size_t` | Parameter of the source C declaration. |
+
+```c
+int strncasecmp ( const char * , const char * , size_t )
+```
+
+**Native result:** `int`.
+
+**Call shape:**
+
+```lm2
+net\curl\strncasecmp(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stdcheaders.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L33)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.

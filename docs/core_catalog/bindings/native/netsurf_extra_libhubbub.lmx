@@ -1,0 +1,135 @@
+C99Native_netsurf_extra_libhubbub:
+    []char: component "netsurf_extra:libhubbub"
+    Types:
+        lmx_netsurf_extra_libhubbub_readonly_char_57dec632ee:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_netsurf_extra_libhubbub_readonly_char_e422e839f2:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_netsurf_extra_libhubbub_readonly_uint8_t_10ada6dc6a:
+            []char: source "const uint8_t *"
+            []char: role "parameter"
+    Entries:
+        capi_17cca74c4d6d4e21:
+            []char: symbol "hubbub_error_to_string"
+            []char: header "hubbub/errors.h"
+            []char: signature "const char * hubbub_error_to_string ( hubbub_error error )"
+            []char: source "third_party/lmx_c99_compact/vendor/libhubbub/include/hubbub/errors.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 35
+            Aliases:
+                []char: item0 "lmx_netsurf_extra_libhubbub_readonly_char_e422e839f2"
+            Conditions:
+                []char: item0 "ifndef hubbub_errors_h_"
+            Targets:
+                []char: item0 "LMX::hubbub"
+        capi_4cd886a8d69706ad:
+            []char: symbol "hubbub_parser_completed"
+            []char: header "hubbub/parser.h"
+            []char: signature "hubbub_error hubbub_parser_completed ( hubbub_parser * parser )"
+            []char: source "third_party/lmx_c99_compact/vendor/libhubbub/include/hubbub/parser.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "hubbub_error"
+            size_t: line 99
+            Conditions:
+                []char: item0 "ifndef hubbub_parser_h_"
+            Targets:
+                []char: item0 "LMX::hubbub"
+        capi_86a323297ca71ae4:
+            []char: symbol "hubbub_parser_create"
+            []char: header "hubbub/parser.h"
+            []char: signature "hubbub_error hubbub_parser_create ( const char * enc , bool fix_enc , hubbub_parser * * parser )"
+            []char: source "third_party/lmx_c99_compact/vendor/libhubbub/include/hubbub/parser.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "hubbub_error"
+            size_t: line 67
+            Aliases:
+                []char: item0 "lmx_netsurf_extra_libhubbub_readonly_char_57dec632ee"
+            Conditions:
+                []char: item0 "ifndef hubbub_parser_h_"
+            Targets:
+                []char: item0 "LMX::hubbub"
+        capi_8d1840bcbefef2a3:
+            []char: symbol "hubbub_parser_destroy"
+            []char: header "hubbub/parser.h"
+            []char: signature "hubbub_error hubbub_parser_destroy ( hubbub_parser * parser )"
+            []char: source "third_party/lmx_c99_compact/vendor/libhubbub/include/hubbub/parser.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "hubbub_error"
+            size_t: line 70
+            Conditions:
+                []char: item0 "ifndef hubbub_parser_h_"
+            Targets:
+                []char: item0 "LMX::hubbub"
+        capi_08a5921e4bfab31c:
+            []char: symbol "hubbub_parser_insert_chunk"
+            []char: header "hubbub/parser.h"
+            []char: signature "hubbub_error hubbub_parser_insert_chunk ( hubbub_parser * parser , const uint8_t * data , size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/libhubbub/include/hubbub/parser.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "hubbub_error"
+            size_t: line 96
+            Aliases:
+                []char: item0 "lmx_netsurf_extra_libhubbub_readonly_uint8_t_10ada6dc6a"
+            Conditions:
+                []char: item0 "ifndef hubbub_parser_h_"
+            Targets:
+                []char: item0 "LMX::hubbub"
+        capi_23415260c32947c8:
+            []char: symbol "hubbub_parser_parse_chunk"
+            []char: header "hubbub/parser.h"
+            []char: signature "hubbub_error hubbub_parser_parse_chunk ( hubbub_parser * parser , const uint8_t * data , size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/libhubbub/include/hubbub/parser.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "hubbub_error"
+            size_t: line 79
+            Aliases:
+                []char: item0 "lmx_netsurf_extra_libhubbub_readonly_uint8_t_10ada6dc6a"
+            Conditions:
+                []char: item0 "ifndef hubbub_parser_h_"
+            Targets:
+                []char: item0 "LMX::hubbub"
+        capi_e2784a553a9c62f1:
+            []char: symbol "hubbub_parser_read_charset"
+            []char: header "hubbub/parser.h"
+            []char: signature "const char * hubbub_parser_read_charset ( hubbub_parser * parser , hubbub_charset_source * source )"
+            []char: source "third_party/lmx_c99_compact/vendor/libhubbub/include/hubbub/parser.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 102
+            Aliases:
+                []char: item0 "lmx_netsurf_extra_libhubbub_readonly_char_e422e839f2"
+            Conditions:
+                []char: item0 "ifndef hubbub_parser_h_"
+            Targets:
+                []char: item0 "LMX::hubbub"
+        capi_53e6c2b008cdd53d:
+            []char: symbol "hubbub_parser_setopt"
+            []char: header "hubbub/parser.h"
+            []char: signature "hubbub_error hubbub_parser_setopt ( hubbub_parser * parser , hubbub_parser_opttype type , hubbub_parser_optparams * params )"
+            []char: source "third_party/lmx_c99_compact/vendor/libhubbub/include/hubbub/parser.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "hubbub_error"
+            size_t: line 73
+            Conditions:
+                []char: item0 "ifndef hubbub_parser_h_"
+            Targets:
+                []char: item0 "LMX::hubbub"

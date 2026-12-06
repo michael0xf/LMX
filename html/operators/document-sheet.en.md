@@ -10,8 +10,8 @@ Group: `document\sheet`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxls | [Help](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lmx) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L105313) | Read legacy XLS workbooks and interpret their formatting and cell data. |
-| XLSX I/O | [Help](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L105910) | Reading and writing XLSX worksheets, rows and cells. |
+| libxls | [Help](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L94568) | Read legacy XLS workbooks and interpret their formatting and cell data. |
+| XLSX I/O | [Help](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L94975) | Reading and writing XLSX worksheets, rows and cells. |
 
 ## Contents
 
@@ -29,78 +29,425 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
 | `handle`, `sheethandle`, `pWS`, `pWB` | An open workbook, worksheet or sheet list; a name selects a sheet/file. Each handle is used with its own library’s operations. |
 | `value`, `pvalue`, `cellRow`, `cell`, `row`, `col`, `cellCol`, `label` | Cell coordinates, value or label; pvalue receives read data. Width/height sets column/row dimensions in writing APIs. |
 
-- [`document\sheet\xls_cell`](../../docs/core_catalog/bindings/document.lm2#L105403)
-- [`document\sheet\xls_getColor`](../../docs/core_catalog/bindings/document.lm2#L105618)
-- [`document\sheet\xls_getfcell`](../../docs/core_catalog/bindings/document.lm2#L105561)
-- [`document\sheet\xls_row`](../../docs/core_catalog/bindings/document.lm2#L105390)
-- [`document\sheet\xls_showCell`](../../docs/core_catalog/bindings/document.lm2#L105456)
-- [`document\sheet\xls_showColinfo`](../../docs/core_catalog/bindings/document.lm2#L105466)
-- [`document\sheet\xls_showROW`](../../docs/core_catalog/bindings/document.lm2#L105586)
-- [`document\sheet\xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/document.lm2#L106141) — get index of last column read from current row in worksheet (returns 0 if no column was read yet)
-- [`document\sheet\xlsxioread_sheet_last_row_index`](../../docs/core_catalog/bindings/document.lm2#L106146) — get index of last row read from worksheet (returns 0 if no row was read yet)
-- [`document\sheet\xlsxioread_sheet_next_cell`](../../docs/core_catalog/bindings/document.lm2#L106151) — get next cell from worksheet
-- [`document\sheet\xlsxioread_sheet_next_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L105964) — get next cell from worksheet as date and time data
-- [`document\sheet\xlsxioread_sheet_next_cell_float`](../../docs/core_catalog/bindings/document.lm2#L105969) — get next cell from worksheet as a floating point value
-- [`document\sheet\xlsxioread_sheet_next_cell_int`](../../docs/core_catalog/bindings/document.lm2#L105974) — get next cell from worksheet as an integer
-- [`document\sheet\xlsxioread_sheet_next_cell_string`](../../docs/core_catalog/bindings/document.lm2#L105979) — get next cell from worksheet as a string
-- [`document\sheet\xlsxioread_sheet_next_row`](../../docs/core_catalog/bindings/document.lm2#L106156) — get next row from worksheet (to be called before each row)
-- [`document\sheet\xlsxiowrite_add_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L106033) — add a cell with date and time data
-- [`document\sheet\xlsxiowrite_add_cell_float`](../../docs/core_catalog/bindings/document.lm2#L105928) — add a cell with floating point data
-- [`document\sheet\xlsxiowrite_add_cell_int`](../../docs/core_catalog/bindings/document.lm2#L106121) — add a cell with integer data
-- [`document\sheet\xlsxiowrite_add_cell_string`](../../docs/core_catalog/bindings/document.lm2#L105953) — add a cell with string data
-- [`document\sheet\xlsxiowrite_add_column`](../../docs/core_catalog/bindings/document.lm2#L105992) — add a column cell
-- [`document\sheet\xlsxiowrite_next_row`](../../docs/core_catalog/bindings/document.lm2#L106110) — mark the end of a row (next cell will start on a new row)
-- [`document\sheet\xlsxiowrite_set_detection_rows`](../../docs/core_catalog/bindings/document.lm2#L106056) — specify how many initial rows will be buffered in memory to determine column widths
-- [`document\sheet\xlsxiowrite_set_row_height`](../../docs/core_catalog/bindings/document.lm2#L106045) — specify the row height to use for the current and next rows
+- [`document\sheet\xls_cell`](../../docs/core_catalog/bindings/document.lm2#L94803)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_cell(pWS := input_pWS; cellRow := input_cellRow; cellCol := input_cellCol)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xls.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L94)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_1f58092a9bb2c740).
+
+- [`document\sheet\xls_getColor`](../../docs/core_catalog/bindings/document.lm2#L94665)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_getColor(color := input_color; def := input_def)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlstool.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L46)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_ae34785fdcd44863).
+
+- [`document\sheet\xls_getfcell`](../../docs/core_catalog/bindings/document.lm2#L94764)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_getfcell(pWB := input_pWB; cell := input_cell; label := input_label)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlstool.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L55)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_6cfd47a35de98340).
+
+- [`document\sheet\xls_row`](../../docs/core_catalog/bindings/document.lm2#L94789)
+
+  utility function
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_row(pWS := input_pWS; cellRow := input_cellRow)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xls.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L92) · [xls.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L93)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_57b635c37b2d674b).
+
+- [`document\sheet\xls_showCell`](../../docs/core_catalog/bindings/document.lm2#L94588)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_showCell(cell := input_cell)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlstool.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L51)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_c7c4829f272a522e).
+
+- [`document\sheet\xls_showColinfo`](../../docs/core_catalog/bindings/document.lm2#L94597)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_showColinfo(col := input_col)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlstool.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L50)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_51680f100faddefa).
+
+- [`document\sheet\xls_showROW`](../../docs/core_catalog/bindings/document.lm2#L94624)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_showROW(row := input_row)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlstool.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L49)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_b1c61a26b91b3cbd).
+
+- [`document\sheet\xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/document.lm2#L95053)
+
+  get index of last column read from current row in worksheet (returns 0 if no column was read yet)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_sheet_last_column_index(sheethandle := input_sheethandle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L235) · [xlsxio_read.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L239)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_85ce5360743d7f46).
+
+- [`document\sheet\xlsxioread_sheet_last_row_index`](../../docs/core_catalog/bindings/document.lm2#L95059)
+
+  get index of last row read from worksheet (returns 0 if no row was read yet)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_sheet_last_row_index(sheethandle := input_sheethandle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L229) · [xlsxio_read.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L233)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_cf1e0de7a69dedbd).
+
+- [`document\sheet\xlsxioread_sheet_next_cell`](../../docs/core_catalog/bindings/document.lm2#L95032)
+
+  get next cell from worksheet
+
+  **Result:** value (caller must free the result using xlsxioread_free()) or NULL if no more cells are available in the current row
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_sheet_next_cell(sheethandle := input_sheethandle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L270) · [xlsxio_read.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L276)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_c33f072b8320031d).
+
+- [`document\sheet\xlsxioread_sheet_next_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L95216)
+
+  get next cell from worksheet as date and time data
+
+  **Result:** non-zero if a new cell was available in the current row
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(sheethandle := input_sheethandle; pvalue := input_pvalue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L306) · [xlsxio_read.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L313)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_78083f17b8e27f2e).
+
+- [`document\sheet\xlsxioread_sheet_next_cell_float`](../../docs/core_catalog/bindings/document.lm2#L95230)
+
+  get next cell from worksheet as a floating point value
+
+  **Result:** non-zero if a new cell was available in the current row
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(sheethandle := input_sheethandle; pvalue := input_pvalue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L297) · [xlsxio_read.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L304)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_f6720120dacee81d).
+
+- [`document\sheet\xlsxioread_sheet_next_cell_int`](../../docs/core_catalog/bindings/document.lm2#L95202)
+
+  get next cell from worksheet as an integer
+
+  **Result:** non-zero if a new cell was available in the current row
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(sheethandle := input_sheethandle; pvalue := input_pvalue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L288) · [xlsxio_read.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L295)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_c91a313c73523c8a).
+
+- [`document\sheet\xlsxioread_sheet_next_cell_string`](../../docs/core_catalog/bindings/document.lm2#L95245)
+
+  get next cell from worksheet as a string
+
+  **Result:** non-zero if a new cell was available in the current row
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(sheethandle := input_sheethandle; pvalue := input_pvalue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L278) · [xlsxio_read.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L286)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_47be77d0787c74b8).
+
+- [`document\sheet\xlsxioread_sheet_next_row`](../../docs/core_catalog/bindings/document.lm2#L95043)
+
+  get next row from worksheet (to be called before each row)
+
+  **Result:** non-zero if a new row is available
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_sheet_next_row(sheethandle := input_sheethandle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L263) · [xlsxio_read.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L268)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_93109e54cdf2bc27).
+
+- [`document\sheet\xlsxiowrite_add_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L95301)
+
+  add a cell with date and time data
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(handle := input_handle; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_write.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L147) · [xlsxio_write.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L152)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_a4b155b0a97fc12b).
+
+- [`document\sheet\xlsxiowrite_add_cell_float`](../../docs/core_catalog/bindings/document.lm2#L95314)
+
+  add a cell with floating point data
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxiowrite_add_cell_float(handle := input_handle; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_write.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L140) · [xlsxio_write.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L145)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_a01ed746aff697cb).
+
+- [`document\sheet\xlsxiowrite_add_cell_int`](../../docs/core_catalog/bindings/document.lm2#L95258)
+
+  add a cell with integer data
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxiowrite_add_cell_int(handle := input_handle; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_write.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L133) · [xlsxio_write.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L138)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_941cc99e6c74759c).
+
+- [`document\sheet\xlsxiowrite_add_cell_string`](../../docs/core_catalog/bindings/document.lm2#L95271)
+
+  add a cell with string data
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxiowrite_add_cell_string(handle := input_handle; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_write.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L126) · [xlsxio_write.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L131)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_b8cc93078719cbc4).
+
+- [`document\sheet\xlsxiowrite_add_column`](../../docs/core_catalog/bindings/document.lm2#L95288)
+
+  add a column cell
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxiowrite_add_column(handle := input_handle; name := input_name; width := input_width)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_write.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L114) · [xlsxio_write.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L124)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_ab90d0aeee5f2d07).
+
+- [`document\sheet\xlsxiowrite_next_row`](../../docs/core_catalog/bindings/document.lm2#L95123)
+
+  mark the end of a row (next cell will start on a new row)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxiowrite_next_row(handle := input_handle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_write.c:1059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/lib/xlsxio_write.c#L1059) · [xlsxio_write.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L154)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_08dda6b982f5c8e4).
+
+- [`document\sheet\xlsxiowrite_set_detection_rows`](../../docs/core_catalog/bindings/document.lm2#L95341)
+
+  specify how many initial rows will be buffered in memory to determine column widths
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxiowrite_set_detection_rows(handle := input_handle; rows := input_rows)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_write.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L97) · [xlsxio_write.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L104)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_9607109599d02be9).
+
+- [`document\sheet\xlsxiowrite_set_row_height`](../../docs/core_catalog/bindings/document.lm2#L95328)
+
+  specify the row height to use for the current and next rows
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxiowrite_set_row_height(handle := input_handle; height := input_height)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_write.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L106) · [xlsxio_write.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L112)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_4157a6593ace0f67).
 
 <a id="example-capi_ae34785fdcd44863"></a>
-### Example: `document\sheet\xls_getColor`
+### Call template: `document\sheet\xls_getColor`
 
 Map palette index 8 to black RGB value 0.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_knowledge_extra_libxls_readonly_WORD_c32c966980: color
+        c.WORD: def
+        return: c.DWORD
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: document\sheet\libxls\prepared\xls_getColor(request := activeRequest)
+            return: document\sheet\xls_getColor(color := color; def := def)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
 | `color` | `8` — BIFF palette index of black in this retained default table. |
 | `def` | `0` — Valid fallback table slot, unused for this index. |
 
-The example check expects: `0`.
+The check expects the native result: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lmx#L50) · [LMX test](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lmx#L66)
+[LMX example](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2#L65)
+
+Test execution status: `NOT_RUN`.
 
 <a id="example-capi_85ce5360743d7f46"></a>
-### Example: `document\sheet\xlsxioread_sheet_last_column_index`
+### Call template: `document\sheet\xlsxioread_sheet_last_column_index`
 
 Read two present cells A1 and B1 from the first row of a small workbook, then report current column 2.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.xlsxioreadersheet: sheethandle
+        return: c.lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_size_t_8e8b186669
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: document\sheet\xlsxio\prepared\xlsxioread_sheet_last_column_index(request := activeRequest)
+            return: document\sheet\xlsxioread_sheet_last_column_index(sheethandle := sheethandle)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
-| `arg_sheethandle` | A live xlsxioreadersheet opened with flags=0 on a fixture workbook whose first row contains A1=7 and B1=LMX, after a successful next-row operation and two successful next-cell reads. |
+| `sheethandle` | A live xlsxioreadersheet opened with flags=0 on a fixture workbook whose first row contains A1=7 and B1=LMX, after a successful next-row operation and two successful next-cell reads. |
 
 Conditions of this example:
 
@@ -108,9 +455,11 @@ Conditions of this example:
 - Use the retained MiniZip/Expat stack and matching XLSXIO character profile.
 - The fixture frees returned cell strings with xlsxioread_free, keeps the sheet and reader open through the query, then closes the sheet before its reader.
 
-The example check expects: `2`.
+The check expects the native result: `2`.
 
-[LMX example](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lmx#L53) · [LMX test](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lmx#L74)
+[LMX example](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2#L48) · [LMX test](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2#L61)
+
+Test execution status: `NOT_RUN`.
 
 <a id="purpose-sheets"></a>
 ## Worksheets and workbooks
@@ -122,15 +471,149 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
 | `handle`, `sheethandle`, `sheetlisthandle`, `pWB`, `pWS`, `sheetname` | An open workbook, worksheet or sheet list; a name selects a sheet/file. Each handle is used with its own library’s operations. |
 | `callback`, `callbackdata`, `flags` | Row/cell callbacks with user state, an in-memory source and its length/encoding. OutError receives open/parse errors; freedata controls buffer ownership. |
 
-- [`document\sheet\xls_getWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L105320)
-- [`document\sheet\xls_parseWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L105576)
-- [`document\sheet\xlsxioread_list_sheets`](../../docs/core_catalog/bindings/document.lm2#L105941) — list worksheets in .xlsx file
-- [`document\sheet\xlsxioread_sheet_close`](../../docs/core_catalog/bindings/document.lm2#L106131)
-- [`document\sheet\xlsxioread_sheet_flags`](../../docs/core_catalog/bindings/document.lm2#L106136) — get flags used to open worksheet
-- [`document\sheet\xlsxioread_sheet_open`](../../docs/core_catalog/bindings/document.lm2#L106021)
-- [`document\sheet\xlsxioread_sheetlist_close`](../../docs/core_catalog/bindings/document.lm2#L106166)
-- [`document\sheet\xlsxioread_sheetlist_next`](../../docs/core_catalog/bindings/document.lm2#L106171) — get next worksheet name
-- [`document\sheet\xlsxioread_sheetlist_open`](../../docs/core_catalog/bindings/document.lm2#L106100) — open list of worksheet names
+- [`document\sheet\xls_getWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L94776)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_getWorkSheet(pWB := input_pWB; num := input_num)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xls.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L86)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_ebc55cf8cb3dc39b).
+
+- [`document\sheet\xls_parseWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L94892)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_parseWorkSheet(pWS := input_pWS)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xls.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L73)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_3dc46c6009dda7cf).
+
+- [`document\sheet\xlsxioread_list_sheets`](../../docs/core_catalog/bindings/document.lm2#L95188)
+
+  list worksheets in .xlsx file
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_list_sheets(handle := input_handle; callback := input_callback; callbackdata := input_callbackdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.c:803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/lib/xlsxio_read.c#L803) · [xlsxio_read.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L136)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_e87ef7dcf5091c48).
+
+- [`document\sheet\xlsxioread_sheet_close`](../../docs/core_catalog/bindings/document.lm2#L95079)
+
+  close worksheet
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_sheet_close(sheethandle := input_sheethandle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L257) · [xlsxio_read.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L261)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_d8589d412f9b74a6).
+
+- [`document\sheet\xlsxioread_sheet_flags`](../../docs/core_catalog/bindings/document.lm2#L95069)
+
+  get flags used to open worksheet
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_sheet_flags(sheethandle := input_sheethandle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L241) · [xlsxio_read.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L245)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_df3a4842457b8333).
+
+- [`document\sheet\xlsxioread_sheet_open`](../../docs/core_catalog/bindings/document.lm2#L95151)
+
+  open worksheet
+
+  **Result:** read handle for worksheet object or NULL in case of error
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_sheet_open(handle := input_handle; sheetname := input_sheetname; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L247) · [xlsxio_read.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L255)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_dba8273eb57c1e31).
+
+- [`document\sheet\xlsxioread_sheetlist_close`](../../docs/core_catalog/bindings/document.lm2#L95101)
+
+  close worksheet
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_sheetlist_close(sheetlisthandle := input_sheetlisthandle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L211) · [xlsxio_read.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L215)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_9d6dda828b04ad51).
+
+- [`document\sheet\xlsxioread_sheetlist_next`](../../docs/core_catalog/bindings/document.lm2#L95091)
+
+  get next worksheet name
+
+  **Result:** name of worksheet or NULL if no more worksheets are available
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_sheetlist_next(sheetlisthandle := input_sheetlisthandle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L217) · [xlsxio_read.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L222)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_a10b1e417d45444b).
+
+- [`document\sheet\xlsxioread_sheetlist_open`](../../docs/core_catalog/bindings/document.lm2#L95019)
+
+  open list of worksheet names
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_sheetlist_open(handle := input_handle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L204) · [xlsxio_read.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L209)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_18754a1dc848a110).
 
 <a id="purpose-files"></a>
 ## Reading, writing and options
@@ -142,40 +625,538 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
 | `pWB`, `handle`, `sheetname`, `filename`, `pWS`, `filehandle` | An open workbook, worksheet or sheet list; a name selects a sheet/file. Each handle is used with its own library’s operations. |
 | `len`, `data`, `charset`, `outError`, `callbackdata`, `cell_callback`, `row_callback`, `handler` | Row/cell callbacks with user state, an in-memory source and its length/encoding. OutError receives open/parse errors; freedata controls buffer ownership. |
 
-- [`document\sheet\codepage_decode`](../../docs/core_catalog/bindings/document.lm2#L105345)
-- [`document\sheet\get_string`](../../docs/core_catalog/bindings/document.lm2#L105378)
-- [`document\sheet\transcode_utf16_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L105332)
-- [`document\sheet\unicode_decode`](../../docs/core_catalog/bindings/document.lm2#L105350)
-- [`document\sheet\verbose`](../../docs/core_catalog/bindings/document.lm2#L105596)
-- [`document\sheet\xls`](../../docs/core_catalog/bindings/document.lm2#L105628)
-- [`document\sheet\xls_close_WB`](../../docs/core_catalog/bindings/document.lm2#L105529)
-- [`document\sheet\xls_close_WS`](../../docs/core_catalog/bindings/document.lm2#L105571)
-- [`document\sheet\xls_close_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L105519)
-- [`document\sheet\xls_getCSS`](../../docs/core_catalog/bindings/document.lm2#L105534)
-- [`document\sheet\xls_getError`](../../docs/core_catalog/bindings/document.lm2#L105435)
-- [`document\sheet\xls_getVersion`](../../docs/core_catalog/bindings/document.lm2#L105413)
-- [`document\sheet\xls_open`](../../docs/core_catalog/bindings/document.lm2#L105477)
-- [`document\sheet\xls_open_buffer`](../../docs/core_catalog/bindings/document.lm2#L105364)
-- [`document\sheet\xls_open_file`](../../docs/core_catalog/bindings/document.lm2#L105489)
-- [`document\sheet\xls_parseWorkBook`](../../docs/core_catalog/bindings/document.lm2#L105539)
-- [`document\sheet\xls_set_formula_hander`](../../docs/core_catalog/bindings/document.lm2#L105424)
-- [`document\sheet\xls_showBOF`](../../docs/core_catalog/bindings/document.lm2#L105446)
-- [`document\sheet\xls_showBookInfo`](../../docs/core_catalog/bindings/document.lm2#L105544)
-- [`document\sheet\xls_showFont`](../../docs/core_catalog/bindings/document.lm2#L105499)
-- [`document\sheet\xls_showFormat`](../../docs/core_catalog/bindings/document.lm2#L105509)
-- [`document\sheet\xls_showXF`](../../docs/core_catalog/bindings/document.lm2#L105606)
-- [`document\sheet\xls_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L105549)
-- [`document\sheet\xlsxioread_close`](../../docs/core_catalog/bindings/document.lm2#L106095)
-- [`document\sheet\xlsxioread_free`](../../docs/core_catalog/bindings/document.lm2#L106182) — free memory allocated by the library
-- [`document\sheet\xlsxioread_get_version`](../../docs/core_catalog/bindings/document.lm2#L106215)
-- [`document\sheet\xlsxioread_get_version_string`](../../docs/core_catalog/bindings/document.lm2#L106079) — get xlsxio_write version string
-- [`document\sheet\xlsxioread_open`](../../docs/core_catalog/bindings/document.lm2#L106192)
-- [`document\sheet\xlsxioread_open_filehandle`](../../docs/core_catalog/bindings/document.lm2#L105916)
-- [`document\sheet\xlsxioread_open_memory`](../../docs/core_catalog/bindings/document.lm2#L106069) — open .xlsx from memory buffer
-- [`document\sheet\xlsxioread_process`](../../docs/core_catalog/bindings/document.lm2#L106008) — process all rows and columns of a worksheet in an .xlsx file
-- [`document\sheet\xlsxiowrite_close`](../../docs/core_catalog/bindings/document.lm2#L106105)
-- [`document\sheet\xlsxiowrite_get_version`](../../docs/core_catalog/bindings/document.lm2#L106220)
-- [`document\sheet\xlsxiowrite_get_version_string`](../../docs/core_catalog/bindings/document.lm2#L106084) — get xlsxio_write version string
-- [`document\sheet\xlsxiowrite_open`](../../docs/core_catalog/bindings/document.lm2#L106203) — create and open .xlsx file
+- [`document\sheet\codepage_decode`](../../docs/core_catalog/bindings/document.lm2#L94726)
+
+  Convert BIFF5 string or compressed BIFF8 string to the encoding desired by the workbook. Returns a NUL-terminated string
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\codepage_decode(s := input_s; len := input_len; pWB := input_pWB)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlstool.c:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/src/xlstool.c#L325) · [xlstool.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L42)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_f91225f3e3679465).
+
+- [`document\sheet\get_string`](../../docs/core_catalog/bindings/document.lm2#L94710)
+
+  Read and decode string
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\get_string(s := input_s; len := input_len; is2 := input_is2; pWB := input_pWB)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlstool.c:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/src/xlstool.c#L391) · [xlstool.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L45)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_4d6e3214891075f1).
+
+- [`document\sheet\transcode_utf16_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L94693)
+
+  Convert unicode string to UTF-8
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\transcode_utf16_to_utf8(s := input_s; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlstool.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/src/xlstool.c#L352) · [xlstool.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L44)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_01b131cd2962fa7a).
+
+- [`document\sheet\unicode_decode`](../../docs/core_catalog/bindings/document.lm2#L94734)
+
+  Convert unicode string to the encoding desired by the workbook
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\unicode_decode(s := input_s; len := input_len; pWB := input_pWB)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlstool.c:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/src/xlstool.c#L360) · [xlstool.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L43)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_be2c6a85a71d6ef9).
+
+- [`document\sheet\verbose`](../../docs/core_catalog/bindings/document.lm2#L94910)
+
+  Display string if in debug mode
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\verbose(str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlstool.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/src/xlstool.c#L140) · [xlstool.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L40)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_7c4fafdf5f185b00).
+
+- [`document\sheet\xls`](../../docs/core_catalog/bindings/document.lm2#L94653)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls(debug := input_debug)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xls.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L69)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_98e5bc973eafaddd).
+
+- [`document\sheet\xls_close_WB`](../../docs/core_catalog/bindings/document.lm2#L94877)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_close_WB(pWB := input_pWB)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xls.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L80)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_d67d553341954d94).
+
+- [`document\sheet\xls_close_WS`](../../docs/core_catalog/bindings/document.lm2#L94900)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_close_WS(pWS := input_pWS)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xls.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L87)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_1821ddb66162cc4a).
+
+- [`document\sheet\xls_close_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L94839)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_close_summaryInfo(pSI := input_pSI)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xls.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L90)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_bea9aa3ea4ae67f0).
+
+- [`document\sheet\xls_getCSS`](../../docs/core_catalog/bindings/document.lm2#L94869)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_getCSS(pWB := input_pWB)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlstool.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L56)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_d84bf9d1ce5965e3).
+
+- [`document\sheet\xls_getError`](../../docs/core_catalog/bindings/document.lm2#L94634)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_getError(code := input_code)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xls.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L67)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_2cacd2a0f64e557d).
+
+- [`document\sheet\xls_getVersion`](../../docs/core_catalog/bindings/document.lm2#L94812)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_getVersion()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [xls.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L66)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_30011475b41714eb).
+
+- [`document\sheet\xls_open`](../../docs/core_catalog/bindings/document.lm2#L94579)
+
+  Historical API
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_open(file := input_file; charset := input_charset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xls.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L82) · [xls.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L83)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_522df0bb30c79432).
+
+- [`document\sheet\xls_open_buffer`](../../docs/core_catalog/bindings/document.lm2#L94750)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_open_buffer(data := input_data; data_len := input_data_len; charset := input_charset; outError := input_outError)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xls.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L78)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_fd9de24b3fa4b246).
+
+- [`document\sheet\xls_open_file`](../../docs/core_catalog/bindings/document.lm2#L94680)
+
+  Preferred API charset - convert 16bit strings within the spread sheet to this 8-bit encoding (UTF-8 default)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_open_file(file := input_file; charset := input_charset; outError := input_outError)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xls.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L75) · [xls.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L77)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_c3173d4f986fb965).
+
+- [`document\sheet\xls_parseWorkBook`](../../docs/core_catalog/bindings/document.lm2#L94849)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_parseWorkBook(pWB := input_pWB)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xls.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L72)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_cb8934b986ec8584).
+
+- [`document\sheet\xls_set_formula_hander`](../../docs/core_catalog/bindings/document.lm2#L94643)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_set_formula_hander(handler := input_handler)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xls.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L70)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_4a03f59f5356a653).
+
+- [`document\sheet\xls_showBOF`](../../docs/core_catalog/bindings/document.lm2#L94821)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_showBOF(bof := input_bof)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlstool.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L57)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_8a0df3afbdacee4a).
+
+- [`document\sheet\xls_showBookInfo`](../../docs/core_catalog/bindings/document.lm2#L94882)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_showBookInfo(pWB := input_pWB)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlstool.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L48)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_b918a3a435f86934).
+
+- [`document\sheet\xls_showFont`](../../docs/core_catalog/bindings/document.lm2#L94606)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_showFont(font := input_font)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlstool.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L52)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_350c63804c7d8663).
+
+- [`document\sheet\xls_showFormat`](../../docs/core_catalog/bindings/document.lm2#L94615)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_showFormat(format := input_format)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlstool.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L54)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_61d28ee1b1af92fa).
+
+- [`document\sheet\xls_showXF`](../../docs/core_catalog/bindings/document.lm2#L94830)
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_showXF(xf := input_xf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlstool.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L53)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_dedeebe76c3fb80a).
+
+- [`document\sheet\xls_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L94860)
+
+  http://poi.apache.org/hpsf/internals.html or google "DocumentSummaryInformation and UserDefined Property Sets" and look for MSDN hits
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\libxls\xls_summaryInfo(pWB := input_pWB)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xls.c:1757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/src/xls.c#L1757) · [xls.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L89)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_530214781561285b).
+
+- [`document\sheet\xlsxioread_close`](../../docs/core_catalog/bindings/document.lm2#L95009)
+
+  close .xlsx file
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_close(handle := input_handle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L120) · [xlsxio_read.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L124)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_11a525c6caed3e82).
+
+- [`document\sheet\xlsxioread_free`](../../docs/core_catalog/bindings/document.lm2#L95369)
+
+  free memory allocated by the library
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_free(data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L315) · [xlsxio_read.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L320)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_2eb5cd088f181547).
+
+- [`document\sheet\xlsxioread_get_version`](../../docs/core_catalog/bindings/document.lm2#L95384)
+
+  get xlsxio_write version
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_get_version(pmajor := input_pmajor; pminor := input_pminor; pmicro := input_pmicro)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L80) · [xlsxio_read.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L86)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_0e69d1224d59f5f8).
+
+- [`document\sheet\xlsxioread_get_version_string`](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_1c4ef32bf739d583)
+
+  get xlsxio_write version string
+
+  **Result:** version string
+
+  **Call form:** C99 f() does not establish the argument contract
+
+  Source: [xlsxio_read.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L88) · [xlsxio_read.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L92)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_1c4ef32bf739d583).
+
+- [`document\sheet\xlsxioread_open`](../../docs/core_catalog/bindings/document.lm2#L94998)
+
+  open .xlsx file
+
+  **Result:** read handle for .xlsx object or NULL on error
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_open(filename := input_filename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L97) · [xlsxio_read.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L102)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_210bdec5f25235a8).
+
+- [`document\sheet\xlsxioread_open_filehandle`](../../docs/core_catalog/bindings/document.lm2#L95135)
+
+  open .xlsx file
+
+  **Result:** read handle for .xlsx object or NULL on error
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_open_filehandle(filehandle := input_filehandle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L104) · [xlsxio_read.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L109)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_c8d6d5641837eaad).
+
+- [`document\sheet\xlsxioread_open_memory`](../../docs/core_catalog/bindings/document.lm2#L95358)
+
+  open .xlsx from memory buffer
+
+  **Result:** read handle for .xlsx object or NULL on error
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_open_memory(data := input_data; datalen := input_datalen; freedata := input_freedata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L111) · [xlsxio_read.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L118)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_107dec41e596c56e).
+
+- [`document\sheet\xlsxioread_process`](../../docs/core_catalog/bindings/document.lm2#L95173)
+
+  process all rows and columns of a worksheet in an .xlsx file
+
+  **Result:** zero on success, non-zero on error
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxioread_process(handle := input_handle; sheetname := input_sheetname; flags := input_flags; cell_callback := input_cell_callback; row_callback := input_row_callback; callbackdata := input_callbackdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_read.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L186) · [xlsxio_read.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L197)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_849fdb384d78db55).
+
+- [`document\sheet\xlsxiowrite_close`](../../docs/core_catalog/bindings/document.lm2#L95113)
+
+  close .xlsx file
+
+  **Result:** zero on success, non-zero on error
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxiowrite_close(handle := input_handle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_write.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L90) · [xlsxio_write.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L95)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_c7dab37e1f0e013c).
+
+- [`document\sheet\xlsxiowrite_get_version`](../../docs/core_catalog/bindings/document.lm2#L95392)
+
+  get xlsxio_write version
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxiowrite_get_version(pmajor := input_pmajor; pminor := input_pminor; pmicro := input_pmicro)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_write.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/lib/xlsxio_write.c#L70) · [xlsxio_write.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L65)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_7532dd7e7737976d).
+
+- [`document\sheet\xlsxiowrite_get_version_string`](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_17dde5691e77b755)
+
+  get xlsxio_write version string
+
+  **Result:** version string
+
+  **Call form:** C99 f() does not establish the argument contract
+
+  Source: [xlsxio_write.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L73) · [xlsxio_write.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L77)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_17dde5691e77b755).
+
+- [`document\sheet\xlsxiowrite_open`](../../docs/core_catalog/bindings/document.lm2#L94987)
+
+  create and open .xlsx file
+
+  **Result:** write handle for .xlsx object or NULL on error
+
+  **Call shape:**
+
+  ```lm2
+  document\sheet\xlsxio\xlsxiowrite_open(filename := input_filename; sheetname := input_sheetname)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [xlsxio_write.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L82) · [xlsxio_write.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L88)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_1dadf87a7cf6a4cc).
 
 [All operator groups](../operators.en.md)

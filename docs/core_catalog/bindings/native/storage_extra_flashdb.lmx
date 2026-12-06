@@ -1,0 +1,482 @@
+C99Native_storage_extra_flashdb:
+    []char: component "storage_extra:flashdb"
+    Types:
+        lmx_storage_extra_flashdb_readonly_char_d065d4fb05:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_storage_extra_flashdb_readonly_void_0460b1d34e:
+            []char: source "const void *"
+            []char: role "parameter"
+        lmx_storage_extra_flashdb_struct_fdb_default_kv_df22e78474:
+            []char: source "struct fdb_default_kv *"
+            []char: role "parameter"
+    Entries:
+        capi_4a16a46d0f1341e9:
+            []char: symbol "fdb_blob_make"
+            []char: header "flashdb.h"
+            []char: signature "fdb_blob_t fdb_blob_make ( fdb_blob_t blob , const void * value_buf , size_t buf_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fdb_blob_t"
+            size_t: line 45
+            Aliases:
+                []char: item0 "lmx_storage_extra_flashdb_readonly_void_0460b1d34e"
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_3d736e02188a006b:
+            []char: symbol "fdb_blob_read"
+            []char: header "flashdb.h"
+            []char: signature "size_t fdb_blob_read ( fdb_db_t db , fdb_blob_t blob )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 46
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_53cb14645e095a52:
+            []char: symbol "fdb_calc_crc32"
+            []char: header "flashdb.h"
+            []char: signature "uint32_t fdb_calc_crc32 ( uint32_t crc , const void * buf , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint32_t"
+            size_t: line 74
+            Aliases:
+                []char: item0 "lmx_storage_extra_flashdb_readonly_void_0460b1d34e"
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_98e496e51cb69bb3:
+            []char: symbol "fdb_kv_del"
+            []char: header "flashdb.h"
+            []char: signature "fdb_err_t fdb_kv_del ( fdb_kvdb_t db , const char * key )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fdb_err_t"
+            size_t: line 53
+            Aliases:
+                []char: item0 "lmx_storage_extra_flashdb_readonly_char_d065d4fb05"
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_3fc2f12d82f1df10:
+            []char: symbol "fdb_kv_get"
+            []char: header "flashdb.h"
+            []char: signature "char * fdb_kv_get ( fdb_kvdb_t db , const char * key )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 50
+            Aliases:
+                []char: item0 "lmx_storage_extra_flashdb_readonly_char_d065d4fb05"
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_1b5fc2e51410825f:
+            []char: symbol "fdb_kv_get_blob"
+            []char: header "flashdb.h"
+            []char: signature "size_t fdb_kv_get_blob ( fdb_kvdb_t db , const char * key , fdb_blob_t blob )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 52
+            Aliases:
+                []char: item0 "lmx_storage_extra_flashdb_readonly_char_d065d4fb05"
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_35b1e5bc84f6024a:
+            []char: symbol "fdb_kv_get_obj"
+            []char: header "flashdb.h"
+            []char: signature "fdb_kv_t fdb_kv_get_obj ( fdb_kvdb_t db , const char * key , fdb_kv_t kv )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fdb_kv_t"
+            size_t: line 54
+            Aliases:
+                []char: item0 "lmx_storage_extra_flashdb_readonly_char_d065d4fb05"
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_2ad149b4b16779bc:
+            []char: symbol "fdb_kv_iterate"
+            []char: header "flashdb.h"
+            []char: signature "bool fdb_kv_iterate ( fdb_kvdb_t db , fdb_kv_iterator_t itr )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 59
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_815edbea5ceb9f87:
+            []char: symbol "fdb_kv_iterator_init"
+            []char: header "flashdb.h"
+            []char: signature "fdb_kv_iterator_t fdb_kv_iterator_init ( fdb_kvdb_t db , fdb_kv_iterator_t itr )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fdb_kv_iterator_t"
+            size_t: line 58
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_d2bff7ccd8c25c97:
+            []char: symbol "fdb_kv_print"
+            []char: header "flashdb.h"
+            []char: signature "void fdb_kv_print ( fdb_kvdb_t db )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 57
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_06c2c98d9b511577:
+            []char: symbol "fdb_kv_set"
+            []char: header "flashdb.h"
+            []char: signature "fdb_err_t fdb_kv_set ( fdb_kvdb_t db , const char * key , const char * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fdb_err_t"
+            size_t: line 49
+            Aliases:
+                []char: item0 "lmx_storage_extra_flashdb_readonly_char_d065d4fb05"
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_70bb472b684b63b9:
+            []char: symbol "fdb_kv_set_blob"
+            []char: header "flashdb.h"
+            []char: signature "fdb_err_t fdb_kv_set_blob ( fdb_kvdb_t db , const char * key , fdb_blob_t blob )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fdb_err_t"
+            size_t: line 51
+            Aliases:
+                []char: item0 "lmx_storage_extra_flashdb_readonly_char_d065d4fb05"
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_628fca2eb651acab:
+            []char: symbol "fdb_kv_set_default"
+            []char: header "flashdb.h"
+            []char: signature "fdb_err_t fdb_kv_set_default ( fdb_kvdb_t db )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fdb_err_t"
+            size_t: line 56
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_c205c0f8b5997740:
+            []char: symbol "fdb_kv_to_blob"
+            []char: header "flashdb.h"
+            []char: signature "fdb_blob_t fdb_kv_to_blob ( fdb_kv_t kv , fdb_blob_t blob )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fdb_blob_t"
+            size_t: line 55
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_779431ee1686438b:
+            []char: symbol "fdb_kvdb_check"
+            []char: header "flashdb.h"
+            []char: signature "fdb_err_t fdb_kvdb_check ( fdb_kvdb_t db )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fdb_err_t"
+            size_t: line 37
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_a5f7f34f4267829a:
+            []char: symbol "fdb_kvdb_control"
+            []char: header "flashdb.h"
+            []char: signature "void fdb_kvdb_control ( fdb_kvdb_t db , int cmd , void * arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 36
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_6806010c766cf349:
+            []char: symbol "fdb_kvdb_deinit"
+            []char: header "flashdb.h"
+            []char: signature "fdb_err_t fdb_kvdb_deinit ( fdb_kvdb_t db )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fdb_err_t"
+            size_t: line 38
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_8a77e48d180e5fbd:
+            []char: symbol "fdb_kvdb_init"
+            []char: header "flashdb.h"
+            []char: signature "fdb_err_t fdb_kvdb_init ( fdb_kvdb_t db , const char * name , const char * path , struct fdb_default_kv * default_kv , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fdb_err_t"
+            size_t: line 34
+            Aliases:
+                []char: item0 "lmx_storage_extra_flashdb_readonly_char_d065d4fb05"
+                []char: item1 "lmx_storage_extra_flashdb_struct_fdb_default_kv_df22e78474"
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_53d690312f4cd225:
+            []char: symbol "fdb_tsdb_control"
+            []char: header "flashdb.h"
+            []char: signature "void fdb_tsdb_control ( fdb_tsdb_t db , int cmd , void * arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 41
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_f2202867f1de65bf:
+            []char: symbol "fdb_tsdb_deinit"
+            []char: header "flashdb.h"
+            []char: signature "fdb_err_t fdb_tsdb_deinit ( fdb_tsdb_t db )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fdb_err_t"
+            size_t: line 42
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_ca803d6e3eef0857:
+            []char: symbol "fdb_tsdb_init"
+            []char: header "flashdb.h"
+            []char: signature "fdb_err_t fdb_tsdb_init ( fdb_tsdb_t db , const char * name , const char * path , fdb_get_time get_time , size_t max_len , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fdb_err_t"
+            size_t: line 39
+            Aliases:
+                []char: item0 "lmx_storage_extra_flashdb_readonly_char_d065d4fb05"
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_623cac68d2242bb3:
+            []char: symbol "fdb_tsl_append"
+            []char: header "flashdb.h"
+            []char: signature "fdb_err_t fdb_tsl_append ( fdb_tsdb_t db , fdb_blob_t blob )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fdb_err_t"
+            size_t: line 62
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_6bd71d10c64285be:
+            []char: symbol "fdb_tsl_append_with_ts"
+            []char: header "flashdb.h"
+            []char: signature "fdb_err_t fdb_tsl_append_with_ts ( fdb_tsdb_t db , fdb_blob_t blob , fdb_time_t timestamp )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fdb_err_t"
+            size_t: line 63
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_ab0d367b26e8894d:
+            []char: symbol "fdb_tsl_clean"
+            []char: header "flashdb.h"
+            []char: signature "void fdb_tsl_clean ( fdb_tsdb_t db )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 70
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_6895792beda91572:
+            []char: symbol "fdb_tsl_iter"
+            []char: header "flashdb.h"
+            []char: signature "void fdb_tsl_iter ( fdb_tsdb_t db , fdb_tsl_cb cb , void * cb_arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 64
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_7079b27bf2efbd99:
+            []char: symbol "fdb_tsl_iter_by_time"
+            []char: header "flashdb.h"
+            []char: signature "void fdb_tsl_iter_by_time ( fdb_tsdb_t db , fdb_time_t from , fdb_time_t to , fdb_tsl_cb cb , void * cb_arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 66
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_6eb072a33ab15218:
+            []char: symbol "fdb_tsl_iter_reverse"
+            []char: header "flashdb.h"
+            []char: signature "void fdb_tsl_iter_reverse ( fdb_tsdb_t db , fdb_tsl_cb cb , void * cb_arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 65
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_f546146fef060058:
+            []char: symbol "fdb_tsl_max_blob_count"
+            []char: header "flashdb.h"
+            []char: signature "size_t fdb_tsl_max_blob_count ( fdb_tsdb_t db )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 68
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_bd98824c7c76f034:
+            []char: symbol "fdb_tsl_query_count"
+            []char: header "flashdb.h"
+            []char: signature "size_t fdb_tsl_query_count ( fdb_tsdb_t db , fdb_time_t from , fdb_time_t to , fdb_tsl_status_t status )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 67
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_42139e95233cfaf0:
+            []char: symbol "fdb_tsl_set_status"
+            []char: header "flashdb.h"
+            []char: signature "fdb_err_t fdb_tsl_set_status ( fdb_tsdb_t db , fdb_tsl_t tsl , fdb_tsl_status_t status )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fdb_err_t"
+            size_t: line 69
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_b78d80e43a83c1f6:
+            []char: symbol "fdb_tsl_to_blob"
+            []char: header "flashdb.h"
+            []char: signature "fdb_blob_t fdb_tsl_to_blob ( fdb_tsl_t tsl , fdb_blob_t blob )"
+            []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fdb_blob_t"
+            size_t: line 71
+            Conditions:
+                []char: item0 "ifndef _FLASHDB_H_"
+            Targets:
+                []char: item0 "LMX::flashdb"
+        capi_7623fd8e8d7d9abc:
+            []char: symbol "lmx_fdb_set_callbacks"
+            []char: header "lmx_flashdb_callbacks.h"
+            []char: signature "static inline void lmx_fdb_set_callbacks ( fdb_db_t db , lmx_fdb_callback lock , lmx_fdb_callback unlock )"
+            []char: source "third_party/lmx_c99_compact/extensions/storage_extra/config/lmx_flashdb_callbacks.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 7
+            Conditions:
+                []char: item0 "ifndef LMX_FLASHDB_CALLBACKS_H"
+            Targets:
+                []char: item0 "LMX::flashdb"

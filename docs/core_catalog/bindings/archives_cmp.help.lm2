@@ -1,0 +1,76 @@
+C99Help_archives_cmp:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "archives:cmp"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/archives_cmp.lmx"
+    []char: methodGuide "help/archives_cmp.md#method-capi_08f8746b69de6589"
+    Brief:
+        []char: title "CMP MessagePack"
+        []char: summary "Read and write MessagePack through caller-supplied I/O callbacks. The context borrows those callbacks and their storage."
+        []char: operation "Read the MessagePack specification version supported by this CMP snapshot."
+        []char: nativeSymbol "cmp_mp_version"
+        []char: cDeclaration "uint32_t cmp_mp_version ( void )"
+        []char: nativeResult "uint32_t"
+        []char: resultModel "c.uint32_t"
+        []char: adapterResult "c.uint32_t"
+        []char: version "v20"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "CMP — MessagePack"
+            []char: summary "Чтение и запись MessagePack через функции ввода-вывода, переданные вызывающим кодом. Контекст заимствует эти функции и связанные с ними данные."
+            []char: operation "Чтение поддерживаемой версии спецификации MessagePack."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        []char: entry "capi_08f8746b69de6589"
+        []char: adapter "document\\binary\\cmp_mp_version"
+        []char: call "document\\binary\\cmp_mp_version"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: c.uint32_t
+            run:
+                return: document\binary\cmp_mp_version()
+    ---
+    Tests:
+        []char: file "archives_cmp.help.lm2"
+        []char: entry "C99Help_archives_cmp\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_archives_cmp\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Read the MessagePack specification version supported by this CMP snapshot."
+        behavior:
+            return: int
+            check:
+                c.uint32_t: actual00 C99Help_archives_cmp\Examples\usage\run()
+                if: actual00 != (5)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cmp/cmp.c"
+            int: line 28
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "mp_version is the constant 5."
+            []char: sha256 "ae3beb50d7dedd9b697c3229a63c407693e5c75176659c09c9295f5e74b8c46c"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cmp/cmp.c"
+            int: line 803
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "cmp_mp_version returns mp_version."
+            []char: sha256 "ae3beb50d7dedd9b697c3229a63c407693e5c75176659c09c9295f5e74b8c46c"
+        upstream000:
+            []char: url "https://codeload.github.com/camgunz/cmp/tar.gz/v20"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/camgunz/cmp/releases/tag/v20"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

@@ -12,12 +12,12 @@ Specify the size and alignment before allocating memory. Use the returned block 
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L4968) | Strings, memory and portable standard-library operations. |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5129) | Memory, strings, containers, files and system services. |
-| TLSF | [Help](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6207) | Fast memory allocation and release within supplied pools. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L3614) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L4755) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5921) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L3589) | Strings, memory and portable standard-library operations. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L3702) | Memory, strings, containers, files and system services. |
+| TLSF | [Help](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L4427) | Fast memory allocation and release within supplied pools. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L2506) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L3429) | Additional APR services: encoding, containers, XML and data access. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L4280) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Contents
 
@@ -42,9 +42,56 @@ Operations use an explicitly supplied memory range and size.
 
 SDL_GetNumAllocations takes no arguments and returns the number of outstanding SDL allocations.
 
-- [`os\memory\GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L6075) — Get the number of outstanding (unfreed) allocations.
-- [`os\memory\mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L4090) — Remove a mmap'ed.
-- [`os\memory\shm_delete`](../../docs/core_catalog/bindings/os.lm2#L4043) — Delete named resource associated with a shared memory segment, preventing attachments to the resource.
+- [`os\memory\GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L4365)
+
+  Get the number of outstanding (unfreed) allocations.
+
+  **Result:** the number of allocations or -1 if allocation counting is
+  disabled.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\sdl\GetNumAllocations()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [SDL_stdinc.h:1625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1625) · [SDL_stdinc.h:1635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1635)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_900cb5182f3b5292).
+
+- [`os\memory\mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L3183)
+
+  Remove a mmap'ed.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\mmap_delete(mm := input_mm)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_mmap.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L148) · [apr_mmap.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L152)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e551359168b3cee5).
+
+- [`os\memory\shm_delete`](../../docs/core_catalog/bindings/os.lm2#L3273)
+
+  Delete named resource associated with a shared memory segment, preventing attachments to the resource. This function is only supported on platforms which support name-based shared memory segments, and will return APR_ENOTIMPL on platforms without such support. Removing the file while the shm is in use is not entirely portable, caller may use this to enhance obscurity of the resource, but be prepared for the call to fail, and for concurrent attempts to create a resource of the same name to also fail. The pool cleanup of apr_shm_create (apr_shm_destroy) also removes the named resource.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\shm_delete(m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_shm.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L139) · [apr_shm.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L152)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_435f3c6374cb57ba).
 
 ### Alignment and sizes
 
@@ -60,14 +107,131 @@ Size and alignment boundaries determine valid block placement.
 
 Tlsf_alloc_overhead and tlsf_pool_overhead take no arguments and return per-block and per-pool overhead in bytes.
 
-- [`os\memory\aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L6045) — Allocate memory aligned to a specific alignment.
-- [`os\memory\aligned_free`](../../docs/core_catalog/bindings/os.lm2#L6028) — Free memory allocated by SDL_aligned_alloc().
-- [`os\memory\allocator_align`](../../docs/core_catalog/bindings/os.lm2#L3693) — Get the true size that would be allocated for the given size (including the header and alignment).
-- [`os\memory\alloc_align`](../../docs/core_catalog/bindings/os.lm2#L5149)
-- [`os\memory\alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L5214)
-- [`os\memory\pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L5296)
-- [`os\memory\tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L6363)
-- [`os\memory\tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L6369)
+- [`os\memory\aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L4395)
+
+  Allocate memory aligned to a specific alignment.
+
+  **Result:** a pointer to the aligned memory, or NULL if allocation failed.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\sdl\aligned_alloc(alignment := input_alignment; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_stdinc.h:1583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1583) · [SDL_stdinc.h:1605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1605)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e7412534ed4ce2e3).
+
+- [`os\memory\aligned_free`](../../docs/core_catalog/bindings/os.lm2#L4375)
+
+  Free memory allocated by SDL_aligned_alloc().
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\sdl\aligned_free(mem := input_mem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_stdinc.h:1607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1607) · [SDL_stdinc.h:1623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1623)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f1fa6e8c39feaf99).
+
+- [`os\memory\allocator_align`](../../docs/core_catalog/bindings/os.lm2#L2610)
+
+  Get the true size that would be allocated for the given size (including the header and alignment).
+
+  **Result:** The aligned size (or zero on apr_size_t overflow)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\allocator_align(allocator := input_allocator; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_allocator.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L107) · [apr_allocator.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L114)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_82781adb4160f8d7).
+
+- [`os\memory\alloc_align`](../../docs/core_catalog/bindings/os.lm2#L3736)
+
+  Is this a decent default alignment?
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\alloc_align(a := input_a; size := input_size; alignment := input_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1108](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1108) · [gb.h:1117](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1117)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_84885a0d3159e4fc).
+
+- [`os\memory\alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L3793)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\alloc_copy_align(a := input_a; src := input_src; size := input_size; alignment := input_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1126](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1126)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8f86347cb8ce3ca7).
+
+- [`os\memory\pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L4117)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\pool_init_align(pool := input_pool; backing := input_backing; num_blocks := input_num_blocks; block_size := input_block_size; block_align := input_block_align)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1211](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1211)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_1a07ee3ae2b9eafa).
+
+- [`os\memory\tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L4583)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_alloc_overhead()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [tlsf.h:77](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L77)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_77116bb8edac684c).
+
+- [`os\memory\tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L4600)
+
+  * Overhead of the TLSF structures in a given memory block passed to * tlsf_add_pool, equal to the overhead of a free block and the * sentinel block.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_pool_overhead()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [tlsf.c:965](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.c#L965) · [tlsf.h:76](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L76)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_2bbccca5cf0ba6e6).
 
 ### Allocation and resizing
 
@@ -83,23 +247,268 @@ Allocation specifies block size; resizing follows the supported content-preserva
 | `a`, `str`, `len` | Str is the input string. Alloc_str copies through NUL; alloc_str_len takes a byte length and writes NUL at result[len]. The bundled implementation reads len + 1 bytes from str, so that range must be accessible. |
 | `data`, `header`, `size` | The gb allocation header belongs to data. Allocation_header locates it before data; fill stores size in header and marks the padding up to data. These operations require gb’s matching allocation layout. |
 
-- [`os\memory\calloc`](../../docs/core_catalog/bindings/os.lm2#L6056) — Allocate a zero-initialized array.
-- [`os\memory\malloc`](../../docs/core_catalog/bindings/os.lm2#L6066)
-- [`os\memory\realloc`](../../docs/core_catalog/bindings/os.lm2#L5985) — Change the size of allocated memory.
-- [`os\memory\palloc`](../../docs/core_catalog/bindings/os.lm2#L3714) — Allocate a block of memory from a pool
-- [`os\memory\palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3761) — Debug version of apr_palloc
-- [`os\memory\pcalloc`](../../docs/core_catalog/bindings/os.lm2#L3719)
-- [`os\memory\pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3766) — Debug version of apr_pcalloc
-- [`os\memory\rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L4789) — Allocate memory from the block of relocatable memory and initialize it to zero.
-- [`os\memory\rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L4794) — Allocate memory from the block of relocatable memory.
-- [`os\memory\rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L4807) — Realloc memory from the block of relocatable memory.
-- [`os\memory\alloc`](../../docs/core_catalog/bindings/os.lm2#L5136)
-- [`os\memory\alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L5227)
-- [`os\memory\alloc_str`](../../docs/core_catalog/bindings/os.lm2#L5172)
-- [`os\memory\alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L5239)
-- [`os\memory\allocation_header`](../../docs/core_catalog/bindings/os.lm2#L5527)
-- [`os\memory\allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L5441)
-- [`os\memory\lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L5049)
+- [`os\memory\calloc`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c0457dbc035b5e93)
+
+  Allocate a zero-initialized array.
+
+  **Result:** a pointer to the allocated array, or NULL if allocation failed.
+
+  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+
+  Source: [SDL_stdinc.h:1344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1344) · [SDL_stdinc.h:1367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1367)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c0457dbc035b5e93).
+
+- [`os\memory\malloc`](../../docs/core_catalog/bindings/os.lm2#L4406)
+
+  Allocate uninitialized memory.
+
+  **Result:** a pointer to the allocated memory, or NULL if allocation failed.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\sdl\malloc(size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_stdinc.h:1316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1316) · [SDL_stdinc.h:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1342)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6b7924152eee87ab).
+
+- [`os\memory\realloc`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_08b6082efee87b15)
+
+  Change the size of allocated memory.
+
+  **Result:** a pointer to the newly allocated memory, or NULL if allocation
+  failed.
+
+  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+
+  Source: [SDL_stdinc.h:1369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1369) · [SDL_stdinc.h:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1407)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_08b6082efee87b15).
+
+- [`os\memory\palloc`](../../docs/core_catalog/bindings/os.lm2#L2685)
+
+  Allocate a block of memory from a pool
+
+  **Result:** The allocated memory
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\palloc(p := input_p; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L424) · [apr_pools.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L430)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4da0de8c89ad291c).
+
+- [`os\memory\palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L2709)
+
+  Debug version of apr_palloc
+
+  **Result:** See: apr_palloc
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\palloc_debug(p := input_p; size := input_size; file_line := input_file_line)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L436) · [apr_pools.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L444)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e919df55963b99fa).
+
+- [`os\memory\pcalloc`](../../docs/core_catalog/bindings/os.lm2#L2693)
+
+  Allocate a block of memory from a pool and set all of the memory to 0
+
+  **Result:** The allocated memory
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pcalloc(p := input_p; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L456) · [apr_pools.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L463)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ef2fd7c12939a8ae).
+
+- [`os\memory\pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L2718)
+
+  Debug version of apr_pcalloc
+
+  **Result:** See: apr_pcalloc
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pcalloc_debug(p := input_p; size := input_size; file_line := input_file_line)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L468) · [apr_pools.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L476)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_721b6d3df265bbf9).
+
+- [`os\memory\rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L3477)
+
+  Allocate memory from the block of relocatable memory and initialize it to zero.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr_util\rmm_calloc(rmm := input_rmm; reqsize := input_reqsize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_rmm.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L97) · [apr_rmm.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L102)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_550e422b805d0719).
+
+- [`os\memory\rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L3484)
+
+  Allocate memory from the block of relocatable memory.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr_util\rmm_malloc(rmm := input_rmm; reqsize := input_reqsize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_rmm.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L82) · [apr_rmm.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L87)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_79be1dcd7b38e37c).
+
+- [`os\memory\rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L3512)
+
+  Realloc memory from the block of relocatable memory.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr_util\rmm_realloc(rmm := input_rmm; entity := input_entity; reqsize := input_reqsize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_rmm.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L89) · [apr_rmm.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L95)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d0a88c3024ebeec0).
+
+- [`os\memory\alloc`](../../docs/core_catalog/bindings/os.lm2#L3721)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\alloc(a := input_a; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1118](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1118)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_640823b8a8b3840e).
+
+- [`os\memory\alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L3777)
+
+  For gb_resize, should the use need to pass the old_size or only the new_size?
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\alloc_copy(a := input_a; src := input_src; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1123](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1123) · [gb.h:1125](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1125)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e7517c7da0606cd9).
+
+- [`os\memory\alloc_str`](../../docs/core_catalog/bindings/os.lm2#L3748)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\alloc_str(a := input_a; str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1127](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1127)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9d4908fbcd11540b).
+
+- [`os\memory\alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L3762)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\alloc_str_len(a := input_a; str := input_str; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1128](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1128)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7b1f3afbd10e3cd9).
+
+- [`os\memory\allocation_header`](../../docs/core_catalog/bindings/os.lm2#L4138)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\allocation_header(data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1225](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1225)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_547bf89fb8748a84).
+
+- [`os\memory\allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L4002)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\allocation_header_fill(header := input_header; data := input_data; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1226](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1226)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3cf8fa56d67fb8fe).
+
+- [`os\memory\lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L3685)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\ea_libc\lmx_ea_calloc(count := input_count; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lmx_ea_libc.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L58)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_1d19b0ee2943cd26).
 
 ### Completion and release
 
@@ -113,12 +522,93 @@ Completion operations close an exchange or release resources owned by an object.
 | `arena` | Gb_arena_free releases arena storage through its backing allocator when present; externally supplied arena memory does not acquire that owner automatically. |
 | `fl`, `start`, `size` | Gb_free_list_init initializes free list fl over size bytes of external memory at start. |
 
-- [`os\memory\sdl\free`](../../docs/core_catalog/bindings/os.lm2#L6033)
-- [`os\memory\rmm_free`](../../docs/core_catalog/bindings/os.lm2#L4778) — Free allocation returned by apr_rmm_malloc or apr_rmm_calloc.
-- [`os\memory\arena_free`](../../docs/core_catalog/bindings/os.lm2#L5517)
-- [`os\memory\free`](../../docs/core_catalog/bindings/os.lm2#L5161)
-- [`os\memory\free_all`](../../docs/core_catalog/bindings/os.lm2#L5486)
-- [`os\memory\free_list_init`](../../docs/core_catalog/bindings/os.lm2#L5429)
+- [`os\memory\sdl\free`](../../docs/core_catalog/bindings/os.lm2#L4381)
+
+  Free allocated memory.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\sdl\free(mem := input_mem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_stdinc.h:1409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1409) · [SDL_stdinc.h:1427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1427)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55a93018638c32ca).
+
+- [`os\memory\rmm_free`](../../docs/core_catalog/bindings/os.lm2#L3451)
+
+  Free allocation returned by apr_rmm_malloc or apr_rmm_calloc.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr_util\rmm_free(rmm := input_rmm; entity := input_entity)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_rmm.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L104) · [apr_rmm.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L109)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_36ebf50e001f6120).
+
+- [`os\memory\arena_free`](../../docs/core_catalog/bindings/os.lm2#L4162)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\arena_free(arena := input_arena)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1169](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1169)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_47c0340f15a3bed5).
+
+- [`os\memory\free`](../../docs/core_catalog/bindings/os.lm2#L3804)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\free(a := input_a; ptr := input_ptr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1119](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1119)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_964286874dec6ba1).
+
+- [`os\memory\free_all`](../../docs/core_catalog/bindings/os.lm2#L3709)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\free_all(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1120](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1120)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_47cf9a5382d7c9db).
+
+- [`os\memory\free_list_init`](../../docs/core_catalog/bindings/os.lm2#L4085)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\free_list_init(fl := input_fl; start := input_start; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1263](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1263)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ba7cb8f4fdd48743).
 
 ### Pools and block allocation
 
@@ -143,71 +633,1026 @@ A pool gives memory a shared lifetime or allocates blocks from a supplied region
 
 APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no arguments. Clearing a pool may invoke its registered handlers.
 
-- [`os\memory\allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L3698) — Allocate a block of mem from the allocator
-- [`os\memory\allocator_create`](../../docs/core_catalog/bindings/os.lm2#L3947) — Create a new allocator
-- [`os\memory\allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L3952)
-- [`os\memory\allocator_free`](../../docs/core_catalog/bindings/os.lm2#L3973) — Free a list of blocks of mem, giving them back to the allocator.
-- [`os\memory\allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L3703) — Set the current threshold at which the allocator should start giving blocks back to the system.
-- [`os\memory\allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L3957) — Get the mutex currently set for the allocator
-- [`os\memory\allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L3984) — Set a mutex for the allocator to use
-- [`os\memory\allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L3962) — Get the current owner of the allocator
-- [`os\memory\allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L3995)
-- [`os\memory\pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L4180) — Get the abort function associated with the specified pool.
-- [`os\memory\pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L3621) — Set the function to be called when an allocation failure occurs. @remark If the program wants APR to exit on a memory allocation error, then this function can be called to set the callback to use (for performing cleanup and then exiting).
-- [`os\memory\pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L4185) — Find the pool's allocator
-- [`os\memory\pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L3868) — Replace the child cleanup function of a previously registered cleanup.
-- [`os\memory\pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L3915) — Run all registered child cleanups, in preparation for an exec() call in a forked child -- close files, etc., but *don't* flush I/O buffers, *don't* wait for subprocesses, and *don't* free any memory.
-- [`os\memory\pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L3779)
-- [`os\memory\pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L4005) — An empty cleanup function.
-- [`os\memory\pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3873) — Register a function to be called when a pool is cleared or destroyed
-- [`os\memory\pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L3784)
-- [`os\memory\pool_clear`](../../docs/core_catalog/bindings/os.lm2#L4138) — Clear all memory in the pool and run all the cleanups.
-- [`os\memory\pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L4154) — Debug version of apr_pool_clear.
-- [`os\memory\pool_create`](../../docs/core_catalog/bindings/os.lm2#L4128)
-- [`os\memory\pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L4112)
-- [`os\memory\pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L3676)
-- [`os\memory\pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3658)
-- [`os\memory\pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3905) — Create a new pool.
-- [`os\memory\pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3854) — Debug version of apr_pool_create_ex.
-- [`os\memory\pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L4117)
-- [`os\memory\pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L3681) — Create a new unmanaged pool.
-- [`os\memory\pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3663) — Debug version of apr_pool_create_unmanaged_ex.
-- [`os\memory\pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L4143)
-- [`os\memory\pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L4159) — Debug version of apr_pool_destroy.
-- [`os\memory\pool_find`](../../docs/core_catalog/bindings/os.lm2#L4080) — Find a pool from something allocated in it.
-- [`os\memory\pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L3920) — Initialize the internal structures required to use pools.
-- [`os\memory\pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L3937) — Determine if pool a is an ancestor of pool b.
-- [`os\memory\pool_join`](../../docs/core_catalog/bindings/os.lm2#L4170) — Guarantee that a subpool has the same lifetime as the parent.
-- [`os\memory\pool_lock`](../../docs/core_catalog/bindings/os.lm2#L3644)
-- [`os\memory\pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L3633) — Report the number of bytes currently in the pool
-- [`os\memory\pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L4190) — Get the parent pool of the specified pool.
-- [`os\memory\pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3796) — Register a function to be called when a pool is cleared or destroyed.
-- [`os\memory\pool_tag`](../../docs/core_catalog/bindings/os.lm2#L4201) — Tag a pool (give it a name)
-- [`os\memory\pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L3925) — Release the internal structures required to use pools.
-- [`os\memory\pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L4017)
-- [`os\memory\pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L3887) — Set the data associated with the current pool
-- [`os\memory\pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L3892) — Set the data associated with the current pool
-- [`os\memory\arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L5507)
-- [`os\memory\arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L5313)
-- [`os\memory\arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5341)
-- [`os\memory\free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L5537)
-- [`os\memory\free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L5318)
-- [`os\memory\free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5375)
-- [`os\memory\heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L5475)
-- [`os\memory\heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L5323)
-- [`os\memory\pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L5547)
-- [`os\memory\pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L5328)
-- [`os\memory\pool_free`](../../docs/core_catalog/bindings/os.lm2#L5552)
-- [`os\memory\pool_init`](../../docs/core_catalog/bindings/os.lm2#L5281)
-- [`os\memory\tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L6240)
-- [`os\memory\tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L6300)
-- [`os\memory\tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L6289)
-- [`os\memory\tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L6227)
-- [`os\memory\tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L6320)
-- [`os\memory\tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L6264)
-- [`os\memory\tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L6252)
-- [`os\memory\tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L6331)
-- [`os\memory\tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L6215)
+- [`os\memory\allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L2622)
+
+  Allocate a block of mem from the allocator
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\allocator_alloc(allocator := input_allocator; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_allocator.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L86) · [apr_allocator.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L92)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_318d11e9d0f69b86).
+
+- [`os\memory\allocator_create`](../../docs/core_catalog/bindings/os.lm2#L3296)
+
+  Create a new allocator
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\allocator_create(allocator := input_allocator)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_allocator.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L69) · [apr_allocator.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L74)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_875643dd310abb71).
+
+- [`os\memory\allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L3172)
+
+  Destroy an allocator Any memnodes not given back to the allocator prior to destroying will _not_ be free()d.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\allocator_destroy(allocator := input_allocator)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_allocator.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L77) · [apr_allocator.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L83)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f3aaa74a489016b3).
+
+- [`os\memory\allocator_free`](../../docs/core_catalog/bindings/os.lm2#L2646)
+
+  Free a list of blocks of mem, giving them back to the allocator. The list is typically terminated by a memnode with its next field set to NULL.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\allocator_free(allocator := input_allocator; memnode := input_memnode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_allocator.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L96) · [apr_allocator.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L103)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_270d86c1591665e0).
+
+- [`os\memory\allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L2633)
+
+  Set the current threshold at which the allocator should start giving blocks back to the system.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\allocator_max_free_set(allocator := input_allocator; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_allocator.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L141) · [apr_allocator.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L147)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_833d8e9dc148ec00).
+
+- [`os\memory\allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L3163)
+
+  Get the mutex currently set for the allocator
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\allocator_mutex_get(allocator := input_allocator)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_allocator.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L163) · [apr_allocator.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L167)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e44fc3456354c4f3).
+
+- [`os\memory\allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L2671)
+
+  Set a mutex for the allocator to use
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\allocator_mutex_set(allocator := input_allocator; mutex := input_mutex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_allocator.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L154) · [apr_allocator.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L159)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0b8c6b15c455b603).
+
+- [`os\memory\allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L3153)
+
+  Get the current owner of the allocator
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\allocator_owner_get(allocator := input_allocator)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_allocator.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L134) · [apr_allocator.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L138)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8a0710ee47396f9b).
+
+- [`os\memory\allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L2659)
+
+  XXX: see if we can come up with something a bit better. Currently you can make a pool an owner, but if the pool doesn't use the allocator the allocator will never be destroyed.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\allocator_owner_set(allocator := input_allocator; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_allocator.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L125) · [apr_allocator.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L130)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_74411d37e3b45a0f).
+
+- [`os\memory\pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L3249)
+
+  Get the abort function associated with the specified pool.
+
+  **Result:** The abort function for the given pool.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_abort_get(pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L502) · [apr_pools.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L507)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b070189d90fa1695).
+
+- [`os\memory\pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L2555)
+
+  Set the function to be called when an allocation failure occurs. If the program wants APR to exit on a memory allocation error, then this function can be called to set the callback to use (for performing cleanup and then exiting). If this function is not called, then APR will return an error and expect the calling program to deal with the error accordingly.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_abort_set(abortfunc := input_abortfunc; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L490) · [apr_pools.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L498)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_db2ca0eee6fd6981).
+
+- [`os\memory\pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L3259)
+
+  Find the pool's allocator
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_allocator_get(pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L350) · [apr_pools.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L354)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_639abca20c8ad815).
+
+- [`os\memory\pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L2770)
+
+  Replace the child cleanup function of a previously registered cleanup.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_child_cleanup_set(p := input_p; data := input_data; plain_cleanup := input_plain_cleanup; child_cleanup := input_child_cleanup)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L667) · [apr_pools.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L679)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_580a134934c66df9).
+
+- [`os\memory\pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L3124)
+
+  Run all registered child cleanups, in preparation for an exec() call in a forked child -- close files, etc., but *don't* flush I/O buffers, *don't* wait for subprocesses, and *don't* free any memory.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_cleanup_for_exec()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [apr_pools.h:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L709) · [apr_pools.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L715)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c24379bca1948eb0).
+
+- [`os\memory\pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L2794)
+
+  Remove a previously registered cleanup function.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_cleanup_kill(p := input_p; data := input_data; cleanup := input_cleanup)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L651) · [apr_pools.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L663)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4116059f17dec9ea).
+
+- [`os\memory\pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L3142)
+
+  An empty cleanup function.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_cleanup_null(data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L700) · [apr_pools.h:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L707)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_386e1f35338c8740).
+
+- [`os\memory\pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L2780)
+
+  Register a function to be called when a pool is cleared or destroyed
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_cleanup_register(p := input_p; data := input_data; plain_cleanup := input_plain_cleanup; child_cleanup := input_child_cleanup)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L619) · [apr_pools.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L628)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2f79ced5aab73f05).
+
+- [`os\memory\pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L2847)
+
+  Run the specified cleanup function immediately and unregister it.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_cleanup_run(p := input_p; data := input_data; cleanup := input_cleanup)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L685) · [apr_pools.h:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L696)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0a859421a8778e76).
+
+- [`os\memory\pool_clear`](../../docs/core_catalog/bindings/os.lm2#L3220)
+
+  Clear all memory in the pool and run all the cleanups. This also destroys all subpools. This does not actually free the memory, it just allows the pool to re-use this memory for the next allocation.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_clear(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L357) · [apr_pools.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L365)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_145dfedb678bf212).
+
+- [`os\memory\pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L2733)
+
+  Debug version of apr_pool_clear. Only available when APR_POOL_DEBUG is defined. Call this directly if you have your apr_pool_clear calls in a wrapper function and wish to override the file_line argument to reflect the caller of your wrapper function. If you do not have apr_pool_clear in a wrapper, trust the macro and don't call apr_pool_destroy_clear directly.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_clear_debug(p := input_p; file_line := input_file_line)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L367) · [apr_pools.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L380)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e3dd53daabcb4e6d).
+
+- [`os\memory\pool_create`](../../docs/core_catalog/bindings/os.lm2#L2985)
+
+  Create a new pool. This function is thread-safe, in the sense that multiple threads can safely create subpools of the same parent pool concurrently. Similarly, a subpool can be created by one thread at the same time that another thread accesses the parent pool.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_create(newpool := input_newpool; parent := input_parent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L301) · [apr_pools.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L314)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4e896e8777faf2b5).
+
+- [`os\memory\pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L3307)
+
+  Create a new unmanaged pool.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_create_core(newpool := input_newpool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L327) · [apr_pools.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L332)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_033469b03fb18737).
+
+- [`os\memory\pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L2929)
+
+  Create a new pool.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_create_core_ex(newpool := input_newpool; abort_fn := input_abort_fn; allocator := input_allocator)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L202) · [apr_pools.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L206)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fd68067c798b54f6).
+
+- [`os\memory\pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L2957)
+
+  Debug version of apr_pool_create_core_ex.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_create_core_ex_debug(newpool := input_newpool; abort_fn := input_abort_fn; allocator := input_allocator; file_line := input_file_line)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L260) · [apr_pools.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L264)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d9fcf5692234bffe).
+
+- [`os\memory\pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3028)
+
+  Create a new pool. This function is thread-safe, in the sense that multiple threads can safely create subpools of the same parent pool concurrently. Similarly, a subpool can be created by one thread at the same time that another thread accesses the parent pool.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_create_ex(newpool := input_newpool; parent := input_parent; abort_fn := input_abort_fn; allocator := input_allocator)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L181) · [apr_pools.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L196)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4c29962c25cfc890).
+
+- [`os\memory\pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3007)
+
+  Debug version of apr_pool_create_ex. Only available when APR_POOL_DEBUG is defined. Call this directly if you have your apr_pool_create_ex calls in a wrapper function and wish to override the file_line argument to reflect the caller of your wrapper function. If you do not have apr_pool_create_ex in a wrapper, trust the macro and don't call apr_pool_create_ex_debug directly.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_create_ex_debug(newpool := input_newpool; parent := input_parent; abort_fn := input_abort_fn; allocator := input_allocator; file_line := input_file_line)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L231) · [apr_pools.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L247)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f4c521c3410a9d05).
+
+- [`os\memory\pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L3312)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_create_unmanaged(newpool := input_newpool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L333)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a2345c5ec91a6c1f).
+
+- [`os\memory\pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L2940)
+
+  Create a new unmanaged pool. An unmanaged pool is a special pool without a parent; it will NOT be destroyed upon apr_terminate. It must be explicitly destroyed by calling apr_pool_destroy, to prevent memory leaks. Use of this function is discouraged, think twice about whether you really really need it.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_create_unmanaged_ex(newpool := input_newpool; abort_fn := input_abort_fn; allocator := input_allocator)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L210) · [apr_pools.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L226)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6b48a0a89d83f65c).
+
+- [`os\memory\pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L2969)
+
+  Debug version of apr_pool_create_unmanaged_ex. Only available when APR_POOL_DEBUG is defined. Call this directly if you have your apr_pool_create_unmanaged_ex calls in a wrapper function and wish to override the file_line argument to reflect the caller of your wrapper function. If you do not have apr_pool_create_core_ex in a wrapper, trust the macro and don't call apr_pool_create_core_ex_debug directly.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_create_unmanaged_ex_debug(newpool := input_newpool; abort_fn := input_abort_fn; allocator := input_allocator; file_line := input_file_line)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L269) · [apr_pools.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L284)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ef36af741f11d7eb).
+
+- [`os\memory\pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L3227)
+
+  Destroy the pool. This takes similar action as apr_pool_clear() and then frees all the memory. This will actually free the memory
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_destroy(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L389) · [apr_pools.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L395)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_228191a45a91b2fd).
+
+- [`os\memory\pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L2743)
+
+  Debug version of apr_pool_destroy. Only available when APR_POOL_DEBUG is defined. Call this directly if you have your apr_pool_destroy calls in a wrapper function and wish to override the file_line argument to reflect the caller of your wrapper function. If you do not have apr_pool_destroy in a wrapper, trust the macro and don't call apr_pool_destroy_debug directly.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_destroy_debug(p := input_p; file_line := input_file_line)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L397) · [apr_pools.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L410)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bcd8bf9a73c6c582).
+
+- [`os\memory\pool_find`](../../docs/core_catalog/bindings/os.lm2#L2540)
+
+  Find a pool from something allocated in it.
+
+  **Result:** The pool it is allocated in
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_find(mem := input_mem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L770) · [apr_pools.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L775)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_66fe0561c79c44b1).
+
+- [`os\memory\pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L3115)
+
+  Setup all of the internal structures required to use pools Programs do NOT need to call this directly. APR will call this automatically from apr_initialize.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_initialize()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [apr_pools.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L158) · [apr_pools.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L164)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c90d9119c769e4a8).
+
+- [`os\memory\pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L3199)
+
+  Determine if pool a is an ancestor of pool b. if compiled with APR_POOL_DEBUG, this function will also return true if A is a pool which has been guaranteed by the caller (using apr_pool_join) to have a lifetime at least as long as some ancestor of pool B.
+
+  **Result:** True if a is an ancestor of b, NULL is considered an ancestor
+  of all pools.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_is_ancestor(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L518) · [apr_pools.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L529)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3dff6f432232e09d).
+
+- [`os\memory\pool_join`](../../docs/core_catalog/bindings/os.lm2#L3210)
+
+  Guarantee that a subpool has the same lifetime as the parent.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_join(p := input_p; sub := input_sub)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L762) · [apr_pools.h:767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L767)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a48199a06c350de9).
+
+- [`os\memory\pool_lock`](../../docs/core_catalog/bindings/os.lm2#L2832)
+
+  Lock a pool
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_lock(pool := input_pool; flag := input_flag)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L786) · [apr_pools.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L791)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cd866911a67e0599).
+
+- [`os\memory\pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L2821)
+
+  Report the number of bytes currently in the pool
+
+  **Result:** The number of bytes
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_num_bytes(p := input_p; recurse := input_recurse)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L777) · [apr_pools.h:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L783)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_75531af439b99605).
+
+- [`os\memory\pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L3238)
+
+  Get the parent pool of the specified pool.
+
+  **Result:** The parent of the given pool.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_parent_get(pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L510) · [apr_pools.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L515)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3ef48c53a5b202c0).
+
+- [`os\memory\pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L2807)
+
+  Register a function to be called when a pool is cleared or destroyed.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_pre_cleanup_register(p := input_p; data := input_data; plain_cleanup := input_plain_cleanup)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L634) · [apr_pools.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L646)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d982e928f1b828e1).
+
+- [`os\memory\pool_tag`](../../docs/core_catalog/bindings/os.lm2#L2754)
+
+  Tag a pool (give it a name)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_tag(pool := input_pool; tag := input_tag)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L531) · [apr_pools.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L536)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9696868f98f7de64).
+
+- [`os\memory\pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L3131)
+
+  Tear down all of the internal structures required to use pools Programs do NOT need to call this directly. APR will call this automatically from apr_terminate.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_terminate()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [apr_pools.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L166) · [apr_pools.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L172)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b8b357993637937f).
+
+- [`os\memory\pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L2862)
+
+  Return the data associated with the current pool.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_userdata_get(data := input_data; key := input_key; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L594) · [apr_pools.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L600)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d94cf1f5aa14f77b).
+
+- [`os\memory\pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L2587)
+
+  Set the data associated with the current pool
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_userdata_set(data := input_data; key := input_key; cleanup := input_cleanup; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L544) · [apr_pools.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L563)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_37424d303ceb7aa2).
+
+- [`os\memory\pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L2596)
+
+  Set the data associated with the current pool
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\pool_userdata_setn(data := input_data; key := input_key; cleanup := input_cleanup; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_pools.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L569) · [apr_pools.h:588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L588)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e2d1f7c8137ac563).
+
+- [`os\memory\arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L4149)
+
+  Allocation Types: alloc, free_all, resize
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\arena_allocator(arena := input_arena)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1176](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1176) · [gb.h:1177](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1177)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9cdd0166cb081bb6).
+
+- [`os\memory\arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3895)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\arena_allocator_proc(allocator_data := input_allocator_data; type := input_type; size := input_size; alignment := input_alignment; old_memory := input_old_memory; old_size := input_old_size; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1178](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1178)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_75d91ff128c093e5).
+
+- [`os\memory\arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4015)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\arena_init_from_allocator(arena := input_arena; backing := input_backing; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1167](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1167)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_61a4f0cf7bb3aeeb).
+
+- [`os\memory\free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L4173)
+
+  Allocation Types: alloc, free, free_all, resize
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\free_list_allocator(fl := input_fl)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1266](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1266) · [gb.h:1267](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1267)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_aef628cdfdcea739).
+
+- [`os\memory\free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3906)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\free_list_allocator_proc(allocator_data := input_allocator_data; type := input_type; size := input_size; alignment := input_alignment; old_memory := input_old_memory; old_size := input_old_size; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1268](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1268)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ec3ad3398e47f62e).
+
+- [`os\memory\free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4072)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\free_list_init_from_allocator(fl := input_fl; backing := input_backing; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1264](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1264)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_31e1d7e0b369b0af).
+
+- [`os\memory\heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L4128)
+
+  Probably use a custom heap allocator system that doesn't depend on malloc/free Base it off TCMalloc or something else? Or something entirely custom?
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\heap_allocator()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [gb.h:1142](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1142) · [gb.h:1144](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1144)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_37586b9166e0c1d4).
+
+- [`os\memory\heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3917)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\heap_allocator_proc(allocator_data := input_allocator_data; type := input_type; size := input_size; alignment := input_alignment; old_memory := input_old_memory; old_size := input_old_size; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1145](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1145)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a0db980c7b2d80e6).
+
+- [`os\memory\pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L4184)
+
+  Allocation Types: alloc, free
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\pool_allocator(pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1214](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1214) · [gb.h:1215](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1215)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_2e7399b32ed5df54).
+
+- [`os\memory\pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3928)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\pool_allocator_proc(allocator_data := input_allocator_data; type := input_type; size := input_size; alignment := input_alignment; old_memory := input_old_memory; old_size := input_old_size; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1216](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1216)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d4c14a922abdba5b).
+
+- [`os\memory\pool_free`](../../docs/core_catalog/bindings/os.lm2#L4192)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\pool_free(pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1212](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1212)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f411834760b53829).
+
+- [`os\memory\pool_init`](../../docs/core_catalog/bindings/os.lm2#L4100)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\pool_init(pool := input_pool; backing := input_backing; num_blocks := input_num_blocks; block_size := input_block_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1210](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1210)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_34a2f3cb2f451f2c).
+
+- [`os\memory\tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L4513)
+
+  Add/remove memory pools.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_add_pool(tlsf := input_tlsf; mem := input_mem; bytes := input_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tlsf.h:58](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L58) · [tlsf.h:59](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L59)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_a4a44249e1e80267).
+
+- [`os\memory\tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L4435)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_check_pool(pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tlsf.h:84](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L84)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_dbe1c9de6b052ea6).
+
+- [`os\memory\tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L4569)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_create_with_pool(mem := input_mem; bytes := input_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tlsf.h:54](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L54)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_2240c27fdeb3c84b).
+
+- [`os\memory\tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L4498)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_free(tlsf := input_tlsf; ptr := input_ptr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tlsf.h:66](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L66)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_31a02f439095fba3).
+
+- [`os\memory\tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L4445)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_get_pool(tlsf := input_tlsf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tlsf.h:56](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L56)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_1444dfad5bbe19a9).
+
+- [`os\memory\tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L4543)
+
+  malloc/memalign/realloc/free replacements.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_malloc(tlsf := input_tlsf; bytes := input_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tlsf.h:62](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L62) · [tlsf.h:63](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L63)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_461df9bc6b916efa).
+
+- [`os\memory\tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L4530)
+
+  * The TLSF block information provides us with enough information to * provide a reasonably intelligent implementation of realloc, growing or * shrinking the currently allocated block as required. * * This routine handles the somewhat esoteric edge cases of realloc: * - a non-zero size with a null pointer will behave like malloc * - a zero size with a non-null pointer will behave like free * - a request that cannot be satisfied will leave the original buffer * untouched * - an extended buffer size will leave the newly-allocated area with * contents undefined
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_realloc(tlsf := input_tlsf; ptr := input_ptr; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tlsf.c:1195](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.c#L1195) · [tlsf.h:65](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L65)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_c81c88dc3c771f71).
+
+- [`os\memory\tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L4487)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_remove_pool(tlsf := input_tlsf; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tlsf.h:60](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L60)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_d7ec2c6ba1a89a6f).
+
+- [`os\memory\tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L4476)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_walk_pool(pool := input_pool; walker := input_walker; user := input_user)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tlsf.h:81](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L81)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_d07765b0f992f17d).
 
 <a id="purpose-mapping"></a>
 ## Memory mapping and protection
@@ -222,21 +1667,243 @@ Mapping associates a memory region with a resource; protection defines permitted
 
 Tlsf_block_size_min/max takes no arguments and returns internal block-size limits.
 
-- [`os\memory\mmap_create`](../../docs/core_catalog/bindings/os.lm2#L3839) — Create a new mmap'ed file out of an existing APR file.
-- [`os\memory\mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L4102) — Duplicate the specified MMAP.
-- [`os\memory\mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L3809) — Move the pointer into the mmap'ed file to the specified offset.
-- [`os\memory\shm_attach`](../../docs/core_catalog/bindings/os.lm2#L4070) — Attach to a shared memory segment that was created by another process.
-- [`os\memory\shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3823) — Attach to a shared memory segment that was created by another process, with platform-specific processing.
-- [`os\memory\shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L4038) — Retrieve the base address of the shared memory segment.
-- [`os\memory\shm_create`](../../docs/core_catalog/bindings/os.lm2#L3733) — Create and make accessible a shared memory segment with default properties.
-- [`os\memory\shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3748) — Create and make accessible a shared memory segment with platform- specific processing.
-- [`os\memory\shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4048) — Destroy a shared memory segment and associated memory.
-- [`os\memory\shm_detach`](../../docs/core_catalog/bindings/os.lm2#L4053) — Detach from a shared memory segment without destroying it.
-- [`os\memory\shm_remove`](../../docs/core_catalog/bindings/os.lm2#L4028) — Remove named resource associated with a shared memory segment, preventing attachments to the resource, but not destroying it.
-- [`os\memory\shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L4058) — Retrieve the length of a shared memory segment in bytes.
-- [`os\memory\tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L6352)
-- [`os\memory\tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L6365)
-- [`os\memory\tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L6367)
+- [`os\memory\mmap_create`](../../docs/core_catalog/bindings/os.lm2#L2899)
+
+  Create a new mmap'ed file out of an existing APR file.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\mmap_create(newmmap := input_newmmap; file := input_file; offset := input_offset; size := input_size; flag := input_flag; cntxt := input_cntxt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_mmap.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L120) · [apr_mmap.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L133)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bcbf43e70d2837b3).
+
+- [`os\memory\mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L2914)
+
+  Duplicate the specified MMAP.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\mmap_dup(new_mmap := input_new_mmap; old_mmap := input_old_mmap; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_mmap.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L138) · [apr_mmap.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L144)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c72ae732ffed8e59).
+
+- [`os\memory\mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L2877)
+
+  Move the pointer into the mmap'ed file to the specified offset.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\mmap_offset(addr := input_addr; mm := input_mm; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_mmap.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L154) · [apr_mmap.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L160)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_62eede0a35b0dac0).
+
+- [`os\memory\shm_attach`](../../docs/core_catalog/bindings/os.lm2#L3086)
+
+  Attach to a shared memory segment that was created by another process.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\shm_attach(m := input_m; filename := input_filename; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_shm.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L160) · [apr_shm.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L169)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_748a7819af53c4c0).
+
+- [`os\memory\shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3104)
+
+  Attach to a shared memory segment that was created by another process, with platform-specific processing.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\shm_attach_ex(m := input_m; filename := input_filename; pool := input_pool; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_shm.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L173) · [apr_shm.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L183)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_08dba13bfc0dc8c0).
+
+- [`os\memory\shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L2528)
+
+  Retrieve the base address of the shared memory segment. NOTE: This address is only usable within the callers address space, since this API does not guarantee that other attaching processes will maintain the same address mapping.
+
+  **Result:** address, aligned by APR_ALIGN_DEFAULT.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\shm_baseaddr_get(m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_shm.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L195) · [apr_shm.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L204)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_10a659799c0540d3).
+
+- [`os\memory\shm_create`](../../docs/core_catalog/bindings/os.lm2#L3070)
+
+  Create and make accessible a shared memory segment with default properties. A note about Anonymous vs. Named shared memory segments: Not all plaforms support anonymous shared memory segments, but in some cases it is prefered over other types of shared memory implementations. Passing a NULL 'file' parameter to this function will cause the subsystem to use anonymous shared memory segments. If such a system is not available, APR_ENOTIMPL is returned. A note about allocation sizes: On some platforms it is necessary to store some metainformation about the segment within the actual segment. In order to supply the caller with the requested size it may be necessary for the implementation to request a slightly greater segment length from the subsystem. In all cases, the apr_shm_baseaddr_get() function will return the first usable byte of memory.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\shm_create(m := input_m; reqsize := input_reqsize; filename := input_filename; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_shm.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L46) · [apr_shm.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L70)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b0448267e7a093da).
+
+- [`os\memory\shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3050)
+
+  Create and make accessible a shared memory segment with platform- specific processing. A note about Anonymous vs. Named shared memory segments: Not all plaforms support anonymous shared memory segments, but in some cases it is prefered over other types of shared memory implementations. Passing a NULL 'file' parameter to this function will cause the subsystem to use anonymous shared memory segments. If such a system is not available, APR_ENOTIMPL is returned. A note about allocation sizes: On some platforms it is necessary to store some metainformation about the segment within the actual segment. In order to supply the caller with the requested size it may be necessary for the implementation to request a slightly greater segment length from the subsystem. In all cases, the apr_shm_baseaddr_get() function will return the first usable byte of memory.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\shm_create_ex(m := input_m; reqsize := input_reqsize; filename := input_filename; pool := input_pool; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_shm.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L90) · [apr_shm.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L115)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0d92c691e5e3bb4d).
+
+- [`os\memory\shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L3279)
+
+  Destroy a shared memory segment and associated memory.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\shm_destroy(m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_shm.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L154) · [apr_shm.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L158)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_57d7292358fa4c0a).
+
+- [`os\memory\shm_detach`](../../docs/core_catalog/bindings/os.lm2#L3285)
+
+  Detach from a shared memory segment without destroying it.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\shm_detach(m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_shm.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L188) · [apr_shm.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L193)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b0ef60bbcc4775e6).
+
+- [`os\memory\shm_remove`](../../docs/core_catalog/bindings/os.lm2#L2570)
+
+  Remove named resource associated with a shared memory segment, preventing attachments to the resource, but not destroying it. This function is only supported on platforms which support name-based shared memory segments, and will return APR_ENOTIMPL on platforms without such support. Removing the file while the shm is in use is not entirely portable, caller may use this to enhance obscurity of the resource, but be prepared for the call to fail, and for concurrent attempts to create a resource of the same name to also fail. The pool cleanup of apr_shm_create (apr_shm_destroy) also removes the named resource.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\shm_remove(filename := input_filename; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_shm.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L121) · [apr_shm.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L136)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_336c214381fd8f9c).
+
+- [`os\memory\shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L2515)
+
+  Retrieve the length of a shared memory segment in bytes.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr\shm_size_get(m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_shm.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L206) · [apr_shm.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L211)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_09b93b9ae4b68927).
+
+- [`os\memory\tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L4627)
+
+  Returns internal block size, not original request size
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_block_size(ptr := input_ptr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tlsf.h:68](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L68) · [tlsf.h:69](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L69)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_f0d9f2e58c0cf353).
+
+- [`os\memory\tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L4588)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_block_size_max()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [tlsf.h:75](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L75)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_f0d9dcc7295e2083).
+
+- [`os\memory\tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L4593)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_block_size_min()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [tlsf.h:74](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L74)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_7cae2946c705ca8a).
 
 <a id="purpose-bytes"></a>
 ## Byte copying and comparison
@@ -252,22 +1919,240 @@ Operations use specified regions with explicitly supplied lengths.
 | `i`, `j`, `size` | Two writable size-byte ranges whose contents gb_memswap exchanges. |
 | `rmm`, `entity` | The RMM manager and address entity of one of its allocations; offset_get converts the address to an apr_rmm_off_t offset. |
 
-- [`os\memory\SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5999) — Replace SDL's memory allocation functions with a custom set.
-- [`os\memory\memcmp`](../../docs/core_catalog/bindings/os.lm2#L5973) — Compare two buffers of memory.
-- [`os\memory\memcpy`](../../docs/core_catalog/bindings/os.lm2#L5942)
-- [`os\memory\sdl\memmove`](../../docs/core_catalog/bindings/os.lm2#L5947) — Copy memory ranges that might overlap.
-- [`os\memory\sdl\memset`](../../docs/core_catalog/bindings/os.lm2#L5929) — Initialize all bytes of buffer of memory to a specific value.
-- [`os\memory\memset4`](../../docs/core_catalog/bindings/os.lm2#L5960) — Initialize all 32-bit words of buffer of memory to a specific value.
-- [`os\memory\rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L4849) — Compute the offset of a relocatable allocation of memory
-- [`os\memory\memcompare`](../../docs/core_catalog/bindings/os.lm2#L5465)
-- [`os\memory\memcopy`](../../docs/core_catalog/bindings/os.lm2#L5412)
-- [`os\memory\memmove`](../../docs/core_catalog/bindings/os.lm2#L5417)
-- [`os\memory\memset`](../../docs/core_catalog/bindings/os.lm2#L5363)
-- [`os\memory\memswap`](../../docs/core_catalog/bindings/os.lm2#L5453)
-- [`os\memory\lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L5006)
-- [`os\memory\lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L5018)
-- [`os\memory\lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L5023)
-- [`os\memory\lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L4976)
+- [`os\memory\SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4296)
+
+  Replace SDL's memory allocation functions with a custom set.
+
+  **Result:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\sdl\SetMemoryFunctions(malloc_func := input_malloc_func; calloc_func := input_calloc_func; realloc_func := input_realloc_func; free_func := input_free_func)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_stdinc.h:1552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1552) · [SDL_stdinc.h:1578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1578)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d641caaf7fb113a8).
+
+- [`os\memory\memcmp`](../../docs/core_catalog/bindings/os.lm2#L4313)
+
+  Compare two buffers of memory.
+
+  **Result:** less than zero if s1 is "less than" s2, greater than zero if s1 is
+  "greater than" s2, and zero if the buffers match exactly for `len`
+  bytes.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\sdl\memcmp(s1 := input_s1; s2 := input_s2; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_stdinc.h:2677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2677) · [SDL_stdinc.h:2691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2691)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ed7d854fd97afc58).
+
+- [`os\memory\memcpy`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_284709e45d20b3d9)
+
+  Copy non-overlapping memory.
+
+  **Result:** `dst`.
+
+  **Call form:** argument dst: compound C declarator needs source resolution; argument src: compound C declarator needs source resolution
+
+  Source: [SDL_stdinc.h:2487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2487) · [SDL_stdinc.h:2505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2505)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_284709e45d20b3d9).
+
+- [`os\memory\sdl\memmove`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1babe0bd421fc5cb)
+
+  Copy memory ranges that might overlap.
+
+  **Result:** `dst`.
+
+  **Call form:** argument dst: compound C declarator needs source resolution; argument src: compound C declarator needs source resolution
+
+  Source: [SDL_stdinc.h:2544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2544) · [SDL_stdinc.h:2561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2561)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1babe0bd421fc5cb).
+
+- [`os\memory\sdl\memset`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0c24590daabf4da)
+
+  Initialize all bytes of buffer of memory to a specific value.
+
+  **Result:** `dst`.
+
+  **Call form:** argument dst: compound C declarator needs source resolution
+
+  Source: [SDL_stdinc.h:2571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2571) · [SDL_stdinc.h:2589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2589)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0c24590daabf4da).
+
+- [`os\memory\memset4`](../../docs/core_catalog/bindings/os.lm2#L4329)
+
+  Initialize all 32-bit words of buffer of memory to a specific value.
+
+  **Result:** `dst`.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\sdl\memset4(dst := input_dst; val := input_val; dwords := input_dwords)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_memset.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/stdlib/SDL_memset.c#L82) · [SDL_stdinc.h:2591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2591)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_12d4447e44a29330).
+
+- [`os\memory\rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L3497)
+
+  Compute the offset of a relocatable allocation of memory
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr_util\rmm_offset_get(rmm := input_rmm; entity := input_entity)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_rmm.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L119) · [apr_rmm.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L124)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c25aa7678e28dd85).
+
+- [`os\memory\memcompare`](../../docs/core_catalog/bindings/os.lm2#L3852)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\memcompare(s1 := input_s1; s2 := input_s2; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:819](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L819)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_513c04371e168498).
+
+- [`os\memory\memcopy`](../../docs/core_catalog/bindings/os.lm2#L3955)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\memcopy(dest := input_dest; source := input_source; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:816](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L816)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7b4269e649637d2f).
+
+- [`os\memory\memmove`](../../docs/core_catalog/bindings/os.lm2#L3962)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\memmove(dest := input_dest; source := input_source; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:817](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L817)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0be80850377bfa5d).
+
+- [`os\memory\memset`](../../docs/core_catalog/bindings/os.lm2#L3976)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\memset(data := input_data; byte_value := input_byte_value; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:818](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L818)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e2f57d4c3a035723).
+
+- [`os\memory\memswap`](../../docs/core_catalog/bindings/os.lm2#L3989)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\memswap(i := input_i; j := input_j; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:820](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L820)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e7b5a79f907259b0).
+
+- [`os\memory\lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L3601)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\ea_libc\lmx_ea_memcmp(a := input_a; b := input_b; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lmx_ea_libc.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L37)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_e3d3c92578b9a147).
+
+- [`os\memory\lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L3652)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\ea_libc\lmx_ea_memcpy(dst := input_dst; src := input_src; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lmx_ea_libc.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L34)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_195a6386dbe920a8).
+
+- [`os\memory\lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L3659)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\ea_libc\lmx_ea_memmove(dst := input_dst; src := input_src; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lmx_ea_libc.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L35)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_a801a34c83a6bb99).
+
+- [`os\memory\lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L3673)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\ea_libc\lmx_ea_memset(dst := input_dst; value := input_value; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lmx_ea_libc.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L36)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_186cf5fad08173b8).
 
 <a id="purpose-status"></a>
 ## Memory sizes and diagnostics
@@ -288,21 +2173,231 @@ Operations use an explicitly supplied memory range and size.
 | `hay`, `hay_n`, `needle`, `needle_n` | Search for needle_n bytes from needle within hay of hay_n bytes; both ranges may contain NUL. |
 | `data`, `size` | Gb_virtual_memory constructs a descriptor for an existing data/size range. It does not itself allocate or map memory. |
 
-- [`os\memory\GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L6013)
-- [`os\memory\GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L6018) — Get the original set of SDL memory functions.
-- [`os\memory\rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L4773) — Retrieve the physical address of a relocatable allocation of memory
-- [`os\memory\rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L4862) — Attach to a relocatable memory block already managed by the apr_rmm API.
-- [`os\memory\rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L4838) — Detach from the managed block of memory.
-- [`os\memory\rmm_init`](../../docs/core_catalog/bindings/os.lm2#L4822) — Initialize a relocatable memory block to be managed by the apr_rmm API.
-- [`os\memory\arena_check`](../../docs/core_catalog/bindings/os.lm2#L5512)
-- [`os\memory\arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L5400)
-- [`os\memory\arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L5388)
-- [`os\memory\memchr`](../../docs/core_catalog/bindings/os.lm2#L5353)
-- [`os\memory\memrchr`](../../docs/core_catalog/bindings/os.lm2#L5358)
-- [`os\memory\virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L5267)
-- [`os\memory\lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L4988)
-- [`os\memory\lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L5037)
-- [`os\memory\lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L4993)
+- [`os\memory\GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4345)
+
+  Get the current set of SDL memory functions.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\sdl\GetMemoryFunctions(malloc_func := input_malloc_func; calloc_func := input_calloc_func; realloc_func := input_realloc_func; free_func := input_free_func)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_stdinc.h:1530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1530) · [SDL_stdinc.h:1547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1547)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_26abf8a240362665).
+
+- [`os\memory\GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4354)
+
+  Get the original set of SDL memory functions.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\sdl\GetOriginalMemoryFunctions(malloc_func := input_malloc_func; calloc_func := input_calloc_func; realloc_func := input_realloc_func; free_func := input_free_func)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [SDL_malloc.c:6368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/stdlib/SDL_malloc.c#L6368) · [SDL_stdinc.h:1508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1508)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea6512ccfcdfcb2e).
+
+- [`os\memory\rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L3464)
+
+  Retrieve the physical address of a relocatable allocation of memory
+
+  **Result:** address The address, aligned with APR_ALIGN_DEFAULT.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr_util\rmm_addr_get(rmm := input_rmm; entity := input_entity)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_rmm.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L111) · [apr_rmm.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L117)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1c80865e12352976).
+
+- [`os\memory\rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L3549)
+
+  Attach to a relocatable memory block already managed by the apr_rmm API.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr_util\rmm_attach(rmm := input_rmm; lock := input_lock; membuf := input_membuf; cont := input_cont)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_rmm.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L66) · [apr_rmm.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L73)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e3e9a267d77b5f92).
+
+- [`os\memory\rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L3566)
+
+  Detach from the managed block of memory.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr_util\rmm_detach(rmm := input_rmm)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_rmm.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L76) · [apr_rmm.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L80)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_648e56c36331dad3).
+
+- [`os\memory\rmm_init`](../../docs/core_catalog/bindings/os.lm2#L3532)
+
+  Initialize a relocatable memory block to be managed by the apr_rmm API. Both @param membuf and @param memsize must be aligned (for instance using APR_ALIGN_DEFAULT).
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr_util\rmm_init(rmm := input_rmm; lock := input_lock; membuf := input_membuf; memsize := input_memsize; cont := input_cont)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_rmm.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L45) · [apr_rmm.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L56)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b15de209146a276e).
+
+- [`os\memory\arena_check`](../../docs/core_catalog/bindings/os.lm2#L4157)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\arena_check(arena := input_arena)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1173](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1173)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e3651ac62f58b712).
+
+- [`os\memory\arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L4046)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\arena_init_from_memory(arena := input_arena; start := input_start; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1166](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1166)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b72b7620e31681e0).
+
+- [`os\memory\arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L4059)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\arena_init_sub(arena := input_arena; parent_arena := input_parent_arena; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1168](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1168)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e0f877d3ef0b5d67).
+
+- [`os\memory\memchr`](../../docs/core_catalog/bindings/os.lm2#L3866)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\memchr(data := input_data; byte_value := input_byte_value; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:821](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L821)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_4a1aef0335fe53ea).
+
+- [`os\memory\memrchr`](../../docs/core_catalog/bindings/os.lm2#L3873)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\memrchr(data := input_data; byte_value := input_byte_value; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:822](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L822)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_420b6e009dcbd52d).
+
+- [`os\memory\virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L3941)
+
+  /////////////////////////////////////////////////////////////
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\virtual_memory(data := input_data; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:5175](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L5175) · [gb.h:1068](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1068)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_513f092ec8b81038).
+
+- [`os\memory\lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L3615)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\ea_libc\lmx_ea_memchr(src := input_src; value := input_value; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lmx_ea_libc.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L38)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_3b3ba37911e6f72b).
+
+- [`os\memory\lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L3638)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\ea_libc\lmx_ea_memmem(hay := input_hay; hay_n := input_hay_n; needle := input_needle; needle_n := input_needle_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lmx_ea_libc.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L40)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_7d3aad6999a6938d).
+
+- [`os\memory\lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L3622)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\ea_libc\lmx_ea_memrchr(src := input_src; value := input_value; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lmx_ea_libc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L39)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_9aec3123261ce331).
 
 ### Completion and release
 
@@ -312,7 +2407,21 @@ Completion operations close an exchange or release resources owned by an object.
 | --- | --- |
 | `rmm` | The APR RMM manager whose relocatable-region management structures are destroyed; the external buffer remains its owner’s responsibility. |
 
-- [`os\memory\rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4833) — Destroy a managed memory block.
+- [`os\memory\rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L3560)
+
+  Destroy a managed memory block.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr_util\rmm_destroy(rmm := input_rmm)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_rmm.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L60) · [apr_rmm.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L64)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4eee75ff7cdc2c0b).
 
 ### Alignment and sizes
 
@@ -328,28 +2437,142 @@ Size and alignment boundaries determine valid block placement.
 
 Tlsf_align_size and tlsf_size take no arguments and return TLSF’s base alignment and control-structure byte size.
 
-- [`os\memory\rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L4761) — Compute the required overallocation of memory needed to fit n allocs
-- [`os\memory\arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L5251)
-- [`os\memory\arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L5256)
-- [`os\memory\resize`](../../docs/core_catalog/bindings/os.lm2#L5201)
-- [`os\memory\resize_align`](../../docs/core_catalog/bindings/os.lm2#L5187)
-- [`os\memory\virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L5497)
-- [`os\memory\tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L6361)
-- [`os\memory\tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L6277)
-- [`os\memory\tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L6371)
+- [`os\memory\rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L3438)
+
+  Compute the required overallocation of memory needed to fit n allocs
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\apr_util\rmm_overhead_get(n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_rmm.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L126) · [apr_rmm.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L130)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_eba4e2407d9643f6).
+
+- [`os\memory\arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L4027)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\arena_alignment_of(arena := input_arena; alignment := input_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1171](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1171)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7a5618cf5c23ab0d).
+
+- [`os\memory\arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L4033)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\arena_size_remaining(arena := input_arena; alignment := input_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1172](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1172)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7c620084fbf34473).
+
+- [`os\memory\resize`](../../docs/core_catalog/bindings/os.lm2#L3820)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\resize(a := input_a; ptr := input_ptr; old_size := input_old_size; new_size := input_new_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1121](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1121)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3883ebcaccc40bf7).
+
+- [`os\memory\resize_align`](../../docs/core_catalog/bindings/os.lm2#L3838)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\resize_align(a := input_a; ptr := input_ptr; old_size := input_old_size; new_size := input_new_size; alignment := input_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1122](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1122)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_388e80a633a374b2).
+
+- [`os\memory\virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L4202)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\gb\virtual_memory_page_size(alignment_out := input_alignment_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [gb.h:1073](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1073)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_61547321e61465d4).
+
+- [`os\memory\tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L4578)
+
+  **LMX example:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_align_size()
+  ```
+
+  Source-grounded example from the component help. Expected result: 8. Execution: NOT_RUN.
+
+  Source: [tlsf.h:73](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L73)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_3fc7eeb5bb58776d).
+
+- [`os\memory\tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L4557)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_memalign(tlsf := input_tlsf; align := input_align; bytes := input_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tlsf.h:64](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L64)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_95e289a10228409f).
+
+- [`os\memory\tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L4606)
+
+  Overheads/limits of internal structures.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_size()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [tlsf.c:941](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.c#L941) · [tlsf.h:71](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L71)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_3d226a183b34852d).
 
 <a id="example-capi_3fc7eeb5bb58776d"></a>
 #### Example: `os\memory\tlsf_align_size`
 
 Query the pool alignment selected by the target word size.
 
-**Checked values**
-
-| Inputs | Result |
-| --- | --- |
-| No arguments | `8` |
-
-```lmx
+```lm2
 Examples:
     usage:
         return: size_t
@@ -357,14 +2580,21 @@ Examples:
             return: os\memory\tlsf_align_size()
 ```
 
+With these initialized values, the call in CODE is:
+
+```lm2
+C99Help_core_helpers_tlsf\Examples\usage\run()
+```
+
 Conditions of this example:
 
 - The retained implementation uses alignment 4 for its 32-bit profile and 8 for its 64-bit profile. This portable check accepts exactly those two values; an ABI-specific harness may additionally require the one selected by its target.
 
-The example check expects: `8`.
+The check expects the native result: `4` / `8`.
 
-[LMX example](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx#L42) · [LMX test](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx#L55)
+[LMX example](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2#L41) · [LMX test](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2#L53)
 
+Test execution status: `NOT_RUN`.
 
 ### Pools and block allocation
 
@@ -375,8 +2605,50 @@ A pool gives memory a shared lifetime or allocates blocks from a supplied region
 | `mem` | External memory for the TLSF control structure: at least tlsf_size() bytes aligned to tlsf_align_size(). Tlsf_create initializes it in place; add allocation pools separately. |
 | `tlsf` | An initialized TLSF manager. Check returns 0 when consistent. The bundled destroy implementation does not free external memory; its owner must finish using the pools and release that storage. |
 
-- [`os\memory\tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L6310)
-- [`os\memory\tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L6342)
-- [`os\memory\tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L6315)
+- [`os\memory\tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L4455)
+
+  Returns nonzero if any internal consistency check fails.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_check(tlsf := input_tlsf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tlsf.h:82](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L82) · [tlsf.h:83](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L83)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_6cd6e0531a558856).
+
+- [`os\memory\tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L4617)
+
+  Create/destroy a memory pool.
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_create(mem := input_mem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tlsf.h:52](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L52) · [tlsf.h:53](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L53)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_1ee0a5cb384c014b).
+
+- [`os\memory\tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L4463)
+
+  **Call shape:**
+
+  ```lm2
+  os\memory\tlsf\tlsf_destroy(tlsf := input_tlsf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tlsf.h:55](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L55)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_7f5bb61fc008155c).
 
 [All operator groups](../operators.en.md)

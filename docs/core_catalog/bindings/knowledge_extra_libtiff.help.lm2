@@ -1,0 +1,74 @@
+C99Help_knowledge_extra_libtiff:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "knowledge_extra:libtiff"
+    []char: revision "2026-12-06"
+    []char: adapterFile "image.lm2"
+    []char: nativeFile "native/knowledge_extra_libtiff.lmx"
+    []char: methodGuide "help/knowledge_extra_libtiff.md#method-capi_a5bc24f63861b7ce"
+    Brief:
+        []char: title "LogL luminance decoding"
+        []char: summary "Read and write TIFF data and use its color-space conversion helpers."
+        []char: operation "The reserved zero LogL10 sample converts to zero luminance."
+        []char: nativeSymbol "LogL10toY"
+        []char: cDeclaration "extern double LogL10toY ( int )"
+        []char: nativeResult "double"
+        []char: resultModel "double"
+        []char: adapterResult "double"
+        []char: version "4.7.2"
+        []char: license "TIFF permissive license and Berkeley permissive notices with acknowledgment requirement for LZW; port/getopt BSD-3-Clause"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Декодирование яркости LogL"
+            []char: summary "Чтение и запись TIFF и вспомогательные преобразования цветовых пространств."
+            []char: operation "Зарезервированный нулевой отсчёт LogL10 преобразуется в нулевую яркость."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: condition00 "Admit a build with the public LogLuv helper exported; a static internal-only configuration cannot satisfy this binding."
+    ---
+    Fixture:
+        []char: entry "capi_a5bc24f63861b7ce"
+        []char: adapter "image\\tiff\\LogL10toY"
+        []char: call "image\\tiff\\LogL10toY"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "arg1"
+            []char: meaning "Encoded ten-bit luminance sample."
+            []char: valueNotation "0"
+    ---
+    Examples:
+        usage:
+            int: arg1 0
+            return: double
+            run:
+                return: image\tiff\LogL10toY(arg1 := arg1)
+    ---
+    Tests:
+        []char: file "knowledge_extra_libtiff.help.lm2"
+        []char: entry "C99Help_knowledge_extra_libtiff\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_knowledge_extra_libtiff\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "The reserved zero LogL10 sample converts to zero luminance."
+        behavior:
+            return: int
+            check:
+                int: input00_00 0
+                double: actual00 C99Help_knowledge_extra_libtiff\Examples\usage\run(arg1 := input00_00)
+                if: actual00 != (0.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c"
+            int: line 875
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "LogL10toY is exported when LOGLUV_PUBLIC is enabled; its p10==0 branch returns 0."
+            []char: sha256 "21144d655c24e7ef0aea38db8852ec90130b55a003a2f2a0ab54c7f5c5787fa6"
+        upstream000:
+            []char: url "https://download.osgeo.org/libtiff/tiff-4.7.2.tar.gz"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

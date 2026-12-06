@@ -1,0 +1,98 @@
+C99Help_postgresql_postgresql_libpq:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "postgresql:postgresql-libpq"
+    []char: revision "2026-12-06"
+    []char: adapterFile "db.lm2"
+    []char: nativeFile "native/postgresql_postgresql_libpq.lmx"
+    []char: methodGuide "help/postgresql_postgresql_libpq.md#method-capi_167abcbd36f69441"
+    Brief:
+        []char: title "libpq: UTF-8 character byte length"
+        []char: summary "PostgreSQL's C client includes encoding helpers usable without a database connection."
+        []char: operation "Measure the UTF-8 byte length of the euro sign at the start of an admitted string."
+        []char: nativeSymbol "PQmblen"
+        []char: cDeclaration "extern int PQmblen ( const char * s , int encoding )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "18.7"
+        []char: license "PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp)"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "libpq — длина символа UTF-8 в байтах"
+            []char: summary "C-клиент PostgreSQL содержит операции кодировок, доступные без соединения с базой."
+            []char: operation "Измерение длины знака евро в байтах UTF-8 в начале корректной строки."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Supply a valid complete UTF-8 character. PQmblen is a length helper, not a complete string validator."
+        []char: condition01 "The helper borrows the input string and retains no pointer."
+    ---
+    Fixture:
+        []char: entry "capi_167abcbd36f69441"
+        []char: adapter "db\\sql\\PQmblen"
+        []char: call "db\\sql\\PQmblen"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "s"
+            []char: meaning "A readable NUL-terminated UTF-8 string beginning with bytes E2 82 AC for U+20AC."
+        argument01:
+            []char: name "encoding"
+            []char: meaning "The pinned PostgreSQL encoding identifier PG_UTF8."
+            []char: valueNotation "6"
+    ---
+    Examples:
+        usage:
+            c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10: s
+            int: encoding
+            return: int
+            run:
+                return: db\sql\PQmblen(s := s; encoding := encoding)
+    ---
+    Tests:
+        []char: file "postgresql_postgresql_libpq.help.lm2"
+        []char: entry "C99Help_postgresql_postgresql_libpq\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_postgresql_postgresql_libpq\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Measure the UTF-8 byte length of the euro sign at the start of an admitted string."
+        behavior:
+            c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10: s
+            int: encoding
+            return: int
+            check:
+                c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10: input00_00 s
+                int: input00_01 encoding
+                int: actual00 C99Help_postgresql_postgresql_libpq\Examples\usage\run(s := input00_00; encoding := input00_01)
+                if: actual00 != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            int: line 719
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for PQmblen."
+            []char: sha256 "499d984421f5490be016f7d49a8599e7f8be120f0cf80c200e872265064be7c0"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c"
+            int: line 1399
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Delegates to the linked libpq encoding implementation."
+            []char: sha256 "349309d69a08b33a51e6864fad83e1a4abda917bb1658fa8e4b0fb9a0d50cb79"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/postgresql/src/include/mb/pg_wchar.h"
+            int: line 248
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "PG_UTF8 is enum value 6 in the pinned encoding table."
+            []char: sha256 "83d2d3e37627f685dac94fc8fc4549b35099f4acdbd273fe0a4d3cdad735e3c7"
+        upstream000:
+            []char: url "https://ftp.postgresql.org/pub/source/v18.7/postgresql-18.7.tar.bz2"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://www.postgresql.org/docs/18/release-18-7.html"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

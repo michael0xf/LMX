@@ -1,0 +1,1319 @@
+C99Native_text_hash_extra_isocline:
+    []char: component "text_hash_extra:isocline"
+    Types:
+        lmx_text_hash_extra_isocline_readonly_char_0bb453ed32:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_text_hash_extra_isocline_readonly_char_7aab617e5f:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_text_hash_extra_isocline_readonly_char_e2e066f413:
+            []char: source "const char * *"
+            []char: role "parameter"
+        lmx_text_hash_extra_isocline_readonly_ic_completion_env_t_bcb1876fa4:
+            []char: source "const ic_completion_env_t *"
+            []char: role "parameter"
+    Entries:
+        capi_21b85d747195a51c:
+            []char: symbol "ic_add_completion"
+            []char: header "isocline.h"
+            []char: signature "bool ic_add_completion ( ic_completion_env_t * cenv , const char * completion )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 180
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_786036d83e0e4089:
+            []char: symbol "ic_add_completion_ex"
+            []char: header "isocline.h"
+            []char: signature "bool ic_add_completion_ex ( ic_completion_env_t * cenv , const char * completion , const char * display , const char * help )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 189
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_9e8bb2abb1549007:
+            []char: symbol "ic_add_completion_prim"
+            []char: header "isocline.h"
+            []char: signature "bool ic_add_completion_prim ( ic_completion_env_t * cenv , const char * completion , const char * display , const char * help , long delete_before , long delete_after )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 436
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_74fe044a4c08fee3:
+            []char: symbol "ic_add_completions"
+            []char: header "isocline.h"
+            []char: signature "bool ic_add_completions ( ic_completion_env_t * cenv , const char * prefix , const char * * completions )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 197
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+                []char: item1 "lmx_text_hash_extra_isocline_readonly_char_e2e066f413"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_f93fe91368a8df4e:
+            []char: symbol "ic_async_stop"
+            []char: header "isocline.h"
+            []char: signature "bool ic_async_stop ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 595
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_431c8368cb0a34c1:
+            []char: symbol "ic_char_is_digit"
+            []char: header "isocline.h"
+            []char: signature "bool ic_char_is_digit ( const char * s , long len )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 480
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_4f68658d91d0157b:
+            []char: symbol "ic_char_is_filename_letter"
+            []char: header "isocline.h"
+            []char: signature "bool ic_char_is_filename_letter ( const char * s , long len )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 489
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_383867abf4cdf41d:
+            []char: symbol "ic_char_is_hexdigit"
+            []char: header "isocline.h"
+            []char: signature "bool ic_char_is_hexdigit ( const char * s , long len )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 483
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_10c607ac1a8c31d5:
+            []char: symbol "ic_char_is_idletter"
+            []char: header "isocline.h"
+            []char: signature "bool ic_char_is_idletter ( const char * s , long len )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 486
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_b92b4ce8654985ba:
+            []char: symbol "ic_char_is_letter"
+            []char: header "isocline.h"
+            []char: signature "bool ic_char_is_letter ( const char * s , long len )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 477
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_e821a131fb52d595:
+            []char: symbol "ic_char_is_nonseparator"
+            []char: header "isocline.h"
+            []char: signature "bool ic_char_is_nonseparator ( const char * s , long len )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 474
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_179df7be17a1b099:
+            []char: symbol "ic_char_is_nonwhite"
+            []char: header "isocline.h"
+            []char: signature "bool ic_char_is_nonwhite ( const char * s , long len )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 466
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_d86adefe37be8572:
+            []char: symbol "ic_char_is_separator"
+            []char: header "isocline.h"
+            []char: signature "bool ic_char_is_separator ( const char * s , long len )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 471
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_d8ef1e0e6a226db6:
+            []char: symbol "ic_char_is_white"
+            []char: header "isocline.h"
+            []char: signature "bool ic_char_is_white ( const char * s , long len )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 463
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_5905a580de9b7c96:
+            []char: symbol "ic_complete_filename"
+            []char: header "isocline.h"
+            []char: signature "void ic_complete_filename ( ic_completion_env_t * cenv , const char * prefix , char dir_separator , const char * roots , const char * extensions )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 213
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_5c5092158630d737:
+            []char: symbol "ic_complete_qword"
+            []char: header "isocline.h"
+            []char: signature "void ic_complete_qword ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t * fun , ic_is_char_class_fun_t * is_word_char )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 251
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_348e806bef8cd59e:
+            []char: symbol "ic_complete_qword_ex"
+            []char: header "isocline.h"
+            []char: signature "void ic_complete_qword_ex ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t fun , ic_is_char_class_fun_t * is_word_char , char escape_char , const char * quote_chars )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 262
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_1d78493910db1d65:
+            []char: symbol "ic_complete_word"
+            []char: header "isocline.h"
+            []char: signature "void ic_complete_word ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t * fun , ic_is_char_class_fun_t * is_word_char )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 231
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_629408f068cd8c4f:
+            []char: symbol "ic_completion_arg"
+            []char: header "isocline.h"
+            []char: signature "void * ic_completion_arg ( const ic_completion_env_t * cenv )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 418
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_ic_completion_env_t_bcb1876fa4"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_2ba5b3b835203e44:
+            []char: symbol "ic_completion_input"
+            []char: header "isocline.h"
+            []char: signature "const char * ic_completion_input ( ic_completion_env_t * cenv , long * cursor )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_unimplemented"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 415
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_7aab617e5f"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+            Requirements:
+                []char: item0 "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_8b28f10be45f8b3b:
+            []char: symbol "ic_enable_auto_tab"
+            []char: header "isocline.h"
+            []char: signature "bool ic_enable_auto_tab ( bool enable )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 353
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_80c8c2b51174a179:
+            []char: symbol "ic_enable_beep"
+            []char: header "isocline.h"
+            []char: signature "bool ic_enable_beep ( bool enable )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 340
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_e8b4777b3c3a90ca:
+            []char: symbol "ic_enable_brace_insertion"
+            []char: header "isocline.h"
+            []char: signature "bool ic_enable_brace_insertion ( bool enable )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 396
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_15dd6f79bd8d6688:
+            []char: symbol "ic_enable_brace_matching"
+            []char: header "isocline.h"
+            []char: signature "bool ic_enable_brace_matching ( bool enable )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 389
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_24d07236d0cdd56d:
+            []char: symbol "ic_enable_color"
+            []char: header "isocline.h"
+            []char: signature "bool ic_enable_color ( bool enable )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 344
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_622cbac067f022e1:
+            []char: symbol "ic_enable_completion_preview"
+            []char: header "isocline.h"
+            []char: signature "bool ic_enable_completion_preview ( bool enable )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 357
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_2a95c471382a3a05:
+            []char: symbol "ic_enable_highlight"
+            []char: header "isocline.h"
+            []char: signature "bool ic_enable_highlight ( bool enable )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 380
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_2322d43fc14d4e73:
+            []char: symbol "ic_enable_hint"
+            []char: header "isocline.h"
+            []char: signature "bool ic_enable_hint ( bool enable )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 372
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_a2e86ada4ec39d1c:
+            []char: symbol "ic_enable_history_duplicates"
+            []char: header "isocline.h"
+            []char: signature "bool ic_enable_history_duplicates ( bool enable )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 348
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_dfc58e9acc2bffe6:
+            []char: symbol "ic_enable_inline_help"
+            []char: header "isocline.h"
+            []char: signature "bool ic_enable_inline_help ( bool enable )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 367
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_422d348f9b1d291d:
+            []char: symbol "ic_enable_multiline"
+            []char: header "isocline.h"
+            []char: signature "bool ic_enable_multiline ( bool enable )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 335
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_98333dcc06c73619:
+            []char: symbol "ic_enable_multiline_indent"
+            []char: header "isocline.h"
+            []char: signature "bool ic_enable_multiline_indent ( bool enable )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 362
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_687bed36b02f2175:
+            []char: symbol "ic_free"
+            []char: header "isocline.h"
+            []char: signature "void ic_free ( void * p )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 613
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_5f0f01bf97f0d71a:
+            []char: symbol "ic_get_continuation_prompt_marker"
+            []char: header "isocline.h"
+            []char: signature "const char * ic_get_continuation_prompt_marker ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 331
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_7aab617e5f"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_2b0d81eabe873216:
+            []char: symbol "ic_get_prompt_marker"
+            []char: header "isocline.h"
+            []char: signature "const char * ic_get_prompt_marker ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 328
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_7aab617e5f"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_997c2493e3e5d4c7:
+            []char: symbol "ic_has_completions"
+            []char: header "isocline.h"
+            []char: signature "bool ic_has_completions ( const ic_completion_env_t * cenv )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 421
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_ic_completion_env_t_bcb1876fa4"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_9741ce80f92e34e8:
+            []char: symbol "ic_highlight"
+            []char: header "isocline.h"
+            []char: signature "void ic_highlight ( ic_highlight_env_t * henv , long pos , long count , const char * style )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 284
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_d7f50b7bf1ecd77c:
+            []char: symbol "ic_highlight_formatted"
+            []char: header "isocline.h"
+            []char: signature "void ic_highlight_formatted ( ic_highlight_env_t * henv , const char * input , const char * formatted )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 294
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_500d39e44a73e125:
+            []char: symbol "ic_history_add"
+            []char: header "isocline.h"
+            []char: signature "void ic_history_add ( const char * entry )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 141
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_abff5f08250e384c:
+            []char: symbol "ic_history_clear"
+            []char: header "isocline.h"
+            []char: signature "void ic_history_clear ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 138
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_7421b425a9a54bdf:
+            []char: symbol "ic_history_remove_last"
+            []char: header "isocline.h"
+            []char: signature "void ic_history_remove_last ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 135
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_657f2b3320c8eced:
+            []char: symbol "ic_init_custom_alloc"
+            []char: header "isocline.h"
+            []char: signature "void ic_init_custom_alloc ( ic_malloc_fun_t * _malloc , ic_realloc_fun_t * _realloc , ic_free_fun_t * _free )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_unimplemented"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 610
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+            Requirements:
+                []char: item0 "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_bfb5c7eccd0dffdb:
+            []char: symbol "ic_is_token"
+            []char: header "isocline.h"
+            []char: signature "long ic_is_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "long"
+            size_t: line 493
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_641e05dcd89c8be1:
+            []char: symbol "ic_istarts_with"
+            []char: header "isocline.h"
+            []char: signature "bool ic_istarts_with ( const char * s , const char * prefix )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 459
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_5e2f6139bac65a1b:
+            []char: symbol "ic_malloc"
+            []char: header "isocline.h"
+            []char: signature "void * ic_malloc ( size_t sz )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 616
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_6ec3857fc0d04bd9:
+            []char: symbol "ic_match_any_token"
+            []char: header "isocline.h"
+            []char: signature "long ic_match_any_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char , const char * * tokens )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "long"
+            size_t: line 506
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+                []char: item1 "lmx_text_hash_extra_isocline_readonly_char_e2e066f413"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_d6fdec3a5dc59fb4:
+            []char: symbol "ic_match_token"
+            []char: header "isocline.h"
+            []char: signature "long ic_match_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char , const char * token )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "long"
+            size_t: line 499
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_9281e5076b28b044:
+            []char: symbol "ic_next_char"
+            []char: header "isocline.h"
+            []char: signature "long ic_next_char ( const char * s , long pos )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "long"
+            size_t: line 453
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_7bf81d9788fd6f6e:
+            []char: symbol "ic_prev_char"
+            []char: header "isocline.h"
+            []char: signature "long ic_prev_char ( const char * s , long pos )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "long"
+            size_t: line 449
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_9da3a00da448844b:
+            []char: symbol "ic_print"
+            []char: header "isocline.h"
+            []char: signature "void ic_print ( const char * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 92
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_2e76b63a2d3af3e1:
+            []char: symbol "ic_printf"
+            []char: header "isocline.h"
+            []char: signature "void ic_printf ( const char * fmt , ... )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 100
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_8622c71372dcb45a:
+            []char: symbol "ic_println"
+            []char: header "isocline.h"
+            []char: signature "void ic_println ( const char * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 96
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_209ce23533dedb8d:
+            []char: symbol "ic_readline"
+            []char: header "isocline.h"
+            []char: signature "char * ic_readline ( const char * prompt_text )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 64
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_3452f8f3be11817e:
+            []char: symbol "ic_readline_ex"
+            []char: header "isocline.h"
+            []char: signature "char * ic_readline_ex ( const char * prompt_text , ic_completer_fun_t * completer , void * completer_arg , ic_highlight_fun_t * highlighter , void * highlighter_arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 309
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_3393fa33dc42a126:
+            []char: symbol "ic_set_default_completer"
+            []char: header "isocline.h"
+            []char: signature "void ic_set_default_completer ( ic_completer_fun_t * completer , void * arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 172
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_8d62eb5031ab95ec:
+            []char: symbol "ic_set_default_highlighter"
+            []char: header "isocline.h"
+            []char: signature "void ic_set_default_highlighter ( ic_highlight_fun_t * highlighter , void * arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 281
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_92c9323cfd89adde:
+            []char: symbol "ic_set_hint_delay"
+            []char: header "isocline.h"
+            []char: signature "long ic_set_hint_delay ( long delay_ms )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "long"
+            size_t: line 375
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_614d49baf463b821:
+            []char: symbol "ic_set_history"
+            []char: header "isocline.h"
+            []char: signature "void ic_set_history ( const char * fname , long max_entries )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 131
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_a50a297a2d4013fe:
+            []char: symbol "ic_set_insertion_braces"
+            []char: header "isocline.h"
+            []char: signature "void ic_set_insertion_braces ( const char * brace_pairs )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 400
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_80a212c5dc28c113:
+            []char: symbol "ic_set_matching_braces"
+            []char: header "isocline.h"
+            []char: signature "void ic_set_matching_braces ( const char * brace_pairs )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 393
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_d8d999215646486a:
+            []char: symbol "ic_set_prompt_marker"
+            []char: header "isocline.h"
+            []char: signature "void ic_set_prompt_marker ( const char * prompt_marker , const char * continuation_prompt_marker )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 325
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_6c5fcf7acf42bfcd:
+            []char: symbol "ic_set_tty_esc_delay"
+            []char: header "isocline.h"
+            []char: signature "void ic_set_tty_esc_delay ( long initial_delay_ms , long followup_delay_ms )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 386
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_687d1351069a49c0:
+            []char: symbol "ic_starts_with"
+            []char: header "isocline.h"
+            []char: signature "bool ic_starts_with ( const char * s , const char * prefix )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 456
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_5c9430ea973b3a65:
+            []char: symbol "ic_stop_completing"
+            []char: header "isocline.h"
+            []char: signature "bool ic_stop_completing ( const ic_completion_env_t * cenv )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 424
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_ic_completion_env_t_bcb1876fa4"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_cbe84f70431e3246:
+            []char: symbol "ic_strdup"
+            []char: header "isocline.h"
+            []char: signature "const char * ic_strdup ( const char * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 619
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+                []char: item1 "lmx_text_hash_extra_isocline_readonly_char_7aab617e5f"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_38e0ba10921e93bd:
+            []char: symbol "ic_style_close"
+            []char: header "isocline.h"
+            []char: signature "void ic_style_close ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 117
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_5f3f2441b053e3a5:
+            []char: symbol "ic_style_def"
+            []char: header "isocline.h"
+            []char: signature "void ic_style_def ( const char * style_name , const char * fmt )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 111
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_b111cd99f579832a:
+            []char: symbol "ic_style_open"
+            []char: header "isocline.h"
+            []char: signature "void ic_style_open ( const char * fmt )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 114
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_28cc46224cff211a:
+            []char: symbol "ic_term_bold"
+            []char: header "isocline.h"
+            []char: signature "void ic_term_bold ( bool enable )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 549
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_3006fe08e240fc02:
+            []char: symbol "ic_term_color_ansi"
+            []char: header "isocline.h"
+            []char: signature "void ic_term_color_ansi ( bool foreground , int color )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 562
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_e466eb5c034acf7b:
+            []char: symbol "ic_term_color_rgb"
+            []char: header "isocline.h"
+            []char: signature "void ic_term_color_rgb ( bool foreground , uint32_t color )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 566
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_e446d263db9c2f4d:
+            []char: symbol "ic_term_done"
+            []char: header "isocline.h"
+            []char: signature "void ic_term_done ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 525
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_a173d8b3151bc214:
+            []char: symbol "ic_term_flush"
+            []char: header "isocline.h"
+            []char: signature "void ic_term_flush ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 529
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_fbf6ed1ab4f53088:
+            []char: symbol "ic_term_get_color_bits"
+            []char: header "isocline.h"
+            []char: signature "int ic_term_get_color_bits ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 580
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_3957c08faa95c2f2:
+            []char: symbol "ic_term_init"
+            []char: header "isocline.h"
+            []char: signature "void ic_term_init ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 522
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_29f3f8112c79c04e:
+            []char: symbol "ic_term_italic"
+            []char: header "isocline.h"
+            []char: signature "void ic_term_italic ( bool enable )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 555
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_fd31b148a34a0d13:
+            []char: symbol "ic_term_reset"
+            []char: header "isocline.h"
+            []char: signature "void ic_term_reset ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 569
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_e1e6569a5de43718:
+            []char: symbol "ic_term_reverse"
+            []char: header "isocline.h"
+            []char: signature "void ic_term_reverse ( bool enable )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 558
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_9f547aee30db0611:
+            []char: symbol "ic_term_style"
+            []char: header "isocline.h"
+            []char: signature "void ic_term_style ( const char * style )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 546
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_726446a333202550:
+            []char: symbol "ic_term_underline"
+            []char: header "isocline.h"
+            []char: signature "void ic_term_underline ( bool enable )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 552
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_642ef950c2bf7970:
+            []char: symbol "ic_term_vwritef"
+            []char: header "isocline.h"
+            []char: signature "void ic_term_vwritef ( const char * fmt , va_list args )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 543
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_4b36eaa0e0460bc7:
+            []char: symbol "ic_term_write"
+            []char: header "isocline.h"
+            []char: signature "void ic_term_write ( const char * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 532
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_e01127a75d27b729:
+            []char: symbol "ic_term_writef"
+            []char: header "isocline.h"
+            []char: signature "void ic_term_writef ( const char * fmt , ... )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 540
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_1e4f6762a2e26e9d:
+            []char: symbol "ic_term_writeln"
+            []char: header "isocline.h"
+            []char: signature "void ic_term_writeln ( const char * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 536
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"
+        capi_204c76298c197590:
+            []char: symbol "ic_vprintf"
+            []char: header "isocline.h"
+            []char: signature "void ic_vprintf ( const char * fmt , va_list args )"
+            []char: source "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 104
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_isocline_readonly_char_0bb453ed32"
+            Conditions:
+                []char: item0 "ifndef IC_ISOCLINE_H"
+            Targets:
+                []char: item0 "LMX::isocline"

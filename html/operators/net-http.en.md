@@ -12,7 +12,7 @@ The HTTP parser accepts successive message chunks and calls handlers for parsed 
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| llhttp | [Help](../../docs/core_catalog/bindings/http_parser_llhttp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L19346) | Parse HTTP messages incrementally with explicit parser settings and optional synchronous callbacks. |
+| llhttp | [Help](../../docs/core_catalog/bindings/http_parser_llhttp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L14812) | Parse HTTP messages incrementally with explicit parser settings and optional synchronous callbacks. |
 
 ## Contents
 
@@ -30,12 +30,95 @@ Execute advances parsing; state queries read the parsed method or response statu
 | `s`, `parser`, `p`, `endp`, `data`, `len` | S/parser holds parser state. Execute reads len bytes from data; internal_execute takes the half-open range p…endp. |
 | `method`, `status` | The HTTP method or status code whose text name is requested. |
 
-- [`net\http\llhttp__internal_execute`](../../docs/core_catalog/bindings/net.lm2#L19594)
-- [`net\http\llhttp_execute`](../../docs/core_catalog/bindings/net.lm2#L19429)
-- [`net\http\llhttp_get_method`](../../docs/core_catalog/bindings/net.lm2#L19516)
-- [`net\http\llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L19521)
-- [`net\http\llhttp_method_name`](../../docs/core_catalog/bindings/net.lm2#L19450)
-- [`net\http\llhttp_status_name`](../../docs/core_catalog/bindings/net.lm2#L19460)
+- [`net\http\llhttp__internal_execute`](../../docs/core_catalog/bindings/net.lm2#L14912)
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp__internal_execute(s := input_s; p := input_p; endp := input_endp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:43](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L43)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_f5f553635dd4a66a).
+
+- [`net\http\llhttp_execute`](../../docs/core_catalog/bindings/net.lm2#L14954)
+
+  Parse full or partial request/response, invoking user callbacks along the way.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_execute(parser := input_parser; data := input_data; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:662](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L662) · [llhttp.h:679](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L679)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_44faeddefb6da093).
+
+- [`net\http\llhttp_get_method`](../../docs/core_catalog/bindings/net.lm2#L15088)
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_get_method(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:644](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L644)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_1dc35ecb7ae23818).
+
+- [`net\http\llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L15108)
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_get_status_code(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:647](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L647)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_64ca20ce939906db).
+
+- [`net\http\llhttp_method_name`](../../docs/core_catalog/bindings/net.lm2#L14832)
+
+  Returns textual name of HTTP method
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_method_name(method := input_method)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:761](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L761) · [llhttp.h:763](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L763)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_ce7f75bb3e5c46ef).
+
+- [`net\http\llhttp_status_name`](../../docs/core_catalog/bindings/net.lm2#L14843)
+
+  Returns textual name of HTTP status
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_status_name(status := input_status)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:765](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L765) · [llhttp.h:767](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L767)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_5d02424bac4b456d).
 
 <a id="purpose-messages"></a>
 ## Header and body allowances
@@ -44,11 +127,85 @@ These parameters control parser allowances for header and chunked-body formats.
 
 `parser` is the HTTP parser to configure; nonzero `enabled` permits the header/body variation named by the setter, and zero disables it.
 
-- [`net\http\llhttp_set_lenient_chunked_length`](../../docs/core_catalog/bindings/net.lm2#L19353)
-- [`net\http\llhttp_set_lenient_header_value_relaxed`](../../docs/core_catalog/bindings/net.lm2#L19363)
-- [`net\http\llhttp_set_lenient_headers`](../../docs/core_catalog/bindings/net.lm2#L19368)
-- [`net\http\llhttp_set_lenient_optional_crlf_after_chunk`](../../docs/core_catalog/bindings/net.lm2#L19383)
-- [`net\http\llhttp_set_lenient_spaces_after_chunk_size`](../../docs/core_catalog/bindings/net.lm2#L19393)
+- [`net\http\llhttp_set_lenient_chunked_length`](../../docs/core_catalog/bindings/net.lm2#L14967)
+
+  Enables/disables lenient handling of conflicting `Transfer-Encoding` and `Content-Length` headers (disabled by default).
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_set_lenient_chunked_length(parser := input_parser; enabled := input_enabled)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:783](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L783) · [llhttp.h:795](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L795)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_cc46b76c10d86535).
+
+- [`net\http\llhttp_set_lenient_header_value_relaxed`](../../docs/core_catalog/bindings/net.lm2#L14981)
+
+  Enables/disables relaxed handling of unusual characters in header values.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_set_lenient_header_value_relaxed(parser := input_parser; enabled := input_enabled)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:902](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L902) · [llhttp.h:917](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L917)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_2f65aff226b70296).
+
+- [`net\http\llhttp_set_lenient_headers`](../../docs/core_catalog/bindings/net.lm2#L14988)
+
+  Enables/disables lenient header value parsing (disabled by default).
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_set_lenient_headers(parser := input_parser; enabled := input_enabled)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:769](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L769) · [llhttp.h:780](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L780)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_a16a82699c0d314d).
+
+- [`net\http\llhttp_set_lenient_optional_crlf_after_chunk`](../../docs/core_catalog/bindings/net.lm2#L15009)
+
+  Enables/disables lenient handling of chunks not separated via CRLF.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(parser := input_parser; enabled := input_enabled)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:878](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L878) · [llhttp.h:888](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L888)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_90ba1eeeada926c5).
+
+- [`net\http\llhttp_set_lenient_spaces_after_chunk_size`](../../docs/core_catalog/bindings/net.lm2#L15023)
+
+  Enables/disables lenient handling of spaces after chunk size.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(parser := input_parser; enabled := input_enabled)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:890](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L890) · [llhttp.h:900](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L900)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_f59ed200d23fba79).
 
 <a id="purpose-configuration"></a>
 ## State and callbacks
@@ -61,12 +218,95 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `s`, `parser`, `type`, `settings` — S/parser is the state to initialize, reset, or release. Type selects requests, responses, or both. Settings supplies HTTP-event callbacks; settings_init initializes that set.
 
-- [`net\http\llhttp__internal_init`](../../docs/core_catalog/bindings/net.lm2#L19582)
-- [`net\http\llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L19470)
-- [`net\http\llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L19486)
-- [`net\http\llhttp_init`](../../docs/core_catalog/bindings/net.lm2#L19416)
-- [`net\http\llhttp_reset`](../../docs/core_catalog/bindings/net.lm2#L19546)
-- [`net\http\llhttp_settings_init`](../../docs/core_catalog/bindings/net.lm2#L19604)
+- [`net\http\llhttp__internal_init`](../../docs/core_catalog/bindings/net.lm2#L15047)
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp__internal_init(s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:42](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L42)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_93d29046a33fa353).
+
+- [`net\http\llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L14853)
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_alloc(type := input_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:629](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L629)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_9dd697bdc2b0af17).
+
+- [`net\http\llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L15116)
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_free(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:632](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L632)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_1a45d9420e948f62).
+
+- [`net\http\llhttp_init`](../../docs/core_catalog/bindings/net.lm2#L14926)
+
+  Initialize the parser with specific type and user settings.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_init(parser := input_parser; type := input_type; settings := input_settings)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:618](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L618) · [llhttp.h:625](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L625)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_81f11b0f8196b67b).
+
+- [`net\http\llhttp_reset`](../../docs/core_catalog/bindings/net.lm2#L15129)
+
+  Reset an already initialized parser back to the start state, preserving the existing parser type, callback settings, user data, and lenient flags.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_reset(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:652](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L652) · [llhttp.h:656](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L656)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_131c4ec415023bfc).
+
+- [`net\http\llhttp_settings_init`](../../docs/core_catalog/bindings/net.lm2#L15057)
+
+  Initialize the settings object
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_settings_init(settings := input_settings)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:658](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L658) · [llhttp.h:660](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L660)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_0d0f1e482e7441f8).
 
 ### Errors and capabilities
 
@@ -74,11 +314,85 @@ Error codes and text describe operation outcomes; capability information helps s
 
 `parser` holds the parse error and its position. `err` selects a textual code name; `reason` supplies the error explanation.
 
-- [`net\http\llhttp_errno_name`](../../docs/core_catalog/bindings/net.lm2#L19440)
-- [`net\http\llhttp_get_errno`](../../docs/core_catalog/bindings/net.lm2#L19491)
-- [`net\http\llhttp_get_error_pos`](../../docs/core_catalog/bindings/net.lm2#L19496)
-- [`net\http\llhttp_get_error_reason`](../../docs/core_catalog/bindings/net.lm2#L19501)
-- [`net\http\llhttp_set_error_reason`](../../docs/core_catalog/bindings/net.lm2#L19572)
+- [`net\http\llhttp_errno_name`](../../docs/core_catalog/bindings/net.lm2#L14821)
+
+  Returns textual name of error code
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_errno_name(err := input_err)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:757](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L757) · [llhttp.h:759](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L759)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_e06e464571eb92f6).
+
+- [`net\http\llhttp_get_errno`](../../docs/core_catalog/bindings/net.lm2#L14864)
+
+  Returns the latest return error
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_get_errno(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:729](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L729) · [llhttp.h:731](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L731)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_8c3ca10bcbee7957).
+
+- [`net\http\llhttp_get_error_pos`](../../docs/core_catalog/bindings/net.lm2#L14875)
+
+  Returns the pointer to the last parsed byte before the returned error. The pointer is relative to the `data` argument of `llhttp_execute()`.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_get_error_pos(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:749](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L749) · [llhttp.h:755](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L755)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_2652da1b85bbb3c2).
+
+- [`net\http\llhttp_get_error_reason`](../../docs/core_catalog/bindings/net.lm2#L14881)
+
+  Returns the verbal explanation of the latest returned error.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_get_error_reason(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:733](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L733) · [llhttp.h:739](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L739)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_33af83e51fa6f6e4).
+
+- [`net\http\llhttp_set_error_reason`](../../docs/core_catalog/bindings/net.lm2#L14939)
+
+  Assign verbal description to the returned error. Must be called in user callbacks right before returning the errno.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_set_error_reason(parser := input_parser; reason := input_reason)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:741](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L741) · [llhttp.h:747](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L747)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_0bae8ba3bb81dc31).
 
 ### HTTP parsing and state
 
@@ -86,10 +400,69 @@ The parser preserves progress between input chunks and reports parsed message el
 
 `parser` is current HTTP parsing state. Finish signals end of input; pause/resume suspends or continues parsing, and resume_after_upgrade continues after a protocol upgrade.
 
-- [`net\http\llhttp_finish`](../../docs/core_catalog/bindings/net.lm2#L19481)
-- [`net\http\llhttp_pause`](../../docs/core_catalog/bindings/net.lm2#L19541)
-- [`net\http\llhttp_resume`](../../docs/core_catalog/bindings/net.lm2#L19551)
-- [`net\http\llhttp_resume_after_upgrade`](../../docs/core_catalog/bindings/net.lm2#L19556)
+- [`net\http\llhttp_finish`](../../docs/core_catalog/bindings/net.lm2#L15069)
+
+  This method should be called when the other side has no further bytes to send (e.g. shutdown of readable side of the TCP connection.)
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_finish(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:681](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L681) · [llhttp.h:690](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L690)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_9dded0483d0a4c93).
+
+- [`net\http\llhttp_pause`](../../docs/core_catalog/bindings/net.lm2#L15122)
+
+  Make further calls of `llhttp_execute()` return `HPE_PAUSED` and set appropriate error reason.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_pause(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:704](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L704) · [llhttp.h:711](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L711)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_9244f9399ac426ee).
+
+- [`net\http\llhttp_resume`](../../docs/core_catalog/bindings/net.lm2#L15136)
+
+  Might be called to resume the execution after the pause in user's callback. See `llhttp_execute()` above for details.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_resume(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:713](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L713) · [llhttp.h:719](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L719)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_e73446591ec4684b).
+
+- [`net\http\llhttp_resume_after_upgrade`](../../docs/core_catalog/bindings/net.lm2#L15143)
+
+  Might be called to resume the execution after the pause in user's callback. See `llhttp_execute()` above for details.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_resume_after_upgrade(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:721](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L721) · [llhttp.h:727](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L727)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_da432670d3a41cd0).
 
 ### State and parameter queries
 
@@ -97,30 +470,113 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `parser` is the processed HTTP parser; queries read its version, message type, upgrade and body-completion conditions.
 
-- [`net\http\llhttp_get_http_major`](../../docs/core_catalog/bindings/net.lm2#L19506)
-- [`net\http\llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L19511)
-- [`net\http\llhttp_get_type`](../../docs/core_catalog/bindings/net.lm2#L19526)
-- [`net\http\llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L19531)
-- [`net\http\llhttp_message_needs_eof`](../../docs/core_catalog/bindings/net.lm2#L19536)
-- [`net\http\llhttp_should_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L19561)
+- [`net\http\llhttp_get_http_major`](../../docs/core_catalog/bindings/net.lm2#L15078)
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_get_http_major(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:638](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L638)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_1a66d89f3f5099e5).
+
+- [`net\http\llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L15083)
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_get_http_minor(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:641](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L641)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_661b494a129065eb).
+
+- [`net\http\llhttp_get_type`](../../docs/core_catalog/bindings/net.lm2#L15094)
+
+  Some getters required to get stuff from the parser
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_get_type(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [api.c:83](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/src/api.c#L83) · [llhttp.h:635](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L635)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_a7b3dc8ff7a08572).
+
+- [`net\http\llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L15099)
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_get_upgrade(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:650](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L650)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_1ba55d8ab6952440).
+
+- [`net\http\llhttp_message_needs_eof`](../../docs/core_catalog/bindings/net.lm2#L14892)
+
+  Returns `1` if the incoming message is parsed until the last byte, and has to be completed by calling `llhttp_finish()` on EOF
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_message_needs_eof(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:692](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L692) · [llhttp.h:696](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L696)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_f7713a0b53f9415e).
+
+- [`net\http\llhttp_should_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L14898)
+
+  Returns `1` if there might be any other messages following the last that was successfully parsed.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_should_keep_alive(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:698](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L698) · [llhttp.h:702](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L702)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_340745d72b699f0f).
 
 <a id="example-capi_1a66d89f3f5099e5"></a>
-#### Example: `net\http\llhttp_get_http_major`
+#### Call template: `net\http\llhttp_get_http_major`
 
 Read HTTP major version 1 after parsing a complete HTTP/1.1 GET request.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        @c.llhttp_t: parser
+        return: c.uint8_t
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: net\http\llhttp\prepared\llhttp_get_http_major(request := activeRequest)
+            return: net\http\llhttp_get_http_major(parser := parser)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
@@ -130,10 +586,11 @@ Conditions of this example:
 
 - The fixture checks HPE_OK before inspecting version fields and keeps parser settings/callbacks live through parsing.
 
-The example check expects: `1`.
+The check expects the native result: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/http_parser_llhttp.help.lmx#L46) · [LMX test](../../docs/core_catalog/bindings/http_parser_llhttp.help.lmx#L62)
+[LMX example](../../docs/core_catalog/bindings/http_parser_llhttp.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/http_parser_llhttp.help.lm2#L59)
 
+Test execution status: `NOT_RUN`.
 
 ### Message-format allowances
 
@@ -141,11 +598,100 @@ These settings allow specific deviations from the usual HTTP message format.
 
 `parser` is the HTTP parser to configure; nonzero `enabled` permits the message variation named by the setter, and zero disables it.
 
-- [`net\http\llhttp_set_lenient_data_after_close`](../../docs/core_catalog/bindings/net.lm2#L19358)
-- [`net\http\llhttp_set_lenient_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L19373)
-- [`net\http\llhttp_set_lenient_optional_cr_before_lf`](../../docs/core_catalog/bindings/net.lm2#L19378)
-- [`net\http\llhttp_set_lenient_optional_lf_after_cr`](../../docs/core_catalog/bindings/net.lm2#L19388)
-- [`net\http\llhttp_set_lenient_transfer_encoding`](../../docs/core_catalog/bindings/net.lm2#L19398)
-- [`net\http\llhttp_set_lenient_version`](../../docs/core_catalog/bindings/net.lm2#L19403)
+- [`net\http\llhttp_set_lenient_data_after_close`](../../docs/core_catalog/bindings/net.lm2#L14974)
+
+  Enables/disables lenient handling of additional data received after a message ends and keep-alive is disabled.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_set_lenient_data_after_close(parser := input_parser; enabled := input_enabled)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:840](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L840) · [llhttp.h:851](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L851)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_ee52d82ef39b5ba7).
+
+- [`net\http\llhttp_set_lenient_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L14995)
+
+  Enables/disables lenient handling of `Connection: close` and HTTP/1.0 requests responses.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_set_lenient_keep_alive(parser := input_parser; enabled := input_enabled)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:798](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L798) · [llhttp.h:811](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L811)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_20ccef48c479b0ae).
+
+- [`net\http\llhttp_set_lenient_optional_cr_before_lf`](../../docs/core_catalog/bindings/net.lm2#L15002)
+
+  Enables/disables lenient handling of line separators.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(parser := input_parser; enabled := input_enabled)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:865](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L865) · [llhttp.h:876](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L876)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_e62e46677a3b5632).
+
+- [`net\http\llhttp_set_lenient_optional_lf_after_cr`](../../docs/core_catalog/bindings/net.lm2#L15016)
+
+  Enables/disables lenient handling of incomplete CRLF sequences.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(parser := input_parser; enabled := input_enabled)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:853](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L853) · [llhttp.h:863](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L863)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_511bdfd169943041).
+
+- [`net\http\llhttp_set_lenient_transfer_encoding`](../../docs/core_catalog/bindings/net.lm2#L15030)
+
+  Enables/disables lenient handling of `Transfer-Encoding` header.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_set_lenient_transfer_encoding(parser := input_parser; enabled := input_enabled)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:813](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L813) · [llhttp.h:826](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L826)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_fcf723fd88c9d9c8).
+
+- [`net\http\llhttp_set_lenient_version`](../../docs/core_catalog/bindings/net.lm2#L15037)
+
+  Enables/disables lenient handling of HTTP version.
+
+  **Call shape:**
+
+  ```lm2
+  net\http\llhttp\llhttp_set_lenient_version(parser := input_parser; enabled := input_enabled)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [llhttp.h:828](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L828) · [llhttp.h:838](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L838)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_7b71ad9fa2ab275f).
 
 [All operator groups](../operators.en.md)

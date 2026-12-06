@@ -1,51 +1,33 @@
+include: "\"lmx_native/control_extra_pid.h\""
 
 control:
     pid:
-        context_mixed_ref_BridgeAbi_Pointer_float_float:
-            arg_pid_arg_setpoint_arg_measurement:
-                @: context
-                @BridgeAbi\Pointer: arg_pid
-                float: arg_setpoint
-                float: arg_measurement
-                return: @BridgeData\CallResult
+        mixed_ref_c_PIDController_float_float:
+            pid_setpoint_measurement_to_float:
+                @c.PIDController: pid
+                float: setpoint
+                float: measurement
+                return: float
+                # Arguments:
+                #   pid (PIDController *)
+                #   setpoint (float)
+                #   measurement (float)
+                # Usage and sources: help/control_extra_pid.md#method-capi_939f3e869425716a
                 PIDController_Update:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_pid; arg_setpoint; arg_measurement)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
-                    return: control\pid\prepared\PIDController_Update(request := request)
+                    return: c.PIDController_Update(pid; setpoint; measurement)
         ---
-        context_ref_BridgeAbi_Pointer:
-            arg_pid:
-                @: context
-                @BridgeAbi\Pointer: arg_pid
-                return: @BridgeData\CallResult
+        ref_c_PIDController:
+            pid_to_void:
+                @c.PIDController: pid
+                # Arguments:
+                #   pid (PIDController *)
+                # Usage and sources: help/control_extra_pid.md#method-capi_3b81ddd5a532c191
                 PIDController_Init:
-                    throws: BridgeLowerError
-                    @: argumentsVector (copy(()); arg_pid)
-                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-                    return: control\pid\prepared\PIDController_Init(request := request)
+                    c.PIDController_Init(pid)
         ---
-        prepared:
-            @BridgeData\CallRequest: request
-            return: @BridgeData\CallResult
-            PIDController_Init:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_pid, @C99Catalog_control_extra_pid\Entries\capi_3b81ddd5a532c191)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_PIDController_Init_3b81ddd5a532c191(f)
-                return: BridgeLower\finish(f, s)
-            PIDController_Update:
-                throws: BridgeLowerError
-                @: f BridgeLower\open(request, @C99Catalog_control_extra_pid, @C99Catalog_control_extra_pid\Entries\capi_939f3e869425716a)
-                finally:
-                    BridgeLower\release(f)
-                int: s c.lmx_bridge_PIDController_Update_939f3e869425716a(f)
-                return: BridgeLower\finish(f, s)
-        ---
-        pid_context_mixed_ref_BridgeAbi_Pointer_float_float_arg_pid_arg_setpoint_arg_measurement :: control\pid\context_mixed_ref_BridgeAbi_Pointer_float_float\arg_pid_arg_setpoint_arg_measurement
-        pid_context_ref_BridgeAbi_Pointer_arg_pid :: control\pid\context_ref_BridgeAbi_Pointer\arg_pid
-        @pid_context_ref_BridgeAbi_Pointer_arg_pid: PIDController_Init control\pid\context_ref_BridgeAbi_Pointer\arg_pid\PIDController_Init
-        @pid_context_mixed_ref_BridgeAbi_Pointer_float_float_arg_pid_arg_setpoint_arg_measurement: PIDController_Update control\pid\context_mixed_ref_BridgeAbi_Pointer_float_float\arg_pid_arg_setpoint_arg_measurement\PIDController_Update
-    @control\pid\pid_context_ref_BridgeAbi_Pointer_arg_pid: PIDController_Init control\pid\context_ref_BridgeAbi_Pointer\arg_pid\PIDController_Init
-    @control\pid\pid_context_mixed_ref_BridgeAbi_Pointer_float_float_arg_pid_arg_setpoint_arg_measurement: PIDController_Update control\pid\context_mixed_ref_BridgeAbi_Pointer_float_float\arg_pid_arg_setpoint_arg_measurement\PIDController_Update
+        pid_mixed_ref_c_PIDController_float_float_pid_setpoint_measurement_to_float :: control\pid\mixed_ref_c_PIDController_float_float\pid_setpoint_measurement_to_float
+        pid_ref_c_PIDController_pid_to_void :: control\pid\ref_c_PIDController\pid_to_void
+        @pid_ref_c_PIDController_pid_to_void: PIDController_Init control\pid\ref_c_PIDController\pid_to_void\PIDController_Init
+        @pid_mixed_ref_c_PIDController_float_float_pid_setpoint_measurement_to_float: PIDController_Update control\pid\mixed_ref_c_PIDController_float_float\pid_setpoint_measurement_to_float\PIDController_Update
+    @control\pid\pid_ref_c_PIDController_pid_to_void: PIDController_Init control\pid\ref_c_PIDController\pid_to_void\PIDController_Init
+    @control\pid\pid_mixed_ref_c_PIDController_float_float_pid_setpoint_measurement_to_float: PIDController_Update control\pid\mixed_ref_c_PIDController_float_float\pid_setpoint_measurement_to_float\PIDController_Update

@@ -12,7 +12,7 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| PID | [Help](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control.lm2#L3) | Discrete PID control with derivative filtering, integration limits and output clamps. |
+| PID | [Help](../../docs/core_catalog/bindings/control_extra_pid.help.lm2) | [Adapters](../../docs/core_catalog/bindings/control.lm2#L4) | Discrete PID control with derivative filtering, integration limits and output clamps. |
 
 <a id="purpose-operations"></a>
 ## Feedback control
@@ -24,26 +24,53 @@ A PID controller retains state between measurements. Set its gains, sample perio
 | `pid` | PID state. Before updating, set `Kp`, `Ki`, `Kd`, sample period `T` in seconds and output/integrator limits. |
 | `setpoint`, `measurement` | Target and measured values; error is `setpoint − measurement`, and the result is the new control output. |
 
-- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L22)
-- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L11)
+- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L25)
+
+  **Call shape:**
+
+  ```lm2
+  control\pid\PIDController_Init(pid := input_pid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [PID.h:36](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L36)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_3b81ddd5a532c191).
+
+- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L16)
+
+  **Call shape:**
+
+  ```lm2
+  control\pid\PIDController_Update(pid := input_pid; setpoint := input_setpoint; measurement := input_measurement)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [PID.h:37](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L37)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_939f3e869425716a).
 
 <a id="example-capi_939f3e869425716a"></a>
-### Example: `control\PIDController_Update`
+### Call template: `control\PIDController_Update`
 
 Update a proportional-only controller with gain 2, setpoint 3 and measurement 1.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        @c.PIDController: pid
+        float: setpoint
+        float: measurement
+        return: float
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: control\pid\prepared\PIDController_Update(request := activeRequest)
+            return: control\PIDController_Update(pid := pid; setpoint := setpoint; measurement := measurement)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
@@ -55,9 +82,8 @@ Conditions of this example:
 
 - Reset controller state before repeating the test; T and tau keep the derivative denominator nonzero.
 
-The example check expects: `4.0`.
+The check expects the native result: `4.0 ± 0.000001`.
 
-[LMX example](../../docs/core_catalog/bindings/control_extra_pid.help.lmx#L54) · [LMX test](../../docs/core_catalog/bindings/control_extra_pid.help.lmx#L70)
+[LMX example](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L56) · [LMX test](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L71)
 
-
-[All operator groups](../operators.en.md)
+Test execution status: `NOT_RUN`.

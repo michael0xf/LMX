@@ -1,0 +1,635 @@
+C99Native_network_extra_mdns:
+    []char: component "network_extra:mdns"
+    Types:
+        lmx_network_extra_mdns_readonly_char_0e9ded03be:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_network_extra_mdns_readonly_mdns_query_t_6d54b1cd4e:
+            []char: source "const mdns_query_t *"
+            []char: role "parameter"
+        lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0:
+            []char: source "const mdns_record_t *"
+            []char: role "parameter"
+        lmx_network_extra_mdns_readonly_struct_sockaddr_84afd3d128:
+            []char: source "const struct sockaddr *"
+            []char: role "parameter"
+        lmx_network_extra_mdns_readonly_struct_sockaddr_in6_6d523c0b52:
+            []char: source "const struct sockaddr_in6 *"
+            []char: role "parameter"
+        lmx_network_extra_mdns_readonly_struct_sockaddr_in_2ab5f27260:
+            []char: source "const struct sockaddr_in *"
+            []char: role "parameter"
+        lmx_network_extra_mdns_readonly_void_1a744a92d1:
+            []char: source "const void *"
+            []char: role "parameter"
+        lmx_network_extra_mdns_struct_sockaddr_in6_cba4bf415b:
+            []char: source "struct sockaddr_in6 *"
+            []char: role "result"
+        lmx_network_extra_mdns_struct_sockaddr_in6_f4205ffbdf:
+            []char: source "struct sockaddr_in6 *"
+            []char: role "parameter"
+        lmx_network_extra_mdns_struct_sockaddr_in_a447732bfa:
+            []char: source "struct sockaddr_in *"
+            []char: role "parameter"
+        lmx_network_extra_mdns_struct_sockaddr_in_bab46385ec:
+            []char: source "struct sockaddr_in *"
+            []char: role "result"
+    Entries:
+        capi_a84d9e26160c5561:
+            []char: symbol "mdns_announce_multicast"
+            []char: header "mdns.h"
+            []char: signature "static inline int mdns_announce_multicast ( int sock , void * buffer , size_t capacity , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 291
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_ec2f65bceca4d6f8:
+            []char: symbol "mdns_answer_add_question_unicast"
+            []char: header "mdns.h"
+            []char: signature "static inline void * mdns_answer_add_question_unicast ( void * buffer , size_t capacity , void * data , mdns_record_type_t record_type , const char * name , size_t name_length , mdns_string_table_t * string_table )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 1195
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_char_0e9ded03be"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_efea4498a780a29f:
+            []char: symbol "mdns_answer_add_record"
+            []char: header "mdns.h"
+            []char: signature "static inline void * mdns_answer_add_record ( void * buffer , size_t capacity , void * data , mdns_record_t record , mdns_string_table_t * string_table )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 1229
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_b05b0d71f487e44f:
+            []char: symbol "mdns_answer_add_record_header"
+            []char: header "mdns.h"
+            []char: signature "static inline void * mdns_answer_add_record_header ( void * buffer , size_t capacity , void * data , mdns_record_t record , mdns_string_table_t * string_table )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 1212
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_d7ade5cc4a9564e6:
+            []char: symbol "mdns_answer_add_txt_record"
+            []char: header "mdns.h"
+            []char: signature "static inline void * mdns_answer_add_txt_record ( void * buffer , size_t capacity , void * data , const mdns_record_t * records , size_t record_count , uint16_t rclass , uint32_t ttl , mdns_string_table_t * string_table )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 1299
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_bc5da6d05ca907af:
+            []char: symbol "mdns_answer_get_record_count"
+            []char: header "mdns.h"
+            []char: signature "static inline uint16_t mdns_answer_get_record_count ( const mdns_record_t * records , size_t record_count )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint16_t"
+            size_t: line 1349
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_0ab316597d6a7642:
+            []char: symbol "mdns_answer_multicast_rclass_ttl"
+            []char: header "mdns.h"
+            []char: signature "static inline int mdns_answer_multicast_rclass_ttl ( int sock , void * buffer , size_t capacity , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count , uint16_t rclass , uint32_t ttl )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1427
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_da7693767397058a:
+            []char: symbol "mdns_discovery_recv"
+            []char: header "mdns.h"
+            []char: signature "static inline size_t mdns_discovery_recv ( int sock , void * buffer , size_t capacity , mdns_record_callback_fn callback , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 232
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_1a17c528ee5ca7a0:
+            []char: symbol "mdns_discovery_send"
+            []char: header "mdns.h"
+            []char: signature "static inline int mdns_discovery_send ( int sock )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 226
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_2c56395c37e49ceb:
+            []char: symbol "mdns_get_next_substring"
+            []char: header "mdns.h"
+            []char: signature "static inline mdns_string_pair_t mdns_get_next_substring ( const void * rawdata , size_t size , size_t offset )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mdns_string_pair_t"
+            size_t: line 529
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_void_1a744a92d1"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_7d9b2d5a0eda1c06:
+            []char: symbol "mdns_goodbye_multicast"
+            []char: header "mdns.h"
+            []char: signature "static inline int mdns_goodbye_multicast ( int sock , void * buffer , size_t capacity , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 298
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_bc9e0d8a3104f2cc:
+            []char: symbol "mdns_htonl"
+            []char: header "mdns.h"
+            []char: signature "static inline void * mdns_htonl ( void * data , uint32_t val )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 380
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_d424090b5ccc1ee0:
+            []char: symbol "mdns_htons"
+            []char: header "mdns.h"
+            []char: signature "static inline void * mdns_htons ( void * data , uint16_t val )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 373
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_86bb8d8fb1a9f919:
+            []char: symbol "mdns_is_string_ref"
+            []char: header "mdns.h"
+            []char: signature "static inline int mdns_is_string_ref ( uint8_t val )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 524
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_ea92f8e9c5dd89c4:
+            []char: symbol "mdns_multicast_send"
+            []char: header "mdns.h"
+            []char: signature "static inline int mdns_multicast_send ( int sock , const void * buffer , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 819
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_void_1a744a92d1"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_5571ffa97b189815:
+            []char: symbol "mdns_multiquery_send"
+            []char: header "mdns.h"
+            []char: signature "static inline int mdns_multiquery_send ( int sock , const mdns_query_t * query , size_t count , void * buffer , size_t capacity , uint16_t query_id )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 254
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_mdns_query_t_6d54b1cd4e"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_378426872175fead:
+            []char: symbol "mdns_ntohl"
+            []char: header "mdns.h"
+            []char: signature "static inline uint32_t mdns_ntohl ( const void * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint32_t"
+            size_t: line 366
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_void_1a744a92d1"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_37a84d2fbf02d1ca:
+            []char: symbol "mdns_ntohs"
+            []char: header "mdns.h"
+            []char: signature "static inline uint16_t mdns_ntohs ( const void * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint16_t"
+            size_t: line 359
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_void_1a744a92d1"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_981c2be807c5abac:
+            []char: symbol "mdns_query_answer_multicast"
+            []char: header "mdns.h"
+            []char: signature "static inline int mdns_query_answer_multicast ( int sock , void * buffer , size_t capacity , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 283
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_2cc0bd03e586fe76:
+            []char: symbol "mdns_query_answer_unicast"
+            []char: header "mdns.h"
+            []char: signature "static inline int mdns_query_answer_unicast ( int sock , const void * address , size_t address_size , void * buffer , size_t capacity , uint16_t query_id , mdns_record_type_t record_type , const char * name , size_t name_length , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 272
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_void_1a744a92d1"
+                []char: item1 "lmx_network_extra_mdns_readonly_char_0e9ded03be"
+                []char: item2 "lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_72f6900ad2547067:
+            []char: symbol "mdns_query_recv"
+            []char: header "mdns.h"
+            []char: signature "static inline size_t mdns_query_recv ( int sock , void * buffer , size_t capacity , mdns_record_callback_fn callback , void * user_data , int query_id )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 263
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_780cb7c04ca944dc:
+            []char: symbol "mdns_query_send"
+            []char: header "mdns.h"
+            []char: signature "static inline int mdns_query_send ( int sock , mdns_record_type_t type , const char * name , size_t length , void * buffer , size_t capacity , uint16_t query_id )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 242
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_char_0e9ded03be"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_a74f2a5478d19ca2:
+            []char: symbol "mdns_record_parse_a"
+            []char: header "mdns.h"
+            []char: signature "static inline struct sockaddr_in * mdns_record_parse_a ( const void * buffer , size_t size , size_t offset , size_t length , struct sockaddr_in * addr )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "struct sockaddr_in *"
+            size_t: line 316
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_void_1a744a92d1"
+                []char: item1 "lmx_network_extra_mdns_struct_sockaddr_in_a447732bfa"
+                []char: item2 "lmx_network_extra_mdns_struct_sockaddr_in_bab46385ec"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_200d23e2526dfe95:
+            []char: symbol "mdns_record_parse_aaaa"
+            []char: header "mdns.h"
+            []char: signature "static inline struct sockaddr_in6 * mdns_record_parse_aaaa ( const void * buffer , size_t size , size_t offset , size_t length , struct sockaddr_in6 * addr )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "struct sockaddr_in6 *"
+            size_t: line 321
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_void_1a744a92d1"
+                []char: item1 "lmx_network_extra_mdns_struct_sockaddr_in6_f4205ffbdf"
+                []char: item2 "lmx_network_extra_mdns_struct_sockaddr_in6_cba4bf415b"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_f136557c653d82f0:
+            []char: symbol "mdns_record_parse_ptr"
+            []char: header "mdns.h"
+            []char: signature "static inline mdns_string_t mdns_record_parse_ptr ( const void * buffer , size_t size , size_t offset , size_t length , char * strbuffer , size_t capacity )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mdns_string_t"
+            size_t: line 306
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_void_1a744a92d1"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_3863965362d81c3a:
+            []char: symbol "mdns_record_parse_srv"
+            []char: header "mdns.h"
+            []char: signature "static inline mdns_record_srv_t mdns_record_parse_srv ( const void * buffer , size_t size , size_t offset , size_t length , char * strbuffer , size_t capacity )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mdns_record_srv_t"
+            size_t: line 311
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_void_1a744a92d1"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_d68661b4cf425fb7:
+            []char: symbol "mdns_record_parse_txt"
+            []char: header "mdns.h"
+            []char: signature "static inline size_t mdns_record_parse_txt ( const void * buffer , size_t size , size_t offset , size_t length , mdns_record_txt_t * records , size_t capacity )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 327
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_void_1a744a92d1"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_bc34ebced1b41a21:
+            []char: symbol "mdns_record_update_rclass_ttl"
+            []char: header "mdns.h"
+            []char: signature "static inline void mdns_record_update_rclass_ttl ( mdns_record_t * record , uint16_t rclass , uint32_t ttl )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1287
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_899e7ffb87dd17c0:
+            []char: symbol "mdns_records_parse"
+            []char: header "mdns.h"
+            []char: signature "static inline size_t mdns_records_parse ( int sock , const struct sockaddr * from , size_t addrlen , const void * buffer , size_t size , size_t * offset , mdns_entry_type_t type , uint16_t query_id , size_t records , mdns_record_callback_fn callback , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 776
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_struct_sockaddr_84afd3d128"
+                []char: item1 "lmx_network_extra_mdns_readonly_void_1a744a92d1"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_3fddaf01b5767298:
+            []char: symbol "mdns_socket_close"
+            []char: header "mdns.h"
+            []char: signature "static inline void mdns_socket_close ( int sock )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 213
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_46072de6decf85ed:
+            []char: symbol "mdns_socket_listen"
+            []char: header "mdns.h"
+            []char: signature "static inline size_t mdns_socket_listen ( int sock , void * buffer , size_t capacity , mdns_record_callback_fn callback , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 220
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_1f6234831ce23796:
+            []char: symbol "mdns_socket_open_ipv4"
+            []char: header "mdns.h"
+            []char: signature "static inline int mdns_socket_open_ipv4 ( const struct sockaddr_in * saddr )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 185
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_struct_sockaddr_in_2ab5f27260"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_8717cb23910b640f:
+            []char: symbol "mdns_socket_open_ipv6"
+            []char: header "mdns.h"
+            []char: signature "static inline int mdns_socket_open_ipv6 ( const struct sockaddr_in6 * saddr )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 201
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_struct_sockaddr_in6_6d523c0b52"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_f95f9e332768de1b:
+            []char: symbol "mdns_socket_setup_ipv4"
+            []char: header "mdns.h"
+            []char: signature "static inline int mdns_socket_setup_ipv4 ( int sock , const struct sockaddr_in * saddr )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 193
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_struct_sockaddr_in_2ab5f27260"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_33d90b6d763b00af:
+            []char: symbol "mdns_socket_setup_ipv6"
+            []char: header "mdns.h"
+            []char: signature "static inline int mdns_socket_setup_ipv6 ( int sock , const struct sockaddr_in6 * saddr )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 209
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_struct_sockaddr_in6_6d523c0b52"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_8e59e636acd9c41b:
+            []char: symbol "mdns_string_equal"
+            []char: header "mdns.h"
+            []char: signature "static inline int mdns_string_equal ( const void * buffer_lhs , size_t size_lhs , size_t * ofs_lhs , const void * buffer_rhs , size_t size_rhs , size_t * ofs_rhs )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 345
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_void_1a744a92d1"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_642a96e44e5c447d:
+            []char: symbol "mdns_string_extract"
+            []char: header "mdns.h"
+            []char: signature "static inline mdns_string_t mdns_string_extract ( const void * buffer , size_t size , size_t * offset , char * str , size_t capacity )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mdns_string_t"
+            size_t: line 333
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_void_1a744a92d1"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_884a7667dd951244:
+            []char: symbol "mdns_string_find"
+            []char: header "mdns.h"
+            []char: signature "static inline size_t mdns_string_find ( const char * str , size_t length , char c , size_t offset )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 339
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_char_0e9ded03be"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_b09883d699f0366e:
+            []char: symbol "mdns_string_make"
+            []char: header "mdns.h"
+            []char: signature "static inline void * mdns_string_make ( void * buffer , size_t capacity , void * data , const char * name , size_t length , mdns_string_table_t * string_table )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 349
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_char_0e9ded03be"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_bed42eb848210876:
+            []char: symbol "mdns_string_make_ref"
+            []char: header "mdns.h"
+            []char: signature "static inline void * mdns_string_make_ref ( void * data , size_t capacity , size_t ref_offset )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 731
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_32f779f0e904eadb:
+            []char: symbol "mdns_string_skip"
+            []char: header "mdns.h"
+            []char: signature "static inline int mdns_string_skip ( const void * buffer , size_t size , size_t * offset )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 336
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_void_1a744a92d1"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_402df844843cc741:
+            []char: symbol "mdns_string_table_add"
+            []char: header "mdns.h"
+            []char: signature "static inline void mdns_string_table_add ( mdns_string_table_t * string_table , size_t offset )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 706
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_86c71b9670a73bb6:
+            []char: symbol "mdns_string_table_find"
+            []char: header "mdns.h"
+            []char: signature "static inline size_t mdns_string_table_find ( mdns_string_table_t * string_table , const void * buffer , size_t capacity , const char * str , size_t first_length , size_t total_length )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 353
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_void_1a744a92d1"
+                []char: item1 "lmx_network_extra_mdns_readonly_char_0e9ded03be"
+            Targets:
+                []char: item0 "LMX::mdns"
+        capi_934c8b2d08754182:
+            []char: symbol "mdns_unicast_send"
+            []char: header "mdns.h"
+            []char: signature "static inline int mdns_unicast_send ( int sock , const void * address , size_t address_size , const void * buffer , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 810
+            Aliases:
+                []char: item0 "lmx_network_extra_mdns_readonly_void_1a744a92d1"
+            Targets:
+                []char: item0 "LMX::mdns"

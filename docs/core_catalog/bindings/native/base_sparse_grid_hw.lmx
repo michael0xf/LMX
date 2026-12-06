@@ -1,0 +1,978 @@
+C99Native_base_sparse_grid_hw:
+    []char: component "base:sparse_grid_hw"
+    Types:
+        lmx_base_sparse_grid_hw_double_6ba9e5f596:
+            []char: source "double [ ]"
+            []char: role "parameter"
+        lmx_base_sparse_grid_hw_int_710491617a:
+            []char: source "int [ ]"
+            []char: role "parameter"
+        lmx_base_sparse_grid_hw_int_int_l_1a09cc9781:
+            []char: source "int ( int l )"
+            []char: role "parameter"
+        lmx_base_sparse_grid_hw_void_int_n_double_x_double_w_883e5244a1:
+            []char: source "void ( int n , double x [ ] , double w [ ] )"
+            []char: role "parameter"
+    Entries:
+        capi_fa156a7169e8f8e5:
+            []char: symbol "lmx_sparse_cc"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_cc ( int n , double x [ ] , double w [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 11
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_3f328afa80aba66f:
+            []char: symbol "lmx_sparse_cce_order"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_cce_order ( int l )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 8
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_0bb0caf1568caef1:
+            []char: symbol "lmx_sparse_ccl_order"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_ccl_order ( int l )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 9
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_a03526b6db4d8f63:
+            []char: symbol "lmx_sparse_ccs_order"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_ccs_order ( int l )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 10
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_d9a08dbbd164a0cd:
+            []char: symbol "lmx_sparse_fn_integral"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "double lmx_sparse_fn_integral ( int d )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 12
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_243072d639cc1dc5:
+            []char: symbol "lmx_sparse_fn_value"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "double * lmx_sparse_fn_value ( int d , int n , double x [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double *"
+            size_t: line 13
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_f5494d257c69f42e:
+            []char: symbol "lmx_sparse_fu_integral"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "double lmx_sparse_fu_integral ( int d )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 14
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_f034acd3ce33d027:
+            []char: symbol "lmx_sparse_fu_value"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "double * lmx_sparse_fu_value ( int d , int n , double x [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double *"
+            size_t: line 15
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_825e28996303e99b:
+            []char: symbol "lmx_sparse_get_seq"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int * lmx_sparse_get_seq ( int d , int norm , int seq_num )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int *"
+            size_t: line 16
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_054f664d7cc7334b:
+            []char: symbol "lmx_sparse_gqn"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_gqn ( int n , double x [ ] , double w [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 17
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_ae2124eb7d074bc9:
+            []char: symbol "lmx_sparse_gqn2_order"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_gqn2_order ( int l )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 19
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_f71b55cd3e6f56bf:
+            []char: symbol "lmx_sparse_gqn_order"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_gqn_order ( int l )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 18
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_71a0683b022c6735:
+            []char: symbol "lmx_sparse_gqu"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_gqu ( int n , double x [ ] , double w [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 20
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_bdbbee1ccb7cb112:
+            []char: symbol "lmx_sparse_gqu_order"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_gqu_order ( int l )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 21
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_32d2ef686613e5ab:
+            []char: symbol "lmx_sparse_i4_choose"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_i4_choose ( int n , int k )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 22
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_6a4ebd4d5476d844:
+            []char: symbol "lmx_sparse_i4_factorial2"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_i4_factorial2 ( int n )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 23
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_f1098ad99975f5bd:
+            []char: symbol "lmx_sparse_i4_max"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_i4_max ( int i1 , int i2 )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 24
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_35f0ec3f3cabee4a:
+            []char: symbol "lmx_sparse_i4_min"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_i4_min ( int i1 , int i2 )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 25
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_af88064caed3e68e:
+            []char: symbol "lmx_sparse_i4_mop"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_i4_mop ( int i )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 26
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_f2d8ab7c06fde24b:
+            []char: symbol "lmx_sparse_i4_power"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_i4_power ( int i , int j )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 27
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_b748b42163c8afa5:
+            []char: symbol "lmx_sparse_i4mat_print"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_i4mat_print ( int m , int n , int a [ ] , char * title )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 28
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_int_710491617a"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_b34539324294eec9:
+            []char: symbol "lmx_sparse_i4mat_print_some"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_i4mat_print_some ( int m , int n , int a [ ] , int ilo , int jlo , int ihi , int jhi , char * title )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 29
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_int_710491617a"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_1d0abb9cdf9922b3:
+            []char: symbol "lmx_sparse_i4vec_cum0_new"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int * lmx_sparse_i4vec_cum0_new ( int n , int a [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int *"
+            size_t: line 31
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_int_710491617a"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_23a5d0bfa4e94e7d:
+            []char: symbol "lmx_sparse_i4vec_print"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_i4vec_print ( int n , int a [ ] , char * title )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 32
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_int_710491617a"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_c206b04bde242206:
+            []char: symbol "lmx_sparse_i4vec_product"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_i4vec_product ( int n , int a [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 33
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_int_710491617a"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_dc74f509b3ff66a9:
+            []char: symbol "lmx_sparse_i4vec_sum"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_i4vec_sum ( int n , int a [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 34
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_int_710491617a"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_39df382874b79cad:
+            []char: symbol "lmx_sparse_i4vec_transpose_print"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_i4vec_transpose_print ( int n , int a [ ] , char * title )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 35
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_int_710491617a"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_a1aab498d4e8cea6:
+            []char: symbol "lmx_sparse_kpn"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_kpn ( int n , double x [ ] , double w [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 36
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_f756b6934fee4c63:
+            []char: symbol "lmx_sparse_kpn_order"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_kpn_order ( int l )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 37
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_de3c2cb2f132d4a4:
+            []char: symbol "lmx_sparse_kpu"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_kpu ( int n , double x [ ] , double w [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 38
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_36c3d264245cd136:
+            []char: symbol "lmx_sparse_kpu_order"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_kpu_order ( int l )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 39
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_131b799265049547:
+            []char: symbol "lmx_sparse_num_seq"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_num_seq ( int n , int k )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 40
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_8ef60fba332a9c76:
+            []char: symbol "lmx_sparse_nwspgr"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_nwspgr ( void rule ( int n , double x [ ] , double w [ ] ) , int rule_order ( int l ) , int dim , int k , int r_size , int * s_size , double nodes [ ] , double weights [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 41
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_void_int_n_double_x_double_w_883e5244a1"
+                []char: item1 "lmx_base_sparse_grid_hw_int_int_l_1a09cc9781"
+                []char: item2 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_40334215c1498655:
+            []char: symbol "lmx_sparse_nwspgr_size"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_nwspgr_size ( int rule_order ( int l ) , int dim , int k )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 44
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_int_int_l_1a09cc9781"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_4d71ee1acfcfe636:
+            []char: symbol "lmx_sparse_quad_rule_print"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_quad_rule_print ( int m , int n , double x [ ] , double w [ ] , char * title )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 45
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_dfc10c309502fbe4:
+            []char: symbol "lmx_sparse_r8_uniform_01"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "double lmx_sparse_r8_uniform_01 ( int * seed )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 46
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_dded2b400a27c4fb:
+            []char: symbol "lmx_sparse_r8cvv_offset"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int * lmx_sparse_r8cvv_offset ( int m , int nr [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int *"
+            size_t: line 47
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_int_710491617a"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_b7e47b9e7be4a1b6:
+            []char: symbol "lmx_sparse_r8cvv_print"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_r8cvv_print ( int mn , double a [ ] , int m , int roff [ ] , char * title )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 48
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+                []char: item1 "lmx_base_sparse_grid_hw_int_710491617a"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_8d6e703a8830ddf7:
+            []char: symbol "lmx_sparse_r8cvv_rget_new"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "double * lmx_sparse_r8cvv_rget_new ( int mn , double a [ ] , int m , int roff [ ] , int i )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double *"
+            size_t: line 49
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+                []char: item1 "lmx_base_sparse_grid_hw_int_710491617a"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_87e59a5c74bba415:
+            []char: symbol "lmx_sparse_r8cvv_rset"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_r8cvv_rset ( int mn , double a [ ] , int m , int roff [ ] , int i , double ai [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 50
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+                []char: item1 "lmx_base_sparse_grid_hw_int_710491617a"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_d69cc6c96f475a19:
+            []char: symbol "lmx_sparse_r8mat_normal_01_new"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "double * lmx_sparse_r8mat_normal_01_new ( int m , int n , int * seed )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double *"
+            size_t: line 51
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_4a168f806e29c712:
+            []char: symbol "lmx_sparse_r8mat_transpose_print"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_r8mat_transpose_print ( int m , int n , double a [ ] , char * title )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 52
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_26cf9f010176a88f:
+            []char: symbol "lmx_sparse_r8mat_transpose_print_some"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_r8mat_transpose_print_some ( int m , int n , double a [ ] , int ilo , int jlo , int ihi , int jhi , char * title )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 53
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_79507666fe5f37b4:
+            []char: symbol "lmx_sparse_r8mat_uniform_01_new"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "double * lmx_sparse_r8mat_uniform_01_new ( int m , int n , int * seed )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double *"
+            size_t: line 55
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_2d856230c5e48b71:
+            []char: symbol "lmx_sparse_r8vec_copy"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_r8vec_copy ( int n , double a1 [ ] , double a2 [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 56
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_70a197e5934a0973:
+            []char: symbol "lmx_sparse_r8vec_direct_product"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_r8vec_direct_product ( int factor_index , int factor_order , double factor_value [ ] , int factor_num , int point_num , double x [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 57
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_c51bfc183c00966c:
+            []char: symbol "lmx_sparse_r8vec_direct_product2"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_r8vec_direct_product2 ( int factor_index , int factor_order , double factor_value [ ] , int factor_num , int point_num , double w [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 59
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_9ac12f74d9bc8647:
+            []char: symbol "lmx_sparse_r8vec_dot_product"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "double lmx_sparse_r8vec_dot_product ( int n , double a1 [ ] , double a2 [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 61
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_df9e8b5ad8dfe5d4:
+            []char: symbol "lmx_sparse_r8vec_normal_01_new"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "double * lmx_sparse_r8vec_normal_01_new ( int n , int * seed )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double *"
+            size_t: line 62
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_59e36911b4825f45:
+            []char: symbol "lmx_sparse_r8vec_print"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_r8vec_print ( int n , double a [ ] , char * title )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 63
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_1e1fc2a0f21cba3a:
+            []char: symbol "lmx_sparse_r8vec_sum"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "double lmx_sparse_r8vec_sum ( int n , double a [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 64
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_c275a9d34f8ccf4a:
+            []char: symbol "lmx_sparse_r8vec_transpose_print"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_r8vec_transpose_print ( int n , double a [ ] , char * title )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 65
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_b451e74d53563739:
+            []char: symbol "lmx_sparse_r8vec_uniform_01_new"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "double * lmx_sparse_r8vec_uniform_01_new ( int n , int * seed )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double *"
+            size_t: line 66
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_b9402640310133f9:
+            []char: symbol "lmx_sparse_rule_adjust"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_rule_adjust ( double a , double b , double c , double d , int n , double x [ ] , double w [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 67
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_f9361a2476db9801:
+            []char: symbol "lmx_sparse_rule_sort"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_rule_sort ( int m , int n , double x [ ] , double w [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 69
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_2e76b0db8c0f4d12:
+            []char: symbol "lmx_sparse_sort_heap_external"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_sort_heap_external ( int n , int * indx , int * i , int * j , int isgn )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 70
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_aef59598771a4dfc:
+            []char: symbol "lmx_sparse_symmetric_sparse_size"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "int lmx_sparse_symmetric_sparse_size ( int nr , int dim , double nodes [ ] , double x0 )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 71
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_2e10068388e92b71:
+            []char: symbol "lmx_sparse_tensor_product"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_tensor_product ( int d , int order1d [ ] , int n1d , double x1d [ ] , double w1d [ ] , int n , double xnd [ ] , double wnd [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 72
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_int_710491617a"
+                []char: item1 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"
+        capi_05de92f1b3ab9f8d:
+            []char: symbol "lmx_sparse_tensor_product_cell"
+            []char: header "lmx_sparse_grid_hw.h"
+            []char: signature "void lmx_sparse_tensor_product_cell ( int nc , double xc [ ] , double wc [ ] , int dim , int nr [ ] , int roff [ ] , int np , double xp [ ] , double wp [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 74
+            Aliases:
+                []char: item0 "lmx_base_sparse_grid_hw_double_6ba9e5f596"
+                []char: item1 "lmx_base_sparse_grid_hw_int_710491617a"
+            Conditions:
+                []char: item0 "ifndef LMX_SPARSE_GRID_HW_H"
+            Targets:
+                []char: item0 "LMX::sparse_grid_hw"
+                []char: item1 "LMX::quadrature"

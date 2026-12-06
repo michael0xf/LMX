@@ -1,0 +1,146 @@
+C99Help_knowledge_extra_liblbfgs:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "knowledge_extra:liblbfgs"
+    []char: revision "2026-12-06"
+    []char: adapterFile "math.lm2"
+    []char: nativeFile "native/knowledge_extra_liblbfgs.lmx"
+    []char: methodGuide "help/knowledge_extra_liblbfgs.md#method-capi_3269b6dba5e31cab"
+    Brief:
+        []char: title "L-BFGS minimization"
+        []char: summary "Minimize differentiable objectives through a synchronous value-and-gradient callback and optional progress callback."
+        []char: operation "Recognize the zero vector as the minimizer of sum(x[i]*x[i]) and return LBFGS_ALREADY_MINIMIZED."
+        []char: nativeSymbol "lbfgs"
+        []char: cDeclaration "int lbfgs ( int n , lbfgsfloatval_t * x , lbfgsfloatval_t * ptr_fx , lbfgs_evaluate_t proc_evaluate , lbfgs_progress_t proc_progress , void * instance , lbfgs_parameter_t * param )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "1.10.0 snapshot"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Минимизация L-BFGS"
+            []char: summary "Минимизация дифференцируемой функции через синхронную функцию вычисления значения и градиента. Дополнительно можно передать обработчик хода вычислений."
+            []char: operation "Распознавание нулевого вектора как минимума sum(x[i]*x[i]) с возвратом LBFGS_ALREADY_MINIMIZED."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Use the actual configured lbfgsfloatval_t representation in all buffers and callbacks; release x with lbfgs_free."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_3269b6dba5e31cab"
+        []char: adapter "math\\optimize\\lbfgs"
+        []char: call "math\\optimize\\lbfgs"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "n"
+            []char: meaning "Number of variables, also compatible with the retained SSE alignment/count rules."
+            []char: valueNotation "16"
+        argument01:
+            []char: name "x"
+            []char: meaning "Sixteen zero lbfgsfloatval_t values allocated with lbfgs_malloc and kept suitably aligned."
+        argument02:
+            []char: name "ptr_fx"
+            []char: meaning "Writable lbfgsfloatval_t initialized to a sentinel."
+        argument03:
+            []char: name "proc_evaluate"
+            []char: meaning "Admitted synchronous callback returning sum(x[i]*x[i]) and writing g[i]=2*x[i] for all n entries; no asynchronous Message exchange is used to produce its return."
+        argument04:
+            []char: name "proc_progress"
+            []char: meaning "Admitted null progress callback; no progress notifications are requested."
+        argument05:
+            []char: name "instance"
+            []char: meaning "Admitted null user pointer; the stated objective needs no external state."
+        argument06:
+            []char: name "param"
+            []char: meaning "Live parameter struct initialized with lbfgs_parameter_init, leaving default epsilon and orthantwise_c=0."
+    ---
+    Contracts:
+        ObserveObjective :: (int: input0; @c.lbfgsfloatval_t: input1; @c.lbfgsfloatval_t: input2; c.lbfgs_evaluate_t: input3; c.lbfgs_progress_t: input4; @: input5; @c.lbfgs_parameter_t: input6; int: nativeResult; return: double)
+    ---
+    Examples:
+        usage:
+            int: n
+            @c.lbfgsfloatval_t: x
+            @c.lbfgsfloatval_t: ptr_fx
+            c.lbfgs_evaluate_t: proc_evaluate
+            c.lbfgs_progress_t: proc_progress
+            @: instance
+            @c.lbfgs_parameter_t: param
+            return: int
+            run:
+                return: math\optimize\lbfgs(n := n; x := x; ptr_fx := ptr_fx; proc_evaluate := proc_evaluate; proc_progress := proc_progress; instance := instance; param := param)
+    ---
+    Tests:
+        []char: file "knowledge_extra_liblbfgs.help.lm2"
+        []char: entry "C99Help_knowledge_extra_liblbfgs\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_knowledge_extra_liblbfgs\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Recognize the zero vector as the minimizer of sum(x[i]*x[i]) and return LBFGS_ALREADY_MINIMIZED."
+        observationObjective:
+            []char: argument "observeObjective"
+            []char: meaning "Observe ptr_fx through a projection for configured lbfgsfloatval_t; the retained default is double."
+            []char: resultType "double"
+            []char: expected "0.0"
+        behavior:
+            int: n
+            @c.lbfgsfloatval_t: x
+            @c.lbfgsfloatval_t: ptr_fx
+            c.lbfgs_evaluate_t: proc_evaluate
+            c.lbfgs_progress_t: proc_progress
+            @: instance
+            @c.lbfgs_parameter_t: param
+            @C99Help_knowledge_extra_liblbfgs\Contracts\ObserveObjective: observeObjective
+            return: int
+            check:
+                throws: copy(@observeObjective\throws)
+                @C99Help_knowledge_extra_liblbfgs\Contracts\ObserveObjective: savedObjective observeObjective
+                int: input00_00 n
+                @c.lbfgsfloatval_t: input00_01 x
+                @c.lbfgsfloatval_t: input00_02 ptr_fx
+                c.lbfgs_evaluate_t: input00_03 proc_evaluate
+                c.lbfgs_progress_t: input00_04 proc_progress
+                @: input00_05 instance
+                @c.lbfgs_parameter_t: input00_06 param
+                int: actual00 C99Help_knowledge_extra_liblbfgs\Examples\usage\run(n := input00_00; x := input00_01; ptr_fx := input00_02; proc_evaluate := input00_03; proc_progress := input00_04; instance := input00_05; param := input00_06)
+                if: actual00 != (2)
+                    return: 0
+                double: observed0Objective savedObjective(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; input5 := input00_05; input6 := input00_06; nativeResult := actual00)
+                if: observed0Objective != (0.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/liblbfgs/include/lbfgs.h"
+            int: line 74
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "LBFGS_ALREADY_MINIMIZED is the integer enum constant 2."
+            []char: sha256 "2eedf36ece8f003a6cd1621b24787f7a82319021fb24f704159ea1e7df3c25a2"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/liblbfgs/lib/lbfgs.c"
+            int: line 415
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The objective and gradient are evaluated before the convergence check."
+            []char: sha256 "3404fda667f6786f7f0b3dc5508e68b828e0b4e715fe1192136a5dd1de5b7e7d"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/liblbfgs/lib/lbfgs.c"
+            int: line 442
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Zero gradient at the initial point returns ALREADY_MINIMIZED."
+            []char: sha256 "3404fda667f6786f7f0b3dc5508e68b828e0b4e715fe1192136a5dd1de5b7e7d"
+        local003:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/liblbfgs/lib/lbfgs.c"
+            int: line 621
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The final objective value is written through ptr_fx."
+            []char: sha256 "3404fda667f6786f7f0b3dc5508e68b828e0b4e715fe1192136a5dd1de5b7e7d"
+        upstream000:
+            []char: url "https://codeload.github.com/chokkan/liblbfgs/tar.gz/5ad02fbefefdeff339ab03635e673571055a0644"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

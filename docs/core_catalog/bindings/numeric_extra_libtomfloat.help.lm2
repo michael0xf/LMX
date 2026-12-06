@@ -1,0 +1,94 @@
+C99Help_numeric_extra_libtomfloat:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "numeric_extra:libtomfloat"
+    []char: revision "2026-12-06"
+    []char: adapterFile "number.lm2"
+    []char: nativeFile "native/numeric_extra_libtomfloat.lmx"
+    []char: methodGuide "help/numeric_extra_libtomfloat.md#method-capi_48095c3c0ba9665c"
+    Brief:
+        []char: title "LibTomFloat: multiprecision ordering"
+        []char: summary "Multiprecision floating-point arithmetic backed by LibTomMath integer mantissas."
+        []char: operation "Compare normalized finite mp_float values 1 and 2 at the same precision."
+        []char: nativeSymbol "mpf_cmp"
+        []char: cDeclaration "int mpf_cmp ( mp_float * a , mp_float * b )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "0.02 / e7812b59bbe1"
+        []char: license "Public Domain OR WTFPL-2.0 (upstream dual license)"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "LibTomFloat — сравнение чисел"
+            []char: summary "Арифметика с плавающей точкой произвольной точности на целочисленных мантиссах LibTomMath."
+            []char: operation "Сравнение нормализованных конечных mp_float 1 и 2 с одинаковой точностью."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Use the retained LibTomMath ABI with this LibTomFloat build; prepare both values with successful library setters."
+        []char: condition01 "The fixture clears both mp_float values after comparison; the comparison does not transfer ownership."
+    ---
+    Fixture:
+        []char: entry "capi_48095c3c0ba9665c"
+        []char: adapter "number\\real\\mpf_cmp"
+        []char: call "number\\real\\mpf_cmp"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "a"
+            []char: meaning "An initialized normalized mp_float representing exactly 1."
+        argument01:
+            []char: name "b"
+            []char: meaning "An initialized normalized mp_float representing exactly 2 at the same precision."
+    ---
+    Examples:
+        usage:
+            @c.mp_float: a
+            @c.mp_float: b
+            return: int
+            run:
+                return: number\real\mpf_cmp(a := a; b := b)
+    ---
+    Tests:
+        []char: file "numeric_extra_libtomfloat.help.lm2"
+        []char: entry "C99Help_numeric_extra_libtomfloat\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_numeric_extra_libtomfloat\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Compare normalized finite mp_float values 1 and 2 at the same precision."
+        behavior:
+            @c.mp_float: a
+            @c.mp_float: b
+            return: int
+            check:
+                @c.mp_float: input00_00 a
+                @c.mp_float: input00_01 b
+                int: actual00 C99Help_numeric_extra_libtomfloat\Examples\usage\run(a := input00_00; b := input00_01)
+                if: actual00 != (-1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libtomfloat/tomfloat.h"
+            int: line 81
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for mpf_cmp."
+            []char: sha256 "633338ac106a77f4b91311ace71c417ab9c44c681b40002db7983adff74ab8a6"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libtomfloat/mpf_cmp.c"
+            int: line 15
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Compares signs, exponents and integer mantissas; a smaller positive normalized value returns MP_LT."
+            []char: sha256 "d822a2191dbbabbc2161bef8e046659458331bbf7e8c65199c1414da8b26e3cb"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h"
+            int: line 124
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The retained LibTomMath comparison constant is exactly -1."
+            []char: sha256 "6545eceb38774d415f1c9a1fbc600f14927df5e21813eed8f1b06d3626f85c1d"
+        upstream000:
+            []char: url "https://codeload.github.com/libtom/libtomfloat/tar.gz/e7812b59bbe10030f27e721c295535278dd09335"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

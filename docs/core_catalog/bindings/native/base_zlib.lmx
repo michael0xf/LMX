@@ -1,0 +1,1505 @@
+C99Native_base_zlib:
+    []char: component "base:zlib"
+    Types:
+        lmx_base_zlib_readonly_Bytef_0afed52ea9:
+            []char: source "const Bytef *"
+            []char: role "parameter"
+        lmx_base_zlib_readonly_char_43a4c0a3a1:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_base_zlib_readonly_char_6cd031a3b4:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_base_zlib_readonly_wchar_t_98fd424209:
+            []char: source "const wchar_t *"
+            []char: role "parameter"
+        lmx_base_zlib_readonly_z_crc_t_FAR_a3961f3e50:
+            []char: source "const z_crc_t FAR *"
+            []char: role "result"
+        lmx_base_zlib_unsigned_char_FAR_60d0990e2d:
+            []char: source "unsigned char FAR *"
+            []char: role "parameter"
+        lmx_base_zlib_unsigned_long_1ae8c0033d:
+            []char: source "unsigned long"
+            []char: role "result"
+        lmx_base_zlib_void_FAR_99a1b728b1:
+            []char: source "void FAR *"
+            []char: role "parameter"
+    Entries:
+        capi_8a8201965bb8d0b4:
+            []char: symbol "adler32"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN uLong ZEXPORT adler32 ( uLong adler , const Bytef * buf , uInt len )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uLong"
+            size_t: line 1819
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_Bytef_0afed52ea9"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_dcae325360586b57:
+            []char: symbol "adler32_combine"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN uLong ZEXPORT adler32_combine ( uLong , uLong , z_off_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uLong"
+            size_t: line 2030
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+                []char: item2 "else"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_6f13e96144726dd7:
+            []char: symbol "adler32_combine64"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN uLong ZEXPORT adler32_combine64 ( uLong , uLong , z_off64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uLong"
+            size_t: line 1993
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+                []char: item2 "ifdef Z_LARGE64"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_7c929f7e26849776:
+            []char: symbol "adler32_z"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN uLong ZEXPORT adler32_z ( uLong adler , const Bytef * buf , z_size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uLong"
+            size_t: line 1839
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_Bytef_0afed52ea9"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_f8a226c7916c7675:
+            []char: symbol "compress"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT compress ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1275
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_Bytef_0afed52ea9"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_0732eecb50673d02:
+            []char: symbol "compress2"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT compress2 ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen , int level )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1292
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_Bytef_0afed52ea9"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_8efb72d423249d2d:
+            []char: symbol "compress2_z"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT compress2_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t sourceLen , int level )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1295
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_Bytef_0afed52ea9"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_c96172ff21b7735e:
+            []char: symbol "compressBound"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN uLong ZEXPORT compressBound ( uLong sourceLen )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uLong"
+            size_t: line 1311
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_c30b04673b66d467:
+            []char: symbol "compressBound_z"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN z_size_t ZEXPORT compressBound_z ( z_size_t sourceLen )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "z_size_t"
+            size_t: line 1312
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_a9a44b5bf4e2afda:
+            []char: symbol "compress_z"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT compress_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t sourceLen )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1277
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_Bytef_0afed52ea9"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_339deaaf0dc42c50:
+            []char: symbol "crc32"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN uLong ZEXPORT crc32 ( uLong crc , const Bytef * buf , uInt len )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uLong"
+            size_t: line 1858
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_Bytef_0afed52ea9"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_1ed8b56517cc7169:
+            []char: symbol "crc32_combine"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN uLong ZEXPORT crc32_combine ( uLong , uLong , z_off_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uLong"
+            size_t: line 2031
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+                []char: item2 "else"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_a41f845b98b94ab5:
+            []char: symbol "crc32_combine64"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN uLong ZEXPORT crc32_combine64 ( uLong , uLong , z_off64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uLong"
+            size_t: line 1994
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+                []char: item2 "ifdef Z_LARGE64"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_1edb3d5c722d3869:
+            []char: symbol "crc32_combine_gen"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN uLong ZEXPORT crc32_combine_gen ( z_off_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uLong"
+            size_t: line 2032
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+                []char: item2 "else"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_593e8de0636544ff:
+            []char: symbol "crc32_combine_gen64"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN uLong ZEXPORT crc32_combine_gen64 ( z_off64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uLong"
+            size_t: line 1995
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+                []char: item2 "ifdef Z_LARGE64"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_b5abdd00091862fc:
+            []char: symbol "crc32_combine_op"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN uLong ZEXPORT crc32_combine_op ( uLong crc1 , uLong crc2 , uLong op )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uLong"
+            size_t: line 1900
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_b0e53a585b0dc546:
+            []char: symbol "crc32_z"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN uLong ZEXPORT crc32_z ( uLong crc , const Bytef * buf , z_size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uLong"
+            size_t: line 1876
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_Bytef_0afed52ea9"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_7ab0247d4e073e7f:
+            []char: symbol "deflate"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT deflate ( z_streamp strm , int flush )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 254
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_2f397ebbe75c4840:
+            []char: symbol "deflateBound"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN uLong ZEXPORT deflateBound ( z_streamp strm , uLong sourceLen )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uLong"
+            size_t: line 770
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_e2879a1aa3425556:
+            []char: symbol "deflateBound_z"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN z_size_t ZEXPORT deflateBound_z ( z_streamp strm , z_size_t sourceLen )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "z_size_t"
+            size_t: line 771
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_e82eb228d2f5d3e6:
+            []char: symbol "deflateCopy"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT deflateCopy ( z_streamp dest , z_streamp source )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 684
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_1ffcad38347ab4e5:
+            []char: symbol "deflateEnd"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT deflateEnd ( z_streamp strm )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 367
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_d8ae9843d9ba0e0a:
+            []char: symbol "deflateGetDictionary"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT deflateGetDictionary ( z_streamp strm , Bytef * dictionary , uInt * dictLength )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 662
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_c302209dfbb81ea5:
+            []char: symbol "deflateInit2_"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT deflateInit2_ ( z_streamp strm , int level , int method , int windowBits , int memLevel , int strategy , const char * version , int stream_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1917
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_char_6cd031a3b4"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_db085480176c5ee7:
+            []char: symbol "deflateInit_"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT deflateInit_ ( z_streamp strm , int level , const char * version , int stream_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1913
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_char_6cd031a3b4"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_dac5e153fedd9bb1:
+            []char: symbol "deflateParams"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT deflateParams ( z_streamp strm , int level , int strategy )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 715
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_c9b9bfdb872fe6a4:
+            []char: symbol "deflatePending"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT deflatePending ( z_streamp strm , unsigned * pending , int * bits )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 788
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_5b4cc48e2fc4e58c:
+            []char: symbol "deflatePrime"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT deflatePrime ( z_streamp strm , int bits , int value )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 818
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_0199d8daa46d846b:
+            []char: symbol "deflateReset"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT deflateReset ( z_streamp strm )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 704
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_d4317138babdac47:
+            []char: symbol "deflateResetKeep"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT deflateResetKeep ( z_streamp )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 2051
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_0c48af9d462f9377:
+            []char: symbol "deflateSetDictionary"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT deflateSetDictionary ( z_streamp strm , const Bytef * dictionary , uInt dictLength )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 618
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_Bytef_0afed52ea9"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_b5680217daa75adf:
+            []char: symbol "deflateSetHeader"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT deflateSetHeader ( z_streamp strm , gz_headerp head )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 835
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_6a181ca348b0264d:
+            []char: symbol "deflateTune"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT deflateTune ( z_streamp strm , int good_length , int max_lazy , int nice_length , int max_chain )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 753
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_892497a51e2ef979:
+            []char: symbol "deflateUsed"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT deflateUsed ( z_streamp strm , int * bits )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 806
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_556216ec025c953e:
+            []char: symbol "get_crc_table"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const z_crc_t FAR *"
+            size_t: line 2046
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_z_crc_t_FAR_a3961f3e50"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_a1e00c410ab43255:
+            []char: symbol "gzbuffer"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT gzbuffer ( gzFile file , unsigned size )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1433
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_1810fb9c7e729028:
+            []char: symbol "gzclearerr"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN void ZEXPORT gzclearerr ( gzFile file )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1802
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_6d54667e67cd07d8:
+            []char: symbol "gzclose"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT gzclose ( gzFile file )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1759
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_79a3d1a6a6c1cc3e:
+            []char: symbol "gzclose_r"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT gzclose_r ( gzFile file )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1772
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_031f6828d460df24:
+            []char: symbol "gzclose_w"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT gzclose_w ( gzFile file )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1773
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_0a6af755a632c4c0:
+            []char: symbol "gzdirect"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT gzdirect ( gzFile file )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1735
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_9a76d5faa4712f98:
+            []char: symbol "gzdopen"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN gzFile ZEXPORT gzdopen ( int fd , const char * mode )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "gzFile"
+            size_t: line 1408
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_char_6cd031a3b4"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_170b26f56b8111e3:
+            []char: symbol "gzeof"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT gzeof ( gzFile file )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1720
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_2e5cfd16b44b5c42:
+            []char: symbol "gzerror"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN const char * ZEXPORT gzerror ( gzFile file , int * errnum )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 1784
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_char_43a4c0a3a1"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_39c9b673b8c6afb6:
+            []char: symbol "gzflush"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT gzflush ( gzFile file , int flush )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1654
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_9098d5c5caac5b42:
+            []char: symbol "gzfread"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN z_size_t ZEXPORT gzfread ( voidp buf , z_size_t size , z_size_t nitems , gzFile file )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "z_size_t"
+            size_t: line 1496
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_a868d4771011d947:
+            []char: symbol "gzfwrite"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN z_size_t ZEXPORT gzfwrite ( voidpc buf , z_size_t size , z_size_t nitems , gzFile file )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "z_size_t"
+            size_t: line 1536
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_be5fc5f0501c8383:
+            []char: symbol "gzgetc"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT gzgetc ( gzFile file )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1620
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_d9c28913cbc51c6e:
+            []char: symbol "gzgetc_"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT gzgetc_ ( gzFile file )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1971
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_286f3946baacb07a:
+            []char: symbol "gzgets"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN char * ZEXPORT gzgets ( gzFile file , char * buf , int len )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 1595
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_823ffe2616e2fc21:
+            []char: symbol "gzoffset"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN z_off_t ZEXPORT gzoffset ( gzFile )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "z_off_t"
+            size_t: line 2029
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+                []char: item2 "else"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_18ac386cd974b6da:
+            []char: symbol "gzoffset64"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN z_off64_t ZEXPORT gzoffset64 ( gzFile )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "z_off64_t"
+            size_t: line 1992
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+                []char: item2 "ifdef Z_LARGE64"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_17cd3a7d21342928:
+            []char: symbol "gzopen"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN gzFile ZEXPORT gzopen ( const char * , const char * )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "gzFile"
+            size_t: line 2026
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_char_6cd031a3b4"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+                []char: item2 "else"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_51bf3d064f33db40:
+            []char: symbol "gzopen64"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN gzFile ZEXPORT gzopen64 ( const char * , const char * )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "gzFile"
+            size_t: line 1989
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_char_6cd031a3b4"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+                []char: item2 "ifdef Z_LARGE64"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_08c1d54b709ca484:
+            []char: symbol "gzopen_w"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN gzFile ZEXPORT gzopen_w ( const wchar_t * path , const char * mode )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "gzFile"
+            size_t: line 2053
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_wchar_t_98fd424209"
+                []char: item1 "lmx_base_zlib_readonly_char_6cd031a3b4"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "if defined(_WIN32) && !defined(Z_SOLO)"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_5b87b4f410281082:
+            []char: symbol "gzprintf"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORTVA gzprintf ( gzFile file , const char * format , ... )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1556
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_char_6cd031a3b4"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+                []char: item2 "if defined(STDC) || defined(Z_HAVE_STDARG_H)"
+            Targets:
+                []char: item0 "LMX::zlib"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_3d5b0067bcb615e0:
+            []char: symbol "gzputc"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT gzputc ( gzFile file , int c )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1614
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_35d590cff62f0579:
+            []char: symbol "gzputs"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT gzputs ( gzFile file , const char * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1582
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_char_6cd031a3b4"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_7dbf06d55aafa756:
+            []char: symbol "gzread"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT gzread ( gzFile file , voidp buf , unsigned len )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1460
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_39d5fe2fcc1c1a22:
+            []char: symbol "gzrewind"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT gzrewind ( gzFile file )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1692
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_87e00f770687a721:
+            []char: symbol "gzseek"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN z_off_t ZEXPORT gzseek ( gzFile , z_off_t , int )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "z_off_t"
+            size_t: line 2027
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+                []char: item2 "else"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_0b19132193476a02:
+            []char: symbol "gzseek64"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN z_off64_t ZEXPORT gzseek64 ( gzFile , z_off64_t , int )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "z_off64_t"
+            size_t: line 1990
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+                []char: item2 "ifdef Z_LARGE64"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_f2ad655befc6e27c:
+            []char: symbol "gzsetparams"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT gzsetparams ( gzFile file , int level , int strategy )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1449
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_298564dd244a2d0a:
+            []char: symbol "gztell"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN z_off_t ZEXPORT gztell ( gzFile )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "z_off_t"
+            size_t: line 2028
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+                []char: item2 "else"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_d7b505a2f7facb20:
+            []char: symbol "gztell64"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN z_off64_t ZEXPORT gztell64 ( gzFile )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "z_off64_t"
+            size_t: line 1991
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+                []char: item2 "ifdef Z_LARGE64"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_4ae43767855c2781:
+            []char: symbol "gzungetc"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT gzungetc ( int c , gzFile file )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1637
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_a065b82e35cc92ed:
+            []char: symbol "gzvprintf"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORTVA gzvprintf ( gzFile file , const char * format , va_list va )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 2058
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_char_6cd031a3b4"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "if defined(STDC) || defined(Z_HAVE_STDARG_H)"
+                []char: item2 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_941515acb3004feb:
+            []char: symbol "gzwrite"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT gzwrite ( gzFile file , voidpc buf , unsigned len )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1526
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_a554bff72fc1c357:
+            []char: symbol "inflate"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflate ( z_streamp strm , int flush )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 405
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_57021f75b7730042:
+            []char: symbol "inflateBack"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflateBack ( z_streamp strm , in_func in , void FAR * in_desc , out_func out , void FAR * out_desc )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1142
+            Aliases:
+                []char: item0 "lmx_base_zlib_void_FAR_99a1b728b1"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_4a01498f10b76792:
+            []char: symbol "inflateBackEnd"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflateBackEnd ( z_streamp strm )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1212
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_9953739ba03a2b26:
+            []char: symbol "inflateBackInit_"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflateBackInit_ ( z_streamp strm , int windowBits , unsigned char FAR * window , const char * version , int stream_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1923
+            Aliases:
+                []char: item0 "lmx_base_zlib_unsigned_char_FAR_60d0990e2d"
+                []char: item1 "lmx_base_zlib_readonly_char_6cd031a3b4"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_d23ff18223153a5e:
+            []char: symbol "inflateCodesUsed"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN unsigned long ZEXPORT inflateCodesUsed ( z_streamp )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned long"
+            size_t: line 2049
+            Aliases:
+                []char: item0 "lmx_base_zlib_unsigned_long_1ae8c0033d"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_664606b37b67bffc:
+            []char: symbol "inflateCopy"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflateCopy ( z_streamp dest , z_streamp source )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 971
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_2607f21c261c4951:
+            []char: symbol "inflateEnd"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflateEnd ( z_streamp strm )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 525
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_0d3f0be93261f3f3:
+            []char: symbol "inflateGetDictionary"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflateGetDictionary ( z_streamp strm , Bytef * dictionary , uInt * dictLength )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 937
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_05da648a2748092c:
+            []char: symbol "inflateGetHeader"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflateGetHeader ( z_streamp strm , gz_headerp head )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1073
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_16a6e3d99ab36f24:
+            []char: symbol "inflateInit2_"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflateInit2_ ( z_streamp strm , int windowBits , const char * version , int stream_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1921
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_char_6cd031a3b4"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_621ee93a0b2addcd:
+            []char: symbol "inflateInit_"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflateInit_ ( z_streamp strm , const char * version , int stream_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1915
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_char_6cd031a3b4"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_b68b4064ff145a96:
+            []char: symbol "inflateMark"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN long ZEXPORT inflateMark ( z_streamp strm )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "long"
+            size_t: line 1045
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_cf96981af11e46b2:
+            []char: symbol "inflatePrime"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflatePrime ( z_streamp strm , int bits , int value )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1014
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_b378aa4274160a42:
+            []char: symbol "inflateReset"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflateReset ( z_streamp strm )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 989
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_b46cc13a6d16ac72:
+            []char: symbol "inflateReset2"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflateReset2 ( z_streamp strm , int windowBits )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1000
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_8e2859bd4f74975b:
+            []char: symbol "inflateResetKeep"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflateResetKeep ( z_streamp )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 2050
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_145ab89df2254791:
+            []char: symbol "inflateSetDictionary"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflateSetDictionary ( z_streamp strm , const Bytef * dictionary , uInt dictLength )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 914
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_Bytef_0afed52ea9"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_ee375976dbb4d324:
+            []char: symbol "inflateSync"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflateSync ( z_streamp strm )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 952
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_3278cf11cf1a5cda:
+            []char: symbol "inflateSyncPoint"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflateSyncPoint ( z_streamp )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 2045
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_9bb0967a4b8064e8:
+            []char: symbol "inflateUndermine"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflateUndermine ( z_streamp , int )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 2047
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_473ff69ba9e1e63f:
+            []char: symbol "inflateValidate"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT inflateValidate ( z_streamp , int )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 2048
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_1b2367fd3fbb099e:
+            []char: symbol "uncompress"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT uncompress ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1319
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_Bytef_0afed52ea9"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_fd975ff62d3200b7:
+            []char: symbol "uncompress2"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT uncompress2 ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong * sourceLen )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1339
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_Bytef_0afed52ea9"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_20877c6265cc66a2:
+            []char: symbol "uncompress2_z"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT uncompress2_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t * sourceLen )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1341
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_Bytef_0afed52ea9"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_dbaa616433522d1d:
+            []char: symbol "uncompress_z"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN int ZEXPORT uncompress_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t sourceLen )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 1321
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_Bytef_0afed52ea9"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+                []char: item1 "ifndef Z_SOLO"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_8b91dc377e55149b:
+            []char: symbol "zError"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN const char * ZEXPORT zError ( int )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 2044
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_char_43a4c0a3a1"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_348355c35ddef6e6:
+            []char: symbol "zlibCompileFlags"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN uLong ZEXPORT zlibCompileFlags ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uLong"
+            size_t: line 1220
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"
+        capi_c55900f765c0a145:
+            []char: symbol "zlibVersion"
+            []char: header "zlib.h"
+            []char: signature "ZEXTERN const char * ZEXPORT zlibVersion ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/zlib/zlib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 224
+            Aliases:
+                []char: item0 "lmx_base_zlib_readonly_char_43a4c0a3a1"
+            Conditions:
+                []char: item0 "ifndef ZLIB_H"
+            Targets:
+                []char: item0 "LMX::zlib"

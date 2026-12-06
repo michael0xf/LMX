@@ -228,10 +228,10 @@ def run(root, project):
         definitions, _ = simple_definitions(text)
         all_definitions.update(definitions)
         generated_signatures.update(data["signatures"])
-        plans = {p["id"]: p for p in adapters._read_component(root / "adapter_plans" / (ci + ".lmx"))}
+        plans = {p["id"]: p for p in adapters._read_component(root / "bindings/source/plans" / (ci + ".lmx"))}
         binding_definitions = set()
         for relative in sorted({binding_index["entries"][p["id"]]["adapter_file"]
-                                for p in plans.values() if p["callable"]}):
+                                for p in plans.values() if p["id"] in binding_index["entries"]}):
             binding_file = root / relative
             if binding_file not in definition_cache:
                 definition_cache[binding_file] = simple_definitions(read(binding_file))[0]
@@ -245,8 +245,8 @@ def run(root, project):
             counts["named_signatures"] += len(builder_signatures)
             for name, rhs in builder_signatures.items():
                 check(rhs in builder_definitions, ci + ": missing builder DATA: " + name)
-        read(root / "catalog" / (ci + ".lmx"))
-        read(root / "adapter_plans" / (ci + ".lmx"))
+        read(root / "bindings/source/catalog" / (ci + ".lmx"))
+        read(root / "bindings/source/plans" / (ci + ".lmx"))
         decoded = {eid: component.decode_entry(eid, raw) for eid, raw in component.entries.items()}
         check(set(data["entries"]) == set(decoded) == set(plans), ci + ": entry identities differ")
         row_maps = {eid: dict(zip(ENTRY_COLUMNS, row)) for eid, row in data["entries"].items()}
@@ -260,24 +260,32 @@ def run(root, project):
             check((row["symbol"], row["classification"], row["availability"]) ==
                   (entry["name"], entry["classification"], entry.get("availability", "")), eid + ": source identity/status drift")
             check(row["plan"] == "C99AdapterPlans_" + ci + "\\Entries\\" + eid, eid + ": wrong plan reference")
-            check(bool(row["facade"]) == bool(plan["callable"]) == catalog.is_callable(entry), eid + ": facade changed callability")
+            direct_binding = binding_index["entries"].get(eid)
+            source_only = binding_index.get("unavailable", {}).get(eid)
+            check(bool(row["facade"]) == (direct_binding is not None), eid + ": facade changed direct binding availability")
+            check(bool(plan["callable"]) == catalog.is_callable(entry) == (direct_binding is not None or source_only is not None),
+                  eid + ": source candidate coverage differs")
             if row["facade"]:
-                parent = plan["binding_path"].rsplit("\\", 1)[0]
+                parent = direct_binding["data_path"]
                 check(data["signatures"].get(row["facade"]) == parent and parent in binding_definitions,
                       eid + ": facade does not reference its actual binding DATA")
                 check(binding_index["entries"][eid]["data_path"] == parent,
                       eid + ": signature source differs from grouped binding index")
             empty = bool(re.search(r"\b" + re.escape(entry["name"]) + r"\s*\(\s*\)", entry.get("signature", "")))
             varargs = any(p.get("variadic") for p in entry.get("parameters", ()))
-            native_expected = (entry["classification"] in FUNCTION_KINDS and not empty and not varargs
+            native_expected = direct_binding is not None or (entry["classification"] in FUNCTION_KINDS and not empty and not varargs
                 and not entry.get("unresolved") and entry.get("variant_count", 1) == 1 and bool(entry.get("return_type")))
             check(bool(row["native"]) == native_expected, eid + ": native signature bypassed finite source contract")
             if row["native"]:
                 shape_path = data["signatures"].get(row["native"])
-                check(data["shapes"].get(shape_path) == expected_shape(plan["parameters"], plan["return"]), eid + ": native signature types/order differ")
+                if direct_binding is not None:
+                    check(shape_path == direct_binding["data_path"] and shape_path in binding_definitions,
+                          eid + ": native signature differs from actual native DATA")
+                else:
+                    check(data["shapes"].get(shape_path) == expected_shape(plan["parameters"], plan["return"]), eid + ": source signature types/order differ")
             if empty and plan["callable"]:
-                counts["unspecified_native_facades"] += 1
-                check(bool(row["facade"]) and not row["native"], eid + ": C99 f() became a zero-argument native prototype")
+                counts["unspecified_source_declarations"] += 1
+                check(not row["facade"] and not row["native"], eid + ": C99 f() became a zero-argument native prototype")
             if varargs and entry["classification"] in FUNCTION_KINDS:
                 counts["variadic_native_declarations"] += 1
                 check(not row["native"], eid + ": C varargs lost finite-specialization boundary")
@@ -368,7 +376,8 @@ def run(root, project):
             check(ref in all_definitions, path.name + ": example reference missing: " + ref)
             counts["example_references"] += 1
     check(counts["nnabla_stubs"] == 495, "NNabla contract coverage differs from its 495 retained stubs")
-    check(counts["unspecified_native_facades"] == 42, "C99 unspecified-prototype facade count differs from the audited baseline")
+    check(counts["unspecified_source_declarations"] == 42,
+          "C99 unspecified-prototype source count differs from the retained census")
     for path in (Path(__file__).resolve(), Path(callbacks.__file__).resolve(), Path(generator.__file__).resolve(),
                  Path(adapters.__file__).resolve(), Path(catalog.__file__).resolve(),
                  Path(callbacks.census.__file__).resolve(), root / "types/c_abi_types.py"):

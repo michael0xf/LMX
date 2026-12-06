@@ -12,11 +12,11 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| GeographicLib C | [Справка](../../docs/core_catalog/bindings/geospatial_geodesic.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L2163) | Прямая и обратная геодезические задачи на инициализированном эллипсоиде. |
-| H3 | [Справка](../../docs/core_catalog/bindings/geospatial_h3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L2696) | H3 индексирует положения на иерархической шестиугольной сетке. |
-| minmea | [Справка](../../docs/core_catalog/bindings/geospatial_minmea.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L4159) | Разбор навигационных сообщений NMEA и преобразование полученных значений с фиксированной точкой в числа с плавающей точкой. |
-| rtree.c | [Справка](../../docs/core_catalog/bindings/geospatial_rtree.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L4520) | Индексирование прямоугольников вдоль координатных осей и поиск их пересечений. |
-| Shapelib | [Справка](../../docs/core_catalog/bindings/geospatial_shapelib.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L4793) | Чтение и запись shapefile и их таблиц атрибутов DBF через явные дескрипторы. |
+| GeographicLib C | [Справка](../../docs/core_catalog/bindings/geospatial_geodesic.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L1734) | Прямая и обратная геодезические задачи на инициализированном эллипсоиде. |
+| H3 | [Справка](../../docs/core_catalog/bindings/geospatial_h3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L2296) | H3 индексирует положения на иерархической шестиугольной сетке. |
+| minmea | [Справка](../../docs/core_catalog/bindings/geospatial_minmea.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L3300) | Разбор навигационных сообщений NMEA и преобразование полученных значений с фиксированной точкой в числа с плавающей точкой. |
+| rtree.c | [Справка](../../docs/core_catalog/bindings/geospatial_rtree.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L3580) | Индексирование прямоугольников вдоль координатных осей и поиск их пересечений. |
+| Shapelib | [Справка](../../docs/core_catalog/bindings/geospatial_shapelib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L3789) | Чтение и запись shapefile и их таблиц атрибутов DBF через явные дескрипторы. |
 
 ## Связанные группы
 
@@ -45,102 +45,669 @@
 | `plat2`, `plon2`, `pazi2`, `ps12`, `pm12`, `pM12`, `pM21`, `pS12` | Выходные координаты/азимут, расстояние и приведённая длина в метрах, масштабы и площадь в m². |
 | `pA`, `pP` | Выходные площадь в m² и периметр в метрах. |
 
-- [`geo\radsToDegs`](../../docs/core_catalog/bindings/geo.lm2#L2712)
-- [`geo\degsToRads`](../../docs/core_catalog/bindings/geo.lm2#L2702)
-- [`geo\cellToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3133)
-- [`geo\geod_direct`](../../docs/core_catalog/bindings/geo.lm2#L2223) — Решить прямую геодезическую задачу.
-- [`geo\geod_directline`](../../docs/core_catalog/bindings/geo.lm2#L2342) — Инициализировать geod_geodesicline по прямой геодезической задаче.
-- [`geo\geod_gendirect`](../../docs/core_catalog/bindings/geo.lm2#L2264) — Решить обобщённую прямую геодезическую задачу.
-- [`geo\geod_gendirectline`](../../docs/core_catalog/bindings/geo.lm2#L2325) — Инициализировать geod_geodesicline по прямой геодезической задаче с расстоянием или длиной дуги.
-- [`geo\geod_geninverse`](../../docs/core_catalog/bindings/geo.lm2#L2205) — Выполнить обобщённый обратный геодезический расчёт.
-- [`geo\geod_genposition`](../../docs/core_catalog/bindings/geo.lm2#L2486) — Вычислить положение на геодезической линии в общем виде.
-- [`geo\geod_gensetdistance`](../../docs/core_catalog/bindings/geo.lm2#L2465) — Задать положение точки 3 через расстояние или длину дуги.
-- [`geo\geod_init`](../../docs/core_catalog/bindings/geo.lm2#L2183) — Инициализировать объект geod_geodesic.
-- [`geo\geod_inverse`](../../docs/core_catalog/bindings/geo.lm2#L2240) — Решить обратную геодезическую задачу.
-- [`geo\geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2358) — Инициализировать geod_geodesicline по обратной геодезической задаче.
-- [`geo\geod_lineinit`](../../docs/core_catalog/bindings/geo.lm2#L2436) — Инициализировать объект geod_geodesicline.
-- [`geo\geod_polygon_addedge`](../../docs/core_catalog/bindings/geo.lm2#L2407) — Добавить ребро в многоугольник или ломаную.
-- [`geo\geod_polygon_addpoint`](../../docs/core_catalog/bindings/geo.lm2#L2420) — Добавить точку в многоугольник или ломаную.
-- [`geo\geod_polygon_clear`](../../docs/core_catalog/bindings/geo.lm2#L2497) — Очистить многоугольник для построения нового.
-- [`geo\geod_polygon_compute`](../../docs/core_catalog/bindings/geo.lm2#L2452)
-- [`geo\geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2291) — Инициализировать объект geod_polygon.
-- [`geo\geod_polygon_testedge`](../../docs/core_catalog/bindings/geo.lm2#L2376)
-- [`geo\geod_polygon_testpoint`](../../docs/core_catalog/bindings/geo.lm2#L2393)
-- [`geo\geod_polygonarea`](../../docs/core_catalog/bindings/geo.lm2#L2307) — Вычислить площадь геодезического многоугольника.
-- [`geo\geod_position`](../../docs/core_catalog/bindings/geo.lm2#L2279) — Вычислить положение на геодезической линии geod_geodesicline.
-- [`geo\geod_setdistance`](../../docs/core_catalog/bindings/geo.lm2#L2170) — Задать положение точки 3 через расстояние.
-- [`geo\latLngToCell`](../../docs/core_catalog/bindings/geo.lm2#L2849)
-- [`geo\minmea_tocoord`](../../docs/core_catalog/bindings/geo.lm2#L4241) — Преобразовать исходную координату в десятичные градусы DD.DDD… с плавающей точкой.
-- [`geo\vertexToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3214)
+- [`geo\radsToDegs`](../../docs/core_catalog/bindings/geo.lm2#L2400)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+      CellBoundary boundary;
+      directedEdgeToBoundary(edge, &boundary);
+      for (int v = 0; v < boundary.numVerts; v++) {
+          printf("Edge vertex #%d: %lf, %lf\n", v,
+                 radsToDegs(boundary.verts[v].lat),
+                 radsToDegs(boundary.verts[v].lng));
+      }
+      // Output:
+      // The edge is 16a2a1072b59ffff
+      // Edge vertex #0: 40.690059, -74.044152
+      // Edge vertex #1: 40.689908, -74.045062
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [h3api.h.in:364](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L364) · [edge.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/edge.c#L37)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_18a4a69943cea89d).
+
+- [`geo\degsToRads`](../../docs/core_catalog/bindings/geo.lm2#L2391)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  #include <stdio.h>
+
+  int main(int argc, char *argv[]) {
+      // Get the H3 index of some location and print it.
+      LatLng location;
+      location.lat = degsToRads(40.689167);
+      location.lng = degsToRads(-74.044444);
+      int resolution = 10;
+      H3Index indexed;
+      if (latLngToCell(&location, resolution, &indexed) != E_SUCCESS) {
+          printf("Failed\n");
+          return 1;
+      }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [h3api.h.in:356](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L356) · [index.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/index.c#L28)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_3932e2695b69a859).
+
+- [`geo\cellToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L2766)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+                 radsToDegs(boundary.verts[v].lng));
+      }
+
+      // Get the center coordinates.
+      LatLng center;
+      if (cellToLatLng(indexed, &center) != E_SUCCESS) {
+          printf("Failed\n");
+          return 1;
+      }
+      printf("Center coordinates: %lf, %lf\n", radsToDegs(center.lat),
+             radsToDegs(center.lng));
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [h3api.h.in:243](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L243) · [index.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/index.c#L54)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_a55975fb79c71cfe).
+
+- [`geo\geod_direct`](../../docs/core_catalog/bindings/geo.lm2#L1831)
+
+  Solve the direct geodesic problem.
+
+  **Пример из документации:**
+
+  ```c
+     struct geod_geodesic g;
+     double lat, lon;
+     geod_init(&g, 6378137, 1/298.257223563);
+     geod_direct(&g, 40.64, -73.78, 45.0, 10e6, &lat, &lon, 0);
+     printf("%.5f %.5f\n", lat, lon);
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Источник: [geodesic.h:147](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L147) · [geodesic.h:183](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L183)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_0c21c2a7b33f129b).
+
+- [`geo\geod_directline`](../../docs/core_catalog/bindings/geo.lm2#L2117)
+
+  Initialize a geod_geodesicline object in terms of the direct geodesic problem.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\geodesic\geod_directline(l := input_l; g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; s12 := input_s12; caps := input_caps)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [geodesic.h:354](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L354) · [geodesic.h:375](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L375)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_56093e955659ac4e).
+
+- [`geo\geod_gendirect`](../../docs/core_catalog/bindings/geo.lm2#L1991)
+
+  The general direct geodesic problem.
+
+  **Результат:** `a12` arc length from point 1 to point 2 (degrees).
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\geodesic\geod_gendirect(g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; flags := input_flags; s12_a12 := input_s12_a12; plat2 := input_plat2; plon2 := input_plon2; pazi2 := input_pazi2; ps12 := input_ps12; pm12 := input_pm12; pM12 := input_pM12; pM21 := input_pM21; pS12 := input_pS12)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [geodesic.h:187](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L187) · [geodesic.h:225](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L225)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_ff5d23aa23cd4fa2).
+
+- [`geo\geod_gendirectline`](../../docs/core_catalog/bindings/geo.lm2#L2197)
+
+  Initialize a geod_geodesicline object in terms of the direct geodesic problem specified in terms of either distance or arc length.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\geodesic\geod_gendirectline(l := input_l; g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; flags := input_flags; s12_a12 := input_s12_a12; caps := input_caps)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [geodesic.h:381](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L381) · [geodesic.h:406](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L406)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_a095513452939bb2).
+
+- [`geo\geod_geninverse`](../../docs/core_catalog/bindings/geo.lm2#L1951)
+
+  The general inverse geodesic calculation.
+
+  **Результат:** `a12` arc length from point 1 to point 2 (degrees).
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\geodesic\geod_geninverse(g := input_g; lat1 := input_lat1; lon1 := input_lon1; lat2 := input_lat2; lon2 := input_lon2; ps12 := input_ps12; pazi1 := input_pazi1; pazi2 := input_pazi2; pm12 := input_pm12; pM12 := input_pM12; pM21 := input_pM21; pS12 := input_pS12)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [geodesic.h:276](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L276) · [geodesic.h:303](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L303)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_526003efb9fc7595).
+
+- [`geo\geod_genposition`](../../docs/core_catalog/bindings/geo.lm2#L2054)
+
+  The general position function.
+
+  **Результат:** `a12` arc length from point 1 to point 2 (degrees).
+
+  **Пример из документации:**
+
+  ```c
+     struct geod_geodesic g;
+     struct geod_geodesicline l;
+     double lat[101], lon[101];
+     int i;
+     geod_init(&g, 6378137, 1/298.257223563);
+     geod_inverseline(&l, &g, 40.64, -73.78, 1.36, 103.99,
+                      GEOD_LATITUDE | GEOD_LONGITUDE);
+     for (i = 0; i <= 100; ++i) {
+       geod_genposition(&l, GEOD_ARCMODE, i * l.a13 * 0.01,
+                        lat + i, lon + i, 0, 0, 0, 0, 0, 0);
+       printf("%.5f %.5f\n", lat[i], lon[i]);
+     }
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Источник: [geodesic.h:486](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L486) · [geodesic.h:550](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L550)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_d523970b980f6516).
+
+- [`geo\geod_gensetdistance`](../../docs/core_catalog/bindings/geo.lm2#L2231)
+
+  Specify position of point 3 in terms of either distance or arc length.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\geodesic\geod_gensetdistance(l := input_l; flags := input_flags; s13_a13 := input_s13_a13)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [geodesic.h:569](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L569) · [geodesic.h:584](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L584)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_6d51b443b7581cfe).
+
+- [`geo\geod_init`](../../docs/core_catalog/bindings/geo.lm2#L2090)
+
+  Initialize a geod_geodesic object.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  int main(void) {
+    double a = 6378137, f = 1/298.257223563; /* WGS84 */
+    double lat1, lon1, azi1, lat2, lon2, azi2, s12;
+    struct geod_geodesic g;
+
+    geod_init(&g, a, f);
+    while (scanf("%lf %lf %lf %lf", &lat1, &lon1, &azi1, &s12) == 4) {
+      geod_direct(&g, lat1, lon1, azi1, s12, &lat2, &lon2, &azi2);
+      printf("%.15f %.15f %.15f\n", lat2, lon2, azi2);
+    }
+    return 0;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
+
+  Источник: [geodesic.h:138](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L138) · [geodesic.h:145](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L145)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_aa25a8704ef3bb24).
+
+- [`geo\geod_inverse`](../../docs/core_catalog/bindings/geo.lm2#L1855)
+
+  Solve the inverse geodesic problem.
+
+  **Пример из документации:**
+
+  ```c
+     struct geod_geodesic g;
+     double s12;
+     geod_init(&g, 6378137, 1/298.257223563);
+     geod_inverse(&g, 40.64, -73.78, 1.36, 103.99, &s12, 0, 0);
+     printf("%.3f\n", s12);
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Источник: [geodesic.h:233](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L233) · [geodesic.h:271](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L271)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_1ddf2392ac9cac68).
+
+- [`geo\geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2143)
+
+  Initialize a geod_geodesicline object in terms of the inverse geodesic problem.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\geodesic\geod_inverseline(l := input_l; g := input_g; lat1 := input_lat1; lon1 := input_lon1; lat2 := input_lat2; lon2 := input_lon2; caps := input_caps)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [geodesic.h:412](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L412) · [geodesic.h:432](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L432)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_ca37107106eb5591).
+
+- [`geo\geod_lineinit`](../../docs/core_catalog/bindings/geo.lm2#L2166)
+
+  Initialize a geod_geodesicline object.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\geodesic\geod_lineinit(l := input_l; g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; caps := input_caps)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [geodesic.h:310](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L310) · [geodesic.h:349](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L349)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_7596259e58406e18).
+
+- [`geo\geod_polygon_addedge`](../../docs/core_catalog/bindings/geo.lm2#L1872)
+
+  Add an edge to the polygon or polyline.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\geodesic\geod_polygon_addedge(g := input_g; p := input_p; azi := input_azi; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [geodesic.h:637](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L637) · [geodesic.h:653](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L653)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_27244952222eeab7).
+
+- [`geo\geod_polygon_addpoint`](../../docs/core_catalog/bindings/geo.lm2#L1888)
+
+  Add a point to the polygon or polyline.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+    struct geod_polygon p;
+    geod_init(&g, a, f);
+    geod_polygon_init(&p, 0);
+
+    while (scanf("%lf %lf", &lat, &lon) == 2)
+      geod_polygon_addpoint(&g, &p, lat, lon);
+    n = geod_polygon_compute(&g, &p, 0, 1, &A, &P);
+    printf("%d %.8f %.3f\n", n, P, A);
+    return 0;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
+
+  Источник: [geodesic.h:615](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L615) · [geodesic.h:633](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L633)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_80429e3911b491b0).
+
+- [`geo\geod_polygon_clear`](../../docs/core_catalog/bindings/geo.lm2#L1744)
+
+  Clear the polygon, allowing a new polygon to be started.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\geodesic\geod_polygon_clear(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [geodesic.h:608](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L608) · [geodesic.h:613](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L613)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_d7459d3e8916986e).
+
+- [`geo\geod_polygon_compute`](../../docs/core_catalog/bindings/geo.lm2#L1917)
+
+  Return the results for a polygon.
+
+  **Результат:** the number of points.
+
+  The area and perimeter are accumulated at two times the standard floating
+  point precision to guard against the loss of accuracy with many-sided
+  polygons.  Arbitrarily complex polygons are allowed.  In the case of
+  self-intersecting polygons the area is accumulated "algebraically", e.g.,
+  the areas of the 2 loops in a figure-8 polygon will partially cancel.
+  There's no need to "close" the polygon by repeating the first vertex.  Set
+
+  **Пример из документации:**
+
+  ```c
+     double A, P;
+     int n;
+     struct geod_geodesic g;
+     struct geod_polygon p;
+     geod_init(&g, 6378137, 1/298.257223563);
+     geod_polygon_init(&p, 0);
+
+     geod_polygon_addpoint(&g, &p,  0,  0);
+     geod_polygon_addpoint(&g, &p,  0, 90);
+     geod_polygon_addpoint(&g, &p, 90,  0);
+     n = geod_polygon_compute(&g, &p, 0, 1, &A, &P);
+     printf("%d %.8f %.3f\n", n, P, A);
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Источник: [geodesic.h:657](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L657) · [geodesic.h:702](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L702)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_3b3aaeb3065dffda).
+
+- [`geo\geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2251)
+
+  Initialize a geod_polygon object.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+    double lat, lon, A, P;
+    int n;
+    struct geod_geodesic g;
+    struct geod_polygon p;
+    geod_init(&g, a, f);
+    geod_polygon_init(&p, 0);
+
+    while (scanf("%lf %lf", &lat, &lon) == 2)
+      geod_polygon_addpoint(&g, &p, lat, lon);
+    n = geod_polygon_compute(&g, &p, 0, 1, &A, &P);
+    printf("%d %.8f %.3f\n", n, P, A);
+    return 0;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
+
+  Источник: [geodesic.h:587](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L587) · [geodesic.h:606](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L606)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_8080e962e56ab2a9).
+
+- [`geo\geod_polygon_testedge`](../../docs/core_catalog/bindings/geo.lm2#L1775)
+
+  Return the results assuming a tentative final test point is added via an azimuth and distance; however, the data for the test point is not saved. This lets you report a running result for the perimeter and area as the user moves the mouse cursor. Ordinary floating point arithmetic is used to accumulate the data for the test point; thus the area and perimeter returned are less accurate than if geod_polygon_addedge() and geod_polygon_compute() are used.
+
+  **Результат:** the number of points.
+  ********************************************************************
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\geodesic\geod_polygon_testedge(g := input_g; p := input_p; azi := input_azi; s := input_s; reverse := input_reverse; sign := input_sign; pA := input_pA; pP := input_pP)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [geodesic.h:739](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L739) · [geodesic.h:764](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L764)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_9f42006a5ac78ac8).
+
+- [`geo\geod_polygon_testpoint`](../../docs/core_catalog/bindings/geo.lm2#L1806)
+
+  Return the results assuming a tentative final test point is added; however, the data for the test point is not saved. This lets you report a running result for the perimeter and area as the user moves the mouse cursor. Ordinary floating point arithmetic is used to accumulate the data for the test point; thus the area and perimeter returned are less accurate than if geod_polygon_addpoint() and geod_polygon_compute() are used.
+
+  **Результат:** the number of points.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\geodesic\geod_polygon_testpoint(g := input_g; p := input_p; lat := input_lat; lon := input_lon; reverse := input_reverse; sign := input_sign; pA := input_pA; pP := input_pP)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [geodesic.h:707](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L707) · [geodesic.h:733](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L733)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_b1ad9400e99ac427).
+
+- [`geo\geod_polygonarea`](../../docs/core_catalog/bindings/geo.lm2#L2012)
+
+  A simple interface for computing the area of a geodesic polygon.
+
+  **Пример из документации:**
+
+  ```c
+     double
+       lats[] = {-72.9, -71.9, -74.9, -74.3, -77.5, -77.4, -71.7, -65.9, -65.7,
+                 -66.6, -66.9, -69.8, -70.0, -71.0, -77.3, -77.9, -74.7},
+       lons[] = {-74, -102, -102, -131, -163, 163, 172, 140, 113,
+                  88, 59, 25, -4, -14, -33, -46, -61};
+     struct geod_geodesic g;
+     double A, P;
+     geod_init(&g, 6378137, 1/298.257223563);
+     geod_polygonarea(&g, lats, lons, (sizeof lats) / (sizeof lats[0]), &A, &P);
+     printf("%.0f %.2f\n", A, P);
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Источник: [geodesic.h:770](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L770) · [geodesic.h:803](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L803)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_5d48fa951877e053).
+
+- [`geo\geod_position`](../../docs/core_catalog/bindings/geo.lm2#L2075)
+
+  Compute the position along a geod_geodesicline.
+
+  **Пример из документации:**
+
+  ```c
+     struct geod_geodesic g;
+     double s12, azi1, lat[101], lon[101];
+     int i;
+     geod_init(&g, 6378137, 1/298.257223563);
+     geod_inverse(&g, 40.64, -73.78, 1.36, 103.99, &s12, &azi1, 0);
+     for (i = 0; i < 101; ++i) {
+       geod_direct(&g, 40.64, -73.78, azi1, i * s12 * 0.01, lat + i, lon + i, 0);
+       printf("%.5f %.5f\n", lat[i], lon[i]);
+     }
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Источник: [geodesic.h:438](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L438) · [geodesic.h:483](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L483)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_d166686d72f355ea).
+
+- [`geo\geod_setdistance`](../../docs/core_catalog/bindings/geo.lm2#L2212)
+
+  Specify position of point 3 in terms of distance.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\geodesic\geod_setdistance(l := input_l; s13 := input_s13)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [geodesic.h:557](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L557) · [geodesic.h:567](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L567)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_9ede2e257a1b2a28).
+
+- [`geo\latLngToCell`](../../docs/core_catalog/bindings/geo.lm2#L3013)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  LatLng location;
+  location.lat = degsToRads(40.689167);
+  location.lng = degsToRads(-74.044444);
+  int resolution = 10;
+  H3Index indexed;
+  if (latLngToCell(&location, resolution, &indexed) != E_SUCCESS) {
+      printf("Failed\n");
+      return 1;
+  }
+  printf("The index is: %" PRIx64 "\n", indexed);
+
+  // Get the vertices of the H3 index.
+  CellBoundary boundary;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [h3api.h.in:234](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L234) · [index.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/index.c#L32)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_d81ed50642d3e02d).
+
+- [`geo\minmea_tocoord`](../../docs/core_catalog/bindings/geo.lm2#L3331)
+
+  Convert a raw coordinate to a floating point DD.DDD... value. Returns NaN for "unknown" values.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+          printf(INDENT_SPACES "$xxRMC fixed-point coordinates and speed scaled to three decimal places: (%d,%d) %d\n",
+                  minmea_rescale(&frame.latitude, 1000),
+                  minmea_rescale(&frame.longitude, 1000),
+                  minmea_rescale(&frame.speed, 1000));
+          printf(INDENT_SPACES "$xxRMC floating point degree coordinates and speed: (%f,%f) %f\n",
+                  minmea_tocoord(&frame.latitude),
+                  minmea_tocoord(&frame.longitude),
+                  minmea_tofloat(&frame.speed));
+      }
+      else {
+          printf(INDENT_SPACES "$xxRMC sentence is not parsed\n");
+      }
+  } break;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+
+  Источник: [minmea.h:289](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L289) · [minmea.h:293](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L293)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_d7ad54cddeb8a504).
+
+- [`geo\vertexToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L2777)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\vertexToLatLng(vertex := input_vertex; point := input_point)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:815](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L815)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_5f918e1cda055832).
 
 <a id="example-capi_3932e2695b69a859"></a>
-### Пример: `geo\degsToRads`
+### Шаблон вызова: `geo\degsToRads`
 
 Перевод нуля градусов точно в ноль радиан.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        double: degrees
+        return: double
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: geo\h3\prepared\degsToRads(request := activeRequest)
+            return: geo\degsToRads(degrees := degrees)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `degrees` | `0.0` — Угол в градусах. |
+| `degrees` | `0.0` — Angle in degrees. |
 
-В проверке примера ожидается: `0.0`.
+Проверка ожидает нативный результат: `0.0`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/geospatial_h3.help.lmx#L46) · [Тест на LMX](../../docs/core_catalog/bindings/geospatial_h3.help.lmx#L62)
+[Пример LMX](../../docs/core_catalog/bindings/geospatial_h3.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/geospatial_h3.help.lm2#L59)
 
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="example-capi_526003efb9fc7595"></a>
-### Пример: `geo\geod_geninverse`
+### Шаблон вызова: `geo\geod_geninverse`
 
 Для совпадающих экваториальных координат обратная задача даёт нулевые дугу и расстояние.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75: g
+        double: lat1
+        double: lon1
+        double: lat2
+        double: lon2
+        @double: ps12
+        @double: pazi1
+        @double: pazi2
+        @double: pm12
+        @double: pM12
+        @double: pM21
+        @double: pS12
+        return: c.lmx_geospatial_geodesic_double_GEOD_DLL_6f5ede81f3
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: geo\geodesic\prepared\geod_geninverse(request := activeRequest)
+            return: geo\geod_geninverse(g := g; lat1 := lat1; lon1 := lon1; lat2 := lat2; lon2 := lon2; ps12 := ps12; pazi1 := pazi1; pazi2 := pazi2; pm12 := pm12; pM12 := pM12; pM21 := pM21; pS12 := pS12)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `g` | Живой `geod_geodesic`, инициализированный через `geod_init` с большой полуосью 6378137 и сжатием `1/298.257223563`. |
-| `lat1` | `0.0` — Первая широта в градусах. |
-| `lon1` | `0.0` — Первая долгота в градусах. |
-| `lat2` | `0.0` — Та же широта. |
-| `lon2` | `0.0` — Та же долгота. |
-| `ps12` | Доступный для записи нативный `double` для расстояния в метрах. |
-| `pazi1` | Допустимый нулевой указатель `double`; азимут не запрашивается. |
-| `pazi2` | Допустимый нулевой указатель `double`; азимут не запрашивается. |
-| `pm12` | Допустимый нулевой указатель `double`; приведённая длина не запрашивается. |
-| `pM12` | Допустимый нулевой указатель `double`; масштаб не запрашивается. |
-| `pM21` | Допустимый нулевой указатель `double`; масштаб не запрашивается. |
-| `pS12` | Допустимый нулевой указатель `double`; площадь не запрашивается. |
+| `g` | Live geod_geodesic initialized by geod_init with semi-major axis 6378137 and flattening 1/298.257223563. |
+| `lat1` | `0.0` — First latitude in degrees. |
+| `lon1` | `0.0` — First longitude in degrees. |
+| `lat2` | `0.0` — The same latitude. |
+| `lon2` | `0.0` — The same longitude. |
+| `ps12` | Writable native double for distance in meters. |
+| `pazi1` | Admitted null double pointer; azimuth is not requested. |
+| `pazi2` | Admitted null double pointer; azimuth is not requested. |
+| `pm12` | Admitted null double pointer; reduced length is not requested. |
+| `pM12` | Admitted null double pointer; scale is not requested. |
+| `pM21` | Admitted null double pointer; scale is not requested. |
+| `pS12` | Admitted null double pointer; area is not requested. |
 
-Условия примера:
+Проверка ожидает нативный результат: `0.0`.
 
-- Сохранённое объявление включает `GEOD_DLL` в тип C и предоставляет `NativeValue`; требуется явное извлечение `double`.
+Проверка наблюдает результат и выходные данные:
 
-В проверке примера ожидается: `0.0`.
+| Наблюдение | Ожидается |
+| --- | --- |
+| Read the native double written through ps12. | `0.0` |
 
-[Пример на LMX](../../docs/core_catalog/bindings/geospatial_geodesic.help.lmx#L89) · [Тест на LMX](../../docs/core_catalog/bindings/geospatial_geodesic.help.lmx#L115)
+[Пример LMX](../../docs/core_catalog/bindings/geospatial_geodesic.help.lm2#L98) · [Проверка LMX](../../docs/core_catalog/bindings/geospatial_geodesic.help.lm2#L128)
 
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="purpose-intersection"></a>
 ## Пересечения и столкновения
@@ -154,13 +721,75 @@ R-tree отбирает объекты по пересечению их прям
 | `pnShapeCount` | Место для числа найденных геометрических объектов. |
 | `iter`, `udata` | Callback обработки найденных элементов R-tree и пользовательские данные. |
 
-- [`geo\SHPTreeFindLikelyShapes`](../../docs/core_catalog/bindings/geo.lm2#L5437)
-- [`geo\SHPSearchDiskTreeEx`](../../docs/core_catalog/bindings/geo.lm2#L5257)
-- [`geo\SHPSearchDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5409)
-- [`geo\SBNSearchDiskTreeInteger`](../../docs/core_catalog/bindings/geo.lm2#L5042)
-- [`geo\SBNSearchDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5270)
-- [`geo\rtree_search`](../../docs/core_catalog/bindings/geo.lm2#L4556) — Найти в R-дереве и обойти элементы, пересекающие указанный прямоугольник.
-- [`geo\SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L5324)
+- [`geo\SHPTreeFindLikelyShapes`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_d3c56df7173035f8)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+
+  Источник: [shapefil.h:372](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L372)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_d3c56df7173035f8).
+
+- [`geo\SHPSearchDiskTreeEx`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1e152f7c09b5ebbe)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+
+  Источник: [shapefil.h:389](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L389)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1e152f7c09b5ebbe).
+
+- [`geo\SHPSearchDiskTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f0a5bf44ffab8850)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+
+  Источник: [shapefil.h:378](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L378)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f0a5bf44ffab8850).
+
+- [`geo\SBNSearchDiskTreeInteger`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_791a9652eb0b7669)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+
+  Источник: [shapefil.h:413](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L413)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_791a9652eb0b7669).
+
+- [`geo\SBNSearchDiskTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f530265a350a0308)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+
+  Источник: [shapefil.h:408](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L408)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f530265a350a0308).
+
+- [`geo\rtree_search`](../../docs/core_catalog/bindings/geo.lm2#L3633)
+
+  rtree_search searches the rtree and iterates over each item that intersect the provided rectangle.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\rtree\rtree_search(tr := input_tr; min := input_min; max := input_max; iter := input_iter; udata := input_udata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [rtree.h:62](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L62) · [rtree.h:66](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L66)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_56aedb6d5e9b2e25).
+
+- [`geo\SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L4436)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SHPCheckBoundsOverlap(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:374](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L374)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_37a064636768b6f6).
 
 <a id="purpose-shapes"></a>
 ## Фигуры и границы
@@ -174,25 +803,309 @@ R-tree отбирает объекты по пересечению их прям
 | `out`, `gb`, `originDestination`, `edges`, `size` | Места для результата: границы, пары ячеек, рёбра или число необходимых элементов. |
 | `h3Set`, `numHexes` | Массив ячеек и число элементов при восстановлении границы набора. |
 
-- [`geo\cellToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L3144)
-- [`geo\cellsToDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L3272)
-- [`geo\cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L2861)
-- [`geo\destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3379)
-- [`geo\directedEdgeToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L3069)
-- [`geo\directedEdgeToCells`](../../docs/core_catalog/bindings/geo.lm2#L3101)
-- [`geo\getDirectedEdgeDestination`](../../docs/core_catalog/bindings/geo.lm2#L3112)
-- [`geo\getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geo.lm2#L3117)
-- [`geo\greatCircleDistanceKm`](../../docs/core_catalog/bindings/geo.lm2#L3349)
-- [`geo\greatCircleDistanceM`](../../docs/core_catalog/bindings/geo.lm2#L3354)
-- [`geo\greatCircleDistanceRads`](../../docs/core_catalog/bindings/geo.lm2#L3359)
-- [`geo\isValidDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L3412)
-- [`geo\maxPolygonToCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2890)
-- [`geo\maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geo.lm2#L2908)
-- [`geo\originToDirectedEdges`](../../docs/core_catalog/bindings/geo.lm2#L3192)
-- [`geo\polygonToCells`](../../docs/core_catalog/bindings/geo.lm2#L2895)
-- [`geo\polygonToCellsExperimental`](../../docs/core_catalog/bindings/geo.lm2#L2876)
-- [`geo\reverseDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L3122)
-- [`geo\rtree_rect`](../../docs/core_catalog/bindings/geo.lm2#L4632) — Получить минимальный ограничивающий прямоугольник.
+- [`geo\cellToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2683)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  }
+  printf("The index is: %" PRIx64 "\n", indexed);
+
+  // Get the vertices of the H3 index.
+  CellBoundary boundary;
+  if (cellToBoundary(indexed, &boundary) != E_SUCCESS) {
+      printf("Failed\n");
+      return 1;
+  }
+  // Indexes can have different number of vertices under some cases,
+  // which is why boundary.numVerts is needed.
+  for (int v = 0; v < boundary.numVerts; v++) {
+      printf("Boundary vertex #%d: %lf, %lf\n", v,
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [h3api.h.in:251](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L251) · [index.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/index.c#L40)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_8a2a8688257b6f2e).
+
+- [`geo\cellsToDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2430)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  int main(int argc, char *argv[]) {
+      H3Index origin = 0x8a2a1072b59ffffL;
+      H3Index destination = 0x8a2a1072b597fffL;  // north of the origin
+
+      H3Index edge;
+      cellsToDirectedEdge(origin, destination, &edge);
+      printf("The edge is %" PRIx64 "\n", edge);
+
+      CellBoundary boundary;
+      directedEdgeToBoundary(edge, &boundary);
+      for (int v = 0; v < boundary.numVerts; v++) {
+          printf("Edge vertex #%d: %lf, %lf\n", v,
+                 radsToDegs(boundary.verts[v].lat),
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [h3api.h.in:709](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L709) · [edge.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/edge.c#L30)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_bba38623cb312db4).
+
+- [`geo\cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L2967)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\cellsToLinkedMultiPolygon(h3Set := input_h3Set; numHexes := input_numHexes; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:343](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L343)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_753a9c285912854e).
+
+- [`geo\destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3161)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\destroyLinkedMultiPolygon(polygon := input_polygon)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:348](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L348)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_9ee9eb243831f7d9).
+
+- [`geo\directedEdgeToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2672)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  H3Index edge;
+  cellsToDirectedEdge(origin, destination, &edge);
+  printf("The edge is %" PRIx64 "\n", edge);
+
+  CellBoundary boundary;
+  directedEdgeToBoundary(edge, &boundary);
+  for (int v = 0; v < boundary.numVerts; v++) {
+      printf("Edge vertex #%d: %lf, %lf\n", v,
+             radsToDegs(boundary.verts[v].lat),
+             radsToDegs(boundary.verts[v].lng));
+  }
+  // Output:
+  // The edge is 16a2a1072b59ffff
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [h3api.h.in:770](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L770) · [edge.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/edge.c#L34)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_39b7c8592f8646ad).
+
+- [`geo\directedEdgeToCells`](../../docs/core_catalog/bindings/geo.lm2#L2695)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\directedEdgeToCells(edge := input_edge; originDestination := input_originDestination)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:750](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L750)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_221d20f1c61f282c).
+
+- [`geo\getDirectedEdgeDestination`](../../docs/core_catalog/bindings/geo.lm2#L2706)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\getDirectedEdgeDestination(edge := input_edge; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:739](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L739)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_50729cf5a7c770b4).
+
+- [`geo\getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geo.lm2#L2712)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\getDirectedEdgeOrigin(edge := input_edge; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:729](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L729)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_b0cec00ece02e716).
+
+- [`geo\greatCircleDistanceKm`](../../docs/core_catalog/bindings/geo.lm2#L2369)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\greatCircleDistanceKm(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:377](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L377)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_76877a60f679d8ff).
+
+- [`geo\greatCircleDistanceM`](../../docs/core_catalog/bindings/geo.lm2#L2375)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\greatCircleDistanceM(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:381](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L381)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_23d24954330c976f).
+
+- [`geo\greatCircleDistanceRads`](../../docs/core_catalog/bindings/geo.lm2#L2381)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\greatCircleDistanceRads(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:372](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L372)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_bee0d31ea285f2ba).
+
+- [`geo\isValidDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2314)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\isValidDirectedEdge(edge := input_edge)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:719](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L719)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_ca90ebd573a554e3).
+
+- [`geo\maxPolygonToCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2904)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\maxPolygonToCellsSize(geoPolygon := input_geoPolygon; res := input_res; flags := input_flags; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:313](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L313)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_184917989a2e6a8e).
+
+- [`geo\maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geo.lm2#L2919)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\maxPolygonToCellsSizeExperimental(polygon := input_polygon; res := input_res; flags := input_flags; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:329](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L329)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_c219833ef68684a4).
+
+- [`geo\originToDirectedEdges`](../../docs/core_catalog/bindings/geo.lm2#L2729)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\originToDirectedEdges(origin := input_origin; edges := input_edges)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:761](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L761)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_e0a76693bbd8bf53).
+
+- [`geo\polygonToCells`](../../docs/core_catalog/bindings/geo.lm2#L2888)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\polygonToCells(geoPolygon := input_geoPolygon; res := input_res; flags := input_flags; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:318](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L318)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_e050cc2764f77753).
+
+- [`geo\polygonToCellsExperimental`](../../docs/core_catalog/bindings/geo.lm2#L2937)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\polygonToCellsExperimental(polygon := input_polygon; res := input_res; flags := input_flags; size := input_size; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:333](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_1db77bd830cba99e).
+
+- [`geo\reverseDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2718)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\reverseDirectedEdge(edge := input_edge; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:780](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L780)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_fc3faceedced63bf).
+
+- [`geo\rtree_rect`](../../docs/core_catalog/bindings/geo.lm2#L3737)
+
+  rtree_rect returns the MBR.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\rtree\rtree_rect(tr := input_tr; min := input_min; max := input_max)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [rtree.h:101](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L101) · [rtree.h:102](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L102)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_2c0a805aa5987e82).
 
 <a id="purpose-mesh"></a>
 ## Вершины ячеек сетки
@@ -203,10 +1116,61 @@ R-tree отбирает объекты по пересечению их прям
 | `vertex`, `edge`, `v1`, `v2` | Индекс вершины/ребра или номера вершин при переходе между представлениями. |
 | `out`, `vertexes` | Место для индекса вершины или массива вершин ячейки. |
 
-- [`geo\cellToVertex`](../../docs/core_catalog/bindings/geo.lm2#L3033)
-- [`geo\cellToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3203)
-- [`geo\edgeToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3227)
-- [`geo\isValidVertex`](../../docs/core_catalog/bindings/geo.lm2#L3457)
+- [`geo\cellToVertex`](../../docs/core_catalog/bindings/geo.lm2#L2587)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\cellToVertex(origin := input_origin; vertexNum := input_vertexNum; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:788](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L788)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_3afc2e979db3e655).
+
+- [`geo\cellToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L2740)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\cellToVertexes(origin := input_origin; vertexes := input_vertexes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:797](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L797)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_64e6a615579121e0).
+
+- [`geo\edgeToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L2754)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\edgeToVertexes(edge := input_edge; v1 := input_v1; v2 := input_v2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:806](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L806)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_72b0185b62bb82c8).
+
+- [`geo\isValidVertex`](../../docs/core_catalog/bindings/geo.lm2#L2357)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\isValidVertex(vertex := input_vertex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:823](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L823)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_503af3039c6f7c7a).
 
 <a id="purpose-measures"></a>
 ## Расстояния, площади и ориентация
@@ -220,20 +1184,213 @@ R-tree отбирает объекты по пересечению их прям
 | `k` | Радиус окрестности в числе шагов по сетке, а не физических единицах. |
 | `out`, `length`, `distance`, `distances` | Места для результата; суффикс Km/M/Rads определяет единицы, площади используют их квадрат, grid-distance — число шагов. |
 
-- [`geo\getHexagonEdgeLengthAvgM`](../../docs/core_catalog/bindings/geo.lm2#L2783)
-- [`geo\getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geo.lm2#L2778)
-- [`geo\edgeLengthRads`](../../docs/core_catalog/bindings/geo.lm2#L3090)
-- [`geo\edgeLengthM`](../../docs/core_catalog/bindings/geo.lm2#L3085)
-- [`geo\edgeLengthKm`](../../docs/core_catalog/bindings/geo.lm2#L3080)
-- [`geo\cellAreaKm2`](../../docs/core_catalog/bindings/geo.lm2#L3171)
-- [`geo\cellAreaM2`](../../docs/core_catalog/bindings/geo.lm2#L3176)
-- [`geo\cellAreaRads2`](../../docs/core_catalog/bindings/geo.lm2#L3181)
-- [`geo\getHexagonAreaAvgKm2`](../../docs/core_catalog/bindings/geo.lm2#L2768)
-- [`geo\getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geo.lm2#L2773)
-- [`geo\gridDiskDistances`](../../docs/core_catalog/bindings/geo.lm2#L3047)
-- [`geo\gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geo.lm2#L3052)
-- [`geo\gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3057)
-- [`geo\gridDistance`](../../docs/core_catalog/bindings/geo.lm2#L3284)
+- [`geo\getHexagonEdgeLengthAvgM`](../../docs/core_catalog/bindings/geo.lm2#L3112)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\getHexagonEdgeLengthAvgM(res := input_res; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:419](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L419)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_aea13d36c02cf902).
+
+- [`geo\getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geo.lm2#L3106)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\getHexagonEdgeLengthAvgKm(res := input_res; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:416](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L416)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_0ef3b135ec9247be).
+
+- [`geo\edgeLengthRads`](../../docs/core_catalog/bindings/geo.lm2#L2815)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\edgeLengthRads(edge := input_edge; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:427](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L427)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_7a345aaa22f0f387).
+
+- [`geo\edgeLengthM`](../../docs/core_catalog/bindings/geo.lm2#L2809)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\edgeLengthM(edge := input_edge; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:433](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L433)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_54ac056232976556).
+
+- [`geo\edgeLengthKm`](../../docs/core_catalog/bindings/geo.lm2#L2803)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\edgeLengthKm(edge := input_edge; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:430](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L430)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_125de1f9af5be43f).
+
+- [`geo\cellAreaKm2`](../../docs/core_catalog/bindings/geo.lm2#L2826)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\cellAreaKm2(h := input_h; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:405](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L405)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_3e51d32ced145ca7).
+
+- [`geo\cellAreaM2`](../../docs/core_catalog/bindings/geo.lm2#L2832)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\cellAreaM2(h := input_h; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:408](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L408)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_333076c0a581afb8).
+
+- [`geo\cellAreaRads2`](../../docs/core_catalog/bindings/geo.lm2#L2838)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\cellAreaRads2(h := input_h; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:401](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L401)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_2103ceac69c8bbee).
+
+- [`geo\getHexagonAreaAvgKm2`](../../docs/core_catalog/bindings/geo.lm2#L3094)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\getHexagonAreaAvgKm2(res := input_res; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:390](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L390)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_8ab747714572200e).
+
+- [`geo\getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geo.lm2#L3100)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\getHexagonAreaAvgM2(res := input_res; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:393](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L393)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_89ee8c7c1488fff2).
+
+- [`geo\gridDiskDistances`](../../docs/core_catalog/bindings/geo.lm2#L2603)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\gridDiskDistances(origin := input_origin; k := input_k; out := input_out; distances := input_distances)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:290](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L290)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_df231f6cd707e666).
+
+- [`geo\gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geo.lm2#L2611)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\gridDiskDistancesSafe(origin := input_origin; k := input_k; out := input_out; distances := input_distances)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:273](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L273)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_b1ac80c3058d483a).
+
+- [`geo\gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2619)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\gridDiskDistancesUnsafe(origin := input_origin; k := input_k; out := input_out; distances := input_distances)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:267](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L267)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_2f19d7530c33aa03).
+
+- [`geo\gridDistance`](../../docs/core_catalog/bindings/geo.lm2#L2457)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  LatLng geoHQ2 = {0};
+  cellToLatLng(h3HQ1, &geoHQ1);
+  cellToLatLng(h3HQ2, &geoHQ2);
+
+  int64_t distance = 0;
+  assert(gridDistance(h3HQ1, h3HQ2, &distance) == E_SUCCESS);
+
+  printf(
+      "origin: (%lf, %lf)\n"
+      "destination: (%lf, %lf)\n"
+      "grid distance: %" PRId64
+      "\n"
+      "distance in km: %lfkm\n",
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [h3api.h.in:831](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L831) · [distance.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/distance.c#L65)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_5baf05c450c4bb59).
 
 <a id="purpose-support"></a>
 ## Файлы, пространственный индекс и данные сетки
@@ -249,50 +1406,230 @@ R-tree отбирает объекты по пересечению их прям
 | `data` | Пользовательские данные элемента, связываемые с его границами. |
 | `iter`, `compare`, `clone`, `free`, `udata` | Callback обхода, сравнения, копирования и освобождения элементов с пользовательскими данными. |
 
-- [`geo\rtree_clone`](../../docs/core_catalog/bindings/geo.lm2#L4605) — Клонировать R-дерево с отложенным копированием изменяемых узлов.
-- [`geo\rtree_count`](../../docs/core_catalog/bindings/geo.lm2#L4610) — Получить число элементов R-дерева.
-- [`geo\rtree_delete`](../../docs/core_catalog/bindings/geo.lm2#L4645) — Удалить элемент из R-дерева.
-- [`geo\rtree_delete_with_comparator`](../../docs/core_catalog/bindings/geo.lm2#L4572) — Удалить элемент из R-дерева с использованием функции сравнения.
-- [`geo\rtree_free`](../../docs/core_catalog/bindings/geo.lm2#L4615) — Освободить R-дерево.
-- [`geo\rtree_insert`](../../docs/core_catalog/bindings/geo.lm2#L4650) — Вставить элемент в R-дерево.
-- [`geo\rtree_new`](../../docs/core_catalog/bindings/geo.lm2#L4582) — Создать R-дерево.
-- [`geo\rtree_new_with_allocator`](../../docs/core_catalog/bindings/geo.lm2#L4594)
-- [`geo\rtree_opt_relaxed_atomics`](../../docs/core_catalog/bindings/geo.lm2#L4620)
-- [`geo\rtree_scan`](../../docs/core_catalog/bindings/geo.lm2#L4541) — Обойти все элементы R-дерева.
-- [`geo\rtree_set_item_callbacks`](../../docs/core_catalog/bindings/geo.lm2#L4528) — Задать callback копирования и освобождения элементов при вставке в R-дерево и удалении из него.
-- [`geo\rtree_set_udata`](../../docs/core_catalog/bindings/geo.lm2#L4661) — Задать пользовательские данные R-дерева.
+- [`geo\rtree_clone`](../../docs/core_catalog/bindings/geo.lm2#L3600)
+
+  rtree_clone makes an instant copy of the btree.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\rtree\rtree_clone(tr := input_tr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [rtree.h:25](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L25) · [rtree.h:28](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L28)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_e17f29fd21dfb122).
+
+- [`geo\rtree_count`](../../docs/core_catalog/bindings/geo.lm2#L3589)
+
+  rtree_count returns the number of items in the rtree.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\rtree\rtree_count(tr := input_tr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [rtree.h:77](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L77) · [rtree.h:78](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L78)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_d9aef1298360f406).
+
+- [`geo\rtree_delete`](../../docs/core_catalog/bindings/geo.lm2#L3679)
+
+  rtree_delete deletes an item from the rtree.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\rtree\rtree_delete(tr := input_tr; min := input_min; max := input_max; data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [rtree.h:80](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L80) · [rtree.h:87](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L87)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_7a3095ca44af00de).
+
+- [`geo\rtree_delete_with_comparator`](../../docs/core_catalog/bindings/geo.lm2#L3711)
+
+  rtree_delete_with_comparator deletes an item from the rtree. This searches the tree for an item that is contained within the provided rectangle, and perform a comparison of its data to the provided data using a compare function. The first item that is found is deleted.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\rtree\rtree_delete_with_comparator(tr := input_tr; min := input_min; max := input_max; data := input_data; compare := input_compare; udata := input_udata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [rtree.h:89](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L89) · [rtree.h:95](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L95)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_884a07bfa7f092bb).
+
+- [`geo\rtree_free`](../../docs/core_catalog/bindings/geo.lm2#L3609)
+
+  rtree_free frees an rtree
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\rtree\rtree_free(tr := input_tr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [rtree.h:22](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L22) · [rtree.h:23](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L23)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_249f3d97d609fe05).
+
+- [`geo\rtree_insert`](../../docs/core_catalog/bindings/geo.lm2#L3688)
+
+  rtree_insert inserts an item into the rtree.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\rtree\rtree_insert(tr := input_tr; min := input_min; max := input_max; data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [rtree.h:48](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L48) · [rtree.h:59](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L59)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_4d096ee227d83779).
+
+- [`geo\rtree_new`](../../docs/core_catalog/bindings/geo.lm2#L3760)
+
+  rtree_new returns a new rtree
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\rtree\rtree_new()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [rtree.h:11](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L11) · [rtree.h:14](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L14)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_ccc9036738a89c4a).
+
+- [`geo\rtree_new_with_allocator`](../../docs/core_catalog/bindings/geo.lm2#L3750)
+
+  rtree_new returns a new rtree using a custom allocator
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\rtree\rtree_new_with_allocator(malloc := input_malloc; free := input_free)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [rtree.h:17](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L17) · [rtree.h:20](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L20)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_5fe0027fb179e342).
+
+- [`geo\rtree_opt_relaxed_atomics`](../../docs/core_catalog/bindings/geo.lm2#L3615)
+
+  deprecated
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\rtree\rtree_opt_relaxed_atomics(tr := input_tr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [rtree.c:808](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.c#L808) · [rtree.h:105](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L105)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_2a90151301899328).
+
+- [`geo\rtree_scan`](../../docs/core_catalog/bindings/geo.lm2#L3647)
+
+  rtree_scan iterates over every item in the rtree.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\rtree\rtree_scan(tr := input_tr; iter := input_iter; udata := input_udata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [rtree.h:70](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L70) · [rtree.h:73](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L73)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_06279c98eef81c4c).
+
+- [`geo\rtree_set_item_callbacks`](../../docs/core_catalog/bindings/geo.lm2#L3662)
+
+  rtree_set_item_callbacks sets the item clone and free callbacks that will be called internally by the rtree when items are inserted and removed.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\rtree\rtree_set_item_callbacks(tr := input_tr; clone := input_clone; free := input_free)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [rtree.h:30](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L30) · [rtree.h:38](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L38)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_28d05c0f42570c11).
+
+- [`geo\rtree_set_udata`](../../docs/core_catalog/bindings/geo.lm2#L3723)
+
+  rtree_set_udata sets the user-defined data.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\rtree\rtree_set_udata(tr := input_tr; udata := input_udata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [rtree.h:42](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L42) · [rtree.h:46](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L46)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_12f5649112263d49).
 
 <a id="example-capi_d9aef1298360f406"></a>
-#### Пример: `geo\rtree_count`
+#### Шаблон вызова: `geo\rtree_count`
 
 Подсчёт двух успешно вставленных непересекающихся прямоугольников.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6: tr
+        return: size_t
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: geo\rtree\prepared\rtree_count(request := activeRequest)
+            return: geo\rtree_count(tr := tr)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `tr` | Живое `rtree` размерности по умолчанию после успешной вставки двух различных прямоугольников `[0,0]-[1,1]` и `[2,2]-[3,3]` с двумя живыми дескрипторами элементов. |
+| `tr` | Live default-dimensional rtree after successful insertion of two distinct rectangles, [0,0]-[1,1] and [2,2]-[3,3], with two live item handles. |
 
-Условия примера:
+Условия этого примера:
 
-- Для указанных координат требуется двумерная конфигурация `DIMS` (`RTREE_DIMS = 2` при переопределении). При другой размерности измените все координаты.
-- Проверьте результаты обеих вставок. После вызова уничтожьте дерево и освободите ресурсы элементов, которыми владеете отдельно.
+- Require the retained two-dimensional DIMS configuration (RTREE_DIMS=2 when overridden) for the stated coordinate fixture; adapt all coordinates if a different dimension is selected.
+- Check both insertion results; destroy the tree and release separately owned item resources after the call.
 
-В проверке примера ожидается: `2`.
+Проверка ожидает нативный результат: `2`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/geospatial_rtree.help.lmx#L47) · [Тест на LMX](../../docs/core_catalog/bindings/geospatial_rtree.help.lmx#L63)
+[Пример LMX](../../docs/core_catalog/bindings/geospatial_rtree.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/geospatial_rtree.help.lm2#L60)
 
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="family-attributes"></a>
 ### Таблицы атрибутов
@@ -305,75 +1642,790 @@ Examples:
 | `pValue`, `bIsDeleted`, `panMap` | Значение поля, признак удалённой записи и перестановка полей. |
 | `pszDBFFile`, `pszFilename`, `pszAccess`, `pszCodePage`, `psHooks` | Файл, режим доступа, кодовая страница и callback файлового ввода-вывода. |
 
-- [`geo\DBFWriteAttributeDirectly`](../../docs/core_catalog/bindings/geo.lm2#L5097)
-- [`geo\DBFCloneEmpty`](../../docs/core_catalog/bindings/geo.lm2#L5198)
-- [`geo\DBFAddField`](../../docs/core_catalog/bindings/geo.lm2#L5243)
-- [`geo\DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L5213)
-- [`geo\DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geo.lm2#L5138)
-- [`geo\DBFClose`](../../docs/core_catalog/bindings/geo.lm2#L5335)
-- [`geo\DBFCreate`](../../docs/core_catalog/bindings/geo.lm2#L5521)
-- [`geo\DBFCreateEx`](../../docs/core_catalog/bindings/geo.lm2#L5555)
-- [`geo\DBFCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L5567)
-- [`geo\DBFDeleteField`](../../docs/core_catalog/bindings/geo.lm2#L4856)
-- [`geo\DBFGetCodePage`](../../docs/core_catalog/bindings/geo.lm2#L5385)
-- [`geo\DBFGetFieldCount`](../../docs/core_catalog/bindings/geo.lm2#L5390)
-- [`geo\DBFGetFieldIndex`](../../docs/core_catalog/bindings/geo.lm2#L5187)
-- [`geo\DBFGetFieldInfo`](../../docs/core_catalog/bindings/geo.lm2#L5153)
-- [`geo\DBFGetNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4861)
-- [`geo\DBFGetRecordCount`](../../docs/core_catalog/bindings/geo.lm2#L5395)
-- [`geo\DBFIsAttributeNULL`](../../docs/core_catalog/bindings/geo.lm2#L4929)
-- [`geo\DBFIsRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4916)
-- [`geo\DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4971)
-- [`geo\DBFOpen`](../../docs/core_catalog/bindings/geo.lm2#L5532)
-- [`geo\DBFOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L5544)
-- [`geo\DBFReadDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4934)
-- [`geo\DBFReadDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4939)
-- [`geo\DBFReadIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4944)
-- [`geo\DBFReadLogicalAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4949)
-- [`geo\DBFReadStringAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4954)
-- [`geo\DBFReadTuple`](../../docs/core_catalog/bindings/geo.lm2#L4905)
-- [`geo\DBFReorderFields`](../../docs/core_catalog/bindings/geo.lm2#L5176)
-- [`geo\DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geo.lm2#L5026)
-- [`geo\DBFSetWriteEndOfFileChar`](../../docs/core_catalog/bindings/geo.lm2#L4894)
-- [`geo\DBFUpdateHeader`](../../docs/core_catalog/bindings/geo.lm2#L5340)
-- [`geo\DBFWriteDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L5071)
-- [`geo\DBFWriteDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4999)
-- [`geo\DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L5013)
-- [`geo\DBFWriteLogicalAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4985)
-- [`geo\DBFWriteNULLAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4959)
-- [`geo\DBFWriteStringAttribute`](../../docs/core_catalog/bindings/geo.lm2#L5084)
-- [`geo\DBFWriteTuple`](../../docs/core_catalog/bindings/geo.lm2#L5122)
+- [`geo\DBFWriteAttributeDirectly`](../../docs/core_catalog/bindings/geo.lm2#L4121)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\DBFWriteAttributeDirectly(psDBF := input_psDBF; hEntity := input_hEntity; iField := input_iField; pValue := input_pValue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:556](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L556)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_5972e37d939055b3).
+
+- [`geo\DBFCloneEmpty`](../../docs/core_catalog/bindings/geo.lm2#L4216)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\DBFCloneEmpty(psDBF := input_psDBF; pszFilename := input_pszFilename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:566](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L566)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_118b2ecd01496d0c).
+
+- [`geo\DBFAddField`](../../docs/core_catalog/bindings/geo.lm2#L3911)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  if (i < argc - 2 && strcmp(argv[i], "-s") == 0)
+  {
+      const char *field = argv[i + 1];
+      const int width = atoi(argv[i + 2]);
+      const int decimals = 0;
+      if (DBFAddField(hDBF, field, FTString, width, decimals) == -1)
+      {
+          printf("DBFAddField(%s,FTString,%d,0) failed.\n", field, width);
+          DBFClose(hDBF);
+          return 4;
+      }
+      i += 2;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:505](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L505) · [dbfcreate.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfcreate.c#L48)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e62ed04d199d72a8).
+
+- [`geo\DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L3929)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\DBFAddNativeFieldType(hDBF := input_hDBF; pszFieldName := input_pszFieldName; chType := input_chType; nWidth := input_nWidth; nDecimals := input_nDecimals)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:508](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L508)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_6311a53e49a54560).
+
+- [`geo\DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geo.lm2#L3983)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\DBFAlterFieldDefn(psDBF := input_psDBF; iField := input_iField; pszFieldName := input_pszFieldName; chType := input_chType; nWidth := input_nWidth; nDecimals := input_nDecimals)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:516](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L516)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f2143ce33fd2ba06).
+
+- [`geo\DBFClose`](../../docs/core_catalog/bindings/geo.lm2#L3796)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  // Do we have the correct number of arguments?
+  if (DBFGetFieldCount(hDBF) != argc - 2)
+  {
+      printf("Got %d fields, but require %d\n", argc - 2,
+             DBFGetFieldCount(hDBF));
+      DBFClose(hDBF);
+      return 3;
+  }
+
+  const int iRecord = DBFGetRecordCount(hDBF);
+
+  SHPDate date;
+  char boolean;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:569](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L569) · [dbfadd.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L41)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_69b74a21db160888).
+
+- [`geo\DBFCreate`](../../docs/core_catalog/bindings/geo.lm2#L3881)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+             "[-l field_name]]...\n");
+      return 1;
+  }
+
+  // Create the database.
+  DBFHandle hDBF = DBFCreate(argv[1]);
+  if (hDBF == NULL)
+  {
+      printf("DBFCreate(%s) failed.\n", argv[1]);
+      return 2;
+  }
+
+  // Loop over the field definitions adding new fields.
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:496](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L496) · [dbfcreate.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfcreate.c#L33)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_43432f4ea6b843f3).
+
+- [`geo\DBFCreateEx`](../../docs/core_catalog/bindings/geo.lm2#L3872)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\DBFCreateEx(pszDBFFile := input_pszDBFFile; pszCodePage := input_pszCodePage)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:497](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L497)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1f800c34a0e6a274).
+
+- [`geo\DBFCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L4366)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\DBFCreateLL(pszDBFFile := input_pszDBFFile; pszCodePage := input_pszCodePage; psHooks := input_psHooks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:499](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L499)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_bbbc9d39eeb277e8).
+
+- [`geo\DBFDeleteField`](../../docs/core_catalog/bindings/geo.lm2#L3953)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\DBFDeleteField(hDBF := input_hDBF; iField := input_iField)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:512](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L512)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e112e7e5653669c7).
+
+- [`geo\DBFGetCodePage`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9ad92e988e9cfd97)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+
+  Источник: [shapefil.h:573](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L573)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9ad92e988e9cfd97).
+
+- [`geo\DBFGetFieldCount`](../../docs/core_catalog/bindings/geo.lm2#L3843)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      printf("DBFOpen(%s,\"rb+\") failed.\n", argv[1]);
+      return 2;
+  }
+
+  // Do we have the correct number of arguments?
+  if (DBFGetFieldCount(hDBF) != argc - 2)
+  {
+      printf("Got %d fields, but require %d\n", argc - 2,
+             DBFGetFieldCount(hDBF));
+      DBFClose(hDBF);
+      return 3;
+  }
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:503](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L503) · [dbfadd.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L37)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_cf7b23ed3f7790a9).
+
+- [`geo\DBFGetFieldIndex`](../../docs/core_catalog/bindings/geo.lm2#L4205)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\DBFGetFieldIndex(psDBF := input_psDBF; pszFieldName := input_pszFieldName)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:524](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L524)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_d524bfcb5be7ea8c).
+
+- [`geo\DBFGetFieldInfo`](../../docs/core_catalog/bindings/geo.lm2#L4271)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  // Loop assigning the new field values.
+  for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
+  {
+      if (strcmp(argv[i + 2], "") == 0)
+          DBFWriteNULLAttribute(hDBF, iRecord, i);
+      else if (DBFGetFieldInfo(hDBF, i, NULL, NULL, NULL) == FTString)
+          DBFWriteStringAttribute(hDBF, iRecord, i, argv[i + 2]);
+      else if (DBFGetFieldInfo(hDBF, i, NULL, NULL, NULL) == FTDate)
+      {
+          if (3 == sscanf(argv[i + 2], "%4d%2d%2d", &date.year, &date.month,
+                          &date.day))
+          {
+              DBFWriteDateAttribute(hDBF, iRecord, i, &date);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:520](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L520) · [dbfadd.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L55)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_dd4e9e59dd08320b).
+
+- [`geo\DBFGetNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4228)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  if (bHeader)
+  {
+      for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
+      {
+          const char chNativeType = DBFGetNativeFieldType(hDBF, i);
+          const DBFFieldType eType =
+              DBFGetFieldInfo(hDBF, i, szTitle, &nWidth, &nDecimals);
+
+          const char *pszTypeName = NULL;
+          if (eType == FTString)
+              pszTypeName = "String";
+          else if (eType == FTInteger)
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:571](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L571) · [dbfdump.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L87)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_7dd94e292b6d6e8d).
+
+- [`geo\DBFGetRecordCount`](../../docs/core_catalog/bindings/geo.lm2#L3848)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+             DBFGetFieldCount(hDBF));
+      DBFClose(hDBF);
+      return 3;
+  }
+
+  const int iRecord = DBFGetRecordCount(hDBF);
+
+  SHPDate date;
+  char boolean;
+
+  // Loop assigning the new field values.
+  for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
+  {
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:504](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L504) · [dbfadd.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L45)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f8c7fffdff3fb2f1).
+
+- [`geo\DBFIsAttributeNULL`](../../docs/core_catalog/bindings/geo.lm2#L4253)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  /*      Print the record according to the type and formatting           */
+  /*      information implicit in the DBF field description.              */
+  /* -------------------------------------------------------------------- */
+  if (!bRaw)
+  {
+      if (DBFIsAttributeNULL(hDBF, iRecord, i))
+      {
+          if (eType == FTString)
+              sprintf(szFormat, "%%-%ds", nWidth);
+          else
+              sprintf(szFormat, "%%%ds", nWidth);
+
+          printf(szFormat, "(NULL)");
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:537](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L537) · [dbfdump.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L160)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1cd9ebcaca83029b).
+
+- [`geo\DBFIsRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4239)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+          }
+
+          fflush(stdout);
+      }
+
+      if (DBFIsRecordDeleted(hDBF, iRecord))
+          printf("(DELETED)");
+
+      printf("\n");
+  }
+
+  DBFClose(hDBF);
+  free(panWidth);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:562](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L562) · [dbfdump.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L230)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_19f0b0ac9cd76dc8).
+
+- [`geo\DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4057)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\DBFMarkRecordDeleted(psDBF := input_psDBF; iShape := input_iShape; bIsDeleted := input_bIsDeleted)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:563](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_2ed6d5cb1774045e).
+
+- [`geo\DBFOpen`](../../docs/core_catalog/bindings/geo.lm2#L3861)
+
+  Normally only 254 characters should be used. We tolerate 255 historically
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  {
+      printf("dbfadd xbase_file field_values\n");
+      return EXIT_FAILURE;
+  }
+
+  DBFHandle hDBF = DBFOpen(argv[1], "r+b");
+  if (hDBF == NULL)
+  {
+      printf("DBFOpen(%s,\"rb+\") failed.\n", argv[1]);
+      return 2;
+  }
+
+  // Do we have the correct number of arguments?
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:488](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L488) · [shapefil.h:491](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L491)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_5bac70c4629dca64).
+
+- [`geo\DBFOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4353)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\DBFOpenLL(pszDBFFile := input_pszDBFFile; pszAccess := input_pszAccess; psHooks := input_psHooks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:493](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L493)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_ed7a8a5e03b1f371).
+
+- [`geo\DBFReadDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4011)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\DBFReadDateAttribute(hDBF := input_hDBF; iShape := input_iShape; iField := input_iField)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:535](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L535)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_bfa5338d8e437c00).
+
+- [`geo\DBFReadDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4024)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      break;
+
+  case FTDouble:
+      sprintf(szFormat, "%%%d.%dlf", nWidth, nDecimals);
+      printf(szFormat,
+             DBFReadDoubleAttribute(hDBF, iRecord, i));
+      break;
+
+  case FTLogical:
+      sprintf(szFormat, "%%-%ds", nWidth);
+      printf(szFormat,
+             DBFReadLogicalAttribute(hDBF, iRecord, i));
+      break;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:529](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L529) · [dbfdump.c:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L189)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_3510e59544563123).
+
+- [`geo\DBFReadIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4037)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      break;
+
+  case FTInteger:
+      sprintf(szFormat, "%%%dd", nWidth);
+      printf(szFormat,
+             DBFReadIntegerAttribute(hDBF, iRecord, i));
+      break;
+
+  case FTDouble:
+      sprintf(szFormat, "%%%d.%dlf", nWidth, nDecimals);
+      printf(szFormat,
+             DBFReadDoubleAttribute(hDBF, iRecord, i));
+      break;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:527](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L527) · [dbfdump.c:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L183)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_716cc2a20e8c852a).
+
+- [`geo\DBFReadLogicalAttribute`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e6eb346035c2fa30)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+
+  **Фрагмент исходного примера:**
+
+  ```c
+                  break;
+
+              case FTLogical:
+                  sprintf(szFormat, "%%-%ds", nWidth);
+                  printf(szFormat,
+                         DBFReadLogicalAttribute(hDBF, iRecord, i));
+                  break;
+
+              default:
+                  break;
+          }
+      }
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:534](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L534) · [dbfdump.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L195)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e6eb346035c2fa30).
+
+- [`geo\DBFReadStringAttribute`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_bbb4707e8936138d)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  {
+      case FTString:
+      case FTDate:
+          sprintf(szFormat, "%%-%ds", nWidth);
+          printf(szFormat,
+                 DBFReadStringAttribute(hDBF, iRecord, i));
+          break;
+
+      case FTInteger:
+          sprintf(szFormat, "%%%dd", nWidth);
+          printf(szFormat,
+                 DBFReadIntegerAttribute(hDBF, iRecord, i));
+          break;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:532](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L532) · [dbfdump.c:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L177)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_bbb4707e8936138d).
+
+- [`geo\DBFReadTuple`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a6f5a02774453f3e)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+
+  Источник: [shapefil.h:558](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L558)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a6f5a02774453f3e).
+
+- [`geo\DBFReorderFields`](../../docs/core_catalog/bindings/geo.lm2#L3941)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\DBFReorderFields(psDBF := input_psDBF; panMap := input_panMap)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:514](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L514)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_0abc0284029bac60).
+
+- [`geo\DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geo.lm2#L4167)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\DBFSetLastModifiedDate(psDBF := input_psDBF; nYYSince1900 := input_nYYSince1900; nMM := input_nMM; nDD := input_nDD)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:575](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L575)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1f93d707183c4eb5).
+
+- [`geo\DBFSetWriteEndOfFileChar`](../../docs/core_catalog/bindings/geo.lm2#L3963)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\DBFSetWriteEndOfFileChar(psDBF := input_psDBF; bWriteFlag := input_bWriteFlag)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:578](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_623f678b414e0653).
+
+- [`geo\DBFUpdateHeader`](../../docs/core_catalog/bindings/geo.lm2#L3801)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\DBFUpdateHeader(hDBF := input_hDBF)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:570](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L570)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_3c5a2d8e9b7ed53a).
+
+- [`geo\DBFWriteDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4073)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  else if (DBFGetFieldInfo(hDBF, i, NULL, NULL, NULL) == FTDate)
+  {
+      if (3 == sscanf(argv[i + 2], "%4d%2d%2d", &date.year, &date.month,
+                      &date.day))
+      {
+          DBFWriteDateAttribute(hDBF, iRecord, i, &date);
+      }
+  }
+  else if (DBFGetFieldInfo(hDBF, i, NULL, NULL, NULL) == FTLogical)
+  {
+      if (1 == sscanf(argv[i + 2], "%c", &boolean))
+      {
+          DBFWriteLogicalAttribute(hDBF, iRecord, i, boolean);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:553](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L553) · [dbfadd.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L62)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b580c8c6eb4a9194).
+
+- [`geo\DBFWriteDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4137)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+                  DBFWriteLogicalAttribute(hDBF, iRecord, i, boolean);
+              }
+          }
+          else
+
+              DBFWriteDoubleAttribute(hDBF, iRecord, i, atof(argv[i + 2]));
+      }
+
+      DBFClose(hDBF);
+
+      return 0;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:542](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L542) · [dbfadd.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L74)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e5c0acacfee7701e).
+
+- [`geo\DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4153)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\DBFWriteIntegerAttribute(hDBF := input_hDBF; iShape := input_iShape; iField := input_iField; nFieldValue := input_nFieldValue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:540](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L540)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9293fdbbd018212a).
+
+- [`geo\DBFWriteLogicalAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4089)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      }
+      else if (DBFGetFieldInfo(hDBF, i, NULL, NULL, NULL) == FTLogical)
+      {
+          if (1 == sscanf(argv[i + 2], "%c", &boolean))
+          {
+              DBFWriteLogicalAttribute(hDBF, iRecord, i, boolean);
+          }
+      }
+      else
+
+          DBFWriteDoubleAttribute(hDBF, iRecord, i, atof(argv[i + 2]));
+  }
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:550](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L550) · [dbfadd.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L69)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a1fb3a21a8baaaf0).
+
+- [`geo\DBFWriteNULLAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4044)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  // Loop assigning the new field values.
+  for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
+  {
+      if (strcmp(argv[i + 2], "") == 0)
+          DBFWriteNULLAttribute(hDBF, iRecord, i);
+      else if (DBFGetFieldInfo(hDBF, i, NULL, NULL, NULL) == FTString)
+          DBFWriteStringAttribute(hDBF, iRecord, i, argv[i + 2]);
+      else if (DBFGetFieldInfo(hDBF, i, NULL, NULL, NULL) == FTDate)
+      {
+          if (3 == sscanf(argv[i + 2], "%4d%2d%2d", &date.year, &date.month,
+                          &date.day))
+          {
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:547](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L547) · [dbfadd.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L54)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e04316de78b858f3).
+
+- [`geo\DBFWriteStringAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4105)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
+  {
+      if (strcmp(argv[i + 2], "") == 0)
+          DBFWriteNULLAttribute(hDBF, iRecord, i);
+      else if (DBFGetFieldInfo(hDBF, i, NULL, NULL, NULL) == FTString)
+          DBFWriteStringAttribute(hDBF, iRecord, i, argv[i + 2]);
+      else if (DBFGetFieldInfo(hDBF, i, NULL, NULL, NULL) == FTDate)
+      {
+          if (3 == sscanf(argv[i + 2], "%4d%2d%2d", &date.year, &date.month,
+                          &date.day))
+          {
+              DBFWriteDateAttribute(hDBF, iRecord, i, &date);
+          }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:544](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L544) · [dbfadd.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L56)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_3a6e4069fc0c46fe).
+
+- [`geo\DBFWriteTuple`](../../docs/core_catalog/bindings/geo.lm2#L3997)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\DBFWriteTuple(psDBF := input_psDBF; hEntity := input_hEntity; pRawTuple := input_pRawTuple)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:559](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L559)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_5b96a251d6b58187).
 
 <a id="example-capi_cf7b23ed3f7790a9"></a>
-#### Пример: `geo\DBFGetFieldCount`
+#### Шаблон вызова: `geo\DBFGetFieldCount`
 
 Проверка DBF-таблицы со схемой ровно из двух полей.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026: psDBF
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: geo\shapelib\prepared\DBFGetFieldCount(request := activeRequest)
+            return: geo\DBFGetFieldCount(psDBF := psDBF)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `psDBF` | Живой `DBFHandle`, открытый только для чтения на изолированном наборе с полями `NAME` (символьное) и `VALUE` (числовое), без других полей. |
+| `psDBF` | Live DBFHandle opened read-only on an isolated fixture with fields NAME (character) and VALUE (numeric), and no other fields. |
 
-Условия примера:
+Условия этого примера:
 
-- Дескриптор DBF должен оставаться открытым до завершения вызова; затем закройте его. Проверка не меняет файл.
+- Keep the DBF handle open through the call and close it afterwards; this test does not alter the file.
 
-В проверке примера ожидается: `2`.
+Проверка ожидает нативный результат: `2`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/geospatial_shapelib.help.lmx#L46) · [Тест на LMX](../../docs/core_catalog/bindings/geospatial_shapelib.help.lmx#L62)
+[Пример LMX](../../docs/core_catalog/bindings/geospatial_shapelib.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/geospatial_shapelib.help.lm2#L59)
 
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="family-geometry-files"></a>
 ### Файлы геометрии и пространственные деревья
@@ -386,39 +2438,585 @@ Examples:
 | `nShapeType`, `nSHPType`, `iShape`, `nShapeId`, `panShapeId` | Тип геометрии и индексы читаемых/записываемых объектов. |
 | `pszShapeFile`, `pszFilename`, `pszSBNFilename`, `pszAccess`, `psHooks` | Путь, режим доступа и callback файлового ввода-вывода. |
 
-- [`geo\SASetupDefaultHooks`](../../docs/core_catalog/bindings/geo.lm2#L5491)
-- [`geo\SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geo.lm2#L5496)
-- [`geo\SBNCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5360)
-- [`geo\SBNOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5589)
-- [`geo\SBNSearchFreeIds`](../../docs/core_catalog/bindings/geo.lm2#L5481)
-- [`geo\SHPClose`](../../docs/core_catalog/bindings/geo.lm2#L5370)
-- [`geo\SHPCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5350)
-- [`geo\SHPComputeExtents`](../../docs/core_catalog/bindings/geo.lm2#L5506)
-- [`geo\SHPCreate`](../../docs/core_catalog/bindings/geo.lm2#L5282)
-- [`geo\SHPCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L5295)
-- [`geo\SHPCreateObject`](../../docs/core_catalog/bindings/geo.lm2#L4829)
-- [`geo\SHPCreateSimpleObject`](../../docs/core_catalog/bindings/geo.lm2#L4844)
-- [`geo\SHPCreateTree`](../../docs/core_catalog/bindings/geo.lm2#L5057)
-- [`geo\SHPDestroyObject`](../../docs/core_catalog/bindings/geo.lm2#L5511)
-- [`geo\SHPDestroyTree`](../../docs/core_catalog/bindings/geo.lm2#L5419)
-- [`geo\SHPGetInfo`](../../docs/core_catalog/bindings/geo.lm2#L5228)
-- [`geo\SHPOpen`](../../docs/core_catalog/bindings/geo.lm2#L5600)
-- [`geo\SHPOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5578)
-- [`geo\SHPOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L5612)
-- [`geo\SHPOpenLLEx`](../../docs/core_catalog/bindings/geo.lm2#L5309)
-- [`geo\SHPPartTypeName`](../../docs/core_catalog/bindings/geo.lm2#L4799)
-- [`geo\SHPReadObject`](../../docs/core_catalog/bindings/geo.lm2#L4883)
-- [`geo\SHPRestoreSHX`](../../docs/core_catalog/bindings/geo.lm2#L5617)
-- [`geo\SHPRewindObject`](../../docs/core_catalog/bindings/geo.lm2#L5165)
-- [`geo\SHPSetFastModeReadObject`](../../docs/core_catalog/bindings/geo.lm2#L4872)
-- [`geo\SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geo.lm2#L5448)
-- [`geo\SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geo.lm2#L5424)
-- [`geo\SHPTypeName`](../../docs/core_catalog/bindings/geo.lm2#L4809)
-- [`geo\SHPWriteHeader`](../../docs/core_catalog/bindings/geo.lm2#L5375)
-- [`geo\SHPWriteObject`](../../docs/core_catalog/bindings/geo.lm2#L5110)
-- [`geo\SHPWriteTree`](../../docs/core_catalog/bindings/geo.lm2#L5459)
-- [`geo\SHPWriteTreeLL`](../../docs/core_catalog/bindings/geo.lm2#L5471)
+- [`geo\SASetupDefaultHooks`](../../docs/core_catalog/bindings/geo.lm2#L4483)
 
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SASetupDefaultHooks(psHooks := input_psHooks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:154](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L154)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_47bba231084448d8).
+
+- [`geo\SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geo.lm2#L4488)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SASetupUtf8Hooks(psHooks := input_psHooks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:156](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L156)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f8a996e87e68f258).
+
+- [`geo\SBNCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L3810)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SBNCloseDiskTree(hSBN := input_hSBN)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:405](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L405)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_4c3a95578d51f3cf).
+
+- [`geo\SBNOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4339)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SBNOpenDiskTree(pszSBNFilename := input_pszSBNFilename; psHooks := input_psHooks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:402](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L402)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_04ea363aa761df7f).
+
+- [`geo\SBNSearchFreeIds`](../../docs/core_catalog/bindings/geo.lm2#L4525)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SBNSearchFreeIds(panShapeId := input_panShapeId)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:417](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L417)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_fbd910666f5636af).
+
+- [`geo\SHPClose`](../../docs/core_catalog/bindings/geo.lm2#L3819)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  /* -------------------------------------------------------------------- */
+  SHPHandle hSHPOut = SHPCreate(argv[2], nShapeType);
+
+  if (hSHPOut == NULL)
+  {
+      SHPClose(hSHP);
+      printf("Unable to create:%s\n", argv[2]);
+      exit(1);
+  }
+
+  /* -------------------------------------------------------------------- */
+  /*  Skim over the list of shapes, printing all the vertices.            */
+  /* -------------------------------------------------------------------- */
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:316](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L316) · [shprewind.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L56)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_68ee366bec06b40a).
+
+- [`geo\SHPCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L3833)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SHPCloseDiskTree(hDiskTree := input_hDiskTree)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:386](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L386)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_8f4de9ef3c1ecd4a).
+
+- [`geo\SHPComputeExtents`](../../docs/core_catalog/bindings/geo.lm2#L4497)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SHPComputeExtents(psObject := input_psObject)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:304](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L304)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b2ed158928c6df30).
+
+- [`geo\SHPCreate`](../../docs/core_catalog/bindings/geo.lm2#L4404)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  SHPGetInfo(hSHP, &nEntities, &nShapeType, adfMinBound, adfMaxBound);
+
+  /* -------------------------------------------------------------------- */
+  /*      Create output shapefile.                                        */
+  /* -------------------------------------------------------------------- */
+  SHPHandle hSHPOut = SHPCreate(argv[2], nShapeType);
+
+  if (hSHPOut == NULL)
+  {
+      SHPClose(hSHP);
+      printf("Unable to create:%s\n", argv[2]);
+      exit(1);
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:292](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L292) · [shprewind.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L52)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_11a4e0339e3e6710).
+
+- [`geo\SHPCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L4418)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SHPCreateLL(pszShapeFile := input_pszShapeFile; nShapeType := input_nShapeType; psHooks := input_psHooks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:293](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L293)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_7eeca180b22e557a).
+
+- [`geo\SHPCreateObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b3659026b8636f48)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  /* -------------------------------------------------------------------- */
+  /*      Write the new entity to the shape file.                         */
+  /* -------------------------------------------------------------------- */
+  SHPObject *psObject =
+      SHPCreateObject(nShapeType, -1, nParts, panParts, NULL, nVertices,
+                      padfX, padfY, padfZ, padfM);
+  SHPWriteObject(hSHP, -1, psObject);
+  SHPDestroyObject(psObject);
+
+  SHPClose(hSHP);
+
+  free(panParts);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:306](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L306) · [shpadd.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shpadd.c#L132)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b3659026b8636f48).
+
+- [`geo\SHPCreateSimpleObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_0566945f89c56218)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+
+  Источник: [shapefil.h:311](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L311)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_0566945f89c56218).
+
+- [`geo\SHPCreateTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_31ecc794d54302bf)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+
+  Источник: [shapefil.h:361](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L361)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_31ecc794d54302bf).
+
+- [`geo\SHPDestroyObject`](../../docs/core_catalog/bindings/geo.lm2#L4502)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  {
+      SHPObject *psShape = SHPReadObject(hSHP, i);
+      if (SHPRewindObject(hSHP, psShape))
+          nInvalidCount++;
+      SHPWriteObject(hSHPOut, -1, psShape);
+      SHPDestroyObject(psShape);
+  }
+
+  SHPClose(hSHP);
+  SHPClose(hSHPOut);
+
+  printf("%d objects rewound.\n", nInvalidCount);
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:303](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L303) · [shprewind.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L72)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_7a08f69b99bbac8d).
+
+- [`geo\SHPDestroyTree`](../../docs/core_catalog/bindings/geo.lm2#L4511)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SHPDestroyTree(hTree := input_hTree)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:363](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L363)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_5b182e810949179a).
+
+- [`geo\SHPGetInfo`](../../docs/core_catalog/bindings/geo.lm2#L4300)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  int nShapeType;
+  int nEntities;
+  double adfMinBound[4];
+  double adfMaxBound[4];
+  SHPGetInfo(hSHP, &nEntities, &nShapeType, adfMinBound, adfMaxBound);
+
+  /* -------------------------------------------------------------------- */
+  /*      Create output shapefile.                                        */
+  /* -------------------------------------------------------------------- */
+  SHPHandle hSHPOut = SHPCreate(argv[2], nShapeType);
+
+  if (hSHPOut == NULL)
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:295](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L295) · [shprewind.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L47)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9b7c26a8f172ed1b).
+
+- [`geo\SHPOpen`](../../docs/core_catalog/bindings/geo.lm2#L3893)
+
+  will be NULL as it is not necessary to keep the SHX file open
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  }
+
+  /* -------------------------------------------------------------------- */
+  /*      Open the passed shapefile.                                      */
+  /* -------------------------------------------------------------------- */
+  SHPHandle hSHP = SHPOpen(argv[1], "rb");
+
+  if (hSHP == NULL)
+  {
+      printf("Unable to open:%s\n", argv[1]);
+      exit(1);
+  }
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:272](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L272) · [shapefil.h:273](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L273)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b18d30bf83dba872).
+
+- [`geo\SHPOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4328)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SHPOpenDiskTree(pszQIXFilename := input_pszQIXFilename; psHooks := input_psHooks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:383](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L383)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_8a06921562df298b).
+
+- [`geo\SHPOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4379)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SHPOpenLL(pszShapeFile := input_pszShapeFile; pszAccess := input_pszAccess; psHooks := input_psHooks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:275](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L275)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_8937de5c81c6209b).
+
+- [`geo\SHPOpenLLEx`](../../docs/core_catalog/bindings/geo.lm2#L4316)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SHPOpenLLEx(pszShapeFile := input_pszShapeFile; pszAccess := input_pszAccess; psHooks := input_psHooks; bRestoreSHX := input_bRestoreSHX)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:278](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L278)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_8c58646909f7a763).
+
+- [`geo\SHPPartTypeName`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_991d29616347106a)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  for (int j = 0, iPart = 1; j < psShape->nVertices; j++)
+  {
+      const char *pszPartType = "";
+
+      if (j == 0 && psShape->nParts > 0)
+          pszPartType = SHPPartTypeName(psShape->panPartType[0]);
+
+      const char *pszPlus;
+      if (iPart < psShape->nParts && psShape->panPartStart[iPart] == j)
+      {
+          pszPartType = SHPPartTypeName(psShape->panPartType[iPart]);
+          iPart++;
+          pszPlus = "+";
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:320](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L320) · [shpdump.c:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shpdump.c#L134)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_991d29616347106a).
+
+- [`geo\SHPReadObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_2fe98898c5771bee)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  /* -------------------------------------------------------------------- */
+  int nInvalidCount = 0;
+
+  for (int i = 0; i < nEntities; i++)
+  {
+      SHPObject *psShape = SHPReadObject(hSHP, i);
+      if (SHPRewindObject(hSHP, psShape))
+          nInvalidCount++;
+      SHPWriteObject(hSHPOut, -1, psShape);
+      SHPDestroyObject(psShape);
+  }
+
+  SHPClose(hSHP);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:299](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L299) · [shprewind.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L68)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_2fe98898c5771bee).
+
+- [`geo\SHPRestoreSHX`](../../docs/core_catalog/bindings/geo.lm2#L4392)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SHPRestoreSHX(pszShapeFile := input_pszShapeFile; pszAccess := input_pszAccess; psHooks := input_psHooks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:282](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L282)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_55725f896c611139).
+
+- [`geo\SHPRewindObject`](../../docs/core_catalog/bindings/geo.lm2#L4283)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  int nInvalidCount = 0;
+
+  for (int i = 0; i < nEntities; i++)
+  {
+      SHPObject *psShape = SHPReadObject(hSHP, i);
+      if (SHPRewindObject(hSHP, psShape))
+          nInvalidCount++;
+      SHPWriteObject(hSHPOut, -1, psShape);
+      SHPDestroyObject(psShape);
+  }
+
+  SHPClose(hSHP);
+  SHPClose(hSHPOut);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:314](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L314) · [shprewind.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L69)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_25914c3275f012fe).
+
+- [`geo\SHPSetFastModeReadObject`](../../docs/core_catalog/bindings/geo.lm2#L4179)
+
+  type. It is illegal to free at hand any of the pointer members of the SHPObject structure
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SHPSetFastModeReadObject(hSHP := input_hSHP; bFastMode := input_bFastMode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shpopen.c:941](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shpopen.c#L941) · [shapefil.h:289](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L289)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a0282fee59cb9890).
+
+- [`geo\SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geo.lm2#L4474)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SHPTreeAddShapeId(hTree := input_hTree; psObject := input_psObject)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:367](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L367)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_5f7510919ab37825).
+
+- [`geo\SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geo.lm2#L4516)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SHPTreeTrimExtraNodes(hTree := input_hTree)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:369](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L369)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_85395151d9e10ae6).
+
+- [`geo\SHPTypeName`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_613f2e10d654faa4)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  int nShapeType;
+  double adfMinBound[4];
+  double adfMaxBound[4];
+  SHPGetInfo(hSHP, &nEntities, &nShapeType, adfMinBound, adfMaxBound);
+
+  printf("Shapefile Type: %s   # of Shapes: %d\n\n", SHPTypeName(nShapeType),
+         nEntities);
+
+  printf("File Bounds: (%.*g,%.*g,%.*g,%.*g)\n"
+         "         to  (%.*g,%.*g,%.*g,%.*g)\n",
+         nPrecision, adfMinBound[0], nPrecision, adfMinBound[1], nPrecision,
+         adfMinBound[2], nPrecision, adfMinBound[3], nPrecision,
+         adfMaxBound[0], nPrecision, adfMaxBound[1], nPrecision,
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:319](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L319) · [shpdump.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shpdump.c#L76)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_613f2e10d654faa4).
+
+- [`geo\SHPWriteHeader`](../../docs/core_catalog/bindings/geo.lm2#L3824)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SHPWriteHeader(hSHP := input_hSHP)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:317](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L317)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_6f7d8482a9651d68).
+
+- [`geo\SHPWriteObject`](../../docs/core_catalog/bindings/geo.lm2#L4193)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  for (int i = 0; i < nEntities; i++)
+  {
+      SHPObject *psShape = SHPReadObject(hSHP, i);
+      if (SHPRewindObject(hSHP, psShape))
+          nInvalidCount++;
+      SHPWriteObject(hSHPOut, -1, psShape);
+      SHPDestroyObject(psShape);
+  }
+
+  SHPClose(hSHP);
+  SHPClose(hSHPOut);
+
+  printf("%d objects rewound.\n", nInvalidCount);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
+
+  Источник: [shapefil.h:300](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L300) · [shprewind.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L71)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_230f57fb958e9660).
+
+- [`geo\SHPWriteTree`](../../docs/core_catalog/bindings/geo.lm2#L4448)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SHPWriteTree(hTree := input_hTree; pszFilename := input_pszFilename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:365](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L365)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_4f9b22497cf685ed).
+
+- [`geo\SHPWriteTreeLL`](../../docs/core_catalog/bindings/geo.lm2#L4462)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\shapelib\SHPWriteTreeLL(hTree := input_hTree; pszFilename := input_pszFilename; psHooks := input_psHooks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [shapefil.h:393](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L393)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_82676b43bf6f6f65).
 
 <a id="family-grid"></a>
 ### Ячейки географической сетки
@@ -431,46 +3029,623 @@ Examples:
 | `h3Set`, `numHexes`, `compactedSet`, `numCompacted`, `children`, `out` | Входные/выходные наборы ячеек и их размеры; размер массива результата сначала получают соответствующим size-запросом. |
 | `str`, `childPos` | Текстовый H3-индекс или порядковая позиция потомка в иерархии. |
 
-- [`geo\areNeighborCells`](../../docs/core_catalog/bindings/geo.lm2#L3267)
-- [`geo\cellToCenterChild`](../../docs/core_catalog/bindings/geo.lm2#L2946)
-- [`geo\cellToChildPos`](../../docs/core_catalog/bindings/geo.lm2#L2934)
-- [`geo\cellToChildren`](../../docs/core_catalog/bindings/geo.lm2#L2958)
-- [`geo\cellToChildrenSize`](../../docs/core_catalog/bindings/geo.lm2#L2970)
-- [`geo\cellToLocalIj`](../../docs/core_catalog/bindings/geo.lm2#L3322)
-- [`geo\cellToParent`](../../docs/core_catalog/bindings/geo.lm2#L2982)
-- [`geo\childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L2726)
-- [`geo\compactCells`](../../docs/core_catalog/bindings/geo.lm2#L2921)
-- [`geo\constructCell`](../../docs/core_catalog/bindings/geo.lm2#L2740)
-- [`geo\describeH3Error`](../../docs/core_catalog/bindings/geo.lm2#L3401)
-- [`geo\getBaseCellNumber`](../../docs/core_catalog/bindings/geo.lm2#L3422)
-- [`geo\getIcosahedronFaces`](../../docs/core_catalog/bindings/geo.lm2#L3155)
-- [`geo\getIndexDigit`](../../docs/core_catalog/bindings/geo.lm2#L2994)
-- [`geo\getNumCells`](../../docs/core_catalog/bindings/geo.lm2#L2788)
-- [`geo\getPentagons`](../../docs/core_catalog/bindings/geo.lm2#L2793)
-- [`geo\getRes0Cells`](../../docs/core_catalog/bindings/geo.lm2#L3369)
-- [`geo\getResolution`](../../docs/core_catalog/bindings/geo.lm2#L3427)
-- [`geo\gridDisk`](../../docs/core_catalog/bindings/geo.lm2#L3006)
-- [`geo\gridDiskUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3011)
-- [`geo\gridDisksUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2836)
-- [`geo\gridPathCells`](../../docs/core_catalog/bindings/geo.lm2#L3296)
-- [`geo\gridPathCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3308)
-- [`geo\gridRing`](../../docs/core_catalog/bindings/geo.lm2#L3016)
-- [`geo\gridRingUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3021)
-- [`geo\h3ToString`](../../docs/core_catalog/bindings/geo.lm2#L3240)
-- [`geo\isPentagon`](../../docs/core_catalog/bindings/geo.lm2#L3432)
-- [`geo\isResClassIII`](../../docs/core_catalog/bindings/geo.lm2#L3437)
-- [`geo\isValidCell`](../../docs/core_catalog/bindings/geo.lm2#L3442)
-- [`geo\isValidIndex`](../../docs/core_catalog/bindings/geo.lm2#L3447)
-- [`geo\localIjToCell`](../../docs/core_catalog/bindings/geo.lm2#L3254)
-- [`geo\maxFaceCount`](../../docs/core_catalog/bindings/geo.lm2#L3160)
-- [`geo\maxGridDiskSize`](../../docs/core_catalog/bindings/geo.lm2#L2752)
-- [`geo\maxGridRingSize`](../../docs/core_catalog/bindings/geo.lm2#L2757)
-- [`geo\pentagonCount`](../../docs/core_catalog/bindings/geo.lm2#L3332)
-- [`geo\res0CellCount`](../../docs/core_catalog/bindings/geo.lm2#L3337)
-- [`geo\stringToH3`](../../docs/core_catalog/bindings/geo.lm2#L3390)
-- [`geo\uncompactCells`](../../docs/core_catalog/bindings/geo.lm2#L2822)
-- [`geo\uncompactCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2807)
+- [`geo\areNeighborCells`](../../docs/core_catalog/bindings/geo.lm2#L2484)
 
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\areNeighborCells(origin := input_origin; destination := input_destination; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:699](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_f066040a58337ee6).
+
+- [`geo\cellToCenterChild`](../../docs/core_catalog/bindings/geo.lm2#L2514)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\cellToCenterChild(h := input_h; childRes := input_childRes; child := input_child)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:616](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L616)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_24d3ff62be974c3b).
+
+- [`geo\cellToChildPos`](../../docs/core_catalog/bindings/geo.lm2#L2633)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\cellToChildPos(child := input_child; parentRes := input_parentRes; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:626](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L626)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_af917a3d95a1071f).
+
+- [`geo\cellToChildren`](../../docs/core_catalog/bindings/geo.lm2#L2527)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\cellToChildren(h := input_h; childRes := input_childRes; children := input_children)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:606](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L606)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_ce305b84260d8c92).
+
+- [`geo\cellToChildrenSize`](../../docs/core_catalog/bindings/geo.lm2#L2646)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\cellToChildrenSize(h := input_h; childRes := input_childRes; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:602](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L602)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_35d29cbc456ab3eb).
+
+- [`geo\cellToLocalIj`](../../docs/core_catalog/bindings/geo.lm2#L2416)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\cellToLocalIj(origin := input_origin; h3 := input_h3; mode := input_mode; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:853](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L853)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_44dcf5cef7bc75fa).
+
+- [`geo\cellToParent`](../../docs/core_catalog/bindings/geo.lm2#L2540)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\cellToParent(h := input_h; parentRes := input_parentRes; parent := input_parent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:592](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L592)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_bd4a8e78ad46336b).
+
+- [`geo\childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L2872)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\childPosToCell(childPos := input_childPos; parent := input_parent; childRes := input_childRes; child := input_child)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:636](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L636)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_dfe68878f3b85f2b).
+
+- [`geo\compactCells`](../../docs/core_catalog/bindings/geo.lm2#L2999)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      0x8a2a1070c96ffffL, 0x8a2a1072b4b7fffL, 0x8a2a1072b4a7fffL};
+  int inputSize = sizeof(input) / sizeof(H3Index);
+  printf("Starting with %d indexes.\n", inputSize);
+
+  H3Index *compacted = calloc(inputSize, sizeof(H3Index));
+  H3Error err = compactCells(input, compacted, inputSize);
+  // An error case can occur on e.g. duplicate input.
+  assert(err == E_SUCCESS);
+
+  int compactedCount = 0;
+  printf("Compacted:\n");
+  for (int i = 0; i < inputSize; i++) {
+      if (compacted[i] != 0) {
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [h3api.h.in:645](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L645) · [compactCells.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/compactCells.c#L38)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_f6eeb618b6eec915).
+
+- [`geo\constructCell`](../../docs/core_catalog/bindings/geo.lm2#L3041)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\constructCell(res := input_res; baseCellNumber := input_baseCellNumber; digits := input_digits; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:545](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L545)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_266e7c3c6efa36af).
+
+- [`geo\describeH3Error`](../../docs/core_catalog/bindings/geo.lm2#L2304)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\describeH3Error(err := input_err)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:121](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L121)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_0a6b17b8e1d27366).
+
+- [`geo\getBaseCellNumber`](../../docs/core_catalog/bindings/geo.lm2#L2323)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\getBaseCellNumber(h := input_h)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:524](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L524)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_31873a8f9b583c71).
+
+- [`geo\getIcosahedronFaces`](../../docs/core_catalog/bindings/geo.lm2#L2850)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\getIcosahedronFaces(h3 := input_h3; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:691](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L691)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_60cd446ca5aea357).
+
+- [`geo\getIndexDigit`](../../docs/core_catalog/bindings/geo.lm2#L2660)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\getIndexDigit(h := input_h; res := input_res; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:535](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L535)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_51284a83e2fcf941).
+
+- [`geo\getNumCells`](../../docs/core_catalog/bindings/geo.lm2#L3082)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\getNumCells(res := input_res; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:482](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L482)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_956c9057ed34f8f3).
+
+- [`geo\getPentagons`](../../docs/core_catalog/bindings/geo.lm2#L3053)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\getPentagons(res := input_res; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:504](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L504)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_4c8b23956a5abace).
+
+- [`geo\getRes0Cells`](../../docs/core_catalog/bindings/geo.lm2#L3152)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\getRes0Cells(out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:493](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L493)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_4f07fc1f9ab79720).
+
+- [`geo\getResolution`](../../docs/core_catalog/bindings/geo.lm2#L2328)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\getResolution(h := input_h)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:513](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L513)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_8e6b9f63e55b313d).
+
+- [`geo\gridDisk`](../../docs/core_catalog/bindings/geo.lm2#L2553)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  int k = 2;
+
+  int64_t maxNeighboring;
+  maxGridDiskSize(k, &maxNeighboring);
+  H3Index *neighboring = calloc(maxNeighboring, sizeof(H3Index));
+  gridDisk(indexed, k, neighboring);
+
+  printf("Neighbors:\n");
+  for (int i = 0; i < maxNeighboring; i++) {
+      // Some indexes may be 0 to indicate fewer than the maximum
+      // number of indexes.
+      if (neighboring[i] != 0) {
+          printf("%" PRIx64 "\n", neighboring[i]);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [h3api.h.in:281](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L281) · [neighbors.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/neighbors.c#L33)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_fc3c954075692378).
+
+- [`geo\gridDiskUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2560)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\gridDiskUnsafe(origin := input_origin; k := input_k; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:262](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L262)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_f739fc4c8ebe7ee0).
+
+- [`geo\gridDisksUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3128)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\gridDisksUnsafe(h3Set := input_h3Set; length := input_length; k := input_k; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:277](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L277)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_575e3033f7fd3a21).
+
+- [`geo\gridPathCells`](../../docs/core_catalog/bindings/geo.lm2#L2443)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\gridPathCells(start := input_start; end := input_end; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:844](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L844)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_dd0aafced9f18e7d).
+
+- [`geo\gridPathCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2470)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\gridPathCellsSize(start := input_start; end := input_end; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:840](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L840)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_2c4d276507f722f1).
+
+- [`geo\gridRing`](../../docs/core_catalog/bindings/geo.lm2#L2567)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\gridRing(origin := input_origin; k := input_k; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:305](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L305)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_432ac1b89b76b0b2).
+
+- [`geo\gridRingUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2574)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\gridRingUnsafe(origin := input_origin; k := input_k; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:302](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L302)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_68e10bdd4d951359).
+
+- [`geo\h3ToString`](../../docs/core_catalog/bindings/geo.lm2#L2791)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\h3ToString(h := input_h; str := input_str; sz := input_sz)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:562](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L562)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_40e67fe347553716).
+
+- [`geo\isPentagon`](../../docs/core_catalog/bindings/geo.lm2#L2333)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\isPentagon(h := input_h)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:680](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L680)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_b10655bafa20744c).
+
+- [`geo\isResClassIII`](../../docs/core_catalog/bindings/geo.lm2#L2338)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\isResClassIII(h := input_h)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:672](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L672)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_610d238030215e20).
+
+- [`geo\isValidCell`](../../docs/core_catalog/bindings/geo.lm2#L2343)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\isValidCell(h := input_h)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:572](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L572)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_0aeaebae5977e899).
+
+- [`geo\isValidIndex`](../../docs/core_catalog/bindings/geo.lm2#L2348)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\isValidIndex(h := input_h)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:583](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L583)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_db4208d0f2ad0004).
+
+- [`geo\localIjToCell`](../../docs/core_catalog/bindings/geo.lm2#L2500)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\localIjToCell(origin := input_origin; ij := input_ij; mode := input_mode; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:862](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L862)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_cf491c4731dbb942).
+
+- [`geo\maxFaceCount`](../../docs/core_catalog/bindings/geo.lm2#L2856)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\maxFaceCount(h3 := input_h3; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:688](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L688)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_7856ce16ab390a59).
+
+- [`geo\maxGridDiskSize`](../../docs/core_catalog/bindings/geo.lm2#L3065)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  H3Index indexed = 0x8a2a1072b59ffffL;
+  // Distance away from the origin to find:
+  int k = 2;
+
+  int64_t maxNeighboring;
+  maxGridDiskSize(k, &maxNeighboring);
+  H3Index *neighboring = calloc(maxNeighboring, sizeof(H3Index));
+  gridDisk(indexed, k, neighboring);
+
+  printf("Neighbors:\n");
+  for (int i = 0; i < maxNeighboring; i++) {
+      // Some indexes may be 0 to indicate fewer than the maximum
+      // number of indexes.
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [h3api.h.in:259](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L259) · [neighbors.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/neighbors.c#L31)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_cd976581dc68084a).
+
+- [`geo\maxGridRingSize`](../../docs/core_catalog/bindings/geo.lm2#L3071)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\maxGridRingSize(k := input_k; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [h3api.h.in:299](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L299)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_2e3d0bbfc419643b).
+
+- [`geo\pentagonCount`](../../docs/core_catalog/bindings/geo.lm2#L3137)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\pentagonCount()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [h3api.h.in:501](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L501)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_b5117897b2caca08).
+
+- [`geo\res0CellCount`](../../docs/core_catalog/bindings/geo.lm2#L3142)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\h3\res0CellCount()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [h3api.h.in:490](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L490)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_cb5557d3d9934e9a).
+
+- [`geo\stringToH3`](../../docs/core_catalog/bindings/geo.lm2#L3025)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  }
+
+  int main(int argc, char *argv[]) {
+      // 1455 Market St @ resolution 15
+      H3Index h3HQ1 = 0;
+      stringToH3("8f2830828052d25", &h3HQ1);
+      // 555 Market St @ resolution 15
+      H3Index h3HQ2 = 0;
+      stringToH3("8f283082a30e623", &h3HQ2);
+
+      LatLng geoHQ1 = {0};
+      LatLng geoHQ2 = {0};
+      cellToLatLng(h3HQ1, &geoHQ1);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [h3api.h.in:554](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L554) · [distance.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/distance.c#L54)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_1e0c6888c45e6c9a).
+
+- [`geo\uncompactCells`](../../docs/core_catalog/bindings/geo.lm2#L2985)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  int64_t uncompactedSize;
+  H3Error err2 = uncompactCellsSize(compacted, inputSize, uncompactRes,
+                                    &uncompactedSize);
+  assert(err2 == E_SUCCESS);
+  H3Index *uncompacted = calloc(uncompactedSize, sizeof(H3Index));
+  int err3 = uncompactCells(compacted, compactedCount, uncompacted,
+                            uncompactedSize, uncompactRes);
+  // An error case could happen if the output array is too small, or indexes
+  // have a higher resolution than uncompactRes.
+  assert(err3 == E_SUCCESS);
+
+  int uncompactedCount = 0;
+  printf("Uncompacted:\n");
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [h3api.h.in:661](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L661) · [compactCells.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/compactCells.c#L58)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_2dc53834cea3e3c3).
+
+- [`geo\uncompactCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2953)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  }
+  printf("Compacted to %d indexes.\n", compactedCount);
+
+  int uncompactRes = 10;
+  int64_t uncompactedSize;
+  H3Error err2 = uncompactCellsSize(compacted, inputSize, uncompactRes,
+                                    &uncompactedSize);
+  assert(err2 == E_SUCCESS);
+  H3Index *uncompacted = calloc(uncompactedSize, sizeof(H3Index));
+  int err3 = uncompactCells(compacted, compactedCount, uncompacted,
+                            uncompactedSize, uncompactRes);
+  // An error case could happen if the output array is too small, or indexes
+  // have a higher resolution than uncompactRes.
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  Источник: [h3api.h.in:656](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L656) · [compactCells.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/compactCells.c#L54)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_24aa6b1d4314f7e9).
 
 <a id="family-navigation"></a>
 ### Навигационные сообщения NMEA
@@ -483,52 +3658,436 @@ Examples:
 | `f`, `new_scale` | Число minmea в виде value/scale и новый масштаб для пересчёта. |
 | `format`, `varargs`, `talker`, `id` | Шаблон разбора с выходными аргументами либо идентификаторы отправителя/вида сообщения. |
 
-- [`geo\minmea_check`](../../docs/core_catalog/bindings/geo.lm2#L4189) — Проверить корректность сообщения и контрольную сумму.
-- [`geo\minmea_checksum`](../../docs/core_catalog/bindings/geo.lm2#L4307) — Вычислить контрольную сумму исходного сообщения.
-- [`geo\minmea_getdatetime`](../../docs/core_catalog/bindings/geo.lm2#L4319) — Преобразовать дату и время GPS в UTC в календарное время UNIX.
-- [`geo\minmea_gettime`](../../docs/core_catalog/bindings/geo.lm2#L4331) — Преобразовать дату и время GPS в UTC во временную метку UNIX.
-- [`geo\minmea_isfield`](../../docs/core_catalog/bindings/geo.lm2#L4165) — Проверить допустимость символа в поле данных сообщения.
-- [`geo\minmea_parse_gbs`](../../docs/core_catalog/bindings/geo.lm2#L4257)
-- [`geo\minmea_parse_gga`](../../docs/core_catalog/bindings/geo.lm2#L4262)
-- [`geo\minmea_parse_gll`](../../docs/core_catalog/bindings/geo.lm2#L4267)
-- [`geo\minmea_parse_gsa`](../../docs/core_catalog/bindings/geo.lm2#L4272)
-- [`geo\minmea_parse_gst`](../../docs/core_catalog/bindings/geo.lm2#L4277)
-- [`geo\minmea_parse_gsv`](../../docs/core_catalog/bindings/geo.lm2#L4282)
-- [`geo\minmea_parse_rmc`](../../docs/core_catalog/bindings/geo.lm2#L4287)
-- [`geo\minmea_parse_vtg`](../../docs/core_catalog/bindings/geo.lm2#L4292)
-- [`geo\minmea_parse_zda`](../../docs/core_catalog/bindings/geo.lm2#L4297)
-- [`geo\minmea_rescale`](../../docs/core_catalog/bindings/geo.lm2#L4206) — Изменить масштаб числа с фиксированной точкой.
-- [`geo\minmea_scan`](../../docs/core_catalog/bindings/geo.lm2#L4219) — Разобрать сообщение NMEA по формату, подобному scanf.
-- [`geo\minmea_sentence`](../../docs/core_catalog/bindings/geo.lm2#L4230) — Получить идентификатор сообщения как строку.
-- [`geo\minmea_sentence_id`](../../docs/core_catalog/bindings/geo.lm2#L4194)
-- [`geo\minmea_talker_id`](../../docs/core_catalog/bindings/geo.lm2#L4177)
-- [`geo\minmea_tofloat`](../../docs/core_catalog/bindings/geo.lm2#L4246) — Преобразовать число с фиксированной точкой в число с плавающей точкой.
+- [`geo\minmea_check`](../../docs/core_catalog/bindings/geo.lm2#L3374)
+
+  Check sentence validity and checksum. Returns true for valid sentences.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\minmea\minmea_check(sentence := input_sentence; strict := input_strict)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [minmea.h:204](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L204) · [minmea.h:207](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L207)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_ffe28c23608dfadc).
+
+- [`geo\minmea_checksum`](../../docs/core_catalog/bindings/geo.lm2#L3320)
+
+  Calculate raw sentence checksum. Does not check sentence integrity.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\minmea\minmea_checksum(sentence := input_sentence)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [minmea.h:199](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L199) · [minmea.h:202](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L202)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_72612dea011e4473).
+
+- [`geo\minmea_getdatetime`](../../docs/core_catalog/bindings/geo.lm2#L3538)
+
+  Convert GPS UTC date/time representation to a UNIX calendar time.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\minmea\minmea_getdatetime(tm := input_tm; date := input_date; time_ := input_time_)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [minmea.h:253](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L253) · [minmea.h:256](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L256)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_c1d1e5a55f0feeb5).
+
+- [`geo\minmea_gettime`](../../docs/core_catalog/bindings/geo.lm2#L3523)
+
+  Convert GPS UTC date/time representation to a UNIX timestamp.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\minmea\minmea_gettime(ts := input_ts; date := input_date; time_ := input_time_)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [minmea.h:258](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L258) · [minmea.h:261](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L261)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_d2bd8ac8ffe0feae).
+
+- [`geo\minmea_isfield`](../../docs/core_catalog/bindings/geo.lm2#L3348)
+
+  Check whether a character belongs to the set of characters allowed in a sentence data field.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\minmea\minmea_isfield(c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [minmea.h:306](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L306) · [minmea.h:310](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L310)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_a204273c8c74d68f).
+
+- [`geo\minmea_parse_gbs`](../../docs/core_catalog/bindings/geo.lm2#L3412)
+
+  Parse a specific type of sentence. Return true on success.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\minmea\minmea_parse_gbs(frame := input_frame; sentence := input_sentence)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [minmea.h:240](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L240) · [minmea.h:243](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L243)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_b16e16f90adabc8f).
+
+- [`geo\minmea_parse_gga`](../../docs/core_catalog/bindings/geo.lm2#L3424)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      }
+  } break;
+
+  case MINMEA_SENTENCE_GGA: {
+      struct minmea_sentence_gga frame;
+      if (minmea_parse_gga(&frame, line)) {
+          printf(INDENT_SPACES "$xxGGA: fix quality: %d\n", frame.fix_quality);
+      }
+      else {
+          printf(INDENT_SPACES "$xxGGA sentence is not parsed\n");
+      }
+  } break;
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+
+  Источник: [minmea.h:245](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L245) · [example.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L45)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_c3d5f3b2f957ecaa).
+
+- [`geo\minmea_parse_gll`](../../docs/core_catalog/bindings/geo.lm2#L3436)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\minmea\minmea_parse_gll(frame := input_frame; sentence := input_sentence)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [minmea.h:247](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L247)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_c0a964df13f1aeac).
+
+- [`geo\minmea_parse_gsa`](../../docs/core_catalog/bindings/geo.lm2#L3448)
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\minmea\minmea_parse_gsa(frame := input_frame; sentence := input_sentence)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [minmea.h:246](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L246)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_7bfd3430e1f19f99).
+
+- [`geo\minmea_parse_gst`](../../docs/core_catalog/bindings/geo.lm2#L3460)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      }
+  } break;
+
+  case MINMEA_SENTENCE_GST: {
+      struct minmea_sentence_gst frame;
+      if (minmea_parse_gst(&frame, line)) {
+          printf(INDENT_SPACES "$xxGST: raw latitude,longitude and altitude error deviation: (%d/%d,%d/%d,%d/%d)\n",
+                  frame.latitude_error_deviation.value, frame.latitude_error_deviation.scale,
+                  frame.longitude_error_deviation.value, frame.longitude_error_deviation.scale,
+                  frame.altitude_error_deviation.value, frame.altitude_error_deviation.scale);
+          printf(INDENT_SPACES "$xxGST fixed point latitude,longitude and altitude error deviation"
+                 " scaled to one decimal place: (%d,%d,%d)\n",
+                  minmea_rescale(&frame.latitude_error_deviation, 10),
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+
+  Источник: [minmea.h:248](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L248) · [example.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L55)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_7adef0d696e6d37a).
+
+- [`geo\minmea_parse_gsv`](../../docs/core_catalog/bindings/geo.lm2#L3472)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      }
+  } break;
+
+  case MINMEA_SENTENCE_GSV: {
+      struct minmea_sentence_gsv frame;
+      if (minmea_parse_gsv(&frame, line)) {
+          printf(INDENT_SPACES "$xxGSV: message %d of %d\n", frame.msg_nr, frame.total_msgs);
+          printf(INDENT_SPACES "$xxGSV: satellites in view: %d\n", frame.total_sats);
+          for (int i = 0; i < 4; i++)
+              printf(INDENT_SPACES "$xxGSV: sat nr %d, elevation: %d, azimuth: %d, snr: %f dbm\n",
+                  frame.sats[i].nr,
+                  frame.sats[i].elevation,
+                  frame.sats[i].azimuth,
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+
+  Источник: [minmea.h:249](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L249) · [example.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L77)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_57b96ee0349422e6).
+
+- [`geo\minmea_parse_rmc`](../../docs/core_catalog/bindings/geo.lm2#L3484)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  while (fgets(line, sizeof(line), stdin) != NULL) {
+      printf("%s", line);
+      switch (minmea_sentence_id(line, false)) {
+          case MINMEA_SENTENCE_RMC: {
+              struct minmea_sentence_rmc frame;
+              if (minmea_parse_rmc(&frame, line)) {
+                  printf(INDENT_SPACES "$xxRMC: raw coordinates and speed: (%d/%d,%d/%d) %d/%d\n",
+                          frame.latitude.value, frame.latitude.scale,
+                          frame.longitude.value, frame.longitude.scale,
+                          frame.speed.value, frame.speed.scale);
+                  printf(INDENT_SPACES "$xxRMC fixed-point coordinates and speed scaled to three decimal places: (%d,%d) %d\n",
+                          minmea_rescale(&frame.latitude, 1000),
+                          minmea_rescale(&frame.longitude, 1000),
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+
+  Источник: [minmea.h:244](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L244) · [example.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L24)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_22ea8328bbc6c294).
+
+- [`geo\minmea_parse_vtg`](../../docs/core_catalog/bindings/geo.lm2#L3496)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      }
+  } break;
+
+  case MINMEA_SENTENCE_VTG: {
+     struct minmea_sentence_vtg frame;
+     if (minmea_parse_vtg(&frame, line)) {
+          printf(INDENT_SPACES "$xxVTG: true track degrees = %f\n",
+                 minmea_tofloat(&frame.true_track_degrees));
+          printf(INDENT_SPACES "        magnetic track degrees = %f\n",
+                 minmea_tofloat(&frame.magnetic_track_degrees));
+          printf(INDENT_SPACES "        speed knots = %f\n",
+                  minmea_tofloat(&frame.speed_knots));
+          printf(INDENT_SPACES "        speed kph = %f\n",
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+
+  Источник: [minmea.h:250](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L250) · [example.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L94)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_802f6638a71ed755).
+
+- [`geo\minmea_parse_zda`](../../docs/core_catalog/bindings/geo.lm2#L3508)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+     }
+  } break;
+
+  case MINMEA_SENTENCE_ZDA: {
+      struct minmea_sentence_zda frame;
+      if (minmea_parse_zda(&frame, line)) {
+          printf(INDENT_SPACES "$xxZDA: %d:%d:%d %02d.%02d.%d UTC%+03d:%02d\n",
+                 frame.time.hours,
+                 frame.time.minutes,
+                 frame.time.seconds,
+                 frame.date.day,
+                 frame.date.month,
+                 frame.date.year,
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+
+  Источник: [minmea.h:251](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L251) · [example.c:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L111)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_18931d033ad88495).
+
+- [`geo\minmea_rescale`](../../docs/core_catalog/bindings/geo.lm2#L3399)
+
+  Rescale a fixed-point value to a different scale. Rounds towards zero.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      printf(INDENT_SPACES "$xxRMC: raw coordinates and speed: (%d/%d,%d/%d) %d/%d\n",
+              frame.latitude.value, frame.latitude.scale,
+              frame.longitude.value, frame.longitude.scale,
+              frame.speed.value, frame.speed.scale);
+      printf(INDENT_SPACES "$xxRMC fixed-point coordinates and speed scaled to three decimal places: (%d,%d) %d\n",
+              minmea_rescale(&frame.latitude, 1000),
+              minmea_rescale(&frame.longitude, 1000),
+              minmea_rescale(&frame.speed, 1000));
+      printf(INDENT_SPACES "$xxRMC floating point degree coordinates and speed: (%f,%f) %f\n",
+              minmea_tocoord(&frame.latitude),
+              minmea_tocoord(&frame.longitude),
+              minmea_tofloat(&frame.speed));
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+
+  Источник: [minmea.h:263](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L263) · [minmea.h:266](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L266)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_2c74ad8341cd0418).
+
+- [`geo\minmea_scan`](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_22cb006ea8444816)
+
+  Scanf-like processor for NMEA sentences. Supports the following formats: c - single character (char *) d - direction, returned as 1/-1, default 0 (int *) f - fractional, returned as value + scale (struct minmea_float *) i - decimal, default zero (int *) s - string (char *) t - talker identifier and type (union minmea_type *) D - date (struct minmea_date *) T - time stamp (struct minmea_time *) _ - ignore this field ; - following fields are optional Returns true on success. See library source code for details.
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [minmea.h:224](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L224) · [minmea.h:238](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L238)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_22cb006ea8444816).
+
+- [`geo\minmea_sentence`](../../docs/core_catalog/bindings/geo.lm2#L3309)
+
+  Get sentence id as string.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\minmea\minmea_sentence(id := input_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [minmea.h:214](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L214) · [minmea.h:217](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L217)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_268fe564b358c56c).
+
+- [`geo\minmea_sentence_id`](../../docs/core_catalog/bindings/geo.lm2#L3386)
+
+  Determine sentence identifier.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  int main(void)
+  {
+      char line[MINMEA_MAX_SENTENCE_LENGTH];
+      while (fgets(line, sizeof(line), stdin) != NULL) {
+          printf("%s", line);
+          switch (minmea_sentence_id(line, false)) {
+              case MINMEA_SENTENCE_RMC: {
+                  struct minmea_sentence_rmc frame;
+                  if (minmea_parse_rmc(&frame, line)) {
+                      printf(INDENT_SPACES "$xxRMC: raw coordinates and speed: (%d/%d,%d/%d) %d/%d\n",
+                              frame.latitude.value, frame.latitude.scale,
+                              frame.longitude.value, frame.longitude.scale,
+                              frame.speed.value, frame.speed.scale);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+
+  Источник: [minmea.h:219](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L219) · [minmea.h:222](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L222)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_a933f08abb88d77f).
+
+- [`geo\minmea_talker_id`](../../docs/core_catalog/bindings/geo.lm2#L3361)
+
+  Determine talker identifier.
+
+  **Форма вызова:**
+
+  ```lm2
+  geo\minmea\minmea_talker_id(talker := input_talker; sentence := input_sentence)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [minmea.h:209](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L209) · [minmea.h:212](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L212)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_567659d9bef60a12).
+
+- [`geo\minmea_tofloat`](../../docs/core_catalog/bindings/geo.lm2#L3337)
+
+  Convert a fixed-point value to a floating-point value. Returns NaN for "unknown" values.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+                  minmea_rescale(&frame.longitude, 1000),
+                  minmea_rescale(&frame.speed, 1000));
+          printf(INDENT_SPACES "$xxRMC floating point degree coordinates and speed: (%f,%f) %f\n",
+                  minmea_tocoord(&frame.latitude),
+                  minmea_tocoord(&frame.longitude),
+                  minmea_tofloat(&frame.speed));
+      }
+      else {
+          printf(INDENT_SPACES "$xxRMC sentence is not parsed\n");
+      }
+  } break;
+
+  case MINMEA_SENTENCE_GGA: {
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+
+  Источник: [minmea.h:278](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L278) · [minmea.h:282](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L282)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_5c12e8e371fabc52).
 
 <a id="example-capi_5c12e8e371fabc52"></a>
-#### Пример: `geo\minmea_tofloat`
+#### Шаблон вызова: `geo\minmea_tofloat`
 
 Преобразование значения 25 с масштабом 10 в 2.5.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a: f
+        return: float
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: geo\minmea\prepared\minmea_tofloat(request := activeRequest)
+            return: geo\minmea_tofloat(f := f)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `f` | Живой `minmea_float` с `value = 25` и `scale = 10`. |
+| `f` | Live minmea_float with value=25 and scale=10. |
 
-В проверке примера ожидается: `2.5`.
+Проверка ожидает нативный результат: `2.5`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/geospatial_minmea.help.lmx#L45) · [Тест на LMX](../../docs/core_catalog/bindings/geospatial_minmea.help.lmx#L61)
+[Пример LMX](../../docs/core_catalog/bindings/geospatial_minmea.help.lm2#L45) · [Проверка LMX](../../docs/core_catalog/bindings/geospatial_minmea.help.lm2#L58)
 
-
-[Все группы операторов](../operators.ru.md)
+Статус исполнения проверок: `NOT_RUN`.

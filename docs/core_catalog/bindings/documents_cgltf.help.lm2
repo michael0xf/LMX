@@ -1,0 +1,80 @@
+C99Help_documents_cgltf:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "documents:cgltf"
+    []char: revision "2026-12-06"
+    []char: adapterFile "image.lm2"
+    []char: nativeFile "native/documents_cgltf.lmx"
+    []char: methodGuide "help/documents_cgltf.md#method-capi_0e4d6da9bdb099c2"
+    Brief:
+        []char: title "cgltf glTF assets"
+        []char: summary "glTF 2 parsing, validation and accessor helpers. Parsed documents and externally loaded buffers follow the configured allocator/file-callback ownership."
+        []char: operation "Read the number of scalar components in a vec3 accessor type."
+        []char: nativeSymbol "cgltf_num_components"
+        []char: cDeclaration "cgltf_size cgltf_num_components ( cgltf_type type )"
+        []char: nativeResult "cgltf_size"
+        []char: resultModel "c.cgltf_size"
+        []char: adapterResult "c.cgltf_size"
+        []char: version "v1.15"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "cgltf — ресурсы glTF"
+            []char: summary "Разбор и проверка glTF 2, операции доступа к данным. Владение документами и внешними буферами определяется настроенными аллокатором и файловыми обработчиками."
+            []char: operation "Чтение числа скалярных компонентов типа accessor vec3."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        []char: entry "capi_0e4d6da9bdb099c2"
+        []char: adapter "image\\scene\\cgltf_num_components"
+        []char: call "image\\scene\\cgltf_num_components"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "type"
+            []char: meaning "The admitted cgltf_type enum value cgltf_type_vec3, preserving its exact C enum ABI."
+    ---
+    Examples:
+        usage:
+            c.cgltf_type: type
+            return: c.cgltf_size
+            run:
+                return: image\scene\cgltf_num_components(type := type)
+    ---
+    Tests:
+        []char: file "documents_cgltf.help.lm2"
+        []char: entry "C99Help_documents_cgltf\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_documents_cgltf\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Read the number of scalar components in a vec3 accessor type."
+        behavior:
+            c.cgltf_type: type
+            return: int
+            check:
+                c.cgltf_type: input00_00 type
+                c.cgltf_size: actual00 C99Help_documents_cgltf\Examples\usage\run(type := input00_00)
+                if: actual00 != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            int: line 6296
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The switch maps cgltf_type_vec3 to 3."
+            []char: sha256 "e378a21c084bf1f288bb799de827bb26906efb024255f1ecf1705ea13f11c6ec"
+        upstream000:
+            []char: url "https://codeload.github.com/jkuhlmann/cgltf/tar.gz/360db1a95480fe102ae9c69b27c5d101167ff5ba"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/jkuhlmann/cgltf"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://github.com/jkuhlmann/cgltf/releases/tag/v1.15"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

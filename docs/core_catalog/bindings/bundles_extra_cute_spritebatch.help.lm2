@@ -1,0 +1,100 @@
+C99Help_bundles_extra_cute_spritebatch:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "bundles_extra:cute_spritebatch"
+    []char: revision "2026-12-06"
+    []char: adapterFile "image.lm2"
+    []char: nativeFile "native/bundles_extra_cute_spritebatch.lmx"
+    []char: methodGuide "help/bundles_extra_cute_spritebatch.md#method-capi_edf027e54d5ea7ce"
+    Brief:
+        []char: title "cute_spritebatch batching"
+        []char: summary "Texture atlas bookkeeping and sprite batching through host-supplied texture and submission callbacks. The host owns GPU resources represented by its callback handles."
+        []char: operation "Flush an initialized batch with no submitted sprites and verify that it emits zero batches."
+        []char: nativeSymbol "spritebatch_flush"
+        []char: cDeclaration "int spritebatch_flush ( spritebatch_t * sb )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "1.08"
+        []char: license "zlib (selected alternative; public-domain alternative also retained)"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "cute_spritebatch — пакетная отрисовка спрайтов"
+            []char: summary "Учёт атласов текстур и пакетная отрисовка спрайтов через предоставленные приложением функции управления текстурами и отправки команд. Приложение владеет GPU-ресурсами, представленными дескрипторами этих функций."
+            []char: operation "Отправка пустого инициализированного набора и проверка отсутствия выданных пакетов."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Use spritebatch_init with a valid configuration and live synchronous callback registrations; no callback should run for this empty fixture. Terminate the batch after the test."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_edf027e54d5ea7ce"
+        []char: adapter "image\\sprite\\spritebatch_flush"
+        []char: call "image\\sprite\\spritebatch_flush"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "sb"
+            []char: meaning "A successfully initialized spritebatch_t with zero pending input sprites, zero queued output sprites and no previously retained textures."
+    ---
+    Contracts:
+        ObserveCallbackInvocations :: (@c.spritebatch_t: input0; int: nativeResult; return: size_t)
+    ---
+    Examples:
+        usage:
+            @c.spritebatch_t: sb
+            return: int
+            run:
+                return: image\sprite\spritebatch_flush(sb := sb)
+    ---
+    Tests:
+        []char: file "bundles_extra_cute_spritebatch.help.lm2"
+        []char: entry "C99Help_bundles_extra_cute_spritebatch\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_bundles_extra_cute_spritebatch\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Flush an initialized batch with no submitted sprites and verify that it emits zero batches."
+        observationCallbackInvocations:
+            []char: argument "observeCallbackInvocations"
+            []char: meaning "Read the actual number of batch_callback invocations during this operation."
+            []char: resultType "size_t"
+            []char: expected "0"
+        behavior:
+            @c.spritebatch_t: sb
+            @C99Help_bundles_extra_cute_spritebatch\Contracts\ObserveCallbackInvocations: observeCallbackInvocations
+            return: int
+            check:
+                throws: copy(@observeCallbackInvocations\throws)
+                @C99Help_bundles_extra_cute_spritebatch\Contracts\ObserveCallbackInvocations: savedCallbackInvocations observeCallbackInvocations
+                @c.spritebatch_t: input00_00 sb
+                int: actual00 C99Help_bundles_extra_cute_spritebatch\Examples\usage\run(sb := input00_00)
+                if: actual00 != (0)
+                    return: 0
+                size_t: observed0CallbackInvocations savedCallbackInvocations(input0 := input00_00; nativeResult := actual00)
+                if: observed0CallbackInvocations != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h"
+            int: line 1347
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "An empty sprite array sets done immediately and count remains zero."
+            []char: sha256 "706c91aed4080ba11836219a1377aeead7703039487487db844688c89ff7b32c"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h"
+            int: line 1413
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Flush returns the number of submitted batches."
+            []char: sha256 "706c91aed4080ba11836219a1377aeead7703039487487db844688c89ff7b32c"
+        upstream000:
+            []char: url "https://github.com/RandyGaul/cute_headers/tree/476d688d8cdcaf1c3890a106a6421849a29ed988"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://codeload.github.com/RandyGaul/cute_headers/tar.gz/476d688d8cdcaf1c3890a106a6421849a29ed988"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

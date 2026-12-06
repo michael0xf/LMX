@@ -1,0 +1,1054 @@
+C99Native_base_wavelib:
+    []char: component "base:wavelib"
+    Types:
+        lmx_base_wavelib_readonly_char_64a2d8b62d:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_base_wavelib_readonly_double_b39255f9f3:
+            []char: source "const double *"
+            []char: role "parameter"
+    Entries:
+        capi_211e472aa0d2e50a:
+            []char: symbol "conv_init"
+            []char: header "wavelib.h"
+            []char: signature "conv_object conv_init ( int N , int L )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "conv_object"
+            size_t: line 74
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_d675fb6f8a0a8996:
+            []char: symbol "cwt"
+            []char: header "wavelib.h"
+            []char: signature "void cwt ( cwt_object wt , const double * inp )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 265
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_double_b39255f9f3"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_bc0457d07f3f13ac:
+            []char: symbol "cwt_free"
+            []char: header "wavelib.h"
+            []char: signature "void cwt_free ( cwt_object object )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 307
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_de5b76bbc2a5a5df:
+            []char: symbol "cwt_init"
+            []char: header "wavelib.h"
+            []char: signature "cwt_object cwt_init ( const char * wave , double param , int siglength , double dt , int J )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cwt_object"
+            size_t: line 169
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_a89e9ec527fed634:
+            []char: symbol "cwt_summary"
+            []char: header "wavelib.h"
+            []char: signature "void cwt_summary ( cwt_object wt )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 295
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_d610d69a996555e0:
+            []char: symbol "denoise"
+            []char: header "wauxlib.h"
+            []char: signature "void denoise ( denoise_object obj , double * signal , double * denoised )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h"
+            []char: availability "declared_unimplemented"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 37
+            Conditions:
+                []char: item0 "ifndef WAUXLIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+            Requirements:
+                []char: item0 "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_9642732f986c3705:
+            []char: symbol "denoise_free"
+            []char: header "wauxlib.h"
+            []char: signature "void denoise_free ( denoise_object object )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h"
+            []char: availability "declared_unimplemented"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 47
+            Conditions:
+                []char: item0 "ifndef WAUXLIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+            Requirements:
+                []char: item0 "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_db1209f59b05c66c:
+            []char: symbol "denoise_init"
+            []char: header "wauxlib.h"
+            []char: signature "denoise_object denoise_init ( int length , int J , const char * wname )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h"
+            []char: availability "declared_unimplemented"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "denoise_object"
+            size_t: line 15
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAUXLIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+            Requirements:
+                []char: item0 "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_f6555ebbfb3adab5:
+            []char: symbol "dispWT2Coeffs"
+            []char: header "wavelib.h"
+            []char: signature "void dispWT2Coeffs ( double * A , int row , int col )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 285
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_43f032a6b968a7fa:
+            []char: symbol "dwpt"
+            []char: header "wavelib.h"
+            []char: signature "void dwpt ( wpt_object wt , const double * inp )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 223
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_double_b39255f9f3"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_895eada2929b4390:
+            []char: symbol "dwt"
+            []char: header "wavelib.h"
+            []char: signature "void dwt ( wt_object wt , const double * inp )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 215
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_double_b39255f9f3"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_91055192f2ec3460:
+            []char: symbol "dwt2"
+            []char: header "wavelib.h"
+            []char: signature "double * dwt2 ( wt2_object wt , double * inp )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double *"
+            size_t: line 271
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_f17cead4809255ae:
+            []char: symbol "fft_init"
+            []char: header "wavelib.h"
+            []char: signature "fft_object fft_init ( int N , int sgn )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fft_object"
+            size_t: line 52
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_f9816f5992956126:
+            []char: symbol "fft_real_init"
+            []char: header "wavelib.h"
+            []char: signature "fft_real_object fft_real_init ( int N , int sgn )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fft_real_object"
+            size_t: line 65
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_083f8084ae837c48:
+            []char: symbol "getCWTScaleLength"
+            []char: header "wavelib.h"
+            []char: signature "int getCWTScaleLength ( int N )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 269
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_e570752fc1ab069e:
+            []char: symbol "getDWPTCoeffs"
+            []char: header "wavelib.h"
+            []char: signature "void getDWPTCoeffs ( wpt_object wt , int X , int Y , double * coeffs , int N )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 257
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_4a1f3d25be4691a1:
+            []char: symbol "getDWPTNodelength"
+            []char: header "wavelib.h"
+            []char: signature "int getDWPTNodelength ( wpt_object wt , int X )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 255
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_0c1d0e18a62c03e8:
+            []char: symbol "getDWTRecCoeff"
+            []char: header "wauxlib.h"
+            []char: signature "void getDWTRecCoeff ( double * coeff , int * length , const char * ctype , const char * ext , int level , int J , double * lpr , double * hpr , int lf , int siglength , double * reccoeff )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h"
+            []char: availability "declared_unimplemented"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 49
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAUXLIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+            Requirements:
+                []char: item0 "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_868cb5a788edd286:
+            []char: symbol "getDWTmra"
+            []char: header "wavelib.h"
+            []char: signature "double * getDWTmra ( wt_object wt , double * wavecoeffs )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double *"
+            size_t: line 219
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_4e368fa64c89e437:
+            []char: symbol "getMODWTmra"
+            []char: header "wavelib.h"
+            []char: signature "double * getMODWTmra ( wt_object wt , double * wavecoeffs )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double *"
+            size_t: line 237
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_b2f5e120252935c9:
+            []char: symbol "getSWTmra"
+            []char: header "wavelib.h"
+            []char: signature "double * getSWTmra ( wt_object wt , double * wavecoeffs )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double *"
+            size_t: line 231
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_7decb97f79f1ddb0:
+            []char: symbol "getWT2Coeffs"
+            []char: header "wavelib.h"
+            []char: signature "double * getWT2Coeffs ( wt2_object wt , double * wcoeffs , int level , char * type , int * rows , int * cols )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double *"
+            size_t: line 283
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_60ebd134b37cc450:
+            []char: symbol "getWTREECoeffs"
+            []char: header "wavelib.h"
+            []char: signature "void getWTREECoeffs ( wtree_object wt , int X , int Y , double * coeffs , int N )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 253
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_beeaeb65e382cfa3:
+            []char: symbol "getWTREENodelength"
+            []char: header "wavelib.h"
+            []char: signature "int getWTREENodelength ( wtree_object wt , int X )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 251
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_d6cd8b2ded2a6820:
+            []char: symbol "icwt"
+            []char: header "wavelib.h"
+            []char: signature "void icwt ( cwt_object wt , double * cwtop )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 267
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_9db07e5a0b125fec:
+            []char: symbol "idwpt"
+            []char: header "wavelib.h"
+            []char: signature "void idwpt ( wpt_object wt , double * dwtop )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 225
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_5279029d14eeb6b2:
+            []char: symbol "idwt"
+            []char: header "wavelib.h"
+            []char: signature "void idwt ( wt_object wt , double * dwtop )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 217
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_f4b9fc531a026ab8:
+            []char: symbol "idwt2"
+            []char: header "wavelib.h"
+            []char: signature "void idwt2 ( wt2_object wt , double * wavecoeff , double * oup )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 273
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_a8e56604ba74221f:
+            []char: symbol "imodwt"
+            []char: header "wavelib.h"
+            []char: signature "void imodwt ( wt_object wt , double * dwtop )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 235
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_eb8b5adcab67359f:
+            []char: symbol "imodwt2"
+            []char: header "wavelib.h"
+            []char: signature "void imodwt2 ( wt2_object wt , double * wavecoeff , double * oup )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 281
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_d5e7efd9b40849da:
+            []char: symbol "iswt"
+            []char: header "wavelib.h"
+            []char: signature "void iswt ( wt_object wt , double * swtop )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 229
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_5f9fa70e79c28176:
+            []char: symbol "iswt2"
+            []char: header "wavelib.h"
+            []char: signature "void iswt2 ( wt2_object wt , double * wavecoeffs , double * oup )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 277
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_953e0b2b1aed8f89:
+            []char: symbol "mad"
+            []char: header "wauxlib.h"
+            []char: signature "double mad ( double * x , int N )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h"
+            []char: availability "declared_unimplemented"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 52
+            Conditions:
+                []char: item0 "ifndef WAUXLIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+            Requirements:
+                []char: item0 "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_4cbfdb077a9212a6:
+            []char: symbol "modwt"
+            []char: header "wavelib.h"
+            []char: signature "void modwt ( wt_object wt , const double * inp )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 233
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_double_b39255f9f3"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_93500a763908665b:
+            []char: symbol "modwt2"
+            []char: header "wavelib.h"
+            []char: signature "double * modwt2 ( wt2_object wt , double * inp )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double *"
+            size_t: line 279
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_b0e045fa22c4dbad:
+            []char: symbol "modwtshrink"
+            []char: header "wauxlib.h"
+            []char: signature "void modwtshrink ( double * signal , int N , int J , const char * wname , const char * cmethod , const char * ext , const char * thresh , double * denoised )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h"
+            []char: availability "declared_unimplemented"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 35
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAUXLIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+            Requirements:
+                []char: item0 "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_6480121d76a261bc:
+            []char: symbol "setCWTPadding"
+            []char: header "wavelib.h"
+            []char: signature "void setCWTPadding ( cwt_object wt , int pad )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 263
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_2b8053aa691877ca:
+            []char: symbol "setCWTScaleVector"
+            []char: header "wavelib.h"
+            []char: signature "void setCWTScaleVector ( cwt_object wt , const double * scale , int J , double s0 , double dj )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 261
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_double_b39255f9f3"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_4fc875d5f0ca72b6:
+            []char: symbol "setCWTScales"
+            []char: header "wavelib.h"
+            []char: signature "void setCWTScales ( cwt_object wt , double s0 , double dj , const char * type , int power )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 259
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_a065b04b72bbe16a:
+            []char: symbol "setDWPTEntropy"
+            []char: header "wavelib.h"
+            []char: signature "void setDWPTEntropy ( wpt_object wt , const char * entropy , double eparam )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 247
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_4c62ac78d2aa3162:
+            []char: symbol "setDWPTExtension"
+            []char: header "wavelib.h"
+            []char: signature "void setDWPTExtension ( wpt_object wt , const char * extension )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 243
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_a96fe56d3993c3d2:
+            []char: symbol "setDWT2Extension"
+            []char: header "wavelib.h"
+            []char: signature "void setDWT2Extension ( wt2_object wt , const char * extension )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 245
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_b82e62778c552dbe:
+            []char: symbol "setDWTExtension"
+            []char: header "wavelib.h"
+            []char: signature "void setDWTExtension ( wt_object wt , const char * extension )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 239
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_48c76368f5cc260a:
+            []char: symbol "setDenoiseMethod"
+            []char: header "wauxlib.h"
+            []char: signature "void setDenoiseMethod ( denoise_object obj , const char * dmethod )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h"
+            []char: availability "declared_unimplemented"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 39
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAUXLIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+            Requirements:
+                []char: item0 "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_91b5dfa30ee38f07:
+            []char: symbol "setDenoiseParameters"
+            []char: header "wauxlib.h"
+            []char: signature "void setDenoiseParameters ( denoise_object obj , const char * thresh , const char * level )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h"
+            []char: availability "declared_unimplemented"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 45
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAUXLIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+            Requirements:
+                []char: item0 "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_4c3dca67b4a11b16:
+            []char: symbol "setDenoiseWTExtension"
+            []char: header "wauxlib.h"
+            []char: signature "void setDenoiseWTExtension ( denoise_object obj , const char * extension )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h"
+            []char: availability "declared_unimplemented"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 43
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAUXLIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+            Requirements:
+                []char: item0 "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_4590f3bda001078f:
+            []char: symbol "setDenoiseWTMethod"
+            []char: header "wauxlib.h"
+            []char: signature "void setDenoiseWTMethod ( denoise_object obj , const char * wmethod )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h"
+            []char: availability "declared_unimplemented"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 41
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAUXLIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+            Requirements:
+                []char: item0 "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_e417438a54aed4ef:
+            []char: symbol "setWTConv"
+            []char: header "wavelib.h"
+            []char: signature "void setWTConv ( wt_object wt , const char * cmethod )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 249
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_d7beeea8e21e2cf4:
+            []char: symbol "setWTREEExtension"
+            []char: header "wavelib.h"
+            []char: signature "void setWTREEExtension ( wtree_object wt , const char * extension )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 241
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_b628ba5f93808aad:
+            []char: symbol "sureshrink"
+            []char: header "wauxlib.h"
+            []char: signature "void sureshrink ( double * signal , int N , int J , const char * wname , const char * method , const char * ext , const char * thresh , const char * level , double * denoised )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h"
+            []char: availability "declared_unimplemented"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 33
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAUXLIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+            Requirements:
+                []char: item0 "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_b772e5a05fcfeb27:
+            []char: symbol "swt"
+            []char: header "wavelib.h"
+            []char: signature "void swt ( wt_object wt , const double * inp )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 227
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_double_b39255f9f3"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_9c91e9acabef4a4c:
+            []char: symbol "swt2"
+            []char: header "wavelib.h"
+            []char: signature "double * swt2 ( wt2_object wt , double * inp )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double *"
+            size_t: line 275
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_70adcb569b4fe9bf:
+            []char: symbol "visushrink"
+            []char: header "wauxlib.h"
+            []char: signature "void visushrink ( double * signal , int N , int J , const char * wname , const char * method , const char * ext , const char * thresh , const char * level , double * denoised )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h"
+            []char: availability "declared_unimplemented"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 31
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAUXLIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+            Requirements:
+                []char: item0 "the retained catalogue marks this declaration as unimplemented in the pinned source/build"
+        capi_a03d2a1a7379fb65:
+            []char: symbol "wave_free"
+            []char: header "wavelib.h"
+            []char: signature "void wave_free ( wave_object object )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 299
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_32b928228bb44578:
+            []char: symbol "wave_init"
+            []char: header "wavelib.h"
+            []char: signature "wave_object wave_init ( const char * wname )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "wave_object"
+            size_t: line 29
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_8769c93ac9a85ba3:
+            []char: symbol "wave_summary"
+            []char: header "wavelib.h"
+            []char: signature "void wave_summary ( wave_object obj )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 287
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_163639cb77e47a2a:
+            []char: symbol "wpt_free"
+            []char: header "wavelib.h"
+            []char: signature "void wpt_free ( wpt_object object )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 305
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_6b5751ec676b5fc7:
+            []char: symbol "wpt_init"
+            []char: header "wavelib.h"
+            []char: signature "wpt_object wpt_init ( wave_object wave , int siglength , int J )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "wpt_object"
+            size_t: line 139
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_acd1d5ad4a3e735e:
+            []char: symbol "wpt_summary"
+            []char: header "wavelib.h"
+            []char: signature "void wpt_summary ( wpt_object wt )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 293
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_496716d982e9e6dc:
+            []char: symbol "wt2_free"
+            []char: header "wavelib.h"
+            []char: signature "void wt2_free ( wt2_object wt )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 309
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_e417b9633363c89d:
+            []char: symbol "wt2_init"
+            []char: header "wavelib.h"
+            []char: signature "wt2_object wt2_init ( wave_object wave , const char * method , int rows , int cols , int J )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "wt2_object"
+            size_t: line 196
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_21eee4040705c64e:
+            []char: symbol "wt2_summary"
+            []char: header "wavelib.h"
+            []char: signature "void wt2_summary ( wt2_object wt )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 297
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_b2b384b494bafc16:
+            []char: symbol "wt_free"
+            []char: header "wavelib.h"
+            []char: signature "void wt_free ( wt_object object )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 301
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_5376050f6d67c1a1:
+            []char: symbol "wt_init"
+            []char: header "wavelib.h"
+            []char: signature "wt_object wt_init ( wave_object wave , const char * method , int siglength , int J )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "wt_object"
+            size_t: line 86
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_char_64a2d8b62d"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_32fcd698d8ec8ca5:
+            []char: symbol "wt_summary"
+            []char: header "wavelib.h"
+            []char: signature "void wt_summary ( wt_object wt )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 289
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_1728cff4783058d9:
+            []char: symbol "wtree"
+            []char: header "wavelib.h"
+            []char: signature "void wtree ( wtree_object wt , const double * inp )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 221
+            Aliases:
+                []char: item0 "lmx_base_wavelib_readonly_double_b39255f9f3"
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_4c69c8588e95ea15:
+            []char: symbol "wtree_free"
+            []char: header "wavelib.h"
+            []char: signature "void wtree_free ( wtree_object object )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 303
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_3cdd0875904a0ed8:
+            []char: symbol "wtree_init"
+            []char: header "wavelib.h"
+            []char: signature "wtree_object wtree_init ( wave_object wave , int siglength , int J )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "wtree_object"
+            size_t: line 112
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"
+        capi_d1a6083cb1671f35:
+            []char: symbol "wtree_summary"
+            []char: header "wavelib.h"
+            []char: signature "void wtree_summary ( wtree_object wt )"
+            []char: source "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 291
+            Conditions:
+                []char: item0 "ifndef WAVELIB_H_"
+            Targets:
+                []char: item0 "LMX::wavelib"

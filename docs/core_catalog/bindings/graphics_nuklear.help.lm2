@@ -1,0 +1,80 @@
+C99Help_graphics_nuklear:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "graphics:nuklear"
+    []char: revision "2026-12-06"
+    []char: adapterFile "ui.lm2"
+    []char: nativeFile "native/graphics_nuklear.lmx"
+    []char: methodGuide "help/graphics_nuklear.md#method-capi_de420af4d5515780"
+    Brief:
+        []char: title "Nuklear text utilities"
+        []char: summary "Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available."
+        []char: operation "Measure the ASCII string LMX as 3 bytes."
+        []char: nativeSymbol "nk_strlen"
+        []char: cDeclaration "NK_API int nk_strlen ( const char * str )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "v4.13.4"
+        []char: license "MIT OR Unlicense"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Текстовые операции Nuklear"
+            []char: summary "Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. Доступны также текстовые операции."
+            []char: operation "Измерение ASCII-строки LMX: 3 байта."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        []char: entry "capi_de420af4d5515780"
+        []char: adapter "ui\\nk_strlen"
+        []char: call "ui\\nk_strlen"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "str"
+            []char: meaning "NUL-terminated ASCII string \"LMX\"."
+    ---
+    Examples:
+        usage:
+            c.lmx_graphics_nuklear_readonly_char_a7fe26576f: str
+            return: int
+            run:
+                return: ui\nk_strlen(str := str)
+    ---
+    Tests:
+        []char: file "graphics_nuklear.help.lm2"
+        []char: entry "C99Help_graphics_nuklear\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_graphics_nuklear\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Measure the ASCII string LMX as 3 bytes."
+        behavior:
+            c.lmx_graphics_nuklear_readonly_char_a7fe26576f: str
+            return: int
+            check:
+                c.lmx_graphics_nuklear_readonly_char_a7fe26576f: input00_00 str
+                int: actual00 C99Help_graphics_nuklear\Examples\usage\run(str := input00_00)
+                if: actual00 != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/nuklear/nuklear.h"
+            int: line 7000
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "nk_strlen counts bytes up to NUL; this is not a Unicode code-point count."
+            []char: sha256 "96f1383bebb3c0a7eb167a79d3b614c1550dc280f6ba810d3a99f6f9f87409c1"
+        upstream000:
+            []char: url "https://codeload.github.com/Immediate-Mode-UI/Nuklear/tar.gz/f101764f7a2ec99e0db7895d148069eda96cce2b"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/Immediate-Mode-UI/Nuklear"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://github.com/Immediate-Mode-UI/Nuklear/releases/tag/v4.13.4"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

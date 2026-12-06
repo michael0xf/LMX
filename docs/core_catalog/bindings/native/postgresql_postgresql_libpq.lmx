@@ -1,0 +1,3175 @@
+C99Native_postgresql_postgresql_libpq:
+    []char: component "postgresql:postgresql-libpq"
+    Types:
+        lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db:
+            []char: source "const Oid *"
+            []char: role "parameter"
+        lmx_postgresql_postgresql_libpq_readonly_PGcancelConn_f680df6ad3:
+            []char: source "const PGcancelConn *"
+            []char: role "parameter"
+        lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448:
+            []char: source "const PGconn *"
+            []char: role "parameter"
+        lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7:
+            []char: source "const PGresult *"
+            []char: role "parameter"
+        lmx_postgresql_postgresql_libpq_readonly_PQArgBlock_d1db5c040a:
+            []char: source "const PQArgBlock *"
+            []char: role "parameter"
+        lmx_postgresql_postgresql_libpq_readonly_PQprintOpt_4beae41861:
+            []char: source "const PQprintOpt *"
+            []char: role "parameter"
+        lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_postgresql_postgresql_libpq_readonly_char_b0e47e3051:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8:
+            []char: source "const char * const *"
+            []char: role "parameter"
+        lmx_postgresql_postgresql_libpq_readonly_char_const_b09c094b42:
+            []char: source "const char * const *"
+            []char: role "result"
+        lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de:
+            []char: source "const int *"
+            []char: role "parameter"
+        lmx_postgresql_postgresql_libpq_readonly_unsigned_char_44704e9f8f:
+            []char: source "const unsigned char *"
+            []char: role "parameter"
+        lmx_postgresql_postgresql_libpq_unsigned_char_ca7d01903f:
+            []char: source "unsigned char *"
+            []char: role "result"
+    Entries:
+        capi_5107febc49b524a0:
+            []char: symbol "PQbackendPID"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQbackendPID ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 416
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_f8a2286951973cb0:
+            []char: symbol "PQbinaryTuples"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQbinaryTuples ( const PGresult * res )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 591
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_fa9c4e69f0a819e8:
+            []char: symbol "PQcancel"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQcancel ( PGcancel * cancel , char * errbuf , int errbufsize )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 393
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_70eae5f8c63379e6:
+            []char: symbol "PQcancelBlocking"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQcancelBlocking ( PGcancelConn * cancelConn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 375
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_9f97df9e67db915e:
+            []char: symbol "PQcancelCreate"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGcancelConn * PQcancelCreate ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGcancelConn *"
+            size_t: line 369
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_c6fb27c4eff24317:
+            []char: symbol "PQcancelErrorMessage"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQcancelErrorMessage ( const PGcancelConn * cancelConn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 381
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGcancelConn_f680df6ad3"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_3e0829bd7543e63f:
+            []char: symbol "PQcancelFinish"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQcancelFinish ( PGcancelConn * cancelConn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 383
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_8994332913ba2743:
+            []char: symbol "PQcancelPoll"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PostgresPollingStatusType PQcancelPoll ( PGcancelConn * cancelConn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PostgresPollingStatusType"
+            size_t: line 378
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_607ebb38b6676160:
+            []char: symbol "PQcancelReset"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQcancelReset ( PGcancelConn * cancelConn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 382
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_4968037a8dbc9cbd:
+            []char: symbol "PQcancelSocket"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQcancelSocket ( const PGcancelConn * cancelConn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 380
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGcancelConn_f680df6ad3"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_fa5e0b3a6fa019d3:
+            []char: symbol "PQcancelStart"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQcancelStart ( PGcancelConn * cancelConn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 372
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_977960365a229020:
+            []char: symbol "PQcancelStatus"
+            []char: header "libpq-fe.h"
+            []char: signature "extern ConnStatusType PQcancelStatus ( const PGcancelConn * cancelConn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ConnStatusType"
+            size_t: line 379
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGcancelConn_f680df6ad3"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_e10be9994d432cd9:
+            []char: symbol "PQchangePassword"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGresult * PQchangePassword ( PGconn * conn , const char * user , const char * passwd )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGresult *"
+            size_t: line 812
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_90fbffab2fd99ea4:
+            []char: symbol "PQclear"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQclear ( PGresult * res )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 623
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_8dde6bdd53981b7c:
+            []char: symbol "PQclientEncoding"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQclientEncoding ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 421
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_a0999f2735e6cf5f:
+            []char: symbol "PQclosePortal"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGresult * PQclosePortal ( PGconn * conn , const char * portal )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGresult *"
+            size_t: line 618
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_7fb238ddd3fa4ec1:
+            []char: symbol "PQclosePrepared"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGresult * PQclosePrepared ( PGconn * conn , const char * stmt )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGresult *"
+            size_t: line 617
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_e34dd28f18bfbe2f:
+            []char: symbol "PQcmdStatus"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQcmdStatus ( PGresult * res )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 600
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_7847128c5218b21a:
+            []char: symbol "PQcmdTuples"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQcmdTuples ( PGresult * res )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 603
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_9a1e18835fd02f0a:
+            []char: symbol "PQconndefaults"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PQconninfoOption * PQconndefaults ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PQconninfoOption *"
+            size_t: line 346
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_40aedac9b316bbf2:
+            []char: symbol "PQconnectPoll"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PostgresPollingStatusType PQconnectPoll ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PostgresPollingStatusType"
+            size_t: line 328
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_eef84ccdc21c5c80:
+            []char: symbol "PQconnectStart"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGconn * PQconnectStart ( const char * conninfo )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGconn *"
+            size_t: line 325
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_4b1e62b8ab47b6d0:
+            []char: symbol "PQconnectStartParams"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGconn * PQconnectStartParams ( const char * const * keywords , const char * const * values , int expand_dbname )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGconn *"
+            size_t: line 326
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_2ddfc3605fd1818d:
+            []char: symbol "PQconnectdb"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGconn * PQconnectdb ( const char * conninfo )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGconn *"
+            size_t: line 331
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_c898e74dc9435a92:
+            []char: symbol "PQconnectdbParams"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGconn * PQconnectdbParams ( const char * const * keywords , const char * const * values , int expand_dbname )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGconn *"
+            size_t: line 332
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_c3a619e8250a7eeb:
+            []char: symbol "PQconnectionNeedsPassword"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQconnectionNeedsPassword ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 418
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_3567d8859dfc4107:
+            []char: symbol "PQconnectionUsedGSSAPI"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQconnectionUsedGSSAPI ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 420
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_fd90d2e5a36024f0:
+            []char: symbol "PQconnectionUsedPassword"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQconnectionUsedPassword ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 419
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_6cf3398d17f83664:
+            []char: symbol "PQconninfo"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PQconninfoOption * PQconninfo ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PQconninfoOption *"
+            size_t: line 352
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_52121c86e83cf04b:
+            []char: symbol "PQconninfoFree"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQconninfoFree ( PQconninfoOption * connOptions )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 355
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_40dd27759e00f603:
+            []char: symbol "PQconninfoParse"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PQconninfoOption * PQconninfoParse ( const char * conninfo , char * * errmsg )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PQconninfoOption *"
+            size_t: line 349
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_821206aeb06f01c3:
+            []char: symbol "PQconsumeInput"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQconsumeInput ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 534
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_22661bdf1b8e0445:
+            []char: symbol "PQcopyResult"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGresult * PQcopyResult ( const PGresult * src , int flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGresult *"
+            size_t: line 637
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_800110ccae66107f:
+            []char: symbol "PQdb"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQdb ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 399
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_fa7bfa6a51611c31:
+            []char: symbol "PQdefaultAuthDataHook"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQdefaultAuthDataHook ( PGauthData type , PGconn * conn , void * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 817
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_1848d80ca12651af:
+            []char: symbol "PQdefaultSSLKeyPassHook_OpenSSL"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQdefaultSSLKeyPassHook_OpenSSL ( char * buf , int size , PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 831
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_32b4f45076d1bcd4:
+            []char: symbol "PQdescribePortal"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGresult * PQdescribePortal ( PGconn * conn , const char * portal )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGresult *"
+            size_t: line 612
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_3017c31eab3c2758:
+            []char: symbol "PQdescribePrepared"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGresult * PQdescribePrepared ( PGconn * conn , const char * stmt )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGresult *"
+            size_t: line 611
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_edd8067cef09edd5:
+            []char: symbol "PQdisplayTuples"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQdisplayTuples ( const PGresult * res , FILE * fp , int fillAlign , const char * fieldSep , int printHeader , int quiet )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 671
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+                []char: item1 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_05556c4ba271a7d9:
+            []char: symbol "PQdsplen"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQdsplen ( const char * s , int encoding )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 725
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_5023225378f32410:
+            []char: symbol "PQencryptPassword"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQencryptPassword ( const char * passwd , const char * user )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 810
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_1d7460c4d5ff70c6:
+            []char: symbol "PQencryptPasswordConn"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQencryptPasswordConn ( PGconn * conn , const char * passwd , const char * user , const char * algorithm )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 811
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_a9b3bd3df47a365c:
+            []char: symbol "PQendcopy"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQendcopy ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 556
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_ffdc75db7ebfe1a4:
+            []char: symbol "PQenterPipelineMode"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQenterPipelineMode ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 537
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_420d04f9146dce18:
+            []char: symbol "PQenv2encoding"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQenv2encoding ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 728
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_54127c46fd5b2190:
+            []char: symbol "PQerrorMessage"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQerrorMessage ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 414
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_4801a5bb6dee5f76:
+            []char: symbol "PQescapeBytea"
+            []char: header "libpq-fe.h"
+            []char: signature "extern unsigned char * PQescapeBytea ( const unsigned char * from , size_t from_length , size_t * to_length )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned char *"
+            size_t: line 657
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_unsigned_char_44704e9f8f"
+                []char: item1 "lmx_postgresql_postgresql_libpq_unsigned_char_ca7d01903f"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_2dcf6f0593c42d6d:
+            []char: symbol "PQescapeByteaConn"
+            []char: header "libpq-fe.h"
+            []char: signature "extern unsigned char * PQescapeByteaConn ( PGconn * conn , const unsigned char * from , size_t from_length , size_t * to_length )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned char *"
+            size_t: line 649
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_unsigned_char_44704e9f8f"
+                []char: item1 "lmx_postgresql_postgresql_libpq_unsigned_char_ca7d01903f"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_fb072368b8ed0801:
+            []char: symbol "PQescapeIdentifier"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQescapeIdentifier ( PGconn * conn , const char * str , size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 648
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_755f7e79098d9688:
+            []char: symbol "PQescapeLiteral"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQescapeLiteral ( PGconn * conn , const char * str , size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 647
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_cb809d9831100d05:
+            []char: symbol "PQescapeString"
+            []char: header "libpq-fe.h"
+            []char: signature "extern size_t PQescapeString ( char * to , const char * from , size_t length )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 656
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_7a104d6b4d9c65ba:
+            []char: symbol "PQescapeStringConn"
+            []char: header "libpq-fe.h"
+            []char: signature "extern size_t PQescapeStringConn ( PGconn * conn , char * to , const char * from , size_t length , int * error )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 644
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_d8646e2ff435cf8c:
+            []char: symbol "PQexec"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGresult * PQexec ( PGconn * conn , const char * query )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGresult *"
+            size_t: line 486
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_7cca44c86807a073:
+            []char: symbol "PQexecParams"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGresult * PQexecParams ( PGconn * conn , const char * command , int nParams , const Oid * paramTypes , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGresult *"
+            size_t: line 487
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+                []char: item1 "lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db"
+                []char: item2 "lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8"
+                []char: item3 "lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_bb1789318fb9f97d:
+            []char: symbol "PQexecPrepared"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGresult * PQexecPrepared ( PGconn * conn , const char * stmtName , int nParams , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGresult *"
+            size_t: line 498
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+                []char: item1 "lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8"
+                []char: item2 "lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_70379624e079ade6:
+            []char: symbol "PQexitPipelineMode"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQexitPipelineMode ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 538
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_a917453df7ad9830:
+            []char: symbol "PQfformat"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQfformat ( const PGresult * res , int field_num )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 596
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_135fd64ce24116bc:
+            []char: symbol "PQfinish"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQfinish ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 343
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_52ce87fc84ba364c:
+            []char: symbol "PQfireResultCreateEvents"
+            []char: header "libpq-events.h"
+            []char: signature "extern int PQfireResultCreateEvents ( PGconn * conn , PGresult * res )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 88
+            Conditions:
+                []char: item0 "ifndef LIBPQ_EVENTS_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_ce7407ccb78bc59e:
+            []char: symbol "PQflush"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQflush ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 567
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_10e0f223877bcad8:
+            []char: symbol "PQfmod"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQfmod ( const PGresult * res , int field_num )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 599
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_1ed84f44e7849762:
+            []char: symbol "PQfn"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGresult * PQfn ( PGconn * conn , int fnid , int * result_buf , int * result_len , int result_is_int , const PQArgBlock * args , int nargs )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGresult *"
+            size_t: line 573
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PQArgBlock_d1db5c040a"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_19121871f8b2c522:
+            []char: symbol "PQfname"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQfname ( const PGresult * res , int field_num )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 592
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_4678cef32a8d0a90:
+            []char: symbol "PQfnumber"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQfnumber ( const PGresult * res , const char * field_name )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 593
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+                []char: item1 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_36b664606c5510c8:
+            []char: symbol "PQfreeCancel"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQfreeCancel ( PGcancel * cancel )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 390
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_0deeb3a8e58729c6:
+            []char: symbol "PQfreemem"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQfreemem ( void * ptr )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 626
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_60d272bf93404955:
+            []char: symbol "PQfsize"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQfsize ( const PGresult * res , int field_num )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 598
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_ab2114117f8cbff1:
+            []char: symbol "PQftable"
+            []char: header "libpq-fe.h"
+            []char: signature "extern Oid PQftable ( const PGresult * res , int field_num )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "Oid"
+            size_t: line 594
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_2c16cd2c65ad2d13:
+            []char: symbol "PQftablecol"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQftablecol ( const PGresult * res , int field_num )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 595
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_14b0434ee9d70c48:
+            []char: symbol "PQftype"
+            []char: header "libpq-fe.h"
+            []char: signature "extern Oid PQftype ( const PGresult * res , int field_num )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "Oid"
+            size_t: line 597
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_020b185303706717:
+            []char: symbol "PQfullProtocolVersion"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQfullProtocolVersion ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 412
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_264f89bca91ebd31:
+            []char: symbol "PQgetAuthDataHook"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PQauthDataHook_type PQgetAuthDataHook ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PQauthDataHook_type"
+            size_t: line 816
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_a1ffc3e6b9f7ebc7:
+            []char: symbol "PQgetCancel"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGcancel * PQgetCancel ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGcancel *"
+            size_t: line 387
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_3454c7dc13dfc011:
+            []char: symbol "PQgetCopyData"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQgetCopyData ( PGconn * conn , char * * buffer , int async )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 549
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_7d4abc4afccf6035:
+            []char: symbol "PQgetCurrentTimeUSec"
+            []char: header "libpq-fe.h"
+            []char: signature "extern pg_usec_time_t PQgetCurrentTimeUSec ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pg_usec_time_t"
+            size_t: line 716
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_9b5cc8aa80d5d156:
+            []char: symbol "PQgetResult"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGresult * PQgetResult ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGresult *"
+            size_t: line 530
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_1387c16ef3c109e8:
+            []char: symbol "PQgetSSLKeyPassHook_OpenSSL"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PQsslKeyPassHook_OpenSSL_type PQgetSSLKeyPassHook_OpenSSL ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PQsslKeyPassHook_OpenSSL_type"
+            size_t: line 829
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_7e52e6cdc3070775:
+            []char: symbol "PQgetgssctx"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void * PQgetgssctx ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 444
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_90da7a1ea658bc17:
+            []char: symbol "PQgetisnull"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQgetisnull ( const PGresult * res , int tup_num , int field_num )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 606
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_7901027b43865f89:
+            []char: symbol "PQgetlength"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQgetlength ( const PGresult * res , int tup_num , int field_num )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 605
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_1b0657429fc20bba:
+            []char: symbol "PQgetline"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQgetline ( PGconn * conn , char * buffer , int length )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 552
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_d9e4b02283e316a6:
+            []char: symbol "PQgetlineAsync"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQgetlineAsync ( PGconn * conn , char * buffer , int bufsize )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 554
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_65f9a6d1b0e37570:
+            []char: symbol "PQgetssl"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void * PQgetssl ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 432
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_71f5881f91148b30:
+            []char: symbol "PQgetvalue"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQgetvalue ( const PGresult * res , int tup_num , int field_num )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 604
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_22504fbe18361486:
+            []char: symbol "PQgssEncInUse"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQgssEncInUse ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 441
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_fa1a70c2384010a5:
+            []char: symbol "PQhost"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQhost ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 402
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_f345c1bfb592b769:
+            []char: symbol "PQhostaddr"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQhostaddr ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 403
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_9a93daf5c6108986:
+            []char: symbol "PQinitOpenSSL"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQinitOpenSSL ( int do_ssl , int do_crypto )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 438
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_6c1fe25e5e449290:
+            []char: symbol "PQinitSSL"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQinitSSL ( int do_init )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 435
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_93f307338fee5218:
+            []char: symbol "PQinstanceData"
+            []char: header "libpq-events.h"
+            []char: signature "extern void * PQinstanceData ( const PGconn * conn , PGEventProc proc )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 79
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_EVENTS_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_eb9f0e6c4b851751:
+            []char: symbol "PQisBusy"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQisBusy ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 533
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_a8465bd2557f87b1:
+            []char: symbol "PQisnonblocking"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQisnonblocking ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 560
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_552ba7505e6ffeff:
+            []char: symbol "PQisthreadsafe"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQisthreadsafe ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 561
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_51a6709113661bd7:
+            []char: symbol "PQlibVersion"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQlibVersion ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 709
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_5efa0868403e3496:
+            []char: symbol "PQmakeEmptyPGresult"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGresult * PQmakeEmptyPGresult ( PGconn * conn , ExecStatusType status )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGresult *"
+            size_t: line 636
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_167abcbd36f69441:
+            []char: symbol "PQmblen"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQmblen ( const char * s , int encoding )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 719
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_4f8444466ea33269:
+            []char: symbol "PQmblenBounded"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQmblenBounded ( const char * s , int encoding )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 722
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_8d25bcfd3a33d199:
+            []char: symbol "PQnfields"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQnfields ( const PGresult * res )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 590
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_1c54b57dc0028e9e:
+            []char: symbol "PQnotifies"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGnotify * PQnotifies ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGnotify *"
+            size_t: line 544
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_a14ba45879f8d0ca:
+            []char: symbol "PQnparams"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQnparams ( const PGresult * res )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 607
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_71abeabd8e94a5cd:
+            []char: symbol "PQntuples"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQntuples ( const PGresult * res )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 589
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_b9e0d4879b63ac42:
+            []char: symbol "PQoidStatus"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQoidStatus ( const PGresult * res )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 601
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_1b8dba7f43977f57:
+            []char: symbol "PQoidValue"
+            []char: header "libpq-fe.h"
+            []char: signature "extern Oid PQoidValue ( const PGresult * res )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "Oid"
+            size_t: line 602
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_659cd3481e2a06ac:
+            []char: symbol "PQoptions"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQoptions ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 406
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_6a20c39eea6ac8ad:
+            []char: symbol "PQparameterStatus"
+            []char: header "libpq-fe.h"
+            []char: signature "extern const char * PQparameterStatus ( const PGconn * conn , const char * paramName )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 409
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+                []char: item1 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+                []char: item2 "lmx_postgresql_postgresql_libpq_readonly_char_b0e47e3051"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_8b8b260757aca338:
+            []char: symbol "PQparamtype"
+            []char: header "libpq-fe.h"
+            []char: signature "extern Oid PQparamtype ( const PGresult * res , int param_num )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "Oid"
+            size_t: line 608
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_fe7ea39cdccb8474:
+            []char: symbol "PQpass"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQpass ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 401
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_6e2d3baf67cf8618:
+            []char: symbol "PQping"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGPing PQping ( const char * conninfo )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGPing"
+            size_t: line 562
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_f7efc3a945203fa4:
+            []char: symbol "PQpingParams"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGPing PQpingParams ( const char * const * keywords , const char * const * values , int expand_dbname )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGPing"
+            size_t: line 563
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_a1726c6d25f486d3:
+            []char: symbol "PQpipelineStatus"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGpipelineStatus PQpipelineStatus ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGpipelineStatus"
+            size_t: line 417
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_6eba9f66de093279:
+            []char: symbol "PQpipelineSync"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQpipelineSync ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 539
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_608f8b8d54740278:
+            []char: symbol "PQport"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQport ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 404
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_bc7928d0325a346f:
+            []char: symbol "PQprepare"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGresult * PQprepare ( PGconn * conn , const char * stmtName , const char * query , int nParams , const Oid * paramTypes )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGresult *"
+            size_t: line 495
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+                []char: item1 "lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_2014a73354f65f9c:
+            []char: symbol "PQprint"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQprint ( FILE * fout , const PGresult * res , const PQprintOpt * po )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 664
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+                []char: item1 "lmx_postgresql_postgresql_libpq_readonly_PQprintOpt_4beae41861"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_de477fb6bc7fe76f:
+            []char: symbol "PQprintTuples"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQprintTuples ( const PGresult * res , FILE * fout , int PrintAttNames , int TerseOutput , int colWidth )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 678
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_1536917162c64970:
+            []char: symbol "PQprotocolVersion"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQprotocolVersion ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 411
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_dc07b41fde6a582f:
+            []char: symbol "PQputCopyData"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQputCopyData ( PGconn * conn , const char * buffer , int nbytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 547
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_d8bd8e97a94ab97e:
+            []char: symbol "PQputCopyEnd"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQputCopyEnd ( PGconn * conn , const char * errormsg )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 548
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_8c4e46202d2e9589:
+            []char: symbol "PQputline"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQputline ( PGconn * conn , const char * string )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 553
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_bb0dc4c26c535b9a:
+            []char: symbol "PQputnbytes"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQputnbytes ( PGconn * conn , const char * buffer , int nbytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 555
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_a6ab7031e747b0a8:
+            []char: symbol "PQregisterEventProc"
+            []char: header "libpq-events.h"
+            []char: signature "extern int PQregisterEventProc ( PGconn * conn , PGEventProc proc , const char * name , void * passThrough )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 72
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_EVENTS_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_972d55051d9c385c:
+            []char: symbol "PQregisterThreadLock"
+            []char: header "libpq-fe.h"
+            []char: signature "extern pgthreadlock_t PQregisterThreadLock ( pgthreadlock_t newhandler )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pgthreadlock_t"
+            size_t: line 470
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_24f9f58d02f19d73:
+            []char: symbol "PQrequestCancel"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQrequestCancel ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 396
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_531a7731b7f2a7e5:
+            []char: symbol "PQresStatus"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQresStatus ( ExecStatusType status )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 583
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_2a5e68a16c1c201c:
+            []char: symbol "PQreset"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQreset ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 366
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_c1e3bbf5e177a551:
+            []char: symbol "PQresetPoll"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PostgresPollingStatusType PQresetPoll ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PostgresPollingStatusType"
+            size_t: line 363
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_fb6b9afa7f627f9e:
+            []char: symbol "PQresetStart"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQresetStart ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 362
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_6599626b902f959a:
+            []char: symbol "PQresultAlloc"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void * PQresultAlloc ( PGresult * res , size_t nBytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 639
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_086dd6fd63d07323:
+            []char: symbol "PQresultErrorField"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQresultErrorField ( const PGresult * res , int fieldcode )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 588
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_d426753168b4a60d:
+            []char: symbol "PQresultErrorMessage"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQresultErrorMessage ( const PGresult * res )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 584
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_f33a274741a4c5ab:
+            []char: symbol "PQresultInstanceData"
+            []char: header "libpq-events.h"
+            []char: signature "extern void * PQresultInstanceData ( const PGresult * result , PGEventProc proc )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 85
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_EVENTS_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_0c74532658c20014:
+            []char: symbol "PQresultMemorySize"
+            []char: header "libpq-fe.h"
+            []char: signature "extern size_t PQresultMemorySize ( const PGresult * res )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 640
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_25ba80f8b21d591c:
+            []char: symbol "PQresultSetInstanceData"
+            []char: header "libpq-events.h"
+            []char: signature "extern int PQresultSetInstanceData ( PGresult * result , PGEventProc proc , void * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 82
+            Conditions:
+                []char: item0 "ifndef LIBPQ_EVENTS_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_7caee68362a66b3e:
+            []char: symbol "PQresultStatus"
+            []char: header "libpq-fe.h"
+            []char: signature "extern ExecStatusType PQresultStatus ( const PGresult * res )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ExecStatusType"
+            size_t: line 582
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_db30008ed106c43f:
+            []char: symbol "PQresultVerboseErrorMessage"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQresultVerboseErrorMessage ( const PGresult * res , PGVerbosity verbosity , PGContextVisibility show_context )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 585
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_1574e6bb85dda079:
+            []char: symbol "PQsendClosePortal"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsendClosePortal ( PGconn * conn , const char * portal )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 620
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_18d98ab5b962c8d6:
+            []char: symbol "PQsendClosePrepared"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsendClosePrepared ( PGconn * conn , const char * stmt )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 619
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_5769a7bbf6a50c23:
+            []char: symbol "PQsendDescribePortal"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsendDescribePortal ( PGconn * conn , const char * portal )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 614
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_45aaef07403f834e:
+            []char: symbol "PQsendDescribePrepared"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsendDescribePrepared ( PGconn * conn , const char * stmt )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 613
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_dc3d7031404d37d9:
+            []char: symbol "PQsendFlushRequest"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsendFlushRequest ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 540
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_500ec2cf085a9f76:
+            []char: symbol "PQsendPipelineSync"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsendPipelineSync ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 541
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_f7b62e287666405b:
+            []char: symbol "PQsendPrepare"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsendPrepare ( PGconn * conn , const char * stmtName , const char * query , int nParams , const Oid * paramTypes )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 518
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+                []char: item1 "lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_21d3c3e6b8fb80da:
+            []char: symbol "PQsendQuery"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsendQuery ( PGconn * conn , const char * query )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 509
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_f666e02076d960fb:
+            []char: symbol "PQsendQueryParams"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsendQueryParams ( PGconn * conn , const char * command , int nParams , const Oid * paramTypes , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 510
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+                []char: item1 "lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db"
+                []char: item2 "lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8"
+                []char: item3 "lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_58f09a7b71f4a2ea:
+            []char: symbol "PQsendQueryPrepared"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsendQueryPrepared ( PGconn * conn , const char * stmtName , int nParams , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 521
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+                []char: item1 "lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8"
+                []char: item2 "lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_49d20a699dab8821:
+            []char: symbol "PQserverVersion"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQserverVersion ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 413
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_4862c38c91fee26c:
+            []char: symbol "PQsetAuthDataHook"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQsetAuthDataHook ( PQauthDataHook_type hook )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 815
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_27d2dc7177d1c7fd:
+            []char: symbol "PQsetChunkedRowsMode"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsetChunkedRowsMode ( PGconn * conn , int chunkSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 529
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_c0ec5f7560a1f09c:
+            []char: symbol "PQsetClientEncoding"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsetClientEncoding ( PGconn * conn , const char * encoding )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 422
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_d6ef48a0451aaa70:
+            []char: symbol "PQsetErrorContextVisibility"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGContextVisibility PQsetErrorContextVisibility ( PGconn * conn , PGContextVisibility show_context )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGContextVisibility"
+            size_t: line 450
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_07be57f94f2e4840:
+            []char: symbol "PQsetErrorVerbosity"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGVerbosity PQsetErrorVerbosity ( PGconn * conn , PGVerbosity verbosity )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGVerbosity"
+            size_t: line 447
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_dae8f0e0d686e8d4:
+            []char: symbol "PQsetInstanceData"
+            []char: header "libpq-events.h"
+            []char: signature "extern int PQsetInstanceData ( PGconn * conn , PGEventProc proc , void * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 76
+            Conditions:
+                []char: item0 "ifndef LIBPQ_EVENTS_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_9d0efff01db42379:
+            []char: symbol "PQsetNoticeProcessor"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PQnoticeProcessor PQsetNoticeProcessor ( PGconn * conn , PQnoticeProcessor proc , void * arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PQnoticeProcessor"
+            size_t: line 457
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_7052b33d44523309:
+            []char: symbol "PQsetNoticeReceiver"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PQnoticeReceiver PQsetNoticeReceiver ( PGconn * conn , PQnoticeReceiver proc , void * arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PQnoticeReceiver"
+            size_t: line 454
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_7d50885762e6316c:
+            []char: symbol "PQsetResultAttrs"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsetResultAttrs ( PGresult * res , int numAttributes , PGresAttDesc * attDescs )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 638
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_841abab3e29dbefb:
+            []char: symbol "PQsetSSLKeyPassHook_OpenSSL"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQsetSSLKeyPassHook_OpenSSL ( PQsslKeyPassHook_OpenSSL_type hook )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 830
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_08731f9fe29d51bf:
+            []char: symbol "PQsetSingleRowMode"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsetSingleRowMode ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 528
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_1c5cd23286110e49:
+            []char: symbol "PQsetTraceFlags"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQsetTraceFlags ( PGconn * conn , int flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 481
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_07cb86e3c1e643f5:
+            []char: symbol "PQsetdbLogin"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGconn * PQsetdbLogin ( const char * pghost , const char * pgport , const char * pgoptions , const char * pgtty , const char * dbName , const char * login , const char * pwd )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGconn *"
+            size_t: line 334
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_e2ff0b29dce9a641:
+            []char: symbol "PQsetnonblocking"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsetnonblocking ( PGconn * conn , int arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 559
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_a60a9700a3175403:
+            []char: symbol "PQsetvalue"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsetvalue ( PGresult * res , int tup_num , int field_num , char * value , int len )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 641
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_0973d5d1bdfcd4a4:
+            []char: symbol "PQsocket"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsocket ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 415
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_7c0046fbe1bb1c37:
+            []char: symbol "PQsocketPoll"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsocketPoll ( int sock , int forRead , int forWrite , pg_usec_time_t end_time )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 712
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_e13bce1f165db1d9:
+            []char: symbol "PQsslAttribute"
+            []char: header "libpq-fe.h"
+            []char: signature "extern const char * PQsslAttribute ( PGconn * conn , const char * attribute_name )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 427
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+                []char: item1 "lmx_postgresql_postgresql_libpq_readonly_char_b0e47e3051"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_168a90da81afb603:
+            []char: symbol "PQsslAttributeNames"
+            []char: header "libpq-fe.h"
+            []char: signature "extern const char * const * PQsslAttributeNames ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char * const *"
+            size_t: line 428
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_const_b09c094b42"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_6437f8275ec19391:
+            []char: symbol "PQsslInUse"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int PQsslInUse ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 425
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_ebbc602c948bdeef:
+            []char: symbol "PQsslStruct"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void * PQsslStruct ( PGconn * conn , const char * struct_name )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 426
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_9b2050117e282cc1:
+            []char: symbol "PQstatus"
+            []char: header "libpq-fe.h"
+            []char: signature "extern ConnStatusType PQstatus ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ConnStatusType"
+            size_t: line 407
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_9c441e6a6aa680d9:
+            []char: symbol "PQtrace"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQtrace ( PGconn * conn , FILE * debug_port )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 473
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_aaca8b2eac1f832c:
+            []char: symbol "PQtransactionStatus"
+            []char: header "libpq-fe.h"
+            []char: signature "extern PGTransactionStatusType PQtransactionStatus ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "PGTransactionStatusType"
+            size_t: line 408
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_accd3a7c7c3ee010:
+            []char: symbol "PQtty"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQtty ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 405
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_6336daac7f012c89:
+            []char: symbol "PQunescapeBytea"
+            []char: header "libpq-fe.h"
+            []char: signature "extern unsigned char * PQunescapeBytea ( const unsigned char * strtext , size_t * retbuflen )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned char *"
+            size_t: line 652
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_unsigned_char_44704e9f8f"
+                []char: item1 "lmx_postgresql_postgresql_libpq_unsigned_char_ca7d01903f"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_b020f1a8a3c32deb:
+            []char: symbol "PQuntrace"
+            []char: header "libpq-fe.h"
+            []char: signature "extern void PQuntrace ( PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 474
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_d1d4ae74e15e059b:
+            []char: symbol "PQuser"
+            []char: header "libpq-fe.h"
+            []char: signature "extern char * PQuser ( const PGconn * conn )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 400
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_b73d4797df732f6b:
+            []char: symbol "lo_close"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int lo_close ( PGconn * conn , int fd )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 690
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_5d119dfa6bd9dafe:
+            []char: symbol "lo_creat"
+            []char: header "libpq-fe.h"
+            []char: signature "extern Oid lo_creat ( PGconn * conn , int mode )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "Oid"
+            size_t: line 695
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_be672b335b628e40:
+            []char: symbol "lo_create"
+            []char: header "libpq-fe.h"
+            []char: signature "extern Oid lo_create ( PGconn * conn , Oid lobjId )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "Oid"
+            size_t: line 696
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_f215e8ad605065c6:
+            []char: symbol "lo_export"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int lo_export ( PGconn * conn , Oid lobjId , const char * filename )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 704
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_1caf7baff5337260:
+            []char: symbol "lo_import"
+            []char: header "libpq-fe.h"
+            []char: signature "extern Oid lo_import ( PGconn * conn , const char * filename )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "Oid"
+            size_t: line 702
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_6890e9f26bc40f9e:
+            []char: symbol "lo_import_with_oid"
+            []char: header "libpq-fe.h"
+            []char: signature "extern Oid lo_import_with_oid ( PGconn * conn , const char * filename , Oid lobjId )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "Oid"
+            size_t: line 703
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_be303b7b603bdd67:
+            []char: symbol "lo_lseek"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int lo_lseek ( PGconn * conn , int fd , int offset , int whence )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 693
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_cf15bec7a2e71bb0:
+            []char: symbol "lo_lseek64"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int64_t lo_lseek64 ( PGconn * conn , int fd , int64_t offset , int whence )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int64_t"
+            size_t: line 694
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_e564f94d327dea04:
+            []char: symbol "lo_open"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int lo_open ( PGconn * conn , Oid lobjId , int mode )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 689
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_20788dcc76eaf198:
+            []char: symbol "lo_read"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int lo_read ( PGconn * conn , int fd , char * buf , size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 691
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_41757a893ccf2860:
+            []char: symbol "lo_tell"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int lo_tell ( PGconn * conn , int fd )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 697
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_94e9269a9d49e41e:
+            []char: symbol "lo_tell64"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int64_t lo_tell64 ( PGconn * conn , int fd )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int64_t"
+            size_t: line 698
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_b63d35d389fbf0a3:
+            []char: symbol "lo_truncate"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int lo_truncate ( PGconn * conn , int fd , size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 699
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_4e08eab15b69b572:
+            []char: symbol "lo_truncate64"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int lo_truncate64 ( PGconn * conn , int fd , int64_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 700
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_a2ba3fefd354c8f1:
+            []char: symbol "lo_unlink"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int lo_unlink ( PGconn * conn , Oid lobjId )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 701
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_5ee0d41b18ff9158:
+            []char: symbol "lo_write"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int lo_write ( PGconn * conn , int fd , const char * buf , size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 692
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_b00b64568a124534:
+            []char: symbol "pg_char_to_encoding"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int pg_char_to_encoding ( const char * name )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 821
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_8efc0e1eb3dfa629:
+            []char: symbol "pg_encoding_to_char"
+            []char: header "libpq-fe.h"
+            []char: signature "extern const char * pg_encoding_to_char ( int encoding )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 822
+            Aliases:
+                []char: item0 "lmx_postgresql_postgresql_libpq_readonly_char_b0e47e3051"
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"
+        capi_3db551cead9666fa:
+            []char: symbol "pg_valid_server_encoding_id"
+            []char: header "libpq-fe.h"
+            []char: signature "extern int pg_valid_server_encoding_id ( int encoding )"
+            []char: source "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 823
+            Conditions:
+                []char: item0 "ifndef LIBPQ_FE_H"
+            Targets:
+                []char: item0 "LMX::pq"
+                []char: item1 "LMX::libpq"

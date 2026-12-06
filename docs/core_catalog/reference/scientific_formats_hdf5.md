@@ -1,8 +1,8 @@
 # scientific_formats:hdf5
 
-[Первичный LMX-каталог](../catalog/scientific_formats_hdf5.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Исходные декларации](../bindings/source/catalog/scientific_formats_hdf5.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\hdf5](../bindings/document.lm2#L45841) · [document\table](../bindings/document.lm2#L106599) · [image\hdf5](../bindings/image.lm2#L73621).
+Адаптеры: [document\hdf5](../bindings/document.lm2#L36111) · [document\table](../bindings/document.lm2#L95525) · [image\hdf5](../bindings/image.lm2#L59497).
 
 Версия: `2.3.0`.
 Записей: **1525**; кандидатов вызова: **1047**; scalar prototypes: **0**.
@@ -17,9 +17,8 @@ CMake: `LMX::hdf5`, `LMX::hdf5_hl`, `LMX::scientific_hdf5`.
 | function | 1047 |
 | function_macro | 317 |
 
-Имена легко искать в секции `Entries`; первый элемент вложенного `spec` даёт индекс полной C-сигнатуры в `Signatures` (таблицы сгруппированы по 32 записи; формула поиска описана в формате). Все исходные позиции и варианты сохранены. Компонентные таблицы являются DATA, а не аргументами callable. Статус LMX runtime: `NOT_RUN`.
+[Справка по методам](../bindings/help/scientific_formats_hdf5.md) содержит аргументы, описание, форму вызова и источники. Методы используют точные нативные типы и непосредственно вызывают `c.*`; исходная опись служит генерации и проверке происхождения. Доступность выбранного C-заголовка, профиля и реализации проверяется при сборке потребителя. Статус полного исполнения LMX: `NOT_RUN`.
 
-Для одной функции: `python3 tools/build_c_catalog.py --catalog-root . --emit-shim <capi_id> --shim-output /tmp/lmx_one.c` (из `docs/core_catalog`).
 
 ## Типизированные черновики 2026-11-29
 

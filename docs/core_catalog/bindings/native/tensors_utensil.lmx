@@ -1,0 +1,2325 @@
+C99Native_tensors_utensil:
+    []char: component "tensors:utensil"
+    Types:
+        lmx_tensors_utensil_readonly_char_190e369cec:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_tensors_utensil_readonly_float_156b9642c4:
+            []char: source "const float *"
+            []char: role "parameter"
+        lmx_tensors_utensil_readonly_int_540743895f:
+            []char: source "const int *"
+            []char: role "parameter"
+        lmx_tensors_utensil_void_float_readonly_float_int_e4d1db4454:
+            []char: source "void ( * ) ( float * , const float * , int )"
+            []char: role "parameter"
+        lmx_tensors_utensil_void_float_readonly_float_readonly_float_int_709ccae4b6:
+            []char: source "void ( * ) ( float * , const float * , const float * , int )"
+            []char: role "parameter"
+    Entries:
+        capi_e871f22b6286960e:
+            []char: symbol "ew_add"
+            []char: header "utensil.h"
+            []char: signature "static void ew_add ( float * out , const float * a , const float * b , int n )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1155"
+            []char: implementation_signature "static void ew_add ( float * out , const float * a , const float * b , int n )"
+            size_t: line 1155
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_float_156b9642c4"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_085c65e734954d94:
+            []char: symbol "ew_binary"
+            []char: header "utensil.h"
+            []char: signature "static ut_tensor * ew_binary ( ut_tensor * a , ut_tensor * b , const char * kern , void ( * fn ) ( float * , const float * , const float * , int ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1182"
+            []char: implementation_signature "static ut_tensor * ew_binary ( ut_tensor * a , ut_tensor * b , const char * kern , void ( * fn ) ( float * , const float * , const float * , int ) )"
+            size_t: line 1182
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_char_190e369cec"
+                []char: item1 "lmx_tensors_utensil_void_float_readonly_float_readonly_float_int_709ccae4b6"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_4fd522c4c1c363b1:
+            []char: symbol "ew_div"
+            []char: header "utensil.h"
+            []char: signature "static void ew_div ( float * out , const float * a , const float * b , int n )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1164"
+            []char: implementation_signature "static void ew_div ( float * out , const float * a , const float * b , int n )"
+            size_t: line 1164
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_float_156b9642c4"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_6dd67b0735212499:
+            []char: symbol "ew_exp"
+            []char: header "utensil.h"
+            []char: signature "static void ew_exp ( float * out , const float * a , int n )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1134"
+            []char: implementation_signature "static void ew_exp ( float * out , const float * a , int n )"
+            size_t: line 1134
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_float_156b9642c4"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_865df414a4cd29bf:
+            []char: symbol "ew_hardsigmoid"
+            []char: header "utensil.h"
+            []char: signature "static void ew_hardsigmoid ( float * out , const float * a , int n )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1149"
+            []char: implementation_signature "static void ew_hardsigmoid ( float * out , const float * a , int n )"
+            size_t: line 1149
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_float_156b9642c4"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_2d6ff3fb9a1a2678:
+            []char: symbol "ew_hardswish"
+            []char: header "utensil.h"
+            []char: signature "static void ew_hardswish ( float * out , const float * a , int n )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1152"
+            []char: implementation_signature "static void ew_hardswish ( float * out , const float * a , int n )"
+            size_t: line 1152
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_float_156b9642c4"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_02ce32afc8026286:
+            []char: symbol "ew_mul"
+            []char: header "utensil.h"
+            []char: signature "static void ew_mul ( float * out , const float * a , const float * b , int n )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1161"
+            []char: implementation_signature "static void ew_mul ( float * out , const float * a , const float * b , int n )"
+            size_t: line 1161
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_float_156b9642c4"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_267b0ee571ca14e8:
+            []char: symbol "ew_neg"
+            []char: header "utensil.h"
+            []char: signature "static void ew_neg ( float * out , const float * a , int n )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1131"
+            []char: implementation_signature "static void ew_neg ( float * out , const float * a , int n )"
+            size_t: line 1131
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_float_156b9642c4"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_cc68fae88512fecc:
+            []char: symbol "ew_relu"
+            []char: header "utensil.h"
+            []char: signature "static void ew_relu ( float * out , const float * a , int n )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1143"
+            []char: implementation_signature "static void ew_relu ( float * out , const float * a , int n )"
+            size_t: line 1143
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_float_156b9642c4"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_0ad7f5b083f9a609:
+            []char: symbol "ew_relu6"
+            []char: header "utensil.h"
+            []char: signature "static void ew_relu6 ( float * out , const float * a , int n )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1146"
+            []char: implementation_signature "static void ew_relu6 ( float * out , const float * a , int n )"
+            size_t: line 1146
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_float_156b9642c4"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_0c60b894c8c18922:
+            []char: symbol "ew_sigmoid"
+            []char: header "utensil.h"
+            []char: signature "static void ew_sigmoid ( float * out , const float * a , int n )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1137"
+            []char: implementation_signature "static void ew_sigmoid ( float * out , const float * a , int n )"
+            size_t: line 1137
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_float_156b9642c4"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_6f1f2850407cd481:
+            []char: symbol "ew_sub"
+            []char: header "utensil.h"
+            []char: signature "static void ew_sub ( float * out , const float * a , const float * b , int n )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1158"
+            []char: implementation_signature "static void ew_sub ( float * out , const float * a , const float * b , int n )"
+            size_t: line 1158
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_float_156b9642c4"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_c105a1a0a4fdc4f8:
+            []char: symbol "ew_tanh"
+            []char: header "utensil.h"
+            []char: signature "static void ew_tanh ( float * out , const float * a , int n )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1140"
+            []char: implementation_signature "static void ew_tanh ( float * out , const float * a , int n )"
+            size_t: line 1140
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_float_156b9642c4"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_2b46ff4a774d494d:
+            []char: symbol "ew_unary"
+            []char: header "utensil.h"
+            []char: signature "static ut_tensor * ew_unary ( ut_tensor * a , const char * kern , void ( * fn ) ( float * , const float * , int ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1167"
+            []char: implementation_signature "static ut_tensor * ew_unary ( ut_tensor * a , const char * kern , void ( * fn ) ( float * , const float * , int ) )"
+            size_t: line 1167
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_char_190e369cec"
+                []char: item1 "lmx_tensors_utensil_void_float_readonly_float_int_e4d1db4454"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_0b91f3608b77d01b:
+            []char: symbol "gemm"
+            []char: header "utensil.h"
+            []char: signature "static void gemm ( const float * a , const float * b , float * c , int m , int n , int k , bool ta , bool tb )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1235"
+            []char: implementation_signature "static void gemm ( const float * a , const float * b , float * c , int m , int n , int k , bool ta , bool tb )"
+            size_t: line 1235
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_float_156b9642c4"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_e73600adbdf136ec:
+            []char: symbol "ut_adam_alloc"
+            []char: header "utensil.h"
+            []char: signature "ut_adam ut_adam_alloc ( ut_tensor * * params , int n , float lr , float beta1 , float beta2 , float eps , float wd )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_adam"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2879"
+            []char: implementation_signature "ut_adam ut_adam_alloc ( ut_tensor * * params , int n , float lr , float beta1 , float beta2 , float eps , float wd )"
+            size_t: line 2879
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_aa9ef598a469c5a3:
+            []char: symbol "ut_adam_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_adam_free ( ut_adam * o )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2924"
+            []char: implementation_signature "void ut_adam_free ( ut_adam * o )"
+            size_t: line 2924
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_9e39a0f2c0dd62a4:
+            []char: symbol "ut_adam_step"
+            []char: header "utensil.h"
+            []char: signature "void ut_adam_step ( ut_adam * o , float clip )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2898"
+            []char: implementation_signature "void ut_adam_step ( ut_adam * o , float clip )"
+            size_t: line 2898
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_52be36968b5e4ae4:
+            []char: symbol "ut_add"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_add ( ut_tensor * a , ut_tensor * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1209"
+            []char: implementation_signature "ut_tensor * ut_add ( ut_tensor * a , ut_tensor * b )"
+            size_t: line 1209
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_59c8723362d40f5e:
+            []char: symbol "ut_alloc"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_alloc ( int ndim , const int * dim , ut_dev dev )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "993"
+            []char: implementation_signature "ut_tensor * ut_alloc ( int ndim , const int * dim , ut_dev dev )"
+            size_t: line 993
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_int_540743895f"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_34f7cef6fb928adb:
+            []char: symbol "ut_avgpool2d"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_avgpool2d ( ut_tensor * x , int kh , int kw , int stride , int pad )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2691"
+            []char: implementation_signature "ut_tensor * ut_avgpool2d ( ut_tensor * x , int kh , int kw , int stride , int pad )"
+            size_t: line 2691
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_4da17210055bc61b:
+            []char: symbol "ut_avgpool2d_backward"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_avgpool2d_backward ( ut_tensor * grad_out , int N , int C , int H , int W , int kh , int kw , int stride , int pad )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2713"
+            []char: implementation_signature "ut_tensor * ut_avgpool2d_backward ( ut_tensor * grad_out , int N , int C , int H , int W , int kh , int kw , int stride , int pad )"
+            size_t: line 2713
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_9455cd4b18870b14:
+            []char: symbol "ut_batchnorm2d_alloc"
+            []char: header "utensil.h"
+            []char: signature "ut_batchnorm2d ut_batchnorm2d_alloc ( int c , ut_dev dev )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_batchnorm2d"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2373"
+            []char: implementation_signature "ut_batchnorm2d ut_batchnorm2d_alloc ( int c , ut_dev dev )"
+            size_t: line 2373
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_95f7ded0bddf847a:
+            []char: symbol "ut_batchnorm2d_backward"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_batchnorm2d_backward ( ut_batchnorm2d * l , ut_batchnorm2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2497"
+            []char: implementation_signature "ut_tensor * ut_batchnorm2d_backward ( ut_batchnorm2d * l , ut_batchnorm2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )"
+            size_t: line 2497
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_9e0f2c10238c9127:
+            []char: symbol "ut_batchnorm2d_cache_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_batchnorm2d_cache_free ( ut_batchnorm2d_cache * c )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2573"
+            []char: implementation_signature "void ut_batchnorm2d_cache_free ( ut_batchnorm2d_cache * c )"
+            size_t: line 2573
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_1b32303707fde3df:
+            []char: symbol "ut_batchnorm2d_forward"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_batchnorm2d_forward ( ut_batchnorm2d * l , ut_tensor * x , bool training , ut_batchnorm2d_cache * cache )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2392"
+            []char: implementation_signature "ut_tensor * ut_batchnorm2d_forward ( ut_batchnorm2d * l , ut_tensor * x , bool training , ut_batchnorm2d_cache * cache )"
+            size_t: line 2392
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_92d0513e387a6138:
+            []char: symbol "ut_batchnorm2d_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_batchnorm2d_free ( ut_batchnorm2d * l )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2577"
+            []char: implementation_signature "void ut_batchnorm2d_free ( ut_batchnorm2d * l )"
+            size_t: line 2577
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_8dbff3b9f9b59fd7:
+            []char: symbol "ut_clone"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_clone ( ut_tensor * t )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1027"
+            []char: implementation_signature "ut_tensor * ut_clone ( ut_tensor * t )"
+            size_t: line 1027
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_ee8ebacd9ad53d8f:
+            []char: symbol "ut_col2im"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_col2im ( ut_tensor * col , int N , int C , int H , int W , int kh , int kw , int stride , int pad )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1636"
+            []char: implementation_signature "ut_tensor * ut_col2im ( ut_tensor * col , int N , int C , int H , int W , int kh , int kw , int stride , int pad )"
+            size_t: line 1636
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_557e3be547b1ed3f:
+            []char: symbol "ut_conv1d_alloc"
+            []char: header "utensil.h"
+            []char: signature "ut_conv1d ut_conv1d_alloc ( int in_c , int out_c , int kw , int stride , int pad , bool bias , ut_dev dev )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_conv1d"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1676"
+            []char: implementation_signature "ut_conv1d ut_conv1d_alloc ( int in_c , int out_c , int kw , int stride , int pad , bool bias , ut_dev dev )"
+            size_t: line 1676
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_8b44ac173c4d995f:
+            []char: symbol "ut_conv1d_backward"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_conv1d_backward ( ut_conv1d * l , ut_conv1d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1723"
+            []char: implementation_signature "ut_tensor * ut_conv1d_backward ( ut_conv1d * l , ut_conv1d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )"
+            size_t: line 1723
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_0d8abb8b15a44573:
+            []char: symbol "ut_conv1d_cache_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_conv1d_cache_free ( ut_conv1d_cache * c )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1768"
+            []char: implementation_signature "void ut_conv1d_cache_free ( ut_conv1d_cache * c )"
+            size_t: line 1768
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_3eddd40cbd8da0e2:
+            []char: symbol "ut_conv1d_forward"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_conv1d_forward ( ut_conv1d * l , ut_tensor * x , ut_conv1d_cache * cache )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1685"
+            []char: implementation_signature "ut_tensor * ut_conv1d_forward ( ut_conv1d * l , ut_tensor * x , ut_conv1d_cache * cache )"
+            size_t: line 1685
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_47ec9aefa7976e52:
+            []char: symbol "ut_conv1d_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_conv1d_free ( ut_conv1d * l )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1772"
+            []char: implementation_signature "void ut_conv1d_free ( ut_conv1d * l )"
+            size_t: line 1772
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_fe64cd1b5f868859:
+            []char: symbol "ut_conv2d_alloc"
+            []char: header "utensil.h"
+            []char: signature "ut_conv2d ut_conv2d_alloc ( int in_c , int out_c , int kh , int kw , int stride , int pad , bool bias , ut_dev dev )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_conv2d"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2023"
+            []char: implementation_signature "ut_conv2d ut_conv2d_alloc ( int in_c , int out_c , int kh , int kw , int stride , int pad , bool bias , ut_dev dev )"
+            size_t: line 2023
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_502e0fcc8455fd43:
+            []char: symbol "ut_conv2d_backward"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_conv2d_backward ( ut_conv2d * l , ut_conv2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2110"
+            []char: implementation_signature "ut_tensor * ut_conv2d_backward ( ut_conv2d * l , ut_conv2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )"
+            size_t: line 2110
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_420418002bd240ae:
+            []char: symbol "ut_conv2d_cache_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_conv2d_cache_free ( ut_conv2d_cache * c )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2196"
+            []char: implementation_signature "void ut_conv2d_cache_free ( ut_conv2d_cache * c )"
+            size_t: line 2196
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_b77568783e1ab562:
+            []char: symbol "ut_conv2d_forward"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_conv2d_forward ( ut_conv2d * l , ut_tensor * x , ut_conv2d_cache * cache )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2033"
+            []char: implementation_signature "ut_tensor * ut_conv2d_forward ( ut_conv2d * l , ut_tensor * x , ut_conv2d_cache * cache )"
+            size_t: line 2033
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_7ec4c9b337a87d2c:
+            []char: symbol "ut_conv2d_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_conv2d_free ( ut_conv2d * l )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2201"
+            []char: implementation_signature "void ut_conv2d_free ( ut_conv2d * l )"
+            size_t: line 2201
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_856e80e7a2f7330e:
+            []char: symbol "ut_cross_entropy"
+            []char: header "utensil.h"
+            []char: signature "float ut_cross_entropy ( ut_tensor * logits , const int * labels , ut_tensor * grad_in )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2784"
+            []char: implementation_signature "float ut_cross_entropy ( ut_tensor * logits , const int * labels , ut_tensor * grad_in )"
+            size_t: line 2784
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_int_540743895f"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_45efe6caa18951e8:
+            []char: symbol "ut_div"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_div ( ut_tensor * a , ut_tensor * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1212"
+            []char: implementation_signature "ut_tensor * ut_div ( ut_tensor * a , ut_tensor * b )"
+            size_t: line 1212
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_118ec78122f0629f:
+            []char: symbol "ut_dwconv2d_alloc"
+            []char: header "utensil.h"
+            []char: signature "ut_dwconv2d ut_dwconv2d_alloc ( int c , int kh , int kw , int stride , int pad , bool bias , ut_dev dev )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_dwconv2d"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2213"
+            []char: implementation_signature "ut_dwconv2d ut_dwconv2d_alloc ( int c , int kh , int kw , int stride , int pad , bool bias , ut_dev dev )"
+            size_t: line 2213
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_4d4dbabf530717a9:
+            []char: symbol "ut_dwconv2d_backward"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_dwconv2d_backward ( ut_dwconv2d * l , ut_dwconv2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2283"
+            []char: implementation_signature "ut_tensor * ut_dwconv2d_backward ( ut_dwconv2d * l , ut_dwconv2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )"
+            size_t: line 2283
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_cfc95059a5a34f0b:
+            []char: symbol "ut_dwconv2d_cache_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_dwconv2d_cache_free ( ut_dwconv2d_cache * c )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2361"
+            []char: implementation_signature "void ut_dwconv2d_cache_free ( ut_dwconv2d_cache * c )"
+            size_t: line 2361
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_fcf75e38df77fecc:
+            []char: symbol "ut_dwconv2d_forward"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_dwconv2d_forward ( ut_dwconv2d * l , ut_tensor * x , ut_dwconv2d_cache * cache )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2224"
+            []char: implementation_signature "ut_tensor * ut_dwconv2d_forward ( ut_dwconv2d * l , ut_tensor * x , ut_dwconv2d_cache * cache )"
+            size_t: line 2224
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_e9fd67eabb07f27e:
+            []char: symbol "ut_dwconv2d_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_dwconv2d_free ( ut_dwconv2d * l )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2365"
+            []char: implementation_signature "void ut_dwconv2d_free ( ut_dwconv2d * l )"
+            size_t: line 2365
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_f00218bf6cf6b71e:
+            []char: symbol "ut_exp"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_exp ( ut_tensor * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1202"
+            []char: implementation_signature "ut_tensor * ut_exp ( ut_tensor * a )"
+            size_t: line 1202
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_14e57780f153cdb9:
+            []char: symbol "ut_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_free ( ut_tensor * t )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1035"
+            []char: implementation_signature "void ut_free ( ut_tensor * t )"
+            size_t: line 1035
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_9c43ada477b4cb96:
+            []char: symbol "ut_from_data"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_from_data ( int ndim , const int * dim , const float * data , ut_dev dev )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1020"
+            []char: implementation_signature "ut_tensor * ut_from_data ( int ndim , const int * dim , const float * data , ut_dev dev )"
+            size_t: line 1020
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_int_540743895f"
+                []char: item1 "lmx_tensors_utensil_readonly_float_156b9642c4"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_5c1951294be48454:
+            []char: symbol "ut_global_avgpool2d"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_global_avgpool2d ( ut_tensor * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2588"
+            []char: implementation_signature "ut_tensor * ut_global_avgpool2d ( ut_tensor * x )"
+            size_t: line 2588
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_9c242de238dfd36b:
+            []char: symbol "ut_global_avgpool2d_backward"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_global_avgpool2d_backward ( ut_tensor * grad_out , int H , int W )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2615"
+            []char: implementation_signature "ut_tensor * ut_global_avgpool2d_backward ( ut_tensor * grad_out , int H , int W )"
+            size_t: line 2615
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_ba790c753ff5b3f2:
+            []char: symbol "ut_hardsigmoid"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_hardsigmoid ( ut_tensor * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1207"
+            []char: implementation_signature "ut_tensor * ut_hardsigmoid ( ut_tensor * a )"
+            size_t: line 1207
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_e65bfe2bdcff6716:
+            []char: symbol "ut_hardswish"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_hardswish ( ut_tensor * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1208"
+            []char: implementation_signature "ut_tensor * ut_hardswish ( ut_tensor * a )"
+            size_t: line 1208
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_671ce4019116b561:
+            []char: symbol "ut_im2col"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_im2col ( ut_tensor * x , int kh , int kw , int stride , int pad )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1598"
+            []char: implementation_signature "ut_tensor * ut_im2col ( ut_tensor * x , int kh , int kw , int stride , int pad )"
+            size_t: line 1598
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_14388960473b2af6:
+            []char: symbol "ut_index"
+            []char: header "utensil.h"
+            []char: signature "int ut_index ( ut_shape s , const int * idx )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "938"
+            []char: implementation_signature "int ut_index ( ut_shape s , const int * idx )"
+            size_t: line 938
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_int_540743895f"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_8149f5151d020171:
+            []char: symbol "ut_layernorm_alloc"
+            []char: header "utensil.h"
+            []char: signature "ut_layernorm ut_layernorm_alloc ( int d , ut_dev dev )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_layernorm"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1430"
+            []char: implementation_signature "ut_layernorm ut_layernorm_alloc ( int d , ut_dev dev )"
+            size_t: line 1430
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_2c490674af9c2e3a:
+            []char: symbol "ut_layernorm_backward"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_layernorm_backward ( ut_layernorm * l , ut_layernorm_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1526"
+            []char: implementation_signature "ut_tensor * ut_layernorm_backward ( ut_layernorm * l , ut_layernorm_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )"
+            size_t: line 1526
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_458ae397d6beaa55:
+            []char: symbol "ut_layernorm_cache_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_layernorm_cache_free ( ut_layernorm_cache * c )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1585"
+            []char: implementation_signature "void ut_layernorm_cache_free ( ut_layernorm_cache * c )"
+            size_t: line 1585
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_2fb3e217e8d528e9:
+            []char: symbol "ut_layernorm_forward"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_layernorm_forward ( ut_layernorm * l , ut_tensor * x , ut_layernorm_cache * cache )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1446"
+            []char: implementation_signature "ut_tensor * ut_layernorm_forward ( ut_layernorm * l , ut_tensor * x , ut_layernorm_cache * cache )"
+            size_t: line 1446
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_57c2ad3a41a5a528:
+            []char: symbol "ut_layernorm_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_layernorm_free ( ut_layernorm * l )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1589"
+            []char: implementation_signature "void ut_layernorm_free ( ut_layernorm * l )"
+            size_t: line 1589
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_c3b73b76ae911add:
+            []char: symbol "ut_linear_alloc"
+            []char: header "utensil.h"
+            []char: signature "ut_linear ut_linear_alloc ( int in , int out , bool bias , ut_dev dev )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_linear"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1330"
+            []char: implementation_signature "ut_linear ut_linear_alloc ( int in , int out , bool bias , ut_dev dev )"
+            size_t: line 1330
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_6eb76c8d41b7d9f8:
+            []char: symbol "ut_linear_backward"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_linear_backward ( ut_linear * l , ut_tensor * x , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1362"
+            []char: implementation_signature "ut_tensor * ut_linear_backward ( ut_linear * l , ut_tensor * x , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )"
+            size_t: line 1362
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_8f9847aea7bbb0c2:
+            []char: symbol "ut_linear_forward"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_linear_forward ( ut_linear * l , ut_tensor * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1339"
+            []char: implementation_signature "ut_tensor * ut_linear_forward ( ut_linear * l , ut_tensor * x )"
+            size_t: line 1339
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_11f1a742d3eaf85c:
+            []char: symbol "ut_linear_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_linear_free ( ut_linear * l )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1385"
+            []char: implementation_signature "void ut_linear_free ( ut_linear * l )"
+            size_t: line 1385
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_59216c3c357f44e1:
+            []char: symbol "ut_lstm_alloc"
+            []char: header "utensil.h"
+            []char: signature "ut_lstm ut_lstm_alloc ( int in , int hidden , ut_dev dev )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_lstm"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1787"
+            []char: implementation_signature "ut_lstm ut_lstm_alloc ( int in , int hidden , ut_dev dev )"
+            size_t: line 1787
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_86807652916e09e0:
+            []char: symbol "ut_lstm_backward"
+            []char: header "utensil.h"
+            []char: signature "void ut_lstm_backward ( ut_lstm * l , ut_lstm_cache * c , ut_tensor * dh , ut_tensor * dc , ut_tensor * dW_ih , ut_tensor * dW_hh , ut_tensor * db , ut_tensor * * dx , ut_tensor * * dh_prev , ut_tensor * * dc_prev )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1864"
+            []char: implementation_signature "void ut_lstm_backward ( ut_lstm * l , ut_lstm_cache * c , ut_tensor * dh , ut_tensor * dc , ut_tensor * dW_ih , ut_tensor * dW_hh , ut_tensor * db , ut_tensor * * dx , ut_tensor * * dh_prev , ut_tensor * * dc_prev )"
+            size_t: line 1864
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_a6c1bf189d0b1acc:
+            []char: symbol "ut_lstm_backward_seq"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_lstm_backward_seq ( ut_lstm * l , ut_lstm_seq_cache * cache , ut_tensor * grad_h_seq , ut_tensor * dW_ih , ut_tensor * dW_hh , ut_tensor * db )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1985"
+            []char: implementation_signature "ut_tensor * ut_lstm_backward_seq ( ut_lstm * l , ut_lstm_seq_cache * cache , ut_tensor * grad_h_seq , ut_tensor * dW_ih , ut_tensor * dW_hh , ut_tensor * db )"
+            size_t: line 1985
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_7bc12295fea6f554:
+            []char: symbol "ut_lstm_cache_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_lstm_cache_free ( ut_lstm_cache * c )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1931"
+            []char: implementation_signature "void ut_lstm_cache_free ( ut_lstm_cache * c )"
+            size_t: line 1931
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_a4d096f293fd92fe:
+            []char: symbol "ut_lstm_forward_seq"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_lstm_forward_seq ( ut_lstm * l , ut_tensor * x_seq , ut_tensor * h0 , ut_tensor * c0 , ut_lstm_seq_cache * cache , ut_tensor * * h_n , ut_tensor * * c_n )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1946"
+            []char: implementation_signature "ut_tensor * ut_lstm_forward_seq ( ut_lstm * l , ut_tensor * x_seq , ut_tensor * h0 , ut_tensor * c0 , ut_lstm_seq_cache * cache , ut_tensor * * h_n , ut_tensor * * c_n )"
+            size_t: line 1946
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_92ec5eff87bb8ad3:
+            []char: symbol "ut_lstm_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_lstm_free ( ut_lstm * l )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1936"
+            []char: implementation_signature "void ut_lstm_free ( ut_lstm * l )"
+            size_t: line 1936
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_9825136145cf75b9:
+            []char: symbol "ut_lstm_seq_cache_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_lstm_seq_cache_free ( ut_lstm_seq_cache * c )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2013"
+            []char: implementation_signature "void ut_lstm_seq_cache_free ( ut_lstm_seq_cache * c )"
+            size_t: line 2013
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_8122b140bc2822c5:
+            []char: symbol "ut_lstm_step"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_lstm_step ( ut_lstm * l , ut_tensor * x , ut_tensor * h_prev , ut_tensor * c_prev , ut_tensor * * c_out , ut_lstm_cache * cache )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1804"
+            []char: implementation_signature "ut_tensor * ut_lstm_step ( ut_lstm * l , ut_tensor * x , ut_tensor * h_prev , ut_tensor * c_prev , ut_tensor * * c_out , ut_lstm_cache * cache )"
+            size_t: line 1804
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_e277d14a04d4b4e4:
+            []char: symbol "ut_matmul"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_matmul ( ut_tensor * a , ut_tensor * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1250"
+            []char: implementation_signature "ut_tensor * ut_matmul ( ut_tensor * a , ut_tensor * b )"
+            size_t: line 1250
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_adbce6f8dc6ef61d:
+            []char: symbol "ut_matmul_t"
+            []char: header "utensil.h"
+            []char: signature "static ut_tensor * ut_matmul_t ( ut_tensor * a , ut_tensor * b , bool ta , bool tb )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1301"
+            []char: implementation_signature "static ut_tensor * ut_matmul_t ( ut_tensor * a , ut_tensor * b , bool ta , bool tb )"
+            size_t: line 1301
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_e8dccb2903cea976:
+            []char: symbol "ut_maxpool2d"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_maxpool2d ( ut_tensor * x , int kh , int kw , int stride , int pad , ut_maxpool2d_cache * cache )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2643"
+            []char: implementation_signature "ut_tensor * ut_maxpool2d ( ut_tensor * x , int kh , int kw , int stride , int pad , ut_maxpool2d_cache * cache )"
+            size_t: line 2643
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_ba29f2833046dda4:
+            []char: symbol "ut_maxpool2d_backward"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_maxpool2d_backward ( ut_maxpool2d_cache * cache , ut_tensor * grad_out )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2675"
+            []char: implementation_signature "ut_tensor * ut_maxpool2d_backward ( ut_maxpool2d_cache * cache , ut_tensor * grad_out )"
+            size_t: line 2675
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_2da7a865648580f4:
+            []char: symbol "ut_maxpool2d_cache_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_maxpool2d_cache_free ( ut_maxpool2d_cache * c )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2684"
+            []char: implementation_signature "void ut_maxpool2d_cache_free ( ut_maxpool2d_cache * c )"
+            size_t: line 2684
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_91e37f5c9f132766:
+            []char: symbol "ut_metal_ctx"
+            []char: header "utensil.h"
+            []char: signature "void * ut_metal_ctx ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "outside_selected_tensor_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 887
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+                []char: item1 "ifdef __APPLE__"
+            Targets:
+                []char: item0 "LMX::utensil"
+        capi_39f1c95ba963d9cb:
+            []char: symbol "ut_mse"
+            []char: header "utensil.h"
+            []char: signature "float ut_mse ( ut_tensor * pred , ut_tensor * target , ut_tensor * grad_in )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2808"
+            []char: implementation_signature "float ut_mse ( ut_tensor * pred , ut_tensor * target , ut_tensor * grad_in )"
+            size_t: line 2808
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_c7ddaab11bb2a9e5:
+            []char: symbol "ut_mul"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_mul ( ut_tensor * a , ut_tensor * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1211"
+            []char: implementation_signature "ut_tensor * ut_mul ( ut_tensor * a , ut_tensor * b )"
+            size_t: line 1211
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_09ef332fb7fb77ea:
+            []char: symbol "ut_neg"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_neg ( ut_tensor * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1201"
+            []char: implementation_signature "ut_tensor * ut_neg ( ut_tensor * a )"
+            size_t: line 1201
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_b6beaacb0d6c64bb:
+            []char: symbol "ut_randn"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_randn ( int ndim , int * dim , float mean , float stddev , ut_dev dev )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1007"
+            []char: implementation_signature "ut_tensor * ut_randn ( int ndim , int * dim , float mean , float stddev , ut_dev dev )"
+            size_t: line 1007
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_0311d7424c879691:
+            []char: symbol "ut_relu"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_relu ( ut_tensor * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1205"
+            []char: implementation_signature "ut_tensor * ut_relu ( ut_tensor * a )"
+            size_t: line 1205
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_1b06f42dcac6781d:
+            []char: symbol "ut_relu6"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_relu6 ( ut_tensor * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1206"
+            []char: implementation_signature "ut_tensor * ut_relu6 ( ut_tensor * a )"
+            size_t: line 1206
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_7415e2194fd7b8de:
+            []char: symbol "ut_relu6_backward"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_relu6_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1409"
+            []char: implementation_signature "ut_tensor * ut_relu6_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )"
+            size_t: line 1409
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_971eb252d9239dbf:
+            []char: symbol "ut_relu_backward"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_relu_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1390"
+            []char: implementation_signature "ut_tensor * ut_relu_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )"
+            size_t: line 1390
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_37b2071d37fb5f49:
+            []char: symbol "ut_reshape"
+            []char: header "utensil.h"
+            []char: signature "void ut_reshape ( ut_tensor * t , int ndim , const int * dims )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1067"
+            []char: implementation_signature "void ut_reshape ( ut_tensor * t , int ndim , const int * dims )"
+            size_t: line 1067
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_int_540743895f"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_e856da260d74f016:
+            []char: symbol "ut_retain"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_retain ( ut_tensor * t )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1052"
+            []char: implementation_signature "ut_tensor * ut_retain ( ut_tensor * t )"
+            size_t: line 1052
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_baa56d9d476e3853:
+            []char: symbol "ut_scale"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_scale ( ut_tensor * a , float s )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1213"
+            []char: implementation_signature "ut_tensor * ut_scale ( ut_tensor * a , float s )"
+            size_t: line 1213
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_5512d57b6417827d:
+            []char: symbol "ut_sgd_alloc"
+            []char: header "utensil.h"
+            []char: signature "ut_sgd ut_sgd_alloc ( ut_tensor * * params , int n , float lr , float mom )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_sgd"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2826"
+            []char: implementation_signature "ut_sgd ut_sgd_alloc ( ut_tensor * * params , int n , float lr , float mom )"
+            size_t: line 2826
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_3272f0466d3f1099:
+            []char: symbol "ut_sgd_free"
+            []char: header "utensil.h"
+            []char: signature "void ut_sgd_free ( ut_sgd * o )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2869"
+            []char: implementation_signature "void ut_sgd_free ( ut_sgd * o )"
+            size_t: line 2869
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_c74cadd544333d6f:
+            []char: symbol "ut_sgd_step"
+            []char: header "utensil.h"
+            []char: signature "void ut_sgd_step ( ut_sgd * o , float clip )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2849"
+            []char: implementation_signature "void ut_sgd_step ( ut_sgd * o , float clip )"
+            size_t: line 2849
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_c623ee54b426341b:
+            []char: symbol "ut_sgd_zero"
+            []char: header "utensil.h"
+            []char: signature "void ut_sgd_zero ( ut_sgd * o )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2844"
+            []char: implementation_signature "void ut_sgd_zero ( ut_sgd * o )"
+            size_t: line 2844
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_dcdb4f3d7d3283e1:
+            []char: symbol "ut_shape_new"
+            []char: header "utensil.h"
+            []char: signature "ut_shape ut_shape_new ( int ndim , const int * dim )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_shape"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "932"
+            []char: implementation_signature "ut_shape ut_shape_new ( int ndim , const int * dim )"
+            size_t: line 932
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_int_540743895f"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_ca8baa0b3489ccb5:
+            []char: symbol "ut_sigmoid"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_sigmoid ( ut_tensor * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1203"
+            []char: implementation_signature "ut_tensor * ut_sigmoid ( ut_tensor * a )"
+            size_t: line 1203
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_6b31a9e74566d319:
+            []char: symbol "ut_softmax"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_softmax ( ut_tensor * t , int dim )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "2739"
+            []char: implementation_signature "ut_tensor * ut_softmax ( ut_tensor * t , int dim )"
+            size_t: line 2739
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_cc64f09763cab961:
+            []char: symbol "ut_sub"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_sub ( ut_tensor * a , ut_tensor * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1210"
+            []char: implementation_signature "ut_tensor * ut_sub ( ut_tensor * a , ut_tensor * b )"
+            size_t: line 1210
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_16a0c5871a4194d9:
+            []char: symbol "ut_sync_cpu"
+            []char: header "utensil.h"
+            []char: signature "void ut_sync_cpu ( ut_tensor * t )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "944"
+            []char: implementation_signature "void ut_sync_cpu ( ut_tensor * t )"
+            size_t: line 944
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_f86d061c889c1f2e:
+            []char: symbol "ut_sync_gpu"
+            []char: header "utensil.h"
+            []char: signature "void ut_sync_gpu ( ut_tensor * t )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "959"
+            []char: implementation_signature "void ut_sync_gpu ( ut_tensor * t )"
+            size_t: line 959
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_702e99d31a2cff30:
+            []char: symbol "ut_tanh"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_tanh ( ut_tensor * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1204"
+            []char: implementation_signature "ut_tensor * ut_tanh ( ut_tensor * a )"
+            size_t: line 1204
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_67a6f7bf3b9345ba:
+            []char: symbol "ut_to_device"
+            []char: header "utensil.h"
+            []char: signature "void ut_to_device ( ut_tensor * t , ut_dev dev )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "965"
+            []char: implementation_signature "void ut_to_device ( ut_tensor * t , ut_dev dev )"
+            size_t: line 965
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_9f400dfdb6cb70cf:
+            []char: symbol "ut_transpose"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_transpose ( ut_tensor * t , int dim0 , int dim1 )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1073"
+            []char: implementation_signature "ut_tensor * ut_transpose ( ut_tensor * t , int dim0 , int dim1 )"
+            size_t: line 1073
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"
+        capi_28e70ff3070ea79c:
+            []char: symbol "ut_view"
+            []char: header "utensil.h"
+            []char: signature "ut_tensor * ut_view ( ut_tensor * t , int ndim , const int * dim )"
+            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ut_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            []char: implementation_line "1054"
+            []char: implementation_signature "ut_tensor * ut_view ( ut_tensor * t , int ndim , const int * dim )"
+            size_t: line 1054
+            Aliases:
+                []char: item0 "lmx_tensors_utensil_readonly_int_540743895f"
+            Conditions:
+                []char: item0 "ifndef UTENSIL_H"
+            Targets:
+                []char: item0 "LMX::utensil"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1."
+                []char: item1 "The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef UTENSIL_H"

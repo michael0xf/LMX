@@ -10,12 +10,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L2257) | Память, строки, контейнеры, файлы и системные службы. |
-| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L3) | Переносимый доступ к файлам и каталогам, буферизация, блокировки и метаданные. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L3619) | Каталоги платформы и доступ к файлам через интерфейс storage. |
-| FatFs | [Справка](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L1326) | Реализация FAT поверх интерфейса блочного устройства приложения. |
-| littlefs | [Справка](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L2758) | Компактная файловая система, устойчивая к потере питания. |
-| SPIFFS | [Справка](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L4149) | Компактная файловая система для флеш-памяти с обработчиками доступа к памяти и файловыми дескрипторами приложения. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L1674) | Память, строки, контейнеры, файлы и системные службы. |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L9) | Переносимый доступ к файлам и каталогам, буферизация, блокировки и метаданные. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L2685) | Каталоги платформы и доступ к файлам через интерфейс storage. |
+| FatFs | [Справка](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L1083) | Реализация FAT поверх интерфейса блочного устройства приложения. |
+| littlefs | [Справка](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L2038) | Компактная файловая система, устойчивая к потере питания. |
+| SPIFFS | [Справка](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L3122) | Компактная файловая система для флеш-памяти с обработчиками доступа к памяти и файловыми дескрипторами приложения. |
 
 ## Содержание
 
@@ -39,34 +39,417 @@
 | `path` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `pdrv`, `config`, `buff`, `sector`, `count`, `work`, `cfg`, `block_count` | Конфигурация устройства и рабочие буферы файловой системы. Sector/count задают участок физического носителя; cache и таблица дескрипторов имеют отдельные размеры. |
 
-- [`fs\GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3833) — Получить оставшееся свободное место в контейнере хранения.
-- [`fs\SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L4472) — Проверить согласованность файловой системы.
-- [`fs\SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L4487) — Отформатировать всю файловую систему.
-- [`fs\SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L4259) — Попытаться освободить указанное число байтов, перемещая страницы и стирая блоки файловой системы.
-- [`fs\SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L4226) — Найти блок, в котором удалено большинство или все страницы, и стереть его.
-- [`fs\SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L4430) — Инициализировать динамические параметры и смонтировать файловую систему.
-- [`fs\SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L4492)
-- [`fs\SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L4441)
-- [`fs\SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L4497) — Отмонтировать файловую систему.
-- [`fs\SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L4502) — Вывести наглядное представление файловой системы.
-- [`fs\disk_initialize`](../../docs/core_catalog/bindings/fs.lm2#L1802)
-- [`fs\disk_ioctl`](../../docs/core_catalog/bindings/fs.lm2#L1560)
-- [`fs\disk_read`](../../docs/core_catalog/bindings/fs.lm2#L1542)
-- [`fs\disk_status`](../../docs/core_catalog/bindings/fs.lm2#L1807)
-- [`fs\disk_write`](../../docs/core_catalog/bindings/fs.lm2#L1547)
-- [`fs\f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1769)
-- [`fs\f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1757)
-- [`fs\f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1438)
-- [`fs\f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1463)
-- [`fs\f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1694)
-- [`fs\lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2959)
-- [`fs\lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L2922)
-- [`fs\lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2898)
-- [`fs\lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L2927)
-- [`fs\lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2766)
-- [`fs\lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2948)
-- [`fs\lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2964)
-- [`fs\lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L2937)
+- [`fs\GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3048)
+
+  Queries the remaining space in a storage container.
+
+  **Результат:** the amount of remaining space, in bytes.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\GetStorageSpaceRemaining(storage := input_storage)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_storage.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L627) · [SDL_storage.h:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L638)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d9830a7767881e7f).
+
+- [`fs\SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L3625)
+
+  Runs a consistency check on given filesystem.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_check(fs := input_fs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:601](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L601) · [spiffs.h:605](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L605)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_031d6b881f475947).
+
+- [`fs\SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L3637)
+
+  Formats the entire file system. All data will be lost. The filesystem must not be mounted when calling this.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_format(fs := input_fs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:621](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L621) · [spiffs.h:634](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L634)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_dca7746b18558b3d).
+
+- [`fs\SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L3568)
+
+  Will try to make room for given amount of bytes in the filesystem by moving pages and erasing blocks. If it is physically impossible, err_no will be set to SPIFFS_ERR_FULL. If there already is this amount (or more) of free space, SPIFFS_gc will silently return. It is recommended to call SPIFFS_info before invoking this method in order to determine what amount of bytes to give.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_gc(fs := input_fs; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:667](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L667) · [spiffs.h:684](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L684)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_0174057ca7a93fa8).
+
+- [`fs\SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L3499)
+
+  Tries to find a block where most or all pages are deleted, and erase that block if found. Does not care for wear levelling. Will not move pages around. If parameter max_free_pages are set to 0, only blocks with only deleted pages will be selected.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_gc_quick(fs := input_fs; max_free_pages := input_max_free_pages)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:642](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L642) · [spiffs.h:665](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L665)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_5c1f460d045df2e3).
+
+- [`fs\SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L3596)
+
+  Initializes the file system dynamic parameters and mounts the filesystem. If SPIFFS_USE_MAGIC is enabled the mounting may fail with SPIFFS_ERR_NOT_A_FS if the flash does not contain a recognizable file system. In this case, SPIFFS_format must be called prior to remounting.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_mount(fs := input_fs; config := input_config; work := input_work; fd_space := input_fd_space; fd_space_size := input_fd_space_size; cache := input_cache; cache_size := input_cache_size; check_cb_f := input_check_cb_f)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:376](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L376) · [spiffs.h:391](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L391)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_ba9e4ef8efb9bb83).
+
+- [`fs\SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L3653)
+
+  Returns nonzero if spiffs is mounted, or zero if unmounted.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_mounted(fs := input_fs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:636](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L636) · [spiffs.h:640](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L640)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_9f858b4a3277e95d).
+
+- [`fs\SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L3691)
+
+  Special function. This takes a spiffs config struct and returns the number of blocks this file system was formatted with. This function relies on that following info is set correctly in given config struct:
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_probe_fs(config := input_config)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:343](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L343) · [spiffs.h:373](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L373)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_d2d4d784d9a22385).
+
+- [`fs\SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L3668)
+
+  Unmounts the file system. All file handles will be flushed of any cached writes and closed.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_unmount(fs := input_fs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:396](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L396) · [spiffs.h:401](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L401)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_bc3e2686f725ce0d).
+
+- [`fs\SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L3643)
+
+  Prints out a visualization of the filesystem.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_vis(fs := input_fs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:796](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L796) · [spiffs.h:800](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L800)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_9c3719bb0e0fe071).
+
+- [`fs\disk_initialize`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_294fd1e9db8023cd)
+
+  Prototypes for disk control functions
+
+  **Форма вызова:** application/port-owned hook requires an explicit owner implementation
+
+  Источник: [diskio.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L26) · [diskio.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L29)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_294fd1e9db8023cd).
+
+- [`fs\disk_ioctl`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_f3e0a702e5211500)
+
+  **Форма вызова:** application/port-owned hook requires an explicit owner implementation
+
+  Источник: [diskio.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L33)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_f3e0a702e5211500).
+
+- [`fs\disk_read`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_53c49a3680375bd3)
+
+  **Форма вызова:** application/port-owned hook requires an explicit owner implementation
+
+  Источник: [diskio.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L31)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_53c49a3680375bd3).
+
+- [`fs\disk_status`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_0445fa7edc9e5266)
+
+  **Форма вызова:** application/port-owned hook requires an explicit owner implementation
+
+  Источник: [diskio.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L30)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_0445fa7edc9e5266).
+
+- [`fs\disk_write`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_7de8397035465e24)
+
+  **Форма вызова:** application/port-owned hook requires an explicit owner implementation
+
+  Источник: [diskio.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L32)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_7de8397035465e24).
+
+- [`fs\f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1311)
+
+  Get number of free clusters on the drive
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_getfree(path := input_path; nclst := input_nclst; fatfs := input_fatfs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L344) · [ff.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L344)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_161f538904957afb).
+
+- [`fs\f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1352)
+
+  Get volume label
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_getlabel(path := input_path; label := input_label; vsn := input_vsn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L345) · [ff.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L345)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_eeab82ac7969cd42).
+
+- [`fs\f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1283)
+
+  Create a FAT volume
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_mkfs(path := input_path; opt := input_opt; work := input_work; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L350) · [ff.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L350)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_3ba4962843481532).
+
+- [`fs\f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1417)
+
+  Mount/Unmount a logical drive
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_mount(fs := input_fs; path := input_path; opt := input_opt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L349) · [ff.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L349)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_3d0c9226b48a115f).
+
+- [`fs\f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1125)
+
+  Set volume label
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_setlabel(label := input_label)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L346) · [ff.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L346)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_f44ffb14ab3399f1).
+
+- [`fs\lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2301)
+
+  Format a block device with the littlefs
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_format(lfs := input_lfs; config := input_config)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.c:5978](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.c#L5978) · [lfs.h:477](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L477)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_d121f19bace7d4eb).
+
+- [`fs\lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L2577)
+
+  Attempt any janitorial work
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_fs_gc(lfs := input_lfs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:749](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L749) · [lfs.h:763](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L763)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_44fe64437205c7fa).
+
+- [`fs\lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2158)
+
+  Grows the filesystem to a new size, updating the superblock with the new block count.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_fs_grow(lfs := input_lfs; block_count := input_block_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:767](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L767) · [lfs.h:777](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L777)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_a00f8b023b4041c8).
+
+- [`fs\lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L2583)
+
+  Attempt to make the filesystem consistent and ready for writing
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_fs_mkconsistent(lfs := input_lfs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:737](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L737) · [lfs.h:745](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L745)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_a1e4e1d35ef5a281).
+
+- [`fs\lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2173)
+
+  Traverse through all blocks in use by the filesystem
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_fs_traverse(lfs := input_lfs; cb := input_cb; data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:727](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L727) · [lfs.h:734](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L734)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_d281d61542ee7c6e).
+
+- [`fs\lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2289)
+
+  Attempts to migrate a previous version of littlefs
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_migrate(lfs := input_lfs; cfg := input_cfg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:782](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L782) · [lfs.h:793](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L793)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_be348c9b5fab59dc).
+
+- [`fs\lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2308)
+
+  Mounts a littlefs
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_mount(lfs := input_lfs; config := input_config)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:487](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L487) · [lfs.h:495](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L495)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_aced235de146b953).
+
+- [`fs\lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L2589)
+
+  Unmounts a littlefs
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_unmount(lfs := input_lfs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:497](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L497) · [lfs.h:501](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L501)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_d2935483c91c5e03).
 
 <a id="purpose-paths"></a>
 ## Пути и имена файлов
@@ -79,21 +462,273 @@
 | `path`, `newpath`, `oldpath`, `filepath` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `p`, `flags`, `liststr`, `pathelts`, `rootpath`, `addpath`, `org`, `app` | Части пути, корень и добавляемый участок либо организация/приложение для системного каталога. Flags/style задают правила нормализации и синтаксис пути. |
 
-- [`fs\GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3732) — Получить каталог, из которого запущено приложение.
-- [`fs\GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3818) — Получить сведения об объекте по пути в файловой системе.
-- [`fs\GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L3787) — Получить доступный для записи путь, выделенный пользователю и приложению.
-- [`fs\GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3883) — Получить сведения об объекте по пути внутри контейнера хранения.
-- [`fs\RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L3807) — Удалить файл или пустой каталог.
-- [`fs\RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3871) — Удалить файл или пустой каталог из контейнера хранения с поддержкой записи.
-- [`fs\RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L3776) — Переименовать файл или каталог.
-- [`fs\RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3855) — Переименовать файл или каталог внутри контейнера хранения с поддержкой записи.
-- [`fs\filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L607) — Получить кодировку, используемую функциями FilePath.
-- [`fs\filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L161)
-- [`fs\filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L501) — Объединить компоненты пути поиска в одну строку.
-- [`fs\filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L585) — Разделить путь поиска на компоненты.
-- [`fs\filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L270) — Присоединить дополнительный путь к уже обработанному корневому пути.
-- [`fs\filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L356) — Выделить корневую часть пути к файлу.
-- [`fs\filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L557) — Задать базовый путь для относительных имён файлов.
+- [`fs\GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3025)
+
+  Get the directory where the application was run from.
+
+  **Результат:** an absolute path in UTF-8 encoding to the application data
+  directory. NULL will be returned on error or when the platform
+  doesn't implement this functionality, call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\GetBasePath()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_filesystem.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L57) · [SDL_filesystem.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L101)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97652b340912f89b).
+
+- [`fs\GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L2856)
+
+  Get information about a filesystem path.
+
+  **Результат:** true on success or false if the file doesn't exist, or another
+  failure; call SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\GetPathInfo(path := input_path; info := input_info)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_filesystem.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L456) · [SDL_filesystem.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L473)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b36a89da1a90c489).
+
+- [`fs\GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L2731)
+
+  Get the user-and-app-specific path where files can be written.
+
+  **Результат:** a UTF-8 string of the user directory in platform-dependent
+  notation. NULL if there's a problem (creating directory failed,
+  etc.). This should be freed with SDL_free() when it is no longer
+  needed.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\GetPrefPath(org := input_org; app := input_app)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_filesystem.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L103) · [SDL_filesystem.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L164)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2af244a456a90e8d).
+
+- [`fs\GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L2896)
+
+  Get information about a filesystem path in a storage container.
+
+  **Результат:** true on success or false if the file doesn't exist, or another
+  failure; call SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\GetStoragePathInfo(storage := input_storage; path := input_path; info := input_info)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_storage.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L611) · [SDL_storage.h:625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L625)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_781a7a4ec93efa1f).
+
+- [`fs\RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L2749)
+
+  Remove a file or an empty directory.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\RemovePath(path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_filesystem.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L371) · [SDL_filesystem.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L385)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c7b76c5154df8fd7).
+
+- [`fs\RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L2979)
+
+  Remove a file or an empty directory in a writable storage container.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\RemoveStoragePath(storage := input_storage; path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_storage.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L567) · [SDL_storage.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L579)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2f839314b14c1b49).
+
+- [`fs\RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L2717)
+
+  Rename a file or directory.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\RenamePath(oldpath := input_oldpath; newpath := input_newpath)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_filesystem.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L387) · [SDL_filesystem.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L410)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_303d15e92f2a2e0d).
+
+- [`fs\RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L2957)
+
+  Rename a file or directory in a writable storage container.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\RenameStoragePath(storage := input_storage; oldpath := input_oldpath; newpath := input_newpath)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_storage.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L581) · [SDL_storage.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L594)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d60c14348e5b3d3).
+
+- [`fs\filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L584)
+
+  Determine the encoding used internally by the FilePath functions Use apr_os_locale_encoding() and/or apr_os_default_encoding() to get the name of the path encoding if it's not UTF-8.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\filepath_encoding(style := input_style; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_info.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L412) · [apr_file_info.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L419)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b1a5a55affbcff30).
+
+- [`fs\filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L833)
+
+  Return the default file path (for relative file names)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\filepath_get(path := input_path; flags := input_flags; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_info.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L386) · [apr_file_info.h:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L393)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f433b74409a52857).
+
+- [`fs\filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L871)
+
+  Merge a list of search path components into a single search path emtpy strings in the source array are ignored. the path separator in `liststr` is system specific; e.g., ':' on Unix, ';' on Windows, etc.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\filepath_list_merge(liststr := input_liststr; pathelts := input_pathelts; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_info.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L373) · [apr_file_info.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L382)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ffb64ba2016ab025).
+
+- [`fs\filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L615)
+
+  Split a search path into separate components empty path components do not become part of `pathelts.` the path separator in `liststr` is system specific; e.g., ':' on Unix, ';' on Windows, etc.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\filepath_list_split(pathelts := input_pathelts; liststr := input_liststr; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_info.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L360) · [apr_file_info.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L369)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9095b6d45911e65b).
+
+- [`fs\filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L855)
+
+  Merge additional file path onto the previously processed rootpath if the flag APR_FILEPATH_TRUENAME is given, and the addpath contains wildcard characters ('*', '?') on platforms that don't support such characters within filenames, the paths will be merged, but the result code will be APR_EPATHWILD, and all further segments will not reflect the true filenames including the wildcard and following segments.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\filepath_merge(newpath := input_newpath; rootpath := input_rootpath; addpath := input_addpath; flags := input_flags; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_info.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L341) · [apr_file_info.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L354)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d5706720145d03e1).
+
+- [`fs\filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L41)
+
+  Extract the rootpath from the given filepath on return, filepath points to the first non-root character in the given filepath. In the simplest example, given a filepath of "/foo", returns the rootpath of "/" and filepath points at "foo". This is far more complex on other platforms, which will canonicalize the root form to a consistant format, given the APR_FILEPATH_TRUENAME flag, and also test for the validity of that root (e.g., that a drive d:/ or network share //machine/foovol/). The function returns APR_ERELATIVE if filepath isn't rooted (an error), APR_EINCOMPLETE if the root path is ambiguous (but potentially legitimate, e.g. "/" on Windows is incomplete because it doesn't specify the drive letter), or APR_EBADPATH if the root is simply invalid. APR_SUCCESS is returned if filepath is an absolute path.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\filepath_root(rootpath := input_rootpath; filepath := input_filepath; flags := input_flags; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_info.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L313) · [apr_file_info.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L336)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fe4c4aa63578b8c6).
+
+- [`fs\filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L226)
+
+  Set the default file path (for relative file names)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\filepath_set(path := input_path; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_info.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L396) · [apr_file_info.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L401)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1ec7bf2314b39b02).
 
 <a id="purpose-directories"></a>
 ## Каталоги и обход
@@ -106,34 +741,479 @@
 | `path`, `dirname` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `pattern`, `callback`, `userdata`, `fno`, `count`, `perm`, `e`, `info` | Шаблон отбора, callback обхода и сведения о записи. Wanted выбирает поля метаданных; off задаёт позицию обхода, perm/mode — права создаваемого каталога. |
 
-- [`fs\CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3797) — Создать каталог вместе с недостающими родительскими каталогами.
-- [`fs\CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3866) — Создать каталог в контейнере хранения с поддержкой записи.
-- [`fs\EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3627) — Перечислить содержимое каталога через callback.
-- [`fs\EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3693) — Перечислить содержимое каталога контейнера хранения через callback.
-- [`fs\GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3737) — Получить текущий рабочий каталог.
-- [`fs\GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3722) — Перечислить дерево каталогов с отбором по шаблону и вернуть список.
-- [`fs\GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3708) — Перечислить дерево каталогов с отбором по шаблону и вернуть список.
-- [`fs\SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L4399) — Открыть файл по записи каталога.
-- [`fs\dir_close`](../../docs/core_catalog/bindings/fs.lm2#L628) — Закрыть указанный каталог.
-- [`fs\dir_make`](../../docs/core_catalog/bindings/fs.lm2#L173) — Создать каталог в файловой системе.
-- [`fs\dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L178) — Создать каталог вместе с недостающими родителями, как mkdir -p.
-- [`fs\dir_open`](../../docs/core_catalog/bindings/fs.lm2#L513) — Открыть указанный каталог.
-- [`fs\dir_read`](../../docs/core_catalog/bindings/fs.lm2#L125) — Прочитать следующую запись указанного каталога.
-- [`fs\dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L568) — Удалить каталог из файловой системы.
-- [`fs\dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L633) — Вернуться к первой записи каталога.
-- [`fs\temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L618) — Найти существующий каталог для временных файлов.
-- [`fs\f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1714)
-- [`fs\f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1719)
-- [`fs\f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1653)
-- [`fs\f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1635)
-- [`fs\f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1724)
-- [`fs\lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2975)
-- [`fs\lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L3009)
-- [`fs\lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2997)
-- [`fs\lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2980)
-- [`fs\lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2841)
-- [`fs\lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2985)
-- [`fs\lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L3074)
+- [`fs\CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2742)
+
+  Create a directory, and any missing parent directories.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\CreateDirectory(path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_filesystem.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L288) · [SDL_filesystem.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L304)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d6836e2b5b1f093f).
+
+- [`fs\CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2971)
+
+  Create a directory in a writable storage container.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\CreateStorageDirectory(storage := input_storage; path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_storage.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L524) · [SDL_storage.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L536)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_211db76e32ca46d5).
+
+- [`fs\EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2791)
+
+  Enumerate a directory through a callback function.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\EnumerateDirectory(path := input_path; callback := input_callback; userdata := input_userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_filesystem.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L346) · [SDL_filesystem.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L369)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_305bc1c363fa4943).
+
+- [`fs\EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2914)
+
+  Enumerate a directory in a storage container through a callback function.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\EnumerateStorageDirectory(storage := input_storage; path := input_path; callback := input_callback; userdata := input_userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_storage.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L538) · [SDL_storage.h:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L565)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_831715042406bdf8).
+
+- [`fs\GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3036)
+
+  Get what the system believes is the "current working directory."
+
+  **Результат:** a UTF-8 string of the current working directory in
+  platform-dependent notation. NULL if there's a problem. This
+  should be freed with SDL_free() when it is no longer needed.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\GetCurrentDirectory()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [SDL_filesystem.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L508) · [SDL_filesystem.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L529)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c6d6b69233691886).
+
+- [`fs\GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2824)
+
+  Enumerate a directory tree, filtered by pattern, and return a list.
+
+  **Результат:** an array of strings on success or NULL on failure; call
+  SDL_GetError() for more information. This is a single allocation
+  that should be freed with SDL_free() when it is no longer needed.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\GlobDirectory(path := input_path; pattern := input_pattern; flags := input_flags; count := input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_filesystem.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L475) · [SDL_filesystem.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L506)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a7cbea0d7456677).
+
+- [`fs\GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2878)
+
+  Enumerate a directory tree, filtered by pattern, and return a list.
+
+  **Результат:** an array of strings on success or NULL on failure; call
+  SDL_GetError() for more information. The caller should pass the
+  returned pointer to SDL_free when done with it. This is a single
+  allocation that should be freed with SDL_free() when it is no
+  longer needed.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\GlobStorageDirectory(storage := input_storage; path := input_path; pattern := input_pattern; flags := input_flags; count := input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_storage.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L640) · [SDL_storage.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L678)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ea66b209feff787).
+
+- [`fs\SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L3263)
+
+  Opens a file by given dir entry. Optimization purposes, when traversing a file system with SPIFFS_readdir a normal SPIFFS_open would need to traverse the filesystem again to find the file, whilst SPIFFS_open_by_dirent already knows where the file resides.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_open_by_dirent(fs := input_fs; e := input_e; flags := input_flags; mode := input_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:422](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L422) · [spiffs.h:435](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L435)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_e73c615f884b2035).
+
+- [`fs\dir_close`](../../docs/core_catalog/bindings/fs.lm2#L882)
+
+  close the specified directory.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\dir_close(thedir := input_thedir)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_info.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L248) · [apr_file_info.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L252)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_520432253d0f410c).
+
+- [`fs\dir_make`](../../docs/core_catalog/bindings/fs.lm2#L116)
+
+  Create a new directory on the file system.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\dir_make(path := input_path; perm := input_perm; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L895) · [apr_file_io.h:901](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L901)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d0740ae945ca9a98).
+
+- [`fs\dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L125)
+
+  Creates a new directory on the file system, but behaves like 'mkdir -p'. Creates intermediate directories as required. No error will be reported if PATH already exists.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\dir_make_recursive(path := input_path; perm := input_perm; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L904) · [apr_file_io.h:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L911)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9f33f97e584c1b1a).
+
+- [`fs\dir_open`](../../docs/core_catalog/bindings/fs.lm2#L630)
+
+  Open the specified directory.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\dir_open(new_dir := input_new_dir; dirname := input_dirname; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_info.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L238) · [apr_file_info.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L244)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_58d3f8992031c0ae).
+
+- [`fs\dir_read`](../../docs/core_catalog/bindings/fs.lm2#L508)
+
+  Read the next entry from the specified directory. No ordering is guaranteed for the entries read.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\dir_read(finfo := input_finfo; wanted := input_wanted; thedir := input_thedir)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_info.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L254) · [apr_file_info.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L267)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4ed769e871310094).
+
+- [`fs\dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L239)
+
+  Remove directory from the file system. Removing a directory which is in-use (e.g., the current working directory, or during apr_dir_read, or with an open file) is not portable.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\dir_remove(path := input_path; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L915) · [apr_file_io.h:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L922)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_be557cc404fa2da8).
+
+- [`fs\dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L888)
+
+  Rewind the directory to the first entry.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\dir_rewind(thedir := input_thedir)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_info.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L270) · [apr_file_info.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L274)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8e52ae2a98e41d7b).
+
+- [`fs\temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L67)
+
+  Find an existing directory suitable as a temporary storage location.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\temp_dir_get(temp_dir := input_temp_dir; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L987) · [apr_file_io.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L996)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2fc657f8e04622e5).
+
+- [`fs\f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1147)
+
+  Change current directory
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_chdir(path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L341) · [ff.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L341)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_f577d9c0633b09c8).
+
+- [`fs\f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1153)
+
+  Change current drive
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_chdrive(path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L342) · [ff.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L342)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_bd2f150a1217df5d).
+
+- [`fs\f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1402)
+
+  Find first file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_findfirst(dp := input_dp; fno := input_fno; path := input_path; pattern := input_pattern)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L333) · [ff.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_8ec1ca3dd8b399b6).
+
+- [`fs\f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1378)
+
+  Find next file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_findnext(dp := input_dp; fno := input_fno)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L334) · [ff.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L334)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_b63876a51434d249).
+
+- [`fs\f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1159)
+
+  Create a sub directory
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_mkdir(path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L335) · [ff.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L335)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_749028598b9b9a9c).
+
+- [`fs\lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2346)
+
+  Close a directory
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_dir_close(lfs := input_lfs; dir := input_dir)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:676](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L676) · [lfs.h:680](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L680)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_888448bad9b79919).
+
+- [`fs\lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2383)
+
+  Open a directory
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_dir_open(lfs := input_lfs; dir := input_dir; path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:670](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L670) · [lfs.h:674](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L674)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_d228af52ecc9100b).
+
+- [`fs\lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2398)
+
+  Read an entry in the directory
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_dir_read(lfs := input_lfs; dir := input_dir; info := input_info)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:682](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L682) · [lfs.h:687](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L687)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_45e9f601871c8e69).
+
+- [`fs\lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2353)
+
+  Change the position of the directory to the beginning of the directory
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_dir_rewind(lfs := input_lfs; dir := input_dir)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:705](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L705) · [lfs.h:708](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L708)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_6ee038a45fe40691).
+
+- [`fs\lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2368)
+
+  Change the position of the directory
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_dir_seek(lfs := input_lfs; dir := input_dir; off := input_off)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:689](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L689) · [lfs.h:695](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L695)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_83d833cf91e17ead).
+
+- [`fs\lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2334)
+
+  Return the position of the directory
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_dir_tell(lfs := input_lfs; dir := input_dir)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:697](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L697) · [lfs.h:703](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L703)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_da313469df66e007).
+
+- [`fs\lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2186)
+
+  Create a directory
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_mkdir(lfs := input_lfs; path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:664](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L664) · [lfs.h:667](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L667)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_6236ae4923d8b151).
 
 <a id="purpose-handles"></a>
 ## Открытие и закрытие
@@ -148,17 +1228,179 @@
 | `filename` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `pool`, `in`, `out`, `flags`, `blocking`, `std`, `pool_in`, `pool_out` | Концы pipe, режим ожидания и выбранный стандартный поток. Пулы памяти задают время жизни дескрипторов APR. |
 
-- [`fs\file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L113) — Создать именованный канал.
-- [`fs\file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L190) — Открыть стандартный поток ошибок как файл APR с указанными флагами.
-- [`fs\file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L195) — Открыть стандартный ввод как файл APR с указанными флагами.
-- [`fs\file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L200) — Открыть стандартный вывод как файл APR с указанными флагами.
-- [`fs\file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L691) — Открыть стандартный поток ошибок как файл APR.
-- [`fs\file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L696) — Открыть стандартный ввод как файл APR.
-- [`fs\file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L701) — Открыть стандартный вывод как файл APR.
-- [`fs\file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L489)
-- [`fs\file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L343) — Создать анонимный канал с поддержкой асинхронных тайм-аутов.
-- [`fs\file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L285) — Создать анонимный канал с поддержкой асинхронных тайм-аутов; поместить его концы в разные пулы.
-- [`fs\file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L2416)
+- [`fs\file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L102)
+
+  Create a named pipe.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_namedpipe_create(filename := input_filename; perm := input_perm; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L760) · [apr_file_io.h:766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L766)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_62db23e9835d74ca).
+
+- [`fs\file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L646)
+
+  open standard error as an apr file pointer, with flags. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_open_flags_stderr(thefile := input_thefile; flags := input_flags; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L373) · [apr_file_io.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L390)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_60246772f8fee89f).
+
+- [`fs\file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L655)
+
+  open standard input as an apr file pointer, with flags. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_open_flags_stdin(thefile := input_thefile; flags := input_flags; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L415) · [apr_file_io.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L432)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5e9c73078a15e3a1).
+
+- [`fs\file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L664)
+
+  open standard output as an apr file pointer, with flags. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_open_flags_stdout(thefile := input_thefile; flags := input_flags; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L394) · [apr_file_io.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L411)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4690aacf9a0e88a0).
+
+- [`fs\file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L726)
+
+  Open standard error as an apr file pointer. The only reason that the apr_file_open_std* functions exist is that you may not always have a stderr/out/in on Windows. This is generally a problem with newer versions of Windows and services.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_open_stderr(thefile := input_thefile; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L335) · [apr_file_io.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L350)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_31b5660a33f5ad6b).
+
+- [`fs\file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L733)
+
+  open standard input as an apr file pointer. See remarks for apr_file_open_stderr().
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_open_stdin(thefile := input_thefile; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L363) · [apr_file_io.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L370)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9ad779bc6b9d0370).
+
+- [`fs\file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L740)
+
+  open standard output as an apr file pointer. See remarks for apr_file_open_stderr().
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_open_stdout(thefile := input_thefile; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L353) · [apr_file_io.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L360)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fb0dab6eaaeb4e6c).
+
+- [`fs\file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L818)
+
+  Create an anonymous pipe. By default, the returned file descriptors will be inherited by child processes created using apr_proc_create(). This can be changed using apr_file_inherit_unset(). Some platforms cannot toggle between blocking and nonblocking, and when passing a pipe as a standard handle to an application which does not expect it, a non-blocking stream will fluxor the client app.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_pipe_create(in := input_in; out := input_out; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L691) · [apr_file_io.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L704)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7a96ecbcbc374075).
+
+- [`fs\file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L800)
+
+  Create an anonymous pipe which portably supports async timeout options. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK By default, the returned file descriptors will be inherited by child processes created using apr_proc_create(). This can be changed using apr_file_inherit_unset(). Some platforms cannot toggle between blocking and nonblocking, and when passing a pipe as a standard handle to an application which does not expect it, a non-blocking stream will fluxor the client app. Use this function rather than apr_file_pipe_create() to create pipes where one or both ends require non-blocking semantics.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_pipe_create_ex(in := input_in; out := input_out; blocking := input_blocking; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L708) · [apr_file_io.h:728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L728)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cc8a7d22733b4991).
+
+- [`fs\file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L780)
+
+  Create an anonymous pipe which portably supports async timeout options, placing each side of the pipe in a different pool. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK By default, the returned file descriptors will be inherited by child processes created using apr_proc_create(). This can be changed using apr_file_inherit_unset(). Some platforms cannot toggle between blocking and nonblocking, and when passing a pipe as a standard handle to an application which does not expect it, a non-blocking stream will fluxor the client app. Use this function rather than apr_file_pipe_create() to create pipes where one or both ends require non-blocking semantics.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_pipe_create_pools(in := input_in; out := input_out; blocking := input_blocking; pool_in := input_pool_in; pool_out := input_pool_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L733) · [apr_file_io.h:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L754)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0901a5455c854fd6).
+
+- [`fs\file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L1682)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_get_standard(std := input_std)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2020](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2020)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a8680cfcf445858e).
 
 ### Объекты storage и системные каталоги
 
@@ -168,12 +1410,121 @@
 | `path` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `props`, `iface`, `userdata`, `override`, `org`, `app`, `folder` | Параметры SDL storage, реализация интерфейса и её userdata. Org/app выбирают пользовательский каталог, folder — один из системных каталогов. |
 
-- [`fs\CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3828) — Закрыть и освободить контейнер хранения.
-- [`fs\GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L3748) — Найти пользовательскую папку, подходящую для указанной цели.
-- [`fs\OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L3802) — Открыть контейнер локальной файловой системы.
-- [`fs\OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L3760) — Открыть контейнер через предоставленный клиентом интерфейс хранения.
-- [`fs\OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L3639) — Открыть контейнер файлов приложения только для чтения.
-- [`fs\OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L3652) — Открыть контейнер пользовательского хранилища для чтения и записи.
+- [`fs\CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3061)
+
+  Closes and frees a storage container.
+
+  **Результат:** true if the container was freed with no errors, false otherwise;
+  call SDL_GetError() for more information. Even if the function
+  returns an error, the container data will be freed; the error is
+  only for informational purposes.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\CloseStorage(storage := input_storage)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_storage.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L434) · [SDL_storage.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L450)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f851946feb817339).
+
+- [`fs\GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L2695)
+
+  Finds the most suitable user folder for a specific purpose.
+
+  **Результат:** either a null-terminated C string containing the full path to the
+  folder, or NULL if an error happened.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\GetUserFolder(folder := input_folder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_filesystem.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L211) · [SDL_filesystem.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L236)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ccbd93bc0c53f339).
+
+- [`fs\OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L2760)
+
+  Opens up a container for local filesystem storage.
+
+  **Результат:** a filesystem storage container on success or NULL on failure; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\OpenFileStorage(path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_storage.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L381) · [SDL_storage.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L403)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56af0fa2cf883a5a).
+
+- [`fs\OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L2775)
+
+  Opens up a container using a client-provided storage interface.
+
+  **Результат:** a storage container on success or NULL on failure; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\OpenStorage(iface := input_iface; userdata := input_userdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_storage.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L405) · [SDL_storage.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L432)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da91d02b23e15b1f).
+
+- [`fs\OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L2805)
+
+  Opens up a read-only container for the application's filesystem.
+
+  **Результат:** a title storage container on success or NULL on failure; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\OpenTitleStorage(override := input_override; props := input_props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_storage.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L334) · [SDL_storage.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L353)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_141aba106bb0a091).
+
+- [`fs\OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L2840)
+
+  Opens up a container for a user's unique read/write filesystem.
+
+  **Результат:** a user storage container on success or NULL on failure; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\OpenUserStorage(org := input_org; app := input_app; props := input_props)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_storage.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L355) · [SDL_storage.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L379)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c73bd0d00f7320bd).
 
 ### Открытие, создание, закрытие и копирование дескриптора
 
@@ -183,28 +1534,349 @@
 | `path`, `filename`, `fname`, `name` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `mode`, `flags`, `new_file`, `old_file`, `flag`, `perm`, `newf`, `templ` | Режим открытия/права, исходный и новый дескриптор при dup, шаблон временного имени и конфигурация файлового буфера. |
 
-- [`fs\SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L4179)
-- [`fs\SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L4451) — Закрыть поток чтения каталога.
-- [`fs\SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L4385) — Создать файл.
-- [`fs\SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L4412) — Открыть или создать файл.
-- [`fs\SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L4322) — Открыть файл по индексу страницы.
-- [`fs\SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L4514) — Открыть поток чтения каталога по имени.
-- [`fs\file_close`](../../docs/core_catalog/bindings/fs.lm2#L444) — Закрыть указанный файл.
-- [`fs\file_dup`](../../docs/core_catalog/bindings/fs.lm2#L525) — Дублировать файловый дескриптор.
-- [`fs\file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L530) — Дублировать файловый дескриптор и закрыть исходный.
-- [`fs\file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L312) — Открыть временный файл.
-- [`fs\file_open`](../../docs/core_catalog/bindings/fs.lm2#L241) — Открыть указанный файл.
-- [`fs\f_close`](../../docs/core_catalog/bindings/fs.lm2#L1674)
-- [`fs\f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1624)
-- [`fs\f_open`](../../docs/core_catalog/bindings/fs.lm2#L1451)
-- [`fs\f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1664)
-- [`fs\gb\file_close`](../../docs/core_catalog/bindings/fs.lm2#L2448)
-- [`fs\file_create`](../../docs/core_catalog/bindings/fs.lm2#L2484)
-- [`fs\gb\file_open`](../../docs/core_catalog/bindings/fs.lm2#L2489)
-- [`fs\file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L2326)
-- [`fs\lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L3020)
-- [`fs\lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2794)
-- [`fs\lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2828)
+- [`fs\SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L3276)
+
+  Closes a filehandle. If there are pending write operations, these are finalized before closing.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_close(fs := input_fs; fh := input_fh)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:531](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L531) · [spiffs.h:536](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L536)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_173f1b6ea97c8787).
+
+- [`fs\SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L3679)
+
+  Closes a directory stream
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_closedir(d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:587](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L587) · [spiffs.h:591](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L591)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_d1d0605692f34462).
+
+- [`fs\SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L3162)
+
+  Creates a new file.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_creat(fs := input_fs; path := input_path; mode := input_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:403](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L403) · [spiffs.h:409](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L409)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_3b805087fd28709b).
+
+- [`fs\SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3227)
+
+  Opens/creates a file.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_open(fs := input_fs; path := input_path; flags := input_flags; mode := input_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:411](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L411) · [spiffs.h:420](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L420)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_7828c9983e54fee1).
+
+- [`fs\SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L3484)
+
+  Opens a file by given page index. Optimization purposes, opens a file by directly pointing to the page index in the spi flash. If the page index does not point to a file header SPIFFS_ERR_NOT_A_FILE is returned.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_open_by_page(fs := input_fs; page_ix := input_page_ix; flags := input_flags; mode := input_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:437](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L437) · [spiffs.h:451](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L451)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_6b5a3d4c7e487728).
+
+- [`fs\SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3179)
+
+  Opens a directory stream corresponding to the given name. The stream is positioned at the first entry in the directory. On hydrogen builds the name argument is ignored as hydrogen builds always correspond to a flat file structure - no directories.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_opendir(fs := input_fs; name := input_name; d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:576](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L576) · [spiffs.h:585](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L585)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_9455808d5c3552c4).
+
+- [`fs\file_close`](../../docs/core_catalog/bindings/fs.lm2#L910)
+
+  Close the specified file.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_close(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L254) · [apr_file_io.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L258)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4fc11637ae78cc36).
+
+- [`fs\file_dup`](../../docs/core_catalog/bindings/fs.lm2#L701)
+
+  Duplicate the specified file descriptor. *new_file must point to a valid apr_file_t, or point to NULL.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_dup(new_file := input_new_file; old_file := input_old_file; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L617) · [apr_file_io.h:624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L624)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c0b7800318bdd098).
+
+- [`fs\file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L463)
+
+  Duplicate the specified file descriptor and close the original new_file MUST point at a valid apr_file_t. It cannot be NULL.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_dup2(new_file := input_new_file; old_file := input_old_file; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L628) · [apr_file_io.h:636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L636)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ec633c45883679ca).
+
+- [`fs\file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L758)
+
+  Open a temporary file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_mktemp(fp := input_fp; templ := input_templ; flags := input_flags; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:966](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L966) · [apr_file_io.h:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L983)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d52131b97f4ac852).
+
+- [`fs\file_open`](../../docs/core_catalog/bindings/fs.lm2#L686)
+
+  Open the specified file. #APR_FOPEN_READ open for reading #APR_FOPEN_WRITE open for writing #APR_FOPEN_CREATE create the file if not there #APR_FOPEN_APPEND file ptr is set to end prior to all writes #APR_FOPEN_TRUNCATE set length to zero if file exists #APR_FOPEN_BINARY not a text file #APR_FOPEN_BUFFERED buffer the data. Default is non-buffered #APR_FOPEN_EXCL return error if #APR_FOPEN_CREATE and file exists #APR_FOPEN_DELONCLOSE delete the file after closing #APR_FOPEN_XTHREAD Platform dependent tag to open the file for use across multiple threads #APR_FOPEN_SHARELOCK Platform dependent support for higher level locked read/write access to support writes across process/machines #APR_FOPEN_NOCLEANUP Do not register a cleanup with the pool passed in on the `pool` argument (see below) #APR_FOPEN_SENDFILE_ENABLED Open with appropriate platform semantics for sendfile operations. Advisory only, apr_socket_sendfile does not check this flag #APR_FOPEN_LARGEFILE Platform dependent flag to enable large file support, see WARNING below #APR_FOPEN_SPARSE Platform dependent flag to enable sparse file support, see WARNING below #APR_FOPEN_NONBLOCK Platform dependent flag to enable non blocking file io If perm is #APR_FPROT_OS_DEFAULT and the file is being created, appropriate default permissions will be used. By default, the returned file descriptor will not be inherited by child processes created by apr_proc_create(). This can be changed using apr_file_inherit_set().
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_open(newf := input_newf; fname := input_fname; flag := input_flag; perm := input_perm; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L212) · [apr_file_io.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L250)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d1827ef6050e00ff).
+
+- [`fs\f_close`](../../docs/core_catalog/bindings/fs.lm2#L1581)
+
+  Close an open file object
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_close(fp := input_fp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L324) · [ff.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L324)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_40d9de916f340e83).
+
+- [`fs\f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1570)
+
+  Close an open directory
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_closedir(dp := input_dp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L331) · [ff.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L331)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_1ba4f53c16859693).
+
+- [`fs\f_open`](../../docs/core_catalog/bindings/fs.lm2#L1477)
+
+  Open or create a file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_open(fp := input_fp; path := input_path; mode := input_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L323) · [ff.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L323)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_9e5d0e73fde725df).
+
+- [`fs\f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1365)
+
+  Open a directory
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_opendir(dp := input_dp; path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L330) · [ff.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L330)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_8f202c6ecdab47c7).
+
+- [`fs\gb\file_close`](../../docs/core_catalog/bindings/fs.lm2#L1947)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_close(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2034](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2034)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a8d2ef6134158117).
+
+- [`fs\file_create`](../../docs/core_catalog/bindings/fs.lm2#L1826)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_create(file := input_file; filename := input_filename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2022](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2022)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_03e369028914cfcf).
+
+- [`fs\gb\file_open`](../../docs/core_catalog/bindings/fs.lm2#L1832)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_open(file := input_file; filename := input_filename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2023](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2023)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_02cce8b6e229675f).
+
+- [`fs\file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L1780)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_open_mode(file := input_file; mode := input_mode; filename := input_filename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2024](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2024)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b59661983b80b74f).
+
+- [`fs\lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2430)
+
+  Close a file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_file_close(lfs := input_lfs; file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:596](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L596) · [lfs.h:602](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L602)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_fac298f7bfa02e40).
+
+- [`fs\lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2510)
+
+  Open a file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_file_open(lfs := input_lfs; file := input_file; path := input_path; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:569](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L569) · [lfs.h:575](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L575)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_690940a9fd865800).
+
+- [`fs\lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2529)
+
+  Open a file with extra configuration
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_file_opencfg(lfs := input_lfs; file := input_file; path := input_path; flags := input_flags; config := input_config)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:582](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L582) · [lfs.h:592](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L592)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_6e8b268b535e49a0).
 
 ### Буферы, свойства и вспомогательные операции
 
@@ -214,25 +1886,299 @@
 | `fname`, `filename`, `from_path`, `to_path` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `data`, `key`, `perms`, `buffer`, `bufsize`, `cleanup`, `attributes`, `attr_mask` | Буферизация и пользовательские данные файла, callback очистки/события, права и маска изменяемых атрибутов. Offset/bytes задают перемещение позиции. |
 
-- [`fs\SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L4156) — Зарегистрировать callback для отслеживания операций над заголовками файлов.
-- [`fs\file_append`](../../docs/core_catalog/bindings/fs.lm2#L325) — Добавить содержимое указанного файла в конец другого файла.
-- [`fs\file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L100) — Задать атрибуты указанного файла.
-- [`fs\file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L226) — Задать новый буфер для файлового дескриптора APR.
-- [`fs\file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L424)
-- [`fs\file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L255) — Задать данные, связанные с текущим файлом.
-- [`fs\file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L434) — Получить флаги, переданные в apr_file_open() при открытии файла.
-- [`fs\file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L546)
-- [`fs\file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L64) — Задать биты прав доступа к файлу.
-- [`fs\file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L535) — Переместить файловый дескриптор в другой пул.
-- [`fs\file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L75) — Усечь файл до указанного смещения.
-- [`fs\f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1528)
-- [`fs\f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1581)
-- [`fs\file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L2438)
-- [`fs\file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L2453)
-- [`fs\file_move`](../../docs/core_catalog/bindings/fs.lm2#L2428)
-- [`fs\file_name`](../../docs/core_catalog/bindings/fs.lm2#L2458)
-- [`fs\file_new`](../../docs/core_catalog/bindings/fs.lm2#L2313)
-- [`fs\file_skip`](../../docs/core_catalog/bindings/fs.lm2#L2277)
+- [`fs\SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L3396)
+
+  Registers a callback function that keeps track on operations on file headers. Do note, that this callback is called from within internal spiffs mechanisms. Any operations on the actual file system being callbacked from in this callback will mess things up for sure - do not do this. This can be used to track where files are and move around during garbage collection, which in turn can be used to build location tables in ram. Used in conjuction with SPIFFS_open_by_page this may improve performance when opening a lot of files. Must be invoked after mount.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_set_file_callback_func(fs := input_fs; cb_func := input_cb_func)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:700](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L700) · [spiffs.h:714](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L714)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_f1174040a3d05cbb).
+
+- [`fs\file_append`](../../docs/core_catalog/bindings/fs.lm2#L189)
+
+  Append the specified file to another file. The new file does not need to exist, it will be created if required. Note that advanced filesystem permissions such as ACLs are not duplicated by this API. The target permissions (including duplicating the source file permissions) are assigned only when the target file does not yet exist.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_append(from_path := input_from_path; to_path := input_to_path; perms := input_perms; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L308) · [apr_file_io.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L323)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_81ded4b79e7ab9c0).
+
+- [`fs\file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L87)
+
+  Set attributes of the specified file. #APR_FILE_ATTR_READONLY - make the file readonly #APR_FILE_ATTR_EXECUTABLE - make the file executable #APR_FILE_ATTR_HIDDEN - make the file hidden This function should be used in preference to explicit manipulation of the file permissions, because the operations to provide these attributes are platform specific and may involve more than simply setting permission bits.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_attrs_set(fname := input_fname; attributes := input_attributes; attr_mask := input_attr_mask; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L862) · [apr_file_io.h:878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L878)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b082afbc4ce7eb92).
+
+- [`fs\file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L493)
+
+  Give the specified apr file handle a new buffer It is possible to add a buffer to previously unbuffered file handles, the #APR_FOPEN_BUFFERED flag will be added to the file handle's flags. Likewise, with buffer=NULL and bufsize=0 arguments it is possible to make a previously buffered file handle unbuffered.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_buffer_set(thefile := input_thefile; buffer := input_buffer; bufsize := input_bufsize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L655) · [apr_file_io.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L666)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ac9e30e222cf1ef1).
+
+- [`fs\file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L599)
+
+  Return the data associated with the current file.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_data_get(data := input_data; key := input_key; file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L816) · [apr_file_io.h:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L822)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9492d6c0968a0290).
+
+- [`fs\file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L429)
+
+  Set the data associated with the current file.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_data_set(file := input_file; data := input_data; key := input_key; cleanup := input_cleanup)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L825) · [apr_file_io.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L832)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1b34cac6d3ac8dda).
+
+- [`fs\file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L900)
+
+  Retrieve the flags that were passed into apr_file_open() when the file was opened.
+
+  **Результат:** apr_int32_t the flags
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_flags_get(f := input_f)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L943) · [apr_file_io.h:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L948)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1046752e221e8a0b).
+
+- [`fs\file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L54)
+
+  return the file name of the current file.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_name_get(new_path := input_new_path; thefile := input_thefile)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L808) · [apr_file_io.h:813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L813)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5bd3395cb8ed3871).
+
+- [`fs\file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L138)
+
+  set the specified file's permission bits.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_perms_set(fname := input_fname; perms := input_perms)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L847) · [apr_file_io.h:859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L859)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_57f929965ebd4766).
+
+- [`fs\file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L711)
+
+  Move the specified file descriptor to a new pool Unlike apr_file_dup2(), this function doesn't do an OS dup() operation on the underlying descriptor; it just moves the descriptor's apr_file_t wrapper to a new pool. The new pool need not be an ancestor of old_file's pool. After calling this function, old_file may not be used
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_setaside(new_file := input_new_file; old_file := input_old_file; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L640) · [apr_file_io.h:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L651)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_27b8c0e3e4ff41ed).
+
+- [`fs\file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L293)
+
+  Truncate the file's length to the specified offset The read/write file offset is repositioned to offset.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_trunc(fp := input_fp; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L935) · [apr_file_io.h:941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L941)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c74c947e0c5d767e).
+
+- [`fs\f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1212)
+
+  Divide a physical drive into some partitions
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_fdisk(pdrv := input_pdrv; ptbl := input_ptbl; work := input_work)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L351) · [ff.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L351)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_ac57f737ccf36558).
+
+- [`fs\f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1114)
+
+  Set current code page
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_setcp(cp := input_cp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L352) · [ff.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L352)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_162b2d1a5b8bec64).
+
+- [`fs\file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L1984)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_free_contents(fc := input_fc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2053](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2053)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_761b154322dc8fd6).
+
+- [`fs\file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L1938)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_has_changed(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2040](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2040)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_dee8d3e8285f6394).
+
+- [`fs\file_move`](../../docs/core_catalog/bindings/fs.lm2#L1694)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_move(existing_filename := input_existing_filename; new_filename := input_new_filename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2060](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2060)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_474004d76d4a09e4).
+
+- [`fs\file_name`](../../docs/core_catalog/bindings/fs.lm2#L1975)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_name(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2038](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2038)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ec3d9848c7b259b0).
+
+- [`fs\file_new`](../../docs/core_catalog/bindings/fs.lm2#L1766)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_new(file := input_file; fd := input_fd; ops := input_ops; filename := input_filename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2025](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2025)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c4b9bf1c4e91af21).
+
+- [`fs\file_skip`](../../docs/core_catalog/bindings/fs.lm2#L1792)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_skip(file := input_file; bytes := input_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2032](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2032)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_6e2ddd6689a36a24).
 
 <a id="purpose-reading"></a>
 ## Чтение и позиционирование
@@ -246,106 +2192,573 @@
 | `buffer`, `size`, `len`, `buf`, `buff`, `nbytes`, `bytes_read`, `destination` | Буфер назначения и запрошенное число байтов. Bytes_read/br или счётчик API принимает фактически прочитанный объём, который может быть меньше запроса. |
 | `offset`, `whence`, `ch`, `offs`, `off`, `ofs`, `fptr`, `where` | Смещение и основание seek, либо место для одного символа. Zero_terminate выбирает добавление NUL в соответствующем варианте чтения строки. |
 
-- [`fs\ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3666)
-- [`fs\StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3838) — Проверить готовность контейнера хранения к использованию.
-- [`fs\SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L4184) — Проверить достижение EOF.
-- [`fs\SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L4308) — Переместить позицию чтения и записи файла.
-- [`fs\SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L4273) — Прочитать данные по файловому дескриптору.
-- [`fs\SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L4462) — Прочитать запись каталога в структуру spifs_dirent.
-- [`fs\SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L4204) — Получить позицию в файле.
-- [`fs\file_eof`](../../docs/core_catalog/bindings/fs.lm2#L454) — Проверить достижение конца файла.
-- [`fs\file_getc`](../../docs/core_catalog/bindings/fs.lm2#L412) — Прочитать символ из указанного файла.
-- [`fs\file_gets`](../../docs/core_catalog/bindings/fs.lm2#L40) — Прочитать строку из указанного файла.
-- [`fs\file_read`](../../docs/core_catalog/bindings/fs.lm2#L675) — Прочитать данные из указанного файла.
-- [`fs\file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L369) — Прочитать данные из файла, заполнив буфер до возврата.
-- [`fs\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L52) — Переместить позицию чтения и записи к указанному байту файла.
-- [`fs\file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L15) — Вернуть символ в указанный поток.
-- [`fs\f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1515)
-- [`fs\f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1372)
-- [`fs\f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1398)
-- [`fs\f_read`](../../docs/core_catalog/bindings/fs.lm2#L1477)
-- [`fs\f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1640)
-- [`fs\gb\file_read`](../../docs/core_catalog/bindings/fs.lm2#L2339)
-- [`fs\file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L2371)
-- [`fs\file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2391)
-- [`fs\file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L2265)
-- [`fs\gb\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2288)
-- [`fs\file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L2463)
-- [`fs\file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2473)
-- [`fs\lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2808)
-- [`fs\lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L3025)
-- [`fs\lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2780)
-- [`fs\lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L3040)
+- [`fs\ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L2997)
+
+  Synchronously read a file from a storage container into a client-provided buffer.
+
+  **Результат:** true if the file was read or false on failure; call SDL_GetError()
+  for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\ReadStorageFile(storage := input_storage; path := input_path; destination := input_destination; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_storage.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L483) · [SDL_storage.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L504)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aa12b3b3e250ad1a).
+
+- [`fs\StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3068)
+
+  Checks if the storage container is ready to use.
+
+  **Результат:** true if the container is ready, false otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\StorageReady(storage := input_storage)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_storage.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L452) · [SDL_storage.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L465)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6408e5f648424621).
+
+- [`fs\SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L3283)
+
+  Check if EOF reached.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_eof(fs := input_fs; fh := input_fh)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:686](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L686) · [spiffs.h:691](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L691)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_cb9acf17835425ae).
+
+- [`fs\SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L3349)
+
+  Moves the read/write file offset. Resulting offset is returned or negative if error. lseek(fs, fd, 0, SPIFFS_SEEK_CUR) will thus return current offset.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_lseek(fs := input_fs; fh := input_fh; offs := input_offs; whence := input_whence)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:473](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L473) · [spiffs.h:483](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L483)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_5cc8653fdc3557d3).
+
+- [`fs\SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L3414)
+
+  Reads from given filehandle.
+
+  **Результат:** number of bytes read, or -1 if error
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_read(fs := input_fs; fh := input_fh; buf := input_buf; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:453](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L453) · [spiffs.h:461](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L461)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_5066c634cb8c45e1).
+
+- [`fs\SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3134)
+
+  Reads a directory into given spifs_dirent struct.
+
+  **Результат:** null if error or end of stream, else given dirent is returned
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_readdir(d := input_d; e := input_e)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:593](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L593) · [spiffs.h:599](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L599)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_b4ad350957b1335f).
+
+- [`fs\SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L3314)
+
+  Get position in file.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_tell(fs := input_fs; fh := input_fh)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:693](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L693) · [spiffs.h:698](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L698)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_fd1061728c57b3a0).
+
+- [`fs\file_eof`](../../docs/core_catalog/bindings/fs.lm2#L920)
+
+  Are we at the end of the file Returns #APR_EOF if we are at the end of file, #APR_SUCCESS otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_eof(fptr := input_fptr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L328) · [apr_file_io.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ac8f030924868b5c).
+
+- [`fs\file_getc`](../../docs/core_catalog/bindings/fs.lm2#L570)
+
+  Read a character from the specified file.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_getc(ch := input_ch; thefile := input_thefile)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L567) · [apr_file_io.h:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L572)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_19695abc2f106907).
+
+- [`fs\file_gets`](../../docs/core_catalog/bindings/fs.lm2#L557)
+
+  Read a line from the specified file The buffer will be NUL-terminated if any characters are stored. The newline at the end of the line will not be stripped.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_gets(str := input_str; len := input_len; thefile := input_thefile)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L581) · [apr_file_io.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L589)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d47bd9b96bb6d82a).
+
+- [`fs\file_read`](../../docs/core_catalog/bindings/fs.lm2#L447)
+
+  Read data from the specified file. apr_file_read() will read up to the specified number of bytes, but never more. If there isn't enough data to fill that number of bytes, all of the available data is read. The third argument is modified to reflect the number of bytes read. If a char was put back into the stream via ungetc, it will be the first character returned.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_read(thefile := input_thefile; buf := input_buf; nbytes := input_nbytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L436) · [apr_file_io.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L453)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7316e6875aa50689).
+
+- [`fs\file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L412)
+
+  Read data from the specified file, ensuring that the buffer is filled before returning. apr_file_read_full() will read up to the specified number of bytes, but never more. If there isn't enough data to fill that number of bytes, then the process/thread will block until it is available or EOF is reached. If a char was put back into the stream via ungetc, it will be the first character returned.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_read_full(thefile := input_thefile; buf := input_buf; nbytes := input_nbytes; bytes_read := input_bytes_read)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L493) · [apr_file_io.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L513)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_df6e4d6aaea5281c).
+
+- [`fs\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L310)
+
+  Move the read/write file offset to a specified byte within a file. #APR_SET -- set the offset to offset #APR_CUR -- add the offset to the current position #APR_END -- add the offset to the current file size The third argument is modified to be the offset the pointer was actually moved to.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_seek(thefile := input_thefile; where := input_where; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L676) · [apr_file_io.h:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L687)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_12cbfb044421a2ec).
+
+- [`fs\file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L266)
+
+  Put a character back onto a specified stream.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_ungetc(ch := input_ch; thefile := input_thefile)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L574) · [apr_file_io.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L579)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_077f3893eb90d63e).
+
+- [`fs\f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1524)
+
+  Get current directory
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_getcwd(buff := input_buff; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L343) · [ff.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L343)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_7191cb83e00d0cab).
+
+- [`fs\f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1539)
+
+  Get a string from the file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_gets(buff := input_buff; len := input_len; fp := input_fp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L356) · [ff.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L356)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_0f9485a2f0b0de64).
+
+- [`fs\f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1430)
+
+  Move file pointer of the file object
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_lseek(fp := input_fp; ofs := input_ofs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L327) · [ff.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L327)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_52fdb19ad85e85a2).
+
+- [`fs\f_read`](../../docs/core_catalog/bindings/fs.lm2#L1511)
+
+  Read data from the file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_read(fp := input_fp; buff := input_buff; btr := input_btr; br := input_br)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L325) · [ff.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L325)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_59fbb6e1ff4223b9).
+
+- [`fs\f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1385)
+
+  Read a directory item
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_readdir(dp := input_dp; fno := input_fno)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L332) · [ff.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L332)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_4d5f0efef7654c48).
+
+- [`fs\gb\file_read`](../../docs/core_catalog/bindings/fs.lm2#L1894)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_read(file := input_file; buffer := input_buffer; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2035](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2035)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_144a5a6b55ac0d77).
+
+- [`fs\file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L1910)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_read_at(file := input_file; buffer := input_buffer; size := input_size; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2028](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2028)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_6df142cd4568c230).
+
+- [`fs\file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L1928)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_read_at_check(file := input_file; buffer := input_buffer; size := input_size; offset := input_offset; bytes_read := input_bytes_read)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2026](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2026)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_4266d094b7a15631).
+
+- [`fs\file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L1736)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_read_contents(a := input_a; zero_terminate := input_zero_terminate; filepath := input_filepath)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2052](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2052)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_116d1014a0058092).
+
+- [`fs\gb\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L1803)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_seek(file := input_file; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2030](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2030)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_50077bcd4d58b0e3).
+
+- [`fs\file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L1956)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_seek_to_end(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2031](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2031)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0aaf7e7296ef4ae3).
+
+- [`fs\file_tell`](../../docs/core_catalog/bindings/fs.lm2#L1966)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_tell(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2033](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2033)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_bc5e55abee7354fd).
+
+- [`fs\lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2546)
+
+  Read data from file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_file_read(lfs := input_lfs; file := input_file; buffer := input_buffer; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:610](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L610) · [lfs.h:614](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L614)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_10fd33f8982a93bb).
+
+- [`fs\lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2437)
+
+  Change the position of the file to the beginning of the file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_file_rewind(lfs := input_lfs; file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:648](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L648) · [lfs.h:652](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L652)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_1ce652a11d5ec996).
+
+- [`fs\lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2476)
+
+  Change the position of the file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_file_seek(lfs := input_lfs; file := input_file; off := input_off; whence := input_whence)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:628](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L628) · [lfs.h:632](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L632)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_fd0262a1d612a677).
+
+- [`fs\lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2418)
+
+  Return the position of the file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_file_tell(lfs := input_lfs; file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:642](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L642) · [lfs.h:646](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L646)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_695b3e309f358952).
 
 <a id="example-capi_5066c634cb8c45e1"></a>
-### Пример: `fs\SPIFFS_read`
+### Шаблон вызова: `fs\SPIFFS_read`
 
-Чтение файла из трёх байтов LMX с возвратом C-значения длины 3.
+Чтение файла из трёх байтов LMX с возвратом числа прочитанных байтов 3.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        @c.spiffs: fs
+        c.spiffs_file: fh
+        @: buf
+        c.s32_t: len
+        return: c.s32_t
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: fs\spiffs\prepared\SPIFFS_read(request := activeRequest)
+            return: fs\SPIFFS_read(fs := fs; fh := fh; buf := buf; len := len)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_fs` | Успешно смонтированный экземпляр SPIFFS, принадлежащий примеру и размещённый в тестовой RAM. |
-| `arg_fh` | Корректный доступный для чтения дескриптор в начале файла, содержащего ровно `LMX`. |
-| `arg_buf` | Допустимый доступный для записи трёхбайтовый буфер. |
-| `arg_len` | `3` — Максимальная длина чтения. |
+| `fs` | A successfully mounted fixture-owned SPIFFS instance backed by test RAM. |
+| `fh` | A valid readable descriptor positioned at the start of a file whose exact content is LMX. |
+| `buf` | An admitted writable three-byte buffer. |
+| `len` | `3` — Maximum read length. |
 
-Условия примера:
+Условия этого примера:
 
-- Используйте закреплённый `spiffs_config.h`, соответствующие разрядности typedef и callback чтения, записи и стирания для тестовой области памяти.
-- Перед чтением пример проверяет монтирование, создание и повторное открытие файла. Callback завершаются синхронно.
-- Пример владеет состоянием файловой системы, рабочими буферами и дескриптором. Закройте дескриптор до размонтирования. Реальное flash-устройство не меняется.
+- Use the pinned spiffs_config.h, matching typedef widths, and read/write/erase callbacks over a test memory region.
+- The fixture verifies mount, file creation and reopen results before admitting the read; callbacks complete synchronously.
+- The fixture owns the filesystem state, working buffers and descriptor. Close the descriptor before unmounting; no real flash device is altered.
 
-В проверке примера ожидается: `3`.
+Проверка ожидает нативный результат: `3`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lmx#L64) · [Тест на LMX](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lmx#L90)
+Проверка наблюдает результат и выходные данные:
+
+| Наблюдение | Ожидается |
+| --- | --- |
+| The three file bytes; no terminator is added. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[76, 77, 88]` |
+
+[Пример LMX](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2#L66) · [Проверка LMX](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2#L88)
+
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="example-capi_59fbb6e1ff4223b9"></a>
-### Пример: `fs\f_read`
+### Шаблон вызова: `fs\f_read`
 
 Чтение трёхбайтового файла LMX в четырёхбайтовый буфер с проверкой FR_OK и числа прочитанных байтов 3.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        @c.FIL: fp
+        @: buff
+        c.UINT: btr
+        @c.UINT: br
+        return: c.FRESULT
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: fs\fatfs\prepared\f_read(request := activeRequest)
+            return: fs\f_read(fp := fp; buff := buff; btr := btr; br := br)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_fp` | Корректный открытый `FIL` со смещением 0 для принадлежащего примеру файла только для чтения, содержащего ровно байты `LMX`. |
-| `arg_buff` | Допустимый доступный для записи четырёхбайтовый буфер назначения. |
-| `arg_btr` | `4` — Требуемое максимальное число байтов. |
-| `arg_br` | Доступная для записи выходная ячейка нативного `UINT` для числа байтов. |
+| `fp` | A valid open FIL at offset zero for a fixture-owned read-only file containing exactly the bytes LMX. |
+| `buff` | An admitted writable four-byte destination buffer. |
+| `btr` | `4` — Requested maximum byte count. |
+| `br` | A writable native UINT output slot for the byte count. |
 
-Условия примера:
+Условия этого примера:
 
-- Используйте том в RAM либо изолированный тестовый том с закреплённым `ffconf.h` и соответствующей реализацией `diskio`. Реальная файловая система не переформатируется.
-- Перед выполнением запроса проверьте результаты монтирования и открытия файла.
-- Пример владеет смонтированным томом и `FIL`. Файл должен оставаться открытым до завершения вызова; затем закройте его и размонтируйте том через FatFs.
+- Use a RAM-backed or isolated test volume with the retained ffconf.h and matching diskio implementation; no real filesystem is reformatted.
+- Check mount and file-open results before calling the file operation.
+- The fixture owns the mounted volume and FIL. Keep the file open through the call, then close and unmount via FatFs.
 
-В проверке примера ожидается: `0`.
+Проверка ожидает нативный результат: `0`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lmx#L65) · [Тест на LMX](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lmx#L96)
+Проверка наблюдает результат и выходные данные:
+
+| Наблюдение | Ожидается |
+| --- | --- |
+| EOF truncates the requested count to the three bytes actually available. | `3` |
+| The file's exact bytes; the API does not append a string terminator. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[76, 77, 88]` |
+
+[Пример LMX](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2#L67) · [Проверка LMX](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2#L95)
+
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="purpose-writing"></a>
 ## Запись и изменение файлов
@@ -359,51 +2772,716 @@ Examples:
 | `size`, `buffer`, `nbytes`, `buf`, `bytes_written`, `vec`, `nvec`, `source` | Исходные байты и их число; bytes_written/bf принимает реально записанный объём. Vec/nvec задаёт массив буферов для writev. |
 | `str`, `offset`, `varargs`, `fsz`, `new_size`, `format`, `ch` | Позиция записи или новый размер файла; format/varargs и str/ch задают форматируемый текст, строку или символ. |
 
-- [`fs\CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L3771)
-- [`fs\CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3850) — Скопировать файл внутри контейнера хранения с поддержкой записи.
-- [`fs\WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3679) — Синхронно записать файл из памяти клиента в контейнер хранения.
-- [`fs\SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L4189) — Записать все отложенные изменения файла из cache.
-- [`fs\SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L4194) — Удалить файл по дескриптору.
-- [`fs\SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L4335) — Усечь файл до указанного размера.
-- [`fs\SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L4549) — Удалить файл по пути.
-- [`fs\SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L4538)
-- [`fs\SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L4278) — Записать данные по файловому дескриптору.
-- [`fs\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L330) — Скопировать указанный файл в другой файл.
-- [`fs\file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L648) — Записать на диск все изменённые данные файла.
-- [`fs\file_flush`](../../docs/core_catalog/bindings/fs.lm2#L653) — Сбросить файловый буфер.
-- [`fs\file_link`](../../docs/core_catalog/bindings/fs.lm2#L465) — Создать жёсткую ссылку на указанный файл.
-- [`fs\file_printf`](../../docs/core_catalog/bindings/fs.lm2#L213) — Записать строку в файл по формату printf.
-- [`fs\file_putc`](../../docs/core_catalog/bindings/fs.lm2#L10) — Записать символ в указанный файл.
-- [`fs\file_puts`](../../docs/core_catalog/bindings/fs.lm2#L596) — Записать строку в указанный файл.
-- [`fs\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L573) — Удалить указанный файл.
-- [`fs\file_rename`](../../docs/core_catalog/bindings/fs.lm2#L477) — Переименовать указанный файл.
-- [`fs\file_sync`](../../docs/core_catalog/bindings/fs.lm2#L658) — Записать на диск все изменённые данные и метаданные файла.
-- [`fs\file_write`](../../docs/core_catalog/bindings/fs.lm2#L680) — Записать данные в указанный файл.
-- [`fs\file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L382) — Записать все переданные данные в указанный файл до возврата.
-- [`fs\file_writev`](../../docs/core_catalog/bindings/fs.lm2#L395) — Записать данные массива iovec в указанный файл.
-- [`fs\file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L400) — Записать весь массив iovec в указанный файл до возврата.
-- [`fs\f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1411)
-- [`fs\f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1386)
-- [`fs\f_printf`](../../docs/core_catalog/bindings/fs.lm2#L1424)
-- [`fs\f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1359)
-- [`fs\f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1791)
-- [`fs\f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1780)
-- [`fs\f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1679)
-- [`fs\f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1684)
-- [`fs\f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1729)
-- [`fs\f_write`](../../docs/core_catalog/bindings/fs.lm2#L1490)
-- [`fs\gb\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2357)
-- [`fs\gb\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L2499)
-- [`fs\file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2299)
-- [`fs\gb\file_write`](../../docs/core_catalog/bindings/fs.lm2#L2344)
-- [`fs\file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L2376)
-- [`fs\file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2405)
-- [`fs\lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L3035)
-- [`fs\lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2853)
-- [`fs\lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2813)
-- [`fs\lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L3079)
-- [`fs\lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2866)
-- [`fs\lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L3063)
+- [`fs\CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L2709)
+
+  Copy a file.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\CopyFile(oldpath := input_oldpath; newpath := input_newpath)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_filesystem.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L412) · [SDL_filesystem.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L454)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_488ec7a9ef294808).
+
+- [`fs\CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L2948)
+
+  Copy a file in a writable storage container.
+
+  **Результат:** true on success or false on failure; call SDL_GetError() for more
+  information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\CopyStorageFile(storage := input_storage; oldpath := input_oldpath; newpath := input_newpath)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_storage.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L596) · [SDL_storage.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L609)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_591e50dac0874ec8).
+
+- [`fs\WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L2932)
+
+  Synchronously write a file from client memory into a storage container.
+
+  **Результат:** true if the file was written or false on failure; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\WriteStorageFile(storage := input_storage; path := input_path; source := input_source; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_storage.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L506) · [SDL_storage.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L522)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_95b9256cd3268895).
+
+- [`fs\SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L3290)
+
+  Flushes all pending write operations from cache for given file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_fflush(fs := input_fs; fh := input_fh)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:524](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L524) · [spiffs.h:529](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L529)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_cbcbaa717885764c).
+
+- [`fs\SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L3297)
+
+  Removes a file by filehandle
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_fremove(fs := input_fs; fh := input_fh)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:492](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L492) · [spiffs.h:497](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L497)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_b0f084af325fcfbc).
+
+- [`fs\SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L3365)
+
+  Truncates a file at given size
+
+  **Результат:** 0 on success, error code otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_ftruncate(fs := input_fs; fh := input_fh; new_size := input_new_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:499](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L499) · [spiffs.h:506](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L506)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_00062190d14f2844).
+
+- [`fs\SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3147)
+
+  Removes a file by path
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_remove(fs := input_fs; path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:485](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L485) · [spiffs.h:490](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L490)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_d73c4f68368b6d7d).
+
+- [`fs\SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3242)
+
+  Renames a file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_rename(fs := input_fs; old := input_old; newPath := input_newPath)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:538](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L538) · [spiffs.h:544](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L544)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_4fdf5f03beb3949b).
+
+- [`fs\SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L3424)
+
+  Writes to given filehandle.
+
+  **Результат:** number of bytes written, or -1 if error
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_write(fs := input_fs; fh := input_fh; buf := input_buf; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:463](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L463) · [spiffs.h:471](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L471)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_9d3ee9e9dc17d877).
+
+- [`fs\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L200)
+
+  Copy the specified file to another file. The new file does not need to exist, it will be created if required.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_copy(from_path := input_from_path; to_path := input_to_path; perms := input_perms; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L291) · [apr_file_io.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L303)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_622f6a0911a2975c).
+
+- [`fs\file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L940)
+
+  Transfer all file modified data to disk.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_datasync(thefile := input_thefile)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L611) · [apr_file_io.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L615)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0a844364560d5893).
+
+- [`fs\file_flush`](../../docs/core_catalog/bindings/fs.lm2#L946)
+
+  Flush the file's buffer.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_flush(thefile := input_thefile)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L599) · [apr_file_io.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L603)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_16b398c43792622f).
+
+- [`fs\file_link`](../../docs/core_catalog/bindings/fs.lm2#L20)
+
+  Create a hard link to the specified file. Both files must reside on the same device.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_link(from_path := input_from_path; to_path := input_to_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L282) · [apr_file_io.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L288)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7a67f89a6fdcaa8e).
+
+- [`fs\file_printf`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6556b8497bfb4ee7)
+
+  Write a string to a file using a printf format. ... The values to substitute in the format string
+
+  **Результат:** The number of bytes written
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [apr_file_io.h:836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L836) · [apr_file_io.h:843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L843)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6556b8497bfb4ee7).
+
+- [`fs\file_putc`](../../docs/core_catalog/bindings/fs.lm2#L259)
+
+  Write a character into the specified file.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_putc(ch := input_ch; thefile := input_thefile)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L560) · [apr_file_io.h:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L565)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dabc8e32d904d8aa).
+
+- [`fs\file_puts`](../../docs/core_catalog/bindings/fs.lm2#L213)
+
+  Write the string into the specified file.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_puts(str := input_str; thefile := input_thefile)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L592) · [apr_file_io.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L597)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8b179abc63941d00).
+
+- [`fs\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L246)
+
+  Delete the specified file. If the file is open, it won't be removed until all instances are closed.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_remove(path := input_path; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L260) · [apr_file_io.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L267)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_70800fd3450d4b86).
+
+- [`fs\file_rename`](../../docs/core_catalog/bindings/fs.lm2#L168)
+
+  Rename the specified file.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_rename(from_path := input_from_path; to_path := input_to_path; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L269) · [apr_file_io.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L278)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_03437c3735bb5f9b).
+
+- [`fs\file_sync`](../../docs/core_catalog/bindings/fs.lm2#L952)
+
+  Transfer all file modified data and metadata to disk.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_sync(thefile := input_thefile)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L605) · [apr_file_io.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L609)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2eba101bfc2753c6).
+
+- [`fs\file_write`](../../docs/core_catalog/bindings/fs.lm2#L377)
+
+  Write data to the specified file. apr_file_write() will write up to the specified number of bytes, but never more. If the OS cannot write that many bytes, it will write as many as it can. The third argument is modified to reflect the * number of bytes written.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_write(thefile := input_thefile; buf := input_buf; nbytes := input_nbytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L456) · [apr_file_io.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L471)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bb33ed27d5708a6e).
+
+- [`fs\file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L360)
+
+  Write data to the specified file, ensuring that all of the data is written before returning. apr_file_write_full() will write up to the specified number of bytes, but never more. If the OS cannot write that many bytes, the process/thread will block until they can be written. Exceptional error such as "out of space" or "pipe closed" will terminate with an error.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_write_full(thefile := input_thefile; buf := input_buf; nbytes := input_nbytes; bytes_written := input_bytes_written)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L517) · [apr_file_io.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L537)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_defbdecafd6ab312).
+
+- [`fs\file_writev`](../../docs/core_catalog/bindings/fs.lm2#L329)
+
+  Write data from iovec array to the specified file. It is possible for both bytes to be written and an error to be returned. #APR_EINTR is never returned.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_writev(thefile := input_thefile; vec := input_vec; nvec := input_nvec; nbytes := input_nbytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L474) · [apr_file_io.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L489)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3886f11bc50ef52a).
+
+- [`fs\file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L340)
+
+  Write data from iovec array to the specified file, ensuring that all of the data is written before returning. apr_file_writev_full() is available even if the underlying operating system doesn't provide writev().
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_writev_full(thefile := input_thefile; vec := input_vec; nvec := input_nvec; nbytes := input_nbytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L543) · [apr_file_io.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L556)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_263aea955ed78401).
+
+- [`fs\f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1445)
+
+  Allocate a contiguous block to the file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_expand(fp := input_fp; fsz := input_fsz; opt := input_opt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L348) · [ff.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L348)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_d54c3636327add94).
+
+- [`fs\f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1462)
+
+  Forward data to the stream
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_forward(fp := input_fp; func := input_func; btf := input_btf; bf := input_bf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L347) · [ff.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L347)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_b164a46a855ab0ee).
+
+- [`fs\f_printf`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_2dd15c3e258451ba)
+
+  Put a formatted string to the file
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [ff.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L355) · [ff.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L355)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_2dd15c3e258451ba).
+
+- [`fs\f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1238)
+
+  Put a character to the file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_putc(c := input_c; fp := input_fp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L353) · [ff.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L353)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_0a164f301bf89b8c).
+
+- [`fs\f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1324)
+
+  Put a string to the file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_puts(str := input_str; cp := input_cp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L354) · [ff.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L354)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_d1566d0689001688).
+
+- [`fs\f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1137)
+
+  Rename/Move a file or directory
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_rename(path_old := input_path_old; path_new := input_path_new)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L337) · [ff.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L337)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_88250c5e2d917287).
+
+- [`fs\f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1587)
+
+  Flush cached data of the writing file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_sync(fp := input_fp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L329) · [ff.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L329)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_70c715ab40f8b4d8).
+
+- [`fs\f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1593)
+
+  Truncate the file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_truncate(fp := input_fp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L328) · [ff.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L328)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_414c58f1bb7b512d).
+
+- [`fs\f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1165)
+
+  Delete an existing file or directory
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_unlink(path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L336) · [ff.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L336)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_cb32b6184aa1540f).
+
+- [`fs\f_write`](../../docs/core_catalog/bindings/fs.lm2#L1494)
+
+  Write data to the file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_write(fp := input_fp; buff := input_buff; btw := input_btw; bw := input_bw)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L326) · [ff.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L326)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_39ebf2fc77beda30).
+
+- [`fs\gb\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L1750)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_copy(existing_filename := input_existing_filename; new_filename := input_new_filename; fail_if_exists := input_fail_if_exists)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2059](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2059)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_1559058ac8a22cb6).
+
+- [`fs\gb\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L1703)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_remove(filename := input_filename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2061](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2061)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a60b72607ee02635).
+
+- [`fs\file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1814)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_truncate(file := input_file; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2039](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2039)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7fa0e0d40894c993).
+
+- [`fs\gb\file_write`](../../docs/core_catalog/bindings/fs.lm2#L1864)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_write(file := input_file; buffer := input_buffer; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2036](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2036)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e49789aceb5d7098).
+
+- [`fs\file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L1880)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_write_at(file := input_file; buffer := input_buffer; size := input_size; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2029](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2029)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_96319c4b6766be36).
+
+- [`fs\file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L1850)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_write_at_check(file := input_file; buffer := input_buffer; size := input_size; offset := input_offset; bytes_written := input_bytes_written)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2027](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2027)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_24ae88842ef7d9bb).
+
+- [`fs\lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2444)
+
+  Synchronize a file on storage
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_file_sync(lfs := input_lfs; file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:604](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L604) · [lfs.h:608](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L608)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_fbd86351756b9f08).
+
+- [`fs\lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2459)
+
+  Truncates the size of the file to the specified size
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_file_truncate(lfs := input_lfs; file := input_file; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:636](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L636) · [lfs.h:639](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L639)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_aaa6f67f738228e6).
+
+- [`fs\lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2493)
+
+  Write data to file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_file_write(lfs := input_lfs; file := input_file; buffer := input_buffer; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:618](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L618) · [lfs.h:624](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L624)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_9de086690de004a7).
+
+- [`fs\lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2193)
+
+  Removes a file or directory
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_remove(lfs := input_lfs; path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:506](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L506) · [lfs.h:510](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L510)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_7e16810b5cc7fb9c).
+
+- [`fs\lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2208)
+
+  Removes a custom attribute
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_removeattr(lfs := input_lfs; path := input_path; type := input_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:557](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L557) · [lfs.h:562](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L562)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_605604dc0f4d5f20).
+
+- [`fs\lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2223)
+
+  Rename or move a file or directory
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_rename(lfs := input_lfs; oldpath := input_oldpath; newpath := input_newpath)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:514](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L514) · [lfs.h:520](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L520)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_165f07a9105c62e7).
 
 <a id="purpose-metadata"></a>
 ## Атрибуты, права и сведения о файлах
@@ -416,33 +3494,436 @@ Examples:
 | `path`, `filepath`, `fname`, `name` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `finfo`, `fno`, `meta`, `wanted`, `timeout`, `buffer`, `size`, `info` | Метаданные/атрибуты файла и маска запрашиваемых полей; mtime задаёт время изменения, total/used получают ёмкость и занятый объём хранилища. |
 
-- [`fs\GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3895) — Получить размер файла внутри контейнера хранения.
-- [`fs\SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L4372) — Получить сведения о файле по дескриптору.
-- [`fs\SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L4360) — Обновить метаданные файла.
-- [`fs\SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L4573)
-- [`fs\SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L4561) — Получить сведения о файле по пути.
-- [`fs\SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L4526) — Обновить метаданные файла.
-- [`fs\file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L643) — Получить размер буфера файлового дескриптора APR.
-- [`fs\file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L137) — Получить сведения об указанном файле.
-- [`fs\file_lock`](../../docs/core_catalog/bindings/fs.lm2#L27) — Установить блокировку открытого файла.
-- [`fs\file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L149) — Задать время последнего изменения файла.
-- [`fs\file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L712) — Получить тайм-аут канала или его режим блокировки.
-- [`fs\file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L86) — Задать тайм-аут канала или режим блокировки.
-- [`fs\file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L663) — Снять установленные блокировки файла.
-- [`fs\stat`](../../docs/core_catalog/bindings/fs.lm2#L299) — Получить сведения об указанном файле.
-- [`fs\f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1503)
-- [`fs\f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1740)
-- [`fs\f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1745)
-- [`fs\file_exists`](../../docs/core_catalog/bindings/fs.lm2#L2509)
-- [`fs\file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L2514)
-- [`fs\file_size`](../../docs/core_catalog/bindings/fs.lm2#L2468)
-- [`fs\get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1570)
-- [`fs\lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L3030)
-- [`fs\lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L2932)
-- [`fs\lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L3051)
-- [`fs\lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2881)
-- [`fs\lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2886)
-- [`fs\lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L3091)
+- [`fs\GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3013)
+
+  Query the size of a file within a storage container.
+
+  **Результат:** true if the file could be queried or false on failure; call
+  SDL_GetError() for more information.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\sdl\GetStorageFileSize(storage := input_storage; path := input_path; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_storage.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L467) · [SDL_storage.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L481)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_12abf134a1feb7ab).
+
+- [`fs\SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L3464)
+
+  Gets file status by filehandle
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_fstat(fs := input_fs; fh := input_fh; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:516](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L516) · [spiffs.h:522](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L522)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_5234e69ce0b9efd2).
+
+- [`fs\SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L3329)
+
+  Updates file's metadata
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_fupdate_meta(fs := input_fs; fh := input_fh; meta := input_meta)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:555](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L555) · [spiffs.h:561](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L561)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_460b0907e5239997).
+
+- [`fs\SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L3614)
+
+  Returns number of total bytes available and number of used bytes. This is an estimation, and depends on if there a many files with little data or few files with much data. NB: If used number of bytes exceeds total bytes, a SPIFFS_check should run. This indicates a power loss in midst of things. In worst case (repeated powerlosses in mending or gc) you might have to delete some files.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_info(fs := input_fs; total := input_total; used := input_used)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:607](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L607) · [spiffs.h:619](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L619)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_2736da3112d6b159).
+
+- [`fs\SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3194)
+
+  Gets file status by path
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_stat(fs := input_fs; path := input_path; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:508](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L508) · [spiffs.h:514](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L514)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_3e398e7ee15d5ca2).
+
+- [`fs\SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3209)
+
+  Updates file's metadata
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_update_meta(fs := input_fs; name := input_name; meta := input_meta)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:547](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L547) · [spiffs.h:553](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L553)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_ecabda1cb65f9601).
+
+- [`fs\file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L930)
+
+  Get the size of any buffer for the specified apr file handle
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_buffer_size_get(thefile := input_thefile)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L670) · [apr_file_io.h:674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L674)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2e8365ad0dce8f9f).
+
+- [`fs\file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L523)
+
+  get the specified file's stats.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_info_get(finfo := input_finfo; wanted := input_wanted; thefile := input_thefile)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L924) · [apr_file_io.h:930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L930)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_52bf3629dbf4a40b).
+
+- [`fs\file_lock`](../../docs/core_catalog/bindings/fs.lm2#L392)
+
+  Establish a lock on the specified, open file. The lock may be advisory or mandatory, at the discretion of the platform. The lock applies to the file as a whole, rather than a specific range. Locks are established on a per-thread/process basis; a second lock by the same thread will not block.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_lock(thefile := input_thefile; type := input_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L789) · [apr_file_io.h:798](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L798)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a143e04bc1047cbc).
+
+- [`fs\file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L153)
+
+  Set the mtime of the specified file.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_mtime_set(fname := input_fname; mtime := input_mtime; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L883) · [apr_file_io.h:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L891)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bdefca3781d3a09d).
+
+- [`fs\file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L476)
+
+  Get the timeout value for a pipe or manipulate the blocking state.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_pipe_timeout_get(thepipe := input_thepipe; timeout := input_timeout)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L770) · [apr_file_io.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L775)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_12df88ef2f19ba88).
+
+- [`fs\file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L280)
+
+  Set the timeout value for a pipe or manipulate the blocking state.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_pipe_timeout_set(thepipe := input_thepipe; timeout := input_timeout)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L778) · [apr_file_io.h:784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L784)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dab7da466f853bde).
+
+- [`fs\file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L958)
+
+  Remove any outstanding locks on the file.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\file_unlock(thefile := input_thefile)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_io.h:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L800) · [apr_file_io.h:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L804)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bb8e3cd0d573fbdb).
+
+- [`fs\stat`](../../docs/core_catalog/bindings/fs.lm2#L541)
+
+  get the specified file's stats. The file is specified by filename, instead of using a pre-opened file.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\apr\stat(finfo := input_finfo; fname := input_fname; wanted := input_wanted; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_file_info.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L215) · [apr_file_info.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L229)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_87070d34a5343c60).
+
+- [`fs\f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1266)
+
+  Change attribute of a file/dir
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_chmod(path := input_path; attr := input_attr; mask := input_mask)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L339) · [ff.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L339)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_cede3b1efc930057).
+
+- [`fs\f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1337)
+
+  Get file status
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_stat(path := input_path; fno := input_fno)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L338) · [ff.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_04909a77c6946780).
+
+- [`fs\f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1296)
+
+  Change timestamp of a file/dir
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\f_utime(path := input_path; fno := input_fno)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L340) · [ff.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L340)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_423a51211db1ed86).
+
+- [`fs\file_exists`](../../docs/core_catalog/bindings/fs.lm2#L1713)
+
+  Should these have different na,es as they do not take in a gbFile * ???
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_exists(filepath := input_filepath)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2056](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2056) · [gb.h:2057](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2057)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3a32827dc94ed59b).
+
+- [`fs\file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L1722)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_last_write_time(filepath := input_filepath)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2058](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2058)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b14ce91ae27718ea).
+
+- [`fs\file_size`](../../docs/core_catalog/bindings/fs.lm2#L1961)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\gb\file_size(file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:2037](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2037)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a7fae2b54f384058).
+
+- [`fs\get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1549)
+
+  RTC function (provided by user)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\get_fattime()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [ff.h:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L376) · [ff.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L378)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_6ece739b2b358b5c).
+
+- [`fs\lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2411)
+
+  Return the size of the file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_file_size(lfs := input_lfs; file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:654](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L654) · [lfs.h:658](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L658)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_184f71b945ba3346).
+
+- [`fs\lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L2567)
+
+  Finds the current size of the filesystem
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_fs_size(lfs := input_lfs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:719](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L719) · [lfs.h:725](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L725)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_2b2c64b0a60be730).
+
+- [`fs\lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2321)
+
+  Filesystem-level filesystem operations
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_fs_stat(lfs := input_lfs; fsinfo := input_fsinfo)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:711](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L711) · [lfs.h:717](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L717)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_d3841decb195e8a7).
+
+- [`fs\lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2257)
+
+  Get a custom attribute
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_getattr(lfs := input_lfs; path := input_path; type := input_type; buffer := input_buffer; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:529](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L529) · [lfs.h:541](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L541)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_980354c31342d150).
+
+- [`fs\lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2276)
+
+  Set custom attributes
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_setattr(lfs := input_lfs; path := input_path; type := input_type; buffer := input_buffer; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:545](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L545) · [lfs.h:552](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L552)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_9c2b2494b2cf7a90).
+
+- [`fs\lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2238)
+
+  Find info about a file or directory
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_stat(lfs := input_lfs; path := input_path; info := input_info)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs.h:523](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L523) · [lfs.h:527](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L527)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_627816752992aa9c).
 
 <a id="purpose-support"></a>
 ## Буферы, память и преобразования
@@ -454,71 +3935,565 @@ Examples:
 | `fs`, `fh` | Файловая система, storage или открытый файл/каталог. Дескриптор продолжают использовать с тем API, которое его открыло. |
 | `a`, `b`, `cp`, `uni`, `alignment`, `size`, `oem`, `num_pages` | Размеры/выравнивание служебных областей, карта страниц и диапазон байтов либо преобразуемый символ кодовой страницы. CRC получает байты и предыдущее состояние суммы. |
 
-- [`fs\SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L4248)
-- [`fs\SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L4237)
-- [`fs\SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L4168) — Вычислить число элементов spiffs_page_ix в буфере для отображения заданного объёма данных файла.
-- [`fs\SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L4477)
-- [`fs\SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L4482)
-- [`fs\SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4294) — Связать индекс первого уровня с указанной картой в памяти.
-- [`fs\SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L4215) — Вычислить объём данных файла в байтах, который можно отобразить буфером с заданным числом элементов spiffs_page_ix.
-- [`fs\SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L4347) — Изменить смещение карты индекса, заданной через SPIFFS_ix_map.
-- [`fs\SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L4199) — Отсоединить карту индекса от файлового дескриптора.
-- [`fs\ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1818)
-- [`fs\ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1704)
-- [`fs\ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1332)
-- [`fs\ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1337)
-- [`fs\ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1342)
-- [`fs\ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1347)
-- [`fs\ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1592)
-- [`fs\ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1613)
-- [`fs\ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1602)
-- [`fs\lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L3164)
-- [`fs\lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L3169)
-- [`fs\lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L2911)
-- [`fs\lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L3123)
-- [`fs\lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L3101)
-- [`fs\lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L3128)
-- [`fs\lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L3133)
-- [`fs\lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L3112)
-- [`fs\lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L3180)
-- [`fs\lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L3185)
-- [`fs\lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L3138)
-- [`fs\lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L3143)
-- [`fs\lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L3190)
-- [`fs\lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L3148)
-- [`fs\lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L3153)
+- [`fs\SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L3553)
+
+  Returns number of bytes needed for the cache buffer given amount of cache pages.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_buffer_bytes_for_cache(fs := input_fs; num_pages := input_num_pages)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:811](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L811) · [spiffs.h:815](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L815)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_987d276ada44983a).
+
+- [`fs\SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L3541)
+
+  Returns number of bytes needed for the filedescriptor buffer given amount of file descriptors.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(fs := input_fs; num_descs := input_num_descs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:804](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L804) · [spiffs.h:808](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L808)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_cbd45b4bc8c53f12).
+
+- [`fs\SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L3514)
+
+  Utility function to get number of spiffs_page_ix entries a map buffer must contain on order to map given amount of file data in bytes. See function SPIFFS_ix_map and SPIFFS_ix_map_entries_to_bytes.
+
+  **Результат:** needed number of elements in a spiffs_page_ix array needed to
+  map given amount of bytes in a file
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_bytes_to_ix_map_entries(fs := input_fs; bytes := input_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:770](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L770) · [spiffs.h:779](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L779)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_faad740fc7c28d8f).
+
+- [`fs\SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L3662)
+
+  Clears last error.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_clearerr(fs := input_fs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:570](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L570) · [spiffs.h:574](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L574)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_cbb5602700c22c54).
+
+- [`fs\SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L3631)
+
+  Returns last error of last file operation.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_errno(fs := input_fs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:564](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L564) · [spiffs.h:568](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_064dc8b54420982e).
+
+- [`fs\SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L3449)
+
+  Maps the first level index lookup to a given memory map. This will make reading big files faster, as the memory map will be used for looking up data pages instead of searching for the indices on the physical medium. When mapping, all affected indicies are found and the information is copied to the array. Whole file or only parts of it may be mapped. The index map will cover file contents from argument offset until and including arguments (offset+len). It is valid to map a longer range than the current file size. The map will then be populated when the file grows. On garbage collections and file data page movements, the map array will be automatically updated. Do not tamper with the map array, as this contains the references to the data pages. Modifying it from outside will corrupt any future readings using this file descriptor. The map will no longer be used when the file descriptor closed or the file is unmapped. This can be useful to get faster and more deterministic timing when reading large files, or when seeking and reading a lot within a file.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_ix_map(fs := input_fs; fh := input_fh; map := input_map; offset := input_offset; len := input_len; map_buf := input_map_buf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:718](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L718) · [spiffs.h:745](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L745)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_e299f66c1cbf6e30).
+
+- [`fs\SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L3529)
+
+  Utility function to amount of file data bytes that can be mapped when mapping a file with buffer having given number of spiffs_page_ix entries. See function SPIFFS_ix_map and SPIFFS_bytes_to_ix_map_entries.
+
+  **Результат:** amount of file data in bytes that can be mapped given a map
+  buffer having given amount of spiffs_page_ix entries
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_ix_map_entries_to_bytes(fs := input_fs; map_page_ix_entries := input_map_page_ix_entries)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:781](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L781) · [spiffs.h:790](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L790)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_fd36db41e0b707f7).
+
+- [`fs\SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L3380)
+
+  Moves the offset for the index map given in function SPIFFS_ix_map. Parts or all of the map buffer will repopulated.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_ix_remap(fs := input_fs; fh := input_fh; offs := input_offs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:761](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L761) · [spiffs.h:768](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L768)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_9164d3b0c2a61b3a).
+
+- [`fs\SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L3307)
+
+  Unmaps the index lookup from this filehandle. All future readings will proceed as normal, requiring reading of the first level indices from physical media. The map and map buffer given in function SPIFFS_ix_map will no longer be referenced by spiffs. It is not strictly necessary to unmap a file before closing it, as closing a file will automatically unmap it.
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\spiffs\SPIFFS_ix_unmap(fs := input_fs; fh := input_fh)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [spiffs.h:748](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L748) · [spiffs.h:759](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L759)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_0a84ba82c555a96d).
+
+- [`fs\ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1103)
+
+  Allocate memory block
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\ff_memalloc(msize := input_msize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L394) · [ff.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L394)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_16f5f86e9828ccbc).
+
+- [`fs\ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1559)
+
+  Free memory block
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\ff_memfree(mblock := input_mblock)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L395) · [ff.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L395)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_db041e9eb754e70b).
+
+- [`fs\ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1176)
+
+  Create a sync object
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\ff_mutex_create(vol := input_vol)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L398) · [ff.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L398)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_70763e2c8a569165).
+
+- [`fs\ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1191)
+
+  Delete a sync object
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\ff_mutex_delete(vol := input_vol)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L399) · [ff.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L399)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_20112cada1e07768).
+
+- [`fs\ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1197)
+
+  Unlock sync object
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\ff_mutex_give(vol := input_vol)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L401) · [ff.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L401)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_c9bc79d5ae9498a9).
+
+- [`fs\ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1182)
+
+  Lock sync object
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\ff_mutex_take(vol := input_vol)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L400) · [ff.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L400)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_399423854342c596).
+
+- [`fs\ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1251)
+
+  LFN support functions (defined in ffunicode.c)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\ff_oem2uni(oem := input_oem; cp := input_cp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L382) · [ff.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L385)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_a0eb8380a2094c06).
+
+- [`fs\ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1225)
+
+  Unicode to OEM code conversion
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\ff_uni2oem(uni := input_uni; cp := input_cp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L386) · [ff.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L386)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_97db878b74e3c424).
+
+- [`fs\ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1092)
+
+  Unicode upper-case conversion
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\fatfs\ff_wtoupper(uni := input_uni)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [ff.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L387) · [ff.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L387)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_234f37c346faef77).
+
+- [`fs\lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L2093)
+
+  Align to nearest multiple of a size
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_aligndown(a := input_a; alignment := input_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs_util.h:134](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L134) · [lfs_util.h:135](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L135)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_c67498f5d593b974).
+
+- [`fs\lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L2099)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_alignup(a := input_a; alignment := input_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs_util.h:139](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L139)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_736ce293ff8efd3e).
+
+- [`fs\lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L2145)
+
+  Software CRC implementation with small lookup table
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_crc(crc := input_crc; buffer := input_buffer; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs_util.c:16](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.c#L16) · [lfs_util.h:238](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L238)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_f288d7d026fe4d39).
+
+- [`fs\lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L2047)
+
+  Count the number of trailing binary zeros in a lfs_ctz(0) may be undefined
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_ctz(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs_util.h:159](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L159) · [lfs_util.h:161](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L161)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_2d0092af553b87ec).
+
+- [`fs\lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L2556)
+
+  Deallocate memory, only used if buffers are not provided to littlefs
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_free(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs_util.h:256](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L256) · [lfs_util.h:257](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L257)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_9cca701c6004bf99).
+
+- [`fs\lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L2053)
+
+  Convert between 32-bit big-endian and native order
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_frombe32(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs_util.h:209](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L209) · [lfs_util.h:210](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L210)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_bd152e8b78fa2fcd).
+
+- [`fs\lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L2059)
+
+  Convert between 32-bit little-endian and native order
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_fromle32(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs_util.h:186](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L186) · [lfs_util.h:187](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L187)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_58291d026c5bef02).
+
+- [`fs\lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L2600)
+
+  Allocate memory, only used if buffers are not provided to littlefs
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_malloc(size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs_util.h:241](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L241) · [lfs_util.h:245](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L245)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_e625f27624dd60c8).
+
+- [`fs\lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L2112)
+
+  Builtin functions, these may be replaced by more efficient toolchain-specific implementations. LFS_NO_INTRINSICS falls back to a more expensive basic C implementation for debugging purposes
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_max(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs_util.h:121](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L121) · [lfs_util.h:126](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L126)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_685b4aac2078dfa0).
+
+- [`fs\lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L2118)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_min(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs_util.h:130](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L130)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_2f4bbe1e1dcf2f49).
+
+- [`fs\lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L2065)
+
+  Find the smallest power of 2 greater than or equal to a
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_npw2(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs_util.h:143](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L143) · [lfs_util.h:144](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L144)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_3476f2a76bf94a23).
+
+- [`fs\lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L2071)
+
+  Count the number of binary ones in a
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_popc(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs_util.h:169](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L169) · [lfs_util.h:170](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L170)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_809c15c037b7bbfc).
+
+- [`fs\lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L2130)
+
+  Find the sequence comparison of a and b, this is the distance between a and b ignoring overflow
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_scmp(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs_util.h:180](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L180) · [lfs_util.h:182](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L182)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_6e6913024e7ed885).
+
+- [`fs\lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L2076)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_tobe32(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs_util.h:228](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L228)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_c2e9f788e7390168).
+
+- [`fs\lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L2081)
+
+  **Форма вызова:**
+
+  ```lm2
+  fs\littlefs\lfs_tole32(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lfs_util.h:205](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L205)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_df9ba43deda98c35).
 
 <a id="example-capi_f288d7d026fe4d39"></a>
-### Пример: `fs\lfs_crc`
+### Шаблон вызова: `fs\lfs_crc`
 
 Обновление CRC с начальным значением 0xffffffff байтами ASCII 123456789 с сохранением неинвертированного аккумулятора.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.uint32_t: crc
+        c.lmx_storage_extra_littlefs_readonly_void_e7650b1416: buffer
+        size_t: size
+        return: c.uint32_t
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: fs\littlefs\prepared\lfs_crc(request := activeRequest)
+            return: fs\lfs_crc(crc := crc; buffer := buffer; size := size)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_crc` | `4294967295` — Начальное беззнаковое 32-битное состояние CRC. |
-| `arg_buffer` | Доступный для чтения непрерывный буфер с девятью ASCII-цифрами `123456789`. |
-| `arg_size` | `9` — Число входных байтов. |
+| `crc` | `4294967295` — Initial unsigned 32-bit CRC state. |
+| `buffer` | A readable contiguous buffer containing the nine ASCII digits 123456789. |
+| `size` | `9` — Number of input bytes. |
 
-Условия примера:
+Условия этого примера:
 
-- Используйте закреплённую реализацию `lfs_crc` по умолчанию либо допустимое переопределение `LFS_CRC` с тем же контрактом.
-- Входной буфер доступен только для чтения, и указатель на него не сохраняется. Вычисление не выполняет файлового ввода-вывода.
+- Use the retained default lfs_crc implementation, or an admitted LFS_CRC override that satisfies the same contract.
+- The input buffer is read-only and is not retained. This calculation performs no filesystem I/O.
 
-В проверке примера ожидается: `873187033`.
+Проверка ожидает нативный результат: `873187033`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lmx#L55) · [Тест на LMX](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lmx#L71)
+[Пример LMX](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2#L57) · [Проверка LMX](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2#L72)
 
-[Все группы операторов](../operators.ru.md)
+Статус исполнения проверок: `NOT_RUN`.

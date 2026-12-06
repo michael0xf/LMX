@@ -1,0 +1,1134 @@
+C99Native_tensors_mint:
+    []char: component "tensors:mint"
+    Types:
+        lmx_tensors_mint_readonly_char_891bd3a69c:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_tensors_mint_readonly_char_8a1b7be62e:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_tensors_mint_void_int_layer_index_int_layer_count_void_data_c60c95261e:
+            []char: source "void ( * ) ( int layer_index , int layer_count , void * data )"
+            []char: role "parameter"
+    Entries:
+        capi_e7e7b4bb34eabf47:
+            []char: symbol "mt_adaptive_avg_pool_2d"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_adaptive_avg_pool_2d ( mt_tensor * x , int out_h , int out_w )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "765"
+            []char: implementation_signature "mt_tensor * mt_adaptive_avg_pool_2d ( mt_tensor * x , int out_h , int out_w )"
+            size_t: line 219
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_fc09cdc183d52517:
+            []char: symbol "mt_add"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_add ( mt_tensor * a , mt_tensor * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "1233"
+            []char: implementation_signature "mt_tensor * mt_add ( mt_tensor * a , mt_tensor * b )"
+            size_t: line 221
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_f23a2c432d8b3834:
+            []char: symbol "mt_affine"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_affine ( mt_tensor * x , mt_tensor * w , mt_tensor * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "1249"
+            []char: implementation_signature "mt_tensor * mt_affine ( mt_tensor * x , mt_tensor * w , mt_tensor * b )"
+            size_t: line 225
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_8766bad795ecbff4:
+            []char: symbol "mt_avg_pool_2d"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_avg_pool_2d ( mt_tensor * x , int kernel_size , int stride , int * pad )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "1269"
+            []char: implementation_signature "mt_tensor * mt_avg_pool_2d ( mt_tensor * x , int kernel_size , int stride , int * pads )"
+            size_t: line 227
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_cb788388ea32c9f6:
+            []char: symbol "mt_concat"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_concat ( mt_tensor * * inputs , int num_inputs , int axis )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "1322"
+            []char: implementation_signature "mt_tensor * mt_concat ( mt_tensor * * inputs , int num_inputs , int axis )"
+            size_t: line 230
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_6a205b43351af0cb:
+            []char: symbol "mt_convolve_2d"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_convolve_2d ( mt_tensor * x , mt_tensor * w , mt_tensor * b , int stride , int * pads , int * dilations , int group )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "1520"
+            []char: implementation_signature "mt_tensor * mt_convolve_2d ( mt_tensor * x , mt_tensor * w , mt_tensor * b , int stride , int * pads , int * dilations , int group )"
+            size_t: line 232
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_68f8dd7124abbc89:
+            []char: symbol "mt_div"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_div ( mt_tensor * a , mt_tensor * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "1689"
+            []char: implementation_signature "MTDEF mt_tensor * mt_div ( mt_tensor * a , mt_tensor * b )"
+            size_t: line 236
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_4587ad6c4485d03e:
+            []char: symbol "mt_exp"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_exp ( mt_tensor * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "1694"
+            []char: implementation_signature "MTDEF mt_tensor * mt_exp ( mt_tensor * t )"
+            size_t: line 238
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_c17d632f5a0cfc8f:
+            []char: symbol "mt_global_avg_pool_2d"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_global_avg_pool_2d ( mt_tensor * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "1696"
+            []char: implementation_signature "mt_tensor * mt_global_avg_pool_2d ( mt_tensor * x )"
+            size_t: line 241
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_790bfbde82b171bc:
+            []char: symbol "mt_image_resize"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_image_resize ( mt_tensor * t , int target_height , int target_width )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "1723"
+            []char: implementation_signature "mt_tensor * mt_image_resize ( mt_tensor * img , int target_height , int target_width )"
+            size_t: line 243
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_1a1fc643fdb3f324:
+            []char: symbol "mt_image_standardize"
+            []char: header "mint.h"
+            []char: signature "static inline void mt_image_standardize ( mt_tensor * t , float * mu , float * std )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "1798"
+            []char: implementation_signature "void mt_image_standardize ( mt_tensor * t , mt_float * mu , mt_float * std )"
+            size_t: line 246
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_5ddf7975f330e3f5:
+            []char: symbol "mt_instance_normalize"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_instance_normalize ( mt_tensor * t , mt_tensor * scale , mt_tensor * b , float epsilon )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "1812"
+            []char: implementation_signature "mt_tensor * mt_instance_normalize ( mt_tensor * t , mt_tensor * scale , mt_tensor * b , mt_float epsilon )"
+            size_t: line 248
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_ec3cfd4dd518c4ef:
+            []char: symbol "mt_layer_debug_info"
+            []char: header "mint.h"
+            []char: signature "static inline void mt_layer_debug_info ( mt_layer * l )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "outside_selected_tensor_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 392
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+        capi_6d1b16293d2ef2f6:
+            []char: symbol "mt_layer_kind_to_string"
+            []char: header "mint.h"
+            []char: signature "static inline const char * mt_layer_kind_to_string ( mt_layer_kind kind )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "outside_selected_tensor_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 391
+            Aliases:
+                []char: item0 "lmx_tensors_mint_readonly_char_891bd3a69c"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+        capi_9c8d1033dfe4b583:
+            []char: symbol "mt_leaky_relu_inplace"
+            []char: header "mint.h"
+            []char: signature "static inline void mt_leaky_relu_inplace ( mt_tensor * t , float alpha )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "1869"
+            []char: implementation_signature "void mt_leaky_relu_inplace ( mt_tensor * t , mt_float alpha )"
+            size_t: line 251
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_b29a051fc5257f8b:
+            []char: symbol "mt_local_response_norm"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_local_response_norm ( mt_tensor * t , int size , float alpha , float beta , float k )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "1875"
+            []char: implementation_signature "mt_tensor * mt_local_response_norm ( mt_tensor * t , int size , mt_float alpha , mt_float beta , mt_float k )"
+            size_t: line 253
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_0a4443a4477ca02f:
+            []char: symbol "mt_matmul"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_matmul ( mt_tensor * a , mt_tensor * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "2171"
+            []char: implementation_signature "mt_tensor * mt_matmul ( mt_tensor * a , mt_tensor * b )"
+            size_t: line 256
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_e14346718031e20b:
+            []char: symbol "mt_max"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_max ( mt_tensor * input , int axis , int keep_dims )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "2429"
+            []char: implementation_signature "MTDEF mt_tensor * mt_max ( mt_tensor * input , int axis , int keep_dims )"
+            size_t: line 261
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_d437989e58b19361:
+            []char: symbol "mt_maxpool_2d"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_maxpool_2d ( mt_tensor * x , int kernel_size , int stride , int * pads )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "2204"
+            []char: implementation_signature "mt_tensor * mt_maxpool_2d ( mt_tensor * x , int kernel_size , int stride , int * pads )"
+            size_t: line 258
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_51a4568d2922a976:
+            []char: symbol "mt_mean"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_mean ( mt_tensor * input , int axis , int keep_dims )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "2433"
+            []char: implementation_signature "mt_tensor * mt_mean ( mt_tensor * input , int axis , int keep_dims )"
+            size_t: line 263
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_955e8c53bd63686b:
+            []char: symbol "mt_min"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_min ( mt_tensor * input , int axis , int keep_dims )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "2448"
+            []char: implementation_signature "MTDEF mt_tensor * mt_min ( mt_tensor * input , int axis , int keep_dims )"
+            size_t: line 265
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_84fa6a45c30c06f6:
+            []char: symbol "mt_model_free"
+            []char: header "mint.h"
+            []char: signature "static inline void mt_model_free ( mt_model * model )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "outside_selected_tensor_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 382
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+        capi_8f68a748d7ba8213:
+            []char: symbol "mt_model_get_output"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_model_get_output ( mt_model * model , const char * name )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "outside_selected_tensor_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            size_t: line 383
+            Aliases:
+                []char: item0 "lmx_tensors_mint_readonly_char_8a1b7be62e"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+        capi_a93e2069b73af6a2:
+            []char: symbol "mt_model_load"
+            []char: header "mint.h"
+            []char: signature "static inline mt_model * mt_model_load ( const char * filename )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "outside_selected_tensor_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_model *"
+            size_t: line 381
+            Aliases:
+                []char: item0 "lmx_tensors_mint_readonly_char_8a1b7be62e"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+        capi_40288704a13c54d4:
+            []char: symbol "mt_model_run"
+            []char: header "mint.h"
+            []char: signature "static inline void mt_model_run ( mt_model * model , void ( * callbak ) ( int layer_index , int layer_count , void * data ) , void * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "outside_selected_tensor_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 384
+            Aliases:
+                []char: item0 "lmx_tensors_mint_void_int_layer_index_int_layer_count_void_data_c60c95261e"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+        capi_12add7468f0c2c38:
+            []char: symbol "mt_model_set_input"
+            []char: header "mint.h"
+            []char: signature "static inline void mt_model_set_input ( mt_model * model , const char * name , mt_tensor * t )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "outside_selected_tensor_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 388
+            Aliases:
+                []char: item0 "lmx_tensors_mint_readonly_char_8a1b7be62e"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+        capi_450a7a5d21c3a3c2:
+            []char: symbol "mt_mul"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_mul ( mt_tensor * a , mt_tensor * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "2453"
+            []char: implementation_signature "mt_tensor * mt_mul ( mt_tensor * a , mt_tensor * b )"
+            size_t: line 267
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_f06cb40a7ade7d6a:
+            []char: symbol "mt_reduce"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_reduce ( mt_tensor * t , int axis , mt_reduce_func reduce_op , float init_val , int keep_dims )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "2675"
+            []char: implementation_signature "MTDEF mt_tensor * mt_reduce ( mt_tensor * input , int axis , mt_reduce_func reduce_op , mt_float init_val , int keep_dims )"
+            size_t: line 269
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_2fee9d9ad6b51807:
+            []char: symbol "mt_relu_inplace"
+            []char: header "mint.h"
+            []char: signature "static inline void mt_relu_inplace ( mt_tensor * t )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "2719"
+            []char: implementation_signature "MTDEF void mt_relu_inplace ( mt_tensor * t )"
+            size_t: line 272
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_0adfb184da699e0c:
+            []char: symbol "mt_sigmoid_inplace"
+            []char: header "mint.h"
+            []char: signature "static inline void mt_sigmoid_inplace ( mt_tensor * t )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "2771"
+            []char: implementation_signature "void mt_sigmoid_inplace ( mt_tensor * t )"
+            size_t: line 274
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_629e7060c7e095e7:
+            []char: symbol "mt_softmax"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_softmax ( mt_tensor * input , int axis )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "2780"
+            []char: implementation_signature "MTDEF mt_tensor * mt_softmax ( mt_tensor * input , int axis )"
+            size_t: line 276
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_1fa233b5800a3352:
+            []char: symbol "mt_sub"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_sub ( mt_tensor * a , mt_tensor * b )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "2804"
+            []char: implementation_signature "mt_tensor * mt_sub ( mt_tensor * a , mt_tensor * b )"
+            size_t: line 278
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_abcf1e70168650a7:
+            []char: symbol "mt_sum"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_sum ( mt_tensor * input , int axis , int keep_dims )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "2809"
+            []char: implementation_signature "MTDEF mt_tensor * mt_sum ( mt_tensor * input , int axis , int keep_dims )"
+            size_t: line 280
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_7b860fe894029519:
+            []char: symbol "mt_tensor_alloc"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_tensor_alloc ( int * shape , int ndim )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "3185"
+            []char: implementation_signature "mt_tensor * mt_tensor_alloc ( int * shape , int ndim )"
+            size_t: line 290
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_3187fe68c01b575c:
+            []char: symbol "mt_tensor_alloc_fill"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_tensor_alloc_fill ( int * shape , int ndim , float value )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "3199"
+            []char: implementation_signature "mt_tensor * mt_tensor_alloc_fill ( int * shape , int ndim , mt_float value )"
+            size_t: line 292
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_5b685e55776bfcfb:
+            []char: symbol "mt_tensor_alloc_random"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_tensor_alloc_random ( int * shape , int ndim )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "3217"
+            []char: implementation_signature "mt_tensor * mt_tensor_alloc_random ( int * shape , int ndim )"
+            size_t: line 296
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_3f49313fce314214:
+            []char: symbol "mt_tensor_alloc_values"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_tensor_alloc_values ( int * shape , int ndim , float * values )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "3208"
+            []char: implementation_signature "mt_tensor * mt_tensor_alloc_values ( int * shape , int ndim , mt_float * values )"
+            size_t: line 294
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_62bcc0a0d156c544:
+            []char: symbol "mt_tensor_clone"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_tensor_clone ( mt_tensor * t )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "744"
+            []char: implementation_signature "mt_tensor * mt_tensor_clone ( mt_tensor * t )"
+            size_t: line 299
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_8ec8ab463f0558b0:
+            []char: symbol "mt_tensor_count_element"
+            []char: header "mint.h"
+            []char: signature "static inline int mt_tensor_count_element ( mt_tensor * t )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "748"
+            []char: implementation_signature "int mt_tensor_count_element ( mt_tensor * t )"
+            size_t: line 301
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_d3f80f258667dbd9:
+            []char: symbol "mt_tensor_debug_info"
+            []char: header "mint.h"
+            []char: signature "static inline void mt_tensor_debug_info ( mt_tensor * t )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "3226"
+            []char: implementation_signature "void mt_tensor_debug_info ( mt_tensor * t )"
+            size_t: line 303
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_71ba831c07f927f5:
+            []char: symbol "mt_tensor_free"
+            []char: header "mint.h"
+            []char: signature "static inline void mt_tensor_free ( mt_tensor * t )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "3272"
+            []char: implementation_signature "MTDEF void mt_tensor_free ( mt_tensor * t )"
+            size_t: line 305
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_2e17e0f214a978b2:
+            []char: symbol "mt_tensor_load_image"
+            []char: header "mint.h"
+            []char: signature "mt_tensor * mt_tensor_load_image ( char * filename )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "3281"
+            []char: implementation_signature "mt_tensor * mt_tensor_load_image ( char * filename )"
+            size_t: line 308
+            Conditions:
+                []char: item0 "ifndef _MINT_H_"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+                []char: item2 "ifdef MT_USE_STB_IMAGE"
+        capi_545a72391594ef55:
+            []char: symbol "mt_tensor_pad"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_tensor_pad ( mt_tensor * t , int * pads , mt_pad_mode mode )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "2271"
+            []char: implementation_signature "mt_tensor * mt_tensor_pad ( mt_tensor * t , int * pads , mt_pad_mode mode )"
+            size_t: line 310
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_eb0c11df479e7466:
+            []char: symbol "mt_tensor_permute_dims"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_tensor_permute_dims ( mt_tensor * t , int * dims )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "2660"
+            []char: implementation_signature "mt_tensor * mt_tensor_permute_dims ( mt_tensor * t , int * dims )"
+            size_t: line 312
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_927be6f2cd9bff60:
+            []char: symbol "mt_tensor_print"
+            []char: header "mint.h"
+            []char: signature "static inline void mt_tensor_print ( mt_tensor * t )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "3035"
+            []char: implementation_signature "void mt_tensor_print ( mt_tensor * t )"
+            size_t: line 314
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_73d23ad378630020:
+            []char: symbol "mt_tensor_reshape_inplace"
+            []char: header "mint.h"
+            []char: signature "static inline void mt_tensor_reshape_inplace ( mt_tensor * t , int * new_shape , int new_ndim )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "3070"
+            []char: implementation_signature "void mt_tensor_reshape_inplace ( mt_tensor * t , int * new_shape , int new_ndim )"
+            size_t: line 316
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_ad9ec8914531a3dc:
+            []char: symbol "mt_tensor_slice"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_tensor_slice ( mt_tensor * t , int * starts , int * ends , int * axes , int * steps , int num_axes )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "2883"
+            []char: implementation_signature "MTDEF mt_tensor * mt_tensor_slice ( mt_tensor * input , int * starts , int * ends , int * axes , int * steps , int num_axes )"
+            size_t: line 319
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_33e9a4129d882ff6:
+            []char: symbol "mt_tensor_split"
+            []char: header "mint.h"
+            []char: signature "static inline void mt_tensor_split ( mt_tensor * t , int axis , int * splits , int n_split , mt_tensor * * out )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "3095"
+            []char: implementation_signature "void mt_tensor_split ( mt_tensor * t , int axis , int * splits , int n_split , mt_tensor * * out )"
+            size_t: line 322
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_62863910810296d9:
+            []char: symbol "mt_tensor_squeeze_inplace"
+            []char: header "mint.h"
+            []char: signature "static inline void mt_tensor_squeeze_inplace ( mt_tensor * t )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "3160"
+            []char: implementation_signature "MTDEF void mt_tensor_squeeze_inplace ( mt_tensor * t )"
+            size_t: line 327
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_2c4717a9147186af:
+            []char: symbol "mt_tensor_unsqueeze_inplace"
+            []char: header "mint.h"
+            []char: signature "static inline void mt_tensor_unsqueeze_inplace ( mt_tensor * t , int axis )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "3152"
+            []char: implementation_signature "void mt_tensor_unsqueeze_inplace ( mt_tensor * t , int dim )"
+            size_t: line 325
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"
+        capi_3836ad0fea24b776:
+            []char: symbol "mt_upsample"
+            []char: header "mint.h"
+            []char: signature "static inline mt_tensor * mt_upsample ( mt_tensor * input , float x_scale , float y_scale , int mode )"
+            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: availability "application_implementation_required"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mt_tensor *"
+            []char: implementation_source "third_party/lmx_c99_compact/vendor/mint/mint.h"
+            []char: implementation_line "2813"
+            []char: implementation_signature "MTDEF mt_tensor * mt_upsample ( mt_tensor * input , float x_scale , float y_scale , int mode )"
+            size_t: line 283
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::mint"
+            BuildRequirements:
+                []char: item0 "Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile."
+                []char: item1 "Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library."
+            ImplementationConditions:
+                []char: item0 "ifndef _MINT_H_"
+                []char: item1 "ifdef MT_IMPLEMENTATION"

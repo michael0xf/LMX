@@ -1,0 +1,1894 @@
+C99Native_base_cephes:
+    []char: component "base:cephes"
+    Types:
+    Entries:
+        capi_d0f76abc823ccaa5:
+            []char: symbol "lmx_cephes_acos"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_acos ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 12
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_35a9f3429093c77c:
+            []char: symbol "lmx_cephes_acosh"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_acosh ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 13
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_4471672649e43562:
+            []char: symbol "lmx_cephes_airy"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern int lmx_cephes_airy ( double x , double * ai , double * aip , double * bi , double * bip )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 14
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_23f162730a07fe23:
+            []char: symbol "lmx_cephes_asin"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_asin ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 15
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_4145cc15c4127cb7:
+            []char: symbol "lmx_cephes_asinh"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_asinh ( double xx )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 16
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_a40fe436376db8ab:
+            []char: symbol "lmx_cephes_atan"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_atan ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 17
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_24adec162d878b0d:
+            []char: symbol "lmx_cephes_atan2"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_atan2 ( double y , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 18
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_978f960de1e59f21:
+            []char: symbol "lmx_cephes_atanh"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_atanh ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 19
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_944098d887a1b712:
+            []char: symbol "lmx_cephes_bdtr"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_bdtr ( int k , int n , double p )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 20
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_cade60fb8ada0294:
+            []char: symbol "lmx_cephes_bdtrc"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_bdtrc ( int k , int n , double p )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 21
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_b89a6ce7ab3a785c:
+            []char: symbol "lmx_cephes_bdtri"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_bdtri ( int k , int n , double y )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 22
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_3d4cb6851988156f:
+            []char: symbol "lmx_cephes_beta"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_beta ( double a , double b )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 23
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_97ca91320d4524d0:
+            []char: symbol "lmx_cephes_btdtr"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_btdtr ( double a , double b , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 24
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_c97bb84f7b8a882e:
+            []char: symbol "lmx_cephes_cabs"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_cabs ( lmx_cephes_complex * z )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 25
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_4b1dc55e36f737b4:
+            []char: symbol "lmx_cephes_cacos"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_cacos ( lmx_cephes_complex * z , lmx_cephes_complex * w )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 26
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_039f19eaace562ba:
+            []char: symbol "lmx_cephes_cacosh"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_cacosh ( lmx_cephes_complex * z , lmx_cephes_complex * w )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 27
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_1891ff982e551417:
+            []char: symbol "lmx_cephes_cadd"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_cadd ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 28
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_a4023a9b571e4acf:
+            []char: symbol "lmx_cephes_casin"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_casin ( lmx_cephes_complex * z , lmx_cephes_complex * w )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 29
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_8db993ade65f90c8:
+            []char: symbol "lmx_cephes_casinh"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_casinh ( lmx_cephes_complex * z , lmx_cephes_complex * w )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 30
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_780145de0f7f77a2:
+            []char: symbol "lmx_cephes_catan"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_catan ( lmx_cephes_complex * z , lmx_cephes_complex * w )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 31
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_9d6ff6c332ef7299:
+            []char: symbol "lmx_cephes_catanh"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_catanh ( lmx_cephes_complex * z , lmx_cephes_complex * w )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 32
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_86d2aa733a3ead84:
+            []char: symbol "lmx_cephes_cbrt"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_cbrt ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 33
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_9f23fa66d705619d:
+            []char: symbol "lmx_cephes_ccos"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_ccos ( lmx_cephes_complex * z , lmx_cephes_complex * w )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 34
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_f4edcf6aa4e1abbb:
+            []char: symbol "lmx_cephes_ccosh"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_ccosh ( lmx_cephes_complex * z , lmx_cephes_complex * w )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 35
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_21d837b2e725e75e:
+            []char: symbol "lmx_cephes_ccot"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_ccot ( lmx_cephes_complex * z , lmx_cephes_complex * w )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 36
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_849cbfc54ee1a1ad:
+            []char: symbol "lmx_cephes_cdiv"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_cdiv ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 37
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_33f193c05b17ea37:
+            []char: symbol "lmx_cephes_ceil"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_ceil ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 38
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_64ce623adcbb719c:
+            []char: symbol "lmx_cephes_cexp"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_cexp ( lmx_cephes_complex * z , lmx_cephes_complex * w )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 39
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_66074631b0733a60:
+            []char: symbol "lmx_cephes_chbevl"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_chbevl ( double x , double * array , int n )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 40
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_4b624741c193ecc4:
+            []char: symbol "lmx_cephes_chdtr"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_chdtr ( double df , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 41
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_7bd4717bd33137aa:
+            []char: symbol "lmx_cephes_chdtrc"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_chdtrc ( double df , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 42
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_604d86165337f9ca:
+            []char: symbol "lmx_cephes_chdtri"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_chdtri ( double df , double y )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 43
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_1bd2a7b9cb6cd14d:
+            []char: symbol "lmx_cephes_clog"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_clog ( lmx_cephes_complex * z , lmx_cephes_complex * w )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 44
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_b0d7f99d1ecf9620:
+            []char: symbol "lmx_cephes_cmov"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_cmov ( void * a , void * b )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 45
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_4a7215282768c204:
+            []char: symbol "lmx_cephes_cmul"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_cmul ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 46
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_38193f032414c977:
+            []char: symbol "lmx_cephes_cneg"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_cneg ( lmx_cephes_complex * a )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 47
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_103ea02e017b27e8:
+            []char: symbol "lmx_cephes_cos"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_cos ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 48
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_3b1a44b875dcf302:
+            []char: symbol "lmx_cephes_cosdg"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_cosdg ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 49
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_762e6f1f1531a4a1:
+            []char: symbol "lmx_cephes_cosh"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_cosh ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 50
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_800edf20ab65f556:
+            []char: symbol "lmx_cephes_cosm1"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_cosm1 ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 51
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_20613088699937fa:
+            []char: symbol "lmx_cephes_cot"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_cot ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 52
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_ac1e6f999e920703:
+            []char: symbol "lmx_cephes_cotdg"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_cotdg ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 53
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_2cdb10261f5d1854:
+            []char: symbol "lmx_cephes_cpow"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_cpow ( lmx_cephes_complex * a , lmx_cephes_complex * z , lmx_cephes_complex * w )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 54
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_27e9f2e9c2935760:
+            []char: symbol "lmx_cephes_csin"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_csin ( lmx_cephes_complex * z , lmx_cephes_complex * w )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 55
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_87b33880182eb270:
+            []char: symbol "lmx_cephes_csinh"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_csinh ( lmx_cephes_complex * z , lmx_cephes_complex * w )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 56
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_fa5883bd46bf232c:
+            []char: symbol "lmx_cephes_csqrt"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_csqrt ( lmx_cephes_complex * z , lmx_cephes_complex * w )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 57
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_476aee6ffab92ca6:
+            []char: symbol "lmx_cephes_csub"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_csub ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 58
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_a0e696bf7526bb41:
+            []char: symbol "lmx_cephes_ctan"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_ctan ( lmx_cephes_complex * z , lmx_cephes_complex * w )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 59
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_d851703cf6a9eb23:
+            []char: symbol "lmx_cephes_ctanh"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern void lmx_cephes_ctanh ( lmx_cephes_complex * z , lmx_cephes_complex * w )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 60
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_abc34594e0e81356:
+            []char: symbol "lmx_cephes_drand"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern int lmx_cephes_drand ( double * a )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 61
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_24f08cafb8396540:
+            []char: symbol "lmx_cephes_erf"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_erf ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 62
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_2244a9b566f386bc:
+            []char: symbol "lmx_cephes_erfc"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_erfc ( double a )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 63
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_3a27dd670e4aa6a9:
+            []char: symbol "lmx_cephes_exp"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_exp ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 64
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_97202826a3bde671:
+            []char: symbol "lmx_cephes_exp10"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_exp10 ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 65
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_c88e9af4ff5e26f6:
+            []char: symbol "lmx_cephes_exp2"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_exp2 ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 66
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_967acf6696dc27a8:
+            []char: symbol "lmx_cephes_expm1"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_expm1 ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 67
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_0bbde0c5eb7d50c6:
+            []char: symbol "lmx_cephes_expx2"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_expx2 ( double x , int sign )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 68
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_2603c5b1ed9f2fc2:
+            []char: symbol "lmx_cephes_fabs"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_fabs ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 69
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_c453e31f54c0feda:
+            []char: symbol "lmx_cephes_fdtr"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_fdtr ( int ia , int ib , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 70
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_996fbef5919c8956:
+            []char: symbol "lmx_cephes_fdtrc"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_fdtrc ( int ia , int ib , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 71
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_dcae7805832092b5:
+            []char: symbol "lmx_cephes_fdtri"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_fdtri ( int ia , int ib , double y )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 72
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_4865d2fab3cdfd57:
+            []char: symbol "lmx_cephes_floor"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_floor ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 73
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_0fe0ddce9b8a55e6:
+            []char: symbol "lmx_cephes_frexp"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_frexp ( double x , int * pw2 )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 74
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_6bf54a6c5d8fab87:
+            []char: symbol "lmx_cephes_gamma"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_gamma ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 75
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_41ebe945bc9f9968:
+            []char: symbol "lmx_cephes_gdtr"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_gdtr ( double a , double b , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 76
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_566a23eb87d7595d:
+            []char: symbol "lmx_cephes_gdtrc"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_gdtrc ( double a , double b , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 77
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_c15fae9fbbe95bd2:
+            []char: symbol "lmx_cephes_hyp2f0"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_hyp2f0 ( double a , double b , double x , int type , double * err )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 78
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_50287f84c7eb321c:
+            []char: symbol "lmx_cephes_hyp2f1"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_hyp2f1 ( double a , double b , double c , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 79
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_2ab82dd99bb7d232:
+            []char: symbol "lmx_cephes_hyperg"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_hyperg ( double a , double b , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 80
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_20a89ab2d387434d:
+            []char: symbol "lmx_cephes_hypot"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_hypot ( double x , double y )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 81
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_7b69cf027ab912fc:
+            []char: symbol "lmx_cephes_i0"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_i0 ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 82
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_59ef14d2fa826279:
+            []char: symbol "lmx_cephes_i0e"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_i0e ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 83
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_b394033154b56874:
+            []char: symbol "lmx_cephes_i1"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_i1 ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 84
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_f40f329e00ddff66:
+            []char: symbol "lmx_cephes_i1e"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_i1e ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 85
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_ed9f71827176b4eb:
+            []char: symbol "lmx_cephes_igam"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_igam ( double a , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 86
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_ff5664c65ac90418:
+            []char: symbol "lmx_cephes_igamc"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_igamc ( double a , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 87
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_30214e8682b4a6d1:
+            []char: symbol "lmx_cephes_igami"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_igami ( double a , double y0 )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 88
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_be93f7badc87f7dd:
+            []char: symbol "lmx_cephes_incbet"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_incbet ( double aa , double bb , double xx )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 89
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_58112c544d8114ce:
+            []char: symbol "lmx_cephes_incbi"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_incbi ( double aa , double bb , double yy0 )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 90
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_df723c3806466f09:
+            []char: symbol "lmx_cephes_isfinite"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern int lmx_cephes_isfinite ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 91
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_fb1d2f31c3d08586:
+            []char: symbol "lmx_cephes_isnan"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern int lmx_cephes_isnan ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 92
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_4c2d3f6dc47dd96f:
+            []char: symbol "lmx_cephes_iv"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_iv ( double v , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 93
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_616cc384f435c862:
+            []char: symbol "lmx_cephes_j0"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_j0 ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 94
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_fde57f70be327a65:
+            []char: symbol "lmx_cephes_j1"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_j1 ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 95
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_017328047092df67:
+            []char: symbol "lmx_cephes_jn"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_jn ( int n , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 96
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_fbe34eb57b8fec77:
+            []char: symbol "lmx_cephes_jv"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_jv ( double n , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 97
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_8a8f219dc59e0f23:
+            []char: symbol "lmx_cephes_k0"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_k0 ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 98
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_7783b2f99901ada6:
+            []char: symbol "lmx_cephes_k0e"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_k0e ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 99
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_082329147ff27dab:
+            []char: symbol "lmx_cephes_k1"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_k1 ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 100
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_fe3606bfbf803200:
+            []char: symbol "lmx_cephes_k1e"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_k1e ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 101
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_1f8627eb51453e62:
+            []char: symbol "lmx_cephes_kn"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_kn ( int nn , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 102
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_8d0c572c6f8a0a5f:
+            []char: symbol "lmx_cephes_kolmogi"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_kolmogi ( double p )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 103
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_352d21b2df962a7b:
+            []char: symbol "lmx_cephes_kolmogorov"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_kolmogorov ( double y )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 104
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_c9fb036b4deff8fa:
+            []char: symbol "lmx_cephes_lbeta"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_lbeta ( double a , double b )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 105
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_5a478906bb005183:
+            []char: symbol "lmx_cephes_ldexp"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_ldexp ( double x , int pw2 )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 106
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_80a79e8e9c782b07:
+            []char: symbol "lmx_cephes_lgam"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_lgam ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 107
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_b3a357fa97b30a34:
+            []char: symbol "lmx_cephes_log"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_log ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 108
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_edf5bff2e4c2e8d0:
+            []char: symbol "lmx_cephes_log10"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_log10 ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 109
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_ac06760dd65e0edb:
+            []char: symbol "lmx_cephes_log1p"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_log1p ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 110
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_8e816e1b7f7cfe00:
+            []char: symbol "lmx_cephes_log2"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_log2 ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 111
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_2a187df77e099022:
+            []char: symbol "lmx_cephes_mtherr"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern int lmx_cephes_mtherr ( char * name , int code )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 112
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_ea507ad91d925964:
+            []char: symbol "lmx_cephes_nbdtr"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_nbdtr ( int k , int n , double p )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 113
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_7807d590b7e6205e:
+            []char: symbol "lmx_cephes_nbdtrc"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_nbdtrc ( int k , int n , double p )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 114
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_b073c73baa3ee385:
+            []char: symbol "lmx_cephes_nbdtri"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_nbdtri ( int k , int n , double p )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 115
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_b6c2d7ef91645c69:
+            []char: symbol "lmx_cephes_ndtr"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_ndtr ( double a )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 116
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_f95e398fdfa64a9a:
+            []char: symbol "lmx_cephes_ndtri"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_ndtri ( double y0 )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 117
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_3887f01ee3306290:
+            []char: symbol "lmx_cephes_onef2"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_onef2 ( double a , double b , double c , double x , double * err )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 118
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_a055bd6490b30c33:
+            []char: symbol "lmx_cephes_p1evl"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_p1evl ( double x , double * coef , int N )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 119
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_16fdb4ea79d2f459:
+            []char: symbol "lmx_cephes_pdtr"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_pdtr ( int k , double m )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 120
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_091c70c14424b659:
+            []char: symbol "lmx_cephes_pdtrc"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_pdtrc ( int k , double m )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 121
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_a5ad1332305dd793:
+            []char: symbol "lmx_cephes_pdtri"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_pdtri ( int k , double y )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 122
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_36c7d9582c3b9667:
+            []char: symbol "lmx_cephes_polevl"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_polevl ( double x , double * coef , int N )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 123
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_e6847b79377ea5d9:
+            []char: symbol "lmx_cephes_pow"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_pow ( double x , double y )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 124
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_3e15da4c096424a9:
+            []char: symbol "lmx_cephes_powi"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_powi ( double x , int nn )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 125
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_9c1524978f2145f9:
+            []char: symbol "lmx_cephes_psi"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_psi ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 126
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_b34f901217b6203d:
+            []char: symbol "lmx_cephes_radian"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_radian ( double d , double m , double s )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 127
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_3290dcc3350c1ec6:
+            []char: symbol "lmx_cephes_round"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_round ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 128
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_48b8519ef3f82eda:
+            []char: symbol "lmx_cephes_signbit"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern int lmx_cephes_signbit ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 129
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_094c01a96c8b3ba0:
+            []char: symbol "lmx_cephes_sin"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_sin ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 130
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_e5fb67267e74e3fb:
+            []char: symbol "lmx_cephes_sindg"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_sindg ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 131
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_e158425d03ad201f:
+            []char: symbol "lmx_cephes_sinh"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_sinh ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 132
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_a81ee6f87fe5c0a3:
+            []char: symbol "lmx_cephes_smirnov"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_smirnov ( int n , double e )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 133
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_63f7fc0bed4fb38b:
+            []char: symbol "lmx_cephes_smirnovi"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_smirnovi ( int n , double p )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 134
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_ea061486af6a4996:
+            []char: symbol "lmx_cephes_sqrt"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_sqrt ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 135
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_bf6f05ddc57f5e64:
+            []char: symbol "lmx_cephes_stdtr"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_stdtr ( int k , double t )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 136
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_e26c6f443f5d18d0:
+            []char: symbol "lmx_cephes_stdtri"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_stdtri ( int k , double p )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 137
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_e6aa6da07e327a33:
+            []char: symbol "lmx_cephes_struve"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_struve ( double v , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 138
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_3ae68267f3453f3f:
+            []char: symbol "lmx_cephes_tan"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_tan ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 139
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_7997c922227d0171:
+            []char: symbol "lmx_cephes_tandg"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_tandg ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 140
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_3f7b99dcac384602:
+            []char: symbol "lmx_cephes_tanh"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_tanh ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 141
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_b682b2a0c3c3a97c:
+            []char: symbol "lmx_cephes_threef0"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_threef0 ( double a , double b , double c , double x , double * err )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 142
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_85e7ada6e657044e:
+            []char: symbol "lmx_cephes_y0"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_y0 ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 143
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_978dd0d6fe5fa5f7:
+            []char: symbol "lmx_cephes_y1"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_y1 ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 144
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_a8eb03180ce9191b:
+            []char: symbol "lmx_cephes_yn"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_yn ( int n , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 145
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"
+        capi_8c7bbe4f67ddc74f:
+            []char: symbol "lmx_cephes_yv"
+            []char: header "lmx_cephes.h"
+            []char: signature "extern double lmx_cephes_yv ( double v , double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_cephes.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 146
+            Conditions:
+                []char: item0 "ifndef LMX_CEPHES_H"
+            Targets:
+                []char: item0 "LMX::cephes"

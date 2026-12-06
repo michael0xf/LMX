@@ -1,0 +1,100 @@
+C99Help_xlsxio_minizip:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "xlsxio:minizip"
+    []char: revision "2026-12-06"
+    []char: adapterFile "archive.lm2"
+    []char: nativeFile "native/xlsxio_minizip.lmx"
+    []char: methodGuide "help/xlsxio_minizip.md#method-capi_7663e78276659375"
+    Brief:
+        []char: title "MiniZip: portable archive-name comparison"
+        []char: summary "ZIP archive reading includes filename comparison with an explicit case policy."
+        []char: operation "Compare Report.xml and report.XML using explicit case-insensitive matching."
+        []char: nativeSymbol "unzStringFileNameCompare"
+        []char: cDeclaration "extern int ZEXPORT unzStringFileNameCompare ( const char * fileName1 , const char * fileName2 , int iCaseSensitivity )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "classic MiniZip 1.1 Zip64 as shipped in zlib 1.4"
+        []char: license "Zlib AND Info-ZIP"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "MiniZip — сравнение имён файлов архива"
+            []char: summary "Чтение ZIP с явным выбором правил учёта регистра при сравнении имён файлов."
+            []char: operation "Сравнение Report.xml и report.XML с явно заданным игнорированием регистра."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Both names are borrowed read-only. The helper does not open a ZIP archive."
+    ---
+    Fixture:
+        []char: entry "capi_7663e78276659375"
+        []char: adapter "archive\\unzStringFileNameCompare"
+        []char: call "archive\\unzStringFileNameCompare"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "fileName1"
+            []char: meaning "A readable NUL-terminated string Report.xml."
+        argument01:
+            []char: name "fileName2"
+            []char: meaning "A readable NUL-terminated string report.XML."
+        argument02:
+            []char: name "iCaseSensitivity"
+            []char: meaning "Explicit case-insensitive comparison mode; do not use platform-dependent mode zero."
+            []char: valueNotation "2"
+    ---
+    Examples:
+        usage:
+            c.lmx_xlsxio_minizip_readonly_char_89fe709c25: fileName1
+            c.lmx_xlsxio_minizip_readonly_char_89fe709c25: fileName2
+            int: iCaseSensitivity
+            return: int
+            run:
+                return: archive\unzStringFileNameCompare(fileName1 := fileName1; fileName2 := fileName2; iCaseSensitivity := iCaseSensitivity)
+    ---
+    Tests:
+        []char: file "xlsxio_minizip.help.lm2"
+        []char: entry "C99Help_xlsxio_minizip\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_xlsxio_minizip\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Compare Report.xml and report.XML using explicit case-insensitive matching."
+        behavior:
+            c.lmx_xlsxio_minizip_readonly_char_89fe709c25: fileName1
+            c.lmx_xlsxio_minizip_readonly_char_89fe709c25: fileName2
+            int: iCaseSensitivity
+            return: int
+            check:
+                c.lmx_xlsxio_minizip_readonly_char_89fe709c25: input00_00 fileName1
+                c.lmx_xlsxio_minizip_readonly_char_89fe709c25: input00_01 fileName2
+                int: input00_02 iCaseSensitivity
+                int: actual00 C99Help_xlsxio_minizip\Examples\usage\run(fileName1 := input00_00; fileName2 := input00_01; iCaseSensitivity := input00_02)
+                if: actual00 != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h"
+            int: line 154
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for unzStringFileNameCompare."
+            []char: sha256 "eb7b9dcc117c9866e1142a4b4a12dc84e07d0ec1105bfbedcfbade44b6d7d9ba"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c"
+            int: line 301
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Mode 2 selects case-insensitive comparison, whereas mode 0 inherits the operating-system default."
+            []char: sha256 "4c08bcdba1d40c58c9be3c03e238daaff68d95502fc57d4e5f7a6b503bec9418"
+        upstream000:
+            []char: url "https://zlib.net/zlib-1.4.tar.gz"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://www.winimage.com/zLibDll/minizip.html"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://zlib.net/fossils/zlib-1.4.tar.gz"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

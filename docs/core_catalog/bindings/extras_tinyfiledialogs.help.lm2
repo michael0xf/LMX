@@ -1,0 +1,77 @@
+C99Help_extras_tinyfiledialogs:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "extras:tinyfiledialogs"
+    []char: revision "2026-12-06"
+    []char: adapterFile "ui.lm2"
+    []char: nativeFile "native/extras_tinyfiledialogs.lmx"
+    []char: methodGuide "help/extras_tinyfiledialogs.md#method-capi_5ac89950768b6cae"
+    Brief:
+        []char: title "Dialog configuration lookup"
+        []char: summary "Tiny File Dialogs offers native or console dialogs plus a small configuration API. This example opens no dialog."
+        []char: operation "Reject an unknown integer configuration key."
+        []char: nativeSymbol "tinyfd_getGlobalInt"
+        []char: cDeclaration "int tinyfd_getGlobalInt ( char const * aIntVariableName )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "3.22.2"
+        []char: license "Zlib"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Настройки диалогов"
+            []char: summary "Tiny File Dialogs предоставляет системные и консольные диалоги и небольшой API настроек. Пример выполняет запрос настройки без открытия диалога."
+            []char: operation "Отклонение неизвестного ключа целочисленной настройки."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        []char: entry "capi_5ac89950768b6cae"
+        []char: adapter "ui\\tinyfd_getGlobalInt"
+        []char: call "ui\\tinyfd_getGlobalInt"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "aIntVariableName"
+            []char: meaning "NUL-terminated string \"lmx_unknown_option\"; it is not one of the recognized global names."
+    ---
+    Examples:
+        usage:
+            c.lmx_extras_tinyfiledialogs_char_const_6c240ac963: aIntVariableName
+            return: int
+            run:
+                return: ui\tinyfd_getGlobalInt(aIntVariableName := aIntVariableName)
+    ---
+    Tests:
+        []char: file "extras_tinyfiledialogs.help.lm2"
+        []char: entry "C99Help_extras_tinyfiledialogs\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_extras_tinyfiledialogs\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Reject an unknown integer configuration key."
+        behavior:
+            c.lmx_extras_tinyfiledialogs_char_const_6c240ac963: aIntVariableName
+            return: int
+            check:
+                c.lmx_extras_tinyfiledialogs_char_const_6c240ac963: input00_00 aIntVariableName
+                int: actual00 C99Help_extras_tinyfiledialogs\Examples\usage\run(aIntVariableName := input00_00)
+                if: actual00 != (-1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c"
+            int: line 498
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Only the listed tinyfd global names are accepted; unmatched names return -1."
+            []char: sha256 "9a2113a00527333c2b4ad94d38c2b14f46e4180d982647b52c8ce0d89f608771"
+        upstream000:
+            []char: url "https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://sourceforge.net/projects/tinyfiledialogs/"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

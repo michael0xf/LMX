@@ -1,0 +1,81 @@
+C99Help_documents_libyaml:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "documents:libyaml"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/documents_libyaml.lmx"
+    []char: methodGuide "help/documents_libyaml.md#method-capi_1a91736824a0826b"
+    Brief:
+        []char: title "LibYAML events and documents"
+        []char: summary "YAML scanning, parsing and emitting with explicit parser/emitter and event lifetimes. Input/output callbacks and documents must remain valid for their operations."
+        []char: operation "Read the default nesting limit of the pinned parser."
+        []char: nativeSymbol "yaml_get_max_nest_level"
+        []char: cDeclaration "YAML_DECLARE ( int ) yaml_get_max_nest_level ( void )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "0.2.7"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "LibYAML — события и документы"
+            []char: summary "Сканирование, разбор и вывод YAML с явным временем жизни парсера, средства вывода и событий. Обработчики ввода-вывода и документы должны оставаться доступными до завершения своих операций."
+            []char: operation "Чтение стандартного предела вложенности парсера."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: condition00 "Run in a fresh library context before any yaml_set_max_nest_level call."
+        []char: condition01 "Admit YAML_DECLARE(int) as the exact signed-int return ABI before extracting the primitive result."
+    ---
+    Fixture:
+        []char: entry "capi_1a91736824a0826b"
+        []char: adapter "document\\config\\yaml_get_max_nest_level"
+        []char: call "document\\config\\yaml_get_max_nest_level"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: int
+            run:
+                return: document\config\yaml_get_max_nest_level()
+    ---
+    Tests:
+        []char: file "documents_libyaml.help.lm2"
+        []char: entry "C99Help_documents_libyaml\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_documents_libyaml\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Read the default nesting limit of the pinned parser."
+        behavior:
+            return: int
+            check:
+                int: actual00 C99Help_documents_libyaml\Examples\usage\run()
+                if: actual00 != (1000)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libyaml/src/parser.c"
+            int: line 67
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "MAX_NESTING_LEVEL is initialized to 1000."
+            []char: sha256 "07166f896195b6244eacc11b582dd0eeae9ae0eba5e077b794f830c2f5a5729a"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libyaml/src/parser.c"
+            int: line 172
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Getter returns the current nesting limit."
+            []char: sha256 "07166f896195b6244eacc11b582dd0eeae9ae0eba5e077b794f830c2f5a5729a"
+        upstream000:
+            []char: url "https://codeload.github.com/yaml/libyaml/tar.gz/1ebd83d894d4fc476a23977e85a2164c28aadf6b"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/yaml/libyaml"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://github.com/yaml/libyaml/releases/tag/0.2.7"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

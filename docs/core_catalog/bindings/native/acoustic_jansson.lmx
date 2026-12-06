@@ -1,0 +1,1511 @@
+C99Native_acoustic_jansson:
+    []char: component "acoustic:jansson"
+    Types:
+        lmx_acoustic_jansson_enum_json_error_code_e00ba9001f:
+            []char: source "enum json_error_code"
+            []char: role "result"
+        lmx_acoustic_jansson_readonly_char_93db111fef:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_acoustic_jansson_readonly_char_ac19782687:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_acoustic_jansson_readonly_json_error_t_feebd26d37:
+            []char: source "const json_error_t *"
+            []char: role "parameter"
+        lmx_acoustic_jansson_readonly_json_t_976ba4370d:
+            []char: source "const json_t *"
+            []char: role "parameter"
+    Entries:
+        capi_49f65f3906c14e7d:
+            []char: symbol "jansson_version_cmp"
+            []char: header "jansson.h"
+            []char: signature "int jansson_version_cmp ( int major , int minor , int micro )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 419
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_6219d15ac036be8f:
+            []char: symbol "jansson_version_str"
+            []char: header "jansson.h"
+            []char: signature "const char * jansson_version_str ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 418
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_ac19782687"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_93fa6a62ecd0e15c:
+            []char: symbol "json_array"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_array ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 96
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_869cd83e6124370b:
+            []char: symbol "json_array_append"
+            []char: header "jansson.h"
+            []char: signature "static JSON_INLINE int json_array_append ( json_t * array , json_t * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "JSON_INLINE int"
+            size_t: line 303
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_dcde2798940ca59e:
+            []char: symbol "json_array_append_new"
+            []char: header "jansson.h"
+            []char: signature "int json_array_append_new ( json_t * array , json_t * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 293
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_aaee72289201d4b0:
+            []char: symbol "json_array_clear"
+            []char: header "jansson.h"
+            []char: signature "int json_array_clear ( json_t * array )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 296
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_3929a38ea37369b5:
+            []char: symbol "json_array_extend"
+            []char: header "jansson.h"
+            []char: signature "int json_array_extend ( json_t * array , json_t * other )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 297
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_0fdd7fd9f7c002e2:
+            []char: symbol "json_array_get"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_array_get ( const json_t * array , size_t index ) JANSSON_ATTRS ( ( warn_unused_result ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 290
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_e746b9dd76031947:
+            []char: symbol "json_array_insert"
+            []char: header "jansson.h"
+            []char: signature "static JSON_INLINE int json_array_insert ( json_t * array , size_t ind , json_t * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "JSON_INLINE int"
+            size_t: line 307
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_91fadc09aa8bb619:
+            []char: symbol "json_array_insert_new"
+            []char: header "jansson.h"
+            []char: signature "int json_array_insert_new ( json_t * array , size_t index , json_t * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 294
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_d40ab37dd578ba11:
+            []char: symbol "json_array_remove"
+            []char: header "jansson.h"
+            []char: signature "int json_array_remove ( json_t * array , size_t index )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 295
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_eb6cf46792a72f6e:
+            []char: symbol "json_array_set"
+            []char: header "jansson.h"
+            []char: signature "static JSON_INLINE int json_array_set ( json_t * array , size_t ind , json_t * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "JSON_INLINE int"
+            size_t: line 299
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_013046d98d4bfcf6:
+            []char: symbol "json_array_set_new"
+            []char: header "jansson.h"
+            []char: signature "int json_array_set_new ( json_t * array , size_t index , json_t * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 292
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_304891d655ed20f0:
+            []char: symbol "json_array_size"
+            []char: header "jansson.h"
+            []char: signature "size_t json_array_size ( const json_t * array )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 289
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_7f90e103d223f411:
+            []char: symbol "json_copy"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_copy ( json_t * value ) JANSSON_ATTRS ( ( warn_unused_result ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 353
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_708542bb97f5a051:
+            []char: symbol "json_decref"
+            []char: header "jansson.h"
+            []char: signature "static JSON_INLINE void json_decref ( json_t * json )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "JSON_INLINE void"
+            size_t: line 131
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_3d295399b7bf484e:
+            []char: symbol "json_decrefp"
+            []char: header "jansson.h"
+            []char: signature "static JSON_INLINE void json_decrefp ( json_t * * json )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "JSON_INLINE void"
+            size_t: line 137
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+                []char: item1 "if defined(__GNUC__) || defined(__clang__)"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_8bffdc5ee66d3cd2:
+            []char: symbol "json_deep_copy"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_deep_copy ( const json_t * value ) JANSSON_ATTRS ( ( warn_unused_result ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 354
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_67f111ced3c6be18:
+            []char: symbol "json_delete"
+            []char: header "jansson.h"
+            []char: signature "void json_delete ( json_t * json )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 129
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_af4b923613ae09d9:
+            []char: symbol "json_dump_callback"
+            []char: header "jansson.h"
+            []char: signature "int json_dump_callback ( const json_t * json , json_dump_callback_t callback , void * data , size_t flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 399
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_ef98f85adcfbd30b:
+            []char: symbol "json_dump_file"
+            []char: header "jansson.h"
+            []char: signature "int json_dump_file ( const json_t * json , const char * path , size_t flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 398
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+                []char: item1 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_1a40d491e65c96a6:
+            []char: symbol "json_dumpb"
+            []char: header "jansson.h"
+            []char: signature "size_t json_dumpb ( const json_t * json , char * buffer , size_t size , size_t flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 395
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_1fde950fe44ebfe5:
+            []char: symbol "json_dumpf"
+            []char: header "jansson.h"
+            []char: signature "int json_dumpf ( const json_t * json , FILE * output , size_t flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 396
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_6edc1ef179b468ac:
+            []char: symbol "json_dumpfd"
+            []char: header "jansson.h"
+            []char: signature "int json_dumpfd ( const json_t * json , int output , size_t flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 397
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_b9156ccd2ddf1730:
+            []char: symbol "json_dumps"
+            []char: header "jansson.h"
+            []char: signature "char * json_dumps ( const json_t * json , size_t flags ) JANSSON_ATTRS ( ( warn_unused_result ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 394
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_c0c2021a34cf995c:
+            []char: symbol "json_equal"
+            []char: header "jansson.h"
+            []char: signature "int json_equal ( const json_t * value1 , const json_t * value2 )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 349
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_3e7862ae784863ec:
+            []char: symbol "json_error_code"
+            []char: header "jansson.h"
+            []char: signature "static JSON_INLINE enum json_error_code json_error_code ( const json_error_t * e )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "JSON_INLINE enum json_error_code"
+            size_t: line 181
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_error_t_feebd26d37"
+                []char: item1 "lmx_acoustic_jansson_enum_json_error_code_e00ba9001f"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_e8a81c1c0eb2c33b:
+            []char: symbol "json_false"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_false ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 104
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_50943e125e697b05:
+            []char: symbol "json_get_alloc_funcs"
+            []char: header "jansson.h"
+            []char: signature "void json_get_alloc_funcs ( json_malloc_t * malloc_fn , json_free_t * free_fn )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 409
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_26df8d67bd5428e0:
+            []char: symbol "json_get_alloc_funcs2"
+            []char: header "jansson.h"
+            []char: signature "void json_get_alloc_funcs2 ( json_malloc_t * malloc_fn , json_realloc_t * realloc_fn , json_free_t * free_fn )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 413
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_f7915f7939ceff4e:
+            []char: symbol "json_incref"
+            []char: header "jansson.h"
+            []char: signature "static JSON_INLINE json_t * json_incref ( json_t * json )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "JSON_INLINE json_t *"
+            size_t: line 122
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_a7cffc64e44397ab:
+            []char: symbol "json_integer"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_integer ( json_int_t value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 101
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_3f0516e89a24bbe6:
+            []char: symbol "json_integer_set"
+            []char: header "jansson.h"
+            []char: signature "int json_integer_set ( json_t * integer , json_int_t value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 321
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_a25c15bc972eb10a:
+            []char: symbol "json_integer_value"
+            []char: header "jansson.h"
+            []char: signature "json_int_t json_integer_value ( const json_t * integer )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_int_t"
+            size_t: line 313
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_acbecc7c12490e3c:
+            []char: symbol "json_load_callback"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_load_callback ( json_load_callback_t callback , void * data , size_t flags , json_error_t * error ) JANSSON_ATTRS ( ( warn_unused_result ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 376
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_36896f715ddbdb93:
+            []char: symbol "json_load_file"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_load_file ( const char * path , size_t flags , json_error_t * error ) JANSSON_ATTRS ( ( warn_unused_result ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 374
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_5bf3eaac1de535e5:
+            []char: symbol "json_loadb"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_loadb ( const char * buffer , size_t buflen , size_t flags , json_error_t * error ) JANSSON_ATTRS ( ( warn_unused_result ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 368
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_e3b35f6ca70aec5d:
+            []char: symbol "json_loadf"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_loadf ( FILE * input , size_t flags , json_error_t * error ) JANSSON_ATTRS ( ( warn_unused_result ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 370
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_28c0cf96ce9ee470:
+            []char: symbol "json_loadfd"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_loadfd ( int input , size_t flags , json_error_t * error ) JANSSON_ATTRS ( ( warn_unused_result ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 372
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_3e2b03b8970c9712:
+            []char: symbol "json_loads"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_loads ( const char * input , size_t flags , json_error_t * error ) JANSSON_ATTRS ( ( warn_unused_result ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 366
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_d45d771b27ee3a11:
+            []char: symbol "json_null"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_null ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 106
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_d3554a9c0c990f82:
+            []char: symbol "json_number_value"
+            []char: header "jansson.h"
+            []char: signature "double json_number_value ( const json_t * json )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 315
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_df3b87cba35b0d34:
+            []char: symbol "json_object"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_object ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 95
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_200ba5602528a847:
+            []char: symbol "json_object_clear"
+            []char: header "jansson.h"
+            []char: signature "int json_object_clear ( json_t * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 200
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_4da1123788a4be94:
+            []char: symbol "json_object_del"
+            []char: header "jansson.h"
+            []char: signature "int json_object_del ( json_t * object , const char * key )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 198
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_d9b3ba101d370768:
+            []char: symbol "json_object_deln"
+            []char: header "jansson.h"
+            []char: signature "int json_object_deln ( json_t * object , const char * key , size_t key_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 199
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_afffdcd3a11c9e43:
+            []char: symbol "json_object_get"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_object_get ( const json_t * object , const char * key ) JANSSON_ATTRS ( ( warn_unused_result ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 189
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+                []char: item1 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_1642e37251124437:
+            []char: symbol "json_object_getn"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_object_getn ( const json_t * object , const char * key , size_t key_len ) JANSSON_ATTRS ( ( warn_unused_result ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 191
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+                []char: item1 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_e72b38bd02231c31:
+            []char: symbol "json_object_iter"
+            []char: header "jansson.h"
+            []char: signature "void * json_object_iter ( json_t * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 205
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_a9f9ed56186d5497:
+            []char: symbol "json_object_iter_at"
+            []char: header "jansson.h"
+            []char: signature "void * json_object_iter_at ( json_t * object , const char * key )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 206
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_16bd40e6dde5530b:
+            []char: symbol "json_object_iter_key"
+            []char: header "jansson.h"
+            []char: signature "const char * json_object_iter_key ( void * iter )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 209
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_ac19782687"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_194636187f291866:
+            []char: symbol "json_object_iter_key_len"
+            []char: header "jansson.h"
+            []char: signature "size_t json_object_iter_key_len ( void * iter )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 210
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_b18e5190b4f150a7:
+            []char: symbol "json_object_iter_next"
+            []char: header "jansson.h"
+            []char: signature "void * json_object_iter_next ( json_t * object , void * iter )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 208
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_bc4ba060d23de549:
+            []char: symbol "json_object_iter_set"
+            []char: header "jansson.h"
+            []char: signature "static JSON_INLINE int json_object_iter_set ( json_t * object , void * iter , json_t * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "JSON_INLINE int"
+            size_t: line 267
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_1ad545e32d6ba13e:
+            []char: symbol "json_object_iter_set_new"
+            []char: header "jansson.h"
+            []char: signature "int json_object_iter_set_new ( json_t * object , void * iter , json_t * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 212
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_a0e6b0b13694788d:
+            []char: symbol "json_object_iter_value"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_object_iter_value ( void * iter )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 211
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_df16e3d0369d958f:
+            []char: symbol "json_object_key_to_iter"
+            []char: header "jansson.h"
+            []char: signature "void * json_object_key_to_iter ( const char * key )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 207
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_907532dff4e6022c:
+            []char: symbol "json_object_seed"
+            []char: header "jansson.h"
+            []char: signature "void json_object_seed ( size_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 187
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_6926838d71aa1297:
+            []char: symbol "json_object_set"
+            []char: header "jansson.h"
+            []char: signature "static JSON_INLINE int json_object_set ( json_t * object , const char * key , json_t * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "JSON_INLINE int"
+            size_t: line 248
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_a1600c98a4ec8a45:
+            []char: symbol "json_object_set_new"
+            []char: header "jansson.h"
+            []char: signature "int json_object_set_new ( json_t * object , const char * key , json_t * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 193
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_9fa00a26348d6396:
+            []char: symbol "json_object_set_new_nocheck"
+            []char: header "jansson.h"
+            []char: signature "int json_object_set_new_nocheck ( json_t * object , const char * key , json_t * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 195
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_db2cdf4417e59ae4:
+            []char: symbol "json_object_set_nocheck"
+            []char: header "jansson.h"
+            []char: signature "static JSON_INLINE int json_object_set_nocheck ( json_t * object , const char * key , json_t * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "JSON_INLINE int"
+            size_t: line 257
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_604d5b2e90993f06:
+            []char: symbol "json_object_setn"
+            []char: header "jansson.h"
+            []char: signature "static JSON_INLINE int json_object_setn ( json_t * object , const char * key , size_t key_len , json_t * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "JSON_INLINE int"
+            size_t: line 252
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_0832371603b01bc9:
+            []char: symbol "json_object_setn_new"
+            []char: header "jansson.h"
+            []char: signature "int json_object_setn_new ( json_t * object , const char * key , size_t key_len , json_t * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 194
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_7a445da625e4a061:
+            []char: symbol "json_object_setn_new_nocheck"
+            []char: header "jansson.h"
+            []char: signature "int json_object_setn_new_nocheck ( json_t * object , const char * key , size_t key_len , json_t * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 196
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_ed03800cc7758b22:
+            []char: symbol "json_object_setn_nocheck"
+            []char: header "jansson.h"
+            []char: signature "static JSON_INLINE int json_object_setn_nocheck ( json_t * object , const char * key , size_t key_len , json_t * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "JSON_INLINE int"
+            size_t: line 262
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_7a1ab211076e92c9:
+            []char: symbol "json_object_size"
+            []char: header "jansson.h"
+            []char: signature "size_t json_object_size ( const json_t * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 188
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_8cf319e82df3b81f:
+            []char: symbol "json_object_update"
+            []char: header "jansson.h"
+            []char: signature "int json_object_update ( json_t * object , json_t * other )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 201
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_96450ad155847e8d:
+            []char: symbol "json_object_update_existing"
+            []char: header "jansson.h"
+            []char: signature "int json_object_update_existing ( json_t * object , json_t * other )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 202
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_d53ae2f80899f516:
+            []char: symbol "json_object_update_existing_new"
+            []char: header "jansson.h"
+            []char: signature "static JSON_INLINE int json_object_update_existing_new ( json_t * object , json_t * other )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "JSON_INLINE int"
+            size_t: line 277
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_12b42e93aae5309c:
+            []char: symbol "json_object_update_missing"
+            []char: header "jansson.h"
+            []char: signature "int json_object_update_missing ( json_t * object , json_t * other )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 203
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_f9b786af0ae451a1:
+            []char: symbol "json_object_update_missing_new"
+            []char: header "jansson.h"
+            []char: signature "static JSON_INLINE int json_object_update_missing_new ( json_t * object , json_t * other )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "JSON_INLINE int"
+            size_t: line 283
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_246acb6a7ed3e814:
+            []char: symbol "json_object_update_new"
+            []char: header "jansson.h"
+            []char: signature "static JSON_INLINE int json_object_update_new ( json_t * object , json_t * other )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "JSON_INLINE int"
+            size_t: line 271
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_8668468f258e04fe:
+            []char: symbol "json_object_update_recursive"
+            []char: header "jansson.h"
+            []char: signature "int json_object_update_recursive ( json_t * object , json_t * other )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 204
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_e79c0d07a7e298e0:
+            []char: symbol "json_pack"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_pack ( const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_result ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 326
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_71617a4fd8e6cc18:
+            []char: symbol "json_pack_ex"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_pack_ex ( json_error_t * error , size_t flags , const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_result ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 327
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_e4e86c2173006d3f:
+            []char: symbol "json_real"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_real ( double value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 102
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_9c55e11a69a4709e:
+            []char: symbol "json_real_set"
+            []char: header "jansson.h"
+            []char: signature "int json_real_set ( json_t * real , double value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 322
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_ddeb70d6e46238df:
+            []char: symbol "json_real_value"
+            []char: header "jansson.h"
+            []char: signature "double json_real_value ( const json_t * real )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 314
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_e4c39e7be7f1d60f:
+            []char: symbol "json_set_alloc_funcs"
+            []char: header "jansson.h"
+            []char: signature "void json_set_alloc_funcs ( json_malloc_t malloc_fn , json_free_t free_fn )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 408
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_b8d9340d0ff3b406:
+            []char: symbol "json_set_alloc_funcs2"
+            []char: header "jansson.h"
+            []char: signature "void json_set_alloc_funcs2 ( json_malloc_t malloc_fn , json_realloc_t realloc_fn , json_free_t free_fn )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 411
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_f40f7612785b2f6b:
+            []char: symbol "json_sprintf"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_sprintf ( const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_result , format ( printf , 1 , 2 ) ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 342
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_a7e78d2668b00673:
+            []char: symbol "json_string"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_string ( const char * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 97
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_096d9072c0f40e04:
+            []char: symbol "json_string_length"
+            []char: header "jansson.h"
+            []char: signature "size_t json_string_length ( const json_t * string )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 312
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_8731e3f85109456f:
+            []char: symbol "json_string_nocheck"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_string_nocheck ( const char * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 99
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_674aba17385188a5:
+            []char: symbol "json_string_set"
+            []char: header "jansson.h"
+            []char: signature "int json_string_set ( json_t * string , const char * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 317
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_e93ebcd9c60f22c9:
+            []char: symbol "json_string_set_nocheck"
+            []char: header "jansson.h"
+            []char: signature "int json_string_set_nocheck ( json_t * string , const char * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 319
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_dfce0d50b6d9b57d:
+            []char: symbol "json_string_setn"
+            []char: header "jansson.h"
+            []char: signature "int json_string_setn ( json_t * string , const char * value , size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 318
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_8d5ae43ddf530b53:
+            []char: symbol "json_string_setn_nocheck"
+            []char: header "jansson.h"
+            []char: signature "int json_string_setn_nocheck ( json_t * string , const char * value , size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 320
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_109b988686584608:
+            []char: symbol "json_string_value"
+            []char: header "jansson.h"
+            []char: signature "const char * json_string_value ( const json_t * string )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 311
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_json_t_976ba4370d"
+                []char: item1 "lmx_acoustic_jansson_readonly_char_ac19782687"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_a64763c3bd53caa7:
+            []char: symbol "json_stringn"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_stringn ( const char * value , size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 98
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_0a007480efc1010f:
+            []char: symbol "json_stringn_nocheck"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_stringn_nocheck ( const char * value , size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 100
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_6226aa7f87b4e3c0:
+            []char: symbol "json_true"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_true ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 103
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_17c5e2a3a6a0f997:
+            []char: symbol "json_unpack"
+            []char: header "jansson.h"
+            []char: signature "int json_unpack ( json_t * root , const char * fmt , ... )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 335
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_9a3840dc1fb199cd:
+            []char: symbol "json_unpack_ex"
+            []char: header "jansson.h"
+            []char: signature "int json_unpack_ex ( json_t * root , json_error_t * error , size_t flags , const char * fmt , ... )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 336
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_f55b97655a34bc95:
+            []char: symbol "json_vpack_ex"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_vpack_ex ( json_error_t * error , size_t flags , const char * fmt , va_list ap ) JANSSON_ATTRS ( ( warn_unused_result ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 329
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_7f75ac2d2c3ad6b4:
+            []char: symbol "json_vsprintf"
+            []char: header "jansson.h"
+            []char: signature "json_t * json_vsprintf ( const char * fmt , va_list ap ) JANSSON_ATTRS ( ( warn_unused_result , format ( printf , 1 , 0 ) ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "json_t *"
+            size_t: line 344
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"
+        capi_2f16ad575d7351f6:
+            []char: symbol "json_vunpack_ex"
+            []char: header "jansson.h"
+            []char: signature "int json_vunpack_ex ( json_t * root , json_error_t * error , size_t flags , const char * fmt , va_list ap )"
+            []char: source "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 337
+            Aliases:
+                []char: item0 "lmx_acoustic_jansson_readonly_char_93db111fef"
+            Conditions:
+                []char: item0 "ifndef JANSSON_H"
+            Targets:
+                []char: item0 "LMX::jansson"

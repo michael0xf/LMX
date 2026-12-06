@@ -12,7 +12,7 @@ Translation, rotation and scaling build or modify a transformation matrix. Opera
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L8117) | Vectors, matrices, quaternions and graphics transforms. |
+| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L7752) | Vectors, matrices, quaternions and graphics transforms. |
 
 <a id="purpose-transforms"></a>
 ## Translation, rotation and scale
@@ -28,16 +28,145 @@ Affine transformations and their translation, rotation and scale components.
 | `m` | Source 4 × 4 transform. |
 | `t`, `r`, `s` | Decomposition outputs: translation, rotation and scale; `s` holds three scale factors. |
 
-- [`math\linear\decompose`](../../docs/core_catalog/bindings/math.lm2#L18113) — decompose affine transform.
-- [`math\linear\decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18079) — decompose rotation matrix (mat4) and scale vector [Sx, Sy, Sz] DON'T pass projected matrix here
-- [`math\linear\decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18095)
-- [`math\linear\glmc_decompose`](../../docs/core_catalog/bindings/math.lm2#L18118)
-- [`math\linear\glmc_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18084)
-- [`math\linear\glmc_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18100)
-- [`math\linear\glms_decompose`](../../docs/core_catalog/bindings/math.lm2#L13331) — decompose affine transform.
-- [`math\linear\glms_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L13344) — decompose rotation matrix (mat4) and scale vector [Sx, Sy, Sz] DON'T pass projected matrix here
-- [`math\linear\glms_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L17578)
+- [`math\linear\decompose`](../../docs/core_catalog/bindings/math.lm2#L21211)
 
+  decompose affine transform, TODO: extract shear factors. DON'T pass projected matrix here
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\decompose(m := input_m; t := input_t; r := input_r; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:219](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L219) · [affine.h:230](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L230)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee4e3350297a7afc).
+
+- [`math\linear\decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L20930)
+
+  decompose rotation matrix (mat4) and scale vector [Sx, Sy, Sz] DON'T pass projected matrix here
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\decompose_rs(m := input_m; r := input_r; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:180](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L180) · [affine.h:190](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L190)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0750098ddcf7d710).
+
+- [`math\linear\decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L20966)
+
+  decompose scale vector
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\decompose_scalev(m := input_m; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:150](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L150) · [affine.h:158](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L158)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_765c65b6bb15f26e).
+
+- [`math\linear\glmc_decompose`](../../docs/core_catalog/bindings/math.lm2#L21219)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_decompose(m := input_m; t := input_t; r := input_r; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L102)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3236caa3369e151c).
+
+- [`math\linear\glmc_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L20937)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_decompose_rs(m := input_m; r := input_r; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L98)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_98925863688f663d).
+
+- [`math\linear\glmc_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L20972)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_decompose_scalev(m := input_m; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:90](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L90)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cf7337b30664a723).
+
+- [`math\linear\glms_decompose`](../../docs/core_catalog/bindings/math.lm2#L22253)
+
+  decompose affine transform, TODO: extract shear factors. DON'T pass projected matrix here
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_decompose(m := input_m; t := input_t; r := input_r; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:183](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L183) · [affine.h:194](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L194)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3966b093b128b866).
+
+- [`math\linear\glms_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L22213)
+
+  decompose rotation matrix (mat4) and scale vector [Sx, Sy, Sz] DON'T pass projected matrix here
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_decompose_rs(m := input_m; r := input_r; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:169](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L169) · [affine.h:179](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L179)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c354b7e8d10cf671).
+
+- [`math\linear\glms_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L11157)
+
+  decompose scale vector
+
+  **Result:** scale vector (Sx, Sy, Sz)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_decompose_scalev(m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:141](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L141) · [affine.h:149](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L149)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b88a7bfc8221aa22).
 
 <a id="family-rotation"></a>
 ### Rotation
@@ -50,86 +179,1267 @@ Affine transformations and their translation, rotation and scale components.
 | `ord` | Euler axis order for the operation that accepts an explicit order. |
 | `dest` | Destination matrix; `glms_*` returns it by value. |
 
-- [`math\linear\euler`](../../docs/core_catalog/bindings/math.lm2#L16646) — build rotation matrix from euler angles
-- [`math\linear\euler_angles`](../../docs/core_catalog/bindings/math.lm2#L17962) — extract euler angles (in radians) using xyz order
-- [`math\linear\euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L16854) — build rotation matrix from euler angles
-- [`math\linear\euler_order`](../../docs/core_catalog/bindings/math.lm2#L14351)
-- [`math\linear\euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L16651) — build rotation matrix from euler angles
-- [`math\linear\euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L16671) — build rotation matrix from euler angles
-- [`math\linear\euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L16691) — build rotation matrix from euler angles
-- [`math\linear\euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L16711) — build rotation matrix from euler angles
-- [`math\linear\euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L16731) — build rotation matrix from euler angles
-- [`math\linear\euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L16751) — build rotation matrix from euler angles
-- [`math\linear\rotate`](../../docs/core_catalog/bindings/math.lm2#L11116) — rotate existing transform matrix around given axis by angle at ORIGIN (0,0,0)
-- [`math\linear\rotate2d`](../../docs/core_catalog/bindings/math.lm2#L10113) — rotate existing 2d transform matrix around Z axis by angle and store result in same matrix
-- [`math\linear\rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L10118) — creates NEW rotation matrix by angle around Z axis
-- [`math\linear\rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L11168) — rotate existing 2d transform matrix around Z axis by angle and store result in dest
-- [`math\linear\rotate_at`](../../docs/core_catalog/bindings/math.lm2#L12631) — rotate existing transform around given axis by angle at given pivot point (rotation center)
-- [`math\linear\rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L12636) — creates NEW rotation matrix by angle and axis at given point
-- [`math\linear\rotate_make`](../../docs/core_catalog/bindings/math.lm2#L11121) — creates NEW rotation matrix by angle and axis
-- [`math\linear\rotate_x`](../../docs/core_catalog/bindings/math.lm2#L11173) — rotate existing transform matrix around X axis by angle and store result in dest
-- [`math\linear\rotate_y`](../../docs/core_catalog/bindings/math.lm2#L11178) — rotate existing transform matrix around Y axis by angle and store result in dest
-- [`math\linear\rotate_z`](../../docs/core_catalog/bindings/math.lm2#L11183) — rotate existing transform matrix around Z axis by angle and store result in dest
-- [`math\linear\rotated`](../../docs/core_catalog/bindings/math.lm2#L11126) — rotate existing transform matrix around given axis by angle
-- [`math\linear\rotated2d`](../../docs/core_catalog/bindings/math.lm2#L10123) — rotate existing transform matrix by angle
-- [`math\linear\rotated_at`](../../docs/core_catalog/bindings/math.lm2#L12641) — rotate existing transform around given axis by angle at given pivot point (rotation center)
-- [`math\linear\rotated_x`](../../docs/core_catalog/bindings/math.lm2#L11188) — rotate existing transform matrix around X axis by angle and store result in dest
-- [`math\linear\rotated_y`](../../docs/core_catalog/bindings/math.lm2#L11193) — rotate existing transform matrix around Y axis by angle and store result in dest
-- [`math\linear\rotated_z`](../../docs/core_catalog/bindings/math.lm2#L11198) — rotate existing transform matrix around Z axis by angle and store result in dest
-- [`math\linear\spin`](../../docs/core_catalog/bindings/math.lm2#L11131) — rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
-- [`math\linear\spinned`](../../docs/core_catalog/bindings/math.lm2#L11136) — rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
-- [`math\linear\glmc_euler`](../../docs/core_catalog/bindings/math.lm2#L16771)
-- [`math\linear\glmc_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L17967)
-- [`math\linear\glmc_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L16635)
-- [`math\linear\glmc_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L16776)
-- [`math\linear\glmc_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L16786)
-- [`math\linear\glmc_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L16796)
-- [`math\linear\glmc_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L16806)
-- [`math\linear\glmc_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L16816)
-- [`math\linear\glmc_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L16826)
-- [`math\linear\glmc_rotate`](../../docs/core_catalog/bindings/math.lm2#L11071)
-- [`math\linear\glmc_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L10063)
-- [`math\linear\glmc_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L10068)
-- [`math\linear\glmc_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L11148)
-- [`math\linear\glmc_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L12606)
-- [`math\linear\glmc_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L12611)
-- [`math\linear\glmc_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L11076)
-- [`math\linear\glmc_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L11210)
-- [`math\linear\glmc_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L11215)
-- [`math\linear\glmc_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L11220)
-- [`math\linear\glmc_rotated`](../../docs/core_catalog/bindings/math.lm2#L11081)
-- [`math\linear\glmc_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L12616)
-- [`math\linear\glmc_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L11153)
-- [`math\linear\glmc_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L11158)
-- [`math\linear\glmc_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L11163)
-- [`math\linear\glmc_spin`](../../docs/core_catalog/bindings/math.lm2#L11086)
-- [`math\linear\glmc_spinned`](../../docs/core_catalog/bindings/math.lm2#L11091)
-- [`math\linear\glms_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L17583) — extract euler angles (in radians) using xyz order
-- [`math\linear\glms_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L16842) — build rotation matrix from euler angles
-- [`math\linear\glms_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L16508) — build rotation matrix from euler angles
-- [`math\linear\glms_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L16528) — build rotation matrix from euler angles
-- [`math\linear\glms_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L16548) — build rotation matrix from euler angles
-- [`math\linear\glms_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L16568) — build rotation matrix from euler angles
-- [`math\linear\glms_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L16588) — build rotation matrix from euler angles
-- [`math\linear\glms_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L16608) — build rotation matrix from euler angles
-- [`math\linear\glms_rotate`](../../docs/core_catalog/bindings/math.lm2#L11096) — rotate existing transform matrix around given axis by angle
-- [`math\linear\glms_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L10073) — rotate existing 2d transform matrix around given axis by angle
-- [`math\linear\glms_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L8144) — Create a 2D rotation matrix from an angle.
-- [`math\linear\glms_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L10078) — rotate existing 2d transform matrix around given axis by angle
-- [`math\linear\glms_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L12621) — rotate existing transform around given axis by angle at given pivot point (rotation center)
-- [`math\linear\glms_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L11232) — creates NEW rotation matrix by angle and axis at given point
-- [`math\linear\glms_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L9143) — creates NEW rotation matrix by angle and axis
-- [`math\linear\glms_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L10083) — rotate existing transform matrix around X axis by angle and store result in dest
-- [`math\linear\glms_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L10088) — rotate existing transform matrix around Y axis by angle and store result in dest
-- [`math\linear\glms_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L10093) — rotate existing transform matrix around Z axis by angle and store result in dest
-- [`math\linear\glms_rotated`](../../docs/core_catalog/bindings/math.lm2#L11101) — rotate existing transform matrix around given axis by angle
-- [`math\linear\glms_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L12626) — rotate existing transform around given axis by angle at given pivot point (rotation center)
-- [`math\linear\glms_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L10098) — rotate existing transform matrix around X axis by angle and store result in dest
-- [`math\linear\glms_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L10103) — rotate existing transform matrix around Y axis by angle and store result in dest
-- [`math\linear\glms_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L10108) — rotate existing transform matrix around Z axis by angle and store result in dest
-- [`math\linear\glms_spin`](../../docs/core_catalog/bindings/math.lm2#L11106) — rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
-- [`math\linear\glms_spinned`](../../docs/core_catalog/bindings/math.lm2#L11111) — rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
+- [`math\linear\euler`](../../docs/core_catalog/bindings/math.lm2#L23601)
 
+  build rotation matrix from euler angles
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:168](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L168) · [euler.h:176](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L176)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5b5a142f8a83dc26).
+
+- [`math\linear\euler_angles`](../../docs/core_catalog/bindings/math.lm2#L20949)
+
+  extract euler angles (in radians) using xyz order
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_angles(m := input_m; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L92) · [euler.h:100](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L100)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e2bac74ff3f0483).
+
+- [`math\linear\euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L23549)
+
+  build rotation matrix from euler angles
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_by_order(angles := input_angles; ord := input_ord; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:373](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L373) · [euler.h:382](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L382)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_25b0fb5a8eeaa8f2).
+
+- [`math\linear\euler_order`](../../docs/core_catalog/bindings/math.lm2#L9528)
+
+  Types: enum glm_euler_seq
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_order(ord := input_ord)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:16](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L16) · [euler.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L88)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2367eaea45e994ce).
+
+- [`math\linear\euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L23608)
+
+  build rotation matrix from euler angles
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_xyz(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:130](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L130) · [euler.h:138](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L138)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cd73a15c2f8d075c).
+
+- [`math\linear\euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L23615)
+
+  build rotation matrix from euler angles
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_xzy(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:180](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L180) · [euler.h:188](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L188)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3151f28edabae23f).
+
+- [`math\linear\euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L23622)
+
+  build rotation matrix from euler angles
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_yxz(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:219](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L219) · [euler.h:227](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L227)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d61e19178f28b2ac).
+
+- [`math\linear\euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L23629)
+
+  build rotation matrix from euler angles
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_yzx(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:258](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L258) · [euler.h:266](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L266)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f12ffc562ae2e325).
+
+- [`math\linear\euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L23636)
+
+  build rotation matrix from euler angles
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_zxy(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:297](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L297) · [euler.h:305](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L305)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_134aadb293e1d4c4).
+
+- [`math\linear\euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L23643)
+
+  build rotation matrix from euler angles
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_zyx(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:335](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L335) · [euler.h:343](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L343)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3d5f2c6009e708c3).
+
+- [`math\linear\rotate`](../../docs/core_catalog/bindings/math.lm2#L21681)
+
+  rotate existing transform matrix around given axis by angle at ORIGIN (0,0,0)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\rotate(m := input_m; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:209](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L209) · [affine-pre.h:236](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L236)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_674e797456f0faf7).
+
+- [`math\linear\rotate2d`](../../docs/core_catalog/bindings/math.lm2#L19685)
+
+  rotate existing 2d transform matrix around Z axis by angle and store result in same matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\rotate2d(m := input_m; angle := input_angle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:209](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L209) · [affine2d.h:218](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L218)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f9961a304b5c67f7).
+
+- [`math\linear\rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L19692)
+
+  creates NEW rotation matrix by angle around Z axis
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\rotate2d_make(m := input_m; angle := input_angle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:182](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L182) · [affine2d.h:190](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L190)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3010c38543d4eac7).
+
+- [`math\linear\rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L19809)
+
+  rotate existing 2d transform matrix around Z axis by angle and store result in dest
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\rotate2d_to(m := input_m; angle := input_angle; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:236](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L236) · [affine2d.h:246](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L246)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ca370cce394b41f2).
+
+- [`math\linear\rotate_at`](../../docs/core_catalog/bindings/math.lm2#L21154)
+
+  rotate existing transform around given axis by angle at given pivot point (rotation center)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\rotate_at(m := input_m; pivot := input_pivot; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:242](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L242) · [affine-pre.h:253](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L253)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_260c78ee7f12c095).
+
+- [`math\linear\rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L21163)
+
+  creates NEW rotation matrix by angle and axis at given point
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\rotate_atm(m := input_m; pivot := input_pivot; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:263](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L263) · [affine-pre.h:278](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L278)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_994e77361ae3db02).
+
+- [`math\linear\rotate_make`](../../docs/core_catalog/bindings/math.lm2#L21689)
+
+  creates NEW rotation matrix by angle and axis
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\rotate_make(m := input_m; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:117](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L117) · [affine.h:128](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L128)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b1ec7a8aa41339ef).
+
+- [`math\linear\rotate_x`](../../docs/core_catalog/bindings/math.lm2#L21566)
+
+  rotate existing transform matrix around X axis by angle and store result in dest
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\rotate_x(m := input_m; angle := input_angle; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:134](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L134) · [affine-pre.h:144](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L144)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8e8c1251aace1671).
+
+- [`math\linear\rotate_y`](../../docs/core_catalog/bindings/math.lm2#L21574)
+
+  rotate existing transform matrix around Y axis by angle and store result in dest
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\rotate_y(m := input_m; angle := input_angle; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:159](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L159) · [affine-pre.h:169](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L169)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_45dfe06757905527).
+
+- [`math\linear\rotate_z`](../../docs/core_catalog/bindings/math.lm2#L21582)
+
+  rotate existing transform matrix around Z axis by angle and store result in dest
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\rotate_z(m := input_m; angle := input_angle; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:184](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L184) · [affine-pre.h:194](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L194)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4b7f12150a81bf3d).
+
+- [`math\linear\rotated`](../../docs/core_catalog/bindings/math.lm2#L21697)
+
+  rotate existing transform matrix around given axis by angle
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\rotated(m := input_m; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:190](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L190) · [affine-post.h:201](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L201)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_848fc83c8915ade9).
+
+- [`math\linear\rotated2d`](../../docs/core_catalog/bindings/math.lm2#L19699)
+
+  rotate existing transform matrix by angle
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\rotated2d(m := input_m; angle := input_angle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d-post.h:66](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L66) · [affine2d-post.h:76](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L76)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_604e23129874b13a).
+
+- [`math\linear\rotated_at`](../../docs/core_catalog/bindings/math.lm2#L21172)
+
+  rotate existing transform around given axis by angle at given pivot point (rotation center)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\rotated_at(m := input_m; pivot := input_pivot; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:207](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L207) · [affine-post.h:220](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L220)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c8cd8e0db8076921).
+
+- [`math\linear\rotated_x`](../../docs/core_catalog/bindings/math.lm2#L21590)
+
+  rotate existing transform matrix around X axis by angle and store result in dest
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\rotated_x(m := input_m; angle := input_angle; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:109](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L109) · [affine-post.h:121](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L121)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ced4a3765ba1660c).
+
+- [`math\linear\rotated_y`](../../docs/core_catalog/bindings/math.lm2#L21598)
+
+  rotate existing transform matrix around Y axis by angle and store result in dest
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\rotated_y(m := input_m; angle := input_angle; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:136](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L136) · [affine-post.h:148](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L148)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4c082ad52be71356).
+
+- [`math\linear\rotated_z`](../../docs/core_catalog/bindings/math.lm2#L21606)
+
+  rotate existing transform matrix around Z axis by angle and store result in dest
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\rotated_z(m := input_m; angle := input_angle; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:163](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L163) · [affine-post.h:175](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L175)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7c3f3854b4b6eec).
+
+- [`math\linear\spin`](../../docs/core_catalog/bindings/math.lm2#L21705)
+
+  rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\spin(m := input_m; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:288](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L288) · [affine-pre.h:298](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L298)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f188d36ef0d6a7e4).
+
+- [`math\linear\spinned`](../../docs/core_catalog/bindings/math.lm2#L21713)
+
+  rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\spinned(m := input_m; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:230](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L230) · [affine-post.h:241](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L241)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_79f97dce923f2325).
+
+- [`math\linear\glmc_euler`](../../docs/core_catalog/bindings/math.lm2#L23649)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_euler(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/euler.h#L22)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_24490ebfaa3b79b8).
+
+- [`math\linear\glmc_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L20955)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_euler_angles(m := input_m; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/euler.h#L18)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7bb82a22e4078e6d).
+
+- [`math\linear\glmc_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L23536)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_euler_by_order(angles := input_angles; axis := input_axis; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/euler.h#L50)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_13687b33e6dd1e01).
+
+- [`math\linear\glmc_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L23655)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_euler_xyz(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/euler.h#L26)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3b94690fd3109323).
+
+- [`math\linear\glmc_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L23661)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_euler_xzy(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/euler.h#L38)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7cf29b3cc93f5966).
+
+- [`math\linear\glmc_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L23667)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_euler_yxz(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:46](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/euler.h#L46)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_089e817ecfbdadfd).
+
+- [`math\linear\glmc_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L23673)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_euler_yzx(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/euler.h#L42)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7e5c23f59835ffd5).
+
+- [`math\linear\glmc_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L23679)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_euler_zxy(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/euler.h#L34)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c9743ec23174a74f).
+
+- [`math\linear\glmc_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L23685)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_euler_zyx(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/euler.h#L30)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_687f287b1d6a5af8).
+
+- [`math\linear\glmc_rotate`](../../docs/core_catalog/bindings/math.lm2#L21645)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_rotate(m := input_m; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L74)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_504c959727116bc2).
+
+- [`math\linear\glmc_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L19672)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_rotate2d(m := input_m; angle := input_angle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine2d.h#L58)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b7fde0eb18d3f0bd).
+
+- [`math\linear\glmc_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L19678)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_rotate2d_make(m := input_m; angle := input_angle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine2d.h#L54)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9c8bcac42bcc748a).
+
+- [`math\linear\glmc_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L19801)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_rotate2d_to(m := input_m; angle := input_angle; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine2d.h#L62)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d229b74c5f2ac8a3).
+
+- [`math\linear\glmc_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L21129)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_rotate_at(m := input_m; pivot := input_pivot; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L78)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_808010da50ff98e3).
+
+- [`math\linear\glmc_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L21137)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_rotate_atm(m := input_m; pivot := input_pivot; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L82)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e9a2e88d2151de5).
+
+- [`math\linear\glmc_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L21652)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_rotate_make(m := input_m; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L70)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1963a26a41ea9ba4).
+
+- [`math\linear\glmc_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L21618)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_rotate_x(m := input_m; rad := input_rad; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L58)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3e1eb07abd48f16).
+
+- [`math\linear\glmc_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L21625)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_rotate_y(m := input_m; rad := input_rad; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L62)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0c57e5bc4feafa26).
+
+- [`math\linear\glmc_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L21632)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_rotate_z(m := input_m; rad := input_rad; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:66](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L66)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_448f311b0c170f38).
+
+- [`math\linear\glmc_rotated`](../../docs/core_catalog/bindings/math.lm2#L21659)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_rotated(m := input_m; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:140](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L140)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2d7ee7b4be4a50c5).
+
+- [`math\linear\glmc_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L21145)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_rotated_at(m := input_m; pivot := input_pivot; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:144](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L144)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c7bc5e0d695c0cb).
+
+- [`math\linear\glmc_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L21544)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_rotated_x(m := input_m; angle := input_angle; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:128](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L128)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7f55c5a33a8f718).
+
+- [`math\linear\glmc_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L21551)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_rotated_y(m := input_m; angle := input_angle; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:132](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L132)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1131a1cd357db59a).
+
+- [`math\linear\glmc_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L21558)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_rotated_z(m := input_m; angle := input_angle; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:136](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L136)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_faa3770f45edd9cc).
+
+- [`math\linear\glmc_spin`](../../docs/core_catalog/bindings/math.lm2#L21666)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_spin(m := input_m; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L86)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_53088fc0066ffbd7).
+
+- [`math\linear\glmc_spinned`](../../docs/core_catalog/bindings/math.lm2#L21673)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_spinned(m := input_m; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:148](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L148)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_00ba0b6d639fe725).
+
+- [`math\linear\glms_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L11164)
+
+  extract euler angles (in radians) using xyz order
+
+  **Result:** angles vector [x, y, z]
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_angles(m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L44) · [euler.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L52)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_03bd77ff589b850d).
+
+- [`math\linear\glms_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L24983)
+
+  build rotation matrix from euler angles
+
+  **Result:** rotation matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_by_order(angles := input_angles; ord := input_ord)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:143](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L143) · [euler.h:152](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L152)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f1e22124add70ee9).
+
+- [`math\linear\glms_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L13582)
+
+  build rotation matrix from euler angles
+
+  **Result:** rotation matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_xyz(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L58) · [euler.h:66](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L66)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8aa101906f5ff035).
+
+- [`math\linear\glms_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L13589)
+
+  build rotation matrix from euler angles
+
+  **Result:** rotation matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_xzy(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:72](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L72) · [euler.h:80](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L80)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_487f4d552ff46034).
+
+- [`math\linear\glms_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L13596)
+
+  build rotation matrix from euler angles
+
+  **Result:** rotation matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_yxz(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:87](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L87) · [euler.h:95](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L95)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_404231bc66f827bc).
+
+- [`math\linear\glms_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L13603)
+
+  build rotation matrix from euler angles
+
+  **Result:** rotation matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_yzx(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:101](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L101) · [euler.h:109](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L109)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2f5e3d9d504a6c62).
+
+- [`math\linear\glms_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L13610)
+
+  build rotation matrix from euler angles
+
+  **Result:** rotation matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_zxy(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:115](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L115) · [euler.h:123](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L123)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1d25f7221f4843e6).
+
+- [`math\linear\glms_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L13617)
+
+  build rotation matrix from euler angles
+
+  **Result:** rotation matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_zyx(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:129](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L129) · [euler.h:137](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L137)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4dca3d499e2d8e29).
+
+- [`math\linear\glms_rotate`](../../docs/core_catalog/bindings/math.lm2#L22670)
+
+  rotate existing transform matrix around given axis by angle
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_rotate(m := input_m; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:137](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L137) · [affine-pre.h:147](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L147)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_79c1de3a9c9c3825).
+
+- [`math\linear\glms_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L19927)
+
+  rotate existing 2d transform matrix around given axis by angle
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_rotate2d(m := input_m; angle := input_angle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:149](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L149) · [affine2d.h:158](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L158)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1761efb7885599e9).
+
+- [`math\linear\glms_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L15759)
+
+  creates NEW 2d rotation matrix by angle and axis
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_rotate2d_make(angle := input_angle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:133](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L133) · [affine2d.h:143](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L143)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3acabfab1c23df1f).
+
+- [`math\linear\glms_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L19935)
+
+  rotate existing 2d transform matrix around given axis by angle
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_rotate2d_to(m := input_m; angle := input_angle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:163](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L163) · [affine2d.h:172](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L172)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0d3c88112b76ab2d).
+
+- [`math\linear\glms_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L22326)
+
+  rotate existing transform around given axis by angle at given pivot point (rotation center)
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_rotate_at(m := input_m; pivot := input_pivot; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:152](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L152) · [affine-pre.h:164](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L164)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6d1bf53f7ceb2572).
+
+- [`math\linear\glms_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L25366)
+
+  creates NEW rotation matrix by angle and axis at given point
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_rotate_atm(pivot := input_pivot; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L120) · [affine.h:135](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L135)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8d03a608364ab0b2).
+
+- [`math\linear\glms_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L26907)
+
+  creates NEW rotation matrix by angle and axis
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_rotate_make(angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:103](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L103) · [affine.h:114](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L114)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_abc30726c7edb673).
+
+- [`math\linear\glms_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L22388)
+
+  rotate existing transform matrix around X axis by angle and store result in dest
+
+  **Result:** rotated matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_rotate_x(m := input_m; angle := input_angle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:89](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L89) · [affine-pre.h:99](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L99)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_640cac6493bc0d69).
+
+- [`math\linear\glms_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L22396)
+
+  rotate existing transform matrix around Y axis by angle and store result in dest
+
+  **Result:** rotated matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_rotate_y(m := input_m; angle := input_angle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:105](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L105) · [affine-pre.h:115](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L115)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4ad2dadf2660013d).
+
+- [`math\linear\glms_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L22404)
+
+  rotate existing transform matrix around Z axis by angle and store result in dest
+
+  **Result:** rotated matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_rotate_z(m := input_m; angle := input_angle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:121](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L121) · [affine-pre.h:131](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L131)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7dce83d7b211f764).
+
+- [`math\linear\glms_rotated`](../../docs/core_catalog/bindings/math.lm2#L22679)
+
+  rotate existing transform matrix around given axis by angle
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_rotated(m := input_m; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:137](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L137) · [affine-post.h:147](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L147)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5f4738b9e1ffee8c).
+
+- [`math\linear\glms_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L22336)
+
+  rotate existing transform around given axis by angle at given pivot point (rotation center)
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_rotated_at(m := input_m; pivot := input_pivot; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:152](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L152) · [affine-post.h:164](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L164)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f78dacd289a42016).
+
+- [`math\linear\glms_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L22412)
+
+  rotate existing transform matrix around X axis by angle and store result in dest
+
+  **Result:** rotated matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_rotated_x(m := input_m; angle := input_angle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:89](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L89) · [affine-post.h:99](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L99)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_95cb96c9ffc1b0a5).
+
+- [`math\linear\glms_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L22420)
+
+  rotate existing transform matrix around Y axis by angle and store result in dest
+
+  **Result:** rotated matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_rotated_y(m := input_m; angle := input_angle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:105](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L105) · [affine-post.h:115](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L115)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fccbb0076ad6baf4).
+
+- [`math\linear\glms_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L22428)
+
+  rotate existing transform matrix around Z axis by angle and store result in dest
+
+  **Result:** rotated matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_rotated_z(m := input_m; angle := input_angle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:121](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L121) · [affine-post.h:131](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L131)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7e3d114dbc78b828).
+
+- [`math\linear\glms_spin`](../../docs/core_catalog/bindings/math.lm2#L22688)
+
+  rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_spin(m := input_m; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:169](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L169) · [affine-pre.h:179](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L179)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_26a958d89488bff9).
+
+- [`math\linear\glms_spinned`](../../docs/core_catalog/bindings/math.lm2#L22697)
+
+  rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_spinned(m := input_m; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:169](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L169) · [affine-post.h:179](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L179)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0071dd236521fa80).
 
 <a id="family-composition"></a>
 ### Composing and inverting transforms
@@ -140,16 +1450,153 @@ Affine transformations and their translation, rotation and scale components.
 | `dest` | Destination matrix; `glms_*` returns a structure by value. |
 | `mat`, `m` | Matrix to invert in place. Fast rigid-transform forms expect rotation and translation. |
 
-- [`math\linear\inv_tr`](../../docs/core_catalog/bindings/math.lm2#L18566) — inverse orthonormal rotation + translation matrix (ridig-body)
-- [`math\linear\mul`](../../docs/core_catalog/bindings/math.lm2#L17946) — this is similar to glm_mat4_mul but specialized to affine transform
-- [`math\linear\mul_rot`](../../docs/core_catalog/bindings/math.lm2#L17951) — this is similar to glm_mat4_mul but specialized to affine transform
-- [`math\linear\glmc_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L18481)
-- [`math\linear\glmc_mul`](../../docs/core_catalog/bindings/math.lm2#L17891)
-- [`math\linear\glmc_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L17896)
-- [`math\linear\glms_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L17588) — inverse orthonormal rotation + translation matrix (ridig-body)
-- [`math\linear\glms_mul`](../../docs/core_catalog/bindings/math.lm2#L17829) — this is similar to glms_mat4_mul but specialized to affine transform
-- [`math\linear\glms_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L17834) — this is similar to glm_mat4_mul but specialized to affine transform
+- [`math\linear\inv_tr`](../../docs/core_catalog/bindings/math.lm2#L10960)
 
+  inverse orthonormal rotation + translation matrix (ridig-body)
+
+  **Upstream example:**
+
+  ```c
+  X = | R  T |   X' = | R' -R'T |
+      | 0  1 |        | 0     1 |
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Source: [affine-mat.h:155](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-mat.h#L155) · [affine-mat.h:167](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-mat.h#L167)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_19e57f9925f5bc06).
+
+- [`math\linear\mul`](../../docs/core_catalog/bindings/math.lm2#L10761)
+
+  this is similar to glm_mat4_mul but specialized to affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-mat.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-mat.h#L38) · [affine-mat.h:56](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-mat.h#L56)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_abb128b2e2eccbd4).
+
+- [`math\linear\mul_rot`](../../docs/core_catalog/bindings/math.lm2#L10769)
+
+  this is similar to glm_mat4_mul but specialized to affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\mul_rot(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-mat.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-mat.h#L98) · [affine-mat.h:116](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-mat.h#L116)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8b22350a52c100b7).
+
+- [`math\linear\glmc_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L10944)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_inv_tr(mat := input_mat)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:162](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L162)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a0b5fd4429197724).
+
+- [`math\linear\glmc_mul`](../../docs/core_catalog/bindings/math.lm2#L10738)
+
+  affine-mat
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:150](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L150) · [affine.h:154](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L154)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_467db865ea87fa70).
+
+- [`math\linear\glmc_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L10745)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_mul_rot(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:158](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L158)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d60c1167076b0276).
+
+- [`math\linear\glms_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L11103)
+
+  inverse orthonormal rotation + translation matrix (ridig-body)
+
+  **Result:** destination matrix
+
+  **Upstream example:**
+
+  ```c
+  X = | R  T |   X' = | R' -R'T |
+      | 0  1 |        | 0     1 |
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Source: [affine-mat.h:73](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-mat.h#L73) · [affine-mat.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-mat.h#L86)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4d67d01b3093a633).
+
+- [`math\linear\glms_mul`](../../docs/core_catalog/bindings/math.lm2#L11127)
+
+  this is similar to glms_mat4_mul but specialized to affine transform
+
+  **Result:** destination matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_mul(m1 := input_m1; m2 := input_m2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-mat.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-mat.h#L25) · [affine-mat.h:43](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-mat.h#L43)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b3d8c2fae79ca6db).
+
+- [`math\linear\glms_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L11135)
+
+  this is similar to glm_mat4_mul but specialized to affine transform
+
+  **Result:** destination matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_mul_rot(m1 := input_m1; m2 := input_m2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-mat.h:49](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-mat.h#L49) · [affine-mat.h:67](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-mat.h#L67)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9694c76070b73a7d).
 
 <a id="family-scaling"></a>
 ### Scaling
@@ -160,34 +1607,435 @@ Affine transformations and their translation, rotation and scale components.
 | `v`, `s` | `v` specifies per-axis scaling (two or three components); `s` applies one scale to all axes. |
 | `dest` | Separate destination in `_to` forms; `glms_*` returns the matrix by value. |
 
-- [`math\linear\scale`](../../docs/core_catalog/bindings/math.lm2#L18254) — scales existing transform matrix by v vector and stores result in same matrix
-- [`math\linear\scale2d`](../../docs/core_catalog/bindings/math.lm2#L18259) — scales existing 2d transform matrix by v vector and stores result in same matrix
-- [`math\linear\scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L18264) — creates NEW 2d scale matrix by v vector
-- [`math\linear\scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L18441) — scale existing 2d transform matrix by v vector and store result in dest
-- [`math\linear\scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L10304) — applies uniform scale to existing 2d transform matrix v = [s, s] and stores result in same matrix
-- [`math\linear\scale_make`](../../docs/core_catalog/bindings/math.lm2#L18269) — creates NEW scale matrix by v vector
-- [`math\linear\scale_to`](../../docs/core_catalog/bindings/math.lm2#L18446) — scale existing transform matrix by v vector and store result in dest
-- [`math\linear\scale_uni`](../../docs/core_catalog/bindings/math.lm2#L10309) — applies uniform scale to existing transform matrix v = [s, s, s] and stores result in same matrix
-- [`math\linear\scaled2d`](../../docs/core_catalog/bindings/math.lm2#L18274) — scale existing 2d transform matrix by v vector
-- [`math\linear\scaled2d_uni`](../../docs/core_catalog/bindings/math.lm2#L10314) — applies uniform scale to existing 2d transform matrix v = [s, s]
-- [`math\linear\uniscaled`](../../docs/core_catalog/bindings/math.lm2#L17773) — returns true if matrix is uniform scaled.
-- [`math\linear\glmc_scale`](../../docs/core_catalog/bindings/math.lm2#L18129)
-- [`math\linear\glmc_scale2d`](../../docs/core_catalog/bindings/math.lm2#L18134)
-- [`math\linear\glmc_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L18139)
-- [`math\linear\glmc_scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L18361)
-- [`math\linear\glmc_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L10184)
-- [`math\linear\glmc_scale_make`](../../docs/core_catalog/bindings/math.lm2#L18144)
-- [`math\linear\glmc_scale_to`](../../docs/core_catalog/bindings/math.lm2#L18366)
-- [`math\linear\glmc_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L10189)
-- [`math\linear\glmc_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L17573)
-- [`math\linear\glms_scale`](../../docs/core_catalog/bindings/math.lm2#L18219) — scales existing transform matrix by v vector and stores result in same matrix
-- [`math\linear\glms_scale2d`](../../docs/core_catalog/bindings/math.lm2#L18224) — scales existing 2d transform matrix by v vector and stores result in same matrix
-- [`math\linear\glms_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L20063) — creates NEW 2d scale matrix by v vector
-- [`math\linear\glms_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L10244) — Apply uniform scaling to a 2D transform matrix and return the result.
-- [`math\linear\glms_scale_make`](../../docs/core_catalog/bindings/math.lm2#L20068) — creates NEW scale matrix by v vector
-- [`math\linear\glms_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L10249) — applies uniform scale to existing transform matrix v = [s, s, s] and stores result in same matrix
-- [`math\linear\glms_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L17678) — returns true if matrix is uniform scaled.
+- [`math\linear\scale`](../../docs/core_catalog/bindings/math.lm2#L21014)
 
+  scales existing transform matrix by v vector and stores result in same matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\scale(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:90](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L90) · [affine.h:99](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L99)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_53c148b2166e98da).
+
+- [`math\linear\scale2d`](../../docs/core_catalog/bindings/math.lm2#L19536)
+
+  scales existing 2d transform matrix by v vector and stores result in same matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\scale2d(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:144](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L144) · [affine2d.h:153](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L153)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_af764a2fede23380).
+
+- [`math\linear\scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L19543)
+
+  creates NEW 2d scale matrix by v vector
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\scale2d_make(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:130](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L130) · [affine2d.h:138](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L138)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f612b2ae40f1dfd9).
+
+- [`math\linear\scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L19599)
+
+  scale existing 2d transform matrix by v vector and store result in dest
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\scale2d_to(m := input_m; v := input_v; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:106](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L106) · [affine2d.h:116](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L116)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_644c881e932eb184).
+
+- [`math\linear\scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L19745)
+
+  applies uniform scale to existing 2d transform matrix v = [s, s] and stores result in same matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\scale2d_uni(m := input_m; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:163](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L163) · [affine2d.h:172](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L172)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9a02c47a1c0722a2).
+
+- [`math\linear\scale_make`](../../docs/core_catalog/bindings/math.lm2#L21021)
+
+  creates NEW scale matrix by v vector
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\scale_make(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L75) · [affine.h:83](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L83)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1806d00676d6abb3).
+
+- [`math\linear\scale_to`](../../docs/core_catalog/bindings/math.lm2#L21077)
+
+  scale existing transform matrix by v vector and store result in dest
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\scale_to(m := input_m; v := input_v; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:57](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L57) · [affine.h:67](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L67)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa01f282a4e5bb3d).
+
+- [`math\linear\scale_uni`](../../docs/core_catalog/bindings/math.lm2#L21386)
+
+  applies uniform scale to existing transform matrix v = [s, s, s] and stores result in same matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\scale_uni(m := input_m; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:103](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L103) · [affine.h:112](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L112)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d9e31e8b46e60768).
+
+- [`math\linear\scaled2d`](../../docs/core_catalog/bindings/math.lm2#L19550)
+
+  scale existing 2d transform matrix by v vector
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\scaled2d(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d-post.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L92) · [affine2d-post.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L102)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_61f65cd24444f256).
+
+- [`math\linear\scaled2d_uni`](../../docs/core_catalog/bindings/math.lm2#L19752)
+
+  applies uniform scale to existing 2d transform matrix v = [s, s]
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\scaled2d_uni(m := input_m; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d-post.h:112](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L112) · [affine2d-post.h:122](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L122)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e36ea5fbefbd1031).
+
+- [`math\linear\uniscaled`](../../docs/core_catalog/bindings/math.lm2#L10797)
+
+  returns true if matrix is uniform scaled. This is helpful for creating normal matrix.
+
+  **Result:** boolean
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\uniscaled(m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:164](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L164) · [affine.h:174](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L174)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7929aedc1cfbbc4a).
+
+- [`math\linear\glmc_scale`](../../docs/core_catalog/bindings/math.lm2#L20982)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_scale(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L50)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a432ef5d8e387e80).
+
+- [`math\linear\glmc_scale2d`](../../docs/core_catalog/bindings/math.lm2#L19511)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_scale2d(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:46](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine2d.h#L46)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_81f8ab0a30082520).
+
+- [`math\linear\glmc_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L19517)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_scale2d_make(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine2d.h#L42)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c9ed47d4995d312).
+
+- [`math\linear\glmc_scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L19584)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_scale2d_to(m := input_m; v := input_v; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine2d.h#L38)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0ebec7ec98570fd7).
+
+- [`math\linear\glmc_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L19731)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_scale2d_uni(m := input_m; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine2d.h#L50)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0236246fc67a950c).
+
+- [`math\linear\glmc_scale_make`](../../docs/core_catalog/bindings/math.lm2#L20988)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_scale_make(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L42)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_24ef697dae90c37c).
+
+- [`math\linear\glmc_scale_to`](../../docs/core_catalog/bindings/math.lm2#L21055)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_scale_to(m := input_m; v := input_v; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:46](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L46)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fe216667d0ac2873).
+
+- [`math\linear\glmc_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L21365)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_scale_uni(m := input_m; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L54)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a472e6c47cfed6bd).
+
+- [`math\linear\glmc_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L10806)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_uniscaled(m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:94](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L94)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_195f22cde9da583d).
+
+- [`math\linear\glms_scale`](../../docs/core_catalog/bindings/math.lm2#L22267)
+
+  scales existing transform matrix by v vector and stores result in same matrix
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_scale(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:72](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L72) · [affine.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L82)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fed5eb83a6784dbf).
+
+- [`math\linear\glms_scale2d`](../../docs/core_catalog/bindings/math.lm2#L19887)
+
+  scales existing 2d transform matrix by v vector and stores result in same matrix
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_scale2d(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L102) · [affine2d.h:112](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L112)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_82d880d21bb4516a).
+
+- [`math\linear\glms_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L12415)
+
+  creates NEW 2d scale matrix by v vector
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_scale2d_make(v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L88) · [affine2d.h:96](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L96)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f04a5aa719e6c3c2).
+
+- [`math\linear\glms_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L19954)
+
+  applies uniform scale to existing 2d transform matrix v = [s, s, s] and stores result in same matrix
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_scale2d_uni(m := input_m; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:118](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L118) · [affine2d.h:128](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L128)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_85a6d8baf3b65bf6).
+
+- [`math\linear\glms_scale_make`](../../docs/core_catalog/bindings/math.lm2#L14066)
+
+  creates NEW scale matrix by v vector
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_scale_make(v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L58) · [affine.h:66](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L66)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5f169d768f25403c).
+
+- [`math\linear\glms_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L22453)
+
+  applies uniform scale to existing transform matrix v = [s, s, s] and stores result in same matrix
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_scale_uni(m := input_m; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L88) · [affine.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L98)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_04121f8d10bfe9b5).
+
+- [`math\linear\glms_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L11146)
+
+  returns true if matrix is uniform scaled. This is helpful for creating normal matrix.
+
+  **Result:** boolean
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_uniscaled(m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:155](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L155) · [affine.h:165](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L165)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0cfef64aeab8a4a4).
 
 <a id="family-translation"></a>
 ### Translation
@@ -198,54 +2046,768 @@ Affine transformations and their translation, rotation and scale components.
 | `v`, `x`, `y`, `z` | Translation vector or its component along the selected axis. |
 | `dest`, `to` | Separate destination. Forms without one modify `m`; `glms_*` returns a matrix by value. |
 
-- [`math\linear\translate`](../../docs/core_catalog/bindings/math.lm2#L18279) — translate existing transform matrix by v vector and stores result in same matrix
-- [`math\linear\translate2d`](../../docs/core_catalog/bindings/math.lm2#L18284) — translate existing 2d transform matrix by v vector and stores result in same matrix
-- [`math\linear\translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L18289) — creates NEW translate 2d transform matrix by v vector
-- [`math\linear\translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L18451) — translate existing 2d transform matrix by v vector and store result in dest
-- [`math\linear\translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L10376) — translate existing 2d transform matrix by x factor
-- [`math\linear\translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L10422) — translate existing 2d transform matrix by y factor
-- [`math\linear\translate_make`](../../docs/core_catalog/bindings/math.lm2#L18294) — creates NEW translate transform matrix by v vector
-- [`math\linear\translate_to`](../../docs/core_catalog/bindings/math.lm2#L18456) — translate existing transform matrix by v vector and store result in dest
-- [`math\linear\translate_x`](../../docs/core_catalog/bindings/math.lm2#L10381) — translate existing transform matrix by x factor
-- [`math\linear\translate_y`](../../docs/core_catalog/bindings/math.lm2#L10427) — translate existing transform matrix by y factor
-- [`math\linear\translate_z`](../../docs/core_catalog/bindings/math.lm2#L10463) — translate existing transform matrix by z factor
-- [`math\linear\translated`](../../docs/core_catalog/bindings/math.lm2#L18299) — translate existing transform matrix by v vector and stores result in same matrix
-- [`math\linear\translated2d`](../../docs/core_catalog/bindings/math.lm2#L18304) — translate existing transform matrix by v vector and store result in same matrix
-- [`math\linear\translated2d_x`](../../docs/core_catalog/bindings/math.lm2#L10386) — translate existing transform matrix by x factor
-- [`math\linear\translated2d_y`](../../docs/core_catalog/bindings/math.lm2#L10432) — translate existing transform matrix by y factor
-- [`math\linear\translated_to`](../../docs/core_catalog/bindings/math.lm2#L18461) — translate existing transform matrix by v vector and store result in dest
-- [`math\linear\translated_x`](../../docs/core_catalog/bindings/math.lm2#L10391) — translate existing transform matrix by x factor
-- [`math\linear\translated_y`](../../docs/core_catalog/bindings/math.lm2#L10437) — translate existing transform matrix by y factor
-- [`math\linear\translated_z`](../../docs/core_catalog/bindings/math.lm2#L10468) — translate existing transform matrix by z factor
-- [`math\linear\glmc_translate`](../../docs/core_catalog/bindings/math.lm2#L18149)
-- [`math\linear\glmc_translate2d`](../../docs/core_catalog/bindings/math.lm2#L18154)
-- [`math\linear\glmc_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L18159)
-- [`math\linear\glmc_translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L18371)
-- [`math\linear\glmc_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L10325)
-- [`math\linear\glmc_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L10330)
-- [`math\linear\glmc_translate_make`](../../docs/core_catalog/bindings/math.lm2#L18164)
-- [`math\linear\glmc_translate_to`](../../docs/core_catalog/bindings/math.lm2#L18376)
-- [`math\linear\glmc_translate_x`](../../docs/core_catalog/bindings/math.lm2#L10335)
-- [`math\linear\glmc_translate_y`](../../docs/core_catalog/bindings/math.lm2#L10340)
-- [`math\linear\glmc_translate_z`](../../docs/core_catalog/bindings/math.lm2#L10345)
-- [`math\linear\glmc_translated`](../../docs/core_catalog/bindings/math.lm2#L18169)
-- [`math\linear\glmc_translated_to`](../../docs/core_catalog/bindings/math.lm2#L18381)
-- [`math\linear\glmc_translated_x`](../../docs/core_catalog/bindings/math.lm2#L10356)
-- [`math\linear\glmc_translated_y`](../../docs/core_catalog/bindings/math.lm2#L10402)
-- [`math\linear\glmc_translated_z`](../../docs/core_catalog/bindings/math.lm2#L10448)
-- [`math\linear\glms_translate`](../../docs/core_catalog/bindings/math.lm2#L18229) — translate existing transform matrix by v vector and stores result in same matrix
-- [`math\linear\glms_translate2d`](../../docs/core_catalog/bindings/math.lm2#L18234) — translate existing 2d transform matrix by v vector and stores result in same matrix
-- [`math\linear\glms_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L20073) — creates NEW translate 2d transform matrix by v vector
-- [`math\linear\glms_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L10361) — translate existing 2d transform matrix by x factor
-- [`math\linear\glms_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L10407) — translate existing 2d transform matrix by y factor
-- [`math\linear\glms_translate_make`](../../docs/core_catalog/bindings/math.lm2#L20078) — creates NEW translate transform matrix by v vector
-- [`math\linear\glms_translate_x`](../../docs/core_catalog/bindings/math.lm2#L10366) — translate existing transform matrix by x factor
-- [`math\linear\glms_translate_y`](../../docs/core_catalog/bindings/math.lm2#L10412) — translate existing transform matrix by y factor
-- [`math\linear\glms_translate_z`](../../docs/core_catalog/bindings/math.lm2#L10453) — translate existing transform matrix by z factor
-- [`math\linear\glms_translated`](../../docs/core_catalog/bindings/math.lm2#L18239) — translate existing transform matrix by v vector and stores result in same matrix
-- [`math\linear\glms_translated_x`](../../docs/core_catalog/bindings/math.lm2#L10371) — translate existing transform matrix by x factor
-- [`math\linear\glms_translated_y`](../../docs/core_catalog/bindings/math.lm2#L10417) — translate existing transform matrix by y factor
-- [`math\linear\glms_translated_z`](../../docs/core_catalog/bindings/math.lm2#L10458) — translate existing transform matrix by z factor
+- [`math\linear\translate`](../../docs/core_catalog/bindings/math.lm2#L21028)
 
+  translate existing transform matrix by v vector and stores result in same matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translate(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L34) · [affine-pre.h:43](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L43)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6d6eba2295d625e1).
+
+- [`math\linear\translate2d`](../../docs/core_catalog/bindings/math.lm2#L19557)
+
+  translate existing 2d transform matrix by v vector and stores result in same matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translate2d(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:32](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L32) · [affine2d.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L41)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bf53858322cb7a59).
+
+- [`math\linear\translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L19564)
+
+  creates NEW translate 2d transform matrix by v vector
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translate2d_make(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L92) · [affine2d.h:100](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L100)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c32cb9303e1c645a).
+
+- [`math\linear\translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L19607)
+
+  translate existing 2d transform matrix by v vector and store result in dest
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translate2d_to(m := input_m; v := input_v; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:47](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L47) · [affine2d.h:59](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L59)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e2f67c42317f5a28).
+
+- [`math\linear\translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L19763)
+
+  translate existing 2d transform matrix by x factor
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translate2d_x(m := input_m; x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L64) · [affine2d.h:72](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L72)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_12a1f0b3e72f4dd9).
+
+- [`math\linear\translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L19781)
+
+  translate existing 2d transform matrix by y factor
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translate2d_y(m := input_m; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L78) · [affine2d.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L86)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ab024df03c027cd9).
+
+- [`math\linear\translate_make`](../../docs/core_catalog/bindings/math.lm2#L21035)
+
+  creates NEW translate transform matrix by v vector
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translate_make(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L44) · [affine.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine.h#L52)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_269d58050d17e405).
+
+- [`math\linear\translate_to`](../../docs/core_catalog/bindings/math.lm2#L21085)
+
+  translate existing transform matrix by v vector and store result in dest
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translate_to(m := input_m; v := input_v; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:63](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L63) · [affine-pre.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L75)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5905c7f19f905f37).
+
+- [`math\linear\translate_x`](../../docs/core_catalog/bindings/math.lm2#L21403)
+
+  translate existing transform matrix by x factor
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translate_x(m := input_m; x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:80](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L80) · [affine-pre.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L88)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_96053cbb0178f46e).
+
+- [`math\linear\translate_y`](../../docs/core_catalog/bindings/math.lm2#L21427)
+
+  translate existing transform matrix by y factor
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translate_y(m := input_m; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L98) · [affine-pre.h:106](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L106)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e0309d1552b5e9b6).
+
+- [`math\linear\translate_z`](../../docs/core_catalog/bindings/math.lm2#L21451)
+
+  translate existing transform matrix by z factor
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translate_z(m := input_m; z := input_z)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:116](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L116) · [affine-pre.h:124](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L124)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_869f8c2fa412b8ac).
+
+- [`math\linear\translated`](../../docs/core_catalog/bindings/math.lm2#L21042)
+
+  translate existing transform matrix by v vector and stores result in same matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translated(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L33) · [affine-post.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L44)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8b77c48ea2eda439).
+
+- [`math\linear\translated2d`](../../docs/core_catalog/bindings/math.lm2#L19571)
+
+  translate existing transform matrix by v vector and store result in same matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translated2d(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d-post.h:23](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L23) · [affine2d-post.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L34)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_622923ed467b06ed).
+
+- [`math\linear\translated2d_x`](../../docs/core_catalog/bindings/math.lm2#L19770)
+
+  translate existing transform matrix by x factor
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translated2d_x(m := input_m; x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d-post.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L38) · [affine2d-post.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L48)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7bc28884ff3271e9).
+
+- [`math\linear\translated2d_y`](../../docs/core_catalog/bindings/math.lm2#L19788)
+
+  translate existing transform matrix by y factor
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translated2d_y(m := input_m; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d-post.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L52) · [affine2d-post.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L62)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f31467360826740e).
+
+- [`math\linear\translated_to`](../../docs/core_catalog/bindings/math.lm2#L21093)
+
+  translate existing transform matrix by v vector and store result in dest
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translated_to(m := input_m; v := input_v; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L48) · [affine-post.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L62)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a2879d0e2e9fb865).
+
+- [`math\linear\translated_x`](../../docs/core_catalog/bindings/math.lm2#L21410)
+
+  translate existing transform matrix by x factor
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translated_x(m := input_m; x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:67](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L67) · [affine-post.h:77](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L77)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cf8e2fbdadb74f6c).
+
+- [`math\linear\translated_y`](../../docs/core_catalog/bindings/math.lm2#L21434)
+
+  translate existing transform matrix by y factor
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translated_y(m := input_m; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:81](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L81) · [affine-post.h:91](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L91)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa5a1f8259f59dff).
+
+- [`math\linear\translated_z`](../../docs/core_catalog/bindings/math.lm2#L21458)
+
+  translate existing transform matrix by z factor
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\translated_z(m := input_m; z := input_z)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:95](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L95) · [affine-post.h:105](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L105)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aaacc16b130be81d).
+
+- [`math\linear\glmc_translate`](../../docs/core_catalog/bindings/math.lm2#L20994)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_translate(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L26)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cc07e9b43767bd3e).
+
+- [`math\linear\glmc_translate2d`](../../docs/core_catalog/bindings/math.lm2#L19523)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_translate2d(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine2d.h#L26)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1edda1cfe74a2ec9).
+
+- [`math\linear\glmc_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L19529)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_translate2d_make(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine2d.h#L18)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9e57098fa87b3d7c).
+
+- [`math\linear\glmc_translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L19591)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_translate2d_to(m := input_m; v := input_v; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine2d.h#L22)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2448c015c737cf0d).
+
+- [`math\linear\glmc_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L19709)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_translate2d_x(m := input_m; to := input_to)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine2d.h#L30)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1abaf2af04240436).
+
+- [`math\linear\glmc_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L19715)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_translate2d_y(m := input_m; to := input_to)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine2d.h#L34)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3650a98de0db1ae2).
+
+- [`math\linear\glmc_translate_make`](../../docs/core_catalog/bindings/math.lm2#L21000)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_translate_make(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L18)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c06d15c43334fa7b).
+
+- [`math\linear\glmc_translate_to`](../../docs/core_catalog/bindings/math.lm2#L21062)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_translate_to(m := input_m; v := input_v; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L22)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c44fcfa634d90e3).
+
+- [`math\linear\glmc_translate_x`](../../docs/core_catalog/bindings/math.lm2#L21331)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_translate_x(m := input_m; to := input_to)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L30)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9a269feda1b43e05).
+
+- [`math\linear\glmc_translate_y`](../../docs/core_catalog/bindings/math.lm2#L21337)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_translate_y(m := input_m; to := input_to)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L34)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_93989e2951d06c47).
+
+- [`math\linear\glmc_translate_z`](../../docs/core_catalog/bindings/math.lm2#L21343)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_translate_z(m := input_m; to := input_to)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L38)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9ee71809b0b329ca).
+
+- [`math\linear\glmc_translated`](../../docs/core_catalog/bindings/math.lm2#L21007)
+
+  affine-post
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_translated(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:104](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L104) · [affine.h:108](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L108)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1e6670757ec7485a).
+
+- [`math\linear\glmc_translated_to`](../../docs/core_catalog/bindings/math.lm2#L21069)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_translated_to(m := input_m; v := input_v; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:112](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L112)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c99153b3189874a9).
+
+- [`math\linear\glmc_translated_x`](../../docs/core_catalog/bindings/math.lm2#L21396)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_translated_x(m := input_m; x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:116](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L116)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3d8a343d7b275064).
+
+- [`math\linear\glmc_translated_y`](../../docs/core_catalog/bindings/math.lm2#L21420)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_translated_y(m := input_m; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L120)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c543366b2ec1334c).
+
+- [`math\linear\glmc_translated_z`](../../docs/core_catalog/bindings/math.lm2#L21444)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_translated_z(m := input_m; z := input_z)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:124](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/affine.h#L124)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_153af0186915b98a).
+
+- [`math\linear\glms_translate`](../../docs/core_catalog/bindings/math.lm2#L22275)
+
+  translate existing transform matrix by v vector and stores result in same matrix
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_translate(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:32](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L32) · [affine-pre.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L42)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d01a2e10164b7ff6).
+
+- [`math\linear\glms_translate2d`](../../docs/core_catalog/bindings/math.lm2#L19895)
+
+  translate existing 2d transform matrix by v vector and stores result in same matrix
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_translate2d(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:31](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L31) · [affine2d.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L41)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_86988cb2dbcd8703).
+
+- [`math\linear\glms_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L12422)
+
+  creates NEW translate 2d transform matrix by v vector
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_translate2d_make(v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L74) · [affine2d.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L82)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5c62b9eb5c544293).
+
+- [`math\linear\glms_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L19967)
+
+  translate existing 2d transform matrix by x factor
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_translate2d_x(m := input_m; x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:46](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L46) · [affine2d.h:55](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L55)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e55aa34951ca891d).
+
+- [`math\linear\glms_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L19980)
+
+  translate existing 2d transform matrix by y factor
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_translate2d_y(m := input_m; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine2d.h:60](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L60) · [affine2d.h:69](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L69)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cbeaf44c40af8181).
+
+- [`math\linear\glms_translate_make`](../../docs/core_catalog/bindings/math.lm2#L14073)
+
+  creates NEW translate transform matrix by v vector
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_translate_make(v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L44) · [affine.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L52)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e49c93bffbd907de).
+
+- [`math\linear\glms_translate_x`](../../docs/core_catalog/bindings/math.lm2#L22466)
+
+  translate existing transform matrix by x factor
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_translate_x(m := input_m; x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:47](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L47) · [affine-pre.h:56](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L56)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_243df55e019c91d6).
+
+- [`math\linear\glms_translate_y`](../../docs/core_catalog/bindings/math.lm2#L22487)
+
+  translate existing transform matrix by y factor
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_translate_y(m := input_m; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:61](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L61) · [affine-pre.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L70)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_129aaeb9b483c224).
+
+- [`math\linear\glms_translate_z`](../../docs/core_catalog/bindings/math.lm2#L22508)
+
+  translate existing transform matrix by z factor
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_translate_z(m := input_m; z := input_z)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-pre.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L75) · [affine-pre.h:84](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-pre.h#L84)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_85193743e88f4089).
+
+- [`math\linear\glms_translated`](../../docs/core_catalog/bindings/math.lm2#L22283)
+
+  translate existing transform matrix by v vector and stores result in same matrix
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_translated(m := input_m; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:32](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L32) · [affine-post.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L42)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e26d4ad76d05854).
+
+- [`math\linear\glms_translated_x`](../../docs/core_catalog/bindings/math.lm2#L22474)
+
+  translate existing transform matrix by x factor
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_translated_x(m := input_m; x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:47](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L47) · [affine-post.h:56](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L56)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a54bd45f8d4f5004).
+
+- [`math\linear\glms_translated_y`](../../docs/core_catalog/bindings/math.lm2#L22495)
+
+  translate existing transform matrix by y factor
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_translated_y(m := input_m; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:61](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L61) · [affine-post.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L70)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_57c8221e2cd33fb9).
+
+- [`math\linear\glms_translated_z`](../../docs/core_catalog/bindings/math.lm2#L22516)
+
+  translate existing transform matrix by z factor
+
+  **Result:** affine transform
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_translated_z(m := input_m; z := input_z)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [affine-post.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L75) · [affine-post.h:84](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-post.h#L84)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b7783bbbafc73ef7).
 
 [All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)

@@ -1,0 +1,780 @@
+C99Native_storage_extra_littlefs:
+    []char: component "storage_extra:littlefs"
+    Types:
+        lmx_storage_extra_littlefs_int_void_lfs_block_t_f99ffe4bac:
+            []char: source "int ( * ) ( void * , lfs_block_t )"
+            []char: role "parameter"
+        lmx_storage_extra_littlefs_readonly_char_142ed129f2:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_storage_extra_littlefs_readonly_struct_lfs_config_0d00f0a063:
+            []char: source "const struct lfs_config *"
+            []char: role "parameter"
+        lmx_storage_extra_littlefs_readonly_struct_lfs_file_config_033578541a:
+            []char: source "const struct lfs_file_config *"
+            []char: role "parameter"
+        lmx_storage_extra_littlefs_readonly_void_e7650b1416:
+            []char: source "const void *"
+            []char: role "parameter"
+        lmx_storage_extra_littlefs_struct_lfs_fsinfo_5344da3e63:
+            []char: source "struct lfs_fsinfo *"
+            []char: role "parameter"
+        lmx_storage_extra_littlefs_struct_lfs_info_69926301f2:
+            []char: source "struct lfs_info *"
+            []char: role "parameter"
+    Entries:
+        capi_c67498f5d593b974:
+            []char: symbol "lfs_aligndown"
+            []char: header "lfs_util.h"
+            []char: signature "static inline uint32_t lfs_aligndown ( uint32_t a , uint32_t alignment )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint32_t"
+            size_t: line 135
+            Conditions:
+                []char: item0 "ifndef LFS_UTIL_H"
+                []char: item1 "else"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_736ce293ff8efd3e:
+            []char: symbol "lfs_alignup"
+            []char: header "lfs_util.h"
+            []char: signature "static inline uint32_t lfs_alignup ( uint32_t a , uint32_t alignment )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint32_t"
+            size_t: line 139
+            Conditions:
+                []char: item0 "ifndef LFS_UTIL_H"
+                []char: item1 "else"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_f288d7d026fe4d39:
+            []char: symbol "lfs_crc"
+            []char: header "lfs_util.h"
+            []char: signature "uint32_t lfs_crc ( uint32_t crc , const void * buffer , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint32_t"
+            size_t: line 238
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_readonly_void_e7650b1416"
+            Conditions:
+                []char: item0 "ifndef LFS_UTIL_H"
+                []char: item1 "else"
+                []char: item2 "else"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_2d0092af553b87ec:
+            []char: symbol "lfs_ctz"
+            []char: header "lfs_util.h"
+            []char: signature "static inline uint32_t lfs_ctz ( uint32_t a )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint32_t"
+            size_t: line 161
+            Conditions:
+                []char: item0 "ifndef LFS_UTIL_H"
+                []char: item1 "else"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_888448bad9b79919:
+            []char: symbol "lfs_dir_close"
+            []char: header "lfs.h"
+            []char: signature "int lfs_dir_close ( lfs_t * lfs , lfs_dir_t * dir )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 680
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_d228af52ecc9100b:
+            []char: symbol "lfs_dir_open"
+            []char: header "lfs.h"
+            []char: signature "int lfs_dir_open ( lfs_t * lfs , lfs_dir_t * dir , const char * path )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 674
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_readonly_char_142ed129f2"
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_45e9f601871c8e69:
+            []char: symbol "lfs_dir_read"
+            []char: header "lfs.h"
+            []char: signature "int lfs_dir_read ( lfs_t * lfs , lfs_dir_t * dir , struct lfs_info * info )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 687
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_struct_lfs_info_69926301f2"
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_6ee038a45fe40691:
+            []char: symbol "lfs_dir_rewind"
+            []char: header "lfs.h"
+            []char: signature "int lfs_dir_rewind ( lfs_t * lfs , lfs_dir_t * dir )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 708
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_83d833cf91e17ead:
+            []char: symbol "lfs_dir_seek"
+            []char: header "lfs.h"
+            []char: signature "int lfs_dir_seek ( lfs_t * lfs , lfs_dir_t * dir , lfs_off_t off )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 695
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_da313469df66e007:
+            []char: symbol "lfs_dir_tell"
+            []char: header "lfs.h"
+            []char: signature "lfs_soff_t lfs_dir_tell ( lfs_t * lfs , lfs_dir_t * dir )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "lfs_soff_t"
+            size_t: line 703
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_fac298f7bfa02e40:
+            []char: symbol "lfs_file_close"
+            []char: header "lfs.h"
+            []char: signature "int lfs_file_close ( lfs_t * lfs , lfs_file_t * file )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 602
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_690940a9fd865800:
+            []char: symbol "lfs_file_open"
+            []char: header "lfs.h"
+            []char: signature "int lfs_file_open ( lfs_t * lfs , lfs_file_t * file , const char * path , int flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 575
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_readonly_char_142ed129f2"
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+                []char: item1 "ifndef LFS_NO_MALLOC"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_6e8b268b535e49a0:
+            []char: symbol "lfs_file_opencfg"
+            []char: header "lfs.h"
+            []char: signature "int lfs_file_opencfg ( lfs_t * lfs , lfs_file_t * file , const char * path , int flags , const struct lfs_file_config * config )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 592
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_readonly_char_142ed129f2"
+                []char: item1 "lmx_storage_extra_littlefs_readonly_struct_lfs_file_config_033578541a"
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_10fd33f8982a93bb:
+            []char: symbol "lfs_file_read"
+            []char: header "lfs.h"
+            []char: signature "lfs_ssize_t lfs_file_read ( lfs_t * lfs , lfs_file_t * file , void * buffer , lfs_size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "lfs_ssize_t"
+            size_t: line 614
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_1ce652a11d5ec996:
+            []char: symbol "lfs_file_rewind"
+            []char: header "lfs.h"
+            []char: signature "int lfs_file_rewind ( lfs_t * lfs , lfs_file_t * file )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 652
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_fd0262a1d612a677:
+            []char: symbol "lfs_file_seek"
+            []char: header "lfs.h"
+            []char: signature "lfs_soff_t lfs_file_seek ( lfs_t * lfs , lfs_file_t * file , lfs_soff_t off , int whence )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "lfs_soff_t"
+            size_t: line 632
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_184f71b945ba3346:
+            []char: symbol "lfs_file_size"
+            []char: header "lfs.h"
+            []char: signature "lfs_soff_t lfs_file_size ( lfs_t * lfs , lfs_file_t * file )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "lfs_soff_t"
+            size_t: line 658
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_fbd86351756b9f08:
+            []char: symbol "lfs_file_sync"
+            []char: header "lfs.h"
+            []char: signature "int lfs_file_sync ( lfs_t * lfs , lfs_file_t * file )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 608
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_695b3e309f358952:
+            []char: symbol "lfs_file_tell"
+            []char: header "lfs.h"
+            []char: signature "lfs_soff_t lfs_file_tell ( lfs_t * lfs , lfs_file_t * file )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "lfs_soff_t"
+            size_t: line 646
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_aaa6f67f738228e6:
+            []char: symbol "lfs_file_truncate"
+            []char: header "lfs.h"
+            []char: signature "int lfs_file_truncate ( lfs_t * lfs , lfs_file_t * file , lfs_off_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 639
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+                []char: item1 "ifndef LFS_READONLY"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_9de086690de004a7:
+            []char: symbol "lfs_file_write"
+            []char: header "lfs.h"
+            []char: signature "lfs_ssize_t lfs_file_write ( lfs_t * lfs , lfs_file_t * file , const void * buffer , lfs_size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "lfs_ssize_t"
+            size_t: line 624
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_readonly_void_e7650b1416"
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+                []char: item1 "ifndef LFS_READONLY"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_d121f19bace7d4eb:
+            []char: symbol "lfs_format"
+            []char: header "lfs.h"
+            []char: signature "int lfs_format ( lfs_t * lfs , const struct lfs_config * config )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 484
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_readonly_struct_lfs_config_0d00f0a063"
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+                []char: item1 "ifndef LFS_READONLY"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_9cca701c6004bf99:
+            []char: symbol "lfs_free"
+            []char: header "lfs_util.h"
+            []char: signature "static inline void lfs_free ( void * p )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 257
+            Conditions:
+                []char: item0 "ifndef LFS_UTIL_H"
+                []char: item1 "else"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_bd152e8b78fa2fcd:
+            []char: symbol "lfs_frombe32"
+            []char: header "lfs_util.h"
+            []char: signature "static inline uint32_t lfs_frombe32 ( uint32_t a )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint32_t"
+            size_t: line 210
+            Conditions:
+                []char: item0 "ifndef LFS_UTIL_H"
+                []char: item1 "else"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_58291d026c5bef02:
+            []char: symbol "lfs_fromle32"
+            []char: header "lfs_util.h"
+            []char: signature "static inline uint32_t lfs_fromle32 ( uint32_t a )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint32_t"
+            size_t: line 187
+            Conditions:
+                []char: item0 "ifndef LFS_UTIL_H"
+                []char: item1 "else"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_44fe64437205c7fa:
+            []char: symbol "lfs_fs_gc"
+            []char: header "lfs.h"
+            []char: signature "int lfs_fs_gc ( lfs_t * lfs )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 763
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+                []char: item1 "ifndef LFS_READONLY"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_a00f8b023b4041c8:
+            []char: symbol "lfs_fs_grow"
+            []char: header "lfs.h"
+            []char: signature "int lfs_fs_grow ( lfs_t * lfs , lfs_size_t block_count )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 777
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+                []char: item1 "ifndef LFS_READONLY"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_a1e4e1d35ef5a281:
+            []char: symbol "lfs_fs_mkconsistent"
+            []char: header "lfs.h"
+            []char: signature "int lfs_fs_mkconsistent ( lfs_t * lfs )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 745
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+                []char: item1 "ifndef LFS_READONLY"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_2b2c64b0a60be730:
+            []char: symbol "lfs_fs_size"
+            []char: header "lfs.h"
+            []char: signature "lfs_ssize_t lfs_fs_size ( lfs_t * lfs )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "lfs_ssize_t"
+            size_t: line 725
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_d3841decb195e8a7:
+            []char: symbol "lfs_fs_stat"
+            []char: header "lfs.h"
+            []char: signature "int lfs_fs_stat ( lfs_t * lfs , struct lfs_fsinfo * fsinfo )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 717
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_struct_lfs_fsinfo_5344da3e63"
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_d281d61542ee7c6e:
+            []char: symbol "lfs_fs_traverse"
+            []char: header "lfs.h"
+            []char: signature "int lfs_fs_traverse ( lfs_t * lfs , int ( * cb ) ( void * , lfs_block_t ) , void * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 734
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_int_void_lfs_block_t_f99ffe4bac"
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_980354c31342d150:
+            []char: symbol "lfs_getattr"
+            []char: header "lfs.h"
+            []char: signature "lfs_ssize_t lfs_getattr ( lfs_t * lfs , const char * path , uint8_t type , void * buffer , lfs_size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "lfs_ssize_t"
+            size_t: line 541
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_readonly_char_142ed129f2"
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_e625f27624dd60c8:
+            []char: symbol "lfs_malloc"
+            []char: header "lfs_util.h"
+            []char: signature "static inline void * lfs_malloc ( size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 245
+            Conditions:
+                []char: item0 "ifndef LFS_UTIL_H"
+                []char: item1 "else"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_685b4aac2078dfa0:
+            []char: symbol "lfs_max"
+            []char: header "lfs_util.h"
+            []char: signature "static inline uint32_t lfs_max ( uint32_t a , uint32_t b )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint32_t"
+            size_t: line 126
+            Conditions:
+                []char: item0 "ifndef LFS_UTIL_H"
+                []char: item1 "else"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_be348c9b5fab59dc:
+            []char: symbol "lfs_migrate"
+            []char: header "lfs.h"
+            []char: signature "int lfs_migrate ( lfs_t * lfs , const struct lfs_config * cfg )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 793
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_readonly_struct_lfs_config_0d00f0a063"
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+                []char: item1 "ifndef LFS_READONLY"
+                []char: item2 "ifdef LFS_MIGRATE"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_2f4bbe1e1dcf2f49:
+            []char: symbol "lfs_min"
+            []char: header "lfs_util.h"
+            []char: signature "static inline uint32_t lfs_min ( uint32_t a , uint32_t b )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint32_t"
+            size_t: line 130
+            Conditions:
+                []char: item0 "ifndef LFS_UTIL_H"
+                []char: item1 "else"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_6236ae4923d8b151:
+            []char: symbol "lfs_mkdir"
+            []char: header "lfs.h"
+            []char: signature "int lfs_mkdir ( lfs_t * lfs , const char * path )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 667
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_readonly_char_142ed129f2"
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+                []char: item1 "ifndef LFS_READONLY"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_aced235de146b953:
+            []char: symbol "lfs_mount"
+            []char: header "lfs.h"
+            []char: signature "int lfs_mount ( lfs_t * lfs , const struct lfs_config * config )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 495
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_readonly_struct_lfs_config_0d00f0a063"
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_3476f2a76bf94a23:
+            []char: symbol "lfs_npw2"
+            []char: header "lfs_util.h"
+            []char: signature "static inline uint32_t lfs_npw2 ( uint32_t a )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint32_t"
+            size_t: line 144
+            Conditions:
+                []char: item0 "ifndef LFS_UTIL_H"
+                []char: item1 "else"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_809c15c037b7bbfc:
+            []char: symbol "lfs_popc"
+            []char: header "lfs_util.h"
+            []char: signature "static inline uint32_t lfs_popc ( uint32_t a )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint32_t"
+            size_t: line 170
+            Conditions:
+                []char: item0 "ifndef LFS_UTIL_H"
+                []char: item1 "else"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_7e16810b5cc7fb9c:
+            []char: symbol "lfs_remove"
+            []char: header "lfs.h"
+            []char: signature "int lfs_remove ( lfs_t * lfs , const char * path )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 510
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_readonly_char_142ed129f2"
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+                []char: item1 "ifndef LFS_READONLY"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_605604dc0f4d5f20:
+            []char: symbol "lfs_removeattr"
+            []char: header "lfs.h"
+            []char: signature "int lfs_removeattr ( lfs_t * lfs , const char * path , uint8_t type )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 562
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_readonly_char_142ed129f2"
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+                []char: item1 "ifndef LFS_READONLY"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_165f07a9105c62e7:
+            []char: symbol "lfs_rename"
+            []char: header "lfs.h"
+            []char: signature "int lfs_rename ( lfs_t * lfs , const char * oldpath , const char * newpath )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 520
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_readonly_char_142ed129f2"
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+                []char: item1 "ifndef LFS_READONLY"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_6e6913024e7ed885:
+            []char: symbol "lfs_scmp"
+            []char: header "lfs_util.h"
+            []char: signature "static inline int lfs_scmp ( uint32_t a , uint32_t b )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 182
+            Conditions:
+                []char: item0 "ifndef LFS_UTIL_H"
+                []char: item1 "else"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_9c2b2494b2cf7a90:
+            []char: symbol "lfs_setattr"
+            []char: header "lfs.h"
+            []char: signature "int lfs_setattr ( lfs_t * lfs , const char * path , uint8_t type , const void * buffer , lfs_size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 552
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_readonly_char_142ed129f2"
+                []char: item1 "lmx_storage_extra_littlefs_readonly_void_e7650b1416"
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+                []char: item1 "ifndef LFS_READONLY"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_627816752992aa9c:
+            []char: symbol "lfs_stat"
+            []char: header "lfs.h"
+            []char: signature "int lfs_stat ( lfs_t * lfs , const char * path , struct lfs_info * info )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 527
+            Aliases:
+                []char: item0 "lmx_storage_extra_littlefs_readonly_char_142ed129f2"
+                []char: item1 "lmx_storage_extra_littlefs_struct_lfs_info_69926301f2"
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_c2e9f788e7390168:
+            []char: symbol "lfs_tobe32"
+            []char: header "lfs_util.h"
+            []char: signature "static inline uint32_t lfs_tobe32 ( uint32_t a )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint32_t"
+            size_t: line 228
+            Conditions:
+                []char: item0 "ifndef LFS_UTIL_H"
+                []char: item1 "else"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_df9ba43deda98c35:
+            []char: symbol "lfs_tole32"
+            []char: header "lfs_util.h"
+            []char: signature "static inline uint32_t lfs_tole32 ( uint32_t a )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint32_t"
+            size_t: line 205
+            Conditions:
+                []char: item0 "ifndef LFS_UTIL_H"
+                []char: item1 "else"
+            Targets:
+                []char: item0 "LMX::littlefs"
+        capi_d2935483c91c5e03:
+            []char: symbol "lfs_unmount"
+            []char: header "lfs.h"
+            []char: signature "int lfs_unmount ( lfs_t * lfs )"
+            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 501
+            Conditions:
+                []char: item0 "ifndef LFS_H"
+            Targets:
+                []char: item0 "LMX::littlefs"

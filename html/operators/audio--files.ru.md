@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| dr_wav | [Справка](../../docs/core_catalog/bindings/media_dr_wav.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L3026) | Чтение и запись WAV и преобразование упакованных отсчётов независимо от порядка байтов платформы. |
-| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L43170) | Создание аудиоустройств и обработка PCM с явным владением. |
+| dr_wav | [Справка](../../docs/core_catalog/bindings/media_dr_wav.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L2325) | Чтение и запись WAV и преобразование упакованных отсчётов независимо от порядка байтов платформы. |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L37149) | Создание аудиоустройств и обработка PCM с явным владением. |
 
 <a id="purpose-files"></a>
 ## Файлы, контейнеры и позиционирование
@@ -30,84 +30,815 @@
 | `onRead`, `onSeek`, `onTell`, `pUserData`, `onChunk`, `pChunkUserData` | Callback чтения/позиционирования и обработки chunk с соответствующими пользовательскими данными. |
 | `flags`, `pAllocationCallbacks` | Режим открытия и функции управления выделяемой памятью. |
 
-- [`audio\drwav_alaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3386)
-- [`audio\drwav_alaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3391)
-- [`audio\drwav_alaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3396)
-- [`audio\drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3646)
-- [`audio\drwav_bytes_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3651)
-- [`audio\drwav_bytes_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3656)
-- [`audio\drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L3661)
-- [`audio\drwav_bytes_to_u16`](../../docs/core_catalog/bindings/audio.lm2#L3666)
-- [`audio\drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L3671)
-- [`audio\drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L3676)
-- [`audio\drwav_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3401)
-- [`audio\drwav_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3406)
-- [`audio\drwav_f64_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3411)
-- [`audio\drwav_f64_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3416)
-- [`audio\drwav_f64_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3421)
-- [`audio\drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L3725)
-- [`audio\drwav_fourcc_equal`](../../docs/core_catalog/bindings/audio.lm2#L3636)
-- [`audio\drwav_free`](../../docs/core_catalog/bindings/audio.lm2#L3834)
-- [`audio\drwav_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3798)
-- [`audio\drwav_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3809)
-- [`audio\drwav_guid_equal`](../../docs/core_catalog/bindings/audio.lm2#L3624)
-- [`audio\drwav_init`](../../docs/core_catalog/bindings/audio.lm2#L3065)
-- [`audio\drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L3101)
-- [`audio\drwav_init_file`](../../docs/core_catalog/bindings/audio.lm2#L3764)
-- [`audio\drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L3329)
-- [`audio\drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3334)
-- [`audio\drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3769)
-- [`audio\drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3546)
-- [`audio\drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3551)
-- [`audio\drwav_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L3517)
-- [`audio\drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3503)
-- [`audio\drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3532)
-- [`audio\drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3082)
-- [`audio\drwav_mulaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3426)
-- [`audio\drwav_mulaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3431)
-- [`audio\drwav_mulaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3436)
-- [`audio\drwav_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3441)
-- [`audio\drwav_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3446)
-- [`audio\drwav_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3451)
-- [`audio\drwav_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3456)
-- [`audio\drwav_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3461)
-- [`audio\drwav_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3466)
-- [`audio\drwav_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3471)
-- [`audio\drwav_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L3113)
-- [`audio\drwav_take_ownership_of_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3747)
-- [`audio\drwav_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3476)
-- [`audio\drwav_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3481)
-- [`audio\drwav_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3486)
-- [`audio\drwav_uninit`](../../docs/core_catalog/bindings/audio.lm2#L3752)
-- [`audio\drwav_version`](../../docs/core_catalog/bindings/audio.lm2#L3737)
-- [`audio\drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L3612)
+- [`audio\drwav_alaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3592)
+
+  Low-level function for converting A-law samples to IEEE 32-bit floating point samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_alaw_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1193](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1193) · [dr_wav.h:1194](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1194)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_50ba181697b2e286).
+
+- [`audio\drwav_alaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3303)
+
+  Low-level function for converting A-law samples to signed 16-bit PCM samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_alaw_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1158](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1158) · [dr_wav.h:1159](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1159)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_ab16f5d45c205097).
+
+- [`audio\drwav_alaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3384)
+
+  Low-level function for converting A-law samples to signed 32-bit PCM samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_alaw_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1228](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1228) · [dr_wav.h:1229](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1229)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_f88f3b8907790d75).
+
+- [`audio\drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L2411)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_bytes_to_f32(data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1337](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1337)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_a879fc2356f232b2).
+
+- [`audio\drwav_bytes_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L2356)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_bytes_to_s16(data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1332](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1332)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_019ad58396e9b129).
+
+- [`audio\drwav_bytes_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L2365)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_bytes_to_s32(data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1334](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1334)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_d3ac8e0380cf3b81).
+
+- [`audio\drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L2374)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_bytes_to_s64(data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1336](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1336)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_282be5d5b487e620).
+
+- [`audio\drwav_bytes_to_u16`](../../docs/core_catalog/bindings/audio.lm2#L2384)
+
+  Converts bytes from a wav stream to a sized type of native endian.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_bytes_to_u16(data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1330](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1330) · [dr_wav.h:1331](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1331)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_2a94760335a88863).
+
+- [`audio\drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L2393)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_bytes_to_u32(data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1333](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_b21078314434359a).
+
+- [`audio\drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L2402)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_bytes_to_u64(data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1335](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1335)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_a30e011ce2be5874).
+
+- [`audio\drwav_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3342)
+
+  Low-level function for converting IEEE 32-bit floating point samples to signed 16-bit PCM samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_f32_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1152](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1152) · [dr_wav.h:1153](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1153)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_5cb3d4533bf79bda).
+
+- [`audio\drwav_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3423)
+
+  Low-level function for converting IEEE 32-bit floating point samples to signed 32-bit PCM samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_f32_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1222](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1222) · [dr_wav.h:1223](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1223)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_57774f7e9170ec67).
+
+- [`audio\drwav_f64_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3550)
+
+  Low-level function for converting IEEE 64-bit floating point samples to IEEE 32-bit floating point samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_f64_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1190](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1190) · [dr_wav.h:1191](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1191)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_489b6061adc0fe7f).
+
+- [`audio\drwav_f64_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3275)
+
+  Low-level function for converting IEEE 64-bit floating point samples to signed 16-bit PCM samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_f64_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1155](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1155) · [dr_wav.h:1156](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1156)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_68c40252bc7395a7).
+
+- [`audio\drwav_f64_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3356)
+
+  Low-level function for converting IEEE 64-bit floating point samples to signed 32-bit PCM samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_f64_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1225](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1225) · [dr_wav.h:1226](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1226)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_d1769036ef2fabe2).
+
+- [`audio\drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L2333)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_fmt_get_format(pFMT := input_pFMT)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:381](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L381)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_889c7ea4839bccac).
+
+- [`audio\drwav_fourcc_equal`](../../docs/core_catalog/bindings/audio.lm2#L2566)
+
+  Compares a four-character-code for the purpose of checking the type of a RIFF chunk.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_fourcc_equal(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1342](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1342) · [dr_wav.h:1343](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1343)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_001fdb51ec9c13d9).
+
+- [`audio\drwav_free`](../../docs/core_catalog/bindings/audio.lm2#L2689)
+
+  Frees data that was allocated internally by dr_wav.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_free(p := input_p; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1327](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1327) · [dr_wav.h:1328](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1328)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_4a4b1f85831acf7e).
+
+- [`audio\drwav_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3436)
+
+  Retrieves the current read position in pcm frames.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_get_cursor_in_pcm_frames(pWav := input_pWav; pCursor := input_pCursor)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1097](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1097) · [dr_wav.h:1100](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1100)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_68d4c98938a7aa04).
+
+- [`audio\drwav_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3448)
+
+  Retrieves the length of the file.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_get_length_in_pcm_frames(pWav := input_pWav; pLength := input_pLength)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1102](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1102) · [dr_wav.h:1105](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1105)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_f215a85078f5a346).
+
+- [`audio\drwav_guid_equal`](../../docs/core_catalog/bindings/audio.lm2#L2346)
+
+  Compares a GUID for the purpose of checking the type of a Wave64 chunk.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_guid_equal(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1339](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1339) · [dr_wav.h:1340](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1340)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_38e735d69d31ee59).
+
+- [`audio\drwav_init`](../../docs/core_catalog/bindings/audio.lm2#L2736)
+
+  Initializes a pre-allocated drwav object for reading.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_init(pWav := input_pWav; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:967](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L967) · [dr_wav.h:996](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L996)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_bf92eed806b5b001).
+
+- [`audio\drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L2715)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_init_ex(pWav := input_pWav; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; onChunk := input_onChunk; pReadSeekTellUserData := input_pReadSeekTellUserData; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:997](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L997)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_664a01799b441110).
+
+- [`audio\drwav_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2967)
+
+  Helper for initializing a wave file for reading using stdio.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_init_file(pWav := input_pWav; filename := input_filename; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1240](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1240) · [dr_wav.h:1247](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1247)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_1d78958808f43284).
+
+- [`audio\drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L2952)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_init_file_ex(pWav := input_pWav; filename := input_filename; onChunk := input_onChunk; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1248](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1248)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_bdb4ba251bae1f39).
+
+- [`audio\drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3180)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_init_file_ex_w(pWav := input_pWav; filename := input_filename; onChunk := input_onChunk; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1250](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1250)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_0dbcb2b914e434eb).
+
+- [`audio\drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3210)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_init_file_w(pWav := input_pWav; filename := input_filename; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1249](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1249)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_ae6952e90e5b4c19).
+
+- [`audio\drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2932)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_init_file_with_metadata(pWav := input_pWav; filename := input_filename; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1251](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1251)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_2f4312725931e61f).
+
+- [`audio\drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3196)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_init_file_with_metadata_w(pWav := input_pWav; filename := input_filename; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1252](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1252)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_bc9efb2203fd2538).
+
+- [`audio\drwav_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L3120)
+
+  Helper for initializing a loader from a pre-allocated memory buffer.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_init_memory(pWav := input_pWav; data := input_data; dataSize := input_dataSize; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1270](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1270) · [dr_wav.h:1278](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1278)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_6ed06742887fccb8).
+
+- [`audio\drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3160)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_init_memory_ex(pWav := input_pWav; data := input_data; dataSize := input_dataSize; onChunk := input_onChunk; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1279](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1279)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_9bb5d557a237e455).
+
+- [`audio\drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3138)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_init_memory_with_metadata(pWav := input_pWav; data := input_data; dataSize := input_dataSize; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1280](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1280)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_f3e6635e89d45395).
+
+- [`audio\drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2758)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_init_with_metadata(pWav := input_pWav; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:998](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L998)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_a4d5473131f1a8f2).
+
+- [`audio\drwav_mulaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3600)
+
+  Low-level function for converting u-law samples to IEEE 32-bit floating point samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_mulaw_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1196](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1196) · [dr_wav.h:1197](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1197)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_d109876f7a7ed32f).
+
+- [`audio\drwav_mulaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3311)
+
+  Low-level function for converting u-law samples to signed 16-bit PCM samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_mulaw_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1161](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1161) · [dr_wav.h:1162](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1162)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_76893a747d24d299).
+
+- [`audio\drwav_mulaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3392)
+
+  Low-level function for converting u-law samples to signed 32-bit PCM samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_mulaw_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1231](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1231) · [dr_wav.h:1232](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1232)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_aa01665184b3d8e7).
+
+- [`audio\drwav_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3564)
+
+  Low-level function for converting signed 16-bit PCM samples to IEEE 32-bit floating point samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_s16_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1181](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1181) · [dr_wav.h:1182](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1182)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_ce6ed1c6f5da1a71).
+
+- [`audio\drwav_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3370)
+
+  Low-level function for converting signed 16-bit PCM samples to signed 32-bit PCM samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_s16_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1216](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1216) · [dr_wav.h:1217](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1217)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_ff26cbd7a1b69c77).
+
+- [`audio\drwav_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3609)
+
+  Low-level function for converting packed signed 24-bit PCM samples in native byte order to IEEE 32-bit floating point samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_s24_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1184](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1184) · [dr_wav.h:1185](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1185)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_d58252c9ef3ae40e).
+
+- [`audio\drwav_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3320)
+
+  Low-level function for converting packed signed 24-bit PCM samples in native byte order to signed 16-bit PCM samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_s24_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1146](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1146) · [dr_wav.h:1147](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1147)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_9ad4e033e44ef42a).
+
+- [`audio\drwav_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3401)
+
+  Low-level function for converting packed signed 24-bit PCM samples in native byte order to signed 32-bit PCM samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_s24_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1219](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1219) · [dr_wav.h:1220](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1220)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_bd1512e94bf85461).
+
+- [`audio\drwav_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3578)
+
+  Low-level function for converting signed 32-bit PCM samples to IEEE 32-bit floating point samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_s32_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1187](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1187) · [dr_wav.h:1188](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1188)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_5455c8aeab8280ee).
+
+- [`audio\drwav_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3289)
+
+  Low-level function for converting signed 32-bit PCM samples to signed 16-bit PCM samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_s32_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1149](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1149) · [dr_wav.h:1150](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1150)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_10f3c5c600bbb7b1).
+
+- [`audio\drwav_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L2771)
+
+  Seeks to the given PCM frame.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_seek_to_pcm_frame(pWav := input_pWav; targetFrameIndex := input_targetFrameIndex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1090](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1090) · [dr_wav.h:1095](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1095)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_820ca0f0465b43c5).
+
+- [`audio\drwav_take_ownership_of_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3648)
+
+  Take ownership of the metadata objects that were allocated via one of the init_with_metadata() function calls. The init_with_metdata functions perform a single heap allocation for this metadata.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_take_ownership_of_metadata(pWav := input_pWav)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1040](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1040) · [dr_wav.h:1047](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1047)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_4871cdaee08a9380).
+
+- [`audio\drwav_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3617)
+
+  Low-level function for converting unsigned 8-bit PCM samples to IEEE 32-bit floating point samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_u8_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1178](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1178) · [dr_wav.h:1179](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1179)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_f698380d4dca2a05).
+
+- [`audio\drwav_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3328)
+
+  Low-level function for converting unsigned 8-bit PCM samples to signed 16-bit PCM samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_u8_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1143](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1143) · [dr_wav.h:1144](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1144)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_409274b761970e24).
+
+- [`audio\drwav_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3409)
+
+  Low-level function for converting unsigned 8-bit PCM samples to signed 32-bit PCM samples.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_u8_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1213](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1213) · [dr_wav.h:1214](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1214)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_678a7efe1fc214b3).
+
+- [`audio\drwav_uninit`](../../docs/core_catalog/bindings/audio.lm2#L3637)
+
+  Uninitializes the given drwav object.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_uninit(pWav := input_pWav)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:1049](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1049) · [dr_wav.h:1054](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1054)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_ca3865903a08d756).
+
+- [`audio\drwav_version`](../../docs/core_catalog/bindings/audio.lm2#L3662)
+
+  Flags to pass into drwav_init_ex(), etc.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_version(pMajor := input_pMajor; pMinor := input_pMinor; pRevision := input_pRevision)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dr_wav.h:290](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L290) · [dr_wav.h:294](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L294)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_4fc665aa28ce59d9).
+
+- [`audio\drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L3626)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dr_wav\drwav_version_string()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [dr_wav.h:295](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L295)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_79e3a0ca719132df).
 
 <a id="example-capi_019ad58396e9b129"></a>
-#### Пример: `audio\drwav_bytes_to_s16`
+#### Шаблон вызова: `audio\drwav_bytes_to_s16`
 
 Преобразование байтов [52,18] в знаковый отсчёт 4660 (0x1234).
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5: data
+        return: c.drwav_int16
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: audio\dr_wav\prepared\drwav_bytes_to_s16(request := activeRequest)
+            return: audio\drwav_bytes_to_s16(data := data)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `data` | Два доступных для чтения байта `uint8_t`: `[52,18]`, младший байт первым. |
+| `data` | Two readable uint8_t bytes [52,18], least significant byte first. |
 
-В проверке примера ожидается: `4660`.
+Проверка ожидает нативный результат: `4660`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/media_dr_wav.help.lmx#L45) · [Тест на LMX](../../docs/core_catalog/bindings/media_dr_wav.help.lmx#L61)
+[Пример LMX](../../docs/core_catalog/bindings/media_dr_wav.help.lm2#L45) · [Проверка LMX](../../docs/core_catalog/bindings/media_dr_wav.help.lm2#L58)
 
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="family-audio-file"></a>
 ### Чтение файлов и виртуальный ввод-вывод
@@ -119,16 +850,144 @@ Examples:
 | `offset`, `origin`, `pCursor` | Смещение в байтах, точка отсчёта для seek и место для текущей позиции. |
 | `ppData`, `pSize`, `pInfo` | Результат чтения всего файла, его размер либо сведения о файле. |
 
-- [`audio\ma_default_vfs_init`](../../docs/core_catalog/bindings/audio.lm2#L51217)
-- [`audio\ma_vfs_close`](../../docs/core_catalog/bindings/audio.lm2#L45278)
-- [`audio\ma_vfs_info`](../../docs/core_catalog/bindings/audio.lm2#L46051)
-- [`audio\ma_vfs_open`](../../docs/core_catalog/bindings/audio.lm2#L47033)
-- [`audio\ma_vfs_open_and_read_file`](../../docs/core_catalog/bindings/audio.lm2#L51281)
-- [`audio\ma_vfs_open_w`](../../docs/core_catalog/bindings/audio.lm2#L47038)
-- [`audio\ma_vfs_read`](../../docs/core_catalog/bindings/audio.lm2#L45583)
-- [`audio\ma_vfs_seek`](../../docs/core_catalog/bindings/audio.lm2#L45664)
-- [`audio\ma_vfs_tell`](../../docs/core_catalog/bindings/audio.lm2#L46039)
-- [`audio\ma_vfs_write`](../../docs/core_catalog/bindings/audio.lm2#L45597)
+- [`audio\ma_default_vfs_init`](../../docs/core_catalog/bindings/audio.lm2#L42677)
 
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_default_vfs_init(pVFS := input_pVFS; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:9927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9927)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_78b66bd9d107d0c0).
+
+- [`audio\ma_vfs_close`](../../docs/core_catalog/bindings/audio.lm2#L46773)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_vfs_close(pVFS := input_pVFS; file := input_file)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:9913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9913)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_deea74e2c4b8925c).
+
+- [`audio\ma_vfs_info`](../../docs/core_catalog/bindings/audio.lm2#L46839)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_vfs_info(pVFS := input_pVFS; file := input_file; pInfo := input_pInfo)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:9918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9918)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_f05222c598e35c8f).
+
+- [`audio\ma_vfs_open`](../../docs/core_catalog/bindings/audio.lm2#L46675)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_vfs_open(pVFS := input_pVFS; pFilePath := input_pFilePath; openMode := input_openMode; pFile := input_pFile)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:9911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9911)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_0bd70dd418dcc516).
+
+- [`audio\ma_vfs_open_and_read_file`](../../docs/core_catalog/bindings/audio.lm2#L46693)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_vfs_open_and_read_file(pVFS := input_pVFS; pFilePath := input_pFilePath; ppData := input_ppData; pSize := input_pSize; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:9919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9919)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_77ce59f72ce1ad2b).
+
+- [`audio\ma_vfs_open_w`](../../docs/core_catalog/bindings/audio.lm2#L46729)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_vfs_open_w(pVFS := input_pVFS; pFilePath := input_pFilePath; openMode := input_openMode; pFile := input_pFile)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:9912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9912)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_9abf3cec4a6c7ab9).
+
+- [`audio\ma_vfs_read`](../../docs/core_catalog/bindings/audio.lm2#L46825)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_vfs_read(pVFS := input_pVFS; file := input_file; pDst := input_pDst; sizeInBytes := input_sizeInBytes; pBytesRead := input_pBytesRead)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:9914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9914)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_c3bc5073b5bff6e5).
+
+- [`audio\ma_vfs_seek`](../../docs/core_catalog/bindings/audio.lm2#L46807)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_vfs_seek(pVFS := input_pVFS; file := input_file; offset := input_offset; origin := input_origin)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:9916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9916)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_e35fceaaf42b58c0).
+
+- [`audio\ma_vfs_tell`](../../docs/core_catalog/bindings/audio.lm2#L46853)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_vfs_tell(pVFS := input_pVFS; file := input_file; pCursor := input_pCursor)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:9917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9917)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_98263fe2cefc4ba3).
+
+- [`audio\ma_vfs_write`](../../docs/core_catalog/bindings/audio.lm2#L46791)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_vfs_write(pVFS := input_pVFS; file := input_file; pSrc := input_pSrc; sizeInBytes := input_sizeInBytes; pBytesWritten := input_pBytesWritten)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:9915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9915)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_3774d5b3b896801e).
 
 [Все группы операторов](../operators.ru.md) · [Звук](audio.ru.md)

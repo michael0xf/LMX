@@ -1,8 +1,8 @@
 # platform_extra:apr_util
 
-[Первичный LMX-каталог](../catalog/platform_extra_apr_util.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Исходные декларации](../bindings/source/catalog/platform_extra_apr_util.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [crypto](../bindings/crypto.lm2#L102) · [db](../bindings/db.lm2#L8) · [db\redis](../bindings/db.lm2#L18076) · [db\sql](../bindings/db.lm2#L23622) · [document\binary](../bindings/document.lm2#L366) · [document\xml](../bindings/document.lm2#L107081) · [hash](../bindings/hash.lm2#L3) · [net](../bindings/net.lm2#L955) · [os](../bindings/os.lm2#L1683) · [os\memory](../bindings/os.lm2#L4755) · [os\thread](../bindings/os.lm2#L11254) · [os\time](../bindings/os.lm2#L15233) · [random](../bindings/random.lm2#L195) · [seq](../bindings/seq.lm2#L859) · [text\search](../bindings/text.lm2#L9093) · [text\unicode](../bindings/text.lm2#L9728).
+Адаптеры: [crypto](../bindings/crypto.lm2#L7) · [db](../bindings/db.lm2#L10) · [db\redis](../bindings/db.lm2#L13635) · [db\sql](../bindings/db.lm2#L17569) · [document\binary](../bindings/document.lm2#L507) · [document\xml](../bindings/document.lm2#L96098) · [hash](../bindings/hash.lm2#L7) · [net](../bindings/net.lm2#L802) · [os](../bindings/os.lm2#L1377) · [os\memory](../bindings/os.lm2#L3429) · [os\thread](../bindings/os.lm2#L8334) · [os\time](../bindings/os.lm2#L11301) · [random](../bindings/random.lm2#L147) · [seq](../bindings/seq.lm2#L710) · [text\search](../bindings/text.lm2#L7855) · [text\unicode](../bindings/text.lm2#L8353).
 
 Версия: `1.6.6`.
 Записей: **405**; кандидатов вызова: **315**; scalar prototypes: **0**.
@@ -17,9 +17,8 @@ CMake: `LMX::apr_util`.
 | function_macro | 66 |
 | template | 8 |
 
-Имена легко искать в секции `Entries`; первый элемент вложенного `spec` даёт индекс полной C-сигнатуры в `Signatures` (таблицы сгруппированы по 32 записи; формула поиска описана в формате). Все исходные позиции и варианты сохранены. Компонентные таблицы являются DATA, а не аргументами callable. Статус LMX runtime: `NOT_RUN`.
+[Справка по методам](../bindings/help/platform_extra_apr_util.md) содержит аргументы, описание, форму вызова и источники. Методы используют точные нативные типы и непосредственно вызывают `c.*`; исходная опись служит генерации и проверке происхождения. Доступность выбранного C-заголовка, профиля и реализации проверяется при сборке потребителя. Статус полного исполнения LMX: `NOT_RUN`.
 
-Для одной функции: `python3 tools/build_c_catalog.py --catalog-root . --emit-shim <capi_id> --shim-output /tmp/lmx_one.c` (из `docs/core_catalog`).
 
 ## Типизированные черновики 2026-11-29
 

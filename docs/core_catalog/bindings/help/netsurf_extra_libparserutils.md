@@ -1,0 +1,1696 @@
+# netsurf_extra:libparserutils — method reference
+
+Pinned source version: `0.2.5`. License: MIT.
+
+Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+
+<a id="method-capi_d21de8e81c08d6f6"></a>
+## `parserutils_buffer_append`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `buffer` | `parserutils_buffer *` | The buffer to append to |
+| `data` | `const uint8_t *` | The data to append |
+| `len` | `size_t` | The length, in bytes, of the data to append |
+
+```c
+parserutils_error parserutils_buffer_append ( parserutils_buffer * buffer , const uint8_t * data , size_t len )
+```
+
+Append data to a memory buffer
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_buffer_append(buffer := input_buffer; data := input_data; len := input_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [buffer.c:112](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L112) · [buffer.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L31)
+
+
+<a id="method-capi_1e156a884096905a"></a>
+## `parserutils_buffer_appendv`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `buffer` | `parserutils_buffer *` | Parameter of the source C declaration. |
+| `count` | `size_t` | Parameter of the source C declaration. |
+| `varargs` | `...` | Parameter of the source C declaration. |
+
+Additional arguments are variadic; a concrete native specialization is required.
+
+```c
+parserutils_error parserutils_buffer_appendv ( parserutils_buffer * buffer , size_t count , ... )
+```
+
+**Native result:** `parserutils_error`.
+
+**Call form:** variadic arguments require a finite typed specialization
+
+Source: [buffer.h:33](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L33)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_a69a57eb940bae13"></a>
+## `parserutils_buffer_create`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `buffer` | `parserutils_buffer * *` | Pointer to location to receive memory buffer |
+
+```c
+parserutils_error parserutils_buffer_create ( parserutils_buffer * * buffer )
+```
+
+Create a memory buffer
+
+**Result:** PARSERUTILS_OK on success,
+PARSERUTILS_BADPARM on bad parameters,
+PARSERUTILS_NOMEM on memory exhausion
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_buffer_create(buffer := input_buffer)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [buffer.c:15](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L15) · [buffer.h:28](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L28)
+
+
+<a id="method-capi_b619cbe29f2671f5"></a>
+## `parserutils_buffer_destroy`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `buffer` | `parserutils_buffer *` | The buffer to destroy |
+
+```c
+parserutils_error parserutils_buffer_destroy ( parserutils_buffer * buffer )
+```
+
+Destroy a memory buffer
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_buffer_destroy(buffer := input_buffer)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [buffer.c:49](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L49) · [buffer.h:29](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L29)
+
+
+<a id="method-capi_10d0a5d1797e2861"></a>
+## `parserutils_buffer_discard`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `buffer` | `parserutils_buffer *` | The buffer to discard data from |
+| `offset` | `size_t` | The offset into the buffer of the start of the section |
+| `len` | `size_t` | The number of bytes to discard |
+
+```c
+parserutils_error parserutils_buffer_discard ( parserutils_buffer * buffer , size_t offset , size_t len )
+```
+
+Discard a section of a memory buffer
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_buffer_discard(buffer := input_buffer; offset := input_offset; len := input_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [buffer.c:200](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L200) · [buffer.h:37](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L37)
+
+
+<a id="method-capi_cb8a4a9f70641602"></a>
+## `parserutils_buffer_grow`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `buffer` | `parserutils_buffer *` | The buffer to extend |
+
+```c
+parserutils_error parserutils_buffer_grow ( parserutils_buffer * buffer )
+```
+
+Extend the amount of space allocated for a memory buffer
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_buffer_grow(buffer := input_buffer)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [buffer.c:229](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L229) · [buffer.h:40](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L40)
+
+
+<a id="method-capi_acf24a41f17c67d9"></a>
+## `parserutils_buffer_insert`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `buffer` | `parserutils_buffer *` | The buffer to insert into |
+| `offset` | `size_t` | The offset into the buffer to insert at |
+| `data` | `const uint8_t *` | The data to insert |
+| `len` | `size_t` | The length, in bytes, of the data to insert |
+
+```c
+parserutils_error parserutils_buffer_insert ( parserutils_buffer * buffer , size_t offset , const uint8_t * data , size_t len )
+```
+
+Insert data into a memory buffer
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_buffer_insert(buffer := input_buffer; offset := input_offset; data := input_data; len := input_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [buffer.c:166](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L166) · [buffer.h:35](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L35)
+
+
+<a id="method-capi_93d408d1105e17fa"></a>
+## `parserutils_buffer_randomise`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `buffer` | `parserutils_buffer *` | Parameter of the source C declaration. |
+
+```c
+parserutils_error parserutils_buffer_randomise ( parserutils_buffer * buffer )
+```
+
+**Native result:** `parserutils_error`.
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_buffer_randomise(buffer := input_buffer)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [buffer.h:42](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L42)
+
+The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+
+<a id="method-capi_04c781057d8334f5"></a>
+## `parserutils_charset_codec_create`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `charset` | `const char *` | Target charset |
+| `codec` | `parserutils_charset_codec * *` | Pointer to location to receive codec instance |
+
+```c
+parserutils_error parserutils_charset_codec_create ( const char * charset , parserutils_charset_codec * * codec )
+```
+
+Create a charset codec
+
+**Result:** PARSERUTILS_OK on success,
+PARSERUTILS_BADPARM on bad parameters,
+PARSERUTILS_NOMEM on memory exhaustion,
+PARSERUTILS_BADENCODING on unsupported charset
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_codec_create(charset := input_charset; codec := input_codec)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [codec.c:28](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L28) · [codec.h:91](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L91) · [codec.h:92](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L92)
+
+
+<a id="method-capi_c049d180df59dd7c"></a>
+## `parserutils_charset_codec_decode`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `codec` | `parserutils_charset_codec *` | The codec to use |
+| `source` | `const uint8_t * *` | Pointer to pointer to source data |
+| `sourcelen` | `size_t *` | Pointer to length (in bytes) of source data |
+| `dest` | `uint8_t * *` | Pointer to pointer to output buffer |
+| `destlen` | `size_t *` | Pointer to length (in bytes) of output buffer |
+
+```c
+parserutils_error parserutils_charset_codec_decode ( parserutils_charset_codec * codec , const uint8_t * * source , size_t * sourcelen , uint8_t * * dest , size_t * destlen )
+```
+
+Decode a chunk of data in a codec's charset into UCS-4
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+source, sourcelen, dest and destlen will be updated appropriately on exit
+
+Call this with a source length of 0 to flush any buffers.
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_codec_decode(codec := input_codec; source := input_source; sourcelen := input_sourcelen; dest := input_dest; destlen := input_destlen)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [codec.c:149](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L149) · [codec.h:110](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L110) · [codec.h:111](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L111)
+
+
+<a id="method-capi_debcb3d5f7419d5a"></a>
+## `parserutils_charset_codec_destroy`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `codec` | `parserutils_charset_codec *` | The codec to destroy |
+
+```c
+parserutils_error parserutils_charset_codec_destroy ( parserutils_charset_codec * codec )
+```
+
+Destroy a charset codec
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_codec_destroy(codec := input_codec)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [codec.c:80](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L80) · [codec.h:94](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L94) · [codec.h:95](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L95)
+
+
+<a id="method-capi_7bd8f79ee87a27f5"></a>
+## `parserutils_charset_codec_encode`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `codec` | `parserutils_charset_codec *` | The codec to use |
+| `source` | `const uint8_t * *` | Pointer to pointer to source data |
+| `sourcelen` | `size_t *` | Pointer to length (in bytes) of source data |
+| `dest` | `uint8_t * *` | Pointer to pointer to output buffer |
+| `destlen` | `size_t *` | Pointer to length (in bytes) of output buffer |
+
+```c
+parserutils_error parserutils_charset_codec_encode ( parserutils_charset_codec * codec , const uint8_t * * source , size_t * sourcelen , uint8_t * * dest , size_t * destlen )
+```
+
+Encode a chunk of UCS-4 data into a codec's charset
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+source, sourcelen, dest and destlen will be updated appropriately on exit
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_codec_encode(codec := input_codec; source := input_source; sourcelen := input_sourcelen; dest := input_dest; destlen := input_destlen)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [codec.c:124](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L124) · [codec.h:104](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L104) · [codec.h:105](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L105)
+
+
+<a id="method-capi_4ddda6200d64308c"></a>
+## `parserutils_charset_codec_reset`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `codec` | `parserutils_charset_codec *` | The codec to reset |
+
+```c
+parserutils_error parserutils_charset_codec_reset ( parserutils_charset_codec * codec )
+```
+
+Reset a charset codec
+
+Clear a charset codec's encoding state
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_codec_reset(codec := input_codec)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [codec.c:176](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L176) · [codec.h:116](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L116) · [codec.h:117](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L117)
+
+
+<a id="method-capi_ef302159dd710cef"></a>
+## `parserutils_charset_codec_setopt`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `codec` | `parserutils_charset_codec *` | The codec to configure |
+| `type` | `parserutils_charset_codec_opttype` | The codec option type to configure |
+| `params` | `parserutils_charset_codec_optparams *` | Option-specific parameters |
+
+```c
+parserutils_error parserutils_charset_codec_setopt ( parserutils_charset_codec * codec , parserutils_charset_codec_opttype type , parserutils_charset_codec_optparams * params )
+```
+
+Configure a charset codec
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_codec_setopt(codec := input_codec; type := input_type; params := input_params)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [codec.c:99](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L99) · [codec.h:98](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L98) · [codec.h:99](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L99)
+
+
+<a id="method-capi_3cad491b1a01facf"></a>
+## `parserutils_charset_mibenum_from_name`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `alias` | `const char *` | The alias to lookup |
+| `len` | `size_t` | The length of the alias string |
+
+```c
+uint16_t parserutils_charset_mibenum_from_name ( const char * alias , size_t len )
+```
+
+Convert an encoding alias to a MIB enum value
+
+Retrieve the MIB enum value assigned to an encoding name
+
+**Result:** The MIB enum value, or 0 if not found
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_mibenum_from_name(alias := input_alias; len := input_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [aliases.c:100](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/aliases.c#L100) · [mibenum.h:22](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L22) · [mibenum.h:23](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L23)
+
+
+<a id="method-capi_cdf1f7738e4412c0"></a>
+## `parserutils_charset_mibenum_is_unicode`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `mibenum` | `uint16_t` | The MIB enum to consider |
+
+```c
+bool parserutils_charset_mibenum_is_unicode ( uint16_t mibenum )
+```
+
+Determine if a MIB enum value represents a Unicode variant
+
+Detect if a parserutils_charset is Unicode
+
+**Result:** true if a Unicode variant, false otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(mibenum := input_mibenum)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [aliases.c:141](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/aliases.c#L141) · [mibenum.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L26) · [mibenum.h:27](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L27)
+
+
+<a id="method-capi_6840abf2d887854c"></a>
+## `parserutils_charset_mibenum_to_name`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `mibenum` | `uint16_t` | The MIB enum value |
+
+```c
+const char * parserutils_charset_mibenum_to_name ( uint16_t mibenum )
+```
+
+Convert a MIB enum value into an encoding alias
+
+Retrieve the canonical name of an encoding from the MIB enum
+
+**Result:** Pointer to canonical name, or NULL if not found
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum := input_mibenum)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [aliases.c:121](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/aliases.c#L121) · [mibenum.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L24) · [mibenum.h:25](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L25)
+
+
+<a id="method-capi_93f153b163b8b053"></a>
+## `parserutils_charset_utf16_char_byte_length`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `s` | `const uint8_t *` | Pointer to start of character |
+| `len` | `size_t *` | Pointer to location to receive length |
+
+```c
+parserutils_error parserutils_charset_utf16_char_byte_length ( const uint8_t * s , size_t * len )
+```
+
+Calculate the length (in bytes) of a UTF-16 character
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(s := input_s; len := input_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utf16.c:126](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L126) · [utf16.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L31)
+
+
+<a id="method-capi_26c262fad9d07c2d"></a>
+## `parserutils_charset_utf16_from_ucs4`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ucs4` | `uint32_t` | The character to process (0 <= c <= 0x7FFFFFFF) (host endian) |
+| `s` | `uint8_t *` | Pointer to 4 byte long output buffer |
+| `len` | `size_t *` | Pointer to location to receive length of multibyte sequence |
+
+```c
+parserutils_error parserutils_charset_utf16_from_ucs4 ( uint32_t ucs4 , uint8_t * s , size_t * len )
+```
+
+Convert a single UCS-4 character into a UTF-16 sequence
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(ucs4 := input_ucs4; s := input_s; len := input_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utf16.c:62](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L62) · [utf16.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L26)
+
+
+<a id="method-capi_4dea5386af0e80ae"></a>
+## `parserutils_charset_utf16_length`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `s` | `const uint8_t *` | The string |
+| `max` | `size_t` | Maximum length |
+| `len` | `size_t *` | Pointer to location to receive length of string |
+
+```c
+parserutils_error parserutils_charset_utf16_length ( const uint8_t * s , size_t max , size_t * len )
+```
+
+Calculate the length (in characters) of a bounded UTF-16 string
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_utf16_length(s := input_s; max := input_max; len := input_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utf16.c:94](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L94) · [utf16.h:29](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L29)
+
+
+<a id="method-capi_160b021ed14ce03c"></a>
+## `parserutils_charset_utf16_next`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `s` | `const uint8_t *` | The string (assumed valid) |
+| `len` | `uint32_t` | Maximum offset in string |
+| `off` | `uint32_t` | Offset in the string to start at |
+| `nextoff` | `uint32_t *` | Pointer to location to receive offset of first byte of next legal character |
+
+```c
+parserutils_error parserutils_charset_utf16_next ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
+```
+
+Find next legal UTF-16 char in string
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_utf16_next(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utf16.c:176](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L176) · [utf16.h:36](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L36)
+
+
+<a id="method-capi_0452c044155478b6"></a>
+## `parserutils_charset_utf16_next_paranoid`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `s` | `const uint8_t *` | The string (assumed to be of dubious validity) |
+| `len` | `uint32_t` | Maximum offset in string |
+| `off` | `uint32_t` | Offset in the string to start at |
+| `nextoff` | `uint32_t *` | Pointer to location to receive offset of first byte of next legal character |
+
+```c
+parserutils_error parserutils_charset_utf16_next_paranoid ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
+```
+
+Find next legal UTF-16 char in string
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utf16.c:204](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L204) · [utf16.h:39](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L39)
+
+
+<a id="method-capi_d47d8579e47d8dd3"></a>
+## `parserutils_charset_utf16_prev`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `s` | `const uint8_t *` | The string |
+| `off` | `uint32_t` | Offset in the string to start at |
+| `prevoff` | `uint32_t *` | Pointer to location to receive offset of first byte of previous legal character |
+
+```c
+parserutils_error parserutils_charset_utf16_prev ( const uint8_t * s , uint32_t off , uint32_t * prevoff )
+```
+
+Find previous legal UTF-16 char in string
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_utf16_prev(s := input_s; off := input_off; prevoff := input_prevoff)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utf16.c:149](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L149) · [utf16.h:34](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L34)
+
+
+<a id="method-capi_f463b7e3aae915c8"></a>
+## `parserutils_charset_utf16_to_ucs4`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `s` | `const uint8_t *` | The sequence to process |
+| `len` | `size_t` | Length of sequence in bytes |
+| `ucs4` | `uint32_t *` | Pointer to location to receive UCS-4 character (host endian) |
+| `clen` | `size_t *` | Pointer to location to receive byte length of UTF-16 sequence |
+
+```c
+parserutils_error parserutils_charset_utf16_to_ucs4 ( const uint8_t * s , size_t len , uint32_t * ucs4 , size_t * clen )
+```
+
+Convert a UTF-16 sequence into a single UCS-4 character
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(s := input_s; len := input_len; ucs4 := input_ucs4; clen := input_clen)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utf16.c:18](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L18) · [utf16.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L24)
+
+
+<a id="method-capi_1463e704c4b4154e"></a>
+## `parserutils_charset_utf8_char_byte_length`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `s` | `const uint8_t *` | Pointer to start of character |
+| `len` | `size_t *` | Pointer to location to receive length |
+
+```c
+parserutils_error parserutils_charset_utf8_char_byte_length ( const uint8_t * s , size_t * len )
+```
+
+Calculate the length (in bytes) of a UTF-8 character
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(s := input_s; len := input_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utf8.c:100](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L100) · [utf8.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L31)
+
+
+<a id="method-capi_adc30cec288227d4"></a>
+## `parserutils_charset_utf8_from_ucs4`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `ucs4` | `uint32_t` | The character to process (0 <= c <= 0x7FFFFFFF) (host endian) |
+| `s` | `uint8_t * *` | Pointer to pointer to output buffer, updated on exit |
+| `len` | `size_t *` | Pointer to length, in bytes, of output buffer, updated on exit |
+
+```c
+parserutils_error parserutils_charset_utf8_from_ucs4 ( uint32_t ucs4 , uint8_t * * s , size_t * len )
+```
+
+Convert a single UCS-4 character into a UTF-8 multibyte sequence
+
+Encoding of UCS values outside the UTF-16 plane has been removed from
+RFC3629. This function conforms to RFC2279, however.
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(ucs4 := input_ucs4; s := input_s; len := input_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utf8.c:61](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L61) · [utf8.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L26)
+
+
+<a id="method-capi_2dff577fc7fcdab5"></a>
+## `parserutils_charset_utf8_length`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `s` | `const uint8_t *` | The string |
+| `max` | `size_t` | Maximum length |
+| `len` | `size_t *` | Pointer to location to receive length of string |
+
+```c
+parserutils_error parserutils_charset_utf8_length ( const uint8_t * s , size_t max , size_t * len )
+```
+
+Calculate the length (in characters) of a bounded UTF-8 string
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_utf8_length(s := input_s; max := input_max; len := input_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utf8.c:82](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L82) · [utf8.h:29](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L29)
+
+
+<a id="method-capi_2ae203aaf4047d5e"></a>
+## `parserutils_charset_utf8_next`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `s` | `const uint8_t *` | The string (assumed valid) |
+| `len` | `uint32_t` | Maximum offset in string |
+| `off` | `uint32_t` | Offset in the string to start at |
+| `nextoff` | `uint32_t *` | Pointer to location to receive offset of first byte of next legal character |
+
+```c
+parserutils_error parserutils_charset_utf8_next ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
+```
+
+Find next legal UTF-8 char in string
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_utf8_next(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utf8.c:136](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L136) · [utf8.h:36](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L36)
+
+
+<a id="method-capi_8dd06372deeb00e9"></a>
+## `parserutils_charset_utf8_next_paranoid`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `s` | `const uint8_t *` | The string (assumed to be of dubious validity) |
+| `len` | `uint32_t` | Maximum offset in string |
+| `off` | `uint32_t` | Offset in the string to start at |
+| `nextoff` | `uint32_t *` | Pointer to location to receive offset of first byte of next legal character |
+
+```c
+parserutils_error parserutils_charset_utf8_next_paranoid ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
+```
+
+Find next legal UTF-8 char in string
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utf8.c:156](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L156) · [utf8.h:39](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L39)
+
+
+<a id="method-capi_a13930b2a05273c6"></a>
+## `parserutils_charset_utf8_prev`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `s` | `const uint8_t *` | The string |
+| `off` | `uint32_t` | Offset in the string to start at |
+| `prevoff` | `uint32_t *` | Pointer to location to receive offset of first byte of previous legal character |
+
+```c
+parserutils_error parserutils_charset_utf8_prev ( const uint8_t * s , uint32_t off , uint32_t * prevoff )
+```
+
+Find previous legal UTF-8 char in string
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_utf8_prev(s := input_s; off := input_off; prevoff := input_prevoff)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utf8.c:117](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L117) · [utf8.h:34](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L34)
+
+
+<a id="method-capi_cd9cb5717e85bcd9"></a>
+## `parserutils_charset_utf8_to_ucs4`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `s` | `const uint8_t *` | The sequence to process |
+| `len` | `size_t` | Length of sequence |
+| `ucs4` | `uint32_t *` | Pointer to location to receive UCS-4 character (host endian) |
+| `clen` | `size_t *` | Pointer to location to receive byte length of UTF-8 sequence |
+
+```c
+parserutils_error parserutils_charset_utf8_to_ucs4 ( const uint8_t * s , size_t len , uint32_t * ucs4 , size_t * clen )
+```
+
+Convert a UTF-8 multibyte sequence into a single UCS-4 character
+
+Encoding of UCS values outside the UTF-16 plane has been removed from
+RFC3629. This function conforms to RFC2279, however.
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(s := input_s; len := input_len; ucs4 := input_ucs4; clen := input_clen)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [utf8.c:39](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L39) · [utf8.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L24)
+
+
+<a id="method-capi_99e3cf4a3252993f"></a>
+## `parserutils_error_from_string`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `str` | `const char *` | String containing error name |
+| `len` | `size_t` | Length of string (bytes) |
+
+```c
+parserutils_error parserutils_error_from_string ( const char * str , size_t len )
+```
+
+Convert a string to a parserutils error value
+
+Convert a string representation of an error name to a parserutils error code
+
+**Result:** Error code, or PARSERUTILS_OK if unknown
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_error_from_string(str := input_str; len := input_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [errors.c:52](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/errors.c#L52) · [errors.h:32](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/errors.h#L32) · [errors.h:33](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/errors.h#L33)
+
+
+<a id="method-capi_63e55d793af8587b"></a>
+## `parserutils_error_to_string`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `error` | `parserutils_error` | The error code to convert |
+
+```c
+const char * parserutils_error_to_string ( parserutils_error error )
+```
+
+Convert a parserutils error value to a string
+
+Convert a parserutils error code to a string
+
+**Result:** Pointer to string representation of error, or NULL if unknown.
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_error_to_string(error := input_error)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [errors.c:12](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/errors.c#L12) · [errors.h:30](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/errors.h#L30) · [errors.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/errors.h#L31)
+
+
+<a id="method-capi_2c34957c0bb6eecd"></a>
+## `parserutils_inputstream_advance`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `stream` | `parserutils_inputstream *` | The stream whose position to advance |
+| `bytes` | `size_t` | The number of bytes to advance |
+
+```c
+static inline void parserutils_inputstream_advance ( parserutils_inputstream * stream , size_t bytes )
+```
+
+Advance the stream's current position
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_inputstream_advance(stream := input_stream; bytes := input_bytes)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [inputstream.h:145](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L145) · [inputstream.h:151](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L151)
+
+
+<a id="method-capi_7942889af8a252d3"></a>
+## `parserutils_inputstream_append`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `stream` | `parserutils_inputstream *` | Input stream to append data to |
+| `data` | `const uint8_t *` | Data to append (in document charset), or NULL to flag EOF |
+| `len` | `size_t` | Length, in bytes, of data |
+
+```c
+parserutils_error parserutils_inputstream_append ( parserutils_inputstream * stream , const uint8_t * data , size_t len )
+```
+
+Append data to an input stream
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_inputstream_append(stream := input_stream; data := input_data; len := input_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [inputstream.c:161](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L161) · [inputstream.h:56](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L56) · [inputstream.h:57](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L57)
+
+
+<a id="method-capi_b0ea4f7728cf491e"></a>
+## `parserutils_inputstream_change_charset`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `stream` | `parserutils_inputstream *` | Input stream to modify |
+| `enc` | `const char *` | Charset name |
+| `source` | `uint32_t` | Charset source identifier |
+
+```c
+parserutils_error parserutils_inputstream_change_charset ( parserutils_inputstream * stream , const char * enc , uint32_t source )
+```
+
+Change the document charset
+
+Change the source charset of the input stream
+
+**Result:** PARSERUTILS_OK on success,
+PARSERUTILS_BADPARM on invalid parameters,
+PARSERUTILS_INVALID if called after data has been read from stream,
+PARSERUTILS_BADENCODING if the encoding is unsupported,
+PARSERUTILS_NOMEM on memory exhaustion.
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_inputstream_change_charset(stream := input_stream; enc := input_enc; source := input_source)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [inputstream.c:309](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L309) · [inputstream.h:174](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L174) · [inputstream.h:175](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L175)
+
+
+<a id="method-capi_4df13508fa7c1813"></a>
+## `parserutils_inputstream_create`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `enc` | `const char *` | Document charset, or NULL to autodetect |
+| `encsrc` | `uint32_t` | Value for encoding source, if specified, or 0 |
+| `csdetect` | `parserutils_charset_detect_func` | Charset detection function, or NULL |
+| `stream` | `parserutils_inputstream * *` | Pointer to location to receive stream instance |
+
+```c
+parserutils_error parserutils_inputstream_create ( const char * enc , uint32_t encsrc , parserutils_charset_detect_func csdetect , parserutils_inputstream * * stream )
+```
+
+Create an input stream
+
+**Result:** PARSERUTILS_OK on success,
+PARSERUTILS_BADPARM on bad parameters,
+PARSERUTILS_NOMEM on memory exhaustion,
+PARSERUTILS_BADENCODING on unsupported encoding
+
+The value 0 is defined as being the lowest priority encoding source
+(i.e. the default fallback encoding). Beyond this, no further
+interpretation is made upon the encoding source.
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_inputstream_create(enc := input_enc; encsrc := input_encsrc; csdetect := input_csdetect; stream := input_stream)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [inputstream.c:43](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L43) · [inputstream.h:48](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L48) · [inputstream.h:49](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L49)
+
+
+<a id="method-capi_9cf443765e870cef"></a>
+## `parserutils_inputstream_destroy`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `stream` | `parserutils_inputstream *` | Input stream to destroy |
+
+```c
+parserutils_error parserutils_inputstream_destroy ( parserutils_inputstream * stream )
+```
+
+Destroy an input stream
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_inputstream_destroy(stream := input_stream)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [inputstream.c:138](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L138) · [inputstream.h:52](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L52) · [inputstream.h:53](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L53)
+
+
+<a id="method-capi_935aadb691a208c5"></a>
+## `parserutils_inputstream_insert`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `stream` | `parserutils_inputstream *` | Input stream to insert into |
+| `data` | `const uint8_t *` | Data to insert (UTF-8 encoded) |
+| `len` | `size_t` | Length, in bytes, of data |
+
+```c
+parserutils_error parserutils_inputstream_insert ( parserutils_inputstream * stream , const uint8_t * data , size_t len )
+```
+
+Insert data into stream at current location
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_inputstream_insert(stream := input_stream; data := input_data; len := input_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [inputstream.c:187](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L187) · [inputstream.h:60](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L60) · [inputstream.h:61](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L61)
+
+
+<a id="method-capi_4a25dca357aa3913"></a>
+## `parserutils_inputstream_peek`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `stream` | `parserutils_inputstream *` | Stream to look in |
+| `offset` | `size_t` | Byte offset of start of character |
+| `ptr` | `const uint8_t * *` | Pointer to location to receive pointer to character data |
+| `length` | `size_t *` | Pointer to location to receive character length (in bytes) |
+
+```c
+static inline parserutils_error parserutils_inputstream_peek ( parserutils_inputstream * stream , size_t offset , const uint8_t * * ptr , size_t * length )
+```
+
+Look at the character in the stream that starts at offset bytes from the cursor
+
+**Result:** PARSERUTILS_OK on success,
+_NEEDDATA on reaching the end of available input,
+_EOF on reaching the end of all input,
+_BADENCODING if the input cannot be decoded,
+_NOMEM on memory exhaustion,
+_BADPARM if bad parameters are passed.
+
+Once the character pointed to by the result of this call has been advanced
+past (i.e. parserutils_inputstream_advance has caused the stream cursor to
+pass over the character), then no guarantee is made as to the validity of
+the data pointed to. Thus, any attempt to dereference the pointer after
+advancing past the data it points to is a bug.
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_inputstream_peek(stream := input_stream; offset := input_offset; ptr := input_ptr; length := input_length)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [inputstream.h:70](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L70) · [inputstream.h:91](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L91)
+
+
+<a id="method-capi_b79a2aa160f8aa4c"></a>
+## `parserutils_inputstream_peek_slow`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `stream` | `parserutils_inputstream *` | Stream to look in |
+| `offset` | `size_t` | Byte offset of start of character |
+| `ptr` | `const uint8_t * *` | Pointer to location to receive pointer to character data |
+| `length` | `size_t *` | Pointer to location to receive character length (in bytes) |
+
+```c
+parserutils_error parserutils_inputstream_peek_slow ( parserutils_inputstream * stream , size_t offset , const uint8_t * * ptr , size_t * length )
+```
+
+Slow form of css_inputstream_peek.
+
+Look at the character in the stream that starts at
+offset bytes from the cursor (slow version)
+
+**Result:** PARSERUTILS_OK on success,
+_NEEDDATA on reaching the end of available input,
+_EOF on reaching the end of all input,
+_BADENCODING if the input cannot be decoded,
+_NOMEM on memory exhaustion,
+_BADPARM if bad parameters are passed.
+
+Once the character pointed to by the result of this call has been advanced
+past (i.e. parserutils_inputstream_advance has caused the stream cursor to
+pass over the character), then no guarantee is made as to the validity of
+the data pointed to. Thus, any attempt to dereference the pointer after
+advancing past the data it points to is a bug.
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_inputstream_peek_slow(stream := input_stream; offset := input_offset; ptr := input_ptr; length := input_length)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [inputstream.c:211](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L211) · [inputstream.h:65](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L65) · [inputstream.h:66](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L66)
+
+
+<a id="method-capi_b4999d551a756095"></a>
+## `parserutils_inputstream_read_charset`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `stream` | `parserutils_inputstream *` | Input stream to query |
+| `source` | `uint32_t *` | Pointer to location to receive charset source identifier |
+
+```c
+const char * parserutils_inputstream_read_charset ( parserutils_inputstream * stream , uint32_t * source )
+```
+
+Read the document charset
+
+Read the source charset of the input stream
+
+**Result:** Pointer to charset name (constant; do not free)
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_inputstream_read_charset(stream := input_stream; source := input_source)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [inputstream.c:285](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L285) · [inputstream.h:171](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L171) · [inputstream.h:172](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L172)
+
+
+<a id="method-capi_9ff3080f9aa1aa5d"></a>
+## `parserutils_stack_create`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `item_size` | `size_t` | Length, in bytes, of an item in the stack |
+| `chunk_size` | `size_t` | Number of stack slots in a chunk |
+| `stack` | `parserutils_stack * *` | Pointer to location to receive stack instance |
+
+```c
+parserutils_error parserutils_stack_create ( size_t item_size , size_t chunk_size , parserutils_stack * * stack )
+```
+
+Create a stack
+
+**Result:** PARSERUTILS_OK on success,
+PARSERUTILS_BADPARM on bad parameters
+PARSERUTILS_NOMEM on memory exhaustion
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_stack_create(item_size := input_item_size; chunk_size := input_chunk_size; stack := input_stack)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stack.c:25](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L25) · [stack.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L24)
+
+
+<a id="method-capi_ef8677069caf987b"></a>
+## `parserutils_stack_destroy`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `stack` | `parserutils_stack *` | The stack to destroy |
+
+```c
+parserutils_error parserutils_stack_destroy ( parserutils_stack * stack )
+```
+
+Destroy a stack instance
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_stack_destroy(stack := input_stack)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stack.c:63](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L63) · [stack.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L26)
+
+
+<a id="method-capi_911edf4d67cb15ec"></a>
+## `parserutils_stack_get_current`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `stack` | `parserutils_stack *` | The stack to inspect |
+
+```c
+void * parserutils_stack_get_current ( parserutils_stack * stack )
+```
+
+Retrieve a pointer to the current item on the stack
+
+**Result:** Pointer to item on stack, or NULL if none
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_stack_get_current(stack := input_stack)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stack.c:145](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L145) · [stack.h:32](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L32)
+
+
+<a id="method-capi_62acb99751c38669"></a>
+## `parserutils_stack_pop`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `stack` | `parserutils_stack *` | The stack to pop from |
+| `item` | `void *` | Pointer to location to receive popped item, or NULL |
+
+```c
+parserutils_error parserutils_stack_pop ( parserutils_stack * stack , void * item )
+```
+
+Pop an item off a stack
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_stack_pop(stack := input_stack; item := input_item)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stack.c:119](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L119) · [stack.h:30](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L30)
+
+
+<a id="method-capi_8ab6e302a470f631"></a>
+## `parserutils_stack_push`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `stack` | `parserutils_stack *` | The stack to push onto |
+| `item` | `const void *` | The item to push |
+
+```c
+parserutils_error parserutils_stack_push ( parserutils_stack * stack , const void * item )
+```
+
+Push an item onto the stack
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_stack_push(stack := input_stack; item := input_item)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [stack.c:80](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L80) · [stack.h:28](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L28)
+
+
+<a id="method-capi_711ead8bf76592cd"></a>
+## `parserutils_vector_append`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `vector` | `parserutils_vector *` | The vector to append to |
+| `item` | `void *` | The item to append |
+
+```c
+parserutils_error parserutils_vector_append ( parserutils_vector * vector , void * item )
+```
+
+Append an item to the vector
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_vector_append(vector := input_vector; item := input_item)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [vector.c:80](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L80) · [vector.h:28](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L28)
+
+
+<a id="method-capi_184c390952db5836"></a>
+## `parserutils_vector_clear`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `vector` | `parserutils_vector *` | The vector to clear |
+
+```c
+parserutils_error parserutils_vector_clear ( parserutils_vector * vector )
+```
+
+Clear a vector
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_vector_clear(vector := input_vector)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [vector.c:130](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L130) · [vector.h:30](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L30)
+
+
+<a id="method-capi_08a182e582fef122"></a>
+## `parserutils_vector_create`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `item_size` | `size_t` | Length, in bytes, of an item in the vector |
+| `chunk_size` | `size_t` | Number of vector slots in a chunk |
+| `vector` | `parserutils_vector * *` | Pointer to location to receive vector instance |
+
+```c
+parserutils_error parserutils_vector_create ( size_t item_size , size_t chunk_size , parserutils_vector * * vector )
+```
+
+Create a vector
+
+**Result:** PARSERUTILS_OK on success,
+PARSERUTILS_BADPARM on bad parameters,
+PARSERUTILS_NOMEM on memory exhaustion
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_vector_create(item_size := input_item_size; chunk_size := input_chunk_size; vector := input_vector)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [vector.c:25](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L25) · [vector.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L24)
+
+
+<a id="method-capi_74e0c63baae83f74"></a>
+## `parserutils_vector_destroy`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `vector` | `parserutils_vector *` | The vector to destroy |
+
+```c
+parserutils_error parserutils_vector_destroy ( parserutils_vector * vector )
+```
+
+Destroy a vector instance
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_vector_destroy(vector := input_vector)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [vector.c:63](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L63) · [vector.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L26)
+
+
+<a id="method-capi_8c0aae38811a975b"></a>
+## `parserutils_vector_get_length`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `vector` | `parserutils_vector *` | The vector to interrogate. |
+| `length` | `size_t *` | Pointer to location to receive length information. |
+
+```c
+parserutils_error parserutils_vector_get_length ( parserutils_vector * vector , size_t * length )
+```
+
+Acquire the length (in items) of the vector.
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_vector_get_length(vector := input_vector; length := input_length)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [vector.c:168](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L168) · [vector.h:32](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L32)
+
+
+<a id="method-capi_0682add936719ca5"></a>
+## `parserutils_vector_iterate`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `vector` | `const parserutils_vector *` | The vector to iterate over |
+| `ctx` | `int32_t *` | Pointer to an integer for the iterator to use as context. |
+
+```c
+const void * parserutils_vector_iterate ( const parserutils_vector * vector , int32_t * ctx )
+```
+
+Iterate over a vector
+
+**Result:** Pointer to current item, or NULL if no more
+
+note: The value pointed to by `ctx` must be zero to begin the iteration.
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_vector_iterate(vector := input_vector; ctx := input_ctx)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [vector.c:189](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L189) · [vector.h:34](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L34)
+
+
+<a id="method-capi_ab370ec5422c0da5"></a>
+## `parserutils_vector_peek`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `vector` | `const parserutils_vector *` | The vector to iterate over |
+| `ctx` | `int32_t` | Integer for the iterator to use as context. |
+
+```c
+const void * parserutils_vector_peek ( const parserutils_vector * vector , int32_t ctx )
+```
+
+Peek at an item in a vector
+
+**Result:** Pointer to item, or NULL if no more
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_vector_peek(vector := input_vector; ctx := input_ctx)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [vector.c:216](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L216) · [vector.h:36](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L36)
+
+
+<a id="method-capi_185e653fa767d1be"></a>
+## `parserutils_vector_remove_last`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `vector` | `parserutils_vector *` | The vector to remove from |
+
+```c
+parserutils_error parserutils_vector_remove_last ( parserutils_vector * vector )
+```
+
+Remove the last item from a vector
+
+**Result:** PARSERUTILS_OK on success, appropriate error otherwise
+
+**Call shape:**
+
+```lm2
+text\unicode\libparserutils\parserutils_vector_remove_last(vector := input_vector)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [vector.c:149](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L149) · [vector.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L31)

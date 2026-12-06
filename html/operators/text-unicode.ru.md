@@ -10,12 +10,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L9861) | Строки, память и переносимые операции стандартной библиотеки. |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L10096) | Память, строки, контейнеры, файлы и системные службы. |
-| LibParserUtils | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L10239) | Кодировки, потоковые преобразования и буферы для обработки текста. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L9728) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L11503) | Обход UTF-8, преобразование кодировок и операции широких строк. |
-| libunibreak | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L11239) | Определение Unicode-границ строк, слов и графем. |
+| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L8457) | Строки, память и переносимые операции стандартной библиотеки. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L8579) | Память, строки, контейнеры, файлы и системные службы. |
+| LibParserUtils | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L8678) | Кодировки, потоковые преобразования и буферы для обработки текста. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L8353) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L9757) | Обход UTF-8, преобразование кодировок и операции широких строк. |
+| libunibreak | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L9488) | Определение Unicode-границ строк, слов и графем. |
 
 ## Содержание
 
@@ -34,15 +34,159 @@
 | `str`, `s`, `source`, `dest`, `codec`, `ucs4`, `codepoint` | Текст, кодовая точка или контекст codec. Encoding/decoding преобразует между кодовыми точками и байтами выбранной кодировки. |
 | `sourcelen`, `destlen` | Входной/выходной диапазон и оставшееся число байтов. Iconv обновляет адреса и остатки по мере преобразования; cd сохраняет состояние между порциями. |
 
-- [`text\unicode\utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L10151)
-- [`text\unicode\utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L10103)
-- [`text\unicode\utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L10139)
-- [`text\unicode\utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L10167)
-- [`text\unicode\parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L10612)
-- [`text\unicode\parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L10617)
-- [`text\unicode\parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10381)
-- [`text\unicode\parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10386)
-- [`text\unicode\parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10716)
+- [`text\unicode\utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L8646)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\gb\utf8_decode(str := input_str; str_len := input_str_len; codepoint := input_codepoint)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1413](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1413)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9b8bf49592e22b60).
+
+- [`text\unicode\utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L8609)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\gb\utf8_encode_rune(buf := input_buf; r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1415](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1415)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8527b4eb59ec7881).
+
+- [`text\unicode\utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L8661)
+
+  /////////////////////////////////////////////////////////////
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\gb\utf8_to_ucs2(buffer := input_buffer; len := input_len; str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:6739](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L6739) · [gb.h:1407](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1407)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_06ef0a0dbb1f479c).
+
+- [`text\unicode\utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L8597)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\gb\utf8_to_ucs2_buf(str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1409](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1409)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e69b748cc1d51c04).
+
+- [`text\unicode\parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L9053)
+
+  Decode a chunk of data in a codec's charset into UCS-4
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+  source, sourcelen, dest and destlen will be updated appropriately on exit
+
+  Call this with a source length of 0 to flush any buffers.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_codec_decode(codec := input_codec; source := input_source; sourcelen := input_sourcelen; dest := input_dest; destlen := input_destlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [codec.c:149](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L149) · [codec.h:110](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L110)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_c049d180df59dd7c).
+
+- [`text\unicode\parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L9065)
+
+  Encode a chunk of UCS-4 data into a codec's charset
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+  source, sourcelen, dest and destlen will be updated appropriately on exit
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_codec_encode(codec := input_codec; source := input_source; sourcelen := input_sourcelen; dest := input_dest; destlen := input_destlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [codec.c:124](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L124) · [codec.h:104](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L104)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_7bd8f79ee87a27f5).
+
+- [`text\unicode\parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8845)
+
+  Convert a UTF-16 sequence into a single UCS-4 character
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(s := input_s; len := input_len; ucs4 := input_ucs4; clen := input_clen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utf16.c:18](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L18) · [utf16.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L24)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_f463b7e3aae915c8).
+
+- [`text\unicode\parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8855)
+
+  Convert a UTF-8 multibyte sequence into a single UCS-4 character
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(s := input_s; len := input_len; ucs4 := input_ucs4; clen := input_clen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utf8.c:39](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L39) · [utf8.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L24)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_cd9cb5717e85bcd9).
+
+- [`text\unicode\parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L8802)
+
+  Iterate over a vector
+
+  **Результат:** Pointer to current item, or NULL if no more
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_vector_iterate(vector := input_vector; ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [vector.c:189](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L189) · [vector.h:34](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L34)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_0682add936719ca5).
 
 <a id="purpose-normalization"></a>
 ## Регистр и сравнение
@@ -54,12 +198,101 @@
 | `codepoint` | Текст, кодовая точка или контекст codec. Encoding/decoding преобразует между кодовыми точками и байтами выбранной кодировки. |
 | `codepoint`, `str1`, `str2`, `maxlen` | Две широкие строки с пределом сравнения либо один широкий символ для проверки/изменения регистра. |
 
-- [`text\unicode\wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L11701) — Сравнить две строки широких символов с завершающим нулём без учёта регистра.
-- [`text\unicode\wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11607) — Сравнить две строки широких символов без учёта регистра в пределах указанного числа `wchar_t`.
-- [`text\unicode\lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L9920)
-- [`text\unicode\lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L9940)
-- [`text\unicode\lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L9950)
-- [`text\unicode\lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L9955)
+- [`text\unicode\wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L9820)
+
+  Compare two null-terminated wide strings, case-insensitively.
+
+  **Результат:** less than zero if str1 is "less than" str2, greater than zero if
+  str1 is "greater than" str2, and zero if the strings match
+  exactly.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\wcscasecmp(str1 := input_str1; str2 := input_str2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:2920](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2920) · [SDL_stdinc.h:2948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2948)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_616a127f38ad2fd3).
+
+- [`text\unicode\wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L9977)
+
+  Compare two wide strings, case-insensitively, up to a number of wchar_t.
+
+  **Результат:** less than zero if str1 is "less than" str2, greater than zero if
+  str1 is "greater than" str2, and zero if the strings match
+  exactly.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\wcsncasecmp(str1 := input_str1; str2 := input_str2; maxlen := input_maxlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:2950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2950) · [SDL_stdinc.h:2990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2990)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a7acf6bc2849aae).
+
+- [`text\unicode\lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L8519)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\ea_libc\lmx_ea_iswlower(codepoint := input_codepoint)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_ea_libc.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L88)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_6d928da308b2070e).
+
+- [`text\unicode\lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L8539)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\ea_libc\lmx_ea_iswupper(codepoint := input_codepoint)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_ea_libc.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L92)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_882686ad9b257eb6).
+
+- [`text\unicode\lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L8475)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\ea_libc\lmx_ea_towlower(codepoint := input_codepoint)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_ea_libc.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L94)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_6802a02e168f542e).
+
+- [`text\unicode\lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L8480)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\ea_libc\lmx_ea_towupper(codepoint := input_codepoint)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_ea_libc.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L95)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_4f3011b6e5f53d8c).
 
 <a id="purpose-properties"></a>
 ## Свойства символов
@@ -71,68 +304,641 @@
 | `s`, `codepoint`, `codec`, `source`, `ucs4`, `inchar`, `outchar` | Текст, кодовая точка или контекст codec. Encoding/decoding преобразует между кодовыми точками и байтами выбранной кодировки. |
 | `len`, `off`, `codepoint`, `nextoff`, `lang`, `brks`, `prevoff`, `max` | Длина текста и язык для определения границ; brks принимает классы разрывов. Off/nextoff/prevoff задают позиции обхода UTF-8; codepoint — отдельный символ. |
 
-- [`text\unicode\xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L9736) — Преобразовать кодировку одного символа.
-- [`text\unicode\init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L11356)
-- [`text\unicode\lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L9895)
-- [`text\unicode\lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L9910)
-- [`text\unicode\lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L9935)
-- [`text\unicode\lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L9945)
-- [`text\unicode\lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L9879)
-- [`text\unicode\lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L9867)
-- [`text\unicode\parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L10583)
-- [`text\unicode\parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L10593)
-- [`text\unicode\parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L10598)
-- [`text\unicode\parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L10259)
-- [`text\unicode\parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L10314)
-- [`text\unicode\parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L10749)
-- [`text\unicode\parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L10754)
-- [`text\unicode\parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10628)
-- [`text\unicode\parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10530)
-- [`text\unicode\parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L10362)
-- [`text\unicode\parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L10477)
-- [`text\unicode\parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10482)
-- [`text\unicode\parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L10458)
-- [`text\unicode\parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10633)
-- [`text\unicode\parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10535)
-- [`text\unicode\parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L10367)
-- [`text\unicode\parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L10487)
-- [`text\unicode\parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10492)
-- [`text\unicode\parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L10463)
-- [`text\unicode\parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L10302)
-- [`text\unicode\parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L10685)
-- [`text\unicode\set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11271)
-- [`text\unicode\set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11276)
-- [`text\unicode\set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11281)
-- [`text\unicode\ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L11247)
-- [`text\unicode\ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L11252)
-- [`text\unicode\ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L11257)
+- [`text\unicode\xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L8401)
+
+  The purpose of apr_xlate_conv_char is to translate one character at a time. This needs to be written carefully so that it works with double-byte character sets.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\apr_util\xlate_conv_char(convset := input_convset; inchar := input_inchar; outchar := input_outchar)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_xlate.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L125) · [apr_xlate.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L134)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_9932eefd88a9c5ec).
+
+- [`text\unicode\init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L9714)
+
+  Initializes the wordbreak internals. It currently does nothing, but it may in the future.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\init_graphemebreak()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [graphemebreak.c:73](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.c#L73) · [graphemebreak.h:61](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.h#L61)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_b48deb2d01ed6ab5).
+
+- [`text\unicode\lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L8494)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\ea_libc\lmx_ea_iswalpha(codepoint := input_codepoint)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_ea_libc.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L83)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_948646d5de508299).
+
+- [`text\unicode\lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L8509)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\ea_libc\lmx_ea_iswdigit(codepoint := input_codepoint)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_ea_libc.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L86)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_925fe7e90e803d0c).
+
+- [`text\unicode\lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L8534)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\ea_libc\lmx_ea_iswspace(codepoint := input_codepoint)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_ea_libc.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L91)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_c343c25b57e928b5).
+
+- [`text\unicode\lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L8544)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\ea_libc\lmx_ea_iswxdigit(codepoint := input_codepoint)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_ea_libc.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L93)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_ba7b1015a91ce359).
+
+- [`text\unicode\lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L8556)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\ea_libc\lmx_ea_wcswidth(text := input_text; count := input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_ea_libc.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L97)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_6afd8f3ab868a826).
+
+- [`text\unicode\lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L8465)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\ea_libc\lmx_ea_wcwidth(codepoint := input_codepoint)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_ea_libc.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L96)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_b60b4a06924be000).
+
+- [`text\unicode\parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L8747)
+
+  Create a charset codec
+
+  **Результат:** PARSERUTILS_OK on success,
+  PARSERUTILS_BADPARM on bad parameters,
+  PARSERUTILS_NOMEM on memory exhaustion,
+  PARSERUTILS_BADENCODING on unsupported charset
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_codec_create(charset := input_charset; codec := input_codec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [codec.c:28](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L28) · [codec.h:91](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L91)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_04c781057d8334f5).
+
+- [`text\unicode\parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L9312)
+
+  Destroy a charset codec
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_codec_destroy(codec := input_codec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [codec.c:80](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L80) · [codec.h:94](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L94)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_debcb3d5f7419d5a).
+
+- [`text\unicode\parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L9319)
+
+  Reset a charset codec
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_codec_reset(codec := input_codec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [codec.c:176](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L176) · [codec.h:116](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L116)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_4ddda6200d64308c).
+
+- [`text\unicode\parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L9081)
+
+  Configure a charset codec
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_codec_setopt(codec := input_codec; type := input_type; params := input_params)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [codec.c:99](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L99) · [codec.h:98](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L98)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_ef302159dd710cef).
+
+- [`text\unicode\parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L8761)
+
+  Convert an encoding alias to a MIB enum value
+
+  **Результат:** The MIB enum value, or 0 if not found
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_mibenum_from_name(alias := input_alias; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aliases.c:100](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/aliases.c#L100) · [mibenum.h:22](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L22)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_3cad491b1a01facf).
+
+- [`text\unicode\parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L8700)
+
+  Determine if a MIB enum value represents a Unicode variant
+
+  **Результат:** true if a Unicode variant, false otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(mibenum := input_mibenum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aliases.c:141](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/aliases.c#L141) · [mibenum.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L26)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_cdf1f7738e4412c0).
+
+- [`text\unicode\parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L8711)
+
+  Convert a MIB enum value into an encoding alias
+
+  **Результат:** Pointer to canonical name, or NULL if not found
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum := input_mibenum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [aliases.c:121](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/aliases.c#L121) · [mibenum.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L24)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_6840abf2d887854c).
+
+- [`text\unicode\parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L8917)
+
+  Calculate the length (in bytes) of a UTF-16 character
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(s := input_s; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utf16.c:126](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L126) · [utf16.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L31)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_93f153b163b8b053).
+
+- [`text\unicode\parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8966)
+
+  Convert a single UCS-4 character into a UTF-16 sequence
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(ucs4 := input_ucs4; s := input_s; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utf16.c:62](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L62) · [utf16.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L26)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_26c262fad9d07c2d).
+
+- [`text\unicode\parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L8941)
+
+  Calculate the length (in characters) of a bounded UTF-16 string
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_utf16_length(s := input_s; max := input_max; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utf16.c:94](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L94) · [utf16.h:29](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L29)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_4dea5386af0e80ae).
+
+- [`text\unicode\parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L8873)
+
+  Find next legal UTF-16 char in string
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_utf16_next(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utf16.c:176](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L176) · [utf16.h:36](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L36)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_160b021ed14ce03c).
+
+- [`text\unicode\parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L8883)
+
+  Find next legal UTF-16 char in string
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utf16.c:204](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L204) · [utf16.h:39](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L39)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_0452c044155478b6).
+
+- [`text\unicode\parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L8818)
+
+  Find previous legal UTF-16 char in string
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_utf16_prev(s := input_s; off := input_off; prevoff := input_prevoff)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utf16.c:149](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L149) · [utf16.h:34](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L34)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_d47d8579e47d8dd3).
+
+- [`text\unicode\parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L8925)
+
+  Calculate the length (in bytes) of a UTF-8 character
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(s := input_s; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utf8.c:100](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L100) · [utf8.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L31)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_1463e704c4b4154e).
+
+- [`text\unicode\parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8982)
+
+  Convert a single UCS-4 character into a UTF-8 multibyte sequence
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(ucs4 := input_ucs4; s := input_s; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utf8.c:61](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L61) · [utf8.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L26)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_adc30cec288227d4).
+
+- [`text\unicode\parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L8950)
+
+  Calculate the length (in characters) of a bounded UTF-8 string
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_utf8_length(s := input_s; max := input_max; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utf8.c:82](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L82) · [utf8.h:29](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L29)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_2dff577fc7fcdab5).
+
+- [`text\unicode\parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L8893)
+
+  Find next legal UTF-8 char in string
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_utf8_next(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utf8.c:136](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L136) · [utf8.h:36](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L36)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_2ae203aaf4047d5e).
+
+- [`text\unicode\parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L8903)
+
+  Find next legal UTF-8 char in string
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utf8.c:156](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L156) · [utf8.h:39](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L39)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_8dd06372deeb00e9).
+
+- [`text\unicode\parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L8827)
+
+  Find previous legal UTF-8 char in string
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_charset_utf8_prev(s := input_s; off := input_off; prevoff := input_prevoff)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utf8.c:117](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L117) · [utf8.h:34](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L34)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_a13930b2a05273c6).
+
+- [`text\unicode\parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L9124)
+
+  Change the document charset
+
+  **Результат:** PARSERUTILS_OK on success,
+  PARSERUTILS_BADPARM on invalid parameters,
+  PARSERUTILS_INVALID if called after data has been read from stream,
+  PARSERUTILS_BADENCODING if the encoding is unsupported,
+  PARSERUTILS_NOMEM on memory exhaustion.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_inputstream_change_charset(stream := input_stream; enc := input_enc; source := input_source)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inputstream.c:309](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L309) · [inputstream.h:174](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L174)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_b0ea4f7728cf491e).
+
+- [`text\unicode\parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L9138)
+
+  Read the document charset
+
+  **Результат:** Pointer to charset name (constant; do not free)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_inputstream_read_charset(stream := input_stream; source := input_source)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inputstream.c:285](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L285) · [inputstream.h:171](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L171)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_b4999d551a756095).
+
+- [`text\unicode\set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9522)
+
+  Sets the grapheme breaking information for a UTF-16 input string.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\set_graphemebreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [graphemebreak.c:335](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.c#L335) · [graphemebreak.h:64](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.h#L64)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_bb669dd7d9c42054).
+
+- [`text\unicode\set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9560)
+
+  Sets the grapheme breaking information for a UTF-32 input string.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\set_graphemebreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [graphemebreak.c:356](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.c#L356) · [graphemebreak.h:66](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.h#L66)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_984d1a666f433106).
+
+- [`text\unicode\set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9616)
+
+  Sets the grapheme breaking information for a UTF-8 input string.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\set_graphemebreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [graphemebreak.c:314](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.c#L314) · [graphemebreak.h:62](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.h#L62)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_b891eef88b9d3255).
+
+- [`text\unicode\ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L9653)
+
+  Gets the next Unicode character in a UTF-16 sequence. The index will be advanced to the next complete character, unless the end of string is reached in the middle of a UTF-16 surrogate pair.
+
+  **Результат:** the Unicode character beginning at the index; or
+  #EOS if end of input is encountered
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\ub_get_next_char_utf16(sv := input_sv; len := input_len; ip := input_ip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [unibreakdef.c:108](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.c#L108) · [unibreakdef.h:62](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L62)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_2853df539df9a409).
+
+- [`text\unicode\ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L9662)
+
+  Gets the next Unicode character in a UTF-32 sequence. The index will be advanced to the next character.
+
+  **Результат:** the Unicode character beginning at the index; or
+  #EOS if end of input is encountered
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\ub_get_next_char_utf32(sv := input_sv; len := input_len; ip := input_ip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [unibreakdef.c:151](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.c#L151) · [unibreakdef.h:63](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L63)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_72611734c5fad56d).
+
+- [`text\unicode\ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L9671)
+
+  Function Prototype
+
+  **Результат:** the Unicode character beginning at the index; or
+  #EOS if end of input is encountered
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\ub_get_next_char_utf8(sv := input_sv; len := input_len; ip := input_ip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [unibreakdef.c:39](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.c#L39) · [unibreakdef.h:60](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L60)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_32e149b3ccd1c48f).
 
 <a id="example-capi_3cad491b1a01facf"></a>
-### Пример: `text\unicode\parserutils_charset_mibenum_from_name`
+### Шаблон вызова: `text\unicode\parserutils_charset_mibenum_from_name`
 
 Определение идентификатора MIB 106 для UTF-8.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8: alias
+        size_t: len
+        return: c.uint16_t
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: text\unicode\libparserutils\prepared\parserutils_charset_mibenum_from_name(request := activeRequest)
+            return: text\unicode\parserutils_charset_mibenum_from_name(alias := alias; len := len)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `alias` | Пять доступных для чтения ASCII-байтов `UTF-8`. |
-| `len` | `5` — Длина псевдонима в байтах без NUL. |
+| `alias` | Five readable ASCII bytes UTF-8. |
+| `len` | `5` — Alias byte count, excluding any NUL. |
 
-В проверке примера ожидается: `106`.
+Проверка ожидает нативный результат: `106`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lmx#L49) · [Тест на LMX](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lmx#L65)
+[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2#L50) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2#L64)
+
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="purpose-strings"></a>
 ## Строковые операции
@@ -147,13 +953,128 @@ Examples:
 | `inbuf`, `outbuf`, `inbytesleft`, `cd`, `tocode`, `fromcode`, `outbytesleft`, `inbytes_left` | Входной/выходной диапазон и оставшееся число байтов. Iconv обновляет адреса и остатки по мере преобразования; cd сохраняет состояние между порциями. |
 | `tocode`, `fromcode`, `convset`, `dst`, `codepoint` | Имена целевой/исходной кодировки или набор преобразователей; dst принимает кодирование одной кодовой точки в соответствующих помощниках. |
 
-- [`text\unicode\UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L11510) — Закодировать одну кодовую точку Unicode в UTF-8.
-- [`text\unicode\iconv`](../../docs/core_catalog/bindings/text.lm2#L11525) — Преобразовать кодировку текста, читая из входного буфера и записывая в выходной.
-- [`text\unicode\iconv_close`](../../docs/core_catalog/bindings/text.lm2#L11646) — Освободить контекст преобразования кодировки.
-- [`text\unicode\iconv_open`](../../docs/core_catalog/bindings/text.lm2#L11717) — Выделить контекст для заданного преобразования кодировки.
-- [`text\unicode\iconv_string`](../../docs/core_catalog/bindings/text.lm2#L11582) — Преобразовать кодировку строки одним вызовом.
-- [`text\unicode\xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L9773) — Преобразовать текстовый буфер из одной кодовой страницы в другую.
-- [`text\unicode\xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L9748) — Преобразовать однобайтовый символ из одной кодировки в другую.
+- [`text\unicode\UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L9885)
+
+  Convert a single Unicode codepoint to UTF-8.
+
+  **Результат:** the first byte past the newly-written UTF-8 sequence.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\UCS4ToUTF8(codepoint := input_codepoint; dst := input_dst)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:4063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4063) · [SDL_stdinc.h:4090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4090)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_172dc0a169832184).
+
+- [`text\unicode\iconv`](../../docs/core_catalog/bindings/text.lm2#L9871)
+
+  This function converts text between encodings, reading from and writing to a buffer.
+
+  **Результат:** the number of conversions on success, or a negative error code.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\iconv(cd := input_cd; inbuf := input_inbuf; inbytesleft := input_inbytesleft; outbuf := input_outbuf; outbytesleft := input_outbytesleft)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:5853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5853) · [SDL_stdinc.h:5891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5891)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9511f82395c650da).
+
+- [`text\unicode\iconv_close`](../../docs/core_catalog/bindings/text.lm2#L9767)
+
+  This function frees a context used for character set conversion.
+
+  **Результат:** 0 on success, or -1 on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\iconv_close(cd := input_cd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:5837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5837) · [SDL_stdinc.h:5851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5851)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_994f5ea02e503ed1).
+
+- [`text\unicode\iconv_open`](../../docs/core_catalog/bindings/text.lm2#L9792)
+
+  This function allocates a context for the specified character set conversion.
+
+  **Результат:** a handle that must be freed with SDL_iconv_close, or
+  SDL_ICONV_ERROR on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\iconv_open(tocode := input_tocode; fromcode := input_fromcode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:5817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5817) · [SDL_stdinc.h:5834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5834)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af0ca4df868b57ca).
+
+- [`text\unicode\iconv_string`](../../docs/core_catalog/bindings/text.lm2#L9917)
+
+  Helper function to convert a string's encoding in one call.
+
+  **Результат:** a new string, converted to the new encoding, or NULL on error.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\iconv_string(tocode := input_tocode; fromcode := input_fromcode; inbuf := input_inbuf; inbytesleft := input_inbytesleft)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:5901](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5901) · [SDL_stdinc.h:5928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5928)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c30d16424e8c326c).
+
+- [`text\unicode\xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L8372)
+
+  Convert a buffer of text from one codepage to another.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\apr_util\xlate_conv_buffer(convset := input_convset; inbuf := input_inbuf; inbytes_left := input_inbytes_left; outbuf := input_outbuf; outbytes_left := input_outbytes_left)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_xlate.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L95) · [apr_xlate.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L117)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_da7b3914d672e787).
+
+- [`text\unicode\xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L8385)
+
+  Convert a single-byte character from one charset to another.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\apr_util\xlate_conv_byte(convset := input_convset; inchar := input_inchar)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_xlate.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L138) · [apr_xlate.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L146)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6b72ba506e5089df).
 
 ### Обход UTF-8 и длины
 
@@ -163,19 +1084,224 @@ Examples:
 | `len`, `lang`, `brks`, `maxlen` | Длина текста и язык для определения границ; brks принимает классы разрывов. Off/nextoff/prevoff задают позиции обхода UTF-8; codepoint — отдельный символ. |
 | `pstr`, `wstr`, `pslen`, `start`, `dst_bytes`, `bytes`, `str_len`, `max_len` | Текущий адрес/остаток строки, начальная позиция или ёмкость назначения. Имена с bytes явно считают байты; wstr задаёт широкую строку. |
 
-- [`text\unicode\StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L11680) — Декодировать строку UTF-8 в обратном направлении по одной кодовой точке Unicode.
-- [`text\unicode\StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L11669) — Декодировать строку UTF-8 по одной кодовой точке Unicode.
-- [`text\unicode\utf8strlcpy`](../../docs/core_catalog/bindings/text.lm2#L11538) — Скопировать строку UTF-8.
-- [`text\unicode\utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L11690) — Подсчитать кодовые точки в строке UTF-8.
-- [`text\unicode\utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L11624) — Подсчитать кодовые точки в строке UTF-8 в пределах `n` байтов.
-- [`text\unicode\wcslen`](../../docs/core_catalog/bindings/text.lm2#L11732) — Получить длину строки широких символов как `wcslen()` без зависимости от стандартного runtime C.
-- [`text\unicode\wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L11635) — Получить ограниченную длину строки широких символов как `wcsnlen()` без зависимости от стандартного runtime C.
-- [`text\unicode\utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L10126)
-- [`text\unicode\utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L10162)
-- [`text\unicode\utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L10115)
-- [`text\unicode\set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11301)
-- [`text\unicode\set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11306)
-- [`text\unicode\set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11321)
+- [`text\unicode\StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L9899)
+
+  Decode a UTF-8 string in reverse, one Unicode codepoint at a time.
+
+  **Результат:** the previous Unicode codepoint in the string.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\StepBackUTF8(start := input_start; pstr := input_pstr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:4032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4032) · [SDL_stdinc.h:4061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4061)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8dce1d7a320a0bbf).
+
+- [`text\unicode\StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L9945)
+
+  Decode a UTF-8 string, one Unicode codepoint at a time.
+
+  **Результат:** the first Unicode codepoint in the string.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\StepUTF8(pstr := input_pstr; pslen := input_pslen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:3987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3987) · [SDL_stdinc.h:4030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4030)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a6c7268f3de5929d).
+
+- [`text\unicode\utf8strlcpy`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f71fbcd8b02164bf)
+
+  Copy an UTF-8 string.
+
+  **Результат:** the number of bytes written, excluding the null terminator.
+
+  **Форма вызова:** argument dst: compound C declarator needs source resolution
+
+  Источник: [SDL_stdinc.h:3092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3092) · [SDL_stdinc.h:3118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3118)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f71fbcd8b02164bf).
+
+- [`text\unicode\utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L9779)
+
+  Count the number of codepoints in a UTF-8 string.
+
+  **Результат:** The length (in codepoints, excluding the null terminator) of
+  `src`.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\utf8strlen(str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:3393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3393) · [SDL_stdinc.h:3419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3419)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f6833a187aa35088).
+
+- [`text\unicode\utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L9931)
+
+  Count the number of codepoints in a UTF-8 string, up to n bytes.
+
+  **Результат:** The length (in codepoints, excluding the null terminator) of `src`
+  but never more than `maxlen`.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\utf8strnlen(str := input_str; bytes := input_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:3421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3421) · [SDL_stdinc.h:3452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3452)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_04c99759c8a1ec7c).
+
+- [`text\unicode\wcslen`](../../docs/core_catalog/bindings/text.lm2#L9851)
+
+  This works exactly like wcslen() but doesn't require access to a C runtime.
+
+  **Результат:** the length (in wchar_t values, excluding the null terminator) of
+  `wstr`.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\wcslen(wstr := input_wstr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:2693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2693) · [SDL_stdinc.h:2718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2718)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f96eeef53aa2484b).
+
+- [`text\unicode\wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L10019)
+
+  This works exactly like wcsnlen() but doesn't require access to a C runtime.
+
+  **Результат:** the length (in wide characters, excluding the null terminator) of
+  `wstr` but never more than `maxlen`.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\wcsnlen(wstr := input_wstr; maxlen := input_maxlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:2720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2720) · [SDL_stdinc.h:2749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2749)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_91eb041f35d1f136).
+
+- [`text\unicode\utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L8632)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\gb\utf8_codepoint_size(str := input_str; str_len := input_str_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1414](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1414)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b6b84074b4d9a383).
+
+- [`text\unicode\utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L8588)
+
+  /////////////////////////////////////////////////////////////
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\gb\utf8_strlen(str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1396](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1396) · [gb.h:1403](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1403)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_842915c2c0b900ee).
+
+- [`text\unicode\utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L8621)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\gb\utf8_strnlen(str := input_str; max_len := input_max_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gb.h:1404](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1404)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9ca4fb80693dddb9).
+
+- [`text\unicode\set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9626)
+
+  Sets the line breaking information for a UTF-8 input string.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\set_linebreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [linebreak.c:1534](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1534) · [linebreak.h:66](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L66)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_ca52386c878ed1f0).
+
+- [`text\unicode\set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L9599)
+
+  Sets the line breaking information for a UTF-8 input string.
+
+  **Результат:** The number of entries in brks filled. This is equal to
+  the number of code-points in the source string.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [linebreak.c:1555](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1555) · [linebreak.h:72](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L72)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_db82fc500e67e2c2).
+
+- [`text\unicode\set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9636)
+
+  Sets the word breaking information for a UTF-8 input string.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\set_wordbreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [wordbreak.c:467](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.c#L467) · [wordbreak.h:65](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.h#L65)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_970608ec0995ecb6).
 
 ### Потоковые буферы и векторы
 
@@ -183,28 +1309,418 @@ Examples:
 | --- | --- |
 | `buffer`, `stream`, `vector`, `len`, `data`, `offset`, `length`, `ptr` | Потоковый буфер/вектор и добавляемые данные с длиной. Item_size задаёт размер элемента, chunk_size — рост хранения; enc/csdetect настраивает определение кодировки. |
 
-- [`text\unicode\parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L10272)
-- [`text\unicode\parserutils_buffer_appendv`](../../docs/core_catalog/bindings/text.lm2#L10349)
-- [`text\unicode\parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L10557)
-- [`text\unicode\parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L10562)
-- [`text\unicode\parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L10431)
-- [`text\unicode\parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L10567)
-- [`text\unicode\parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L10418)
-- [`text\unicode\parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L10572)
-- [`text\unicode\parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L10336) — Продвинуть текущую позицию потока.
-- [`text\unicode\parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L10284)
-- [`text\unicode\parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L10445)
-- [`text\unicode\parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L10674)
-- [`text\unicode\parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L10289)
-- [`text\unicode\parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L10399) — Прочитать символ потока на расстоянии `offset` байтов от курсора.
-- [`text\unicode\parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L10404)
-- [`text\unicode\parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L10727)
-- [`text\unicode\parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L10695)
-- [`text\unicode\parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L10517)
-- [`text\unicode\parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L10700)
-- [`text\unicode\parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L10738)
-- [`text\unicode\parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L10246)
-- [`text\unicode\parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L10705)
+- [`text\unicode\parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L8998)
+
+  Append data to a memory buffer
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_buffer_append(buffer := input_buffer; data := input_data; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [buffer.c:112](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L112) · [buffer.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L31)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_d21de8e81c08d6f6).
+
+- [`text\unicode\parserutils_buffer_appendv`](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_1e156a884096905a)
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [buffer.h:33](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L33)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_1e156a884096905a).
+
+- [`text\unicode\parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L9392)
+
+  Create a memory buffer
+
+  **Результат:** PARSERUTILS_OK on success,
+  PARSERUTILS_BADPARM on bad parameters,
+  PARSERUTILS_NOMEM on memory exhausion
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_buffer_create(buffer := input_buffer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [buffer.c:15](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L15) · [buffer.h:28](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L28)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_a69a57eb940bae13).
+
+- [`text\unicode\parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L9288)
+
+  Destroy a memory buffer
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_buffer_destroy(buffer := input_buffer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [buffer.c:49](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L49) · [buffer.h:29](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L29)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_b619cbe29f2671f5).
+
+- [`text\unicode\parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L9032)
+
+  Discard a section of a memory buffer
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_buffer_discard(buffer := input_buffer; offset := input_offset; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [buffer.c:200](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L200) · [buffer.h:37](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L37)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_10d0a5d1797e2861).
+
+- [`text\unicode\parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L9295)
+
+  Extend the amount of space allocated for a memory buffer
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_buffer_grow(buffer := input_buffer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [buffer.c:229](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L229) · [buffer.h:40](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L40)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_cb8a4a9f70641602).
+
+- [`text\unicode\parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L9016)
+
+  Insert data into a memory buffer
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_buffer_insert(buffer := input_buffer; offset := input_offset; data := input_data; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [buffer.c:166](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L166) · [buffer.h:35](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L35)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_acf24a41f17c67d9).
+
+- [`text\unicode\parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L9300)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_buffer_randomise(buffer := input_buffer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [buffer.h:42](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L42)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_93d408d1105e17fa).
+
+- [`text\unicode\parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L9150)
+
+  Advance the stream's current position
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_inputstream_advance(stream := input_stream; bytes := input_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inputstream.h:145](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L145) · [inputstream.h:151](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L151)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_2c34957c0bb6eecd).
+
+- [`text\unicode\parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L9097)
+
+  Append data to an input stream
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_inputstream_append(stream := input_stream; data := input_data; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inputstream.c:161](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L161) · [inputstream.h:56](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L56)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_7942889af8a252d3).
+
+- [`text\unicode\parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L8732)
+
+  Create an input stream
+
+  **Результат:** PARSERUTILS_OK on success,
+  PARSERUTILS_BADPARM on bad parameters,
+  PARSERUTILS_NOMEM on memory exhaustion,
+  PARSERUTILS_BADENCODING on unsupported encoding
+
+  The value 0 is defined as being the lowest priority encoding source
+  (i.e. the default fallback encoding). Beyond this, no further
+  interpretation is made upon the encoding source.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_inputstream_create(enc := input_enc; encsrc := input_encsrc; csdetect := input_csdetect; stream := input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inputstream.c:43](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L43) · [inputstream.h:48](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L48)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_4df13508fa7c1813).
+
+- [`text\unicode\parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L9331)
+
+  Destroy an input stream
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_inputstream_destroy(stream := input_stream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inputstream.c:138](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L138) · [inputstream.h:52](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L52)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_9cf443765e870cef).
+
+- [`text\unicode\parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L9106)
+
+  Insert data into stream at current location
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_inputstream_insert(stream := input_stream; data := input_data; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inputstream.c:187](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L187) · [inputstream.h:60](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L60)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_935aadb691a208c5).
+
+- [`text\unicode\parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L9173)
+
+  Look at the character in the stream that starts at offset bytes from the cursor
+
+  **Результат:** PARSERUTILS_OK on success,
+  _NEEDDATA on reaching the end of available input,
+  _EOF on reaching the end of all input,
+  _BADENCODING if the input cannot be decoded,
+  _NOMEM on memory exhaustion,
+  _BADPARM if bad parameters are passed.
+
+  Once the character pointed to by the result of this call has been advanced
+  past (i.e. parserutils_inputstream_advance has caused the stream cursor to
+  pass over the character), then no guarantee is made as to the validity of
+  the data pointed to. Thus, any attempt to dereference the pointer after
+  advancing past the data it points to is a bug.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_inputstream_peek(stream := input_stream; offset := input_offset; ptr := input_ptr; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inputstream.h:70](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L70) · [inputstream.h:91](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L91)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_4a25dca357aa3913).
+
+- [`text\unicode\parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L9188)
+
+  Slow form of css_inputstream_peek.
+
+  **Результат:** PARSERUTILS_OK on success,
+  _NEEDDATA on reaching the end of available input,
+  _EOF on reaching the end of all input,
+  _BADENCODING if the input cannot be decoded,
+  _NOMEM on memory exhaustion,
+  _BADPARM if bad parameters are passed.
+
+  Once the character pointed to by the result of this call has been advanced
+  past (i.e. parserutils_inputstream_advance has caused the stream cursor to
+  pass over the character), then no guarantee is made as to the validity of
+  the data pointed to. Thus, any attempt to dereference the pointer after
+  advancing past the data it points to is a bug.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_inputstream_peek_slow(stream := input_stream; offset := input_offset; ptr := input_ptr; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [inputstream.c:211](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L211) · [inputstream.h:65](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L65)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_b79a2aa160f8aa4c).
+
+- [`text\unicode\parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L9230)
+
+  Append an item to the vector
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_vector_append(vector := input_vector; item := input_item)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [vector.c:80](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L80) · [vector.h:28](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L28)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_711ead8bf76592cd).
+
+- [`text\unicode\parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L9366)
+
+  Clear a vector
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_vector_clear(vector := input_vector)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [vector.c:130](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L130) · [vector.h:30](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L30)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_184c390952db5836).
+
+- [`text\unicode\parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L9276)
+
+  Create a vector
+
+  **Результат:** PARSERUTILS_OK on success,
+  PARSERUTILS_BADPARM on bad parameters,
+  PARSERUTILS_NOMEM on memory exhaustion
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_vector_create(item_size := input_item_size; chunk_size := input_chunk_size; vector := input_vector)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [vector.c:25](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L25) · [vector.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L24)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_08a182e582fef122).
+
+- [`text\unicode\parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L9373)
+
+  Destroy a vector instance
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_vector_destroy(vector := input_vector)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [vector.c:63](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L63) · [vector.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L26)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_74e0c63baae83f74).
+
+- [`text\unicode\parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L9244)
+
+  Acquire the length (in items) of the vector.
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_vector_get_length(vector := input_vector; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [vector.c:168](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L168) · [vector.h:32](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L32)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_8c0aae38811a975b).
+
+- [`text\unicode\parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L8788)
+
+  Peek at an item in a vector
+
+  **Результат:** Pointer to item, or NULL if no more
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_vector_peek(vector := input_vector; ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [vector.c:216](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L216) · [vector.h:36](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L36)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_ab370ec5422c0da5).
+
+- [`text\unicode\parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L9380)
+
+  Remove the last item from a vector
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_vector_remove_last(vector := input_vector)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [vector.c:149](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L149) · [vector.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L31)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_185e653fa767d1be).
 
 ### Широкие строки и вспомогательные операции
 
@@ -214,70 +1730,586 @@ Examples:
 | `len`, `lang`, `codepoint`, `brks`, `maxlen`, `count` | Длина текста и язык для определения границ; brks принимает классы разрывов. Off/nextoff/prevoff задают позиции обхода UTF-8; codepoint — отдельный символ. |
 | `stack`, `maxlen`, `item`, `str1`, `str2`, `haystack`, `needle`, `wstr` | Стек элементов, широкие строки для сравнения/поиска или параметры численного разбора. Endp получает конец числа, topage/frompage выбирают кодовые страницы. |
 
-- [`text\unicode\wcscmp`](../../docs/core_catalog/bindings/text.lm2#L11706) — Сравнить две строки широких символов с завершающим нулём.
-- [`text\unicode\wcsdup`](../../docs/core_catalog/bindings/text.lm2#L11727) — Выделить копию строки широких символов.
-- [`text\unicode\wcslcat`](../../docs/core_catalog/bindings/text.lm2#L11550)
-- [`text\unicode\wcslcpy`](../../docs/core_catalog/bindings/text.lm2#L11555) — Скопировать строку широких символов.
-- [`text\unicode\wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L11612) — Сравнить две строки широких символов в пределах указанного числа значений `wchar_t`.
-- [`text\unicode\wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L11595) — Найти первое вхождение подстроки, проверяя не более `n` широких символов.
-- [`text\unicode\wcsstr`](../../docs/core_catalog/bindings/text.lm2#L11658) — Найти первое вхождение подстроки в строке широких символов.
-- [`text\unicode\wcstol`](../../docs/core_catalog/bindings/text.lm2#L11568) — Прочитать `long` из строки широких символов.
-- [`text\unicode\xlate_close`](../../docs/core_catalog/bindings/text.lm2#L9759) — Закрыть дескриптор преобразования кодовых страниц.
-- [`text\unicode\xlate_open`](../../docs/core_catalog/bindings/text.lm2#L9797) — Подготовить преобразование текста из одной кодировки в другую.
-- [`text\unicode\xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L9784) — Проверить, работает ли указанное преобразование только с однобайтовыми кодировками.
-- [`text\unicode\init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L11358)
-- [`text\unicode\init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L11360)
-- [`text\unicode\is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L11348)
-- [`text\unicode\lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L9890)
-- [`text\unicode\lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L9900)
-- [`text\unicode\lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L9905)
-- [`text\unicode\lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L9915)
-- [`text\unicode\lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L9925)
-- [`text\unicode\lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L9930)
-- [`text\unicode\parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L10325)
-- [`text\unicode\parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L10546)
-- [`text\unicode\parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L10505)
-- [`text\unicode\parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L10643)
-- [`text\unicode\parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L10648)
-- [`text\unicode\parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L10659)
-- [`text\unicode\parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L10664)
-- [`text\unicode\set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11286)
-- [`text\unicode\set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11291)
-- [`text\unicode\set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11296)
-- [`text\unicode\set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11311)
-- [`text\unicode\set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11316)
-- [`text\unicode\ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L11335)
+- [`text\unicode\wcscmp`](../../docs/core_catalog/bindings/text.lm2#L9829)
+
+  Compare two null-terminated wide strings.
+
+  **Результат:** less than zero if str1 is "less than" str2, greater than zero if
+  str1 is "greater than" str2, and zero if the strings match
+  exactly.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\wcscmp(str1 := input_str1; str2 := input_str2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2870) · [SDL_stdinc.h:2887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2887)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f4a78867c528b5a7).
+
+- [`text\unicode\wcsdup`](../../docs/core_catalog/bindings/text.lm2#L9840)
+
+  Allocate a copy of a wide string.
+
+  **Результат:** a pointer to the newly-allocated wide string.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\wcsdup(wstr := input_wstr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:2807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2807) · [SDL_stdinc.h:2823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2823)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00adf299d92645d6).
+
+- [`text\unicode\wcslcat`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b6bdd411022220bd)
+
+  Concatenate wide strings.
+
+  **Результат:** the length (in wide characters, excluding the null terminator) of
+  the string in `dst` plus the length of `src`.
+
+  **Форма вызова:** argument dst: compound C declarator needs source resolution
+
+  Источник: [SDL_stdinc.h:2778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2778) · [SDL_stdinc.h:2805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2805)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b6bdd411022220bd).
+
+- [`text\unicode\wcslcpy`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5a93a0f7c9fda842)
+
+  Copy a wide string.
+
+  **Результат:** the length (in wide characters, excluding the null terminator) of
+  `src`.
+
+  **Форма вызова:** argument dst: compound C declarator needs source resolution
+
+  Источник: [SDL_stdinc.h:2751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2751) · [SDL_stdinc.h:2776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2776)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5a93a0f7c9fda842).
+
+- [`text\unicode\wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L9987)
+
+  Compare two wide strings up to a number of wchar_t values.
+
+  **Результат:** less than zero if str1 is "less than" str2, greater than zero if
+  str1 is "greater than" str2, and zero if the strings match
+  exactly.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\wcsncmp(str1 := input_str1; str2 := input_str2; maxlen := input_maxlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:2889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2889) · [SDL_stdinc.h:2918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2918)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_147056fcd3402bff).
+
+- [`text\unicode\wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L9961)
+
+  Search a wide string, up to n wide chars, for the first instance of a specific substring.
+
+  **Результат:** a pointer to the first instance of `needle` in the string, or NULL
+  if not found.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\wcsnstr(haystack := input_haystack; needle := input_needle; maxlen := input_maxlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:2845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2845) · [SDL_stdinc.h:2868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2868)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97897331e4104cd3).
+
+- [`text\unicode\wcsstr`](../../docs/core_catalog/bindings/text.lm2#L9806)
+
+  Search a wide string for the first instance of a specific substring.
+
+  **Результат:** a pointer to the first instance of `needle` in the string, or NULL
+  if not found.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\wcsstr(haystack := input_haystack; needle := input_needle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:2825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2825) · [SDL_stdinc.h:2843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2843)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ef21f7e5b5e7854a).
+
+- [`text\unicode\wcstol`](../../docs/core_catalog/bindings/text.lm2#L10005)
+
+  Parse a `long` from a wide string.
+
+  **Результат:** the parsed `long`, or 0 if no number could be parsed.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\sdl\wcstol(str := input_str; endp := input_endp; base := input_base)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [SDL_stdinc.h:2992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2992) · [SDL_stdinc.h:3017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3017)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbfe64c20694616d).
+
+- [`text\unicode\xlate_close`](../../docs/core_catalog/bindings/text.lm2#L8442)
+
+  Close a codepage translation handle.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\apr_util\xlate_close(convset := input_convset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_xlate.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L149) · [apr_xlate.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L156)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_9754210f03d3130e).
+
+- [`text\unicode\xlate_open`](../../docs/core_catalog/bindings/text.lm2#L8431)
+
+  Set up for converting text from one charset to another.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\apr_util\xlate_open(convset := input_convset; topage := input_topage; frompage := input_frompage; pool := input_pool)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_xlate.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L41) · [apr_xlate.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L66)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3adafe90012d66e6).
+
+- [`text\unicode\xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L8414)
+
+  Find out whether or not the specified conversion is single-byte-only.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\apr_util\xlate_sb_get(convset := input_convset; onoff := input_onoff)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_xlate.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L84) · [apr_xlate.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L93)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_26558b64b2b7c8b6).
+
+- [`text\unicode\init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L9720)
+
+  Does nothing. This is kept for binary compatibility.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\init_linebreak()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [linebreak.c:545](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L545) · [linebreak.h:65](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L65)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_d24606064a58768e).
+
+- [`text\unicode\init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L9726)
+
+  Initializes the wordbreak internals. It currently does nothing, but it may in the future.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\init_wordbreak()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [wordbreak.c:59](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.c#L59) · [wordbreak.h:64](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.h#L64)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_4de5968266451706).
+
+- [`text\unicode\is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L9705)
+
+  Tells whether a line break can occur between two Unicode characters. This is a wrapper function to expose a simple interface. Generally speaking, it is better to use #set_linebreaks_utf32 instead, since complicated cases involving combining marks, spaces, etc. cannot be correctly processed.
+
+  **Результат:** one of #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK,
+  #LINEBREAK_NOBREAK, or #LINEBREAK_INSIDEACHAR
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\is_line_breakable(char1 := input_char1; char2 := input_char2; lang := input_lang)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [linebreak.c:1643](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1643) · [linebreak.h:76](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L76)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_2478e5bc67112c89).
+
+- [`text\unicode\lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L8489)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\ea_libc\lmx_ea_iswalnum(codepoint := input_codepoint)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_ea_libc.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L82)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_6eeefe0602ba068d).
+
+- [`text\unicode\lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L8499)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\ea_libc\lmx_ea_iswblank(codepoint := input_codepoint)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_ea_libc.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L84)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_6962c9adda983a8a).
+
+- [`text\unicode\lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L8504)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\ea_libc\lmx_ea_iswcntrl(codepoint := input_codepoint)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_ea_libc.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L85)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_4c4d278fdc6084fe).
+
+- [`text\unicode\lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L8514)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\ea_libc\lmx_ea_iswgraph(codepoint := input_codepoint)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_ea_libc.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L87)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_2807173db2507c60).
+
+- [`text\unicode\lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L8524)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\ea_libc\lmx_ea_iswprint(codepoint := input_codepoint)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_ea_libc.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L89)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_1829053fbb0edc07).
+
+- [`text\unicode\lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L8529)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\ea_libc\lmx_ea_iswpunct(codepoint := input_codepoint)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lmx_ea_libc.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L90)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_324696f2076e537b).
+
+- [`text\unicode\parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L8774)
+
+  Convert a string to a parserutils error value
+
+  **Результат:** Error code, or PARSERUTILS_OK if unknown
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_error_from_string(str := input_str; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [errors.c:52](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/errors.c#L52) · [errors.h:32](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/errors.h#L32)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_99e3cf4a3252993f).
+
+- [`text\unicode\parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L8688)
+
+  Convert a parserutils error value to a string
+
+  **Результат:** Pointer to string representation of error, or NULL if unknown.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_error_to_string(error := input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [errors.c:12](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/errors.c#L12) · [errors.h:30](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/errors.h#L30)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_63e55d793af8587b).
+
+- [`text\unicode\parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L9260)
+
+  Create a stack
+
+  **Результат:** PARSERUTILS_OK on success,
+  PARSERUTILS_BADPARM on bad parameters
+  PARSERUTILS_NOMEM on memory exhaustion
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_stack_create(item_size := input_item_size; chunk_size := input_chunk_size; stack := input_stack)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stack.c:25](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L25) · [stack.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L24)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_9ff3080f9aa1aa5d).
+
+- [`text\unicode\parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L9343)
+
+  Destroy a stack instance
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_stack_destroy(stack := input_stack)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stack.c:63](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L63) · [stack.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L26)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_ef8677069caf987b).
+
+- [`text\unicode\parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L9354)
+
+  Retrieve a pointer to the current item on the stack
+
+  **Результат:** Pointer to item on stack, or NULL if none
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_stack_get_current(stack := input_stack)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stack.c:145](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L145) · [stack.h:32](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L32)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_911edf4d67cb15ec).
+
+- [`text\unicode\parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L9216)
+
+  Pop an item off a stack
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_stack_pop(stack := input_stack; item := input_item)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stack.c:119](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L119) · [stack.h:30](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L30)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_62acb99751c38669).
+
+- [`text\unicode\parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L9202)
+
+  Push an item onto the stack
+
+  **Результат:** PARSERUTILS_OK on success, appropriate error otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libparserutils\parserutils_stack_push(stack := input_stack; item := input_item)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [stack.c:80](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L80) · [stack.h:28](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L28)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_8ab6e302a470f631).
+
+- [`text\unicode\set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9532)
+
+  Sets the line breaking information for a UTF-16 input string.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\set_linebreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [linebreak.c:1578](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1578) · [linebreak.h:68](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L68)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_f06785d5966c5853).
+
+- [`text\unicode\set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L9505)
+
+  Sets the line breaking information for a UTF-16 input string.
+
+  **Результат:** The number of entries in brks filled. This is equal to
+  the number of code-points in the source string.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [linebreak.c:1599](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1599) · [linebreak.h:74](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L74)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_f8eac6bcfe9283d7).
+
+- [`text\unicode\set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9570)
+
+  Sets the line breaking information for a UTF-32 input string.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\set_linebreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [linebreak.c:1622](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1622) · [linebreak.h:70](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L70)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_064a12979df5095d).
+
+- [`text\unicode\set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9542)
+
+  Sets the word breaking information for a UTF-16 input string.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\set_wordbreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [wordbreak.c:487](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.c#L487) · [wordbreak.h:67](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.h#L67)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_cb2d23e092c29375).
+
+- [`text\unicode\set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9580)
+
+  Sets the word breaking information for a UTF-32 input string.
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\set_wordbreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [wordbreak.c:507](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.c#L507) · [wordbreak.h:69](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.h#L69)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_7f28fbd1caf64b93).
+
+- [`text\unicode\ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L9687)
+
+  **Форма вызова:**
+
+  ```lm2
+  text\unicode\libunibreak\ub_bsearch(ch := input_ch; ptr := input_ptr; count := input_count; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [unibreakdef.h:65](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L65)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_1e391efbb488d9ac).
 
 <a id="example-capi_2478e5bc67112c89"></a>
-#### Пример: `text\unicode\is_line_breakable`
+#### Шаблон вызова: `text\unicode\is_line_breakable`
 
 Проверка запрета переноса между обычными латинскими буквами a и b.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.utf32_t: char1
+        c.utf32_t: char2
+        c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b: lang
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: text\unicode\libunibreak\prepared\is_line_breakable(request := activeRequest)
+            return: text\unicode\is_line_breakable(char1 := char1; char2 := char2; lang := lang)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_char1` | `97` — Первое скалярное значение Unicode: `U+0061`. |
-| `arg_char2` | `98` — Второе скалярное значение Unicode: `U+0062`. |
-| `arg_lang` | Допустимый нулевой указатель языка выбирает поведение Unicode по умолчанию. |
+| `char1` | `97` — First Unicode scalar value, U+0061. |
+| `char2` | `98` — Second Unicode scalar value, U+0062. |
+| `lang` | An admitted null language pointer for the default Unicode behavior. |
 
-Условия примера:
+Условия этого примера:
 
-- Используйте попарную функцию только для простого случая двух букв. Для контекстно зависимых последовательностей применяйте `set_linebreaks_utf8/utf16/utf32` ко всему тексту.
+- Use this pairwise helper only for the simple two-letter case. Context-sensitive sequences should use set_linebreaks_utf8/utf16/utf32 over the full text.
 
-В проверке примера ожидается: `2`.
+Проверка ожидает нативный результат: `2`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lmx#L54) · [Тест на LMX](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lmx#L70)
+[Пример LMX](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2#L71)
 
-[Все группы операторов](../operators.ru.md)
+Статус исполнения проверок: `NOT_RUN`.

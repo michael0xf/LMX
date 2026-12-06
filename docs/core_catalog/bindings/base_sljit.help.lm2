@@ -1,0 +1,82 @@
+C99Help_base_sljit:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "base:sljit"
+    []char: revision "2026-12-06"
+    []char: adapterFile "code.lm2"
+    []char: nativeFile "native/base_sljit.lmx"
+    []char: methodGuide "help/base_sljit.md#method-capi_b9a63a4225f0c477"
+    Brief:
+        []char: title "SLJIT code generation"
+        []char: summary "Portable low-level JIT code generation through an owned compiler object. Generated code and compiler construction storage have separate lifetimes."
+        []char: operation "Inspect a freshly created compiler before emitting any instructions."
+        []char: nativeSymbol "sljit_get_compiler_error"
+        []char: cDeclaration "static SLJIT_INLINE sljit_s32 sljit_get_compiler_error ( struct sljit_compiler * compiler )"
+        []char: nativeResult "SLJIT_INLINE sljit_s32"
+        []char: resultModel "c.sljit_s32"
+        []char: adapterResult "c.sljit_s32"
+        []char: version "0.95 header API; untagged snapshot"
+        []char: license "BSD-2-Clause"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "SLJIT — генерация кода"
+            []char: summary "Переносимая низкоуровневая JIT-генерация через объект компилятора. Сгенерированный код и рабочая память компилятора имеют независимое время жизни."
+            []char: operation "Проверка нового компилятора до выдачи первой инструкции."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Create the compiler using the supported target profile and keep it alive; free it after the query."
+        []char: condition01 "Decode SLJIT_INLINE sljit_s32 as its admitted signed 32-bit ABI rather than treating the declaration decoration as a new scalar type."
+    ---
+    Fixture:
+        []char: entry "capi_b9a63a4225f0c477"
+        []char: adapter "code\\jit\\sljit_get_compiler_error"
+        []char: call "code\\jit\\sljit_get_compiler_error"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "compiler"
+            []char: meaning "A successfully allocated sljit_compiler with no emitted operations and no manually injected error."
+    ---
+    Examples:
+        usage:
+            c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
+            return: c.sljit_s32
+            run:
+                return: code\jit\sljit_get_compiler_error(compiler := compiler)
+    ---
+    Tests:
+        []char: file "base_sljit.help.lm2"
+        []char: entry "C99Help_base_sljit\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_base_sljit\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Inspect a freshly created compiler before emitting any instructions."
+        behavior:
+            c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
+            return: int
+            check:
+                c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: input00_00 compiler
+                c.sljit_s32: actual00 C99Help_base_sljit\Examples\usage\run(compiler := input00_00)
+                if: actual00 != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            int: line 680
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Getter returns compiler->error."
+            []char: sha256 "98212a59477a413034e51e77d31153cb478771528b22048e548355b9fbf5056e"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.c"
+            int: line 513
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Successful compiler construction sets error to SLJIT_SUCCESS."
+            []char: sha256 "a8ab301281e18970ee7459e484cfb83f07abb673fdac3aafc81393ddcd8f104a"
+        upstream000:
+            []char: url "https://codeload.github.com/zherczeg/sljit/tar.gz/23d64b71b8f5fa51d774a01459770f7e1b68d371"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

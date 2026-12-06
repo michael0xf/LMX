@@ -1,0 +1,77 @@
+C99Help_media_libwebp:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "media:libwebp"
+    []char: revision "2026-12-06"
+    []char: adapterFile "image.lm2"
+    []char: nativeFile "native/media_libwebp.lmx"
+    []char: methodGuide "help/media_libwebp.md#method-capi_b4fa37c89c11a23d"
+    Brief:
+        []char: title "WebP decoder version"
+        []char: summary "Decode WebP images and inspect the version of the linked decoder."
+        []char: operation "The pinned retained decoder reports version 1.6.0, encoded as 67072."
+        []char: nativeSymbol "WebPGetDecoderVersion"
+        []char: cDeclaration "WEBP_EXTERN int WebPGetDecoderVersion ( void )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "1.6.0"
+        []char: license "BSD-3-Clause AND LicenseRef-WebM-Patent-Grant"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Версия декодера WebP"
+            []char: summary "Декодирование WebP и чтение версии подключённого декодера."
+            []char: operation "Декодер версии 1.6.0 сообщает числовой код 67072."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: condition00 "This test intentionally identifies the pinned vendored decoder; a different admitted system version requires a separately declared expected version."
+    ---
+    Fixture:
+        []char: entry "capi_b4fa37c89c11a23d"
+        []char: adapter "image\\WebPGetDecoderVersion"
+        []char: call "image\\WebPGetDecoderVersion"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: int
+            run:
+                return: image\WebPGetDecoderVersion()
+    ---
+    Tests:
+        []char: file "media_libwebp.help.lm2"
+        []char: entry "C99Help_media_libwebp\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_media_libwebp\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "The pinned retained decoder reports version 1.6.0, encoded as 67072."
+        behavior:
+            return: int
+            check:
+                int: actual00 C99Help_media_libwebp\Examples\usage\run()
+                if: actual00 != (67072)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libwebp/src/dec/vp8i_dec.h"
+            int: line 37
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Retained decoder version constants are major=1, minor=6, revision=0."
+            []char: sha256 "56422f4c59e25d44b0e7045a8e6c80f196862dcc77a9948054ac0b1e1c093d00"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libwebp/src/dec/vp8_dec.c"
+            int: line 36
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The version is packed as major<<16 | minor<<8 | revision."
+            []char: sha256 "548c31dc8a3eae05b1ec285e2da750aba159079d4fadee4b5f0f73b34fba7856"
+        upstream000:
+            []char: url "https://codeload.github.com/webmproject/libwebp/tar.gz/v1.6.0"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/webmproject/libwebp"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

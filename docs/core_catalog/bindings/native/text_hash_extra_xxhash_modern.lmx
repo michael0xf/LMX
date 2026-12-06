@@ -1,0 +1,2682 @@
+C99Native_text_hash_extra_xxhash_modern:
+    []char: component "text_hash_extra:xxhash_modern"
+    Types:
+        lmx_text_hash_extra_xxhash_modern_XXH3_state_t_XXH_RESTRICT_const_73b90bd9f1:
+            []char: source "XXH3_state_t * XXH_RESTRICT const"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_XXH_CONSTF_unsigned_78c468deff:
+            []char: source "XXH_CONSTF unsigned"
+            []char: role "result"
+        lmx_text_hash_extra_xxhash_modern_XXH_CONSTF_xxh_u64_1ac3e0da84:
+            []char: source "XXH_CONSTF xxh_u64"
+            []char: role "result"
+        lmx_text_hash_extra_xxhash_modern_XXH_MALLOCF_XXH32_state_t_eb6a4218c4:
+            []char: source "XXH_MALLOCF XXH32_state_t *"
+            []char: role "result"
+        lmx_text_hash_extra_xxhash_modern_XXH_MALLOCF_XXH3_state_t_537bb26fb6:
+            []char: source "XXH_MALLOCF XXH3_state_t *"
+            []char: role "result"
+        lmx_text_hash_extra_xxhash_modern_XXH_MALLOCF_XXH64_state_t_f55d0bdf96:
+            []char: source "XXH_MALLOCF XXH64_state_t *"
+            []char: role "result"
+        lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH128_canonical_t_1b52ffc280:
+            []char: source "XXH_NOESCAPE XXH128_canonical_t *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c:
+            []char: source "XXH_NOESCAPE XXH3_state_t *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_canonical_t_1127ca4a77:
+            []char: source "XXH_NOESCAPE XXH64_canonical_t *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_eadc7d48f4:
+            []char: source "XXH_NOESCAPE XXH64_state_t *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH128_canonical_t_e5ecab91e8:
+            []char: source "XXH_NOESCAPE const XXH128_canonical_t *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH3_state_t_e8b68b75df:
+            []char: source "XXH_NOESCAPE const XXH3_state_t *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH64_canonical_t_7293e8857c:
+            []char: source "XXH_NOESCAPE const XXH64_canonical_t *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH64_state_t_eebc905978:
+            []char: source "XXH_NOESCAPE const XXH64_state_t *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443:
+            []char: source "XXH_NOESCAPE const void *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_void_1dd09539a9:
+            []char: source "XXH_NOESCAPE void *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH128_hash_t_b8e7497624:
+            []char: source "XXH_PUREF XXH128_hash_t"
+            []char: role "result"
+        lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766:
+            []char: source "XXH_PUREF XXH32_hash_t"
+            []char: role "result"
+        lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH64_hash_t_721f563975:
+            []char: source "XXH_PUREF XXH64_hash_t"
+            []char: role "result"
+        lmx_text_hash_extra_xxhash_modern_XXH_PUREF_int_c440ff5572:
+            []char: source "XXH_PUREF int"
+            []char: role "result"
+        lmx_text_hash_extra_xxhash_modern_XXH_PUREF_xxh_u32_5cc6054d5b:
+            []char: source "XXH_PUREF xxh_u32"
+            []char: role "result"
+        lmx_text_hash_extra_xxhash_modern_XXH_PUREF_xxh_u64_c8c2e57280:
+            []char: source "XXH_PUREF xxh_u64"
+            []char: role "result"
+        lmx_text_hash_extra_xxhash_modern_XXH_STATIC_XXH_PUREF_xxh_u64_01e8172d1d:
+            []char: source "XXH_STATIC XXH_PUREF xxh_u64"
+            []char: role "result"
+        lmx_text_hash_extra_xxhash_modern_XXH_TARGET_AVX2_void_8c6c4e2324:
+            []char: source "XXH_TARGET_AVX2 void"
+            []char: role "result"
+        lmx_text_hash_extra_xxhash_modern_XXH_TARGET_AVX512_void_196d9dc6f2:
+            []char: source "XXH_TARGET_AVX512 void"
+            []char: role "result"
+        lmx_text_hash_extra_xxhash_modern_XXH_TARGET_SSE2_void_7adf480893:
+            []char: source "XXH_TARGET_SSE2 void"
+            []char: role "result"
+        lmx_text_hash_extra_xxhash_modern_readonly_XXH32_canonical_t_eb204a1660:
+            []char: source "const XXH32_canonical_t *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_readonly_XXH32_state_t_6c4eefc4cf:
+            []char: source "const XXH32_state_t *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_readonly_XXH3_state_t_198776a194:
+            []char: source "const XXH3_state_t *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_readonly_XXH64_state_t_0a8cf01f33:
+            []char: source "const XXH64_state_t *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_readonly_unsigned_char_96da4e3411:
+            []char: source "const unsigned char *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a:
+            []char: source "const void * XXH_RESTRICT"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e:
+            []char: source "const void *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_readonly_xxh_u32_a178787333:
+            []char: source "const xxh_u32 *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_readonly_xxh_u64_40217537e2:
+            []char: source "const xxh_u64 *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_readonly_xxh_u64_XXH_RESTRICT_53363e2673:
+            []char: source "const xxh_u64 * XXH_RESTRICT"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e:
+            []char: source "const xxh_u8 * XXH_RESTRICT"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_cbc1fdb207:
+            []char: source "const xxh_u8 *"
+            []char: role "result"
+        lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa:
+            []char: source "const xxh_u8 *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_size_t_XXH_RESTRICT_863a72fae1:
+            []char: source "size_t * XXH_RESTRICT"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012:
+            []char: source "void * XXH_RESTRICT"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_void_const_e6a0983c88:
+            []char: source "void const *"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_void_readonly_XXH_RESTRICT_0bae068627:
+            []char: source "void const * XXH_RESTRICT"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_xxh_u32_XXH_RESTRICT_7bbe9339e4:
+            []char: source "xxh_u32 * XXH_RESTRICT"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be:
+            []char: source "xxh_u64 * XXH_RESTRICT"
+            []char: role "parameter"
+        lmx_text_hash_extra_xxhash_modern_xxh_u8_readonly_XXH_RESTRICT_525552151e:
+            []char: source "xxh_u8 const * XXH_RESTRICT"
+            []char: role "parameter"
+    Entries:
+        capi_7da40c924800d3bd:
+            []char: symbol "LMXC99_XXH_XXH128"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH128 ( XXH_NOESCAPE const void * data , size_t len , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH128_hash_t"
+            size_t: line 1831
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH128_hash_t_b8e7497624"
+            Conditions:
+                []char: item0 "if defined(XXH_STATIC_LINKING_ONLY) && !defined(XXHASH_H_STATIC_13879238742)"
+                []char: item1 "ifndef XXH_NO_LONG_LONG  /* defined when there is no 64-bit support */"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_a977de4c77947022:
+            []char: symbol "LMXC99_XXH_XXH128_canonicalFromHash"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API void XXH128_canonicalFromHash ( XXH_NOESCAPE XXH128_canonical_t * dst , XXH128_hash_t hash )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1611
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH128_canonical_t_1b52ffc280"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_82050e4386a73973:
+            []char: symbol "LMXC99_XXH_XXH128_cmp"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF int XXH128_cmp ( XXH_NOESCAPE const void * h128_1 , XXH_NOESCAPE const void * h128_2 )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF int"
+            size_t: line 1594
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_int_c440ff5572"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_f83924b708b24616:
+            []char: symbol "LMXC99_XXH_XXH128_hashFromCanonical"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH128_hashFromCanonical ( XXH_NOESCAPE const XXH128_canonical_t * src )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH128_hash_t"
+            size_t: line 1624
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH128_canonical_t_e5ecab91e8"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH128_hash_t_b8e7497624"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_b00a50d9054b3b6e:
+            []char: symbol "LMXC99_XXH_XXH128_isEqual"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF int XXH128_isEqual ( XXH128_hash_t h1 , XXH128_hash_t h2 )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF int"
+            size_t: line 1580
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_int_c440ff5572"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_53d980204113a47b:
+            []char: symbol "LMXC99_XXH_XXH128_mix32B"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH128_hash_t XXH128_mix32B ( XXH128_hash_t acc , const xxh_u8 * input_1 , const xxh_u8 * input_2 , const xxh_u8 * secret , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH128_hash_t"
+            size_t: line 7064
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_327485432ae5d732:
+            []char: symbol "LMXC99_XXH_XXH32"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32 ( const void * input , size_t length , XXH32_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH32_hash_t"
+            size_t: line 644
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_f930caf481ee0e13:
+            []char: symbol "LMXC99_XXH_XXH32_canonicalFromHash"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_hash_t hash )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 770
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_5218d1d4ff9231ce:
+            []char: symbol "LMXC99_XXH_XXH32_consumeLong"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE const xxh_u8 * XXH32_consumeLong ( xxh_u32 * XXH_RESTRICT acc , xxh_u8 const * XXH_RESTRICT input , size_t len , XXH_alignment align )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE const xxh_u8 *"
+            size_t: line 3037
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_xxh_u32_XXH_RESTRICT_7bbe9339e4"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_xxh_u8_readonly_XXH_RESTRICT_525552151e"
+                []char: item2 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_cbc1fdb207"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_f0ff099a1bef78b9:
+            []char: symbol "LMXC99_XXH_XXH32_copyState"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_state_t * src_state )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 688
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_XXH32_state_t_6c4eefc4cf"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_5f5baa759e6ce78c:
+            []char: symbol "LMXC99_XXH_XXH32_createState"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_MALLOCF XXH32_state_t * XXH32_createState ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_MALLOCF XXH32_state_t *"
+            size_t: line 666
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_MALLOCF_XXH32_state_t_eb6a4218c4"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_b75898e006e14d91:
+            []char: symbol "LMXC99_XXH_XXH32_digest"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32_digest ( const XXH32_state_t * statePtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH32_hash_t"
+            size_t: line 747
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_XXH32_state_t_6c4eefc4cf"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_4857118e968f6b43:
+            []char: symbol "LMXC99_XXH_XXH32_endian_align"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_PUREF xxh_u32 XXH32_endian_align ( const xxh_u8 * input , size_t len , xxh_u32 seed , XXH_alignment align )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_PUREF xxh_u32"
+            size_t: line 3181
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_xxh_u32_5cc6054d5b"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_07a17da11114e842:
+            []char: symbol "LMXC99_XXH_XXH32_freeState"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 679
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_1a816a8a97e669ae:
+            []char: symbol "LMXC99_XXH_XXH32_hashFromCanonical"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32_hashFromCanonical ( const XXH32_canonical_t * src )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH32_hash_t"
+            size_t: line 784
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_XXH32_canonical_t_eb204a1660"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_2ee85297ab4566e6:
+            []char: symbol "LMXC99_XXH_XXH32_initAccs"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH32_initAccs ( xxh_u32 * acc , xxh_u32 seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 3021
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_e6443bdf92ae6edc:
+            []char: symbol "LMXC99_XXH_XXH32_mergeAccs"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_PUREF xxh_u32 XXH32_mergeAccs ( const xxh_u32 * acc )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_PUREF xxh_u32"
+            size_t: line 3064
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u32_a178787333"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_xxh_u32_5cc6054d5b"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_7ed9c99e4054dc25:
+            []char: symbol "LMXC99_XXH_XXH32_reset"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH32_reset ( XXH32_state_t * statePtr , XXH32_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 706
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_afd807ac54ad629a:
+            []char: symbol "LMXC99_XXH_XXH32_update"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH32_update ( XXH32_state_t * statePtr , const void * input , size_t length )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 729
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_43c05cb1f434a727:
+            []char: symbol "LMXC99_XXH_XXH3_128bits"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits ( XXH_NOESCAPE const void * data , size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH128_hash_t"
+            size_t: line 1398
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH128_hash_t_b8e7497624"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_9cd0c73b7a01d08f:
+            []char: symbol "LMXC99_XXH_XXH3_128bits_digest"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_digest ( XXH_NOESCAPE const XXH3_state_t * statePtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH128_hash_t"
+            size_t: line 1564
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH3_state_t_e8b68b75df"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH128_hash_t_b8e7497624"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_20769341237e24ab:
+            []char: symbol "LMXC99_XXH_XXH3_128bits_internal"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH128_hash_t XXH3_128bits_internal ( const void * input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen , XXH3_hashLong128_f f_hl128 )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH128_hash_t"
+            size_t: line 7268
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_c295a4eb7bfa9f71:
+            []char: symbol "LMXC99_XXH_XXH3_128bits_reset"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset ( XXH_NOESCAPE XXH3_state_t * statePtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 1480
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_32669b2540cba4e5:
+            []char: symbol "LMXC99_XXH_XXH3_128bits_reset_withSecret"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSecret ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 1524
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_beda811d0ec6b580:
+            []char: symbol "LMXC99_XXH_XXH3_128bits_reset_withSecretandSeed"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSecretandSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 2041
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+            Conditions:
+                []char: item0 "if defined(XXH_STATIC_LINKING_ONLY) && !defined(XXHASH_H_STATIC_13879238742)"
+                []char: item1 "ifndef XXH_NO_LONG_LONG  /* defined when there is no 64-bit support */"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_c950430659a45a49:
+            []char: symbol "LMXC99_XXH_XXH3_128bits_reset_withSeed"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 1501
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_4eda636f720c2859:
+            []char: symbol "LMXC99_XXH_XXH3_128bits_update"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH3_128bits_update ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * input , size_t length )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 1547
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_4795460fc2bc5511:
+            []char: symbol "LMXC99_XXH_XXH3_128bits_withSecret"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSecret ( XXH_NOESCAPE const void * data , size_t len , XXH_NOESCAPE const void * secret , size_t secretSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH128_hash_t"
+            size_t: line 1446
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH128_hash_t_b8e7497624"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_25f409cf9aed049c:
+            []char: symbol "LMXC99_XXH_XXH3_128bits_withSecretandSeed"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSecretandSeed ( XXH_NOESCAPE const void * input , size_t length , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH128_hash_t"
+            size_t: line 1996
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH128_hash_t_b8e7497624"
+            Conditions:
+                []char: item0 "if defined(XXH_STATIC_LINKING_ONLY) && !defined(XXHASH_H_STATIC_13879238742)"
+                []char: item1 "ifndef XXH_NO_LONG_LONG  /* defined when there is no 64-bit support */"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_c6ef21c21ae38a99:
+            []char: symbol "LMXC99_XXH_XXH3_128bits_withSeed"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSeed ( XXH_NOESCAPE const void * data , size_t len , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH128_hash_t"
+            size_t: line 1418
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH128_hash_t_b8e7497624"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_ef396c0b182c0973:
+            []char: symbol "LMXC99_XXH_XXH3_64bits"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits ( XXH_NOESCAPE const void * input , size_t length )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH64_hash_t"
+            size_t: line 1149
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH64_hash_t_721f563975"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_51e31110af40536b:
+            []char: symbol "LMXC99_XXH_XXH3_64bits_digest"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_digest ( XXH_NOESCAPE const XXH3_state_t * statePtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH64_hash_t"
+            size_t: line 1358
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH3_state_t_e8b68b75df"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH64_hash_t_721f563975"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_e9ee42fa35beceed:
+            []char: symbol "LMXC99_XXH_XXH3_64bits_internal"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH64_hash_t XXH3_64bits_internal ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen , XXH3_hashLong64_f f_hashLong )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH64_hash_t"
+            size_t: line 6444
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_e1a146a1d437ea73:
+            []char: symbol "LMXC99_XXH_XXH3_64bits_reset"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset ( XXH_NOESCAPE XXH3_state_t * statePtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 1269
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_9d193616e3617606:
+            []char: symbol "LMXC99_XXH_XXH3_64bits_reset_withSecret"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSecret ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 1317
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_9ee0059ba486dbb0:
+            []char: symbol "LMXC99_XXH_XXH3_64bits_reset_withSecretandSeed"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSecretandSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 2015
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+            Conditions:
+                []char: item0 "if defined(XXH_STATIC_LINKING_ONLY) && !defined(XXHASH_H_STATIC_13879238742)"
+                []char: item1 "ifndef XXH_NO_LONG_LONG  /* defined when there is no 64-bit support */"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_7275c9571c507885:
+            []char: symbol "LMXC99_XXH_XXH3_64bits_reset_withSeed"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 1291
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_9e4f9a416fc81057:
+            []char: symbol "LMXC99_XXH_XXH3_64bits_update"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH3_64bits_update ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * input , size_t length )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 1340
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_31b006cbd328e87a:
+            []char: symbol "LMXC99_XXH_XXH3_64bits_withSecret"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSecret ( XXH_NOESCAPE const void * data , size_t len , XXH_NOESCAPE const void * secret , size_t secretSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH64_hash_t"
+            size_t: line 1218
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH64_hash_t_721f563975"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_310372fd73f87f1f:
+            []char: symbol "LMXC99_XXH_XXH3_64bits_withSecretandSeed"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSecretandSeed ( XXH_NOESCAPE const void * data , size_t len , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH64_hash_t"
+            size_t: line 1977
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH64_hash_t_721f563975"
+            Conditions:
+                []char: item0 "if defined(XXH_STATIC_LINKING_ONLY) && !defined(XXHASH_H_STATIC_13879238742)"
+                []char: item1 "ifndef XXH_NO_LONG_LONG  /* defined when there is no 64-bit support */"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_01157d8d3937b2a3:
+            []char: symbol "LMXC99_XXH_XXH3_64bits_withSeed"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSeed ( XXH_NOESCAPE const void * input , size_t length , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH64_hash_t"
+            size_t: line 1175
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH64_hash_t_721f563975"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_009908897a03fa16:
+            []char: symbol "LMXC99_XXH_XXH3_accumulate_512_avx2"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_accumulate_512_avx2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_TARGET_AVX2 void"
+            size_t: line 5142
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+                []char: item2 "lmx_text_hash_extra_xxhash_modern_XXH_TARGET_AVX2_void_8c6c4e2324"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_AVX2) \\"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_ff23e62f65cba257:
+            []char: symbol "LMXC99_XXH_XXH3_accumulate_512_avx512"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_accumulate_512_avx512 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_TARGET_AVX512 void"
+            size_t: line 5039
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+                []char: item2 "lmx_text_hash_extra_xxhash_modern_XXH_TARGET_AVX512_void_196d9dc6f2"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_AVX512) \\"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_84074c1a3f10fcbd:
+            []char: symbol "LMXC99_XXH_XXH3_accumulate_512_lasx"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH3_accumulate_512_lasx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 5822
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_LASX)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_b3990102f9dfc80d:
+            []char: symbol "LMXC99_XXH_XXH3_accumulate_512_lsx"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH3_accumulate_512_lsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 5758
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_LSX)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_b90b02e689959003:
+            []char: symbol "LMXC99_XXH_XXH3_accumulate_512_neon"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH3_accumulate_512_neon ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 5391
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_NEON)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_16f86657219c14ca:
+            []char: symbol "LMXC99_XXH_XXH3_accumulate_512_rvv"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH3_accumulate_512_rvv ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 5894
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_RVV)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_69c5d7cbfa131357:
+            []char: symbol "LMXC99_XXH_XXH3_accumulate_512_scalar"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH3_accumulate_512_scalar ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 6073
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_ee446b46233021e8:
+            []char: symbol "LMXC99_XXH_XXH3_accumulate_512_sse2"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_accumulate_512_sse2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_TARGET_SSE2 void"
+            size_t: line 5248
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+                []char: item2 "lmx_text_hash_extra_xxhash_modern_XXH_TARGET_SSE2_void_7adf480893"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_SSE2) || defined(XXH_X86DISPATCH)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_486603fd17bff0c3:
+            []char: symbol "LMXC99_XXH_XXH3_accumulate_512_sve"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH3_accumulate_512_sve ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 5648
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_SVE)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_3316b566f7ea1fc2:
+            []char: symbol "LMXC99_XXH_XXH3_accumulate_512_vsx"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH3_accumulate_512_vsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 5578
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_VSX)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_fdb288837f209c2b:
+            []char: symbol "LMXC99_XXH_XXH3_accumulate_sve"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH3_accumulate_sve ( xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT input , const xxh_u8 * XXH_RESTRICT secret , size_t nbStripes )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 5688
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_SVE)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_27070425e19cfa8f:
+            []char: symbol "LMXC99_XXH_XXH3_combine16"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH3_combine16 ( void * dst , XXH128_hash_t h128 )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 7451
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_e7984b148d43d0c5:
+            []char: symbol "LMXC99_XXH_XXH3_consumeStripes"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE const xxh_u8 * XXH3_consumeStripes ( xxh_u64 * XXH_RESTRICT acc , size_t * XXH_RESTRICT nbStripesSoFarPtr , size_t nbStripesPerBlock , const xxh_u8 * XXH_RESTRICT input , size_t nbStripes , const xxh_u8 * XXH_RESTRICT secret , size_t secretLimit , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE const xxh_u8 *"
+            size_t: line 6697
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_size_t_XXH_RESTRICT_863a72fae1"
+                []char: item2 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e"
+                []char: item3 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_cbc1fdb207"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_4653973ef0bd52e4:
+            []char: symbol "LMXC99_XXH_XXH3_copyState"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API void XXH3_copyState ( XXH_NOESCAPE XXH3_state_t * dst_state , XXH_NOESCAPE const XXH3_state_t * src_state )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1248
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH3_state_t_e8b68b75df"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_1a9533d99101ec50:
+            []char: symbol "LMXC99_XXH_XXH3_createState"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_MALLOCF XXH3_state_t * XXH3_createState ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_MALLOCF XXH3_state_t *"
+            size_t: line 1237
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_MALLOCF_XXH3_state_t_537bb26fb6"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_3a591be4f0b84629:
+            []char: symbol "LMXC99_XXH_XXH3_digest_long"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH3_digest_long ( XXH64_hash_t * acc , const XXH3_state_t * state , const unsigned char * secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 6840
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_XXH3_state_t_198776a194"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_unsigned_char_96da4e3411"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_06463f115aee73fc:
+            []char: symbol "LMXC99_XXH_XXH3_freeState"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH3_freeState ( XXH3_state_t * statePtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 1238
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_8cc758caf46133f6:
+            []char: symbol "LMXC99_XXH_XXH3_generateSecret"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH3_generateSecret ( XXH_NOESCAPE void * secretBuffer , size_t secretSize , XXH_NOESCAPE const void * customSeed , size_t customSeedSize )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 1895
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_void_1dd09539a9"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+            Conditions:
+                []char: item0 "if defined(XXH_STATIC_LINKING_ONLY) && !defined(XXHASH_H_STATIC_13879238742)"
+                []char: item1 "ifndef XXH_NO_LONG_LONG  /* defined when there is no 64-bit support */"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_5022c866a9fdd82d:
+            []char: symbol "LMXC99_XXH_XXH3_generateSecret_fromSeed"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API void XXH3_generateSecret_fromSeed ( XXH_NOESCAPE void * secretBuffer , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1935
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_void_1dd09539a9"
+            Conditions:
+                []char: item0 "if defined(XXH_STATIC_LINKING_ONLY) && !defined(XXHASH_H_STATIC_13879238742)"
+                []char: item1 "ifndef XXH_NO_LONG_LONG  /* defined when there is no 64-bit support */"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_02d8281e49532d2b:
+            []char: symbol "LMXC99_XXH_XXH3_hashLong_128b_default"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_NO_INLINE XXH_PUREF XXH128_hash_t XXH3_hashLong_128b_default ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_NO_INLINE XXH_PUREF XXH128_hash_t"
+            size_t: line 7208
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH128_hash_t_b8e7497624"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_fcd11e7c70ed856a:
+            []char: symbol "LMXC99_XXH_XXH3_hashLong_128b_internal"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH128_hash_t XXH3_hashLong_128b_internal ( const void * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH128_hash_t"
+            size_t: line 7189
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_7f263453e6c959d1:
+            []char: symbol "LMXC99_XXH_XXH3_hashLong_128b_withSecret"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH3_WITH_SECRET_INLINE XXH128_hash_t XXH3_hashLong_128b_withSecret ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH3_WITH_SECRET_INLINE XXH128_hash_t"
+            size_t: line 7225
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_3fb5303517e81f0f:
+            []char: symbol "LMXC99_XXH_XXH3_hashLong_128b_withSeed"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_NO_INLINE XXH128_hash_t XXH3_hashLong_128b_withSeed ( const void * input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_NO_INLINE XXH128_hash_t"
+            size_t: line 7256
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_4ea75fb72662fd0d:
+            []char: symbol "LMXC99_XXH_XXH3_hashLong_128b_withSeed_internal"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH128_hash_t XXH3_hashLong_128b_withSeed_internal ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble , XXH3_f_initCustomSecret f_initSec )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH128_hash_t"
+            size_t: line 7235
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_0846ae7fdf1b4dcf:
+            []char: symbol "LMXC99_XXH_XXH3_hashLong_64b_default"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_NO_INLINE XXH_PUREF XXH64_hash_t XXH3_hashLong_64b_default ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_NO_INLINE XXH_PUREF XXH64_hash_t"
+            size_t: line 6389
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e"
+                []char: item2 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH64_hash_t_721f563975"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_19518f19c39acde7:
+            []char: symbol "LMXC99_XXH_XXH3_hashLong_64b_internal"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH64_hash_t XXH3_hashLong_64b_internal ( const void * XXH_RESTRICT input , size_t len , const void * XXH_RESTRICT secret , size_t secretSize , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH64_hash_t"
+            size_t: line 6352
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_76e4fd68840a20c2:
+            []char: symbol "LMXC99_XXH_XXH3_hashLong_64b_withSecret"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH3_WITH_SECRET_INLINE XXH64_hash_t XXH3_hashLong_64b_withSecret ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH3_WITH_SECRET_INLINE XXH64_hash_t"
+            size_t: line 6375
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_4dde472568b38433:
+            []char: symbol "LMXC99_XXH_XXH3_hashLong_64b_withSeed"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_NO_INLINE XXH64_hash_t XXH3_hashLong_64b_withSeed ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_NO_INLINE XXH64_hash_t"
+            size_t: line 6431
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_7f1d4dd4cfe24ed5:
+            []char: symbol "LMXC99_XXH_XXH3_hashLong_64b_withSeed_internal"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH64_hash_t XXH3_hashLong_64b_withSeed_internal ( const void * input , size_t len , XXH64_hash_t seed , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble , XXH3_f_initCustomSecret f_initSec )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH64_hash_t"
+            size_t: line 6408
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_524586ba69016a24:
+            []char: symbol "LMXC99_XXH_XXH3_hashLong_internal_loop"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH3_hashLong_internal_loop ( xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 6272
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_2c812dbc84f99651:
+            []char: symbol "LMXC99_XXH_XXH3_initCustomSecret_avx2"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_initCustomSecret_avx2 ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_TARGET_AVX2 void"
+            size_t: line 5205
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_TARGET_AVX2_void_8c6c4e2324"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_AVX2) \\"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_1033cd4bc5d1d922:
+            []char: symbol "LMXC99_XXH_XXH3_initCustomSecret_avx512"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_initCustomSecret_avx512 ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_TARGET_AVX512 void"
+            size_t: line 5112
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_TARGET_AVX512_void_196d9dc6f2"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_AVX512) \\"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_77b97ff98d564099:
+            []char: symbol "LMXC99_XXH_XXH3_initCustomSecret_rvv"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH3_initCustomSecret_rvv ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 5969
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_RVV)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_44822593dd8f2a21:
+            []char: symbol "LMXC99_XXH_XXH3_initCustomSecret_scalar"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH3_initCustomSecret_scalar ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 6131
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_ff8234e5a59128ac:
+            []char: symbol "LMXC99_XXH_XXH3_initCustomSecret_sse2"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_initCustomSecret_sse2 ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_TARGET_SSE2 void"
+            size_t: line 5312
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_TARGET_SSE2_void_7adf480893"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_SSE2) || defined(XXH_X86DISPATCH)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_7dd0123d5a75a41e:
+            []char: symbol "LMXC99_XXH_XXH3_len_0to16_128b"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_0to16_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t"
+            size_t: line 7045
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH128_hash_t_b8e7497624"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_1bb641face33291c:
+            []char: symbol "LMXC99_XXH_XXH3_len_0to16_64b"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_0to16_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t"
+            size_t: line 4741
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH64_hash_t_721f563975"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_ee8fec7c4c35458e:
+            []char: symbol "LMXC99_XXH_XXH3_len_129to240_128b"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_NO_INLINE XXH_PUREF XXH128_hash_t XXH3_len_129to240_128b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_NO_INLINE XXH_PUREF XXH128_hash_t"
+            size_t: line 7120
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH128_hash_t_b8e7497624"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_83f58f6ceabf9915:
+            []char: symbol "LMXC99_XXH_XXH3_len_129to240_64b"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_NO_INLINE XXH_PUREF XXH64_hash_t XXH3_len_129to240_64b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_NO_INLINE XXH_PUREF XXH64_hash_t"
+            size_t: line 4876
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH64_hash_t_721f563975"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_14073a38494508fb:
+            []char: symbol "LMXC99_XXH_XXH3_len_17to128_128b"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_17to128_128b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t"
+            size_t: line 7076
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH128_hash_t_b8e7497624"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_678646b6106d5e10:
+            []char: symbol "LMXC99_XXH_XXH3_len_17to128_64b"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_17to128_64b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t"
+            size_t: line 4840
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH64_hash_t_721f563975"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_88193e53ee1f0912:
+            []char: symbol "LMXC99_XXH_XXH3_len_1to3_128b"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_1to3_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t"
+            size_t: line 6914
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH128_hash_t_b8e7497624"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_cde1f4dee991ba72:
+            []char: symbol "LMXC99_XXH_XXH3_len_1to3_64b"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_1to3_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t"
+            size_t: line 4686
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH64_hash_t_721f563975"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_437281d0da59dca0:
+            []char: symbol "LMXC99_XXH_XXH3_len_4to8_128b"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_4to8_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t"
+            size_t: line 6943
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH128_hash_t_b8e7497624"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_561892d5a185d67b:
+            []char: symbol "LMXC99_XXH_XXH3_len_4to8_64b"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_4to8_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t"
+            size_t: line 4708
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH64_hash_t_721f563975"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_70ecacebdba8189f:
+            []char: symbol "LMXC99_XXH_XXH3_len_9to16_128b"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_9to16_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t"
+            size_t: line 6970
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH128_hash_t_b8e7497624"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_5c48a76a328d1805:
+            []char: symbol "LMXC99_XXH_XXH3_len_9to16_64b"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_9to16_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t"
+            size_t: line 4724
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH64_hash_t_721f563975"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_0c5cf4aec90544bc:
+            []char: symbol "LMXC99_XXH_XXH3_mix16B"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE xxh_u64 XXH3_mix16B ( const xxh_u8 * XXH_RESTRICT input , const xxh_u8 * XXH_RESTRICT secret , xxh_u64 seed64 )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE xxh_u64"
+            size_t: line 4806
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_c77c83efa63e8677:
+            []char: symbol "LMXC99_XXH_XXH3_mix2Accs"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE xxh_u64 XXH3_mix2Accs ( const xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE xxh_u64"
+            size_t: line 6305
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u64_XXH_RESTRICT_53363e2673"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_6448734258aaab42:
+            []char: symbol "LMXC99_XXH_XXH3_scalarRound"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH3_scalarRound ( void * XXH_RESTRICT acc , void const * XXH_RESTRICT input , void const * XXH_RESTRICT secret , size_t lane )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 5359
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_void_readonly_XXH_RESTRICT_0bae068627"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_NEON)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_98ac6c434c155476:
+            []char: symbol "LMXC99_XXH_XXH3_scalarScrambleRound"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH3_scalarScrambleRound ( void * XXH_RESTRICT acc , void const * XXH_RESTRICT secret , size_t lane )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 5363
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_void_readonly_XXH_RESTRICT_0bae068627"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_NEON)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_de4f1a92b1b8b1e1:
+            []char: symbol "LMXC99_XXH_XXH3_scrambleAcc_avx2"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_scrambleAcc_avx2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INLINE XXH_TARGET_AVX2 void"
+            size_t: line 5177
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_AVX2) \\"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_b727f5634931d72b:
+            []char: symbol "LMXC99_XXH_XXH3_scrambleAcc_avx512"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_TARGET_AVX512 XXH3_ACCUMULATE_TEMPLATE ( avx512 ) XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_scrambleAcc_avx512 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_TARGET_AVX512 XXH3_ACCUMULATE_TEMPLATE ( avx512 ) XXH_FORCE_INLINE XXH_TARGET_AVX512 void"
+            size_t: line 5089
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_AVX512) \\"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_e30849b89f0144a5:
+            []char: symbol "LMXC99_XXH_XXH3_scrambleAcc_lasx"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_lasx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void"
+            size_t: line 5856
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_LASX)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_1680c2be9980631b:
+            []char: symbol "LMXC99_XXH_XXH3_scrambleAcc_lsx"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_lsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void"
+            size_t: line 5792
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_LSX)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_b880b90303149929:
+            []char: symbol "LMXC99_XXH_XXH3_scrambleAcc_neon"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void XXH3_scrambleAcc_neon ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void"
+            size_t: line 5519
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_NEON)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_97f4f147cc069c63:
+            []char: symbol "LMXC99_XXH_XXH3_scrambleAcc_rvv"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void XXH3_scrambleAcc_rvv ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void"
+            size_t: line 5939
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_RVV)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_31f0167e709bb7ef:
+            []char: symbol "LMXC99_XXH_XXH3_scrambleAcc_scalar"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH3_scrambleAcc_scalar ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 6122
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_d523b2b61a48315e:
+            []char: symbol "LMXC99_XXH_XXH3_scrambleAcc_sse2"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_scrambleAcc_sse2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INLINE XXH_TARGET_SSE2 void"
+            size_t: line 5284
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_SSE2) || defined(XXH_X86DISPATCH)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_6cebb4ceafdbe727:
+            []char: symbol "LMXC99_XXH_XXH3_scrambleAcc_vsx"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_vsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void"
+            size_t: line 5614
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if (XXH_VECTOR == XXH_VSX)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: compound C declarator needs source resolution"
+        capi_7e40c7143c800e01:
+            []char: symbol "LMXC99_XXH_XXH3_update"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_errorcode XXH3_update ( XXH3_state_t * XXH_RESTRICT const state , const xxh_u8 * XXH_RESTRICT input , size_t len , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_errorcode"
+            size_t: line 6742
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH3_state_t_XXH_RESTRICT_const_73b90bd9f1"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_91f925b5ad5e4c93:
+            []char: symbol "LMXC99_XXH_XXH3_update_regular"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_NO_INLINE XXH_errorcode XXH3_update_regular ( XXH_NOESCAPE XXH3_state_t * state , XXH_NOESCAPE const void * input , size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_NO_INLINE XXH_errorcode"
+            size_t: line 6825
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_9414e22b0fb42608:
+            []char: symbol "LMXC99_XXH_XXH64"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64 ( XXH_NOESCAPE const void * input , size_t length , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH64_hash_t"
+            size_t: line 909
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH64_hash_t_721f563975"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_500862020779b3c2:
+            []char: symbol "LMXC99_XXH_XXH64_canonicalFromHash"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH_NOESCAPE XXH64_canonical_t * dst , XXH64_hash_t hash )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 1033
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_canonical_t_1127ca4a77"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_6eb37a2d22285302:
+            []char: symbol "LMXC99_XXH_XXH64_consumeLong"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE const xxh_u8 * XXH64_consumeLong ( xxh_u64 * XXH_RESTRICT acc , xxh_u8 const * XXH_RESTRICT input , size_t len , XXH_alignment align )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE const xxh_u8 *"
+            size_t: line 3564
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_xxh_u8_readonly_XXH_RESTRICT_525552151e"
+                []char: item2 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_cbc1fdb207"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_f50f353f7d790d74:
+            []char: symbol "LMXC99_XXH_XXH64_copyState"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API void XXH64_copyState ( XXH_NOESCAPE XXH64_state_t * dst_state , const XXH64_state_t * src_state )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 954
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_eadc7d48f4"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_readonly_XXH64_state_t_0a8cf01f33"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_ad37dd8a3a733aff:
+            []char: symbol "LMXC99_XXH_XXH64_createState"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_MALLOCF XXH64_state_t * XXH64_createState ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_MALLOCF XXH64_state_t *"
+            size_t: line 931
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_MALLOCF_XXH64_state_t_f55d0bdf96"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_0dc543cb77af2d6b:
+            []char: symbol "LMXC99_XXH_XXH64_digest"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64_digest ( XXH_NOESCAPE const XXH64_state_t * statePtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH64_hash_t"
+            size_t: line 1013
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH64_state_t_eebc905978"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH64_hash_t_721f563975"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_d215c06bd00a4190:
+            []char: symbol "LMXC99_XXH_XXH64_endian_align"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_PUREF xxh_u64 XXH64_endian_align ( const xxh_u8 * input , size_t len , xxh_u64 seed , XXH_alignment align )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_PUREF xxh_u64"
+            size_t: line 3682
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_xxh_u64_c8c2e57280"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_6466829dba2afc95:
+            []char: symbol "LMXC99_XXH_XXH64_finalize"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_STATIC XXH_PUREF xxh_u64 XXH64_finalize ( xxh_u64 hash , const xxh_u8 * ptr , size_t len , XXH_alignment align )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_STATIC XXH_PUREF xxh_u64"
+            size_t: line 3638
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_STATIC_XXH_PUREF_xxh_u64_01e8172d1d"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_c6cd13b317a9dea6:
+            []char: symbol "LMXC99_XXH_XXH64_freeState"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 944
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_bb994af40cae9290:
+            []char: symbol "LMXC99_XXH_XXH64_hashFromCanonical"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64_hashFromCanonical ( XXH_NOESCAPE const XXH64_canonical_t * src )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_PUREF XXH64_hash_t"
+            size_t: line 1047
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH64_canonical_t_7293e8857c"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH64_hash_t_721f563975"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_7ed2d2c8ea97a947:
+            []char: symbol "LMXC99_XXH_XXH64_initAccs"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH64_initAccs ( xxh_u64 * acc , xxh_u64 seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 3548
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_b2d79ba51ae27877:
+            []char: symbol "LMXC99_XXH_XXH64_mergeAccs"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_PUREF xxh_u64 XXH64_mergeAccs ( const xxh_u64 * acc )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_PUREF xxh_u64"
+            size_t: line 3600
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_xxh_u64_40217537e2"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_PUREF_xxh_u64_c8c2e57280"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_e70bc7022925e138:
+            []char: symbol "LMXC99_XXH_XXH64_reset"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH64_reset ( XXH_NOESCAPE XXH64_state_t * statePtr , XXH64_hash_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 972
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_eadc7d48f4"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_33d0039e2448633a:
+            []char: symbol "LMXC99_XXH_XXH64_update"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_errorcode XXH64_update ( XXH_NOESCAPE XXH64_state_t * statePtr , XXH_NOESCAPE const void * input , size_t length )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_errorcode"
+            size_t: line 995
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_eadc7d48f4"
+                []char: item1 "lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_STREAM"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_fc3a42549028395c:
+            []char: symbol "LMXC99_XXH_XXH_mult32to64"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE xxh_u64 XXH_mult32to64 ( xxh_u64 x , xxh_u64 y )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE xxh_u64"
+            size_t: line 4450
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "ifdef XXH_DOXYGEN"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_afa73e02fa14ab14:
+            []char: symbol "LMXC99_XXH_XXH_mult32to64_add64"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE xxh_u64 XXH_mult32to64_add64 ( xxh_u64 lhs , xxh_u64 rhs , xxh_u64 acc )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE xxh_u64"
+            size_t: line 6027
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if defined(__aarch64__) && (defined(__GNUC__) || defined(__clang__))"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_07fa92b2f3cf2af4:
+            []char: symbol "LMXC99_XXH_XXH_readBE32"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE xxh_u32 XXH_readBE32 ( const void * memPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE xxh_u32"
+            size_t: line 2871
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "if (defined(XXH_FORCE_MEMORY_ACCESS) && (XXH_FORCE_MEMORY_ACCESS==3))"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_2f5aee7c7a1cd1de:
+            []char: symbol "LMXC99_XXH_XXH_readBE64"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE xxh_u64 XXH_readBE64 ( const void * memPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE xxh_u64"
+            size_t: line 3436
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "if (defined(XXH_FORCE_MEMORY_ACCESS) && (XXH_FORCE_MEMORY_ACCESS==3))"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_5e1ac1ea1e2590ef:
+            []char: symbol "LMXC99_XXH_XXH_readLE32"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE xxh_u32 XXH_readLE32 ( const void * memPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE xxh_u32"
+            size_t: line 2862
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "if (defined(XXH_FORCE_MEMORY_ACCESS) && (XXH_FORCE_MEMORY_ACCESS==3))"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_804afe076de25b07:
+            []char: symbol "LMXC99_XXH_XXH_readLE32_align"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE xxh_u32 XXH_readLE32_align ( const void * ptr , XXH_alignment align )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE xxh_u32"
+            size_t: line 2893
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_fe72815877933aa8:
+            []char: symbol "LMXC99_XXH_XXH_readLE64"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE xxh_u64 XXH_readLE64 ( const void * memPtr )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE xxh_u64"
+            size_t: line 3423
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "if (defined(XXH_FORCE_MEMORY_ACCESS) && (XXH_FORCE_MEMORY_ACCESS==3))"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_2f93d7b29162ead5:
+            []char: symbol "LMXC99_XXH_XXH_readLE64_align"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE xxh_u64 XXH_readLE64_align ( const void * ptr , XXH_alignment align )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE xxh_u64"
+            size_t: line 3462
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_15cbd2784a41bcd1:
+            []char: symbol "LMXC99_XXH_XXH_vec_loadu"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE xxh_u64x2 XXH_vec_loadu ( const void * ptr )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE xxh_u64x2"
+            size_t: line 4321
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if XXH_VECTOR == XXH_VSX"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_cc39d506f9a17030:
+            []char: symbol "LMXC99_XXH_XXH_vec_mule"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE xxh_u64x2 XXH_vec_mule ( xxh_u32x4 a , xxh_u32x4 b )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE xxh_u64x2"
+            size_t: line 4355
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if XXH_VECTOR == XXH_VSX"
+                []char: item4 "else"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_dd9e7909556c6d06:
+            []char: symbol "LMXC99_XXH_XXH_vec_mulo"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE xxh_u64x2 XXH_vec_mulo ( xxh_u32x4 a , xxh_u32x4 b )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE xxh_u64x2"
+            size_t: line 4349
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if XXH_VECTOR == XXH_VSX"
+                []char: item4 "else"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_707a0b2461c70f17:
+            []char: symbol "LMXC99_XXH_XXH_vec_revb"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE xxh_u64x2 XXH_vec_revb ( xxh_u64x2 val )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE xxh_u64x2"
+            size_t: line 4309
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if XXH_VECTOR == XXH_VSX"
+                []char: item4 "if XXH_VSX_BE"
+                []char: item5 "else"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_040781edb2982009:
+            []char: symbol "LMXC99_XXH_XXH_versionNumber"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_PUBLIC_API XXH_CONSTF unsigned XXH_versionNumber ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_CONSTF unsigned"
+            size_t: line 563
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_CONSTF_unsigned_78c468deff"
+            Conditions:
+                []char: item0 "ifndef XXHASH_H_5627135585666179"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_6dd2b3652beba0d0:
+            []char: symbol "LMXC99_XXH_XXH_vld1q_u64"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE uint64x2_t XXH_vld1q_u64 ( void const * ptr )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE uint64x2_t"
+            size_t: line 4148
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_void_const_e6a0983c88"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if XXH_VECTOR == XXH_NEON"
+                []char: item4 "if defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__)"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_0c78c5dff01fe1c6:
+            []char: symbol "LMXC99_XXH_XXH_vmlal_high_u32"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE uint64x2_t XXH_vmlal_high_u32 ( uint64x2_t acc , uint32x4_t lhs , uint32x4_t rhs )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE uint64x2_t"
+            size_t: line 4176
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if XXH_VECTOR == XXH_NEON"
+                []char: item4 "if defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ < 11"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_d326d9fed76989a1:
+            []char: symbol "LMXC99_XXH_XXH_vmlal_low_u32"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE uint64x2_t XXH_vmlal_low_u32 ( uint64x2_t acc , uint32x4_t lhs , uint32x4_t rhs )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE uint64x2_t"
+            size_t: line 4169
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+                []char: item3 "if XXH_VECTOR == XXH_NEON"
+                []char: item4 "if defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ < 11"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_ae623d17919ef79c:
+            []char: symbol "LMXC99_XXH_XXH_writeLE64"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE void XXH_writeLE64 ( void * dst , xxh_u64 v64 )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE void"
+            size_t: line 4987
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"
+        capi_158afc6641faedb2:
+            []char: symbol "LMXC99_XXH_XXH_xorshift64"
+            []char: header "lmx_xxhash_modern.h"
+            []char: signature "XXH_FORCE_INLINE XXH_CONSTF xxh_u64 XXH_xorshift64 ( xxh_u64 v64 , int shift )"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "XXH_FORCE_INLINE XXH_CONSTF xxh_u64"
+            size_t: line 4618
+            Aliases:
+                []char: item0 "lmx_text_hash_extra_xxhash_modern_XXH_CONSTF_xxh_u64_1ac3e0da84"
+            Conditions:
+                []char: item0 "if ( defined(XXH_INLINE_ALL) || defined(XXH_PRIVATE_API) \\"
+                []char: item1 "ifndef XXH_NO_LONG_LONG"
+                []char: item2 "ifndef XXH_NO_XXH3"
+            Targets:
+                []char: item0 "LMX::xxhash_modern"

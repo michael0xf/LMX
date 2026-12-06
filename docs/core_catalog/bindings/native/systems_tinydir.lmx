@@ -1,0 +1,132 @@
+C99Native_systems_tinydir:
+    []char: component "systems:tinydir"
+    Types:
+        lmx_systems_tinydir_readonly_char_aecdf12d32:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_systems_tinydir_readonly_tinydir_dir_8e13e257ed:
+            []char: source "const tinydir_dir *"
+            []char: role "parameter"
+    Entries:
+        capi_2585a83e8ccbd515:
+            []char: symbol "tinydir_close"
+            []char: header "tinydir.h"
+            []char: signature "__attribute__ ( ( unused ) ) static void tinydir_close ( tinydir_dir * dir )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinydir/tinydir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 242
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::tinydir"
+        capi_e12a950a0a52ddda:
+            []char: symbol "tinydir_file_open"
+            []char: header "tinydir.h"
+            []char: signature "__attribute__ ( ( unused ) ) static int tinydir_file_open ( tinydir_file * file , const char * path )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinydir/tinydir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 254
+            Aliases:
+                []char: item0 "lmx_systems_tinydir_readonly_char_aecdf12d32"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::tinydir"
+        capi_9bd6fd5a2929cd21:
+            []char: symbol "tinydir_next"
+            []char: header "tinydir.h"
+            []char: signature "__attribute__ ( ( unused ) ) static int tinydir_next ( tinydir_dir * dir )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinydir/tinydir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 245
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::tinydir"
+        capi_a1cfc64ca51a6dae:
+            []char: symbol "tinydir_open"
+            []char: header "tinydir.h"
+            []char: signature "__attribute__ ( ( unused ) ) static int tinydir_open ( tinydir_dir * dir , const char * path )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinydir/tinydir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 238
+            Aliases:
+                []char: item0 "lmx_systems_tinydir_readonly_char_aecdf12d32"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::tinydir"
+        capi_01d45144eb37c616:
+            []char: symbol "tinydir_open_sorted"
+            []char: header "tinydir.h"
+            []char: signature "__attribute__ ( ( unused ) ) static int tinydir_open_sorted ( tinydir_dir * dir , const char * path )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinydir/tinydir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 240
+            Aliases:
+                []char: item0 "lmx_systems_tinydir_readonly_char_aecdf12d32"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::tinydir"
+        capi_816347a61128c803:
+            []char: symbol "tinydir_open_subdir_n"
+            []char: header "tinydir.h"
+            []char: signature "__attribute__ ( ( unused ) ) static int tinydir_open_subdir_n ( tinydir_dir * dir , size_t i )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinydir/tinydir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 251
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::tinydir"
+        capi_9bd92f3e865d3c91:
+            []char: symbol "tinydir_readfile"
+            []char: header "tinydir.h"
+            []char: signature "__attribute__ ( ( unused ) ) static int tinydir_readfile ( const tinydir_dir * dir , tinydir_file * file )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinydir/tinydir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 247
+            Aliases:
+                []char: item0 "lmx_systems_tinydir_readonly_tinydir_dir_8e13e257ed"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::tinydir"
+        capi_07a7326bf829b13b:
+            []char: symbol "tinydir_readfile_n"
+            []char: header "tinydir.h"
+            []char: signature "__attribute__ ( ( unused ) ) static int tinydir_readfile_n ( const tinydir_dir * dir , tinydir_file * file , size_t i )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinydir/tinydir.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 249
+            Aliases:
+                []char: item0 "lmx_systems_tinydir_readonly_tinydir_dir_8e13e257ed"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::tinydir"

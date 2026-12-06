@@ -1,0 +1,91 @@
+C99Help_platform_extra_apr:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "platform_extra:apr"
+    []char: revision "2026-12-06"
+    []char: adapterFile "seq.lm2"
+    []char: nativeFile "native/platform_extra_apr.lmx"
+    []char: methodGuide "help/platform_extra_apr.md#method-capi_3abbbeae1e474cb4"
+    Brief:
+        []char: title "APR: pool-owned hash entries"
+        []char: summary "Apache Portable Runtime provides pools, collections and operating-system abstractions. Hash tables belong to a pool."
+        []char: operation "Count two distinct keys after inserting alpha and beta into a fresh APR hash."
+        []char: nativeSymbol "apr_hash_count"
+        []char: cDeclaration "APR_DECLARE ( unsigned int ) apr_hash_count ( apr_hash_t * ht )"
+        []char: nativeResult "unsigned int"
+        []char: resultModel "unsigned"
+        []char: adapterResult "unsigned"
+        []char: version "1.7.6"
+        []char: license "Apache-2.0; bundled permissive notices retained"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "APR — элементы хеш-таблицы в пуле"
+            []char: summary "Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. Хеш-таблицы принадлежат пулу."
+            []char: operation "Подсчёт двух разных ключей после вставки alpha и beta в новую хеш-таблицу APR."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Initialize APR and a pool, create a hash, and use APR_HASH_KEY_STRING or the correct explicit key lengths. Keep the key strings and values live."
+        []char: condition01 "APR hash insertion borrows key/value storage; destroying the owner pool releases the hash. A null value means deletion, so the fixture uses nonnull values."
+    ---
+    Fixture:
+        []char: entry "capi_3abbbeae1e474cb4"
+        []char: adapter "seq\\hash_count"
+        []char: call "seq\\hash_count"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "ht"
+            []char: meaning "An apr_hash_t from a live APR pool, containing distinct keys alpha and beta with nonnull values."
+    ---
+    Examples:
+        usage:
+            @c.apr_hash_t: ht
+            return: unsigned
+            run:
+                return: seq\hash_count(ht := ht)
+    ---
+    Tests:
+        []char: file "platform_extra_apr.help.lm2"
+        []char: entry "C99Help_platform_extra_apr\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_platform_extra_apr\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Count two distinct keys after inserting alpha and beta into a fresh APR hash."
+        behavior:
+            @c.apr_hash_t: ht
+            return: int
+            check:
+                @c.apr_hash_t: input00_00 ht
+                unsigned: actual00 C99Help_platform_extra_apr\Examples\usage\run(ht := input00_00)
+                if: actual00 != (2)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h"
+            int: line 196
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for apr_hash_count."
+            []char: sha256 "57644c8606c865c23a4b7edd7f029b6c9023458a220a06384e24bf9f1a7af3eb"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/apr/tables/apr_hash.c"
+            int: line 402
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Returns the number of entries, not the size of the bucket array."
+            []char: sha256 "8055fa10c5b95eb143b9b887b076e34960aa78ab3ddd6803fd5cac82206ac52f"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/apr/tables/apr_hash.c"
+            int: line 399
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Null-valued insertion is the deletion/no-entry case."
+            []char: sha256 "8055fa10c5b95eb143b9b887b076e34960aa78ab3ddd6803fd5cac82206ac52f"
+        upstream000:
+            []char: url "https://archive.apache.org/dist/apr/apr-1.7.6.tar.gz"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://apr.apache.org/"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

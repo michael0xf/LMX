@@ -1,0 +1,779 @@
+C99Native_storage_extra_fatfs:
+    []char: component "storage_extra:fatfs"
+    Types:
+        lmx_storage_extra_fatfs_UINT_readonly_BYTE_UINT_2883af52a6:
+            []char: source "UINT ( * ) ( const BYTE * , UINT )"
+            []char: role "parameter"
+        lmx_storage_extra_fatfs_readonly_BYTE_b5e32778ff:
+            []char: source "const BYTE *"
+            []char: role "parameter"
+        lmx_storage_extra_fatfs_readonly_FILINFO_e71a4652aa:
+            []char: source "const FILINFO *"
+            []char: role "parameter"
+        lmx_storage_extra_fatfs_readonly_LBA_t_25fcf6a087:
+            []char: source "const LBA_t [ ]"
+            []char: role "parameter"
+        lmx_storage_extra_fatfs_readonly_MKFS_PARM_449708625a:
+            []char: source "const MKFS_PARM *"
+            []char: role "parameter"
+        lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f:
+            []char: source "const TCHAR *"
+            []char: role "parameter"
+        lmx_storage_extra_fatfs_readonly_void_e41798ccbd:
+            []char: source "const void *"
+            []char: role "parameter"
+    Entries:
+        capi_294fd1e9db8023cd:
+            []char: symbol "disk_initialize"
+            []char: header "diskio.h"
+            []char: signature "DSTATUS disk_initialize ( BYTE pdrv )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h"
+            []char: availability "application_implementation_required"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "DSTATUS"
+            size_t: line 29
+            Conditions:
+                []char: item0 "ifndef _DISKIO_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+            Requirements:
+                []char: item0 "application/port-owned hook requires an explicit owner implementation"
+        capi_f3e0a702e5211500:
+            []char: symbol "disk_ioctl"
+            []char: header "diskio.h"
+            []char: signature "DRESULT disk_ioctl ( BYTE pdrv , BYTE cmd , void * buff )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h"
+            []char: availability "application_implementation_required"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "DRESULT"
+            size_t: line 33
+            Conditions:
+                []char: item0 "ifndef _DISKIO_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+            Requirements:
+                []char: item0 "application/port-owned hook requires an explicit owner implementation"
+        capi_53c49a3680375bd3:
+            []char: symbol "disk_read"
+            []char: header "diskio.h"
+            []char: signature "DRESULT disk_read ( BYTE pdrv , BYTE * buff , LBA_t sector , UINT count )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h"
+            []char: availability "application_implementation_required"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "DRESULT"
+            size_t: line 31
+            Conditions:
+                []char: item0 "ifndef _DISKIO_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+            Requirements:
+                []char: item0 "application/port-owned hook requires an explicit owner implementation"
+        capi_0445fa7edc9e5266:
+            []char: symbol "disk_status"
+            []char: header "diskio.h"
+            []char: signature "DSTATUS disk_status ( BYTE pdrv )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h"
+            []char: availability "application_implementation_required"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "DSTATUS"
+            size_t: line 30
+            Conditions:
+                []char: item0 "ifndef _DISKIO_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+            Requirements:
+                []char: item0 "application/port-owned hook requires an explicit owner implementation"
+        capi_7de8397035465e24:
+            []char: symbol "disk_write"
+            []char: header "diskio.h"
+            []char: signature "DRESULT disk_write ( BYTE pdrv , const BYTE * buff , LBA_t sector , UINT count )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h"
+            []char: availability "application_implementation_required"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "DRESULT"
+            size_t: line 32
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_BYTE_b5e32778ff"
+            Conditions:
+                []char: item0 "ifndef _DISKIO_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+            Requirements:
+                []char: item0 "application/port-owned hook requires an explicit owner implementation"
+        capi_f577d9c0633b09c8:
+            []char: symbol "f_chdir"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_chdir ( const TCHAR * path )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 341
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_bd2f150a1217df5d:
+            []char: symbol "f_chdrive"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_chdrive ( const TCHAR * path )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 342
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_cede3b1efc930057:
+            []char: symbol "f_chmod"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_chmod ( const TCHAR * path , BYTE attr , BYTE mask )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 339
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_40d9de916f340e83:
+            []char: symbol "f_close"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_close ( FIL * fp )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 324
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_1ba4f53c16859693:
+            []char: symbol "f_closedir"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_closedir ( DIR * dp )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 331
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_d54c3636327add94:
+            []char: symbol "f_expand"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_expand ( FIL * fp , FSIZE_t fsz , BYTE opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 348
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_ac57f737ccf36558:
+            []char: symbol "f_fdisk"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_fdisk ( BYTE pdrv , const LBA_t ptbl [ ] , void * work )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 351
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_LBA_t_25fcf6a087"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_8ec1ca3dd8b399b6:
+            []char: symbol "f_findfirst"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_findfirst ( DIR * dp , FILINFO * fno , const TCHAR * path , const TCHAR * pattern )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 333
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_b63876a51434d249:
+            []char: symbol "f_findnext"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_findnext ( DIR * dp , FILINFO * fno )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 334
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_b164a46a855ab0ee:
+            []char: symbol "f_forward"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_forward ( FIL * fp , UINT ( * func ) ( const BYTE * , UINT ) , UINT btf , UINT * bf )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 347
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_UINT_readonly_BYTE_UINT_2883af52a6"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_7191cb83e00d0cab:
+            []char: symbol "f_getcwd"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_getcwd ( TCHAR * buff , UINT len )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 343
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_161f538904957afb:
+            []char: symbol "f_getfree"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_getfree ( const TCHAR * path , DWORD * nclst , FATFS * * fatfs )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 344
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_eeab82ac7969cd42:
+            []char: symbol "f_getlabel"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_getlabel ( const TCHAR * path , TCHAR * label , DWORD * vsn )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 345
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_0f9485a2f0b0de64:
+            []char: symbol "f_gets"
+            []char: header "ff.h"
+            []char: signature "TCHAR * f_gets ( TCHAR * buff , int len , FIL * fp )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "TCHAR *"
+            size_t: line 356
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_52fdb19ad85e85a2:
+            []char: symbol "f_lseek"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_lseek ( FIL * fp , FSIZE_t ofs )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 327
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_749028598b9b9a9c:
+            []char: symbol "f_mkdir"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_mkdir ( const TCHAR * path )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 335
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_3ba4962843481532:
+            []char: symbol "f_mkfs"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_mkfs ( const TCHAR * path , const MKFS_PARM * opt , void * work , UINT len )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 350
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+                []char: item1 "lmx_storage_extra_fatfs_readonly_MKFS_PARM_449708625a"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_3d0c9226b48a115f:
+            []char: symbol "f_mount"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_mount ( FATFS * fs , const TCHAR * path , BYTE opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 349
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_9e5d0e73fde725df:
+            []char: symbol "f_open"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_open ( FIL * fp , const TCHAR * path , BYTE mode )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 323
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_8f202c6ecdab47c7:
+            []char: symbol "f_opendir"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_opendir ( DIR * dp , const TCHAR * path )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 330
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_2dd15c3e258451ba:
+            []char: symbol "f_printf"
+            []char: header "ff.h"
+            []char: signature "int f_printf ( FIL * fp , const TCHAR * str , ... )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "outside_selected_profile"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 355
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_0a164f301bf89b8c:
+            []char: symbol "f_putc"
+            []char: header "ff.h"
+            []char: signature "int f_putc ( TCHAR c , FIL * fp )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 353
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_d1566d0689001688:
+            []char: symbol "f_puts"
+            []char: header "ff.h"
+            []char: signature "int f_puts ( const TCHAR * str , FIL * cp )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 354
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_59fbb6e1ff4223b9:
+            []char: symbol "f_read"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_read ( FIL * fp , void * buff , UINT btr , UINT * br )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 325
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_4d5f0efef7654c48:
+            []char: symbol "f_readdir"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_readdir ( DIR * dp , FILINFO * fno )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 332
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_88250c5e2d917287:
+            []char: symbol "f_rename"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_rename ( const TCHAR * path_old , const TCHAR * path_new )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 337
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_162b2d1a5b8bec64:
+            []char: symbol "f_setcp"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_setcp ( WORD cp )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 352
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_f44ffb14ab3399f1:
+            []char: symbol "f_setlabel"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_setlabel ( const TCHAR * label )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 346
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_04909a77c6946780:
+            []char: symbol "f_stat"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_stat ( const TCHAR * path , FILINFO * fno )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 338
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_70c715ab40f8b4d8:
+            []char: symbol "f_sync"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_sync ( FIL * fp )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 329
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_414c58f1bb7b512d:
+            []char: symbol "f_truncate"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_truncate ( FIL * fp )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 328
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_cb32b6184aa1540f:
+            []char: symbol "f_unlink"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_unlink ( const TCHAR * path )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 336
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_423a51211db1ed86:
+            []char: symbol "f_utime"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_utime ( const TCHAR * path , const FILINFO * fno )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 340
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f"
+                []char: item1 "lmx_storage_extra_fatfs_readonly_FILINFO_e71a4652aa"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_39ebf2fc77beda30:
+            []char: symbol "f_write"
+            []char: header "ff.h"
+            []char: signature "FRESULT f_write ( FIL * fp , const void * buff , UINT btw , UINT * bw )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FRESULT"
+            size_t: line 326
+            Aliases:
+                []char: item0 "lmx_storage_extra_fatfs_readonly_void_e41798ccbd"
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_16f5f86e9828ccbc:
+            []char: symbol "ff_memalloc"
+            []char: header "ff.h"
+            []char: signature "void * ff_memalloc ( UINT msize )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 394
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+                []char: item1 "if FF_USE_LFN == 3\t\t/* Dynamic memory allocation */"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_db041e9eb754e70b:
+            []char: symbol "ff_memfree"
+            []char: header "ff.h"
+            []char: signature "void ff_memfree ( void * mblock )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 395
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+                []char: item1 "if FF_USE_LFN == 3\t\t/* Dynamic memory allocation */"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_70763e2c8a569165:
+            []char: symbol "ff_mutex_create"
+            []char: header "ff.h"
+            []char: signature "int ff_mutex_create ( int vol )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 398
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+                []char: item1 "if FF_FS_REENTRANT\t\t/* Sync functions */"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_20112cada1e07768:
+            []char: symbol "ff_mutex_delete"
+            []char: header "ff.h"
+            []char: signature "void ff_mutex_delete ( int vol )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 399
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+                []char: item1 "if FF_FS_REENTRANT\t\t/* Sync functions */"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_c9bc79d5ae9498a9:
+            []char: symbol "ff_mutex_give"
+            []char: header "ff.h"
+            []char: signature "void ff_mutex_give ( int vol )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 401
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+                []char: item1 "if FF_FS_REENTRANT\t\t/* Sync functions */"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_399423854342c596:
+            []char: symbol "ff_mutex_take"
+            []char: header "ff.h"
+            []char: signature "int ff_mutex_take ( int vol )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 400
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+                []char: item1 "if FF_FS_REENTRANT\t\t/* Sync functions */"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_a0eb8380a2094c06:
+            []char: symbol "ff_oem2uni"
+            []char: header "ff.h"
+            []char: signature "WCHAR ff_oem2uni ( WCHAR oem , WORD cp )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "WCHAR"
+            size_t: line 385
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+                []char: item1 "if FF_USE_LFN >= 1"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_97db878b74e3c424:
+            []char: symbol "ff_uni2oem"
+            []char: header "ff.h"
+            []char: signature "WCHAR ff_uni2oem ( DWORD uni , WORD cp )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "WCHAR"
+            size_t: line 386
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+                []char: item1 "if FF_USE_LFN >= 1"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_234f37c346faef77:
+            []char: symbol "ff_wtoupper"
+            []char: header "ff.h"
+            []char: signature "DWORD ff_wtoupper ( DWORD uni )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DWORD"
+            size_t: line 387
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+                []char: item1 "if FF_USE_LFN >= 1"
+            Targets:
+                []char: item0 "LMX::fatfs"
+        capi_6ece739b2b358b5c:
+            []char: symbol "get_fattime"
+            []char: header "ff.h"
+            []char: signature "DWORD get_fattime ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DWORD"
+            size_t: line 378
+            Conditions:
+                []char: item0 "ifndef FF_DEFINED"
+                []char: item1 "if !FF_FS_READONLY && !FF_FS_NORTC"
+            Targets:
+                []char: item0 "LMX::fatfs"

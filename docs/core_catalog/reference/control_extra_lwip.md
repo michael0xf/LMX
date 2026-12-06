@@ -1,8 +1,8 @@
 # control_extra:lwip
 
-[Первичный LMX-каталог](../catalog/control_extra_lwip.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Исходные декларации](../bindings/source/catalog/control_extra_lwip.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net](../bindings/net.lm2#L19968).
+Адаптеры: [net](../bindings/net.lm2#L15240).
 
 Версия: `2.2.2 development snapshot (header 2.2.2, exact commit below)`.
 Записей: **1256**; кандидатов вызова: **505**; scalar prototypes: **24**.
@@ -18,9 +18,8 @@ CMake: `LMX::lwip`.
 | function_macro | 692 |
 | template | 4 |
 
-Имена легко искать в секции `Entries`; первый элемент вложенного `spec` даёт индекс полной C-сигнатуры в `Signatures` (таблицы сгруппированы по 32 записи; формула поиска описана в формате). Все исходные позиции и варианты сохранены. Компонентные таблицы являются DATA, а не аргументами callable. Статус LMX runtime: `NOT_RUN`.
+[Справка по методам](../bindings/help/control_extra_lwip.md) содержит аргументы, описание, форму вызова и источники. Методы используют точные нативные типы и непосредственно вызывают `c.*`; исходная опись служит генерации и проверке происхождения. Доступность выбранного C-заголовка, профиля и реализации проверяется при сборке потребителя. Статус полного исполнения LMX: `NOT_RUN`.
 
-Для одной функции: `python3 tools/build_c_catalog.py --catalog-root . --emit-shim <capi_id> --shim-output /tmp/lmx_one.c` (из `docs/core_catalog`).
 
 ## Типизированные черновики 2026-11-29
 

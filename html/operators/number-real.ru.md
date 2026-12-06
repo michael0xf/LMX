@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libbf | [Справка](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L19171) | Двоичная арифметика с плавающей точкой произвольной точности. |
-| LibTomFloat | [Справка](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L21751) | Арифметика с плавающей точкой произвольной точности на целочисленных мантиссах LibTomMath. |
+| libbf | [Справка](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L14418) | Двоичная арифметика с плавающей точкой произвольной точности. |
+| LibTomFloat | [Справка](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L16450) | Арифметика с плавающей точкой произвольной точности на целочисленных мантиссах LibTomMath. |
 
 ## Содержание
 
@@ -37,24 +37,291 @@
 | `a`, `T` | Число, в которое записывается выбранная константа. |
 | `prec`, `flags` | Точность libbf в битах и режим округления/ограничения экспоненты. |
 
-- [`number\real\const_log2`](../../docs/core_catalog/bindings/number.lm2#L19738)
-- [`number\real\const_pi`](../../docs/core_catalog/bindings/number.lm2#L19743)
-- [`number\real\mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L21896)
-- [`number\real\mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L21901)
-- [`number\real\mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L21906)
-- [`number\real\mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L21911)
-- [`number\real\mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L21916)
-- [`number\real\mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L21799)
-- [`number\real\mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L21921)
-- [`number\real\mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L21926)
-- [`number\real\mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L21931)
-- [`number\real\mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L21936)
-- [`number\real\mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L21783)
-- [`number\real\mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L21941)
-- [`number\real\mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L21946)
-- [`number\real\mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L21951)
-- [`number\real\mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L21956)
-- [`number\real\mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L21788)
+- [`number\real\const_log2`](../../docs/core_catalog/bindings/number.lm2#L15054)
+
+  transcendental functions
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\const_log2(T := input_T; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L400) · [libbf.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L401)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_276b1f570ec2f057).
+
+- [`number\real\const_pi`](../../docs/core_catalog/bindings/number.lm2#L15061)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\const_pi(T := input_T; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L402)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_2b78612ef40998b3).
+
+- [`number\real\mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L16564)
+
+  constants
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_const_0(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_const_0.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_0.c#L15) · [tomfloat.h:42](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L42)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_f730f5dac6fc7c4d).
+
+- [`number\real\mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L16570)
+
+  1/Pi
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_const_1pi(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_const_1pi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_1pi.c#L1) · [tomfloat.h:56](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L56)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_98ca656df55090da).
+
+- [`number\real\mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L16576)
+
+  1/sqrt(2)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_const_1r2(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_const_1r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_1r2.c#L1) · [tomfloat.h:60](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L60)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7b0ed449f1d4ffcc).
+
+- [`number\real\mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L16582)
+
+  2/Pi
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_const_2pi(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_const_2pi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_2pi.c#L1) · [tomfloat.h:57](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L57)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7aa952d7cb6ac57f).
+
+- [`number\real\mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L16588)
+
+  2/sqrt(Pi)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_const_2rpi(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_const_2rpi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_2rpi.c#L1) · [tomfloat.h:58](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L58)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_c333f3df8b97b454).
+
+- [`number\real\mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L16499)
+
+  valid d
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_const_d(a := input_a; d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_const_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_d.c#L1) · [tomfloat.h:44](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L44)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_18a254230cc03683).
+
+- [`number\real\mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L16594)
+
+  math constants as they appear in math.h
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_const_e(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_const_e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_e.c#L1) · [tomfloat.h:48](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L48)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_a9c26559e130ddba).
+
+- [`number\real\mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L16600)
+
+  log_10 e
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_const_l10e(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_const_l10e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_l10e.c#L1) · [tomfloat.h:51](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L51)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_d4cf5f51443d88f1).
+
+- [`number\real\mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L16606)
+
+  log_2 e
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_const_l2e(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_const_l2e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_l2e.c#L1) · [tomfloat.h:50](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L50)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_02d37ba18de7d7bc).
+
+- [`number\real\mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L16612)
+
+  log_e 2
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_const_le2(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_const_le2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_le2.c#L1) · [tomfloat.h:52](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L52)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_007bc709b0f5f8a4).
+
+- [`number\real\mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L16480)
+
+  a = ln(b)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_const_ln_d(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_const_ln_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_ln_d.c#L1) · [tomfloat.h:45](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L45)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_3fbe6e72764f71ef).
+
+- [`number\real\mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L16618)
+
+  Pi
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_const_pi(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_const_pi.c:16](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_pi.c#L16) · [tomfloat.h:53](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L53)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_84bae14db7413476).
+
+- [`number\real\mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L16624)
+
+  Pi/2
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_const_pi2(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_const_pi2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_pi2.c#L1) · [tomfloat.h:54](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L54)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_e8c0c280fa256be8).
+
+- [`number\real\mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L16630)
+
+  Pi/4
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_const_pi4(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_const_pi4.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_pi4.c#L1) · [tomfloat.h:55](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L55)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_375b1c9ba8112b5c).
+
+- [`number\real\mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L16636)
+
+  sqrt(2)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_const_r2(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_const_r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_r2.c#L1) · [tomfloat.h:59](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L59)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_8a841622c7c8fd55).
+
+- [`number\real\mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L16487)
+
+  a = sqrt(b);
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_const_sqrt_d(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_const_sqrt_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_sqrt_d.c#L1) · [tomfloat.h:46](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L46)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_fc0c8b3f89779159).
 
 <a id="purpose-conversion"></a>
 ## Преобразование и форматирование
@@ -73,50 +340,623 @@
 | `val`, `d`, `is_neg`, `c` | Обычное число или байт для записи; `is_neg` задаёт знак нуля или бесконечности. В `unicode_to_utf8` аргумент `c` — код Unicode. |
 | `p`, `max_len`, `pp` | Начало UTF-8, доступное число байт и выходной адрес следующего символа в `unicode_from_utf8`. |
 
-- [`number\real\atof`](../../docs/core_catalog/bindings/number.lm2#L19806)
-- [`number\real\atof2`](../../docs/core_catalog/bindings/number.lm2#L19823)
-- [`number\real\ftoa`](../../docs/core_catalog/bindings/number.lm2#L19470)
-- [`number\real\get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L20449)
-- [`number\real\get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L20145)
-- [`number\real\get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L19342)
-- [`number\real\get_float64`](../../docs/core_catalog/bindings/number.lm2#L19790)
-- [`number\real\get_int32`](../../docs/core_catalog/bindings/number.lm2#L19450)
-- [`number\real\get_int64`](../../docs/core_catalog/bindings/number.lm2#L19455)
-- [`number\real\get_uint64`](../../docs/core_catalog/bindings/number.lm2#L19245)
-- [`number\real\print_str`](../../docs/core_catalog/bindings/number.lm2#L19277)
-- [`number\real\set`](../../docs/core_catalog/bindings/number.lm2#L20297)
-- [`number\real\set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L19177)
-- [`number\real\set_float64`](../../docs/core_catalog/bindings/number.lm2#L19620)
-- [`number\real\set_inf`](../../docs/core_catalog/bindings/number.lm2#L19659)
-- [`number\real\set_nan`](../../docs/core_catalog/bindings/number.lm2#L20261)
-- [`number\real\set_si`](../../docs/core_catalog/bindings/number.lm2#L19637)
-- [`number\real\set_ui`](../../docs/core_catalog/bindings/number.lm2#L20119)
-- [`number\real\set_zero`](../../docs/core_catalog/bindings/number.lm2#L19664)
-- [`number\real\dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L20379)
-- [`number\real\dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L20384)
-- [`number\real\dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L20389)
-- [`number\real\dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L19329)
-- [`number\real\dbuf_printf`](../../docs/core_catalog/bindings/number.lm2#L19316)
-- [`number\real\dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L19425)
-- [`number\real\dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L19550)
-- [`number\real\dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L19573)
-- [`number\real\dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L19596)
-- [`number\real\dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L20411)
-- [`number\real\dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L19513)
-- [`number\real\dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L19538)
-- [`number\real\get_u16`](../../docs/core_catalog/bindings/number.lm2#L20433)
-- [`number\real\get_u32`](../../docs/core_catalog/bindings/number.lm2#L20438)
-- [`number\real\mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L19354)
-- [`number\real\mpf_from_string`](../../docs/core_catalog/bindings/number.lm2#L21880)
-- [`number\real\mpf_to_string`](../../docs/core_catalog/bindings/number.lm2#L21867)
-- [`number\real\pstrcat`](../../docs/core_catalog/bindings/number.lm2#L19204)
-- [`number\real\pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L19216)
-- [`number\real\put_u16`](../../docs/core_catalog/bindings/number.lm2#L19561)
-- [`number\real\put_u32`](../../docs/core_catalog/bindings/number.lm2#L19584)
-- [`number\real\strstart`](../../docs/core_catalog/bindings/number.lm2#L20423)
-- [`number\real\unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L19228)
-- [`number\real\unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L19608)
+- [`number\real\atof`](../../docs/core_catalog/bindings/number.lm2#L15427)
 
+  return the exponent separately
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\atof(a := input_a; str := input_str; pnext := input_pnext; radix := input_radix; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L315) · [libbf.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L318)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9f888009c89e55f5).
+
+- [`number\real\atof2`](../../docs/core_catalog/bindings/number.lm2#L15560)
+
+  this version accepts prec = BF_PREC_INF and returns the radix exponent
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\atof2(r := input_r; pexponent := input_pexponent; str := input_str; pnext := input_pnext; radix := input_radix; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:3148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L3148) · [libbf.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L320)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9b76c8a8c91e5e13).
+
+- [`number\real\ftoa`](../../docs/core_catalog/bindings/number.lm2#L16063)
+
+  return "Infinity" instead of "Inf" and add a "+" for positive exponents
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\ftoa(plen := input_plen; a := input_a; radix := input_radix; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L368) · [libbf.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L372)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0572138ef2b679cb).
+
+- [`number\real\get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L14426)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\get_exp_bits(flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L152)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_c6f7119684b5d039).
+
+- [`number\real\get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L14448)
+
+  Return e such as a=m*2^e with m odd integer. return 0 if a is zero, Infinite or Nan.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\get_exp_min(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:1637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1637) · [libbf.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L303)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_db382467ffe60684).
+
+- [`number\real\get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L16044)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\get_fft_size(pdpl := input_pdpl; pnb_mods := input_pnb_mods; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L385)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_191ddf7f12270312).
+
+- [`number\real\get_float64`](../../docs/core_catalog/bindings/number.lm2#L14694)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\get_float64(a := input_a; pres := input_pres; rnd_mode := input_rnd_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L261)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_89460ca5a3853585).
+
+- [`number\real\get_int32`](../../docs/core_catalog/bindings/number.lm2#L16016)
+
+  modulo 2^n instead of saturation. NaN and infinity return 0
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\get_int32(pres := input_pres; a := input_a; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:2550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2550) · [libbf.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L375)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b9755024318ed55b).
+
+- [`number\real\get_int64`](../../docs/core_catalog/bindings/number.lm2#L15872)
+
+  The rounding mode is always BF_RNDZ. Return BF_ST_OVERFLOW if there is an overflow and 0 otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\get_int64(pres := input_pres; a := input_a; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:2594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2594) · [libbf.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L378)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_26de958ce1107171).
+
+- [`number\real\get_uint64`](../../docs/core_catalog/bindings/number.lm2#L15939)
+
+  The rounding mode is always BF_RNDZ. Return BF_ST_INVALID_OP if there is an overflow and 0 otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\get_uint64(pres := input_pres; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:2655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2655) · [libbf.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L379)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b8dfab4e78b286c6).
+
+- [`number\real\print_str`](../../docs/core_catalog/bindings/number.lm2#L14706)
+
+  for debugging
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\print_str(str := input_str; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L729) · [libbf.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L383)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e0f2b0069ed0f28b).
+
+- [`number\real\set`](../../docs/core_catalog/bindings/number.lm2#L15102)
+
+  return 0 or BF_ST_MEM_ERROR
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\set(r := input_r; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L302) · [libbf.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L259)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_543d821aaf9341eb).
+
+- [`number\real\set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L14650)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\set_exp_bits(n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L162)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0ea20f78ba9de14b).
+
+- [`number\real\set_float64`](../../docs/core_catalog/bindings/number.lm2#L15469)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\set_float64(a := input_a; d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L262)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0542aec3f2a72265).
+
+- [`number\real\set_inf`](../../docs/core_catalog/bindings/number.lm2#L15480)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\set_inf(r := input_r; is_neg := input_is_neg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L258)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_81af920de0f98e69).
+
+- [`number\real\set_nan`](../../docs/core_catalog/bindings/number.lm2#L16136)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\set_nan(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L256)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5dc00a71ef0d0230).
+
+- [`number\real\set_si`](../../docs/core_catalog/bindings/number.lm2#L15026)
+
+  return 0 or BF_ST_MEM_ERROR
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\set_si(r := input_r; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L267) · [libbf.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L255)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_ebccf2b4e5b03801).
+
+- [`number\real\set_ui`](../../docs/core_catalog/bindings/number.lm2#L15457)
+
+  return 0 or BF_ST_MEM_ERROR
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\set_ui(r := input_r; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L226) · [libbf.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L254)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e05ec20c7410f2ac).
+
+- [`number\real\set_zero`](../../docs/core_catalog/bindings/number.lm2#L15486)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\set_zero(r := input_r; is_neg := input_is_neg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L257)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_efc90be011d59ffa).
+
+- [`number\real\dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L16089)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\dbuf_error(s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L168)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_daeafcb0e886021c).
+
+- [`number\real\dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L16097)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\dbuf_free(s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L167)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_24734d37f4d63c22).
+
+- [`number\real\dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L16102)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\dbuf_init(s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L150)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b6e8d4bacefbee34).
+
+- [`number\real\dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L14854)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\dbuf_init2(s := input_s; opaque := input_opaque; realloc_func := input_realloc_func)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L151)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_37d4e8eb69b291fe).
+
+- [`number\real\dbuf_printf`](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cc04122f1d3d5c9e)
+
+  **Форма вызова:** variadic arguments require a finite typed specialization; result: unbalanced C declarator
+
+  Источник: [cutils.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L165)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cc04122f1d3d5c9e).
+
+- [`number\real\dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L14805)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\dbuf_put(s := input_s; data := input_data; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L154)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_db5f88b4de481195).
+
+- [`number\real\dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L14817)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\dbuf_put_u16(s := input_s; val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L161)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d587c69df2190991).
+
+- [`number\real\dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L14829)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\dbuf_put_u32(s := input_s; val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L157)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9d21cf271e0c05b3).
+
+- [`number\real\dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L14841)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\dbuf_putc(s := input_s; c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4db99230635cbedd).
+
+- [`number\real\dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L14791)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\dbuf_putstr(s := input_s; str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L156)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f5a681b15b72a573).
+
+- [`number\real\dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L14867)
+
+  return < 0 if error
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\dbuf_realloc(s := input_s; new_size := input_new_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.c#L160) · [cutils.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L152)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_ba894702a7d1b1cf).
+
+- [`number\real\dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L14883)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\dbuf_write(s := input_s; offset := input_offset; data := input_data; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L153)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_089d2c3ccf35cb00).
+
+- [`number\real\get_u16`](../../docs/core_catalog/bindings/number.lm2#L14583)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\get_u16(tab := input_tab)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L129)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b2b9719a77e881b7).
+
+- [`number\real\get_u32`](../../docs/core_catalog/bindings/number.lm2#L14588)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\get_u32(tab := input_tab)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L119)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a1bf1a3f0c71b441).
+
+- [`number\real\mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L14746)
+
+  the following functions are exported for testing only.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\mp_print_str(str := input_str; tab := input_tab; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L381) · [libbf.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L382)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5bbfe1a319d1ffab).
+
+- [`number\real\mpf_from_string`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_5abf8394302bb334)
+
+  **Форма вызова:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+
+  Источник: [tomfloat.h:103](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L103)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_5abf8394302bb334).
+
+- [`number\real\mpf_to_string`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7ddf466f5c2f9226)
+
+  ASCII <=> mp_float conversions
+
+  **Форма вызова:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+
+  Источник: [tomfloat.h:101](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L101) · [tomfloat.h:102](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L102)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7ddf466f5c2f9226).
+
+- [`number\real\pstrcat`](../../docs/core_catalog/bindings/number.lm2#L15989)
+
+  strcat and truncate.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\pstrcat(buf := input_buf; buf_size := input_buf_size; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.c#L47) · [cutils.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L58)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4700be90f5073a78).
+
+- [`number\real\pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L16001)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\pstrcpy(buf := input_buf; buf_size := input_buf_size; str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L57)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4b70cc672378faa6).
+
+- [`number\real\put_u16`](../../docs/core_catalog/bindings/number.lm2#L15950)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\put_u16(tab := input_tab; val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L134)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1de74354ee1a02fa).
+
+- [`number\real\put_u32`](../../docs/core_catalog/bindings/number.lm2#L15961)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\put_u32(tab := input_tab; val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L124)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f06e09c4c96a910f).
+
+- [`number\real\strstart`](../../docs/core_catalog/bindings/number.lm2#L14732)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\strstart(str := input_str; val := input_val; ptr := input_ptr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L59)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e4216f6ad082ba4b).
+
+- [`number\real\unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L14761)
+
+  return -1 if error. *pp is not updated in this case. max_len must be >= 1.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\unicode_from_utf8(p := input_p; max_len := input_max_len; pp := input_pp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.c#L102) · [cutils.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L176)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d828f607eb066697).
+
+- [`number\real\unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L15974)
+
+  Note: at most 21 bits are encoded. At most UTF8_CHAR_LEN_MAX bytes are output.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\unicode_to_utf8(buf := input_buf; c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.c#L73) · [cutils.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L175)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d7e23a9e8940c7b4).
 
 <a id="family-decimal"></a>
 ### Десятичные значения
@@ -129,19 +969,181 @@
 | `prec`, `flags` | Точность десятичных вычислений — в десятичных цифрах; у `bfdec_to_f` результат двоичный и точность задаётся в битах. Для вывода `flags` выбирает формат, а `prec` — число значащих или дробных цифр. |
 | `is_neg` | Знак задаваемого нуля или бесконечности. |
 
-- [`number\real\bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L19838)
-- [`number\real\bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L19926)
-- [`number\real\bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L19484)
-- [`number\real\bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L19240)
-- [`number\real\bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L19272)
-- [`number\real\bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L20282)
-- [`number\real\bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L19649)
-- [`number\real\bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L20246)
-- [`number\real\bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L19632)
-- [`number\real\bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L20114)
-- [`number\real\bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L19654)
-- [`number\real\bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L19936)
+- [`number\real\bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L15793)
 
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_atof(r := input_r; str := input_str; pnext := input_pnext; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L523)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0a9fc8a04ca610a5).
+
+- [`number\real\bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L15630)
+
+  convert a binary float to decimal float.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_from_f(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:7242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7242) · [libbf.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L526)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_8cde6e90baae9fd4).
+
+- [`number\real\bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L16079)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_ftoa(plen := input_plen; a := input_a; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L522)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5e8f3d6fcfbc7438).
+
+- [`number\real\bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L16030)
+
+  The rounding mode is always BF_RNDZ. Return BF_ST_OVERFLOW if there is an overflow and 0 otherwise. No memory error is possible.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_get_int32(pres := input_pres; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:7136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7136) · [libbf.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L519)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_bbefd6dc01cb1250).
+
+- [`number\real\bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L14718)
+
+  for debugging
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_print_str(str := input_str; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:6251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L6251) · [libbf.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L530)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d518c77c391450a3).
+
+- [`number\real\bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L15642)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_set(r := input_r; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L467)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_3e68d59ab265b450).
+
+- [`number\real\bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L15816)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_set_inf(r := input_r; is_neg := input_is_neg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L463)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d223ca9914128778).
+
+- [`number\real\bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L16166)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_set_nan(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L455)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9dac58158323e931).
+
+- [`number\real\bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L15572)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_set_si(r := input_r; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L453)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_7991ddc3b763cefa).
+
+- [`number\real\bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L15805)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_set_ui(r := input_r; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L452)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cf16cf534f9875f5).
+
+- [`number\real\bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L15822)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_set_zero(r := input_r; is_neg := input_is_neg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L459)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_84db3940ff82e735).
+
+- [`number\real\bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L15406)
+
+  convert a decimal float to binary float.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_to_f(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:7216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7216) · [libbf.h:525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L525)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4fba6d3872f296b5).
 
 <a id="purpose-comparison"></a>
 ## Сравнение и классификация чисел
@@ -151,98 +1153,451 @@
 | `a`, `b` | Числа для сравнения или проверки свойства. |
 | `val`, `min_val`, `max_val`, `res` | Малое значение, границы интервала и отдельное место результата в соответствующих формах. |
 
-- [`number\real\cmp`](../../docs/core_catalog/bindings/number.lm2#L20201)
-- [`number\real\cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L20206)
-- [`number\real\cmp_full`](../../docs/core_catalog/bindings/number.lm2#L20211)
-- [`number\real\cmp_le`](../../docs/core_catalog/bindings/number.lm2#L20216)
-- [`number\real\cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L20221)
-- [`number\real\cmpu`](../../docs/core_catalog/bindings/number.lm2#L20226)
-- [`number\real\is_finite`](../../docs/core_catalog/bindings/number.lm2#L20150)
-- [`number\real\is_nan`](../../docs/core_catalog/bindings/number.lm2#L20155)
-- [`number\real\is_zero`](../../docs/core_catalog/bindings/number.lm2#L20160)
-- [`number\real\isqrt`](../../docs/core_catalog/bindings/number.lm2#L20342)
-- [`number\real\max`](../../docs/core_catalog/bindings/number.lm2#L20353)
-- [`number\real\min`](../../docs/core_catalog/bindings/number.lm2#L20358)
-- [`number\real\bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L20171)
-- [`number\real\bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L20176)
-- [`number\real\bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L20181)
-- [`number\real\bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L20186)
-- [`number\real\bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L20191)
-- [`number\real\bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L20196)
-- [`number\real\bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L20130)
-- [`number\real\bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L20135)
-- [`number\real\bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L20140)
-- [`number\real\clamp_int`](../../docs/core_catalog/bindings/number.lm2#L20486)
-- [`number\real\max_int`](../../docs/core_catalog/bindings/number.lm2#L20476)
-- [`number\real\min_int`](../../docs/core_catalog/bindings/number.lm2#L20478)
-- [`number\real\mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L21997)
-- [`number\real\mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L21855)
+- [`number\real\cmp`](../../docs/core_catalog/bindings/number.lm2#L14480)
+
+  Standard floating point comparison: return 2 if one of the operands is NaN (unordered) or -1, 0, 1 depending on the ordering assuming -0 == +0
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\cmp(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L803) · [libbf.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L266)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_da0b7b16007e4fd2).
+
+- [`number\real\cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L14486)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\cmp_eq(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L267)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_72d483ccc0f6925a).
+
+- [`number\real\cmp_full`](../../docs/core_catalog/bindings/number.lm2#L14493)
+
+  Full order: -0 < 0, NaN == NaN and NaN is larger than all other numbers
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\cmp_full(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L781) · [libbf.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L265)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_6e56743d98b2dc2f).
+
+- [`number\real\cmp_le`](../../docs/core_catalog/bindings/number.lm2#L14499)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\cmp_le(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L272)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e0ed8d93d89cac66).
+
+- [`number\real\cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L14505)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\cmp_lt(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L277)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_18388a5dd92e3c90).
+
+- [`number\real\cmpu`](../../docs/core_catalog/bindings/number.lm2#L14512)
+
+  compare the absolute value of 'a' and 'b'. Return < 0 if a < b, 0 if a = b and > 0 otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\cmpu(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L754) · [libbf.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L264)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d932f4d8cc7c673e).
+
+- [`number\real\is_finite`](../../docs/core_catalog/bindings/number.lm2#L14457)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\is_finite(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L234)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_858e9215d96658f9).
+
+- [`number\real\is_nan`](../../docs/core_catalog/bindings/number.lm2#L14462)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\is_nan(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L239)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b7b6b7def5381422).
+
+- [`number\real\is_zero`](../../docs/core_catalog/bindings/number.lm2#L14467)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\is_zero(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L244)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_68347bd44ec60f0b).
+
+- [`number\real\isqrt`](../../docs/core_catalog/bindings/number.lm2#L14437)
+
+  return floor(sqrt(a))
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\isqrt(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:1949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1949) · [libbf.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L398)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_345ed07460974413).
+
+- [`number\real\max`](../../docs/core_catalog/bindings/number.lm2#L14600)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\max(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L178)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5f942455c6375ec8).
+
+- [`number\real\min`](../../docs/core_catalog/bindings/number.lm2#L14606)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\min(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L186)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_ceea2093a7c26836).
+
+- [`number\real\bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L14543)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_cmp(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L483)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_68748a2e4fed1df8).
+
+- [`number\real\bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L14549)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_cmp_eq(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L487)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_daef5b9c45617055).
+
+- [`number\real\bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L14555)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_cmp_full(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L479)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_c96fa220e2ed13c5).
+
+- [`number\real\bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L14561)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_cmp_le(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L491)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9ff606d07da55da3).
+
+- [`number\real\bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L14567)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_cmp_lt(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L495)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_7c021c27ea610efb).
+
+- [`number\real\bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L14573)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_cmpu(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L475)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0eee2c75869d4b56).
+
+- [`number\real\bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L14522)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_is_finite(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L432)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1c24b4caa6fbd56d).
+
+- [`number\real\bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L14527)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_is_nan(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L437)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_99e98c85bda73cb1).
+
+- [`number\real\bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L14532)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_is_zero(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L442)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_63cae543134b0467).
+
+- [`number\real\clamp_int`](../../docs/core_catalog/bindings/number.lm2#L14663)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\clamp_int(val := input_val; min_val := input_min_val; max_val := input_max_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L77)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_50ad8168b6ceb3ba).
+
+- [`number\real\max_int`](../../docs/core_catalog/bindings/number.lm2#L14635)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\max_int(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L61)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e2197016912d4fff).
+
+- [`number\real\min_int`](../../docs/core_catalog/bindings/number.lm2#L14641)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\min_int(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L69)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5b4d32ac5267f622).
+
+- [`number\real\mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L16697)
+
+  compares
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_cmp(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_cmp.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_cmp.c#L1) · [tomfloat.h:80](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L80)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_48095c3c0ba9665c).
+
+- [`number\real\mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L16553)
+
+  LibTomFloat, multiple-precision floating-point library
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_cmp_d(a := input_a; b := input_b; res := input_res)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_cmp_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_cmp_d.c#L1) · [tomfloat.h:82](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L82)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2f9408b56a46ad38).
 
 <a id="example-capi_da0b7b16007e4fd2"></a>
-### Пример: `number\real\cmp`
+### Шаблон вызова: `number\real\cmp`
 
 Сравнение конечных значений LibBF 2 и 3.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635: a
+        c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635: b
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: number\real\libbf\prepared\cmp(request := activeRequest)
+            return: number\real\cmp(a := a; b := b)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_a` | Живой `bf_t`, установленный ровно в 2 через `bf_set_ui` после `bf_init`. |
-| `arg_b` | Живой `bf_t` в том же корректном контексте выделения памяти, установленный ровно в 3. |
+| `a` | A live bf_t set exactly to 2 with bf_set_ui after bf_init. |
+| `b` | A live bf_t in the same valid allocation context, set exactly to 3. |
 
-Условия примера:
+Условия этого примера:
 
-- Пример проверяет обе инициализации и установки значений. Значения не содержат NaN и бесконечности.
-- Сравнение заимствует оба значения. Вызовите `bf_delete` для каждого до завершения владеющего ими контекста.
+- The fixture checks both initializations and setters; the values contain neither NaN nor infinity.
+- The comparison borrows both values. Call bf_delete for each before ending its owning context.
 
-В проверке примера ожидается: `-1`.
+Проверка ожидает нативный результат: `-1`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lmx#L50) · [Тест на LMX](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lmx#L66)
+[Пример LMX](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2#L65)
 
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="example-capi_48095c3c0ba9665c"></a>
-### Пример: `number\real\mpf_cmp`
+### Шаблон вызова: `number\real\mpf_cmp`
 
 Сравнение нормализованных конечных mp_float 1 и 2 с одинаковой точностью.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        @c.mp_float: a
+        @c.mp_float: b
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: number\real\libtomfloat\prepared\mpf_cmp(request := activeRequest)
+            return: number\real\mpf_cmp(a := a; b := b)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_a` | Инициализированный нормализованный `mp_float`, представляющий ровно 1. |
-| `arg_b` | Инициализированный нормализованный `mp_float`, представляющий ровно 2 с той же точностью. |
+| `a` | An initialized normalized mp_float representing exactly 1. |
+| `b` | An initialized normalized mp_float representing exactly 2 at the same precision. |
 
-Условия примера:
+Условия этого примера:
 
-- Используйте ABI LibTomMath, соответствующий этой сборке LibTomFloat. Подготовьте оба значения успешными вызовами функций установки библиотеки.
-- После сравнения пример очищает оба значения `mp_float`; сравнение не передаёт владение.
+- Use the retained LibTomMath ABI with this LibTomFloat build; prepare both values with successful library setters.
+- The fixture clears both mp_float values after comparison; the comparison does not transfer ownership.
 
-В проверке примера ожидается: `-1`.
+Проверка ожидает нативный результат: `-1`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lmx#L50) · [Тест на LMX](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lmx#L66)
+[Пример LMX](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2#L65)
 
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="purpose-arithmetic"></a>
 ## Арифметика
@@ -260,39 +1615,493 @@ Examples:
 | `op1`, `op2`, `op1_size`, `op2_size`, `n`, `carry` | Для целых по машинным разрядам: входные массивы и длины в `limb_t`; `mp_add` читает по `n` разрядов и входной перенос `carry`. |
 | `res`, `result`, `tab`, `tabr`, `taba` | `res`/`result` получают сумму/произведение; `mp_add_ui` изменяет `tab`. `mp_recip` читает `n` разрядов `taba` и пишет `n+1` разрядов в `tabr`. |
 
-- [`number\real\add`](../../docs/core_catalog/bindings/number.lm2#L19981)
-- [`number\real\add_si`](../../docs/core_catalog/bindings/number.lm2#L19853)
-- [`number\real\div`](../../docs/core_catalog/bindings/number.lm2#L20006)
-- [`number\real\divrem`](../../docs/core_catalog/bindings/number.lm2#L20087)
-- [`number\real\mul`](../../docs/core_catalog/bindings/number.lm2#L20011)
-- [`number\real\mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L19725)
-- [`number\real\mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L19191)
-- [`number\real\mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L19897)
-- [`number\real\mul_si`](../../docs/core_catalog/bindings/number.lm2#L19868)
-- [`number\real\mul_ui`](../../docs/core_catalog/bindings/number.lm2#L20102)
-- [`number\real\neg`](../../docs/core_catalog/bindings/number.lm2#L20256)
-- [`number\real\rem`](../../docs/core_catalog/bindings/number.lm2#L20065)
-- [`number\real\remquo`](../../docs/core_catalog/bindings/number.lm2#L19501)
-- [`number\real\sub`](../../docs/core_catalog/bindings/number.lm2#L20016)
-- [`number\real\mp_add`](../../docs/core_catalog/bindings/number.lm2#L19369)
-- [`number\real\mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L19303)
-- [`number\real\mp_mul`](../../docs/core_catalog/bindings/number.lm2#L19385)
-- [`number\real\mp_recip`](../../docs/core_catalog/bindings/number.lm2#L19399)
-- [`number\real\mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L21977)
-- [`number\real\mpf_add`](../../docs/core_catalog/bindings/number.lm2#L22079)
-- [`number\real\mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L21828)
-- [`number\real\mpf_div`](../../docs/core_catalog/bindings/number.lm2#L22084)
-- [`number\real\mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L22007)
-- [`number\real\mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L21833)
-- [`number\real\mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L22027)
-- [`number\real\mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L22089)
-- [`number\real\mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L22042)
-- [`number\real\mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L21838)
-- [`number\real\mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L22047)
-- [`number\real\mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L22057)
-- [`number\real\mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L22099)
-- [`number\real\mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L21843)
+- [`number\real\add`](../../docs/core_catalog/bindings/number.lm2#L15282)
 
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\add(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L282)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_40fbf3b4bdad0bea).
+
+- [`number\real\add_si`](../../docs/core_catalog/bindings/number.lm2#L15362)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\add_si(r := input_r; a := input_a; b1 := input_b1; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L284)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_11151dd089183532).
+
+- [`number\real\div`](../../docs/core_catalog/bindings/number.lm2#L15291)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\div(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L290)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b8f10be2d77b158a).
+
+- [`number\real\divrem`](../../docs/core_catalog/bindings/number.lm2#L15537)
+
+  division and remainder.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\divrem(q := input_q; r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags; rnd_mode := input_rnd_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:1743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1743) · [libbf.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L292)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1035c68376448cbb).
+
+- [`number\real\mul`](../../docs/core_catalog/bindings/number.lm2#L15300)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\mul(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L285)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b8b79c72bfa05c6e).
+
+- [`number\real\mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L15444)
+
+  multiply 'r' by 2^e
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\mul_2exp(r := input_r; e := input_e; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:1624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1624) · [libbf.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L289)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_30083e3c852a611f).
+
+- [`number\real\mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L14779)
+
+  compute floor(a*b) or ceil(a*b) with b = log2(radix) or b=1/log2(radix). For is_inv = 0, strict accuracy is not guaranteed when radix is not a power of two.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\mul_log2_radix(a1 := input_a1; radix := input_radix; is_inv := input_is_inv; is_ceil1 := input_is_ceil1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:3331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L3331) · [libbf.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L388)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_20ae7197e6d55e04).
+
+- [`number\real\mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L15153)
+
+  compute and round T * radix^expn.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\mul_pow_radix(r := input_r; T := input_T; radix := input_radix; expn := input_expn; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:2774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2774) · [libbf.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L325)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f8d9dbe3a5deb830).
+
+- [`number\real\mul_si`](../../docs/core_catalog/bindings/number.lm2#L15371)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\mul_si(r := input_r; a := input_a; b1 := input_b1; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L287)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1c0a505e70244aa1).
+
+- [`number\real\mul_ui`](../../docs/core_catalog/bindings/number.lm2#L15389)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\mul_ui(r := input_r; a := input_a; b1 := input_b1; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L286)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_692e7d836ebc10c9).
+
+- [`number\real\neg`](../../docs/core_catalog/bindings/number.lm2#L16131)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\neg(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L229)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_3757aac35f030522).
+
+- [`number\real\rem`](../../docs/core_catalog/bindings/number.lm2#L15132)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\rem(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags; rnd_mode := input_rnd_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L294)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_2f8afe2a7c6198aa).
+
+- [`number\real\remquo`](../../docs/core_catalog/bindings/number.lm2#L15926)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\remquo(pq := input_pq; r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags; rnd_mode := input_rnd_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L296)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_8a660ec350654cc7).
+
+- [`number\real\sub`](../../docs/core_catalog/bindings/number.lm2#L15309)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\sub(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L283)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a57b85c5788a183e).
+
+- [`number\real\mp_add`](../../docs/core_catalog/bindings/number.lm2#L15904)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\mp_add(res := input_res; op1 := input_op1; op2 := input_op2; n := input_n; carry := input_carry)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L393)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_8312182933c41b88).
+
+- [`number\real\mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L15886)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\mp_add_ui(tab := input_tab; b := input_b; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L395)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f6eec8629a9d1111).
+
+- [`number\real\mp_mul`](../../docs/core_catalog/bindings/number.lm2#L14983)
+
+  XXX: change API so that result can be allocated
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\mp_mul(s := input_s; result := input_result; op1 := input_op1; op1_size := input_op1_size; op2 := input_op2; op2_size := input_op2_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:1193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1193) · [libbf.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L390)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cdfa10d0667a4a68).
+
+- [`number\real\mp_recip`](../../docs/core_catalog/bindings/number.lm2#L14962)
+
+  compute r=B^(2*n)/a such as a*r < B^(2*n) < a*r + 2 with n >= 1. 'a' has n limbs with a[n-1] >= B/2 and 'r' has n+1 limbs with r[n] = 1.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\mp_recip(s := input_s; tabr := input_tabr; taba := input_taba; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1362) · [libbf.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L397)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e648f88c0ca0576a).
+
+- [`number\real\mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L16669)
+
+  sign operators
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_abs(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_abs.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_abs.c#L1) · [tomfloat.h:62](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L62)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_87cafad4034d4a0a).
+
+- [`number\real\mpf_add`](../../docs/core_catalog/bindings/number.lm2#L16813)
+
+  c = a + b
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_add(a := input_a; b := input_b; c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_add.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_add.c#L1) · [tomfloat.h:69](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L69)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_ffcea5ccf6129986).
+
+- [`number\real\mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L16514)
+
+  c = a + b
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_add_d(a := input_a; b := input_b; c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_add_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_add_d.c#L1) · [tomfloat.h:75](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L75)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_f44fa6912feb2c9e).
+
+- [`number\real\mpf_div`](../../docs/core_catalog/bindings/number.lm2#L16821)
+
+  c = a / b
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_div(a := input_a; b := input_b; c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_div.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_div.c#L1) · [tomfloat.h:72](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L72)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_03ccb17d61954630).
+
+- [`number\real\mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L16711)
+
+  b = a/2
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_div_2(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_div_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_div_2.c#L1) · [tomfloat.h:68](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L68)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_0aa63fe908b6a181).
+
+- [`number\real\mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L16522)
+
+  c = a / b
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_div_d(a := input_a; b := input_b; c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_div_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_div_d.c#L1) · [tomfloat.h:78](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L78)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2744afd3163b7aa4).
+
+- [`number\real\mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L16732)
+
+  b = 1/a
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_inv(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_inv.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_inv.c#L15) · [tomfloat.h:90](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L90)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_19dc811c7ef17da6).
+
+- [`number\real\mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L16829)
+
+  c = a * b
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_mul(a := input_a; b := input_b; c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_mul.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_mul.c#L1) · [tomfloat.h:71](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L71)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2186c8ebda070eb5).
+
+- [`number\real\mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L16753)
+
+  basic math
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_mul_2(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_mul_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_mul_2.c#L1) · [tomfloat.h:66](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L66)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_e6f12c286aebde9a).
+
+- [`number\real\mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L16530)
+
+  c = a * b
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_mul_d(a := input_a; b := input_b; c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_mul_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_mul_d.c#L1) · [tomfloat.h:77](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L77)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_e6c67d24cd0d5706).
+
+- [`number\real\mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L16760)
+
+  negation
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_neg(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_neg.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_neg.c#L1) · [tomfloat.h:64](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L64)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_9df98605170586f7).
+
+- [`number\real\mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L16774)
+
+  b = a^2
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_sqr(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_sqr.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sqr.c#L1) · [tomfloat.h:73](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L73)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_f6f51896f924bded).
+
+- [`number\real\mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L16845)
+
+  c = a - b
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_sub(a := input_a; b := input_b; c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_sub.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sub.c#L1) · [tomfloat.h:70](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L70)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_12cbe832d8704371).
+
+- [`number\real\mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L16538)
+
+  c = a - b
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_sub_d(a := input_a; b := input_b; c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_sub_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sub_d.c#L1) · [tomfloat.h:76](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L76)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_82f606dc7085092e).
 
 <a id="family-decimal-2"></a>
 ### Десятичные значения
@@ -304,16 +2113,133 @@ Examples:
 | `prec` | Точность результата в десятичных цифрах. |
 | `flags`, `rnd_mode` | Режим округления и ограничения представления результата. |
 
-- [`number\real\bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L19986)
-- [`number\real\bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L19858)
-- [`number\real\bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L19991)
-- [`number\real\bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L20082)
-- [`number\real\bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L19996)
-- [`number\real\bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L19863)
-- [`number\real\bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L20241)
-- [`number\real\bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L20060)
-- [`number\real\bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L20001)
+- [`number\real\bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L15701)
 
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_add(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L500)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b935cc3e8bb22c57).
+
+- [`number\real\bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L15766)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_add_si(r := input_r; a := input_a; b1 := input_b1; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L504)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4f2f6e001edf7d6d).
+
+- [`number\real\bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L15710)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_div(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L510)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_6dd19e96cf628012).
+
+- [`number\real\bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L15857)
+
+  division and remainder.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_divrem(q := input_q; r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags; rnd_mode := input_rnd_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:6923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L6923) · [libbf.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L512)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_edd2de0aa5e8c2c8).
+
+- [`number\real\bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L15719)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_mul(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L506)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f0bdfa54c8acb96c).
+
+- [`number\real\bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L15775)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_mul_si(r := input_r; a := input_a; b1 := input_b1; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L508)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_8d9f06075530acf5).
+
+- [`number\real\bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L16161)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_neg(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L427)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_ec0d3338f87c168e).
+
+- [`number\real\bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L15748)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_rem(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags; rnd_mode := input_rnd_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L514)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5db9bb540f23fe41).
+
+- [`number\real\bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L15728)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_sub(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L502)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4d2a7af96201d181).
 
 <a id="purpose-bits"></a>
 ## Битовые операции и сдвиги
@@ -323,13 +2249,117 @@ Examples:
 | `a`, `b` | Входные целочисленные значения. `clz32`/`clz64` и `ctz32`/`ctz64` принимают машинное слово `a`. |
 | `r` | Результат побитовой операции над `a` и `b`. |
 
-- [`number\real\logic_or`](../../docs/core_catalog/bindings/number.lm2#L20314)
-- [`number\real\logic_and`](../../docs/core_catalog/bindings/number.lm2#L20309)
-- [`number\real\logic_xor`](../../docs/core_catalog/bindings/number.lm2#L20319)
-- [`number\real\clz32`](../../docs/core_catalog/bindings/number.lm2#L21519)
-- [`number\real\clz64`](../../docs/core_catalog/bindings/number.lm2#L20460)
-- [`number\real\ctz32`](../../docs/core_catalog/bindings/number.lm2#L21521)
-- [`number\real\ctz64`](../../docs/core_catalog/bindings/number.lm2#L20465)
+- [`number\real\logic_or`](../../docs/core_catalog/bindings/number.lm2#L15176)
+
+  'a' and 'b' must be integers. Return 0 or BF_ST_MEM_ERROR.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\logic_or(r := input_r; a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2427) · [libbf.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L304)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_bb593c1ff96d9cfd).
+
+- [`number\real\logic_and`](../../docs/core_catalog/bindings/number.lm2#L15168)
+
+  'a' and 'b' must be integers. Return 0 or BF_ST_MEM_ERROR.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\logic_and(r := input_r; a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:2439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2439) · [libbf.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L306)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_6cba8d131c3a6d77).
+
+- [`number\real\logic_xor`](../../docs/core_catalog/bindings/number.lm2#L15184)
+
+  'a' and 'b' must be integers. Return 0 or BF_ST_MEM_ERROR.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\logic_xor(r := input_r; a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:2433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2433) · [libbf.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L305)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a4d27fb2ccb12955).
+
+- [`number\real\clz32`](../../docs/core_catalog/bindings/number.lm2#L16187)
+
+  WARNING: undefined if a = 0
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\clz32(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L87) · [cutils.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L88)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a78e57fb2a55e230).
+
+- [`number\real\clz64`](../../docs/core_catalog/bindings/number.lm2#L14617)
+
+  WARNING: undefined if a = 0
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\clz64(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L93) · [cutils.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L94)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_94c0b73bb37c7b47).
+
+- [`number\real\ctz32`](../../docs/core_catalog/bindings/number.lm2#L16193)
+
+  WARNING: undefined if a = 0
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\ctz32(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L99) · [cutils.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L100)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_aa932435fa2a5e51).
+
+- [`number\real\ctz64`](../../docs/core_catalog/bindings/number.lm2#L14623)
+
+  WARNING: undefined if a = 0
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\ctz64(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cutils.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L105) · [cutils.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L106)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_94c5bffbfa030b78).
 
 <a id="purpose-rounding"></a>
 ## Округление и точность
@@ -341,15 +2371,149 @@ Examples:
 | `flags`, `rnd_mode` | Режим округления и границы представления результата. |
 | `k` | В `bf_can_round` задаёт известную границу ошибки приближения: `\|точное − a\| ≤ 2^(EXP(a)−k)`. |
 
-- [`number\real\can_round`](../../docs/core_catalog/bindings/number.lm2#L19711)
-- [`number\real\normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L19760)
-- [`number\real\rint`](../../docs/core_catalog/bindings/number.lm2#L19680)
-- [`number\real\round`](../../docs/core_catalog/bindings/number.lm2#L19777)
-- [`number\real\bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L19755)
-- [`number\real\bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L19675)
-- [`number\real\bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L19772)
-- [`number\real\mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L21966)
-- [`number\real\mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L21815)
+- [`number\real\can_round`](../../docs/core_catalog/bindings/number.lm2#L14680)
+
+  XXX: check the case where the exponent would be incremented by the rounding
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\can_round(a := input_a; prec := input_prec; rnd_mode := input_rnd_mode; k := input_k)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L647) · [libbf.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L387)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1f94194f44ff425d).
+
+- [`number\real\normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L15075)
+
+  'r' must be a finite number.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\normalize_and_round(r := input_r; prec1 := input_prec1; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L609) · [libbf.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L386)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_af2ec6c129d47d06).
+
+- [`number\real\rint`](../../docs/core_catalog/bindings/number.lm2#L15498)
+
+  round to integer with infinite precision
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\rint(r := input_r; rnd_mode := input_rnd_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:2317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2317) · [libbf.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L298)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_75fbac45f1fa7937).
+
+- [`number\real\round`](../../docs/core_catalog/bindings/number.lm2#L15089)
+
+  Cannot fail with BF_ST_MEM_ERROR.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\round(r := input_r; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L684) · [libbf.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L300)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_91408160fff3fef6).
+
+- [`number\real\bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L15599)
+
+  'r' must be a finite number. Cannot fail with BF_ST_MEM_ERROR.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_normalize_and_round(r := input_r; prec1 := input_prec1; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:6508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L6508) · [libbf.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L535)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_2b573dc88d5868fd).
+
+- [`number\real\bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L15834)
+
+  convert to integer (infinite precision)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_rint(r := input_r; rnd_mode := input_rnd_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:7048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7048) · [libbf.h:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L516)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a50ce035e8b8625f).
+
+- [`number\real\bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L15613)
+
+  Cannot fail with BF_ST_MEM_ERROR.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_round(r := input_r; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:6500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L6500) · [libbf.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L518)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4e67051435674471).
+
+- [`number\real\mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L16648)
+
+  maintainers/misc
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_normalize(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_normalize.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_normalize.c#L1) · [tomfloat.h:37](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L37)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_84d532432567cdf5).
+
+- [`number\real\mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L16468)
+
+  LibTomFloat, multiple-precision floating-point library
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_normalize_to(a := input_a; radix := input_radix)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_normalize_to.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_normalize_to.c#L1) · [tomfloat.h:39](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L39)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_936f2bedaf895c87).
 
 <a id="purpose-trigonometry"></a>
 ## Тригонометрические функции
@@ -360,19 +2524,199 @@ Examples:
 | `r`, `b` | Результат: `r` в libbf, `b` в LibTomFloat. |
 | `prec`, `flags` | Точность libbf в битах, режим округления и ограничения представления. |
 
-- [`number\real\acos`](../../docs/core_catalog/bindings/number.lm2#L19911)
-- [`number\real\asin`](../../docs/core_catalog/bindings/number.lm2#L19916)
-- [`number\real\atan`](../../docs/core_catalog/bindings/number.lm2#L19921)
-- [`number\real\atan2`](../../docs/core_catalog/bindings/number.lm2#L20044)
-- [`number\real\cos`](../../docs/core_catalog/bindings/number.lm2#L19941)
-- [`number\real\sin`](../../docs/core_catalog/bindings/number.lm2#L19956)
-- [`number\real\tan`](../../docs/core_catalog/bindings/number.lm2#L19966)
-- [`number\real\mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L21982)
-- [`number\real\mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L21987)
-- [`number\real\mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L21992)
-- [`number\real\mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L22002)
-- [`number\real\mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L22052)
-- [`number\real\mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L22067)
+- [`number\real\acos`](../../docs/core_catalog/bindings/number.lm2#L15200)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\acos(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L414)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d2d973366e726240).
+
+- [`number\real\asin`](../../docs/core_catalog/bindings/number.lm2#L15208)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\asin(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L413)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4f5d4530d6164277).
+
+- [`number\real\atan`](../../docs/core_catalog/bindings/number.lm2#L15216)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\atan(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L410)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_222a546fd2c86a66).
+
+- [`number\real\atan2`](../../docs/core_catalog/bindings/number.lm2#L15344)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\atan2(r := input_r; y := input_y; x := input_x; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L411)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_c922f0bed533db98).
+
+- [`number\real\cos`](../../docs/core_catalog/bindings/number.lm2#L15224)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\cos(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L407)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_2c50a2d45866896e).
+
+- [`number\real\sin`](../../docs/core_catalog/bindings/number.lm2#L15248)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\sin(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L408)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9bb0678881715dc8).
+
+- [`number\real\tan`](../../docs/core_catalog/bindings/number.lm2#L15264)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\tan(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L409)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_09b1affb58faf55d).
+
+- [`number\real\mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L16676)
+
+  b = acos(a)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_acos(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_acos.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_acos.c#L1) · [tomfloat.h:97](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L97)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_688b08b1817f98c5).
+
+- [`number\real\mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L16683)
+
+  b = asin(a)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_asin(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_asin.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_asin.c#L1) · [tomfloat.h:98](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L98)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_e70f465842658115).
+
+- [`number\real\mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L16690)
+
+  b = atan(a)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_atan(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_atan.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_atan.c#L15) · [tomfloat.h:99](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L99)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_fc987d7507330bc2).
+
+- [`number\real\mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L16704)
+
+  Trig
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_cos(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_cos.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_cos.c#L15) · [tomfloat.h:93](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L93)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_d5aa6643b3cc0f87).
+
+- [`number\real\mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L16767)
+
+  b = sin(a)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_sin(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_sin.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sin.c#L15) · [tomfloat.h:95](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L95)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_466d7935555a7392).
+
+- [`number\real\mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L16788)
+
+  b = tan(a)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_tan(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_tan.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_tan.c#L15) · [tomfloat.h:96](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L96)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_d08816e66a905e52).
 
 <a id="purpose-transcendental"></a>
 ## Степени, корни и специальные функции
@@ -384,19 +2728,205 @@ Examples:
 | `prec`, `flags` | Точность результата: биты для `bf_*`, десятичные цифры для `bfdec_*`; `flags` задаёт округление и границы представления. |
 | `tabs`, `taba`, `n` | В `mp_sqrtrem` массив `taba` содержит 2n машинных разрядов входа; `tabs` получает n разрядов корня, а младшие разряды `taba` — остаток. |
 
-- [`number\real\exp`](../../docs/core_catalog/bindings/number.lm2#L19946)
-- [`number\real\log`](../../docs/core_catalog/bindings/number.lm2#L19951)
-- [`number\real\pow`](../../docs/core_catalog/bindings/number.lm2#L20030)
-- [`number\real\sqrt`](../../docs/core_catalog/bindings/number.lm2#L19961)
-- [`number\real\sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L20331)
-- [`number\real\bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L19881)
-- [`number\real\bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L19931)
-- [`number\real\mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L19412)
-- [`number\real\mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L22017)
-- [`number\real\mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L22032)
-- [`number\real\mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L22037)
-- [`number\real\mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L22094)
-- [`number\real\mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L22062)
+- [`number\real\exp`](../../docs/core_catalog/bindings/number.lm2#L15232)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\exp(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L403)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9bf952830b155e9c).
+
+- [`number\real\log`](../../docs/core_catalog/bindings/number.lm2#L15240)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\log(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L404)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4d061f477eb79022).
+
+- [`number\real\pow`](../../docs/core_catalog/bindings/number.lm2#L15327)
+
+  prec = BF_PREC_INF is accepted for x and y integers and y >= 0
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\pow(r := input_r; x := input_x; y := input_y; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:4652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L4652) · [libbf.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L406)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0182f6ab12e9f336).
+
+- [`number\real\sqrt`](../../docs/core_catalog/bindings/number.lm2#L15256)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\sqrt(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L302)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_44c211ab62339d27).
+
+- [`number\real\sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L15514)
+
+  Integer square root with remainder. 'a' must be an integer. r = floor(sqrt(a)) and rem = a - r^2. BF_ST_INEXACT is set if the result is inexact. 'rem' can be NULL if the remainder is not needed.
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\sqrtrem(r := input_r; rem1 := input_rem1; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:2089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2089) · [libbf.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L301)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_959def0550091688).
+
+- [`number\real\bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L15667)
+
+  power to an integer with infinite precision
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_pow_ui(r := input_r; a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:7185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7185) · [libbf.h:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L520)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e451b242b811ff66).
+
+- [`number\real\bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L15683)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_sqrt(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L517)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a9964ff9e4118428).
+
+- [`number\real\mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L15000)
+
+  Algorithm from the article "Karatsuba Square Root" by Paul Zimmermann and inspirated from its GMP implementation
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\mp_sqrtrem(s := input_s; tabs := input_tabs; taba := input_taba; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:2067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2067) · [libbf.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L396)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f9f1ec93d6bc034e).
+
+- [`number\real\mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L16718)
+
+  Algebra
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_exp(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_exp.c:16](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_exp.c#L16) · [tomfloat.h:85](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L85)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_8cd3d17e7e95bc52).
+
+- [`number\real\mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L16739)
+
+  b = 1/sqrt(a)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_invsqrt(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_invsqrt.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_invsqrt.c#L15) · [tomfloat.h:89](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L89)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_afce5d2174c7764a).
+
+- [`number\real\mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L16746)
+
+  b = ln a
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_ln(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_ln.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_ln.c#L15) · [tomfloat.h:88](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L88)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_69c7250e3bd01b34).
+
+- [`number\real\mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L16837)
+
+  c = a^b
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_pow(a := input_a; b := input_b; c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_pow.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_pow.c#L15) · [tomfloat.h:87](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L87)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_b586c0bbce1f11e6).
+
+- [`number\real\mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L16781)
+
+  b = sqrt(a)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_sqrt(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_sqrt.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sqrt.c#L15) · [tomfloat.h:91](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L91)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_82518e7ce3f7f104).
 
 <a id="purpose-context"></a>
 ## Контексты, память и диагностика
@@ -408,29 +2938,350 @@ Examples:
 | `radix`, `len`, `size`, `ptr` | В LibTomFloat `radix` — число битов мантиссы; `len`/`size` и `ptr` относятся к управлению памятью. |
 | `realloc_func`, `realloc_opaque` | Функция перераспределения памяти контекста и её пользовательские данные. |
 
-- [`number\real\clear_cache`](../../docs/core_catalog/bindings/number.lm2#L20369)
-- [`number\real\context_end`](../../docs/core_catalog/bindings/number.lm2#L20374)
-- [`number\real\context_init`](../../docs/core_catalog/bindings/number.lm2#L19290)
-- [`number\real\delete`](../../docs/core_catalog/bindings/number.lm2#L20251)
-- [`number\real\free`](../../docs/core_catalog/bindings/number.lm2#L20400)
-- [`number\real\init`](../../docs/core_catalog/bindings/number.lm2#L19261)
-- [`number\real\malloc`](../../docs/core_catalog/bindings/number.lm2#L19524)
-- [`number\real\memcpy`](../../docs/core_catalog/bindings/number.lm2#L20287)
-- [`number\real\move`](../../docs/core_catalog/bindings/number.lm2#L20292)
-- [`number\real\realloc`](../../docs/core_catalog/bindings/number.lm2#L19437)
-- [`number\real\resize`](../../docs/core_catalog/bindings/number.lm2#L19697)
-- [`number\real\bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L20236)
-- [`number\real\bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L19256)
-- [`number\real\bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L20272)
-- [`number\real\bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L20277)
-- [`number\real\bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L19692)
-- [`number\real\mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L21891)
-- [`number\real\mpf_clear_multi`](../../docs/core_catalog/bindings/number.lm2#L21771)
-- [`number\real\mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L22110)
-- [`number\real\mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L22012)
-- [`number\real\mpf_init`](../../docs/core_catalog/bindings/number.lm2#L21810)
-- [`number\real\mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L22022)
-- [`number\real\mpf_init_multi`](../../docs/core_catalog/bindings/number.lm2#L21759)
-- [`number\real\mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L21961)
+- [`number\real\clear_cache`](../../docs/core_catalog/bindings/number.lm2#L16112)
+
+  free memory allocated for the bf cache data
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\clear_cache(s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L197) · [libbf.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L198)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_47bbd9dc90a56774).
+
+- [`number\real\context_end`](../../docs/core_catalog/bindings/number.lm2#L16117)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\context_end(s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L196)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4ed51b1f7bfdc6a8).
+
+- [`number\real\context_init`](../../docs/core_catalog/bindings/number.lm2#L14921)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\context_init(s := input_s; realloc_func := input_realloc_func; realloc_opaque := input_realloc_opaque)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L194)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_6ff60e60e0353b1c).
+
+- [`number\real\delete`](../../docs/core_catalog/bindings/number.lm2#L16126)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\delete(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L220)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_487d280ed8a51e14).
+
+- [`number\real\free`](../../docs/core_catalog/bindings/number.lm2#L14894)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\free(s := input_s; ptr := input_ptr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L211)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a915f313b72729a0).
+
+- [`number\real\init`](../../docs/core_catalog/bindings/number.lm2#L14932)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\init(s := input_s; r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L218)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_7f930b09ea096b4e).
+
+- [`number\real\malloc`](../../docs/core_catalog/bindings/number.lm2#L15013)
+
+  'size' must be != 0
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\malloc(s := input_s; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L205) · [libbf.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L206)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a9cb5a4804cd5372).
+
+- [`number\real\memcpy`](../../docs/core_catalog/bindings/number.lm2#L15112)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\memcpy(r := input_r; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L249)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_016aac46c700d1ac).
+
+- [`number\real\move`](../../docs/core_catalog/bindings/number.lm2#L16147)
+
+  equivalent to bf_set(r, a); bf_delete(a)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\move(r := input_r; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L317) · [libbf.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L260)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_adc5f17dcd68908d).
+
+- [`number\real\realloc`](../../docs/core_catalog/bindings/number.lm2#L14908)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\realloc(s := input_s; ptr := input_ptr; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L200)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_de97c4bb9a40f8dc).
+
+- [`number\real\resize`](../../docs/core_catalog/bindings/number.lm2#L15039)
+
+  return 0 if OK, -1 if alloc error
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\resize(r := input_r; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.c:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L211) · [libbf.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L384)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0817dbcfc406c738).
+
+- [`number\real\bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L16156)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_delete(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L422)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cf1e4849947b38bf).
+
+- [`number\real\bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L14944)
+
+  decimal floating point
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_init(s := input_s; r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L416) · [libbf.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L418)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_260405adae2be8c3).
+
+- [`number\real\bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L15652)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_memcpy(r := input_r; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L447)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cc9862ef86beeb78).
+
+- [`number\real\bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L16176)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_move(r := input_r; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L471)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_479c50cc8742a857).
+
+- [`number\real\bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L15584)
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libbf\bfdec_resize(r := input_r; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libbf.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L531)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_420dd0ba183f77a4).
+
+- [`number\real\mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L16657)
+
+  LibTomFloat, multiple-precision floating-point library
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_clear(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_clear.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_clear.c#L1) · [tomfloat.h:27](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L27)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_20240fc501ba4d4f).
+
+- [`number\real\mpf_clear_multi`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2f1b4a09677d8ef8)
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [tomfloat.h:30](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L30)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2f1b4a09677d8ef8).
+
+- [`number\real\mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L16857)
+
+  LibTomFloat, multiple-precision floating-point library
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_copy(src := input_src; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_copy.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_copy.c#L1) · [tomfloat.h:34](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L34)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2f421e9a36dd92d9).
+
+- [`number\real\mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L16799)
+
+  LibTomFloat, multiple-precision floating-point library
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_exch(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_exch.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_exch.c#L1) · [tomfloat.h:35](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L35)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_8c46b35b56ad2f9b).
+
+- [`number\real\mpf_init`](../../docs/core_catalog/bindings/number.lm2#L16461)
+
+  initializers
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_init(a := input_a; radix := input_radix)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_init.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_init.c#L1) · [tomfloat.h:25](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L25)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_8e03711a1c8704c5).
+
+- [`number\real\mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L16725)
+
+  LibTomFloat, multiple-precision floating-point library
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_init_copy(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_init_copy.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_init_copy.c#L1) · [tomfloat.h:32](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L32)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7311b870ffdbb78e).
+
+- [`number\real\mpf_init_multi`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_b27014a0c9682c7b)
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [tomfloat.h:29](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L29)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_b27014a0c9682c7b).
+
+- [`number\real\mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L16642)
+
+  LibTomFloat, multiple-precision floating-point library
+
+  **Форма вызова:**
+
+  ```lm2
+  number\real\libtomfloat\mpf_iterations(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [mpf_iterations.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_iterations.c#L1) · [tomfloat.h:40](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L40)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_582d2cacdc5ad7c3).
 
 [Все группы операторов](../operators.ru.md)

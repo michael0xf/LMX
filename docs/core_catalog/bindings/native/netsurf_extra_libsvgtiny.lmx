@@ -1,0 +1,62 @@
+C99Native_netsurf_extra_libsvgtiny:
+    []char: component "netsurf_extra:libsvgtiny"
+    Types:
+        lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_447d9aeb5d:
+            []char: source "struct svgtiny_diagram *"
+            []char: role "result"
+        lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_5da323e60f:
+            []char: source "struct svgtiny_diagram *"
+            []char: role "parameter"
+    Entries:
+        capi_6cf4d2e35be6982c:
+            []char: symbol "svgtiny_create"
+            []char: header "svgtiny.h"
+            []char: signature "struct svgtiny_diagram * svgtiny_create ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/libsvgtiny/include/svgtiny.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "struct svgtiny_diagram *"
+            size_t: line 66
+            Aliases:
+                []char: item0 "lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_447d9aeb5d"
+            Conditions:
+                []char: item0 "ifndef SVGTINY_H"
+            Targets:
+                []char: item0 "LMX::svgtiny"
+        capi_352a1c0fb5fe6ac7:
+            []char: symbol "svgtiny_free"
+            []char: header "svgtiny.h"
+            []char: signature "void svgtiny_free ( struct svgtiny_diagram * svg )"
+            []char: source "third_party/lmx_c99_compact/vendor/libsvgtiny/include/svgtiny.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 70
+            Aliases:
+                []char: item0 "lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_5da323e60f"
+            Conditions:
+                []char: item0 "ifndef SVGTINY_H"
+            Targets:
+                []char: item0 "LMX::svgtiny"
+        capi_58bd4a7e8160fa7a:
+            []char: symbol "svgtiny_parse"
+            []char: header "svgtiny.h"
+            []char: signature "svgtiny_code svgtiny_parse ( struct svgtiny_diagram * diagram , const char * buffer , size_t size , const char * url , int width , int height )"
+            []char: source "third_party/lmx_c99_compact/vendor/libsvgtiny/include/svgtiny.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "svgtiny_code"
+            size_t: line 67
+            Aliases:
+                []char: item0 "lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_5da323e60f"
+                []char: item1 "lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7"
+            Conditions:
+                []char: item0 "ifndef SVGTINY_H"
+            Targets:
+                []char: item0 "LMX::svgtiny"

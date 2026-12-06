@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Differentiate a function's own contract from nearby unrelated prose."""
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from method_help import (MethodHelp, comment_definition_index, declaration_comment,
+                         declaration_surfaces, macro_declaration_comment, macro_definitions,
+                         parse_comment, source_file, usage_occurrences)
+
+
+class MethodHelpTests(unittest.TestCase):
+    def comment(self, text, line, name):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "api.h"
+            path.write_text(text)
+            result = declaration_comment(path, line, name)
+            source_file.cache_clear()
+            return result
+
+    def test_parameter_result_and_remarks_keep_ownership(self):
+        text = "/** Read bytes.\n * \\param[in] input caller-owned bytes\n * retained through the call\n * \\returns consumed byte count\n * \\warning zero is a valid result\n */\nint read_bytes(const char *input);\n"
+        parsed, line, _ = self.comment(text, 7, "read_bytes")
+        self.assertEqual(line, 1)
+        self.assertEqual(parsed["description"], "Read bytes.")
+        self.assertEqual(parsed["parameters"]["input"], "[in] caller-owned bytes\nretained through the call")
+        self.assertEqual(parsed["returns"], "consumed byte count")
+        self.assertEqual(parsed["notes"], "warning: zero is a valid result")
+
+    def test_intervening_prototype_prevents_misattribution(self):
+        text = "/** Return an allocated buffer. */\nchar *allocate(void);\nvoid release(char *buffer);\n"
+        self.assertIsNotNone(self.comment(text, 2, "allocate"))
+        self.assertIsNone(self.comment(text, 3, "release"))
+
+    def test_stale_source_line_cannot_find_another_later_declaration(self):
+        text = "/** Allocation contract. */\nchar *allocate(void);\nvoid release(char *buffer);\n"
+        self.assertIsNone(self.comment(text, 2, "release"))
+
+    def test_section_heading_is_not_an_operation_description(self):
+        text = "/*\n * ====================\n * Object API\n * ====================\n */\nbool object_is_long(const object *obj);\n"
+        self.assertIsNone(self.comment(text, 6, "object_is_long"))
+
+    def test_trailing_contract_attaches_to_that_prototype(self):
+        text = "void release(void *p); /* accepts NULL */\nvoid use(void *p);\n"
+        parsed, _, _ = self.comment(text, 1, "release")
+        self.assertEqual(parsed["description"], "accepts NULL")
+        self.assertIsNone(self.comment(text, 2, "use"))
+
+    def test_multiline_declaration_keeps_its_comment(self):
+        text = "/** Copy to the caller's storage. */\nEXPORT size_t\ncopy_bytes(\n    char *out,\n    const char *in);\n"
+        parsed, _, _ = self.comment(text, 2, "copy_bytes")
+        self.assertEqual(parsed["description"], "Copy to the caller's storage.")
+
+    def test_upstream_code_is_not_a_generated_call_shape(self):
+        parsed = parse_comment("/**\n * Allocate and release.\n * \\code{.c}\n * void *p = allocate(4);\n * release(p);\n * \\endcode\n */")
+        self.assertEqual(parsed["examples"][0]["kind"], "upstream_documentation")
+        self.assertEqual(parsed["examples"][0]["code"], "void *p = allocate(4);\nrelease(p);")
+
+    def test_license_comment_is_not_method_help(self):
+        self.assertIsNone(self.comment("/* Copyright 2026. Permission is hereby granted. */\nint api(void);\n", 2, "api"))
+
+    def test_export_and_return_type_lines_belong_to_the_same_declaration(self):
+        text = "/** Compare the bounds. */\nCGLM_INLINE\nbool\nis_valid(int bounds);\n"
+        parsed, line, _ = self.comment(text, 4, "is_valid")
+        self.assertEqual(parsed["description"], "Compare the bounds.")
+        self.assertEqual(line, 1)
+        self.assertIsNone(self.comment("/* caller note */\nreturn\nis_valid(bounds);\n", 3, "is_valid"))
+
+    def test_implementation_docs_require_exact_ordered_types_and_map_names(self):
+        source = "/** Read XML.\n * @URL: base URL\n * Returns: a tree\n */\nxmlDoc *\nread_xml(const char *URL, int size) { return 0; }\n/* call site note */\nreturn read_xml(url, size);\n"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'impl.c'
+            path.write_text(source)
+            index = comment_definition_index(path)
+            self.assertEqual(len(index['read_xml']), 1)
+            helper = MethodHelp.__new__(MethodHelp)
+            helper.definition_indexes = {'test': index}
+            entry = {'component': 'test', 'name': 'read_xml', 'parameters': [
+                {'name': 'url', 'c_type': 'const char *'}, {'name': 'length', 'c_type': 'int'}]}
+            parsed, _ = helper.implementation_comment(entry)
+            self.assertEqual(parsed['parameters']['url'], 'base URL')
+            self.assertEqual(parsed['returns'], 'a tree')
+            entry['parameters'][1]['c_type'] = 'int *'
+            self.assertIsNone(helper.implementation_comment(entry))
+            source_file.cache_clear()
+
+    def test_c_string_comment_marker_does_not_hide_real_function_documentation(self):
+        source = 'const char *marker = "/* text inside a string";\n/** The real operation contract. */\nint operation(int x) { return x; }\nint state; /* state annotation */\nint other(int x) { return x; }\n'
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'api.c'
+            path.write_text(source)
+            parsed, line, _ = declaration_comment(path, 3, 'operation')
+            self.assertEqual(parsed['description'], 'The real operation contract.')
+            self.assertEqual(line, 2)
+            index = comment_definition_index(path)
+            self.assertEqual(index['operation'][0]['parsed']['description'], 'The real operation contract.')
+            self.assertNotIn('other', index)
+            source_file.cache_clear()
+
+    def test_macro_contract_requires_proven_token_concatenation(self):
+        source = "#define CONCAT(prefix,name) prefix ## name\n#define MANGLE(name) CONCAT(stream,name)\n#define DEFINE_API(NAME,T) \\\n/* Create a stream. */ \\\n/* capacity : number of items */ \\\nNAME() NAME(_create)(T capacity);\nDEFINE_API(MANGLE,\n           int)\n"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'api.h'
+            path.write_text(source)
+            parameters = [{'name': 'capacity', 'c_type': 'int'}]
+            found = macro_declaration_comment(path, 7, 'stream_create', parameters)
+            self.assertIsNotNone(found)
+            self.assertIn('Create a stream.', found[0]['description'])
+            source_file.cache_clear()
+            macro_definitions.cache_clear()
+            path.write_text(source.replace('prefix ## name', 'some_other_name'))
+            self.assertIsNone(macro_declaration_comment(path, 7, 'stream_create', parameters))
+            source_file.cache_clear()
+            macro_definitions.cache_clear()
+
+    def test_header_documentation_does_not_change_selected_prototype(self):
+        original = {"parameters": [{"c_type": "int"}], "return_type": "double",
+                    "source": {"path": "impl.c", "line": 10}}
+        header = dict(original, source={"path": "api.h", "line": 7})
+        incompatible = dict(header, parameters=[{"c_type": "int *"}], source={"path": "other.h", "line": 9})
+        entry = dict(original, declarations=[original, header, incompatible])
+        self.assertEqual(declaration_surfaces(entry), [original["source"], header["source"]])
+
+    def test_usage_index_excludes_strings_comments_and_declarations(self):
+        source = '/* nonexistent(1); */\nvoid declared(int x);\nvoid function(void) {\n    puts("not_a_call(2)");\n    int result = library_call(3);\n    release(result);\n}\n'
+        found = usage_occurrences(source)
+        self.assertNotIn("nonexistent", found)
+        self.assertNotIn("not_a_call", found)
+        self.assertNotIn("declared", found)
+        self.assertNotIn("function", found)
+        self.assertEqual(found["library_call"], 5)
+        self.assertEqual(found["release"], 6)
+
+    def test_long_expression_prefix_finishes_without_regex_backtracking(self):
+        code = "from method_help import usage_occurrences; print(usage_occurrences('long_identifier ' * 400 + '= native_call(1);')['native_call'])"
+        result = subprocess.run([sys.executable, '-B', '-c', code], cwd=Path(__file__).parent,
+                                check=True, capture_output=True, text=True, timeout=2)
+        self.assertEqual(result.stdout.strip(), '1')
+
+
+if __name__ == "__main__":
+    unittest.main()

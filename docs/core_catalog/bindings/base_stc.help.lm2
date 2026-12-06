@@ -1,0 +1,78 @@
+C99Help_base_stc:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "base:stc"
+    []char: revision "2026-12-06"
+    []char: adapterFile "seq.lm2"
+    []char: nativeFile "native/base_stc.lmx"
+    []char: methodGuide "help/base_stc.md#method-capi_db858b3d4647e394"
+    Brief:
+        []char: title "STC containers and regular expressions"
+        []char: summary "Typed C container templates, strings, views and regular expressions. Compiled regex programs are owned objects released with cregex_drop."
+        []char: operation "Count the explicit capturing groups in (a)(b)."
+        []char: nativeSymbol "cregex_captures"
+        []char: cDeclaration "int cregex_captures ( const cregex * re )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "5.0"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "STC — контейнеры и регулярные выражения"
+            []char: summary "Типизированные шаблоны C-контейнеров, строки, представления и регулярные выражения. Скомпилированное выражение освобождается через cregex_drop."
+            []char: operation "Подсчёт явных захватывающих групп в (a)(b)."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Check compilation success and retain the regex program through the query; release it with cregex_drop afterward."
+    ---
+    Fixture:
+        []char: entry "capi_db858b3d4647e394"
+        []char: adapter "seq\\cregex_captures"
+        []char: call "seq\\cregex_captures"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "re"
+            []char: meaning "A cregex successfully compiled from the exact pattern (a)(b) with default flags."
+    ---
+    Examples:
+        usage:
+            c.lmx_base_stc_readonly_cregex_ffa9f507e9: re
+            return: int
+            run:
+                return: seq\cregex_captures(re := re)
+    ---
+    Tests:
+        []char: file "base_stc.help.lm2"
+        []char: entry "C99Help_base_stc\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_base_stc\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Count the explicit capturing groups in (a)(b)."
+        behavior:
+            c.lmx_base_stc_readonly_cregex_ffa9f507e9: re
+            return: int
+            check:
+                c.lmx_base_stc_readonly_cregex_ffa9f507e9: input00_00 re
+                int: actual00 C99Help_base_stc\Examples\usage\run(re := input00_00)
+                if: actual00 != (2)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/stc/include/stc/priv/cregex_prv.c"
+            int: line 1283
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Returns prog->nsubids; the entire-match slot is added separately by the matching routine."
+            []char: sha256 "ebbe3553c8c829e76b8be1307781e4680dc524245b48ad67d227fa9d18d1afea"
+        upstream000:
+            []char: url "https://codeload.github.com/stclib/STC/tar.gz/refs/tags/v5.0"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/stclib/STC/releases/tag/v5.0"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

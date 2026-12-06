@@ -1,0 +1,77 @@
+C99Help_extras_qrcodegen:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "extras:qrcodegen"
+    []char: revision "2026-12-06"
+    []char: adapterFile "image.lm2"
+    []char: nativeFile "native/extras_qrcodegen.lmx"
+    []char: methodGuide "help/extras_qrcodegen.md#method-capi_4768e115539dce6b"
+    Brief:
+        []char: title "QR numeric segments"
+        []char: summary "Generate QR symbols with caller-managed work buffers and select compact segment modes."
+        []char: operation "Confirm that the text 123456 can use QR numeric mode."
+        []char: nativeSymbol "qrcodegen_isNumeric"
+        []char: cDeclaration "bool qrcodegen_isNumeric ( const char * text )"
+        []char: nativeResult "bool"
+        []char: resultModel "c.bool"
+        []char: adapterResult "c.bool"
+        []char: version "v1.8.0"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Числовые сегменты QR"
+            []char: summary "Генерация QR-кодов с рабочими буферами вызывающего и выбором компактного режима сегментов."
+            []char: operation "Проверка применимости числового режима QR к тексту 123456."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        []char: entry "capi_4768e115539dce6b"
+        []char: adapter "image\\code\\qrcodegen_isNumeric"
+        []char: call "image\\code\\qrcodegen_isNumeric"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "text"
+            []char: meaning "NUL-terminated ASCII string \"123456\" held live for the call."
+    ---
+    Examples:
+        usage:
+            c.lmx_extras_qrcodegen_readonly_char_e2ed270516: text
+            return: c.bool
+            run:
+                return: image\code\qrcodegen_isNumeric(text := text)
+    ---
+    Tests:
+        []char: file "extras_qrcodegen.help.lm2"
+        []char: entry "C99Help_extras_qrcodegen\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_extras_qrcodegen\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Confirm that the text 123456 can use QR numeric mode."
+        behavior:
+            c.lmx_extras_qrcodegen_readonly_char_e2ed270516: text
+            return: int
+            check:
+                c.lmx_extras_qrcodegen_readonly_char_e2ed270516: input00_00 text
+                c.bool: actual00 C99Help_extras_qrcodegen\Examples\usage\run(text := input00_00)
+                if: actual00 != (1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.c"
+            int: line 810
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Every byte must be an ASCII digit; the function returns true after the terminating NUL."
+            []char: sha256 "300eff07ee25baaa7578f20284411638154716379437391e7e689c0e6ce81403"
+        upstream000:
+            []char: url "https://codeload.github.com/nayuki/QR-Code-generator/tar.gz/720f62bddb7226106071d4728c292cb1df519ceb"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/nayuki/QR-Code-generator"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

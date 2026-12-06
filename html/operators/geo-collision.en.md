@@ -12,8 +12,8 @@ Define each object's geometry and transform before testing a collision. Two-dime
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_c2 | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/geo.lm2#L4) | Two-dimensional collision tests, manifolds and distance queries for primitive convex shapes. |
-| libccd | [Help](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx) | [Adapters](../../docs/core_catalog/bindings/geo.lm2#L1353) | Collision detection for convex shapes uses application-supplied support mappings and GJK or MPR algorithms. |
+| cute_c2 | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/geo.lm2#L12) | Two-dimensional collision tests, manifolds and distance queries for primitive convex shapes. |
+| libccd | [Help](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lm2) | [Adapters](../../docs/core_catalog/bindings/geo.lm2#L1098) | Collision detection for convex shapes uses application-supplied support mappings and GJK or MPR algorithms. |
 
 ## Contents
 
@@ -33,9 +33,49 @@ Supporting operations convert points and directions between object-local coordin
 | `shape`, `type`, `skin_factor` | 2D shape, shape type and boundary expansion amount. |
 | `p`, `h`, `radians` | Position, transform or angle in radians for constructing a coordinate transform. |
 
-- [`geo\collision\c2Inflate`](../../docs/core_catalog/bindings/geo.lm2#L261)
-- [`geo\collision\c2Project`](../../docs/core_catalog/bindings/geo.lm2#L598)
-- [`geo\collision\c2Transform`](../../docs/core_catalog/bindings/geo.lm2#L62)
+- [`geo\collision\c2Inflate`](../../docs/core_catalog/bindings/geo.lm2#L888)
+
+  Inflating a shape.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Inflate(shape := input_shape; type := input_type; skin_factor := input_skin_factor)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L401) · [cute_c2.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L413)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_eadfeede3e68a243).
+
+- [`geo\collision\c2Project`](../../docs/core_catalog/bindings/geo.lm2#L566)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Project(h := input_h; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L516)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_6ae29fa33ad71b6d).
+
+- [`geo\collision\c2Transform`](../../docs/core_catalog/bindings/geo.lm2#L685)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Transform(p := input_p; radians := input_radians)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L511)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_a57e3a1f847aca53).
 
 <a id="purpose-intersection"></a>
 ## Intersections and collisions
@@ -49,39 +89,169 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 | `out`, `m`, `outA`, `outB` | Collision result, manifold or nearest points on the shapes. |
 | `use_radius`, `iterations`, `cache` | Whether to include shape radii, iteration-count destination and reusable GJK cache. |
 
-- [`geo\collision\c2CastRay`](../../docs/core_catalog/bindings/geo.lm2#L213)
-- [`geo\collision\c2Collide`](../../docs/core_catalog/bindings/geo.lm2#L331)
-- [`geo\collision\c2Collided`](../../docs/core_catalog/bindings/geo.lm2#L347)
-- [`geo\collision\c2GJK`](../../docs/core_catalog/bindings/geo.lm2#L301)
-- [`geo\collision\c2Intersect`](../../docs/core_catalog/bindings/geo.lm2#L101)
-- [`geo\collision\ccdGJKIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1563)
-- [`geo\collision\ccdGJKPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1583) — Computes penetration of obj2 into obj1.
-- [`geo\collision\ccdGJKSeparate`](../../docs/core_catalog/bindings/geo.lm2#L1601) — This function computes separation vector of two objects.
-- [`geo\collision\ccdMPRIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1568)
+- [`geo\collision\c2CastRay`](../../docs/core_catalog/bindings/geo.lm2#L554)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2CastRay(A := input_A; B := input_B; bx := input_bx; typeB := input_typeB; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L429)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_055bc5d59d206cf4).
+
+- [`geo\collision\c2Collide`](../../docs/core_catalog/bindings/geo.lm2#L837)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Collide(A := input_A; ax := input_ax; typeA := input_typeA; B := input_B; bx := input_bx; typeB := input_typeB; m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L428)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_4d9fc477aaf8834d).
+
+- [`geo\collision\c2Collided`](../../docs/core_catalog/bindings/geo.lm2#L861)
+
+  Generic collision detection routines, useful for games that want to use some poly- morphism to write more generic-styled code. Internally calls various above functions. For AABBs/Circles/Capsules ax and bx are ignored. For polys ax and bx can define model to world transformations (for polys only), or be NULL for identity transforms.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Collided(A := input_A; ax := input_ax; typeA := input_typeA; B := input_B; bx := input_bx; typeB := input_typeB)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L423) · [cute_c2.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L427)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_2a2e753ef9aa55f9).
+
+- [`geo\collision\c2GJK`](../../docs/core_catalog/bindings/geo.lm2#L789)
+
+  This is an advanced function, intended to be used by people who know what they're doing.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2GJK(A := input_A; typeA := input_typeA; ax_ptr := input_ax_ptr; B := input_B; typeB := input_typeB; bx_ptr := input_bx_ptr; outA := input_outA; outB := input_outB; use_radius := input_use_radius; iterations := input_iterations; cache := input_cache)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L342) · [cute_c2.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L358)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_7ceb1872dc84d7b0).
+
+- [`geo\collision\c2Intersect`](../../docs/core_catalog/bindings/geo.lm2#L656)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Intersect(a := input_a; b := input_b; da := input_da; db := input_db)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L519)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_b021649bf645ab0c).
+
+- [`geo\collision\ccdGJKIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1265)
+
+  Returns true if two given objects interest.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdGJKIntersect(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ccd.h:93](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L93) · [ccd.h:96](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L96)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_6bc0a889cada71cd).
+
+- [`geo\collision\ccdGJKPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1315)
+
+  Computes penetration of obj2 into obj1. Depth of penetration, direction and position is returned. It means that if obj2 is translated by distance depth in direction dir objects will have touching contact, pos should be position in global coordinates where force should take a place.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdGJKPenetration(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd; depth := input_depth; dir := input_dir; pos := input_pos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ccd.h:110](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L110) · [ccd.h:124](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L124)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_644b2984617de276).
+
+- [`geo\collision\ccdGJKSeparate`](../../docs/core_catalog/bindings/geo.lm2#L1292)
+
+  This function computes separation vector of two objects. Separation vector is minimal translation of obj2 to get obj1 and obj2 speparated (without intersection). Returns 0 if obj1 and obj2 intersect and sep is filled with translation vector. If obj1 and obj2 don't intersect -1 is returned. If memory allocation fails -2 is returned.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdGJKSeparate(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd; sep := input_sep)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ccd.h:99](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L99) · [ccd.h:107](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L107)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_0eed090aaae55860).
+
+- [`geo\collision\ccdMPRIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1273)
+
+  Returns true if two given objects intersect - MPR algorithm is used.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdMPRIntersect(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ccd.h:128](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L128) · [ccd.h:131](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L131)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_ebb31df8d0febb52).
 
 <a id="example-capi_6bc0a889cada71cd"></a>
-### Example: `geo\collision\ccdGJKIntersect`
+### Call template: `geo\collision\ccdGJKIntersect`
 
 Test two axis-aligned boxes with half-extent 1 and centers (0,0,0) and (3,0,0); they do not intersect.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7: obj1
+        c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7: obj2
+        c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d: ccd
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: geo\collision\libccd\prepared\ccdGJKIntersect(request := activeRequest)
+            return: geo\collision\ccdGJKIntersect(obj1 := obj1; obj2 := obj2; ccd := ccd)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
-| `arg_obj1` | A live native box fixture with center [0,0,0] and half extent 1. |
-| `arg_obj2` | A live native box fixture with center [3,0,0] and half extent 1. |
-| `arg_ccd` | A ccd_t initialized with CCD_INIT, support1/support2 mappings for these boxes, center callbacks, and max_iterations=128. |
+| `obj1` | A live native box fixture with center [0,0,0] and half extent 1. |
+| `obj2` | A live native box fixture with center [3,0,0] and half extent 1. |
+| `ccd` | A ccd_t initialized with CCD_INIT, support1/support2 mappings for these boxes, center callbacks, and max_iterations=128. |
 
 Conditions of this example:
 
@@ -89,10 +259,11 @@ Conditions of this example:
 - Support callbacks choose the signed extreme corner immediately; they neither retain the temporary direction pointer nor depend on Message replies.
 - The collision query borrows both shapes and the ccd configuration. The fixture owns callback code and all native objects.
 
-The example check expects: `0`.
+The check expects the native result: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx#L54) · [LMX test](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx#L70)
+[LMX example](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lm2#L56) · [LMX test](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lm2#L71)
 
+Test execution status: `NOT_RUN`.
 
 <a id="purpose-shapes"></a>
 ## Shapes and bounds
@@ -104,60 +275,415 @@ The example check expects: `0`.
 | `m`, `out` | Destinations for the manifold or intersection result. |
 | `verts`, `count`, `p` | Array of 2D vertices, vertex count and polygon being constructed. |
 
-- [`geo\collision\c2AABBtoAABB`](../../docs/core_catalog/bindings/geo.lm2#L374)
-- [`geo\collision\c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L114)
-- [`geo\collision\c2AABBtoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L379)
-- [`geo\collision\c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L119)
-- [`geo\collision\c2AABBtoPoly`](../../docs/core_catalog/bindings/geo.lm2#L226)
-- [`geo\collision\c2AABBtoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L175)
-- [`geo\collision\c2CapsuletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L384)
-- [`geo\collision\c2CapsuletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L124)
-- [`geo\collision\c2CapsuletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L231)
-- [`geo\collision\c2CapsuletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L180)
-- [`geo\collision\c2CircletoAABB`](../../docs/core_catalog/bindings/geo.lm2#L389)
-- [`geo\collision\c2CircletoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L129)
-- [`geo\collision\c2CircletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L394)
-- [`geo\collision\c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L134)
-- [`geo\collision\c2CircletoCircle`](../../docs/core_catalog/bindings/geo.lm2#L399)
-- [`geo\collision\c2CircletoCircleManifold`](../../docs/core_catalog/bindings/geo.lm2#L139)
-- [`geo\collision\c2CircletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L236)
-- [`geo\collision\c2CircletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L185)
-- [`geo\collision\c2Hull`](../../docs/core_catalog/bindings/geo.lm2#L248)
-- [`geo\collision\c2MakePoly`](../../docs/core_catalog/bindings/geo.lm2#L662)
-- [`geo\collision\c2PolytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L627)
-- [`geo\collision\c2PolytoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L641)
-- [`geo\collision\c2RaytoAABB`](../../docs/core_catalog/bindings/geo.lm2#L151)
-- [`geo\collision\c2RaytoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L156)
-- [`geo\collision\c2RaytoCircle`](../../docs/core_catalog/bindings/geo.lm2#L161)
-- [`geo\collision\c2RaytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L198)
+- [`geo\collision\c2AABBtoAABB`](../../docs/core_catalog/bindings/geo.lm2#L22)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2AABBtoAABB(A := input_A; B := input_B)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L289)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1f7619bffab42ace).
+
+- [`geo\collision\c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L283)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2AABBtoAABBManifold(A := input_A; B := input_B; m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L314)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_f7c8f917aa244f58).
+
+- [`geo\collision\c2AABBtoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L295)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2AABBtoCapsule(A := input_A; B := input_B)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L290)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_caac0f126563c0df).
+
+- [`geo\collision\c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L308)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2AABBtoCapsuleManifold(A := input_A; B := input_B; m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L315)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_2164ef3867deaa90).
+
+- [`geo\collision\c2AABBtoPoly`](../../docs/core_catalog/bindings/geo.lm2#L322)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2AABBtoPoly(A := input_A; B := input_B; bx := input_bx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L293)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_e19f2804269d45a0).
+
+- [`geo\collision\c2AABBtoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L338)
+
+  Forms a c2Poly and uses c2PolytoPolyManifold
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2AABBtoPolyManifold(A := input_A; B := input_B; bx := input_bx; m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:1931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L1931) · [cute_c2.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L318)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_05fcbf54452de098).
+
+- [`geo\collision\c2CapsuletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L34)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2CapsuletoCapsule(A := input_A; B := input_B)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L291)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_52b77997513b0e97).
+
+- [`geo\collision\c2CapsuletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L351)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2CapsuletoCapsuleManifold(A := input_A; B := input_B; m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L316)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_576e713c2fcbef54).
+
+- [`geo\collision\c2CapsuletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L365)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2CapsuletoPoly(A := input_A; B := input_B; bx := input_bx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L294)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1b96a912e50f5a2c).
+
+- [`geo\collision\c2CapsuletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L380)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2CapsuletoPolyManifold(A := input_A; B := input_B; bx := input_bx; m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L319)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_e243a2dbb850e17d).
+
+- [`geo\collision\c2CircletoAABB`](../../docs/core_catalog/bindings/geo.lm2#L392)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2CircletoAABB(A := input_A; B := input_B)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L287)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1894ad112fcaaf21).
+
+- [`geo\collision\c2CircletoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L405)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2CircletoAABBManifold(A := input_A; B := input_B; m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L312)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_be428887cfa981cd).
+
+- [`geo\collision\c2CircletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L418)
+
+  See: https://randygaul.github.io/math/collision-detection/2014/07/01/Distance-Point-to-Line-Segment.html
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2CircletoCapsule(A := input_A; B := input_B)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:1401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L1401) · [cute_c2.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L288)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c819d89ca70b8a41).
+
+- [`geo\collision\c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L431)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2CircletoCapsuleManifold(A := input_A; B := input_B; m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L313)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_9906dc148100cb9c).
+
+- [`geo\collision\c2CircletoCircle`](../../docs/core_catalog/bindings/geo.lm2#L47)
+
+  boolean collision detection these versions are faster than the manifold versions, but only give a YES/NO result
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2CircletoCircle(A := input_A; B := input_B)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L284) · [cute_c2.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L286)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c7c06695b6a0cf60).
+
+- [`geo\collision\c2CircletoCircleManifold`](../../docs/core_catalog/bindings/geo.lm2#L447)
+
+  manifold generation These functions are (generally) slower than the boolean versions, but will compute one or two points that represent the plane of contact. This information is usually needed to resolve and prevent shapes from colliding. If no collision occured the count member of the manifold struct is set to 0.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2CircletoCircleManifold(A := input_A; B := input_B; m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L306) · [cute_c2.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L311)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_61ba49f01970b4b9).
+
+- [`geo\collision\c2CircletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L476)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2CircletoPoly(A := input_A; B := input_B; bx := input_bx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L292)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_7919335e68a0564b).
+
+- [`geo\collision\c2CircletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L462)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2CircletoPolyManifold(A := input_A; B := input_B; bx := input_bx; m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L317)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_4448a7849196aca6).
+
+- [`geo\collision\c2Hull`](../../docs/core_catalog/bindings/geo.lm2#L902)
+
+  Computes 2D convex hull. Will not do anything if less than two verts supplied. If more than C2_MAX_POLYGON_VERTS are supplied extras are ignored.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Hull(verts := input_verts; count := input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L415) · [cute_c2.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L417)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_3e522ed6e3d77237).
+
+- [`geo\collision\c2MakePoly`](../../docs/core_catalog/bindings/geo.lm2#L954)
+
+  runs c2Hull and c2Norms, assumes p->verts and p->count are both set to valid values
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2MakePoly(p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L420) · [cute_c2.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L421)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_0905d734027bce8c).
+
+- [`geo\collision\c2PolytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L758)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2PolytoPoly(A := input_A; ax := input_ax; B := input_B; bx := input_bx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L295)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_a3a0c33938ca43e7).
+
+- [`geo\collision\c2PolytoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L742)
+
+  Please see Dirk Gregorius's 2013 GDC lecture on the Separating Axis Theorem for a full-algorithm overview. The short description is: Test A against faces of B, test B against faces of A Define the reference and incident shapes (denoted by r and i respectively) Define the reference face as the axis of minimum penetration Find the incident face, which is most anti-normal face Clip incident face to reference face side planes Keep all points behind the reference face
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2PolytoPolyManifold(A := input_A; ax := input_ax; B := input_B; bx := input_bx; m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:2187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L2187) · [cute_c2.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L320)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_a31968e15b3df06d).
+
+- [`geo\collision\c2RaytoAABB`](../../docs/core_catalog/bindings/geo.lm2#L490)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2RaytoAABB(A := input_A; B := input_B; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L302)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_47d8caef8e09a0e3).
+
+- [`geo\collision\c2RaytoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L504)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2RaytoCapsule(A := input_A; B := input_B; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L303)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_22e87aaee1258a76).
+
+- [`geo\collision\c2RaytoCircle`](../../docs/core_catalog/bindings/geo.lm2#L520)
+
+  ray operations output is placed into the c2Raycast struct, which represents the hit location of the ray. the out param contains no meaningful information if these funcs return 0
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2RaytoCircle(A := input_A; B := input_B; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L297) · [cute_c2.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L301)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_6e06e5206151a291).
+
+- [`geo\collision\c2RaytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L536)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2RaytoPoly(A := input_A; B := input_B; bx_ptr := input_bx_ptr; out := input_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L304)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_734348796b887bfd).
 
 <a id="example-capi_c7c06695b6a0cf60"></a>
-### Example: `geo\collision\c2CircletoCircle`
+### Call template: `geo\collision\c2CircletoCircle`
 
 Test overlap of two unit circles whose centers are one unit apart.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.c2Circle: A
+        c.c2Circle: B
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: geo\collision\cute_c2\prepared\c2CircletoCircle(request := activeRequest)
+            return: geo\collision\c2CircletoCircle(A := A; B := B)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
 | `A` | A c2Circle value with p = (0, 0) and r = 1. |
 | `B` | A c2Circle value with p = (1, 0) and r = 1. |
 
-The example check expects: `1`.
+The check expects the native result: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx#L48) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx#L64)
+[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lm2#L49) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lm2#L63)
 
+Test execution status: `NOT_RUN`.
 
 <a id="purpose-measures"></a>
 ## Distances, areas and orientation
@@ -170,12 +696,97 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 | `witness` | Destination for the closest point on the shape. |
 | `q`, `angle`, `axis` | Quaternion, angle in radians and rotation axis for setting/querying orientation. |
 
-- [`geo\collision\c2Dot`](../../docs/core_catalog/bindings/geo.lm2#L470)
-- [`geo\collision\ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/geo.lm2#L1413)
-- [`geo\collision\ccdVec3Cross`](../../docs/core_catalog/bindings/geo.lm2#L1511)
-- [`geo\collision\ccdVec3Dot`](../../docs/core_catalog/bindings/geo.lm2#L1484) — Dot product of two vectors.
-- [`geo\collision\ccdVec3PointSegmentDist2`](../../docs/core_catalog/bindings/geo.lm2#L1468)
-- [`geo\collision\ccdVec3PointTriDist2`](../../docs/core_catalog/bindings/geo.lm2#L1455)
+- [`geo\collision\c2Dot`](../../docs/core_catalog/bindings/geo.lm2#L227)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Dot(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L464)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_88ea02d6ebf2df28).
+
+- [`geo\collision\ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/geo.lm2#L1372)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdQuatSetAngleAxis(q := input_q; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:44](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L44)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_93240ac296a61c3b).
+
+- [`geo\collision\ccdVec3Cross`](../../docs/core_catalog/bindings/geo.lm2#L1506)
+
+  Cross product: d = a x b.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdVec3Cross(d := input_d; a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:177](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L177) · [vec3.h:180](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L180)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_c4ca968e6236c1df).
+
+- [`geo\collision\ccdVec3Dot`](../../docs/core_catalog/bindings/geo.lm2#L1161)
+
+  Dot product of two vectors.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdVec3Dot(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:172](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L172) · [vec3.h:175](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L175)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_9ba547e077fffd17).
+
+- [`geo\collision\ccdVec3PointSegmentDist2`](../../docs/core_catalog/bindings/geo.lm2#L1216)
+
+  Returns distance^2 of point P to segment ab. If witness is non-NULL it is filled with coordinates of point from which was computed distance to point P.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdVec3PointSegmentDist2(P := input_P; a := input_a; b := input_b; witness := input_witness)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:183](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L183) · [vec3.h:188](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L188)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_3a8687f038a297c4).
+
+- [`geo\collision\ccdVec3PointTriDist2`](../../docs/core_catalog/bindings/geo.lm2#L1236)
+
+  Returns distance^2 of point P from triangle formed by triplet a, b, c. If witness vector is provided it is filled with coordinates of point from which was computed distance to point P.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdVec3PointTriDist2(P := input_P; a := input_a; b := input_b; c := input_c; witness := input_witness)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:193](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L193) · [vec3.h:198](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L198)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_ebb5b32ca7e38679).
 
 <a id="purpose-support"></a>
 ## Contexts and calculation options
@@ -187,80 +798,1102 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 | `x`, `y`, `z`, `radians` | Component coordinates and rotation angle in radians. |
 | `s`, `k`, `val`, `lo`, `hi` | Scalar multiplier, fill value or clamping bounds. |
 
-- [`geo\collision\c2Absv`](../../docs/core_catalog/bindings/geo.lm2#L409)
-- [`geo\collision\c2Add`](../../docs/core_catalog/bindings/geo.lm2#L460)
-- [`geo\collision\c2BBVerts`](../../docs/core_catalog/bindings/geo.lm2#L652)
-- [`geo\collision\c2CCW90`](../../docs/core_catalog/bindings/geo.lm2#L414)
-- [`geo\collision\c2Clampv`](../../docs/core_catalog/bindings/geo.lm2#L572)
-- [`geo\collision\c2Det2`](../../docs/core_catalog/bindings/geo.lm2#L465)
-- [`geo\collision\c2Dist`](../../docs/core_catalog/bindings/geo.lm2#L593)
-- [`geo\collision\c2Div`](../../docs/core_catalog/bindings/geo.lm2#L46)
-- [`geo\collision\c2Hmax`](../../docs/core_catalog/bindings/geo.lm2#L419)
-- [`geo\collision\c2Hmin`](../../docs/core_catalog/bindings/geo.lm2#L424)
-- [`geo\collision\c2Len`](../../docs/core_catalog/bindings/geo.lm2#L429)
-- [`geo\collision\c2Lerp`](../../docs/core_catalog/bindings/geo.lm2#L87)
-- [`geo\collision\c2Maxv`](../../docs/core_catalog/bindings/geo.lm2#L475)
-- [`geo\collision\c2Minv`](../../docs/core_catalog/bindings/geo.lm2#L480)
-- [`geo\collision\c2Mulmm`](../../docs/core_catalog/bindings/geo.lm2#L485)
-- [`geo\collision\c2MulmmT`](../../docs/core_catalog/bindings/geo.lm2#L490)
-- [`geo\collision\c2Mulmv`](../../docs/core_catalog/bindings/geo.lm2#L495)
-- [`geo\collision\c2MulmvT`](../../docs/core_catalog/bindings/geo.lm2#L500)
-- [`geo\collision\c2Mulrr`](../../docs/core_catalog/bindings/geo.lm2#L505)
-- [`geo\collision\c2MulrrT`](../../docs/core_catalog/bindings/geo.lm2#L510)
-- [`geo\collision\c2Mulrv`](../../docs/core_catalog/bindings/geo.lm2#L515)
-- [`geo\collision\c2MulrvT`](../../docs/core_catalog/bindings/geo.lm2#L520)
-- [`geo\collision\c2Mulvs`](../../docs/core_catalog/bindings/geo.lm2#L51)
-- [`geo\collision\c2Mulvv`](../../docs/core_catalog/bindings/geo.lm2#L525)
-- [`geo\collision\c2Mulxh`](../../docs/core_catalog/bindings/geo.lm2#L530)
-- [`geo\collision\c2MulxhT`](../../docs/core_catalog/bindings/geo.lm2#L535)
-- [`geo\collision\c2Mulxv`](../../docs/core_catalog/bindings/geo.lm2#L540)
-- [`geo\collision\c2MulxvT`](../../docs/core_catalog/bindings/geo.lm2#L545)
-- [`geo\collision\c2Mulxx`](../../docs/core_catalog/bindings/geo.lm2#L550)
-- [`geo\collision\c2MulxxT`](../../docs/core_catalog/bindings/geo.lm2#L555)
-- [`geo\collision\c2Neg`](../../docs/core_catalog/bindings/geo.lm2#L434)
-- [`geo\collision\c2Norm`](../../docs/core_catalog/bindings/geo.lm2#L439)
-- [`geo\collision\c2Norms`](../../docs/core_catalog/bindings/geo.lm2#L314)
-- [`geo\collision\c2Origin`](../../docs/core_catalog/bindings/geo.lm2#L582)
-- [`geo\collision\c2Parallel`](../../docs/core_catalog/bindings/geo.lm2#L75)
-- [`geo\collision\c2Rot`](../../docs/core_catalog/bindings/geo.lm2#L10)
-- [`geo\collision\c2RotIdentity`](../../docs/core_catalog/bindings/geo.lm2#L357)
-- [`geo\collision\c2RotX`](../../docs/core_catalog/bindings/geo.lm2#L608)
-- [`geo\collision\c2RotY`](../../docs/core_catalog/bindings/geo.lm2#L613)
-- [`geo\collision\c2SafeNorm`](../../docs/core_catalog/bindings/geo.lm2#L444)
-- [`geo\collision\c2SinCos`](../../docs/core_catalog/bindings/geo.lm2#L34)
-- [`geo\collision\c2Skew`](../../docs/core_catalog/bindings/geo.lm2#L449)
-- [`geo\collision\c2Sub`](../../docs/core_catalog/bindings/geo.lm2#L560)
-- [`geo\collision\c2TOI`](../../docs/core_catalog/bindings/geo.lm2#L280)
-- [`geo\collision\c2V`](../../docs/core_catalog/bindings/geo.lm2#L21)
-- [`geo\collision\c2xIdentity`](../../docs/core_catalog/bindings/geo.lm2#L362)
-- [`geo\collision\ccdEq`](../../docs/core_catalog/bindings/geo.lm2#L1425)
-- [`geo\collision\ccdFirstDirDefault`](../../docs/core_catalog/bindings/geo.lm2#L1551)
-- [`geo\collision\ccdIsZero`](../../docs/core_catalog/bindings/geo.lm2#L1435)
-- [`geo\collision\ccdMPRPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1588) — Computes penetration of obj2 into obj1.
-- [`geo\collision\ccdQuatCopy`](../../docs/core_catalog/bindings/geo.lm2#L1534)
-- [`geo\collision\ccdQuatInvert`](../../docs/core_catalog/bindings/geo.lm2#L1611)
-- [`geo\collision\ccdQuatInvert2`](../../docs/core_catalog/bindings/geo.lm2#L1539)
-- [`geo\collision\ccdQuatLen`](../../docs/core_catalog/bindings/geo.lm2#L1616)
-- [`geo\collision\ccdQuatLen2`](../../docs/core_catalog/bindings/geo.lm2#L1621)
-- [`geo\collision\ccdQuatMul`](../../docs/core_catalog/bindings/geo.lm2#L1649)
-- [`geo\collision\ccdQuatMul2`](../../docs/core_catalog/bindings/geo.lm2#L1638)
-- [`geo\collision\ccdQuatNormalize`](../../docs/core_catalog/bindings/geo.lm2#L1626)
-- [`geo\collision\ccdQuatRotVec`](../../docs/core_catalog/bindings/geo.lm2#L1685) — Rotate vector v by quaternion q.
-- [`geo\collision\ccdQuatScale`](../../docs/core_catalog/bindings/geo.lm2#L1371)
-- [`geo\collision\ccdQuatSet`](../../docs/core_catalog/bindings/geo.lm2#L1386)
-- [`geo\collision\ccdSign`](../../docs/core_catalog/bindings/geo.lm2#L1440)
-- [`geo\collision\ccdVec3Add`](../../docs/core_catalog/bindings/geo.lm2#L1696) — Adds coordinates of vector w to vector v. v = v + w
-- [`geo\collision\ccdVec3Copy`](../../docs/core_catalog/bindings/geo.lm2#L1701)
-- [`geo\collision\ccdVec3Dist2`](../../docs/core_catalog/bindings/geo.lm2#L1479)
-- [`geo\collision\ccdVec3Eq`](../../docs/core_catalog/bindings/geo.lm2#L1489)
-- [`geo\collision\ccdVec3Len2`](../../docs/core_catalog/bindings/geo.lm2#L1659)
-- [`geo\collision\ccdVec3Normalize`](../../docs/core_catalog/bindings/geo.lm2#L1499) — Normalizes given vector to unit length.
-- [`geo\collision\ccdVec3Scale`](../../docs/core_catalog/bindings/geo.lm2#L1360)
-- [`geo\collision\ccdVec3Set`](../../docs/core_catalog/bindings/geo.lm2#L1400)
-- [`geo\collision\ccdVec3Sub`](../../docs/core_catalog/bindings/geo.lm2#L1706) — Substracts coordinates of vector w from vector v. v = v - w
-- [`geo\collision\ccdVec3Sub2`](../../docs/core_catalog/bindings/geo.lm2#L1523)
-- [`geo\collision\ccdVec3X`](../../docs/core_catalog/bindings/geo.lm2#L1664)
-- [`geo\collision\ccdVec3Y`](../../docs/core_catalog/bindings/geo.lm2#L1669)
-- [`geo\collision\ccdVec3Z`](../../docs/core_catalog/bindings/geo.lm2#L1674)
+- [`geo\collision\c2Absv`](../../docs/core_catalog/bindings/geo.lm2#L118)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Absv(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L474)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_b9a7de0b6dac141a).
+
+- [`geo\collision\c2Add`](../../docs/core_catalog/bindings/geo.lm2#L186)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Add(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L462)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_ca799efe0a30c69f).
+
+- [`geo\collision\c2BBVerts`](../../docs/core_catalog/bindings/geo.lm2#L913)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2BBVerts(out := input_out; bb := input_bb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L521)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1b7869f7eba89ded).
+
+- [`geo\collision\c2CCW90`](../../docs/core_catalog/bindings/geo.lm2#L123)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2CCW90(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L469)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_be2125befcecddff).
+
+- [`geo\collision\c2Clampv`](../../docs/core_catalog/bindings/geo.lm2#L156)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Clampv(a := input_a; lo := input_lo; hi := input_hi)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L473)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_bbeb0aef16e7b22b).
+
+- [`geo\collision\c2Det2`](../../docs/core_catalog/bindings/geo.lm2#L221)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Det2(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L470)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_7ac7997858a16472).
+
+- [`geo\collision\c2Dist`](../../docs/core_catalog/bindings/geo.lm2#L577)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Dist(h := input_h; p := input_p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L515)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_12ddcb4e56d43fc9).
+
+- [`geo\collision\c2Div`](../../docs/core_catalog/bindings/geo.lm2#L668)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Div(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L467)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c81faf46273d02a5).
+
+- [`geo\collision\c2Hmax`](../../docs/core_catalog/bindings/geo.lm2#L165)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Hmax(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L476)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_b2f7e81014b74b83).
+
+- [`geo\collision\c2Hmin`](../../docs/core_catalog/bindings/geo.lm2#L170)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Hmin(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L475)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c6cde31c783ab631).
+
+- [`geo\collision\c2Len`](../../docs/core_catalog/bindings/geo.lm2#L175)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Len(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L477)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_5ba1c9535dcd7c18).
+
+- [`geo\collision\c2Lerp`](../../docs/core_catalog/bindings/geo.lm2#L640)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Lerp(a := input_a; b := input_b; t := input_t)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L481)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_49359d19b3e9c8d1).
+
+- [`geo\collision\c2Maxv`](../../docs/core_catalog/bindings/geo.lm2#L192)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Maxv(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L472)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_870fb96f32e3cd08).
+
+- [`geo\collision\c2Minv`](../../docs/core_catalog/bindings/geo.lm2#L198)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Minv(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L471)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_cdc81af6b117d57a).
+
+- [`geo\collision\c2Mulmm`](../../docs/core_catalog/bindings/geo.lm2#L70)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Mulmm(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L502)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_b0e6e39224bd9ad0).
+
+- [`geo\collision\c2MulmmT`](../../docs/core_catalog/bindings/geo.lm2#L76)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2MulmmT(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L503)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_17a42b77ed2e75aa).
+
+- [`geo\collision\c2Mulmv`](../../docs/core_catalog/bindings/geo.lm2#L589)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Mulmv(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L500)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_306c0ae98c8c896a).
+
+- [`geo\collision\c2MulmvT`](../../docs/core_catalog/bindings/geo.lm2#L595)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2MulmvT(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L501)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_cc3917f65799ab84).
+
+- [`geo\collision\c2Mulrr`](../../docs/core_catalog/bindings/geo.lm2#L88)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Mulrr(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L497)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_3bea752901c588eb).
+
+- [`geo\collision\c2MulrrT`](../../docs/core_catalog/bindings/geo.lm2#L94)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2MulrrT(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L498)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_641d7d6099c28a85).
+
+- [`geo\collision\c2Mulrv`](../../docs/core_catalog/bindings/geo.lm2#L607)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Mulrv(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L495)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_316a29dcf84e3ee7).
+
+- [`geo\collision\c2MulrvT`](../../docs/core_catalog/bindings/geo.lm2#L613)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2MulrvT(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L496)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_3eaeb4232e4f10c3).
+
+- [`geo\collision\c2Mulvs`](../../docs/core_catalog/bindings/geo.lm2#L674)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Mulvs(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L465)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_131a5aea0bf81ac8).
+
+- [`geo\collision\c2Mulvv`](../../docs/core_catalog/bindings/geo.lm2#L204)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Mulvv(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L466)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_0ea98f9859ae4f14).
+
+- [`geo\collision\c2Mulxh`](../../docs/core_catalog/bindings/geo.lm2#L697)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Mulxh(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L517)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_f865084132de49d5).
+
+- [`geo\collision\c2MulxhT`](../../docs/core_catalog/bindings/geo.lm2#L703)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2MulxhT(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L518)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_26270bc9116224df).
+
+- [`geo\collision\c2Mulxv`](../../docs/core_catalog/bindings/geo.lm2#L715)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Mulxv(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L507)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_be6ea5534d175035).
+
+- [`geo\collision\c2MulxvT`](../../docs/core_catalog/bindings/geo.lm2#L721)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2MulxvT(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L508)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_cd7217af35070468).
+
+- [`geo\collision\c2Mulxx`](../../docs/core_catalog/bindings/geo.lm2#L239)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Mulxx(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L509)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_f3fdfcd919f841f5).
+
+- [`geo\collision\c2MulxxT`](../../docs/core_catalog/bindings/geo.lm2#L245)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2MulxxT(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L510)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_5b04858576c94dd6).
+
+- [`geo\collision\c2Neg`](../../docs/core_catalog/bindings/geo.lm2#L128)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Neg(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L480)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_d3e4b43f5bf1ba24).
+
+- [`geo\collision\c2Norm`](../../docs/core_catalog/bindings/geo.lm2#L133)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Norm(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L478)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1179e64d6de84967).
+
+- [`geo\collision\c2Norms`](../../docs/core_catalog/bindings/geo.lm2#L926)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Norms(verts := input_verts; norms := input_norms; count := input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L418)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_3cca7066ae2f56b0).
+
+- [`geo\collision\c2Origin`](../../docs/core_catalog/bindings/geo.lm2#L58)
+
+  halfspace ops
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Origin(h := input_h)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L513) · [cute_c2.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L514)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1d00b18f9f17d0a9).
+
+- [`geo\collision\c2Parallel`](../../docs/core_catalog/bindings/geo.lm2#L627)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Parallel(a := input_a; b := input_b; kTol := input_kTol)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L482)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_a050842712e1f701).
+
+- [`geo\collision\c2Rot`](../../docs/core_catalog/bindings/geo.lm2#L256)
+
+  rotation ops
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Rot(radians := input_radians)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L490) · [cute_c2.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L491)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c8d948d0d4b2b826).
+
+- [`geo\collision\c2RotIdentity`](../../docs/core_catalog/bindings/geo.lm2#L935)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2RotIdentity()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [cute_c2.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L492)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_63e02f002374c80d).
+
+- [`geo\collision\c2RotX`](../../docs/core_catalog/bindings/geo.lm2#L103)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2RotX(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L493)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_d7e47d1318d6199b).
+
+- [`geo\collision\c2RotY`](../../docs/core_catalog/bindings/geo.lm2#L108)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2RotY(r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L494)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_ffd0c710f631085c).
+
+- [`geo\collision\c2SafeNorm`](../../docs/core_catalog/bindings/geo.lm2#L138)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2SafeNorm(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L479)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_521b2a5c55901219).
+
+- [`geo\collision\c2SinCos`](../../docs/core_catalog/bindings/geo.lm2#L874)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2SinCos(radians := input_radians; s := input_s; c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L447)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_208a01a5937e2dae).
+
+- [`geo\collision\c2Skew`](../../docs/core_catalog/bindings/geo.lm2#L143)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Skew(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L468)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_ca6aa26a754ed7ef).
+
+- [`geo\collision\c2Sub`](../../docs/core_catalog/bindings/geo.lm2#L210)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2Sub(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L463)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_2b4562bc06015fea).
+
+- [`geo\collision\c2TOI`](../../docs/core_catalog/bindings/geo.lm2#L816)
+
+  This is an advanced function, intended to be used by people who know what they're doing.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2TOI(A := input_A; typeA := input_typeA; ax_ptr := input_ax_ptr; vA := input_vA; B := input_B; typeB := input_typeB; bx_ptr := input_bx_ptr; vB := input_vB; use_radius := input_use_radius)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L370) · [cute_c2.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L399)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_4702357cd5335eb2).
+
+- [`geo\collision\c2V`](../../docs/core_catalog/bindings/geo.lm2#L270)
+
+  The rest of the functions in the header-only portion are all for internal use and use the author's personal naming conventions. It is recommended to use one's own math library instead of the one embedded here in cute_c2, but for those curious or interested in trying it out here's the details:
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2V(x := input_x; y := input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cute_c2.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L450) · [cute_c2.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L461)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c53f564f8928f7a7).
+
+- [`geo\collision\c2xIdentity`](../../docs/core_catalog/bindings/geo.lm2#L944)
+
+  transform ops
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\cute_c2\c2xIdentity()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [cute_c2.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L505) · [cute_c2.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L506)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_114e3c20083ecd0c).
+
+- [`geo\collision\ccdEq`](../../docs/core_catalog/bindings/geo.lm2#L1109)
+
+  Returns true if a and b equal. *
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdEq(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:109](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L109) · [vec3.h:110](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L110)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_18caf5ebfbf9e9b5).
+
+- [`geo\collision\ccdFirstDirDefault`](../../docs/core_catalog/bindings/geo.lm2#L1250)
+
+  Default first direction.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdFirstDirDefault(o1 := input_o1; o2 := input_o2; dir := input_dir)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ccd.h:72](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L72) · [ccd.h:75](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L75)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_918d28002d0c9ea3).
+
+- [`geo\collision\ccdIsZero`](../../docs/core_catalog/bindings/geo.lm2#L1119)
+
+  Returns true if val is zero. *
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdIsZero(val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:107](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L107) · [vec3.h:108](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L108)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_ffea12cdf4f1104c).
+
+- [`geo\collision\ccdMPRPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1328)
+
+  Computes penetration of obj2 into obj1. Depth of penetration, direction and position is returned, i.e. if obj2 is translated by computed depth in resulting direction obj1 and obj2 would have touching contact. Position is point in global coordinates where force should take a place.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdMPRPenetration(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd; depth := input_depth; dir := input_dir; pos := input_pos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [ccd.h:134](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L134) · [ccd.h:146](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L146)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_4c3090e68d08eb34).
+
+- [`geo\collision\ccdQuatCopy`](../../docs/core_catalog/bindings/geo.lm2#L1410)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdQuatCopy(dest := input_dest; src := input_src)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:40](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L40)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_2c9f763769c345de).
+
+- [`geo\collision\ccdQuatInvert`](../../docs/core_catalog/bindings/geo.lm2#L1531)
+
+  Inverts quaternion. Returns 0 on success.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdQuatInvert(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:60](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L60) · [quat.h:64](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L64)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_7b9683dbd9ca0f47).
+
+- [`geo\collision\ccdQuatInvert2`](../../docs/core_catalog/bindings/geo.lm2#L1399)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdQuatInvert2(dest := input_dest; src := input_src)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:65](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L65)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_054c48d1ee8a64c6).
+
+- [`geo\collision\ccdQuatLen`](../../docs/core_catalog/bindings/geo.lm2#L1135)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdQuatLen(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:37](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L37)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_c79d0e55fd6915da).
+
+- [`geo\collision\ccdQuatLen2`](../../docs/core_catalog/bindings/geo.lm2#L1141)
+
+  * INLINES ***
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdQuatLen2(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:74](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L74) · [quat.h:36](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L36)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_e203008ee5d99d0c).
+
+- [`geo\collision\ccdQuatMul`](../../docs/core_catalog/bindings/geo.lm2#L1422)
+
+  q = q * q2
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdQuatMul(q := input_q; q2 := input_q2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:49](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L49) · [quat.h:52](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L52)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_f253d37051c5c50e).
+
+- [`geo\collision\ccdQuatMul2`](../../docs/core_catalog/bindings/geo.lm2#L1387)
+
+  q = a * b
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdQuatMul2(q := input_q; a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:54](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L54) · [quat.h:57](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L57)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_42616380d128f77b).
+
+- [`geo\collision\ccdQuatNormalize`](../../docs/core_catalog/bindings/geo.lm2#L1536)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdQuatNormalize(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:42](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L42)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_042eaebb961b52b5).
+
+- [`geo\collision\ccdQuatRotVec`](../../docs/core_catalog/bindings/geo.lm2#L1464)
+
+  Rotate vector v by quaternion q.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdQuatRotVec(v := input_v; q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:68](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L68) · [quat.h:71](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L71)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_8bc38776e0e76ce2).
+
+- [`geo\collision\ccdQuatScale`](../../docs/core_catalog/bindings/geo.lm2#L1340)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdQuatScale(q := input_q; k := input_k)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:47](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L47)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_ff68009124284565).
+
+- [`geo\collision\ccdQuatSet`](../../docs/core_catalog/bindings/geo.lm2#L1358)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdQuatSet(q := input_q; x := input_x; y := input_y; z := input_z; w := input_w)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:39](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L39)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_41007660bc3a0e29).
+
+- [`geo\collision\ccdSign`](../../docs/core_catalog/bindings/geo.lm2#L1125)
+
+  Returns sign of value.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdSign(val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:105](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L105) · [vec3.h:106](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L106)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_2c82d3cdedfa1202).
+
+- [`geo\collision\ccdVec3Add`](../../docs/core_catalog/bindings/geo.lm2#L1477)
+
+  Adds coordinates of vector w to vector v. v = v + w
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdVec3Add(v := input_v; w := input_w)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:151](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L151) · [vec3.h:154](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L154)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_65a3968744a01d79).
+
+- [`geo\collision\ccdVec3Copy`](../../docs/core_catalog/bindings/geo.lm2#L1484)
+
+  v = w
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdVec3Copy(v := input_v; w := input_w)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:141](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L141) · [vec3.h:144](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L144)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_61e04c44a0b49cee).
+
+- [`geo\collision\ccdVec3Dist2`](../../docs/core_catalog/bindings/geo.lm2#L1154)
+
+  Returns distance between a and b.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdVec3Dist2(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:133](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L133) · [vec3.h:136](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L136)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_327f50326bad13d0).
+
+- [`geo\collision\ccdVec3Eq`](../../docs/core_catalog/bindings/geo.lm2#L1173)
+
+  Returns true if a and b equal.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdVec3Eq(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:123](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L123) · [vec3.h:126](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L126)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_9fc95c637d97b8f2).
+
+- [`geo\collision\ccdVec3Len2`](../../docs/core_catalog/bindings/geo.lm2#L1183)
+
+  Returns squared length of vector.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdVec3Len2(v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:128](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L128) · [vec3.h:131](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L131)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_5109b193bd6148bd).
+
+- [`geo\collision\ccdVec3Normalize`](../../docs/core_catalog/bindings/geo.lm2#L1547)
+
+  Normalizes given vector to unit length.
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdVec3Normalize(d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:166](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L166) · [vec3.h:169](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L169)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_37658ec0b8f4e19a).
+
+- [`geo\collision\ccdVec3Scale`](../../docs/core_catalog/bindings/geo.lm2#L1435)
+
+  d = d * k;
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdVec3Scale(d := input_d; k := input_k)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:161](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L161) · [vec3.h:164](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L164)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_01c6a315019a2b31).
+
+- [`geo\collision\ccdVec3Set`](../../docs/core_catalog/bindings/geo.lm2#L1451)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdVec3Set(v := input_v; x := input_x; y := input_y; z := input_z)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:139](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L139)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_114136701cd97310).
+
+- [`geo\collision\ccdVec3Sub`](../../docs/core_catalog/bindings/geo.lm2#L1491)
+
+  Substracts coordinates of vector w from vector v. v = v - w
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdVec3Sub(v := input_v; w := input_w)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:146](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L146) · [vec3.h:149](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L149)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_4bbf79f8cdcee0c5).
+
+- [`geo\collision\ccdVec3Sub2`](../../docs/core_catalog/bindings/geo.lm2#L1520)
+
+  d = v - w
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdVec3Sub2(d := input_d; v := input_v; w := input_w)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:156](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L156) · [vec3.h:159](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L159)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_f885b45c72994398).
+
+- [`geo\collision\ccdVec3X`](../../docs/core_catalog/bindings/geo.lm2#L1188)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdVec3X(v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:119](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L119)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_d58b5c578838b73b).
+
+- [`geo\collision\ccdVec3Y`](../../docs/core_catalog/bindings/geo.lm2#L1193)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdVec3Y(v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:120](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L120)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_a95d6466c4e2de16).
+
+- [`geo\collision\ccdVec3Z`](../../docs/core_catalog/bindings/geo.lm2#L1198)
+
+  **Call shape:**
+
+  ```lm2
+  geo\collision\libccd\ccdVec3Z(v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [vec3.h:121](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L121)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_c6ff774bbae17ca2).
 
 [All operator groups](../operators.en.md)

@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libfixkalman | [Справка](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L1302) | Фильтр Калмана с фиксированной точкой, матрицами вызывающего и явными размерностями состояния. |
+| libfixkalman | [Справка](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L1422) | Фильтр Калмана с фиксированной точкой, матрицами вызывающего и явными размерностями состояния. |
 
 ## Содержание
 
@@ -28,9 +28,53 @@
 | `kf`, `kfm` | Состояние фильтра и описание измерений, которые требуется инициализировать. |
 | `num_states`, `num_inputs`, `num_observations` | Размеры вектора состояния, управления и измерений; они определяют размеры матриц Q16.16. |
 
-- [`math\filter\kalman_filter_initialize`](../../docs/core_catalog/bindings/math.lm2#L1322) — Инициализировать фильтр Kalman.
-- [`math\filter\kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1309) — Инициализировать фильтр Kalman.
-- [`math\filter\kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1334) — Задать вектор измерений.
+- [`math\filter\kalman_filter_initialize`](../../docs/core_catalog/bindings/math.lm2#L1497)
+
+  Initializes the Kalman Filter
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_filter_initialize(kf := input_kf; num_states := input_num_states; num_inputs := input_num_inputs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:158](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L158) · [fixkalman.h:165](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L165)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_803c25066ae04fc5).
+
+- [`math\filter\kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1542)
+
+  Initializes the Kalman Filter
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_filter_initialize_uc(kf := input_kf; num_states := input_num_states)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:393](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L393) · [fixkalman.h:399](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L399)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_406ef932083b3559).
+
+- [`math\filter\kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1469)
+
+  Sets the measurement vector
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_observation_initialize(kfm := input_kfm; num_states := input_num_states; num_observations := input_num_observations)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:344](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L344) · [fixkalman.h:351](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L351)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_56542ba728e14748).
 
 <a id="purpose-processing"></a>
 ## Обработка сигнала
@@ -43,21 +87,245 @@
 | `kfm` | Модель измерений: вектор `z`, матрица наблюдения `H` и ковариация шума `R`. |
 | `deltaT`, `lambda` | Интервал шага для временной модели и коэффициент настройки уверенности; значения передаются в Q16.16. |
 
-- [`math\filter\kalman_predict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1468) — Выполнить шаг прогнозирования только для вектора состояния.
-- [`math\filter\kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1463) — Выполнить шаг прогнозирования только для вектора состояния.
-- [`math\filter\kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1458) — Выполнить шаг прогнозирования по времени.
-- [`math\filter\kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1382) — Выполнить шаг прогнозирования по времени.
-- [`math\filter\kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1377) — Выполнить шаг прогнозирования по времени.
-- [`math\filter\kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1453) — Выполнить шаг прогнозирования только для ковариационной матрицы состояния.
-- [`math\filter\kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1372) — Выполнить шаг прогнозирования только для ковариационной матрицы состояния.
-- [`math\filter\kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1367) — Выполнить шаг прогнозирования только для ковариационной матрицы состояния.
-- [`math\filter\kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1448) — Выполнить шаг прогнозирования только для ковариационной матрицы состояния.
-- [`math\filter\kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1443) — Выполнить шаг прогнозирования по времени.
-- [`math\filter\kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1356) — Выполнить шаг прогнозирования только для вектора состояния с интегрированием.
-- [`math\filter\kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1351) — Выполнить шаг прогнозирования фильтра непрерывного времени с интегрированием.
-- [`math\filter\kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1346) — Выполнить шаг прогнозирования непрерывного времени только для ковариационной матрицы состояния с интегрированием.
-- [`math\filter\kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1484) — Выполнить шаг коррекции по измерениям.
-- [`math\filter\kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1479) — Выполнить шаг коррекции по измерениям.
+- [`math\filter\kalman_predict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1454)
+
+  Performs the time update / prediction step of only the state vector
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_predict_x_uc(kf := input_kf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:401](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L401) · [fixkalman.h:409](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L409)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_9b3683e32df50868).
+
+- [`math\filter\kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1437)
+
+  Performs the time update / prediction step of only the state vector
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_predict_x(kf := input_kf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:167](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L167) · [fixkalman.h:175](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L175)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_1f78aa14d54ea612).
+
+- [`math\filter\kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1749)
+
+  Performs the time update / prediction step.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_predict_uc(kf := input_kf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:457](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L457) · [fixkalman.h:468](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L468)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_c4ea6901ad8e7cbc).
+
+- [`math\filter\kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1598)
+
+  Performs the time update / prediction step.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_predict_tuned_uc(kf := input_kf; lambda := input_lambda)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:515](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L515) · [fixkalman.h:526](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L526)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_8e2230a35053dee4).
+
+- [`math\filter\kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1557)
+
+  Performs the time update / prediction step.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_predict_tuned(kf := input_kf; lambda := input_lambda)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:231](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L231) · [fixkalman.h:242](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L242)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_3a8b7361528ed6cb).
+
+- [`math\filter\kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1448)
+
+  Performs the time update / prediction step of only the state covariance matrix
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_predict_P_uc(kf := input_kf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:422](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L422) · [fixkalman.h:430](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L430)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_6f6c1cb8184367ef).
+
+- [`math\filter\kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1529)
+
+  Performs the time update / prediction step of only the state covariance matrix
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_predict_P_tuned_uc(kf := input_kf; lambda := input_lambda)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.c:632](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L632) · [fixkalman.h:445](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L445)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_cdb11c268f1cc102).
+
+- [`math\filter\kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1482)
+
+  Performs the time update / prediction step of only the state covariance matrix
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_predict_P_tuned(kf := input_kf; lambda := input_lambda)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.c:575](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L575) · [fixkalman.h:189](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L189)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_d6ec0fc5b0c5f488).
+
+- [`math\filter\kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1431)
+
+  Performs the time update / prediction step of only the state covariance matrix
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_predict_P(kf := input_kf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:177](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L177) · [fixkalman.h:185](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L185)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_ec6b25e2fc8d4eb2).
+
+- [`math\filter\kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1652)
+
+  Performs the time update / prediction step.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_predict(kf := input_kf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:201](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L201) · [fixkalman.h:212](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L212)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_22b5f42230814278).
+
+- [`math\filter\kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1517)
+
+  Performs the time update / prediction step of only the state vector with integration.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_cpredict_x_uc(kf := input_kf; deltaT := input_deltaT)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.c:454](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L454) · [fixkalman.h:411](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L411)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_faeecec4531fbf91).
+
+- [`math\filter\kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1584)
+
+  Performs the continous-time filter time update / prediction step with integration.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_cpredict_uc(kf := input_kf; deltaT := input_deltaT)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:485](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L485) · [fixkalman.h:496](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L496)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_e595a5d704518d8c).
+
+- [`math\filter\kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1510)
+
+  Performs the continuous-time time update / prediction step of only the state covariance matrix with integration.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_cpredict_P_uc(kf := input_kf; deltaT := input_deltaT)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.c:546](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L546) · [fixkalman.h:432](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L432)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_01542b26020b10d1).
+
+- [`math\filter\kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1611)
+
+  Performs the measurement update step.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_correct_uc(kf := input_kf; kfm := input_kfm)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:545](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L545) · [fixkalman.h:550](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L550)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_76a11ec9c25b371d).
+
+- [`math\filter\kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1570)
+
+  Performs the measurement update step.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_correct(kf := input_kf; kfm := input_kfm)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.c:675](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L675) · [fixkalman.h:263](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L263)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_8740c90190cacdde).
 
 <a id="purpose-state"></a>
 ## Состояние и параметры
@@ -66,49 +334,277 @@
 
 **Аргументы:** `kf`, `kfm` — Фильтр или модель измерений, из которых получают матрицы. Возвращаемые адреса относятся к их внутренним данным: изменения этих матриц меняют модель.
 
-- [`math\filter\kalman_get_system_process_noise_uc`](../../docs/core_catalog/bindings/math.lm2#L1438) — Получить указатель на вектор шума процесса системы.
-- [`math\filter\kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1494) — Получить указатель на матрицу шума процесса `R`.
-- [`math\filter\kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1393) — Получить указатель на ковариационную матрицу входа `P`.
-- [`math\filter\kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1398) — Получить указатель на матрицу перехода входа `B`.
-- [`math\filter\kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1403) — Получить указатель на входной вектор `u`.
-- [`math\filter\kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1499) — Получить указатель на матрицу преобразования измерений `H`.
-- [`math\filter\kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1504) — Получить указатель на вектор измерений `z`.
-- [`math\filter\kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1408) — Получить указатель на матрицу перехода состояния `A`.
-- [`math\filter\kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1413) — Получить указатель на матрицу перехода состояния `A`.
-- [`math\filter\kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1418) — Получить указатель на вектор состояния `x`.
-- [`math\filter\kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1423) — Получить указатель на вектор состояния `x`.
-- [`math\filter\kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1428) — Получить указатель на ковариационную матрицу системы `P`.
-- [`math\filter\kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1433) — Получить указатель на ковариационную матрицу системы `P`.
+- [`math\filter\kalman_get_system_process_noise_uc`](../../docs/core_catalog/bindings/math.lm2#L1739)
+
+  Gets a pointer to the system process noise vector.
+
+  **Результат:** The process noise vector.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_get_system_process_noise_uc(kf := input_kf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:589](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L589) · [fixkalman.h:595](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L595)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_be261444cb0a1ffa).
+
+- [`math\filter\kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1623)
+
+  Gets a pointer to the process noise matrix R.
+
+  **Результат:** The process noise matrix R.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_get_observation_process_noise(kfm := input_kfm)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:376](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L376) · [fixkalman.h:382](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L382)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_eb3263a178f10571).
+
+- [`math\filter\kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1663)
+
+  Gets a pointer to the input covariance matrix P.
+
+  **Результат:** The input covariance matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_get_input_covariance(kf := input_kf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:327](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L327) · [fixkalman.h:333](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_5cac032959d295bc).
+
+- [`math\filter\kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1670)
+
+  Gets a pointer to the input transition matrix B.
+
+  **Результат:** The input transition matrix B.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_get_input_transition(kf := input_kf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:316](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L316) · [fixkalman.h:322](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L322)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_0be482e1702e9ed3).
+
+- [`math\filter\kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1677)
+
+  Gets a pointer to the input vector u.
+
+  **Результат:** The input vector u.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_get_input_vector(kf := input_kf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:305](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L305) · [fixkalman.h:311](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L311)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_dc9d63e9766d5445).
+
+- [`math\filter\kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1641)
+
+  Gets a pointer to the measurement transformation matrix H.
+
+  **Результат:** The measurement transformation matrix H.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_get_observation_transformation(kfm := input_kfm)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:365](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L365) · [fixkalman.h:371](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L371)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_5db71cdc219d6f46).
+
+- [`math\filter\kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1630)
+
+  Gets a pointer to the measurement vector z.
+
+  **Результат:** The measurement vector z.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_get_observation_vector(kfm := input_kfm)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:354](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L354) · [fixkalman.h:360](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L360)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_50c7ac983bcc3772).
+
+- [`math\filter\kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1684)
+
+  Gets a pointer to the state transition matrix A.
+
+  **Результат:** The state transition matrix A.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_get_state_transition(kf := input_kf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:283](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L283) · [fixkalman.h:289](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L289)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_91cfaad17e702608).
+
+- [`math\filter\kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1714)
+
+  Gets a pointer to the state transition matrix A.
+
+  **Результат:** The state transition matrix A.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_get_state_transition_uc(kf := input_kf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:567](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L567) · [fixkalman.h:573](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L573)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_9bd284fa14da9058).
+
+- [`math\filter\kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1691)
+
+  Gets a pointer to the state vector x.
+
+  **Результат:** The state vector x.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_get_state_vector(kf := input_kf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:272](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L272) · [fixkalman.h:278](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L278)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_a9346de9013bf90a).
+
+- [`math\filter\kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1721)
+
+  Gets a pointer to the state vector x.
+
+  **Результат:** The state vector x.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_get_state_vector_uc(kf := input_kf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:556](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L556) · [fixkalman.h:562](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L562)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_5a3c64675543ae11).
+
+- [`math\filter\kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1702)
+
+  Gets a pointer to the system covariance matrix P.
+
+  **Результат:** The system covariance matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_get_system_covariance(kf := input_kf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:294](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L294) · [fixkalman.h:300](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L300)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_d2e869bc22b8ffa1).
+
+- [`math\filter\kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1732)
+
+  Gets a pointer to the system covariance matrix P.
+
+  **Результат:** The system covariance matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\filter\fixkalman\kalman_get_system_covariance_uc(kf := input_kf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fixkalman.h:578](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L578) · [fixkalman.h:584](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L584)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_479e4bfcdc8e514b).
 
 <a id="example-capi_a9346de9013bf90a"></a>
-### Пример: `math\filter\kalman_get_state_vector`
+### Шаблон вызова: `math\filter\kalman_get_state_vector`
 
 Получение заимствованной матрицы вектора состояния 2 × 1 инициализированного фильтра.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        @c.kalman16_t: kf
+        return: c.lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: math\filter\fixkalman\prepared\kalman_get_state_vector(request := activeRequest)
+            return: math\filter\kalman_get_state_vector(kf := kf)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `kf` | Живой `kalman16_t`, инициализированный для 2 состояний и 1 входа. У `x` число строк 2, столбцов 1, `errors = 0`, оба элемента с фиксированной точкой равны нулю. |
+| `kf` | A live kalman16_t initialized for 2 states and 1 input; x has rows 2, columns 1, errors 0 and both fixed-point entries zero. |
 
-Условия примера:
+Условия этого примера:
 
-- Фильтр должен оставаться живым. Возвращаемый указатель ссылается на `kf.x`, а не на выделенную копию матрицы. Требуется размещение полей `mf16`; проверьте тождество указателя и два нулевых элемента.
+- Keep the filter alive; the returned pointer aliases kf.x and is not an allocated matrix copy. Admit mf16 layout and compare both alias identity and the two zero entries.
 
-В проверке примера ожидается: `1`.
+Проверка наблюдает результат и выходные данные:
 
-[Пример на LMX](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lmx#L56) · [Тест на LMX](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lmx#L102)
+| Наблюдение | Ожидается |
+| --- | --- |
+| Return 1 exactly when the returned native pointer aliases the kf.x subobject of the same initialized input filter. Preserve its borrowed lifetime. | `1` |
+| Read rows from the returned matrix through its admitted native layout. | `2` |
+| Read columns from the returned matrix through its admitted native layout. | `1` |
+| Read the matrix error flags through the admitted native layout. | `0` |
+| Read the first state coordinate as its raw Q16.16 signed value. | `0` |
+| Read the second state coordinate as its raw Q16.16 signed value. | `0` |
 
+[Пример LMX](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2#L105)
 
-[Все группы операторов](../operators.ru.md)
+Статус исполнения проверок: `NOT_RUN`.

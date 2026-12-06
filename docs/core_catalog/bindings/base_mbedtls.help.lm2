@@ -1,0 +1,83 @@
+C99Help_base_mbedtls:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "base:mbedtls"
+    []char: revision "2026-12-06"
+    []char: adapterFile "crypto.lm2"
+    []char: nativeFile "native/base_mbedtls.lmx"
+    []char: methodGuide "help/base_mbedtls.md#method-capi_b30b8cb798a1ae9c"
+    Brief:
+        []char: title "Mbed TLS"
+        []char: summary "TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. Version queries require no network or key material."
+        []char: operation "Read the pinned encoded Mbed TLS version."
+        []char: nativeSymbol "mbedtls_version_get_number"
+        []char: cDeclaration "unsigned int mbedtls_version_get_number ( void )"
+        []char: nativeResult "unsigned int"
+        []char: resultModel "unsigned"
+        []char: adapterResult "unsigned"
+        []char: version "3.6.7"
+        []char: license "Apache-2.0"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char: upstreamNote00 "Initialize a SHA-256 context before starts/update/finish; release it with the matching free function."
+        []char: upstreamNote01 "Use a writable 32-byte result for SHA-256 and inspect every operation result; input lengths are byte counts."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Mbed TLS — TLS и криптография"
+            []char: summary "TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. Запрос версии не требует сети или ключей."
+            []char: operation "Чтение номера версии Mbed TLS в числовом формате."
+            []char: upstreamNote00 "Перед starts/update/finish инициализируйте контекст SHA-256; после работы освободите его соответствующей функцией free."
+            []char: upstreamNote01 "Для результата SHA-256 нужен доступный для записи буфер на 32 байта. Проверяйте результат каждой операции; длины входных данных задаются в байтах."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        []char: entry "capi_b30b8cb798a1ae9c"
+        []char: adapter "crypto\\mbedtls_version_get_number"
+        []char: call "crypto\\mbedtls_version_get_number"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: unsigned
+            run:
+                return: crypto\mbedtls_version_get_number()
+    ---
+    Tests:
+        []char: file "base_mbedtls.help.lm2"
+        []char: entry "C99Help_base_mbedtls\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_base_mbedtls\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Read the pinned encoded Mbed TLS version."
+        behavior:
+            return: int
+            check:
+                unsigned: actual00 C99Help_base_mbedtls\Examples\usage\run()
+                if: actual00 != (50726656)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/build_info.h"
+            int: line 36
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Version number is 0x03060700 for 3.6.7."
+            []char: sha256 "4bb715278f3199298220b930514ace4f461ed0e9ff27b656d6e2616a1ca3287f"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/examples/checks/network/mbedtls_config_crypto.c"
+            int: line 1
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            []char: sha256 "53ae508574b0bbebb0a889d228aabb83e65ee4b527eedd1a10b1db22bb75a6a3"
+        upstream000:
+            []char: url "https://mbed-tls.readthedocs.io/projects/api/en/v3.6.3/api/file/sha256_8h/"
+            []char: review "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+        upstream001:
+            []char: url "https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.7"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

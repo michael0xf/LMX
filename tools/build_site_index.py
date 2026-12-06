@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Check or refresh source links, regenerate sitemap.xml, or stage with --publish-to DIR."""
 import argparse
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from fnmatch import fnmatchcase
 import gzip
 import json
+import posixpath
 from pathlib import Path
 import re
 import shlex
 import shutil
+import sys
 from urllib.parse import parse_qs, unquote, urlencode, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
@@ -146,59 +149,119 @@ def check_jekyll_links(base):
     return len(checked)
 
 
+def adapter_index_routes(index):
+    """Map current and retained source paths to one recorded API identity."""
+    routes = {}
+    records = {**index.get("unavailable", {}), **index["entries"]}
+    for eid, row in records.items():
+        source_names = {row.get("adapter_file"), row.get("old_adapter_file")}
+        paths = {row.get(key) for key in ("public_path", "alias_path", "body_path", "prepared_binding_path")}
+        paths.update(row.get("old_routes", ()))
+        for source_name in source_names - {None, ""}:
+            source = Path("docs/core_catalog") / source_name
+            for name in paths - {None, ""}:
+                key = (source, name)
+                if key in routes and routes[key] != eid:
+                    raise ValueError(f"Ambiguous retained adapter path: {source}: {name}")
+                routes[key] = eid
+    return records, routes
+
+
+def prose_without_fences(text):
+    """Keep offsets intact while excluding fenced examples from link edits."""
+    prose, fence = [], None
+    for line in text.splitlines(keepends=True):
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        hidden = fence is not None or marker is not None
+        if fence and marker and marker[1][0] == fence[0] and len(marker[1]) >= len(fence):
+            fence = None
+        elif not fence and marker:
+            fence = marker[1]
+        prose.append(re.sub(r"[^\r\n]", " ", line) if hidden else line)
+    return "".join(prose)
+
+
 def adapter_source_links(base, refresh=False):
-    """Resolve method links to bodies and library links to their shared DATA tree."""
+    """Open the first real declaration, or the source card of an unavailable API."""
     catalogue = ROOT / "docs/core_catalog"
     index = json.loads(gzip.decompress((catalogue / "bindings/index.json.gz").read_bytes()))
-    named, libraries, sources = {}, defaultdict(dict), {}
-    for row in index["entries"].values():
+    records, routes = adapter_index_routes(index)
+    named, libraries, source_only_libraries, sources, help_sources = {}, defaultdict(dict), {}, {}, {}
+    known_sources = {key[0] for key in routes}
+    for eid, row in records.items():
+        component = re.sub(r"[^A-Za-z0-9_]", "_", row["component"])
+        if eid not in index["entries"]:
+            help_file = row.get("help_file", "bindings/help/" + component + ".md")
+            help_anchor = row.get("help_anchor", "method-" + eid)
+            target = Path("docs/core_catalog") / help_file
+            if target not in help_sources:
+                if not (ROOT / target).is_file():
+                    raise ValueError(f"Missing source-only method card: {target}")
+                help_sources[target] = set(re.findall(r'<a id="([^"]+)">', (ROOT / target).read_text(encoding="utf-8")))
+            if help_anchor not in help_sources[target]:
+                raise ValueError(f"Missing source-only method anchor: {target}#{help_anchor}")
+            for source_name in {row.get("adapter_file"), row.get("old_adapter_file")} - {None, ""}:
+                source_only_libraries[Path("docs/core_catalog") / source_name, component] = (target, None)
+            continue
         source = Path("docs/core_catalog") / row["adapter_file"]
+        known_sources.add(source)
         if source not in sources:
             sources[source] = (ROOT / source).read_text(encoding="utf-8").splitlines()
-        # Public references retain their own spelling, but readers open the
-        # callable declaration beside its DATA rather than the alias at the end.
-        for field, line_field in (("public_path", "body_line"), ("alias_path", "body_line"),
-                                  ("body_path", "body_line"), ("prepared_binding_path", "prepared_line"),
-                                  ("data_path", "data_line"), ("library_path", "library_line")):
-            key, number = (source, row[field]), row[line_field]
-            if key in named and named[key] != number:
-                raise ValueError(f"Ambiguous adapter path: {row[field]}")
-            named[key] = number
+        for field, line_field in (("data_path", "data_line"), ("library_path", "library_line")):
+            if row.get(field) and row.get(line_field):
+                key, number = (source, row[field]), row[line_field]
+                if key in named and named[key] != number:
+                    raise ValueError(f"Ambiguous adapter path: {row[field]}")
+                named[key] = number
         number = row["body_line"]
         if sources[source][number - 1].strip() != row["body_path"].rsplit("\\", 1)[-1] + ":":
             raise ValueError(f"Regenerate the adapter index: {source}#L{number}")
-        component = re.sub(r"[^A-Za-z0-9_]", "_", row["component"])
         libraries[source, component][row["package"]] = row["library_line"]
 
-    link = re.compile(r"\[([^\]\n]+)\]\(([^\s)]+)#(L|line-)([0-9]+)\)")
-    component_link = re.compile(r"(?:catalog|adapter_plans)/([A-Za-z0-9_]+)\.lmx|([A-Za-z0-9_]+)\.help\.lmx")
-    result = {"method_links": 0, "library_links": 0, "updated_links": 0, "changed_pages": 0}
+    link = re.compile(r"\[([^\]\n]+)\]\(([^\s)]+)#((?:L|line-)[0-9]+|method-capi_[A-Za-z0-9_]+)\)")
+    component_link = re.compile(r"(?:catalog|adapter_plans|source/plans)/([A-Za-z0-9_]+)\.lmx|([A-Za-z0-9_]+)\.help\.(?:lmx|lm2)")
+    result = {"method_links": 0, "source_only_links": 0, "library_links": 0, "updated_links": 0, "changed_pages": 0}
     errors, outputs = [], {}
     pages = sorted(path for directory in ("html", "docs") for path in (ROOT / directory).rglob("*")
                    if path.is_file() and path.suffix in (".md", ".html"))
     for path in pages:
         text = path.read_bytes().decode("utf-8")
-        # Mask fences without changing offsets, so only prose links are edited.
-        prose, fence = [], None
-        for line in text.splitlines(keepends=True):
-            marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
-            hidden = fence is not None or marker is not None
-            if fence and marker and marker[1][0] == fence[0] and len(marker[1]) >= len(fence):
-                fence = None
-            elif not fence and marker:
-                fence = marker[1]
-            prose.append(re.sub(r"[^\r\n]", " ", line) if hidden else line)
         relative_page, replacements = path.relative_to(ROOT), []
         group = re.search(r"(?m)^(?:Группа|Group): `([^`]+)`", text)
-        for match in link.finditer("".join(prose)):
-            label, href, prefix, old_number = match.groups()
+        for match in link.finditer(prose_without_fences(text)):
+            label, href, old_anchor = match.groups()
             source = local_document(href, relative_page, base, reader=True)
-            if source not in sources:
-                continue
             label = label.strip("` ")
-            number = named.get((source, label))
-            kind = "method_links"
-            if number is None:
+            if old_anchor.startswith("method-"):
+                candidate = old_anchor[len("method-"):]
+                row = records.get(candidate)
+                if row is None:
+                    continue
+                route_names = {row.get(key) for key in ("public_path", "alias_path", "body_path", "prepared_binding_path")}
+                route_names.update(row.get("old_routes", ()))
+                if label not in route_names or source != Path("docs/core_catalog") / row["help_file"]:
+                    # A full-reference link keeps its documentation target.
+                    continue
+                eid, prefix = candidate, "L"
+            else:
+                if source not in known_sources:
+                    continue
+                eid = routes.get((source, label))
+                prefix = "line-" if old_anchor.startswith("line-") else "L"
+            target, anchor, kind = source, None, "method_links"
+            if eid is not None:
+                row = records[eid]
+                if eid in index["entries"]:
+                    target = Path("docs/core_catalog") / row["adapter_file"]
+                    anchor = prefix + str(row["body_line"])
+                else:
+                    component = re.sub(r"[^A-Za-z0-9_]", "_", row["component"])
+                    target = Path("docs/core_catalog") / row.get("help_file", "bindings/help/" + component + ".md")
+                    anchor = row.get("help_anchor", "method-" + eid)
+                    kind = "source_only_links"
+            elif (source, label) in named:
+                anchor = prefix + str(named[source, label])
+            else:
                 kind = "library_links"
                 paragraph = text[text.rfind("\n\n", 0, match.start()) + 2:match.start()]
                 components = list(component_link.finditer(paragraph))
@@ -206,21 +269,27 @@ def adapter_source_links(base, refresh=False):
                 if component is None and path.parent.name == "reference":
                     component = path.stem
                 candidates = libraries.get((source, component), {})
-                if label in candidates:
-                    number = candidates[label]
-                elif group and group[1] in candidates:
-                    number = candidates[group[1]]
-                elif len(set(candidates.values())) == 1:
+                number = candidates.get(label)
+                if number is None and group:
+                    number = candidates.get(group[1])
+                if number is None and len(set(candidates.values())) == 1:
                     number = next(iter(candidates.values()))
-            if number is None:
-                errors.append(f"{relative_page}: cannot identify adapter link [{label}]({href})")
-                continue
-            result[kind] += 1
-            if int(old_number) != number:
-                if refresh:
-                    replacements.append((match.start(4), match.end(4), str(number)))
+                if number is not None:
+                    anchor = prefix + str(number)
+                elif (source, component) in source_only_libraries:
+                    target, anchor = source_only_libraries[source, component]
+                    kind = "source_only_links"
                 else:
-                    errors.append(f"{relative_page}: [{label}]({href}#{prefix}{old_number}) must use #{prefix}{number}")
+                    errors.append(f"{relative_page}: cannot identify adapter link [{label}]({href})")
+                    continue
+            result[kind] += 1
+            current = href + "#" + old_anchor
+            wanted = href + "#" + anchor if target == source and anchor is not None else posixpath.relpath(target.as_posix(), relative_page.parent.as_posix()) + ("#" + anchor if anchor else "")
+            if current != wanted:
+                if refresh:
+                    replacements.append((match.start(2), match.end(3), wanted))
+                else:
+                    errors.append(f"{relative_page}: [{label}]({current}) must use {wanted}")
         if replacements:
             for start, end, replacement in reversed(replacements):
                 text = text[:start] + replacement + text[end:]
@@ -229,9 +298,258 @@ def adapter_source_links(base, refresh=False):
     if errors:
         details = "\n".join("  " + error for error in errors[:20])
         raise ValueError(f"{len(errors)} adapter source links need attention; run --refresh-adapter-links:\n{details}")
-    # Plan the complete refresh before writing; an ambiguous link leaves pages intact.
     for path, text in outputs.items():
         path.write_bytes(text.encode("utf-8"))
+    result["changed_pages"] = len(outputs)
+    return result
+
+
+def example_expectation(record):
+    """Describe an assertion without presenting an observation as a C return."""
+    kind = record.get("kind", record.get("test_kind", "equal"))
+    if kind == "bytes":
+        return "`" + str(record["expected_bytes"]) + "`"
+    if kind == "one_of":
+        return " / ".join("`" + value + "`" for value in record["expected_options_lmx"])
+    if kind == "approx":
+        return "`" + record["expected_lmx"] + " ± " + record["tolerance_lmx"] + "`"
+    if kind == "range":
+        return "`[" + record["minimum_lmx"] + ", " + record["maximum_lmx"] + "]`"
+    if kind == "pointer_null":
+        return "`NULL`"
+    if kind == "pointer_nonnull":
+        return "`!= NULL`"
+    return "`" + str(record.get("expected_lmx", "")) + "`"
+
+
+def selected_example(topic, level, language, cache):
+    """Copy the reviewed component example and its actual source anchors."""
+    from build_library_help import native_cases, observations
+
+    ru = language == "ru"
+    selected = topic["selected_candidate"]
+    component = re.sub(r"[^A-Za-z0-9_]", "_", topic["component"])
+    source = ROOT / "docs/core_catalog/bindings" / (component + ".help.lm2")
+    if source not in cache:
+        cache[source] = source.read_text(encoding="utf-8").splitlines()
+    source_lines = cache[source]
+    start = source_lines.index("    Examples:")
+    stop = next((i for i in range(start + 1, len(source_lines))
+                 if source_lines[i].startswith("    ") and not source_lines[i].startswith("     ")
+                 and source_lines[i].strip()), len(source_lines))
+    example = [line[4:] if line.startswith("    ") else line for line in source_lines[start:stop]]
+    code = "\n".join(example).rstrip()
+    if "BridgeData\\CallRequest" in code or "\\prepared\\" in code:
+        raise ValueError(f"Regenerate direct native help before refreshing the site: {source.relative_to(ROOT)}")
+    formals = selected["actual_data_header"]["formals"]
+    cases = native_cases(topic, formals)
+    available = selected.get("available", True)
+    initialized = available and (bool(cases) or not formals)
+    translation = topic.get("brief_translations", {}).get(language, {})
+    title = ("Пример" if initialized else "Шаблон вызова") if ru else ("Example" if initialized else "Call template")
+    if not available:
+        title = "Требование к примеру" if ru else "Example requirement"
+    lines = [f'<a id="example-{selected["id"]}"></a>',
+             "#" * level + f' {title}: `{selected["public_path"]}`', "",
+             translation.get("operation", topic["operation"]), ""]
+    if available and not initialized:
+        lines += [("Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. "
+                   "Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов."
+                   if ru else
+                   "The caller supplies the initialized DATA described below. This template uses existing native "
+                   "resources and buffers, kept alive for the call."), ""]
+    if available:
+        lines += ["```lm2", code, "```", ""]
+    else:
+        lines += [("**Статус нативного адаптера:** " if ru else "**Native adapter status:** ")
+                  + "; ".join(selected.get("excluded_reason", ())) + ".", "",
+                  "```c", selected["signature"], "```", ""]
+    if initialized:
+        entry_field = "        []char: exampleEntry "
+        entry_line = next(line for line in source_lines if line.startswith(entry_field))
+        entry = json.loads(entry_line[len(entry_field):])
+        lines += [("С этими начальными значениями вызов в CODE:" if ru else "With these initialized values, the call in CODE is:"),
+                  "", "```lm2", entry + "()", "```", ""]
+    if topic.get("fixture_arguments"):
+        inputs_title = ("Нативные входы этого примера:" if ru else "Native inputs of this example:") if available else ("Входы требуемого сценария:" if ru else "Inputs for the required scenario:")
+        lines += [inputs_title, "",
+                  ("| Аргумент | Значение и смысл |" if ru else "| Argument | Value and meaning |"),
+                  "| --- | --- |"]
+        for item in topic["fixture_arguments"]:
+            value = "`" + item["value_lmx"] + "` — " if "value_lmx" in item else ""
+            meaning = (value + item["meaning"]).replace("|", "\\|").replace("\n", " ")
+            lines.append("| `" + item["name"] + "` | " + meaning + " |")
+        lines.append("")
+    if topic.get("prerequisites"):
+        lines += [("Условия этого примера:" if ru else "Conditions of this example:"), ""]
+        lines += ["- " + item for item in topic["prerequisites"]]
+        lines.append("")
+    observer_entries = observations(topic)
+    result_type = selected["actual_data_header"].get("return_type") or "void"
+    if available and result_type != "void" and not topic.get("needs_typed_oracle"):
+        lines += [("Проверка ожидает нативный результат: " if ru else "The check expects the native result: ")
+                  + example_expectation(topic) + ".", ""]
+    if topic.get("fixture_expected"):
+        fixture = topic["fixture_expected"]
+        lines += ["`" + fixture["name"] + "`: " + fixture["meaning"], ""]
+    if available and observer_entries:
+        lines += [("Проверка наблюдает результат и выходные данные:" if ru else "The check observes the result and output data:"), "",
+                  ("| Наблюдение | Ожидается |" if ru else "| Observation | Expected |"), "| --- | --- |"]
+        for item in observer_entries:
+            meaning = item["meaning"].replace("|", "\\|").replace("\n", " ")
+            lines.append("| " + meaning + " | " + example_expectation(item) + " |")
+        lines.append("")
+    if available:
+        example_line = source_lines.index("            run:", start) + 1
+        test_start = source_lines.index("    Tests:")
+        test_line = source_lines.index("            check:", test_start) + 1
+        href = "../../docs/core_catalog/bindings/" + source.name
+        lines += [(f"[Пример LMX]({href}#L{example_line}) · [Проверка LMX]({href}#L{test_line})"
+                   if ru else f"[LMX example]({href}#L{example_line}) · [LMX test]({href}#L{test_line})"), "",
+                  ("Статус исполнения проверок: `NOT_RUN`." if ru else "Test execution status: `NOT_RUN`."), ""]
+    else:
+        href = "../../docs/core_catalog/bindings/" + source.name
+        lines += [(f"[Требование и источники]({href}#L{start + 2}). Исполняемая проверка для этой декларации ещё не создана."
+                   if ru else f"[Requirement and sources]({href}#L{start + 2}). No executable check has been generated for this declaration."), ""]
+    if available and len(cases) > 1:
+        lines += [("В исходниках проверок заданы следующие варианты:" if ru else "The source checks cover these cases:"), "",
+                  ("| Аргументы | Результат |" if ru else "| Arguments | Result |"), "| --- | --- |"]
+        for case in cases:
+            values = "; ".join(formal["name"] + " := " + value for formal, value in zip(formals, case["args_lmx"]))
+            expectation = dict(topic, **case)
+            lines.append("| `" + values.replace("|", "\\|") + "` | " + example_expectation(expectation) + " |")
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n\n"
+
+
+def refresh_selected_examples(text, topics, language, cache):
+    """Replace selected example sections, stopping before the next prose block."""
+    lines, replacements = text.splitlines(keepends=True), []
+    marker = re.compile(r'^<a id="example-(capi_[^"]+)"></a>\s*$')
+    for i, line in enumerate(lines):
+        match = marker.fullmatch(line)
+        if not match:
+            continue
+        if match[1] not in topics:
+            raise ValueError(f"Selected HTML example has no reviewed topic: {match[1]}")
+        heading = re.match(r"^(#+) ", lines[i + 1])
+        if not heading:
+            raise ValueError(f"Selected HTML example has no heading: {match[1]}")
+        level, fence, end = len(heading[1]), None, len(lines)
+        for j in range(i + 2, len(lines)):
+            current = lines[j]
+            fence_marker = re.match(r"^ {0,3}(`{3,}|~{3,})", current)
+            if fence:
+                if fence_marker and fence_marker[1][0] == fence[0] and len(fence_marker[1]) >= len(fence):
+                    fence = None
+                continue
+            if fence_marker:
+                fence = fence_marker[1]
+                continue
+            next_heading = re.match(r"^(#+) ", current)
+            if current.startswith('<a id="') or next_heading and len(next_heading[1]) <= level:
+                end = j
+                break
+        replacements.append((i, end, selected_example(topics[match[1]], level, language, cache)))
+    for start, end, replacement in reversed(replacements):
+        lines[start:end] = [replacement]
+    return "".join(lines), len(replacements)
+
+
+def method_display_record(record, source_cache):
+    """Expand C display indentation while preserving characters inside literals."""
+    from method_help import C_NONCODE
+
+    def literal_continuations(text):
+        starts = [0] + [match.end() for match in re.finditer("\n", text)]
+        protected = set()
+        for match in C_NONCODE.finditer(text):
+            if text[match.start()] not in "\"'":
+                continue
+            protected.update(index + 1 for index in range(bisect_right(starts, match.start()),
+                                                          bisect_left(starts, match.end())))
+        return protected
+
+    examples = []
+    for example in record.get("examples", ()):
+        code = example["code"]
+        if example.get("language", "").lower() != "c" or not re.search(r"(?m)^[ \t]*\t", code):
+            examples.append(example)
+            continue
+        first_line = 1
+        if example.get("kind") == "upstream_excerpt":
+            path = ROOT / example["source"]["path"]
+            if path not in source_cache:
+                source_cache[path] = literal_continuations(path.read_text(encoding="utf-8", errors="replace"))
+            protected = source_cache[path]
+            first_line = example["start_line"]
+        else:
+            protected = literal_continuations(code)
+        displayed = []
+        for number, line in enumerate(code.splitlines(keepends=True), first_line):
+            prefix = re.match(r"^[ \t]*", line)[0]
+            if number not in protected:
+                line = prefix.expandtabs(8) + line[len(prefix):]
+            displayed.append(line)
+        examples.append(dict(example, code="".join(displayed)))
+    return dict(record, examples=examples)
+
+
+def refresh_adapter_help(base):
+    """Place sourced method notes under the method lists following Arguments."""
+    catalogue = ROOT / "docs/core_catalog"
+    index = json.loads(gzip.decompress((catalogue / "bindings/index.json.gz").read_bytes()))
+    help_index = json.loads(gzip.decompress((catalogue / "bindings/help/index.json.gz").read_bytes()))
+    records, routes = adapter_index_routes(index)
+    sys.path.insert(0, str(catalogue / "tools"))
+    from method_help import render_markdown
+    topics = json.loads((catalogue / "help/library_topics.json").read_text(encoding="utf-8"))["topics"]
+    topics = {topic["selected_candidate"]["id"]: topic for topic in topics}
+    method_link = re.compile(r"^- \[`([^`]+)`\]\(([^)]+)\)(.*)$")
+    result = {"method_occurrences": 0, "methods": set(), "selected_examples": 0, "changed_pages": 0}
+    outputs, errors, example_sources, display_sources = {}, [], {}, {}
+    for path in sorted((ROOT / "html/operators").glob("*.md")):
+        original = path.read_text(encoding="utf-8")
+        language = "ru" if path.name.endswith(".ru.md") else "en"
+        with_examples, count = refresh_selected_examples(original, topics, language, example_sources)
+        result["selected_examples"] += count
+        lines, updated, i = with_examples.splitlines(), [], 0
+        while i < len(lines):
+            match = method_link.fullmatch(lines[i])
+            if match is None:
+                updated.append(lines[i]); i += 1; continue
+            label, href, tail = match.groups()
+            source = local_document(href, path.relative_to(ROOT), base, reader=True)
+            eid = routes.get((source, label))
+            if eid is None:
+                anchor = urlsplit(href).fragment
+                if anchor.startswith("method-capi_"):
+                    eid = anchor[len("method-"):]
+            if eid is None or eid not in records:
+                updated.append(lines[i]); i += 1; continue
+            record = help_index["entries"].get(eid)
+            if record is None:
+                errors.append(f"{path.relative_to(ROOT)}: missing help for {eid}")
+                updated.append(lines[i]); i += 1; continue
+            updated.append(f"- [`{label}`]({href})")
+            notes = render_markdown(method_display_record(record, display_sources), language, compact=True).strip()
+            updated.append("")
+            updated.extend("  " + line if line else "" for line in notes.splitlines())
+            updated.append("")
+            result["method_occurrences"] += 1
+            result["methods"].add(eid)
+            i += 1
+            # A list item's indented continuation belongs to its method card.
+            while i < len(lines) and (not lines[i].strip() or lines[i].startswith("  ")):
+                i += 1
+        text = "\n".join(updated).rstrip() + "\n"
+        if text != original:
+            outputs[path] = text
+    if errors:
+        raise ValueError("\n".join(errors[:20]))
+    for path, text in outputs.items():
+        path.write_text(text, encoding="utf-8")
+    result["methods"] = len(result["methods"])
     result["changed_pages"] = len(outputs)
     return result
 
@@ -268,18 +586,22 @@ def main():
     mode.add_argument("--publish-to", type=Path)
     mode.add_argument("--check", action="store_true", help="check linked files against Pages include/exclude rules without writing output")
     mode.add_argument("--refresh-adapter-links", action="store_true", help="refresh method and library source anchors from the current grouped adapter index")
+    mode.add_argument("--refresh-adapter-help", action="store_true", help="refresh sourced method help after argument blocks and source links")
     args = parser.parse_args()
     output = args.publish_to
     sitemap_url, = [line.split(None, 1)[1] for line in (ROOT / "robots.txt").read_text().splitlines()
                     if line.startswith("Sitemap: ")]
     base = urljoin(sitemap_url, "./")
-    adapter_links = adapter_source_links(base, refresh=args.refresh_adapter_links)
+    adapter_help = refresh_adapter_help(base) if args.refresh_adapter_help else None
+    adapter_links = adapter_source_links(base, refresh=args.refresh_adapter_links or args.refresh_adapter_help)
     # Sync also regenerates sitemap.xml on bb/gitlab mirrors without --publish-to.
     # Validate every project-tree rebuild and staged copy against the same allowlist.
     count = check_jekyll_links(base)
-    if args.check or args.refresh_adapter_links:
+    if args.check or args.refresh_adapter_links or args.refresh_adapter_help:
         print(f"PASS: {count} linked files exist and are allowed by _config.yml")
         print(json.dumps(adapter_links, ensure_ascii=False))
+        if adapter_help is not None:
+            print(json.dumps(adapter_help, ensure_ascii=False))
         return
     target = output or ROOT
     target.mkdir(parents=True, exist_ok=True)

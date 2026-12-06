@@ -1,0 +1,2310 @@
+C99Native_base_klib:
+    []char: component "base:klib"
+    Types:
+        lmx_base_klib_char_b69bd15ae6:
+            []char: source "char * [ ]"
+            []char: role "parameter"
+        lmx_base_klib_double_double_5943730e29:
+            []char: source "double ( * ) ( double )"
+            []char: role "parameter"
+        lmx_base_klib_double_double_double_9fc8727e15:
+            []char: source "double ( * ) ( double , double )"
+            []char: role "parameter"
+        lmx_base_klib_kh_inline_khint_t_fdbaa21f68:
+            []char: source "kh_inline khint_t"
+            []char: role "result"
+        lmx_base_klib_readonly_char_9a5664cfb2:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_base_klib_readonly_char_e6deb4d55d:
+            []char: source "const char * *"
+            []char: role "parameter"
+        lmx_base_klib_readonly_hmm_data_t_887d8c20d8:
+            []char: source "const hmm_data_t *"
+            []char: role "parameter"
+        lmx_base_klib_readonly_hmm_exp_t_6b8f9588ff:
+            []char: source "const hmm_exp_t *"
+            []char: role "parameter"
+        lmx_base_klib_readonly_hmm_par_t_0f3da75414:
+            []char: source "const hmm_par_t *"
+            []char: role "parameter"
+        lmx_base_klib_readonly_kexpr_t_fb9f71e6f5:
+            []char: source "const kexpr_t *"
+            []char: role "parameter"
+        lmx_base_klib_readonly_knhx1_t_3ca39cd54d:
+            []char: source "const knhx1_t *"
+            []char: role "parameter"
+        lmx_base_klib_readonly_ko_longopt_t_58c4d61677:
+            []char: source "const ko_longopt_t *"
+            []char: role "parameter"
+        lmx_base_klib_readonly_kson_node_t_644d3d16c7:
+            []char: source "const kson_node_t *"
+            []char: role "result"
+        lmx_base_klib_readonly_kson_node_t_6c551ca7c0:
+            []char: source "const kson_node_t *"
+            []char: role "parameter"
+        lmx_base_klib_readonly_kurl_t_196ddd8220:
+            []char: source "const kurl_t *"
+            []char: role "parameter"
+        lmx_base_klib_readonly_unsigned_char_ddc9e276a5:
+            []char: source "const unsigned char *"
+            []char: role "parameter"
+        lmx_base_klib_readonly_void_c7148274e8:
+            []char: source "const void *"
+            []char: role "parameter"
+        lmx_base_klib_unsigned_char_2fbb32064b:
+            []char: source "unsigned char *"
+            []char: role "parameter"
+        lmx_base_klib_void_void_int_void_cba89b112e:
+            []char: source "void * ( * ) ( void * , int , void * )"
+            []char: role "parameter"
+        lmx_base_klib_void_void_long_int_eea24fe8c7:
+            []char: source "void ( * ) ( void * , long , int )"
+            []char: role "parameter"
+    Entries:
+        capi_87da63c2c0b7a463:
+            []char: symbol "bgzf_check_EOF"
+            []char: header "bgzf.h"
+            []char: signature "int bgzf_check_EOF ( BGZF * fp )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/bgzf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 143
+            Conditions:
+                []char: item0 "ifndef __BGZF_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_f50ac6a22fbbccee:
+            []char: symbol "bgzf_close"
+            []char: header "bgzf.h"
+            []char: signature "int bgzf_close ( BGZF * fp )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/bgzf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 92
+            Conditions:
+                []char: item0 "ifndef __BGZF_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_485ef2424e2c4cf8:
+            []char: symbol "bgzf_dopen"
+            []char: header "bgzf.h"
+            []char: signature "BGZF * bgzf_dopen ( int fd , const char * mode )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/bgzf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "BGZF *"
+            size_t: line 77
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef __BGZF_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_ebd7fe240f351982:
+            []char: symbol "bgzf_flush"
+            []char: header "bgzf.h"
+            []char: signature "int bgzf_flush ( BGZF * fp )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/bgzf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 117
+            Conditions:
+                []char: item0 "ifndef __BGZF_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_56fe30f9a753d09e:
+            []char: symbol "bgzf_flush_try"
+            []char: header "bgzf.h"
+            []char: signature "int bgzf_flush_try ( BGZF * fp , ssize_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/bgzf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 168
+            Conditions:
+                []char: item0 "ifndef __BGZF_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_81ab0deea6128d3d:
+            []char: symbol "bgzf_getc"
+            []char: header "bgzf.h"
+            []char: signature "int bgzf_getc ( BGZF * fp )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/bgzf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 175
+            Conditions:
+                []char: item0 "ifndef __BGZF_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_349a1e80170a7bc3:
+            []char: symbol "bgzf_getline"
+            []char: header "bgzf.h"
+            []char: signature "int bgzf_getline ( BGZF * fp , int delim , kstring_t * str )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/bgzf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 185
+            Conditions:
+                []char: item0 "ifndef __BGZF_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_95c28d4ddeed065c:
+            []char: symbol "bgzf_is_bgzf"
+            []char: header "bgzf.h"
+            []char: signature "int bgzf_is_bgzf ( const char * fn )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/bgzf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 151
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef __BGZF_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_d8853ded5ecc1cf0:
+            []char: symbol "bgzf_open"
+            []char: header "bgzf.h"
+            []char: signature "BGZF * bgzf_open ( const char * path , const char * mode )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/bgzf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "BGZF *"
+            size_t: line 84
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef __BGZF_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_82e5a7ae726769ca:
+            []char: symbol "bgzf_read"
+            []char: header "bgzf.h"
+            []char: signature "ssize_t bgzf_read ( BGZF * fp , void * data , ssize_t length )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/bgzf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ssize_t"
+            size_t: line 102
+            Conditions:
+                []char: item0 "ifndef __BGZF_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_787f4bf5c702b0f4:
+            []char: symbol "bgzf_read_block"
+            []char: header "bgzf.h"
+            []char: signature "int bgzf_read_block ( BGZF * fp )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/bgzf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 190
+            Conditions:
+                []char: item0 "ifndef __BGZF_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_193863d0615ac20f:
+            []char: symbol "bgzf_seek"
+            []char: header "bgzf.h"
+            []char: signature "int64_t bgzf_seek ( BGZF * fp , int64_t pos , int whence )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/bgzf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int64_t"
+            size_t: line 135
+            Conditions:
+                []char: item0 "ifndef __BGZF_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_c133e6ae9c5c5404:
+            []char: symbol "bgzf_set_cache_size"
+            []char: header "bgzf.h"
+            []char: signature "void bgzf_set_cache_size ( BGZF * fp , int size )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/bgzf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 163
+            Conditions:
+                []char: item0 "ifndef __BGZF_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_bbe2962e08dbdaca:
+            []char: symbol "bgzf_write"
+            []char: header "bgzf.h"
+            []char: signature "ssize_t bgzf_write ( BGZF * fp , const void * data , ssize_t length )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/bgzf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ssize_t"
+            size_t: line 112
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_void_c7148274e8"
+            Conditions:
+                []char: item0 "ifndef __BGZF_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_97684286baa2bfe7:
+            []char: symbol "calloc2"
+            []char: header "khmm.h"
+            []char: signature "static inline void * * calloc2 ( int n_row , int n_col , int size )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void * *"
+            size_t: line 97
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_38d28ecff2186262:
+            []char: symbol "hmm_Q"
+            []char: header "khmm.h"
+            []char: signature "FLOAT hmm_Q ( const hmm_par_t * hp , const hmm_exp_t * he )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FLOAT"
+            size_t: line 89
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_hmm_par_t_0f3da75414"
+                []char: item1 "lmx_base_klib_readonly_hmm_exp_t_6b8f9588ff"
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_8ab9b8dd7b27c47c:
+            []char: symbol "hmm_Q0"
+            []char: header "khmm.h"
+            []char: signature "FLOAT hmm_Q0 ( const hmm_par_t * hp , hmm_exp_t * he )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FLOAT"
+            size_t: line 90
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_hmm_par_t_0f3da75414"
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_4d0108a8a1c8b39a:
+            []char: symbol "hmm_Viterbi"
+            []char: header "khmm.h"
+            []char: signature "FLOAT hmm_Viterbi ( const hmm_par_t * hp , hmm_data_t * hd )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FLOAT"
+            size_t: line 74
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_hmm_par_t_0f3da75414"
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_cdb1f0d3d77383c2:
+            []char: symbol "hmm_add_expect"
+            []char: header "khmm.h"
+            []char: signature "void hmm_add_expect ( const hmm_exp_t * he0 , hmm_exp_t * he1 )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 87
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_hmm_exp_t_6b8f9588ff"
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_0606e983e49f42ba:
+            []char: symbol "hmm_backward"
+            []char: header "khmm.h"
+            []char: signature "void hmm_backward ( const hmm_par_t * hp , hmm_data_t * hd )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 77
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_hmm_par_t_0f3da75414"
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_a34e58252f35fa8b:
+            []char: symbol "hmm_delete_data"
+            []char: header "khmm.h"
+            []char: signature "void hmm_delete_data ( hmm_data_t * hd )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 69
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_b4ecf8377bdac2a5:
+            []char: symbol "hmm_delete_exp"
+            []char: header "khmm.h"
+            []char: signature "void hmm_delete_exp ( hmm_exp_t * he )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 72
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_7fcbac7ebdf22e16:
+            []char: symbol "hmm_delete_par"
+            []char: header "khmm.h"
+            []char: signature "void hmm_delete_par ( hmm_par_t * hp )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 66
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_52e3a753c87ca7f4:
+            []char: symbol "hmm_expect"
+            []char: header "khmm.h"
+            []char: signature "hmm_exp_t * hmm_expect ( const hmm_par_t * hp , const hmm_data_t * hd )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "hmm_exp_t *"
+            size_t: line 85
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_hmm_par_t_0f3da75414"
+                []char: item1 "lmx_base_klib_readonly_hmm_data_t_887d8c20d8"
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_8389c1ec5280e5e2:
+            []char: symbol "hmm_forward"
+            []char: header "khmm.h"
+            []char: signature "void hmm_forward ( const hmm_par_t * hp , hmm_data_t * hd )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 76
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_hmm_par_t_0f3da75414"
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_f29b7270c41e4a0e:
+            []char: symbol "hmm_lk"
+            []char: header "khmm.h"
+            []char: signature "FLOAT hmm_lk ( const hmm_data_t * hd )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FLOAT"
+            size_t: line 79
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_hmm_data_t_887d8c20d8"
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_56c17ecfddd8f7d6:
+            []char: symbol "hmm_new_data"
+            []char: header "khmm.h"
+            []char: signature "hmm_data_t * hmm_new_data ( int L , const char * seq , const hmm_par_t * hp )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "hmm_data_t *"
+            size_t: line 68
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+                []char: item1 "lmx_base_klib_readonly_hmm_par_t_0f3da75414"
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_eef47ff45daf158f:
+            []char: symbol "hmm_new_exp"
+            []char: header "khmm.h"
+            []char: signature "hmm_exp_t * hmm_new_exp ( const hmm_par_t * hp )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "hmm_exp_t *"
+            size_t: line 71
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_hmm_par_t_0f3da75414"
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_146269dc5da7c7de:
+            []char: symbol "hmm_new_par"
+            []char: header "khmm.h"
+            []char: signature "hmm_par_t * hmm_new_par ( int m , int n )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "hmm_par_t *"
+            size_t: line 65
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_896d6db68f4a1387:
+            []char: symbol "hmm_post_decode"
+            []char: header "khmm.h"
+            []char: signature "void hmm_post_decode ( const hmm_par_t * hp , hmm_data_t * hd )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 83
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_hmm_par_t_0f3da75414"
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_d49a601b24731755:
+            []char: symbol "hmm_post_state"
+            []char: header "khmm.h"
+            []char: signature "FLOAT hmm_post_state ( const hmm_par_t * hp , const hmm_data_t * hd , int u , FLOAT * prob )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "FLOAT"
+            size_t: line 81
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_hmm_par_t_0f3da75414"
+                []char: item1 "lmx_base_klib_readonly_hmm_data_t_887d8c20d8"
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_4fb2bac07983c619:
+            []char: symbol "hmm_pre_backward"
+            []char: header "khmm.h"
+            []char: signature "void hmm_pre_backward ( hmm_par_t * hp )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 75
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_d936d36d9ec5b7c2:
+            []char: symbol "hmm_simulate"
+            []char: header "khmm.h"
+            []char: signature "char * hmm_simulate ( const hmm_par_t * hp , int L )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 92
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_hmm_par_t_0f3da75414"
+            Conditions:
+                []char: item0 "ifndef AC_SCHMM_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_2b30ff58570fae00:
+            []char: symbol "kba_alloc"
+            []char: header "kbarena.h"
+            []char: signature "void * kba_alloc ( void * kba , unsigned len , unsigned aln )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kbarena.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 31
+            Conditions:
+                []char: item0 "ifndef AC_KBARENA_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_f6d2f072a45130d1:
+            []char: symbol "kba_capacity"
+            []char: header "kbarena.h"
+            []char: signature "size_t kba_capacity ( const void * ba_ )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kbarena.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 40
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_void_c7148274e8"
+            Conditions:
+                []char: item0 "ifndef AC_KBARENA_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_7618572d6b658ce5:
+            []char: symbol "kba_destroy"
+            []char: header "kbarena.h"
+            []char: signature "void kba_destroy ( void * kba )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kbarena.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 20
+            Conditions:
+                []char: item0 "ifndef AC_KBARENA_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_bd8c66105a13329d:
+            []char: symbol "kba_init"
+            []char: header "kbarena.h"
+            []char: signature "void * kba_init ( unsigned blen )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kbarena.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 17
+            Conditions:
+                []char: item0 "ifndef AC_KBARENA_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_45db50e4dcaf93f8:
+            []char: symbol "kba_restore"
+            []char: header "kbarena.h"
+            []char: signature "int kba_restore ( void * kba )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kbarena.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 37
+            Conditions:
+                []char: item0 "ifndef AC_KBARENA_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_ef03f2a5b75c09d2:
+            []char: symbol "kba_save"
+            []char: header "kbarena.h"
+            []char: signature "int kba_save ( void * kba )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kbarena.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 34
+            Conditions:
+                []char: item0 "ifndef AC_KBARENA_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_7df32c931ac1efdd:
+            []char: symbol "kbi_DNAcount64"
+            []char: header "kbit.h"
+            []char: signature "static inline uint64_t kbi_DNAcount64 ( uint64_t y , int c )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kbit.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint64_t"
+            size_t: line 13
+            Conditions:
+                []char: item0 "ifndef KBIT_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_b4d0dbe3a1b44fd8:
+            []char: symbol "kbi_popcount64"
+            []char: header "kbit.h"
+            []char: signature "static inline uint64_t kbi_popcount64 ( uint64_t y )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kbit.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint64_t"
+            size_t: line 6
+            Conditions:
+                []char: item0 "ifndef KBIT_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_6bfaf7ab6ec12b22:
+            []char: symbol "kcalloc"
+            []char: header "kalloc.h"
+            []char: signature "void * kcalloc ( void * km , size_t count , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kalloc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 17
+            Conditions:
+                []char: item0 "ifndef _KALLOC_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_7ed11dd71058eaf8:
+            []char: symbol "kclose"
+            []char: header "kopen.h"
+            []char: signature "int kclose ( void * handle )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/lmx/kopen.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 8
+            Conditions:
+                []char: item0 "ifndef LMX_KLIB_KOPEN_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_bb652c4c124466ac:
+            []char: symbol "ke_core_sstq"
+            []char: header "keigen.h"
+            []char: signature "int ke_core_sstq ( int n , double * b , double * c , double * q , int cal_ev , double eps , int l )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/keigen.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 47
+            Conditions:
+                []char: item0 "ifndef KEIGEN_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_151dd692a6911762:
+            []char: symbol "ke_core_strq"
+            []char: header "keigen.h"
+            []char: signature "void ke_core_strq ( int n , double * q , double * b , double * c )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/keigen.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 32
+            Conditions:
+                []char: item0 "ifndef KEIGEN_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_7a7904e9de8bd086:
+            []char: symbol "ke_destroy"
+            []char: header "kexpr.h"
+            []char: signature "void ke_destroy ( kexpr_t * ke )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 35
+            Conditions:
+                []char: item0 "ifndef KEXPR_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_dfbe229775c63c57:
+            []char: symbol "ke_eigen_sd"
+            []char: header "keigen.h"
+            []char: signature "int ke_eigen_sd ( int n , double * a , double * v , int cal_ev , double eps , int max_iter )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/keigen.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 22
+            Conditions:
+                []char: item0 "ifndef KEIGEN_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_54aa953f83028ec5:
+            []char: symbol "ke_eval"
+            []char: header "kexpr.h"
+            []char: signature "int ke_eval ( const kexpr_t * ke , int64_t * _i , double * _r , const char * * _s , int * ret_type )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 57
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_kexpr_t_fb9f71e6f5"
+                []char: item1 "lmx_base_klib_readonly_char_e6deb4d55d"
+            Conditions:
+                []char: item0 "ifndef KEXPR_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_204bff263cf8d2cf:
+            []char: symbol "ke_eval_int"
+            []char: header "kexpr.h"
+            []char: signature "int64_t ke_eval_int ( const kexpr_t * ke , int * err )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int64_t"
+            size_t: line 58
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_kexpr_t_fb9f71e6f5"
+            Conditions:
+                []char: item0 "ifndef KEXPR_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_c4c2774230082fc6:
+            []char: symbol "ke_eval_real"
+            []char: header "kexpr.h"
+            []char: signature "double ke_eval_real ( const kexpr_t * ke , int * err )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 59
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_kexpr_t_fb9f71e6f5"
+            Conditions:
+                []char: item0 "ifndef KEXPR_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_fad7a63f20eb6de0:
+            []char: symbol "ke_parse"
+            []char: header "kexpr.h"
+            []char: signature "kexpr_t * ke_parse ( const char * _s , int * err )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kexpr_t *"
+            size_t: line 32
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef KEXPR_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_3315d02ab00bf953:
+            []char: symbol "ke_print"
+            []char: header "kexpr.h"
+            []char: signature "void ke_print ( const kexpr_t * ke )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 62
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_kexpr_t_fb9f71e6f5"
+            Conditions:
+                []char: item0 "ifndef KEXPR_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_c079b72b7b7175ba:
+            []char: symbol "ke_set_default_func"
+            []char: header "kexpr.h"
+            []char: signature "int ke_set_default_func ( kexpr_t * ke )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 51
+            Conditions:
+                []char: item0 "ifndef KEXPR_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_c7f2bd29dd19f81a:
+            []char: symbol "ke_set_int"
+            []char: header "kexpr.h"
+            []char: signature "int ke_set_int ( kexpr_t * ke , const char * var , int64_t x )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 38
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef KEXPR_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_2152d7fcafceb936:
+            []char: symbol "ke_set_real"
+            []char: header "kexpr.h"
+            []char: signature "int ke_set_real ( kexpr_t * ke , const char * var , double x )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 41
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef KEXPR_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_d01f5fe0eed0132d:
+            []char: symbol "ke_set_real_func1"
+            []char: header "kexpr.h"
+            []char: signature "int ke_set_real_func1 ( kexpr_t * ke , const char * name , double ( * func ) ( double ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 47
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+                []char: item1 "lmx_base_klib_double_double_5943730e29"
+            Conditions:
+                []char: item0 "ifndef KEXPR_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_17fe4aa4dcc1f7e2:
+            []char: symbol "ke_set_real_func2"
+            []char: header "kexpr.h"
+            []char: signature "int ke_set_real_func2 ( kexpr_t * ke , const char * name , double ( * func ) ( double , double ) )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 48
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+                []char: item1 "lmx_base_klib_double_double_double_9fc8727e15"
+            Conditions:
+                []char: item0 "ifndef KEXPR_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_2801ef6b87b2af61:
+            []char: symbol "ke_set_str"
+            []char: header "kexpr.h"
+            []char: signature "int ke_set_str ( kexpr_t * ke , const char * var , const char * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 44
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef KEXPR_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_02e4f818aba28355:
+            []char: symbol "ke_unset"
+            []char: header "kexpr.h"
+            []char: signature "void ke_unset ( kexpr_t * e )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 54
+            Conditions:
+                []char: item0 "ifndef KEXPR_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_267113ae0eade2bf:
+            []char: symbol "ketopt"
+            []char: header "ketopt.h"
+            []char: signature "static int ketopt ( ketopt_t * s , int argc , char * argv [ ] , int permute , const char * ostr , const ko_longopt_t * longopts )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/ketopt.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 56
+            Aliases:
+                []char: item0 "lmx_base_klib_char_b69bd15ae6"
+                []char: item1 "lmx_base_klib_readonly_char_9a5664cfb2"
+                []char: item2 "lmx_base_klib_readonly_ko_longopt_t_58c4d61677"
+            Conditions:
+                []char: item0 "ifndef KETOPT_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_164756a04184d721:
+            []char: symbol "ketopt_permute"
+            []char: header "ketopt.h"
+            []char: signature "static void ketopt_permute ( char * argv [ ] , int j , int n )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/ketopt.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 27
+            Aliases:
+                []char: item0 "lmx_base_klib_char_b69bd15ae6"
+            Conditions:
+                []char: item0 "ifndef KETOPT_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_066063310a7efb8e:
+            []char: symbol "kf_betai"
+            []char: header "kmath.h"
+            []char: signature "double kf_betai ( double a , double b , double x )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 32
+            Conditions:
+                []char: item0 "ifndef AC_KMATH_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_1d8797c65cb29796:
+            []char: symbol "kf_erfc"
+            []char: header "kmath.h"
+            []char: signature "double kf_erfc ( double x )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 29
+            Conditions:
+                []char: item0 "ifndef AC_KMATH_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_488079c8de741d53:
+            []char: symbol "kf_gammap"
+            []char: header "kmath.h"
+            []char: signature "double kf_gammap ( double s , double z )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 30
+            Conditions:
+                []char: item0 "ifndef AC_KMATH_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_1292d6a1fe0b9bfc:
+            []char: symbol "kf_gammaq"
+            []char: header "kmath.h"
+            []char: signature "double kf_gammaq ( double s , double z )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 31
+            Conditions:
+                []char: item0 "ifndef AC_KMATH_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_f822c21eb8a00132:
+            []char: symbol "kf_lgamma"
+            []char: header "kmath.h"
+            []char: signature "double kf_lgamma ( double z )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 28
+            Conditions:
+                []char: item0 "ifndef AC_KMATH_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_4c0805b572634c48:
+            []char: symbol "kfree"
+            []char: header "kalloc.h"
+            []char: signature "void kfree ( void * km , void * ptr )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kalloc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 18
+            Conditions:
+                []char: item0 "ifndef _KALLOC_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_dbe88944f6deb6a0:
+            []char: symbol "kgetline"
+            []char: header "kstring.h"
+            []char: signature "int kgetline ( kstring_t * s , kgets_func * fgets , void * fp )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 90
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_c84aa7525d610f03:
+            []char: symbol "kh_hash_bytes"
+            []char: header "khashl.h"
+            []char: signature "static kh_inline khint_t kh_hash_bytes ( int len , const unsigned char * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khashl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kh_inline khint_t"
+            size_t: line 474
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_unsigned_char_ddc9e276a5"
+                []char: item1 "lmx_base_klib_kh_inline_khint_t_fdbaa21f68"
+            Conditions:
+                []char: item0 "ifndef __AC_KHASHL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_fb4d44cf84051e59:
+            []char: symbol "kh_hash_str"
+            []char: header "khashl.h"
+            []char: signature "static kh_inline khint_t kh_hash_str ( kh_cstr_t s )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khashl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kh_inline khint_t"
+            size_t: line 466
+            Aliases:
+                []char: item0 "lmx_base_klib_kh_inline_khint_t_fdbaa21f68"
+            Conditions:
+                []char: item0 "ifndef __AC_KHASHL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_595e61d227a3a7d0:
+            []char: symbol "kh_hash_uint32"
+            []char: header "khashl.h"
+            []char: signature "static kh_inline khint_t kh_hash_uint32 ( khint_t x )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khashl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kh_inline khint_t"
+            size_t: line 448
+            Aliases:
+                []char: item0 "lmx_base_klib_kh_inline_khint_t_fdbaa21f68"
+            Conditions:
+                []char: item0 "ifndef __AC_KHASHL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_59fb101745a9a391:
+            []char: symbol "kh_hash_uint64"
+            []char: header "khashl.h"
+            []char: signature "static kh_inline khint_t kh_hash_uint64 ( khint64_t x )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/khashl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kh_inline khint_t"
+            size_t: line 457
+            Aliases:
+                []char: item0 "lmx_base_klib_kh_inline_khint_t_fdbaa21f68"
+            Conditions:
+                []char: item0 "ifndef __AC_KHASHL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_6c112a6e25587cc7:
+            []char: symbol "km_destroy"
+            []char: header "kalloc.h"
+            []char: signature "void km_destroy ( void * km )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kalloc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 22
+            Conditions:
+                []char: item0 "ifndef _KALLOC_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_a7848bf20e3dea50:
+            []char: symbol "km_init"
+            []char: header "kalloc.h"
+            []char: signature "void * km_init ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kalloc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 20
+            Conditions:
+                []char: item0 "ifndef _KALLOC_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_dbf9d7c0252d5a23:
+            []char: symbol "km_init2"
+            []char: header "kalloc.h"
+            []char: signature "void * km_init2 ( void * km_par , size_t min_core_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kalloc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 21
+            Conditions:
+                []char: item0 "ifndef _KALLOC_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_5690b54fd4babcc9:
+            []char: symbol "km_stat"
+            []char: header "kalloc.h"
+            []char: signature "void km_stat ( const void * _km , km_stat_t * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kalloc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 23
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_void_c7148274e8"
+            Conditions:
+                []char: item0 "ifndef _KALLOC_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_6dd29116e31cbe03:
+            []char: symbol "km_stat_print"
+            []char: header "kalloc.h"
+            []char: signature "void km_stat_print ( const void * km )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kalloc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 24
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_void_c7148274e8"
+            Conditions:
+                []char: item0 "ifndef _KALLOC_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_d8a4ee7ef195d3fc:
+            []char: symbol "kmalloc"
+            []char: header "kalloc.h"
+            []char: signature "void * kmalloc ( void * km , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kalloc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 14
+            Conditions:
+                []char: item0 "ifndef _KALLOC_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_0e467b574fbbaef6:
+            []char: symbol "kmemmem"
+            []char: header "kstring.h"
+            []char: signature "void * kmemmem ( const void * _str , int n , const void * _pat , int m , int * * _prep )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 77
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_void_c7148274e8"
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_457bab0de5be9faa:
+            []char: symbol "kmin_brent"
+            []char: header "kmath.h"
+            []char: signature "double kmin_brent ( kmin1_f func , double a , double b , void * data , double tol , double * xmin )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 22
+            Conditions:
+                []char: item0 "ifndef AC_KMATH_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_733be385083c2ea9:
+            []char: symbol "kmin_hj"
+            []char: header "kmath.h"
+            []char: signature "double kmin_hj ( kmin_f func , int n , double * x , void * data , double r , double eps , int max_calls )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 21
+            Conditions:
+                []char: item0 "ifndef AC_KMATH_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_6443aff1768f9e84:
+            []char: symbol "kmp_alloc"
+            []char: header "kmempool.h"
+            []char: signature "void * kmp_alloc ( void * mp )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kmempool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 10
+            Conditions:
+                []char: item0 "ifndef AC_KMEMPOOL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_e8c7a248698c2b49:
+            []char: symbol "kmp_destroy"
+            []char: header "kmempool.h"
+            []char: signature "void kmp_destroy ( void * mp )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kmempool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 9
+            Conditions:
+                []char: item0 "ifndef AC_KMEMPOOL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_e12d0dc607dc2dd2:
+            []char: symbol "kmp_free"
+            []char: header "kmempool.h"
+            []char: signature "void kmp_free ( void * mp , void * p )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kmempool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 11
+            Conditions:
+                []char: item0 "ifndef AC_KMEMPOOL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_ac11ad4c97cc8455:
+            []char: symbol "kmp_init"
+            []char: header "kmempool.h"
+            []char: signature "void * kmp_init ( unsigned sz )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kmempool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 8
+            Conditions:
+                []char: item0 "ifndef AC_KMEMPOOL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_60b0e8fef4bd3302:
+            []char: symbol "kn_format"
+            []char: header "knhx.h"
+            []char: signature "void kn_format ( const knhx1_t * node , int root , kstring_t * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/knhx.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 29
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_knhx1_t_3ca39cd54d"
+            Conditions:
+                []char: item0 "ifndef KNHX_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_69f6d1e03ed29dc4:
+            []char: symbol "kn_parse"
+            []char: header "knhx.h"
+            []char: signature "knhx1_t * kn_parse ( const char * nhx , int * _n , int * _error )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/knhx.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "knhx1_t *"
+            size_t: line 28
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef KNHX_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_ebfedf6fb5774ca8:
+            []char: symbol "knet_close"
+            []char: header "knetfile.h"
+            []char: signature "int knet_close ( knetFile * fp )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/knetfile.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 69
+            Conditions:
+                []char: item0 "ifndef KNETFILE_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_70284ead63756455:
+            []char: symbol "knet_dopen"
+            []char: header "knetfile.h"
+            []char: signature "knetFile * knet_dopen ( int fd , const char * mode )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/knetfile.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "knetFile *"
+            size_t: line 56
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef KNETFILE_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_9f83cf5ffdc79db7:
+            []char: symbol "knet_open"
+            []char: header "knetfile.h"
+            []char: signature "knetFile * knet_open ( const char * fn , const char * mode )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/knetfile.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "knetFile *"
+            size_t: line 51
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef KNETFILE_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_1b4b6a2b89a8d2b4:
+            []char: symbol "knet_read"
+            []char: header "knetfile.h"
+            []char: signature "off_t knet_read ( knetFile * fp , void * buf , off_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/knetfile.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "off_t"
+            size_t: line 62
+            Conditions:
+                []char: item0 "ifndef KNETFILE_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_ff18aab6c6890b92:
+            []char: symbol "knet_seek"
+            []char: header "knetfile.h"
+            []char: signature "off_t knet_seek ( knetFile * fp , int64_t off , int whence )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/knetfile.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "off_t"
+            size_t: line 68
+            Conditions:
+                []char: item0 "ifndef KNETFILE_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_d2635788711bcae8:
+            []char: symbol "knet_win32_destroy"
+            []char: header "knetfile.h"
+            []char: signature "void knet_win32_destroy ( )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/knetfile.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 48
+            Conditions:
+                []char: item0 "ifndef KNETFILE_H"
+                []char: item1 "ifdef _WIN32"
+            Targets:
+                []char: item0 "LMX::klib"
+            Requirements:
+                []char: item0 "C99 f() does not establish the argument contract"
+        capi_55800a160677fdd8:
+            []char: symbol "knet_win32_init"
+            []char: header "knetfile.h"
+            []char: signature "int knet_win32_init ( )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/knetfile.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 47
+            Conditions:
+                []char: item0 "ifndef KNETFILE_H"
+                []char: item1 "ifdef _WIN32"
+            Targets:
+                []char: item0 "LMX::klib"
+            Requirements:
+                []char: item0 "C99 f() does not establish the argument contract"
+        capi_8b130bd833d3b248:
+            []char: symbol "kopen"
+            []char: header "kopen.h"
+            []char: signature "void * kopen ( const char * filename , int * fd )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/lmx/kopen.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 7
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef LMX_KLIB_KOPEN_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_6de02f8cf9193cdb:
+            []char: symbol "kputc"
+            []char: header "kstring.h"
+            []char: signature "static inline int kputc ( int c , kstring_t * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 154
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_07c4cc335c91daa5:
+            []char: symbol "kputc_"
+            []char: header "kstring.h"
+            []char: signature "static inline int kputc_ ( int c , kstring_t * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 170
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_f932c72937b07ab7:
+            []char: symbol "kputl"
+            []char: header "kstring.h"
+            []char: signature "static inline int kputl ( long c , kstring_t * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 244
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_1c72c7eb93234261:
+            []char: symbol "kputs"
+            []char: header "kstring.h"
+            []char: signature "static inline int kputs ( const char * p , kstring_t * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 149
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_e625cb1e50973be8:
+            []char: symbol "kputsn"
+            []char: header "kstring.h"
+            []char: signature "static inline int kputsn ( const char * p , int l , kstring_t * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 132
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_974312389bc596d9:
+            []char: symbol "kputsn_"
+            []char: header "kstring.h"
+            []char: signature "static inline int kputsn_ ( const void * p , int l , kstring_t * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 185
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_void_c7148274e8"
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_efc48c116154e556:
+            []char: symbol "kputuw"
+            []char: header "kstring.h"
+            []char: signature "static inline int kputuw ( unsigned c , kstring_t * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 223
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_75c86f02252f7967:
+            []char: symbol "kputw"
+            []char: header "kstring.h"
+            []char: signature "static inline int kputw ( int c , kstring_t * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 201
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_e04f1401b500c272:
+            []char: symbol "kr_drand_r"
+            []char: header "krng.h"
+            []char: signature "static inline double kr_drand_r ( krng_t * r )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/krng.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 47
+            Conditions:
+                []char: item0 "ifndef KRNG_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_5227200831c24753:
+            []char: symbol "kr_jump_r"
+            []char: header "krng.h"
+            []char: signature "static inline void kr_jump_r ( krng_t * r )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/krng.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 27
+            Conditions:
+                []char: item0 "ifndef KRNG_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_4bd0f812a24298f5:
+            []char: symbol "kr_rand_r"
+            []char: header "krng.h"
+            []char: signature "static inline uint64_t kr_rand_r ( krng_t * r )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/krng.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint64_t"
+            size_t: line 16
+            Conditions:
+                []char: item0 "ifndef KRNG_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_15e106d5859a0bf6:
+            []char: symbol "kr_splitmix64"
+            []char: header "krng.h"
+            []char: signature "static inline uint64_t kr_splitmix64 ( uint64_t x )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/krng.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint64_t"
+            size_t: line 8
+            Conditions:
+                []char: item0 "ifndef KRNG_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_876368020a19db7b:
+            []char: symbol "kr_srand_r"
+            []char: header "krng.h"
+            []char: signature "static inline void kr_srand_r ( krng_t * r , uint64_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/krng.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 41
+            Conditions:
+                []char: item0 "ifndef KRNG_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_f79ee37bb30d4da2:
+            []char: symbol "krealloc"
+            []char: header "kalloc.h"
+            []char: signature "void * krealloc ( void * km , void * ptr , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kalloc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 15
+            Conditions:
+                []char: item0 "ifndef _KALLOC_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_70387ab551504eea:
+            []char: symbol "krelocate"
+            []char: header "kalloc.h"
+            []char: signature "void * krelocate ( void * km , void * ap , size_t n_bytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kalloc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 16
+            Conditions:
+                []char: item0 "ifndef _KALLOC_H_"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_dc2863b7a3402dba:
+            []char: symbol "ks_len"
+            []char: header "kstring.h"
+            []char: signature "static inline size_t ks_len ( kstring_t * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 115
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_36e1c3ab5cc97d26:
+            []char: symbol "ks_release"
+            []char: header "kstring.h"
+            []char: signature "static inline char * ks_release ( kstring_t * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 124
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_98f45ffff194b0e9:
+            []char: symbol "ks_resize"
+            []char: header "kstring.h"
+            []char: signature "static inline int ks_resize ( kstring_t * s , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 96
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_285eea2cfa0cb52b:
+            []char: symbol "ks_str"
+            []char: header "kstring.h"
+            []char: signature "static inline char * ks_str ( kstring_t * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 110
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_1ef1fe81deae22a0:
+            []char: symbol "ksa_bwt"
+            []char: header "ksa.h"
+            []char: signature "int ksa_bwt ( unsigned char * text , int n , int k )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/lmx/ksa.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 10
+            Aliases:
+                []char: item0 "lmx_base_klib_unsigned_char_2fbb32064b"
+            Conditions:
+                []char: item0 "ifndef LMX_KLIB_KSA_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_6a62bb59ad999d66:
+            []char: symbol "ksa_bwt64"
+            []char: header "ksa.h"
+            []char: signature "int ksa_bwt64 ( unsigned char * text , int64_t n , int k )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/lmx/ksa.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 12
+            Aliases:
+                []char: item0 "lmx_base_klib_unsigned_char_2fbb32064b"
+            Conditions:
+                []char: item0 "ifndef LMX_KLIB_KSA_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_ccdc0bc387d82b22:
+            []char: symbol "ksa_sa"
+            []char: header "ksa.h"
+            []char: signature "int ksa_sa ( const unsigned char * text , int * suffix_array , int n , int k )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/lmx/ksa.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 9
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_unsigned_char_ddc9e276a5"
+            Conditions:
+                []char: item0 "ifndef LMX_KLIB_KSA_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_0a4b483227fbe3ae:
+            []char: symbol "ksa_sa64"
+            []char: header "ksa.h"
+            []char: signature "int ksa_sa64 ( const unsigned char * text , int64_t * suffix_array , int64_t n , int k )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/lmx/ksa.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 11
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_unsigned_char_ddc9e276a5"
+            Conditions:
+                []char: item0 "ifndef LMX_KLIB_KSA_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_d6d933ac736dd654:
+            []char: symbol "kson_by_index"
+            []char: header "kson.h"
+            []char: signature "static inline const kson_node_t * kson_by_index ( const kson_node_t * p , long i )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const kson_node_t *"
+            size_t: line 58
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_kson_node_t_6c551ca7c0"
+                []char: item1 "lmx_base_klib_readonly_kson_node_t_644d3d16c7"
+            Conditions:
+                []char: item0 "ifndef KSON_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_3d3fc868c10ca42c:
+            []char: symbol "kson_by_key"
+            []char: header "kson.h"
+            []char: signature "static inline const kson_node_t * kson_by_key ( const kson_node_t * p , const char * key )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const kson_node_t *"
+            size_t: line 46
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_kson_node_t_6c551ca7c0"
+                []char: item1 "lmx_base_klib_readonly_char_9a5664cfb2"
+                []char: item2 "lmx_base_klib_readonly_kson_node_t_644d3d16c7"
+            Conditions:
+                []char: item0 "ifndef KSON_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_6a6994a7b0ac0713:
+            []char: symbol "kson_by_path"
+            []char: header "kson.h"
+            []char: signature "const kson_node_t * kson_by_path ( const kson_node_t * root , int path_len , ... )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "const kson_node_t *"
+            size_t: line 37
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_kson_node_t_6c551ca7c0"
+                []char: item1 "lmx_base_klib_readonly_kson_node_t_644d3d16c7"
+            Conditions:
+                []char: item0 "ifndef KSON_H"
+            Targets:
+                []char: item0 "LMX::klib"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_bc0a0cca7795359b:
+            []char: symbol "kson_destroy"
+            []char: header "kson.h"
+            []char: signature "void kson_destroy ( kson_t * kson )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 36
+            Conditions:
+                []char: item0 "ifndef KSON_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_65c59da2d3e09df6:
+            []char: symbol "kson_format"
+            []char: header "kson.h"
+            []char: signature "void kson_format ( const kson_node_t * root )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 38
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_kson_node_t_6c551ca7c0"
+            Conditions:
+                []char: item0 "ifndef KSON_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_0425f146f2569bbb:
+            []char: symbol "kson_parse"
+            []char: header "kson.h"
+            []char: signature "kson_t * kson_parse ( const char * json )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kson.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kson_t *"
+            size_t: line 35
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef KSON_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_e23b2bd51ed296f3:
+            []char: symbol "ksplit"
+            []char: header "kstring.h"
+            []char: signature "static inline int * ksplit ( kstring_t * s , int delimiter , int * n )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int *"
+            size_t: line 270
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_4777eee2fcedbe54:
+            []char: symbol "ksplit_core"
+            []char: header "kstring.h"
+            []char: signature "int ksplit_core ( char * s , int delimiter , int * _max , int * * _offsets )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 74
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_592a35fedc146d3e:
+            []char: symbol "ksprintf"
+            []char: header "kstring.h"
+            []char: signature "int ksprintf ( kstring_t * s , const char * fmt , ... ) KS_ATTR_PRINTF ( 2 , 3 )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 73
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_bbdca4b3de7d1f52:
+            []char: symbol "kstrnstr"
+            []char: header "kstring.h"
+            []char: signature "char * kstrnstr ( const char * str , const char * pat , int n , int * * _prep )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 76
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_7bf61c60820554bc:
+            []char: symbol "kstrstr"
+            []char: header "kstring.h"
+            []char: signature "char * kstrstr ( const char * str , const char * pat , int * * _prep )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 75
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_9b363cdd80130acb:
+            []char: symbol "kstrtok"
+            []char: header "kstring.h"
+            []char: signature "char * kstrtok ( const char * str , const char * sep , ks_tokaux_t * aux )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 83
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_82b9d4ab2138a4b3:
+            []char: symbol "kt_for"
+            []char: header "kthread.h"
+            []char: signature "void kt_for ( int n_threads , void ( * func ) ( void * , long , int ) , void * data , long n )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 8
+            Aliases:
+                []char: item0 "lmx_base_klib_void_void_long_int_eea24fe8c7"
+            Conditions:
+                []char: item0 "ifndef KTHREAD_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_78ce89e770030eef:
+            []char: symbol "kt_forpool"
+            []char: header "kthread.h"
+            []char: signature "void kt_forpool ( void * _fp , void ( * func ) ( void * , long , int ) , void * data , long n )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 13
+            Aliases:
+                []char: item0 "lmx_base_klib_void_void_long_int_eea24fe8c7"
+            Conditions:
+                []char: item0 "ifndef KTHREAD_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_747c463067d38bd6:
+            []char: symbol "kt_forpool_destroy"
+            []char: header "kthread.h"
+            []char: signature "void kt_forpool_destroy ( void * _fp )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 12
+            Conditions:
+                []char: item0 "ifndef KTHREAD_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_070b45324d58ab3a:
+            []char: symbol "kt_forpool_init"
+            []char: header "kthread.h"
+            []char: signature "void * kt_forpool_init ( int n_threads )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 11
+            Conditions:
+                []char: item0 "ifndef KTHREAD_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_8efff6fdce9faf4f:
+            []char: symbol "kt_pipeline"
+            []char: header "kthread.h"
+            []char: signature "void kt_pipeline ( int n_threads , void * ( * func ) ( void * , int , void * ) , void * shared_data , int n_steps )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 9
+            Aliases:
+                []char: item0 "lmx_base_klib_void_void_int_void_cba89b112e"
+            Conditions:
+                []char: item0 "ifndef KTHREAD_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_561dd46dd2579bcd:
+            []char: symbol "kurl_buflen"
+            []char: header "kurl.h"
+            []char: signature "int kurl_buflen ( kurl_t * ku , int len )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kurl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 32
+            Conditions:
+                []char: item0 "ifndef KURL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_419fcb1ef4a5e3a0:
+            []char: symbol "kurl_close"
+            []char: header "kurl.h"
+            []char: signature "int kurl_close ( kurl_t * ku )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kurl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 29
+            Conditions:
+                []char: item0 "ifndef KURL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_4939f5d3b5eb24e3:
+            []char: symbol "kurl_destroy"
+            []char: header "kurl.h"
+            []char: signature "void kurl_destroy ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kurl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 25
+            Conditions:
+                []char: item0 "ifndef KURL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_641b0b47e6c3d65c:
+            []char: symbol "kurl_dopen"
+            []char: header "kurl.h"
+            []char: signature "kurl_t * kurl_dopen ( int fd )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kurl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kurl_t *"
+            size_t: line 28
+            Conditions:
+                []char: item0 "ifndef KURL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_f8e0bd2d1d84c821:
+            []char: symbol "kurl_eof"
+            []char: header "kurl.h"
+            []char: signature "int kurl_eof ( const kurl_t * ku )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kurl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 35
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_kurl_t_196ddd8220"
+            Conditions:
+                []char: item0 "ifndef KURL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_75a1e06a63d62b87:
+            []char: symbol "kurl_error"
+            []char: header "kurl.h"
+            []char: signature "int kurl_error ( const kurl_t * ku )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kurl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 37
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_kurl_t_196ddd8220"
+            Conditions:
+                []char: item0 "ifndef KURL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_bd8691a0e231a6d6:
+            []char: symbol "kurl_fileno"
+            []char: header "kurl.h"
+            []char: signature "int kurl_fileno ( const kurl_t * ku )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kurl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 36
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_kurl_t_196ddd8220"
+            Conditions:
+                []char: item0 "ifndef KURL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_7a4ddbf7679d72cd:
+            []char: symbol "kurl_init"
+            []char: header "kurl.h"
+            []char: signature "int kurl_init ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kurl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 24
+            Conditions:
+                []char: item0 "ifndef KURL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_0cca500a4b08c221:
+            []char: symbol "kurl_open"
+            []char: header "kurl.h"
+            []char: signature "kurl_t * kurl_open ( const char * url , kurl_opt_t * opt )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kurl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kurl_t *"
+            size_t: line 27
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef KURL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_b90ee98781deacbf:
+            []char: symbol "kurl_read"
+            []char: header "kurl.h"
+            []char: signature "ssize_t kurl_read ( kurl_t * ku , void * buf , size_t nbytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kurl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ssize_t"
+            size_t: line 30
+            Conditions:
+                []char: item0 "ifndef KURL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_23c9c8d4325d88b7:
+            []char: symbol "kurl_seek"
+            []char: header "kurl.h"
+            []char: signature "off_t kurl_seek ( kurl_t * ku , off_t offset , int whence )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kurl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "off_t"
+            size_t: line 31
+            Conditions:
+                []char: item0 "ifndef KURL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_fb43f7497500e365:
+            []char: symbol "kurl_tell"
+            []char: header "kurl.h"
+            []char: signature "off_t kurl_tell ( const kurl_t * ku )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kurl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "off_t"
+            size_t: line 34
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_kurl_t_196ddd8220"
+            Conditions:
+                []char: item0 "ifndef KURL_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_d7ffd06d948c0176:
+            []char: symbol "kvsprintf"
+            []char: header "kstring.h"
+            []char: signature "int kvsprintf ( kstring_t * s , const char * fmt , va_list ap ) KS_ATTR_PRINTF ( 2 , 0 )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 72
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef KSTRING_H"
+            Targets:
+                []char: item0 "LMX::klib"
+        capi_a3a5a0cc000bbc49:
+            []char: symbol "lmx_klib_strdup"
+            []char: header "c99_strdup.h"
+            []char: signature "static char * lmx_klib_strdup ( const char * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/klib/lmx/c99_strdup.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 7
+            Aliases:
+                []char: item0 "lmx_base_klib_readonly_char_9a5664cfb2"
+            Conditions:
+                []char: item0 "ifndef LMX_KLIB_C99_STRDUP_H"
+            Targets:
+                []char: item0 "LMX::klib"

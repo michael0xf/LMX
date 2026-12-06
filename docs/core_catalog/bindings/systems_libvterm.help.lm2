@@ -1,0 +1,128 @@
+C99Help_systems_libvterm:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "systems:libvterm"
+    []char: revision "2026-12-06"
+    []char: adapterFile "ui.lm2"
+    []char: nativeFile "native/systems_libvterm.lmx"
+    []char: methodGuide "help/systems_libvterm.md#method-capi_1c04d5e5b12cc7e6"
+    Brief:
+        []char: title "libvterm: feed terminal bytes"
+        []char: summary "A virtual-terminal parser consumes byte sequences without requiring a real terminal window."
+        []char: operation "Feed the three ASCII bytes ABC to a new 2-by-4 virtual terminal and check that all three bytes were consumed."
+        []char: nativeSymbol "vterm_input_write"
+        []char: cDeclaration "size_t vterm_input_write ( VTerm * vt , const char * bytes , size_t len )"
+        []char: nativeResult "size_t"
+        []char: resultModel "size_t"
+        []char: adapterResult "size_t"
+        []char: version "v0.3.3"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "libvterm — передача байтов терминалу"
+            []char: summary "Парсер виртуального терминала обрабатывает байтовые последовательности без реального окна терминала."
+            []char: operation "Передача трёх ASCII-байтов ABC новому виртуальному терминалу 2 × 4 и проверка обработки всех трёх байтов."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Any installed parser/state callbacks complete synchronously and consume their supplied text; this fixture can use the library's normal state layer."
+        []char: condition01 "The fixture owns the VTerm and frees it with vterm_free. The input buffer is borrowed only during the call."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_1c04d5e5b12cc7e6"
+        []char: adapter "ui\\terminal\\vterm_input_write"
+        []char: call "ui\\terminal\\vterm_input_write"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "vt"
+            []char: meaning "A valid VTerm created with two rows and four columns, with its state obtained and hard-reset so the cursor begins at row zero, column zero."
+        argument01:
+            []char: name "bytes"
+            []char: meaning "A readable buffer containing the bytes A, B, C."
+        argument02:
+            []char: name "len"
+            []char: meaning "Input byte count."
+            []char: valueNotation "3"
+    ---
+    Contracts:
+        ObserveCursorRow :: (@c.VTerm: input0; c.lmx_systems_libvterm_readonly_char_397309c12c: input1; size_t: input2; size_t: nativeResult; return: int)
+        ObserveCursorCol :: (@c.VTerm: input0; c.lmx_systems_libvterm_readonly_char_397309c12c: input1; size_t: input2; size_t: nativeResult; return: int)
+    ---
+    Examples:
+        usage:
+            @c.VTerm: vt
+            c.lmx_systems_libvterm_readonly_char_397309c12c: bytes
+            size_t: len
+            return: size_t
+            run:
+                return: ui\terminal\vterm_input_write(vt := vt; bytes := bytes; len := len)
+    ---
+    Tests:
+        []char: file "systems_libvterm.help.lm2"
+        []char: entry "C99Help_systems_libvterm\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_systems_libvterm\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Feed the three ASCII bytes ABC to a new 2-by-4 virtual terminal and check that all three bytes were consumed."
+        observationCursorRow:
+            []char: argument "observeCursorRow"
+            []char: meaning "The state-layer cursor remains on the first row."
+            []char: resultType "int"
+            []char: expected "0"
+        observationCursorCol:
+            []char: argument "observeCursorCol"
+            []char: meaning "The state-layer cursor advances once per printable ASCII character; this also verifies parsing effects."
+            []char: resultType "int"
+            []char: expected "3"
+        behavior:
+            @c.VTerm: vt
+            c.lmx_systems_libvterm_readonly_char_397309c12c: bytes
+            size_t: len
+            @C99Help_systems_libvterm\Contracts\ObserveCursorRow: observeCursorRow
+            @C99Help_systems_libvterm\Contracts\ObserveCursorCol: observeCursorCol
+            return: int
+            check:
+                throws: copy(@observeCursorRow\throws) copy(@observeCursorCol\throws)
+                @C99Help_systems_libvterm\Contracts\ObserveCursorRow: savedCursorRow observeCursorRow
+                @C99Help_systems_libvterm\Contracts\ObserveCursorCol: savedCursorCol observeCursorCol
+                @c.VTerm: input00_00 vt
+                c.lmx_systems_libvterm_readonly_char_397309c12c: input00_01 bytes
+                size_t: input00_02 len
+                size_t: actual00 C99Help_systems_libvterm\Examples\usage\run(vt := input00_00; bytes := input00_01; len := input00_02)
+                if: actual00 != (3)
+                    return: 0
+                int: observed0CursorRow savedCursorRow(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                if: observed0CursorRow != (0)
+                    return: 0
+                int: observed0CursorCol savedCursorCol(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                if: observed0CursorCol != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h"
+            int: line 353
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for vterm_input_write."
+            []char: sha256 "07f78f27bc043e3791ede1fb61891400f06fd64c5c7cf38a92a02712fb18fe6b"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libvterm/src/parser.c"
+            int: line 111
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Parses the supplied byte range."
+            []char: sha256 "237220e912ab95795f78c013d6734b88080b00595010dab87d11980c24d025af"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libvterm/src/parser.c"
+            int: line 385
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Returns the consumed input length after completing the parse."
+            []char: sha256 "237220e912ab95795f78c013d6734b88080b00595010dab87d11980c24d025af"
+        upstream000:
+            []char: url "https://www.leonerd.org.uk/code/libvterm/libvterm-0.3.3.tar.gz"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

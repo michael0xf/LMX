@@ -1,0 +1,1748 @@
+C99Native_kann_kann:
+    []char: component "kann:kann"
+    Types:
+        lmx_kann_kann_kad_node_t_const_77084b9675:
+            []char: source "kad_node_t * const *"
+            []char: role "parameter"
+        lmx_kann_kann_readonly_char_74b9bcb07e:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_kann_kann_readonly_float_70970642d3:
+            []char: source "const float *"
+            []char: role "parameter"
+        lmx_kann_kann_readonly_float_d46c69972c:
+            []char: source "const float *"
+            []char: role "result"
+        lmx_kann_kann_readonly_kad_node_t_34e369b675:
+            []char: source "const kad_node_t *"
+            []char: role "parameter"
+        lmx_kann_kann_readonly_kann_t_ec3f42f5c2:
+            []char: source "const kann_t *"
+            []char: role "parameter"
+    Entries:
+        capi_493263fca773885a:
+            []char: symbol "kad_1minus"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_1minus ( kad_node_t * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 180
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_80dab22db0aeaf31:
+            []char: symbol "kad_add"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_add ( kad_node_t * x , kad_node_t * y )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 148
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_6fc5b2ad9b567664:
+            []char: symbol "kad_avg"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_avg ( int n , kad_node_t * * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 188
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_0d27fe4c69897794:
+            []char: symbol "kad_avg1d"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_avg1d ( kad_node_t * x , int kernel_size , int stride , int pad )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 169
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_1f4d7d8662a7a2f8:
+            []char: symbol "kad_ce_bin"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_ce_bin ( kad_node_t * x , kad_node_t * y )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 158
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_d1db985db8c3b958:
+            []char: symbol "kad_ce_bin_neg"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_ce_bin_neg ( kad_node_t * x , kad_node_t * y )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 159
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_a3b11324a4cc9e7e:
+            []char: symbol "kad_ce_multi"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_ce_multi ( kad_node_t * x , kad_node_t * y )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 157
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_9d3550c78423a741:
+            []char: symbol "kad_ce_multi_weighted"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_ce_multi_weighted ( kad_node_t * pred , kad_node_t * truth , kad_node_t * weight )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 160
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_aae615381212e700:
+            []char: symbol "kad_check_grad"
+            []char: header "kautodiff.h"
+            []char: signature "void kad_check_grad ( int n , kad_node_t * * a , int from )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 224
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_1c6ca95c37cb29f1:
+            []char: symbol "kad_clone"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * * kad_clone ( int n , kad_node_t * * v , int batch_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t * *"
+            size_t: line 140
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_95a3f31afcb314b8:
+            []char: symbol "kad_cmul"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_cmul ( kad_node_t * x , kad_node_t * y )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 153
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_7e95130378a9b29c:
+            []char: symbol "kad_compile"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * * kad_compile ( int * n_node , int n_roots , ... )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t * *"
+            size_t: line 100
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_edcf4e1e498559b6:
+            []char: symbol "kad_compile_array"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * * kad_compile_array ( int * n_node , int n_roots , kad_node_t * * roots )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t * *"
+            size_t: line 98
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_e381295b3ef30304:
+            []char: symbol "kad_concat"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_concat ( int axis , int n , ... )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 199
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_4f0228f3ef56b3f1:
+            []char: symbol "kad_concat_array"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_concat_array ( int axis , int n , kad_node_t * * p )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 200
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_146cd3b48f3751fd:
+            []char: symbol "kad_const"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_const ( float * x , int n_d , ... )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 144
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_7b3d5a05d701bded:
+            []char: symbol "kad_conv1d"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_conv1d ( kad_node_t * x , kad_node_t * w , int stride , int pad )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 167
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_8a9b2a5916660091:
+            []char: symbol "kad_conv2d"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_conv2d ( kad_node_t * x , kad_node_t * w , int r_stride , int c_stride , int r_pad , int c_pad )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 165
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_7acc2c90845727a8:
+            []char: symbol "kad_delete"
+            []char: header "kautodiff.h"
+            []char: signature "void kad_delete ( int n , kad_node_t * * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 101
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_183edfa08931b8ec:
+            []char: symbol "kad_drand"
+            []char: header "kautodiff.h"
+            []char: signature "double kad_drand ( void * d )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 217
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_8ed8aa4bf8d2484a:
+            []char: symbol "kad_drand_normal"
+            []char: header "kautodiff.h"
+            []char: signature "double kad_drand_normal ( void * d )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 218
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_8e7c0206ace0253f:
+            []char: symbol "kad_dropout"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_dropout ( kad_node_t * x , kad_node_t * r )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 171
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_c064cb719c5aec17:
+            []char: symbol "kad_eval_at"
+            []char: header "kautodiff.h"
+            []char: signature "const float * kad_eval_at ( int n , kad_node_t * * a , int from )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const float *"
+            size_t: line 113
+            Aliases:
+                []char: item0 "lmx_kann_kann_readonly_float_d46c69972c"
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_537e70060657cbbf:
+            []char: symbol "kad_eval_marked"
+            []char: header "kautodiff.h"
+            []char: signature "void kad_eval_marked ( int n , kad_node_t * * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 115
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_e09e074b7201c279:
+            []char: symbol "kad_exp"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_exp ( kad_node_t * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 181
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_e4fc1ecd376b769e:
+            []char: symbol "kad_feed"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_feed ( int n_d , ... )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 145
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_bf54fd4d9e028445:
+            []char: symbol "kad_grad"
+            []char: header "kautodiff.h"
+            []char: signature "void kad_grad ( int n , kad_node_t * * a , int from )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 125
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_7ad113e4ebee4519:
+            []char: symbol "kad_len"
+            []char: header "kautodiff.h"
+            []char: signature "static int kad_len ( const kad_node_t * p )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 239
+            Aliases:
+                []char: item0 "lmx_kann_kann_readonly_kad_node_t_34e369b675"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_1e57c1dc4f7e1a5d:
+            []char: symbol "kad_load"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * * kad_load ( FILE * fp , int * _n_node )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t * *"
+            size_t: line 211
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_72358cb238599186:
+            []char: symbol "kad_log"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_log ( kad_node_t * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 182
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_16dff0fed62da5a2:
+            []char: symbol "kad_matmul"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_matmul ( kad_node_t * x , kad_node_t * y )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 152
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_817b4b6b9a439cb7:
+            []char: symbol "kad_max"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_max ( int n , kad_node_t * * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 189
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_555b84f912adce3d:
+            []char: symbol "kad_max1d"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_max1d ( kad_node_t * x , int kernel_size , int stride , int pad )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 168
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_b7b6ab957e334eed:
+            []char: symbol "kad_max2d"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_max2d ( kad_node_t * x , int kernel_h , int kernel_w , int r_stride , int c_stride , int r_pad , int c_pad )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 166
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_397d0229a9f7e297:
+            []char: symbol "kad_mse"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_mse ( kad_node_t * x , kad_node_t * y )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 156
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_ce1f500ab4ff820d:
+            []char: symbol "kad_mul"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_mul ( kad_node_t * x , kad_node_t * y )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 150
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_b3accdba75eb3d12:
+            []char: symbol "kad_n_pivots"
+            []char: header "kautodiff.h"
+            []char: signature "int kad_n_pivots ( int n_v , kad_node_t * * v )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 138
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_dccb406a03bf0fe2:
+            []char: symbol "kad_print_graph"
+            []char: header "kautodiff.h"
+            []char: signature "void kad_print_graph ( FILE * fp , int n , kad_node_t * * v )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 223
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_54617fea29b749fb:
+            []char: symbol "kad_rand"
+            []char: header "kautodiff.h"
+            []char: signature "uint64_t kad_rand ( void * d )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint64_t"
+            size_t: line 216
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_b47aaf864360e49c:
+            []char: symbol "kad_reduce_mean"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_reduce_mean ( kad_node_t * x , int axis )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 195
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_5fdf576e49f0284d:
+            []char: symbol "kad_reduce_sum"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_reduce_sum ( kad_node_t * x , int axis )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 194
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_e3ace1753ea180a3:
+            []char: symbol "kad_relu"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_relu ( kad_node_t * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 178
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_4073921fff24b830:
+            []char: symbol "kad_reshape"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_reshape ( kad_node_t * x , int n_d , int * d )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 201
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_533806aa41edf27e:
+            []char: symbol "kad_reverse"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_reverse ( kad_node_t * x , int axis )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 202
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_7ebca89b3babe0f7:
+            []char: symbol "kad_rng"
+            []char: header "kautodiff.h"
+            []char: signature "void * kad_rng ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 214
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_b54805fbdc7aaa3a:
+            []char: symbol "kad_sample_normal"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_sample_normal ( kad_node_t * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 172
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_8ca04975c53f90b0:
+            []char: symbol "kad_save"
+            []char: header "kautodiff.h"
+            []char: signature "int kad_save ( FILE * fp , int n_node , kad_node_t * * node )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 210
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_f5acc2ba3448dc12:
+            []char: symbol "kad_saxpy"
+            []char: header "kautodiff.h"
+            []char: signature "void kad_saxpy ( int n , float a , const float * x , float * y )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 219
+            Aliases:
+                []char: item0 "lmx_kann_kann_readonly_float_70970642d3"
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_9edc40f460c113ad:
+            []char: symbol "kad_select"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_select ( int n , kad_node_t * * x , int which )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 191
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_eef0bca8b0e898ae:
+            []char: symbol "kad_sigm"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_sigm ( kad_node_t * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 176
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_bd040247e2c7073a:
+            []char: symbol "kad_sin"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_sin ( kad_node_t * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 183
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_487e691987a71e0b:
+            []char: symbol "kad_size_const"
+            []char: header "kautodiff.h"
+            []char: signature "int kad_size_const ( int n , kad_node_t * const * v )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 207
+            Aliases:
+                []char: item0 "lmx_kann_kann_kad_node_t_const_77084b9675"
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_227a6b14a1d4413d:
+            []char: symbol "kad_size_var"
+            []char: header "kautodiff.h"
+            []char: signature "int kad_size_var ( int n , kad_node_t * const * v )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 206
+            Aliases:
+                []char: item0 "lmx_kann_kann_kad_node_t_const_77084b9675"
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_dd6ecbf6637bcea5:
+            []char: symbol "kad_slice"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_slice ( kad_node_t * x , int axis , int start , int end )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 198
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_fb101f6e5bfe5032:
+            []char: symbol "kad_softmax"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_softmax ( kad_node_t * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 179
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_9124310967e14942:
+            []char: symbol "kad_square"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_square ( kad_node_t * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 175
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_851fa6042ed5b2f6:
+            []char: symbol "kad_srand"
+            []char: header "kautodiff.h"
+            []char: signature "void kad_srand ( void * d , uint64_t seed )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 215
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_d2bdf71a24b82150:
+            []char: symbol "kad_stack"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_stack ( int n , kad_node_t * * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 190
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_6b5aa5f227feafa6:
+            []char: symbol "kad_stdnorm"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_stdnorm ( kad_node_t * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 185
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_1bba56aa1b23597c:
+            []char: symbol "kad_sub"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_sub ( kad_node_t * x , kad_node_t * y )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 149
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_d11d46cdc06bf60e:
+            []char: symbol "kad_switch"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_switch ( int n , kad_node_t * * p )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 203
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_bbe56b2d98652970:
+            []char: symbol "kad_sync_dim"
+            []char: header "kautodiff.h"
+            []char: signature "int kad_sync_dim ( int n , kad_node_t * * v , int batch_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 116
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_93e5cb805bbdc6a6:
+            []char: symbol "kad_tanh"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_tanh ( kad_node_t * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 177
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_19befc21ee3d9778:
+            []char: symbol "kad_trap_fe"
+            []char: header "kautodiff.h"
+            []char: signature "void kad_trap_fe ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 222
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_d66a0ee11268cb80:
+            []char: symbol "kad_unroll"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * * kad_unroll ( int n_v , kad_node_t * * v , int * new_n , int * len )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t * *"
+            size_t: line 137
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_4955583869d30c7f:
+            []char: symbol "kad_var"
+            []char: header "kautodiff.h"
+            []char: signature "kad_node_t * kad_var ( float * x , float * g , int n_d , ... )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 143
+            Conditions:
+                []char: item0 "ifndef KANN_AUTODIFF_H"
+            Targets:
+                []char: item0 "LMX::kann"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_08c8ddbefc4d01b5:
+            []char: symbol "kann_RMSprop"
+            []char: header "kann.h"
+            []char: signature "void kann_RMSprop ( int n , float h0 , const float * h , float decay , const float * g , float * t , float * r )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 201
+            Aliases:
+                []char: item0 "lmx_kann_kann_readonly_float_70970642d3"
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_b195ba9b508e75b0:
+            []char: symbol "kann_apply1"
+            []char: header "kann.h"
+            []char: signature "const float * kann_apply1 ( kann_t * a , float * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const float *"
+            size_t: line 237
+            Aliases:
+                []char: item0 "lmx_kann_kann_readonly_float_d46c69972c"
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_e213f6a3d82e06a9:
+            []char: symbol "kann_apply1_to"
+            []char: header "kann.h"
+            []char: signature "const float * kann_apply1_to ( kann_t * a , float * x , int ext_flag , int ext_label )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const float *"
+            size_t: line 236
+            Aliases:
+                []char: item0 "lmx_kann_kann_readonly_float_d46c69972c"
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_20ff420784bebd54:
+            []char: symbol "kann_class_error"
+            []char: header "kann.h"
+            []char: signature "int kann_class_error ( const kann_t * ann , int * base )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 137
+            Aliases:
+                []char: item0 "lmx_kann_kann_readonly_kann_t_ec3f42f5c2"
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_8fb2804d47c5dcac:
+            []char: symbol "kann_clone"
+            []char: header "kann.h"
+            []char: signature "kann_t * kann_clone ( kann_t * a , int batch_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kann_t *"
+            size_t: line 95
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_82c432d9de452161:
+            []char: symbol "kann_copy_mt"
+            []char: header "kann.h"
+            []char: signature "void kann_copy_mt ( kann_t * a , int mbs , int i )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 149
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_1fe190d17f88d382:
+            []char: symbol "kann_cost"
+            []char: header "kann.h"
+            []char: signature "float kann_cost ( kann_t * a , int cost_label , int cal_grad )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 133
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_bff9290feda377d8:
+            []char: symbol "kann_cost_fnn1"
+            []char: header "kann.h"
+            []char: signature "float kann_cost_fnn1 ( kann_t * a , int n , float * * x , float * * y )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 235
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_95ad82ede1496f22:
+            []char: symbol "kann_data_free"
+            []char: header "kann_data.h"
+            []char: signature "void kann_data_free ( kann_data_t * d )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann_extra/kann_data.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 16
+            Conditions:
+                []char: item0 "ifndef KANN_DATA_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_415712e1bf7c85a7:
+            []char: symbol "kann_data_read"
+            []char: header "kann_data.h"
+            []char: signature "kann_data_t * kann_data_read ( const char * fn )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann_extra/kann_data.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kann_data_t *"
+            size_t: line 15
+            Aliases:
+                []char: item0 "lmx_kann_kann_readonly_char_74b9bcb07e"
+            Conditions:
+                []char: item0 "ifndef KANN_DATA_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_7b2e99f701e84da9:
+            []char: symbol "kann_delete"
+            []char: header "kann.h"
+            []char: signature "void kann_delete ( kann_t * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 96
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_60df097b606fae6b:
+            []char: symbol "kann_delete_unrolled"
+            []char: header "kann.h"
+            []char: signature "void kann_delete_unrolled ( kann_t * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 97
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_fefcdd6be914f756:
+            []char: symbol "kann_eval"
+            []char: header "kann.h"
+            []char: signature "int kann_eval ( kann_t * a , uint32_t ext_flag , int ext_label )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 135
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_56a585a92fab5895:
+            []char: symbol "kann_eval_out"
+            []char: header "kann.h"
+            []char: signature "int kann_eval_out ( kann_t * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 136
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_643c4425eaf59884:
+            []char: symbol "kann_feed_bind"
+            []char: header "kann.h"
+            []char: signature "int kann_feed_bind ( kann_t * a , uint32_t ext_flag , int32_t ext_label , float * * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 122
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_52b5d97be6564da2:
+            []char: symbol "kann_feed_dim"
+            []char: header "kann.h"
+            []char: signature "int kann_feed_dim ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 171
+            Aliases:
+                []char: item0 "lmx_kann_kann_readonly_kann_t_ec3f42f5c2"
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_983d53368a84e5ba:
+            []char: symbol "kann_find"
+            []char: header "kann.h"
+            []char: signature "int kann_find ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 160
+            Aliases:
+                []char: item0 "lmx_kann_kann_readonly_kann_t_ec3f42f5c2"
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_bbe4ad8e3bc846f9:
+            []char: symbol "kann_grad_clip"
+            []char: header "kann.h"
+            []char: signature "float kann_grad_clip ( float thres , int n , float * g )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 204
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_ebe1036791aff840:
+            []char: symbol "kann_layer_conv1d"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_layer_conv1d ( kad_node_t * in , int n_flt , int k_size , int stride , int pad )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 215
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_7d31f94c2ec246a4:
+            []char: symbol "kann_layer_conv2d"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_layer_conv2d ( kad_node_t * in , int n_flt , int k_rows , int k_cols , int stride_r , int stride_c , int pad_r , int pad_c )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 214
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_b375eb2557b3da84:
+            []char: symbol "kann_layer_cost"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_layer_cost ( kad_node_t * t , int n_out , int cost_type )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 216
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_5937fef36b75437e:
+            []char: symbol "kann_layer_dense"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_layer_dense ( kad_node_t * in , int n1 )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 208
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_f1ef295ef8008cfc:
+            []char: symbol "kann_layer_dense2"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_layer_dense2 ( int * offset , kad_node_p * par , kad_node_t * in , int n1 )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 226
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_9fa3884abd5fdc76:
+            []char: symbol "kann_layer_dropout"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_layer_dropout ( kad_node_t * t , float r )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 209
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_d785943dd9d0e262:
+            []char: symbol "kann_layer_dropout2"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_layer_dropout2 ( int * offset , kad_node_p * par , kad_node_t * t , float r )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 227
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_ddaf17ea1b0d3ae3:
+            []char: symbol "kann_layer_gru"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_layer_gru ( kad_node_t * in , int n1 , int rnn_flag )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 213
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_cd5a75817eead49e:
+            []char: symbol "kann_layer_gru2"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_layer_gru2 ( int * offset , kad_node_t * * par , kad_node_t * in , kad_node_t * h0 , int rnn_flag )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 230
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_3b7ed1a0529eb21b:
+            []char: symbol "kann_layer_input"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_layer_input ( int n1 )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 207
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_51ca3601f1e5b66a:
+            []char: symbol "kann_layer_layernorm"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_layer_layernorm ( kad_node_t * in )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 210
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_a2070c4394c638ea:
+            []char: symbol "kann_layer_layernorm2"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_layer_layernorm2 ( int * offset , kad_node_t * * par , kad_node_t * in )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 228
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_84523910109e65c8:
+            []char: symbol "kann_layer_lstm"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_layer_lstm ( kad_node_t * in , int n1 , int rnn_flag )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 212
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_e9efbc4031a6bc95:
+            []char: symbol "kann_layer_rnn"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_layer_rnn ( kad_node_t * in , int n1 , int rnn_flag )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 211
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_1b39da2d0e0285b7:
+            []char: symbol "kann_layer_rnn2"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_layer_rnn2 ( int * offset , kad_node_t * * par , kad_node_t * in , kad_node_t * h0 , int rnn_flag )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 229
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_5d66343a2574c3a1:
+            []char: symbol "kann_load"
+            []char: header "kann.h"
+            []char: signature "kann_t * kann_load ( const char * fn )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kann_t *"
+            size_t: line 243
+            Aliases:
+                []char: item0 "lmx_kann_kann_readonly_char_74b9bcb07e"
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_faf96c02ae22a93f:
+            []char: symbol "kann_load_fp"
+            []char: header "kann.h"
+            []char: signature "kann_t * kann_load_fp ( FILE * fp )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kann_t *"
+            size_t: line 242
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_1745e1d1b7d64741:
+            []char: symbol "kann_mt"
+            []char: header "kann.h"
+            []char: signature "void kann_mt ( kann_t * ann , int n_threads , int max_batch_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 110
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_bc4f64cd69969f61:
+            []char: symbol "kann_new"
+            []char: header "kann.h"
+            []char: signature "kann_t * kann_new ( kad_node_t * cost , int n_rest , ... )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "kann_t *"
+            size_t: line 82
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_7c10c6d99eb153dc:
+            []char: symbol "kann_new_bias"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_new_bias ( int n )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 221
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_8698b6649c673b7d:
+            []char: symbol "kann_new_leaf"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_new_leaf ( uint8_t flag , float x0_01 , int n_d , ... )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 218
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_bd684aa8ac206336:
+            []char: symbol "kann_new_leaf2"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_new_leaf2 ( int * offset , kad_node_p * par , uint8_t flag , float x0_01 , int n_d , ... )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 225
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_2d3c75130d9276bc:
+            []char: symbol "kann_new_scalar"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_new_scalar ( uint8_t flag , float x )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 219
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_14cc94c50803edbc:
+            []char: symbol "kann_new_weight"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_new_weight ( int n_row , int n_col )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 220
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_871b7681e5076004:
+            []char: symbol "kann_new_weight_conv1d"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_new_weight_conv1d ( int n_out , int n_in , int kernel_len )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 223
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_cfa57dfb5e831ff7:
+            []char: symbol "kann_new_weight_conv2d"
+            []char: header "kann.h"
+            []char: signature "kad_node_t * kann_new_weight_conv2d ( int n_out , int n_in , int k_row , int k_col )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kad_node_t *"
+            size_t: line 222
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_9a5589fb03d23b7d:
+            []char: symbol "kann_rnn_end"
+            []char: header "kann.h"
+            []char: signature "void kann_rnn_end ( kann_t * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 180
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_93e9f7f09fae7151:
+            []char: symbol "kann_rnn_start"
+            []char: header "kann.h"
+            []char: signature "void kann_rnn_start ( kann_t * a )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 178
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_a1e473139a105e9e:
+            []char: symbol "kann_save"
+            []char: header "kann.h"
+            []char: signature "void kann_save ( const char * fn , kann_t * ann )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 241
+            Aliases:
+                []char: item0 "lmx_kann_kann_readonly_char_74b9bcb07e"
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_e91d8b60c0874fc6:
+            []char: symbol "kann_save_fp"
+            []char: header "kann.h"
+            []char: signature "void kann_save_fp ( FILE * fp , kann_t * ann )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 240
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_3889aab2e4cf754a:
+            []char: symbol "kann_shuffle"
+            []char: header "kann.h"
+            []char: signature "void kann_shuffle ( int n , int * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 203
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_13efd091c3c24235:
+            []char: symbol "kann_switch"
+            []char: header "kann.h"
+            []char: signature "void kann_switch ( kann_t * a , int is_train )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 188
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_a12f82b2fd77319c:
+            []char: symbol "kann_train_fnn1"
+            []char: header "kann.h"
+            []char: signature "int kann_train_fnn1 ( kann_t * ann , float lr , int mini_size , int max_epoch , int max_drop_streak , float frac_val , int n , float * * _x , float * * _y )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 234
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_768441b83edb91f6:
+            []char: symbol "kann_train_fnn1b"
+            []char: header "kann.h"
+            []char: signature "int kann_train_fnn1b ( kann_t * ann , float lr , int mini_size , int max_epoch , int min_epoch , int max_drop_streak , float frac_val , int n , float * * _x , float * * _y )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 233
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+        capi_2d2a5a75d2d58227:
+            []char: symbol "kann_unroll"
+            []char: header "kann.h"
+            []char: signature "kann_t * kann_unroll ( kann_t * a , ... )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "kann_t *"
+            size_t: line 92
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_80de6ae90386b4fc:
+            []char: symbol "kann_unroll_array"
+            []char: header "kann.h"
+            []char: signature "kann_t * kann_unroll_array ( kann_t * a , int * len )"
+            []char: source "third_party/lmx_c99_compact/vendor/kann/kann.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "kann_t *"
+            size_t: line 94
+            Conditions:
+                []char: item0 "ifndef KANN_H"
+            Targets:
+                []char: item0 "LMX::kann"

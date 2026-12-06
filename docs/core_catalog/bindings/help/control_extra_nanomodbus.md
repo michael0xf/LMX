@@ -1,0 +1,887 @@
+# control_extra:nanomodbus — method reference
+
+Pinned source version: `snapshot 91d6782930ee`. License: MIT.
+
+Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+
+<a id="method-capi_63c99a8e5a69fb81"></a>
+## `nmbs_callbacks_create`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `callbacks` | `nmbs_callbacks *` | pointer to the nmbs_callbacks instance |
+
+```c
+void nmbs_callbacks_create ( nmbs_callbacks * callbacks )
+```
+
+Create a new nmbs_callbacks struct.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_callbacks_create(callbacks := input_callbacks)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:305](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L305) · [nanomodbus.h:308](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L308)
+
+
+<a id="method-capi_fa0c996e9eac46f4"></a>
+## `nmbs_client_create`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance where the client will be created. |
+| `platform_conf` | `const nmbs_platform_conf *` | nmbs_platform_conf struct with platform configuration. It may be discarded after calling this method. |
+
+```c
+nmbs_error nmbs_client_create ( nmbs_t * nmbs , const nmbs_platform_conf * platform_conf )
+```
+
+Create a new Modbus client.
+
+**Result:** NMBS_ERROR_NONE if successful, NMBS_ERROR_INVALID_ARGUMENT otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_client_create(nmbs := input_nmbs; platform_conf := input_platform_conf)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:338](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L338) · [nanomodbus.h:344](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L344)
+
+
+<a id="method-capi_bce7824b23c58671"></a>
+## `nmbs_crc_calc`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `data` | `const uint8_t *` | Data |
+| `length` | `uint32_t` | Length of the data |
+| `arg` | `void *` | Optional argument (passed when used as a platform function) |
+
+```c
+uint16_t nmbs_crc_calc ( const uint8_t * data , uint32_t length , void * arg )
+```
+
+Calculate the Modbus CRC of some data.
+
+**Native result:** `uint16_t`.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_crc_calc(data := input_data; length := input_length; arg := input_arg)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:541](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L541) · [nanomodbus.h:546](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L546)
+
+
+<a id="method-capi_148e00fd8ed9464d"></a>
+## `nmbs_platform_conf_create`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `platform_conf` | `nmbs_platform_conf *` | pointer to the nmbs_platform_conf instance |
+
+```c
+void nmbs_platform_conf_create ( nmbs_platform_conf * platform_conf )
+```
+
+Create a new nmbs_platform_conf struct.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_platform_conf_create(platform_conf := input_platform_conf)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:293](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L293) · [nanomodbus.h:296](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L296)
+
+
+<a id="method-capi_6333411f696f30d9"></a>
+## `nmbs_read_coils`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `address` | `uint16_t` | starting address |
+| `quantity` | `uint16_t` | quantity of coils |
+| `coils_out` | `nmbs_bitfield` | nmbs_bitfield where the coils will be stored |
+
+```c
+nmbs_error nmbs_read_coils ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , nmbs_bitfield coils_out )
+```
+
+Send a FC 01 (0x01) Read Coils request
+
+**Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_read_coils(nmbs := input_nmbs; address := input_address; quantity := input_quantity; coils_out := input_coils_out)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:352](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L352) · [nanomodbus.h:360](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L360)
+
+
+<a id="method-capi_16c74b04ce969c29"></a>
+## `nmbs_read_device_identification`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `object_id` | `uint8_t` | requested Object Id |
+| `buffer` | `char *` | char array where the resulting value will be stored |
+| `buffer_length` | `uint8_t` | length of the char array |
+
+```c
+nmbs_error nmbs_read_device_identification ( nmbs_t * nmbs , uint8_t object_id , char * buffer , uint8_t buffer_length )
+```
+
+Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to retrieve a single Object Id value (Read Device ID code 4)
+
+**Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_read_device_identification(nmbs := input_nmbs; object_id := input_object_id; buffer := input_buffer; buffer_length := input_buffer_length)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:510](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L510) · [nanomodbus.h:518](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L518)
+
+
+<a id="method-capi_ffb2855e26f471c4"></a>
+## `nmbs_read_device_identification_basic`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `vendor_name` | `char *` | char array where the read VendorName value will be stored |
+| `product_code` | `char *` | char array where the read ProductCode value will be stored |
+| `major_minor_revision` | `char *` | char array where the read MajorMinorRevision value will be stored |
+| `buffers_length` | `uint8_t` | length of every char array |
+
+```c
+nmbs_error nmbs_read_device_identification_basic ( nmbs_t * nmbs , char * vendor_name , char * product_code , char * major_minor_revision , uint8_t buffers_length )
+```
+
+Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Basic Object Id values (Read Device ID code 1)
+
+**Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_read_device_identification_basic(nmbs := input_nmbs; vendor_name := input_vendor_name; product_code := input_product_code; major_minor_revision := input_major_minor_revision; buffers_length := input_buffers_length)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:469](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L469) · [nanomodbus.h:478](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L478)
+
+
+<a id="method-capi_78416b4a0135c0fb"></a>
+## `nmbs_read_device_identification_extended`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `object_id_start` | `uint8_t` | Object Id to start reading from |
+| `ids` | `uint8_t *` | array where the read Object Ids will be stored |
+| `buffers` | `char * *` | array of char arrays where the read values will be stored |
+| `ids_length` | `uint8_t` | length of the ids array and buffers array |
+| `buffer_length` | `uint8_t` | length of each char array |
+| `objects_count_out` | `uint8_t *` | retrieved Object Ids count |
+
+```c
+nmbs_error nmbs_read_device_identification_extended ( nmbs_t * nmbs , uint8_t object_id_start , uint8_t * ids , char * * buffers , uint8_t ids_length , uint8_t buffer_length , uint8_t * objects_count_out )
+```
+
+Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Extended Object Id values (Read Device ID code 3)
+
+**Result:** NMBS_ERROR_NONE if successful, NMBS_INVALID_ARGUMENT if buffers_count is less than retrieved Object Ids count,
+other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_read_device_identification_extended(nmbs := input_nmbs; object_id_start := input_object_id_start; ids := input_ids; buffers := input_buffers; ids_length := input_ids_length; buffer_length := input_buffer_length; objects_count_out := input_objects_count_out)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:494](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L494) · [nanomodbus.h:506](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L506)
+
+
+<a id="method-capi_eaa752d188749f18"></a>
+## `nmbs_read_device_identification_regular`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `vendor_url` | `char *` | char array where the read VendorUrl value will be stored |
+| `product_name` | `char *` | char array where the read ProductName value will be stored |
+| `model_name` | `char *` | char array where the read ModelName value will be stored |
+| `user_application_name` | `char *` | char array where the read UserApplicationName value will be stored |
+| `buffers_length` | `uint8_t` | length of every char array |
+
+```c
+nmbs_error nmbs_read_device_identification_regular ( nmbs_t * nmbs , char * vendor_url , char * product_name , char * model_name , char * user_application_name , uint8_t buffers_length )
+```
+
+Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Regular Object Id values (Read Device ID code 2)
+
+**Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_read_device_identification_regular(nmbs := input_nmbs; vendor_url := input_vendor_url; product_name := input_product_name; model_name := input_model_name; user_application_name := input_user_application_name; buffers_length := input_buffers_length)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:481](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L481) · [nanomodbus.h:491](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L491)
+
+
+<a id="method-capi_896bc9e7db416b69"></a>
+## `nmbs_read_discrete_inputs`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `address` | `uint16_t` | starting address |
+| `quantity` | `uint16_t` | quantity of inputs |
+| `inputs_out` | `nmbs_bitfield` | nmbs_bitfield where the discrete inputs will be stored |
+
+```c
+nmbs_error nmbs_read_discrete_inputs ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , nmbs_bitfield inputs_out )
+```
+
+Send a FC 02 (0x02) Read Discrete Inputs request
+
+**Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_read_discrete_inputs(nmbs := input_nmbs; address := input_address; quantity := input_quantity; inputs_out := input_inputs_out)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:362](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L362) · [nanomodbus.h:370](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L370)
+
+
+<a id="method-capi_9e0077755d086aae"></a>
+## `nmbs_read_file_record`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `file_number` | `uint16_t` | file number (1 to 65535) |
+| `record_number` | `uint16_t` | record number from file (0000 to 9999) |
+| `registers` | `uint16_t *` | array of registers to read |
+| `count` | `uint16_t` | count of registers |
+
+```c
+nmbs_error nmbs_read_file_record ( nmbs_t * nmbs , uint16_t file_number , uint16_t record_number , uint16_t * registers , uint16_t count )
+```
+
+Send a FC 20 (0x14) Read File Record
+
+**Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_read_file_record(nmbs := input_nmbs; file_number := input_file_number; record_number := input_record_number; registers := input_registers; count := input_count)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:430](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L430) · [nanomodbus.h:439](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L439)
+
+
+<a id="method-capi_3c2112b0822b51ca"></a>
+## `nmbs_read_holding_registers`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `address` | `uint16_t` | starting address |
+| `quantity` | `uint16_t` | quantity of registers |
+| `registers_out` | `uint16_t *` | array where the registers will be stored |
+
+```c
+nmbs_error nmbs_read_holding_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , uint16_t * registers_out )
+```
+
+Send a FC 03 (0x03) Read Holding Registers request
+
+**Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_read_holding_registers(nmbs := input_nmbs; address := input_address; quantity := input_quantity; registers_out := input_registers_out)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:372](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L372) · [nanomodbus.h:380](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L380)
+
+
+<a id="method-capi_8743e02e095efe8b"></a>
+## `nmbs_read_input_registers`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `address` | `uint16_t` | starting address |
+| `quantity` | `uint16_t` | quantity of registers |
+| `registers_out` | `uint16_t *` | array where the registers will be stored |
+
+```c
+nmbs_error nmbs_read_input_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , uint16_t * registers_out )
+```
+
+Send a FC 04 (0x04) Read Input Registers request
+
+**Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_read_input_registers(nmbs := input_nmbs; address := input_address; quantity := input_quantity; registers_out := input_registers_out)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:382](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L382) · [nanomodbus.h:390](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L390)
+
+
+<a id="method-capi_14ee930cb1545d43"></a>
+## `nmbs_read_write_registers`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `read_address` | `uint16_t` | starting read address |
+| `read_quantity` | `uint16_t` | quantity of registers to read |
+| `registers_out` | `uint16_t *` | array where the read registers will be stored |
+| `write_address` | `uint16_t` | starting write address |
+| `write_quantity` | `uint16_t` | quantity of registers to write |
+| `registers` | `const uint16_t *` | array of registers values to write |
+
+```c
+nmbs_error nmbs_read_write_registers ( nmbs_t * nmbs , uint16_t read_address , uint16_t read_quantity , uint16_t * registers_out , uint16_t write_address , uint16_t write_quantity , const uint16_t * registers )
+```
+
+Send a FC 23 (0x17) Read Write Multiple registers
+
+**Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_read_write_registers(nmbs := input_nmbs; read_address := input_read_address; read_quantity := input_read_quantity; registers_out := input_registers_out; write_address := input_write_address; write_quantity := input_write_quantity; registers := input_registers)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:454](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L454) · [nanomodbus.h:465](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L465)
+
+
+<a id="method-capi_c6ee27c00e06ebbe"></a>
+## `nmbs_receive_raw_pdu_response`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `data_out` | `uint8_t *` | response data. It's up to the caller to convert this data to host byte order. Can be NULL. |
+| `data_out_len` | `uint8_t` | number of bytes to receive |
+
+```c
+nmbs_error nmbs_receive_raw_pdu_response ( nmbs_t * nmbs , uint8_t * data_out , uint8_t data_out_len )
+```
+
+Receive a raw response Modbus PDU.
+
+**Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(nmbs := input_nmbs; data_out := input_data_out; data_out_len := input_data_out_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:531](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L531) · [nanomodbus.h:538](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L538)
+
+
+<a id="method-capi_0b3db436a56508fa"></a>
+## `nmbs_send_raw_pdu`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `fc` | `uint8_t` | request function code |
+| `data` | `const uint8_t *` | request data. It's up to the caller to convert this data to network byte order |
+| `data_len` | `uint16_t` | length of the data parameter |
+
+```c
+nmbs_error nmbs_send_raw_pdu ( nmbs_t * nmbs , uint8_t fc , const uint8_t * data , uint16_t data_len )
+```
+
+Send a raw Modbus PDU. CRC on RTU will be calculated and sent by this function.
+
+**Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_send_raw_pdu(nmbs := input_nmbs; fc := input_fc; data := input_data; data_len := input_data_len)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:520](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L520) · [nanomodbus.h:529](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L529)
+
+
+<a id="method-capi_c00a582f5b2df6c3"></a>
+## `nmbs_server_create`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance where the client will be created. |
+| `address_rtu` | `uint8_t` | RTU address of this server. Can be 0 if transport is not RTU. |
+| `platform_conf` | `const nmbs_platform_conf *` | nmbs_platform_conf struct with platform configuration. It may be discarded after calling this method. |
+| `callbacks` | `const nmbs_callbacks *` | nmbs_callbacks struct with server request callbacks. It may be discarded after calling this method. |
+
+```c
+nmbs_error nmbs_server_create ( nmbs_t * nmbs , uint8_t address_rtu , const nmbs_platform_conf * platform_conf , const nmbs_callbacks * callbacks )
+```
+
+Create a new Modbus server.
+
+**Result:** NMBS_ERROR_NONE if successful, NMBS_ERROR_INVALID_ARGUMENT otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_server_create(nmbs := input_nmbs; address_rtu := input_address_rtu; platform_conf := input_platform_conf; callbacks := input_callbacks)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:310](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L310) · [nanomodbus.h:318](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L318)
+
+
+<a id="method-capi_346021da5466ae43"></a>
+## `nmbs_server_poll`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+
+```c
+nmbs_error nmbs_server_poll ( nmbs_t * nmbs )
+```
+
+Handle incoming requests to the server. This function should be called in a loop in order to serve any incoming request. Its maximum duration, in case of no received request, is the value set with nmbs_set_read_timeout() (unless set to < 0).
+
+**Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_server_poll(nmbs := input_nmbs)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:321](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L321) · [nanomodbus.h:328](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L328)
+
+
+<a id="method-capi_e5d2ecb1ab826809"></a>
+## `nmbs_set_byte_timeout`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `timeout_ms` | `int32_t` | timeout in milliseconds. If < 0, the timeout is disabled. |
+
+```c
+void nmbs_set_byte_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
+```
+
+Set the timeout between the reception/transmission of two consecutive bytes.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_set_byte_timeout(nmbs := input_nmbs; timeout_ms := input_timeout_ms)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:287](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L287) · [nanomodbus.h:291](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L291)
+
+
+<a id="method-capi_ef6d0e3a2b01d6ec"></a>
+## `nmbs_set_callbacks_arg`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `arg` | `void *` | user data argument |
+
+```c
+void nmbs_set_callbacks_arg ( nmbs_t * nmbs , void * arg )
+```
+
+Set the pointer to user data argument passed to server request callbacks.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_set_callbacks_arg(nmbs := input_nmbs; arg := input_arg)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:330](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L330) · [nanomodbus.h:334](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L334)
+
+
+<a id="method-capi_9843b2b70f975cfa"></a>
+## `nmbs_set_destination_rtu_address`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `address` | `uint8_t` | server address |
+
+```c
+void nmbs_set_destination_rtu_address ( nmbs_t * nmbs , uint8_t address )
+```
+
+Set the recipient server address of the next request on RTU transport.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_set_destination_rtu_address(nmbs := input_nmbs; address := input_address)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:346](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L346) · [nanomodbus.h:350](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L350)
+
+
+<a id="method-capi_c0fef3744b773109"></a>
+## `nmbs_set_platform_arg`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `arg` | `void *` | user data argument |
+
+```c
+void nmbs_set_platform_arg ( nmbs_t * nmbs , void * arg )
+```
+
+Set the pointer to user data argument passed to platform functions.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_set_platform_arg(nmbs := input_nmbs; arg := input_arg)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:298](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L298) · [nanomodbus.h:302](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L302)
+
+
+<a id="method-capi_649c240b0b841837"></a>
+## `nmbs_set_read_timeout`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `timeout_ms` | `int32_t` | timeout in milliseconds. If < 0, the timeout is disabled. |
+
+```c
+void nmbs_set_read_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
+```
+
+Set the request/response timeout. If the target instance is a server, sets the timeout of the nmbs_server_poll() function. If the target instance is a client, sets the response timeout after sending a request. In case of timeout, the called method will return NMBS_ERROR_TIMEOUT.
+
+**Native result:** `void`.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_set_read_timeout(nmbs := input_nmbs; timeout_ms := input_timeout_ms)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:278](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L278) · [nanomodbus.h:285](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L285)
+
+
+<a id="method-capi_3ba89788dff69a56"></a>
+## `nmbs_strerror`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `error` | `nmbs_error` | error to be converted |
+
+```c
+const char * nmbs_strerror ( nmbs_error error )
+```
+
+Convert a nmbs_error to string
+
+**Result:** string representation of the error
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_strerror(error := input_error)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:549](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L549) · [nanomodbus.h:554](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L554)
+
+
+<a id="method-capi_79551df3b5374d3f"></a>
+## `nmbs_write_file_record`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `file_number` | `uint16_t` | file number (1 to 65535) |
+| `record_number` | `uint16_t` | record number from file (0000 to 9999) |
+| `registers` | `const uint16_t *` | array of registers to write |
+| `count` | `uint16_t` | count of registers |
+
+```c
+nmbs_error nmbs_write_file_record ( nmbs_t * nmbs , uint16_t file_number , uint16_t record_number , const uint16_t * registers , uint16_t count )
+```
+
+Send a FC 21 (0x15) Write File Record
+
+**Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_write_file_record(nmbs := input_nmbs; file_number := input_file_number; record_number := input_record_number; registers := input_registers; count := input_count)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:442](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L442) · [nanomodbus.h:451](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L451)
+
+
+<a id="method-capi_5869c1097fc90d25"></a>
+## `nmbs_write_multiple_coils`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `address` | `uint16_t` | starting address |
+| `quantity` | `uint16_t` | quantity of coils |
+| `coils` | `const nmbs_bitfield` | bitfield of coils values |
+
+```c
+nmbs_error nmbs_write_multiple_coils ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , const nmbs_bitfield coils )
+```
+
+Send a FC 15 (0x0F) Write Multiple Coils
+
+**Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_write_multiple_coils(nmbs := input_nmbs; address := input_address; quantity := input_quantity; coils := input_coils)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:410](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L410) · [nanomodbus.h:418](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L418)
+
+
+<a id="method-capi_d598ed73619d0437"></a>
+## `nmbs_write_multiple_registers`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `address` | `uint16_t` | starting address |
+| `quantity` | `uint16_t` | quantity of registers |
+| `registers` | `const uint16_t *` | array of registers values |
+
+```c
+nmbs_error nmbs_write_multiple_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , const uint16_t * registers )
+```
+
+Send a FC 16 (0x10) Write Multiple Registers
+
+**Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_write_multiple_registers(nmbs := input_nmbs; address := input_address; quantity := input_quantity; registers := input_registers)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:420](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L420) · [nanomodbus.h:428](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L428)
+
+
+<a id="method-capi_429f92611ca5076b"></a>
+## `nmbs_write_single_coil`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `address` | `uint16_t` | coil address |
+| `value` | `bool` | coil value |
+
+```c
+nmbs_error nmbs_write_single_coil ( nmbs_t * nmbs , uint16_t address , bool value )
+```
+
+Send a FC 05 (0x05) Write Single Coil request
+
+**Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_write_single_coil(nmbs := input_nmbs; address := input_address; value := input_value)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:392](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L392) · [nanomodbus.h:399](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L399)
+
+
+<a id="method-capi_9660b78995c131cb"></a>
+## `nmbs_write_single_register`
+
+### Arguments
+
+| Name | Native type | Meaning |
+|---|---|---|
+| `nmbs` | `nmbs_t *` | pointer to the nmbs_t instance |
+| `address` | `uint16_t` | register address |
+| `value` | `uint16_t` | register value |
+
+```c
+nmbs_error nmbs_write_single_register ( nmbs_t * nmbs , uint16_t address , uint16_t value )
+```
+
+Send a FC 06 (0x06) Write Single Register request
+
+**Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
+
+**Call shape:**
+
+```lm2
+net\modbus\nanomodbus\nmbs_write_single_register(nmbs := input_nmbs; address := input_address; value := input_value)
+```
+
+Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+Source: [nanomodbus.h:401](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L401) · [nanomodbus.h:408](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L408)

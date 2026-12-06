@@ -10,7 +10,7 @@ Group: `image\gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L62738) | Application windows, input, graphics and resource loading. |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L50695) | Application windows, input, graphics and resource loading. |
 
 <a id="purpose-context"></a>
 ## Devices, contexts and surfaces
@@ -28,10 +28,67 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 | --- | --- |
 | `str` | Text to place on the application clipboard. |
 
-- [`image\gpu\sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L65742)
-- [`image\gpu\sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L64227)
-- [`image\gpu\sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L64257)
-- [`image\gpu\sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L64657)
+- [`image\gpu\sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L50811)
+
+  set the window title (only on desktop platforms)
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sapp_set_window_title(str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sokol_app.h:2269](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2269) · [sokol_app.h:2270](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2270)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a16182cb1264fa3c).
+
+- [`image\gpu\sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L54535)
+
+  toggle fullscreen mode
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sapp_toggle_fullscreen()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [sokol_app.h:2229](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2229) · [sokol_app.h:2230](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2230)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_5cad4510bc023e6b).
+
+- [`image\gpu\sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L54044)
+
+  X11: get Window
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sapp_x11_get_window()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [sokol_app.h:2311](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2311) · [sokol_app.h:2312](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2312)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e2b0c3a3732168e4).
+
+- [`image\gpu\sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L54339)
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sglue_swapchain()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [sokol_glue.h:107](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_glue.h#L107)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_fb0c132190f9fbc9).
 
 <a id="family-context-binding"></a>
 ### Current contexts and native handles
@@ -42,12 +99,101 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 | --- | --- |
 | `cursor` | Cursor, native function/object name or path; property queries take a selector and output storage, and lists include capacity/count. |
 
-- [`image\gpu\sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L64880)
-- [`image\gpu\sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L64247)
-- [`image\gpu\sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L64252)
-- [`image\gpu\sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L64397)
-- [`image\gpu\sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L64402)
-- [`image\gpu\sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L64507)
+- [`image\gpu\sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L51306)
+
+  restore the sapp_mouse_cursor enum entry to it's default system appearance
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sapp_unbind_mouse_cursor_image(cursor := input_cursor)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sokol_app.h:2245](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2245) · [sokol_app.h:2246](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2246)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f22c39375ce23287).
+
+- [`image\gpu\sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L54032)
+
+  Win32: get the HWND window handle
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sapp_win32_get_hwnd()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [sokol_app.h:2301](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2301) · [sokol_app.h:2302](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2302)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_25d842952495a37f).
+
+- [`image\gpu\sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L54038)
+
+  X11: get Display
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sapp_x11_get_display()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [sokol_app.h:2313](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2313) · [sokol_app.h:2314](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2314)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_d19225752bc91e1d).
+
+- [`image\gpu\sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L54050)
+
+  D3D11: return ID3D11Device
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sg_d3d11_device()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [sokol_gfx.h:6546](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6546) · [sokol_gfx.h:6547](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6547)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_6327a15c0ca548e6).
+
+- [`image\gpu\sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L54056)
+
+  D3D11: return ID3D11DeviceContext
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sg_d3d11_device_context()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [sokol_gfx.h:6548](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6548) · [sokol_gfx.h:6549](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6549)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_ff2fbfe62da9a483).
+
+- [`image\gpu\sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L54098)
+
+  WebGPU: return WGPUDevice object
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sg_wgpu_device()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [sokol_gfx.h:6582](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6582) · [sokol_gfx.h:6583](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6583)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_02db78be69e2179a).
 
 <a id="family-context-input"></a>
 ### Cursor and input
@@ -58,9 +204,53 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 | --- | --- |
 | `show`, `cursor` | Cursor lock, visibility and selected shape. |
 
-- [`image\gpu\sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L64875)
-- [`image\gpu\sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L62764)
-- [`image\gpu\sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L62769)
+- [`image\gpu\sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L51300)
+
+  set mouse cursor type
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sapp_set_mouse_cursor(cursor := input_cursor)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sokol_app.h:2239](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2239) · [sokol_app.h:2240](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2240)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_4f9a788a55e2a66d).
+
+- [`image\gpu\sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L50721)
+
+  show or hide the mobile device onscreen keyboard
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sapp_show_keyboard(show := input_show)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sokol_app.h:2223](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2223) · [sokol_app.h:2224](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2224)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_466f09151d4ab72e).
+
+- [`image\gpu\sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L50727)
+
+  show or hide the mouse cursor
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sapp_show_mouse(show := input_show)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sokol_app.h:2231](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2231) · [sokol_app.h:2232](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2232)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_84398679bc19841f).
 
 <a id="family-context-properties"></a>
 ### Window settings and capabilities
@@ -71,10 +261,69 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 | --- | --- |
 | `icon_desc` | Application/window settings, property object and window-icon description. |
 
-- [`image\gpu\sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L65548)
-- [`image\gpu\sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L64232)
-- [`image\gpu\sapp_width`](../../docs/core_catalog/bindings/image.lm2#L64237)
-- [`image\gpu\sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L64242)
+- [`image\gpu\sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L50885)
+
+  set the window icon (only on Windows and Linux)
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sapp_set_icon(icon_desc := input_icon_desc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sokol_app.h:2271](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2271) · [sokol_app.h:2272](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2272)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_64fc134a29f79b1f).
+
+- [`image\gpu\sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L54503)
+
+  return the userdata pointer optionally provided in sapp_desc
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sapp_userdata()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [sokol_app.h:2247](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2247) · [sokol_app.h:2248](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2248)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_57f4d59185203e75).
+
+- [`image\gpu\sapp_width`](../../docs/core_catalog/bindings/image.lm2#L54465)
+
+  returns the current framebuffer width in pixels
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sapp_width()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [sokol_app.h:2205](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2205) · [sokol_app.h:2206](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2206)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_02bac28d5695febe).
+
+- [`image\gpu\sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L54426)
+
+  same as sapp_width(), but returns float
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sapp_widthf()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [sokol_app.h:2207](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2207) · [sokol_app.h:2208](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2208)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f96bdd372983d3d9).
 
 <a id="family-context-environment"></a>
 ### Application backend and environment
@@ -85,8 +334,50 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 | --- | --- |
 | `argc`, `argv` | Command-line argument count and string array used to initialize application arguments. |
 
-- [`image\gpu\sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L64437)
-- [`image\gpu\sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L64652)
-- [`image\gpu\sokol_main`](../../docs/core_catalog/bindings/image.lm2#L63587)
+- [`image\gpu\sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L54074)
+
+  Metal: return __bridge-casted MTLDevice
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sg_mtl_device()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [sokol_gfx.h:6563](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6563) · [sokol_gfx.h:6564](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6564)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e6ce67faa7eef5dc).
+
+- [`image\gpu\sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L54267)
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sglue_environment()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [sokol_glue.h:106](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_glue.h#L106)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9220661c6864dfa0).
+
+- [`image\gpu\sokol_main`](../../docs/core_catalog/bindings/image.lm2#L53759)
+
+  this is just a stub so the linker doesn't complain
+
+  **Call shape:**
+
+  ```lm2
+  image\gpu\sokol\sokol_main(argc := input_argc; argv := input_argv)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sokol_app.h:14565](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L14565) · [sokol_app.h:2196](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2196)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_88f4db49a709e7eb).
 
 [All operator groups](../operators.en.md) · [Graphics and GPU](image-gpu.en.md)

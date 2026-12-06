@@ -1,0 +1,123 @@
+C99Help_sqlite_vec_sqlite_vec:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "sqlite_vec:sqlite_vec"
+    []char: revision "2026-12-06"
+    []char: adapterFile "db.lm2"
+    []char: nativeFile "native/sqlite_vec_sqlite_vec.lmx"
+    []char: methodGuide "help/sqlite_vec_sqlite_vec.md#method-capi_ed587c8c4b279f1f"
+    Brief:
+        []char: title "sqlite-vec: register vector SQL operations"
+        []char: summary "Adds vector functions and the vec0/vec_each virtual-table modules to an SQLite connection."
+        []char: operation "Register sqlite-vec on a fresh in-memory SQLite connection and verify native SQLITE_OK."
+        []char: nativeSymbol "sqlite3_vec_init"
+        []char: cDeclaration "SQLITE_VEC_API int sqlite3_vec_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "v0.1.9"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "sqlite-vec — векторные SQL-операции"
+            []char: summary "Добавление векторных функций и модулей виртуальных таблиц vec0/vec_each в соединение SQLite."
+            []char: operation "Регистрация sqlite-vec в новом соединении SQLite в памяти с проверкой SQLITE_OK."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "The fixture must use the same SQLite library instance and ABI as the extension. The pApi contract differs between loadable and SQLITE_CORE builds."
+        []char: condition01 "After registration, the fixture also prepares and executes SELECT vec_distance_l2('[0,0]','[3,4]') through the SQLite adapter."
+        []char: condition02 "SQLite retains registered function/module implementations until the connection closes. Free any allocated initialization error message with sqlite3_free."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_ed587c8c4b279f1f"
+        []char: adapter "db\\sql\\vector\\sqlite3_vec_init"
+        []char: call "db\\sql\\vector\\sqlite3_vec_init"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "db"
+            []char: meaning "A successfully opened, fixture-owned SQLite :memory: connection."
+        argument01:
+            []char: name "pzErrMsg"
+            []char: meaning "A writable char* error-output slot initialized to NULL."
+        argument02:
+            []char: name "pApi"
+            []char: meaning "The valid SQLite extension API table for a dynamically loaded extension, or NULL only in the matching SQLITE_CORE static-link profile."
+    ---
+    Contracts:
+        ObserveVecDistanceL2SQLResult :: (@c.sqlite3: input0; @@char: input1; c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2: input2; int: nativeResult; return: double)
+    ---
+    Examples:
+        usage:
+            @c.sqlite3: db
+            @@char: pzErrMsg
+            c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2: pApi
+            return: int
+            run:
+                return: db\sql\vector\sqlite3_vec_init(db := db; pzErrMsg := pzErrMsg; pApi := pApi)
+    ---
+    Tests:
+        []char: file "sqlite_vec_sqlite_vec.help.lm2"
+        []char: entry "C99Help_sqlite_vec_sqlite_vec\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_sqlite_vec_sqlite_vec\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Register sqlite-vec on a fresh in-memory SQLite connection and verify native SQLITE_OK."
+        observationVecDistanceL2SQLResult:
+            []char: argument "observeVecDistanceL2SQLResult"
+            []char: meaning "After successful registration, execute SELECT vec_distance_l2('[0,0]', '[3,4]') synchronously on the SAME admitted SQLite connection and return its actual scalar result. Finalize the statement on both success and failure; propagate query failures. Do not return a precomputed distance."
+            []char: resultType "double"
+            []char: expected "5.0"
+        behavior:
+            @c.sqlite3: db
+            @@char: pzErrMsg
+            c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2: pApi
+            @C99Help_sqlite_vec_sqlite_vec\Contracts\ObserveVecDistanceL2SQLResult: observeVecDistanceL2SQLResult
+            return: int
+            check:
+                throws: copy(@observeVecDistanceL2SQLResult\throws)
+                @C99Help_sqlite_vec_sqlite_vec\Contracts\ObserveVecDistanceL2SQLResult: savedVecDistanceL2SQLResult observeVecDistanceL2SQLResult
+                @c.sqlite3: input00_00 db
+                @@char: input00_01 pzErrMsg
+                c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2: input00_02 pApi
+                int: actual00 C99Help_sqlite_vec_sqlite_vec\Examples\usage\run(db := input00_00; pzErrMsg := input00_01; pApi := input00_02)
+                if: actual00 != (0)
+                    return: 0
+                double: observed0VecDistanceL2SQLResult savedVecDistanceL2SQLResult(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                if: observed0VecDistanceL2SQLResult != (5.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/sqlite_vec_amalgamation/sqlite-vec.h"
+            int: line 34
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for sqlite3_vec_init."
+            []char: sha256 "8e4d7bfcd779c89bd19a6b2959fce24ee391b2eaf79a85a979377a36627cb060"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/sqlite_vec_amalgamation/sqlite-vec.c"
+            int: line 10064
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The entry point initializes pApi only outside SQLITE_CORE and registers the functions/modules."
+            []char: sha256 "ba081a47fa02eadc3cf6b16c314b695b84081269349aac722b4efa338fe8fd85"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/sqlite_vec_amalgamation/sqlite-vec.c"
+            int: line 10094
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The retained registration table exposes vec_distance_l2 with two SQL arguments."
+            []char: sha256 "ba081a47fa02eadc3cf6b16c314b695b84081269349aac722b4efa338fe8fd85"
+        upstream000:
+            []char: url "https://codeload.github.com/asg017/sqlite-vec/tar.gz/v0.1.9"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/asg017/sqlite-vec/releases/tag/v0.1.9"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://github.com/asg017/sqlite-vec/releases/download/v0.1.9/sqlite-vec-0.1.9-amalgamation.tar.gz"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

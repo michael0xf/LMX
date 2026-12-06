@@ -10,9 +10,9 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L74427) | Decode and encode PNG data with explicit contexts and checked output sizes. |
-| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L78414) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
-| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L80035) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
+| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L60178) | Decode and encode PNG data with explicit contexts and checked output sizes. |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L63513) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
+| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L64831) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
 
 <a id="purpose-metadata"></a>
 ## Metadata and file chunks
@@ -31,27 +31,339 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 | `ctx`, `state` | PNG context or metadata description being read or modified. |
 | `chunk`, `chunks`, `n_chunks`, `type`, `length`, `chunk_size`, `data`, `cache_size`, `out`, `outsize`, `in`, `insize`, `pos`, `end` | PNG chunk type/content, counts, sizes and buffer bounds. CRC is computed for the selected chunk data. |
 
-- [`image\lodepng_chunk_ancillary`](../../docs/core_catalog/bindings/image.lm2#L78817)
-- [`image\lodepng_chunk_append`](../../docs/core_catalog/bindings/image.lm2#L79023)
-- [`image\lodepng_chunk_check_crc`](../../docs/core_catalog/bindings/image.lm2#L78822)
-- [`image\lodepng_chunk_create`](../../docs/core_catalog/bindings/image.lm2#L78662)
-- [`image\lodepng_chunk_data`](../../docs/core_catalog/bindings/image.lm2#L78827)
-- [`image\lodepng_chunk_data_const`](../../docs/core_catalog/bindings/image.lm2#L78832)
-- [`image\lodepng_chunk_find`](../../docs/core_catalog/bindings/image.lm2#L78446)
-- [`image\lodepng_chunk_find_const`](../../docs/core_catalog/bindings/image.lm2#L78451)
-- [`image\lodepng_chunk_generate_crc`](../../docs/core_catalog/bindings/image.lm2#L78837)
-- [`image\lodepng_chunk_length`](../../docs/core_catalog/bindings/image.lm2#L78842)
-- [`image\lodepng_chunk_next`](../../docs/core_catalog/bindings/image.lm2#L78863)
-- [`image\lodepng_chunk_next_const`](../../docs/core_catalog/bindings/image.lm2#L78868)
-- [`image\lodepng_chunk_private`](../../docs/core_catalog/bindings/image.lm2#L78847)
-- [`image\lodepng_chunk_safetocopy`](../../docs/core_catalog/bindings/image.lm2#L78852)
-- [`image\lodepng_chunk_type`](../../docs/core_catalog/bindings/image.lm2#L78421)
-- [`image\lodepng_chunk_type_equals`](../../docs/core_catalog/bindings/image.lm2#L78879)
-- [`image\lodepng_inspect_chunk`](../../docs/core_catalog/bindings/image.lm2#L78778)
-- [`image\spng_get_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L74793)
-- [`image\spng_get_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L74805)
-- [`image\spng_set_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L74665)
-- [`image\spng_set_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L74628)
+- [`image\lodepng_chunk_ancillary`](../../docs/core_catalog/bindings/image.lm2#L63594)
+
+  0: it's one of the critical chunk types, 1: it's an ancillary chunk (see PNG standard)
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_chunk_ancillary(chunk := input_chunk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:1057](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1057) · [lodepng.h:1058](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1058)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_20d0bd0545563b5b).
+
+- [`image\lodepng_chunk_append`](../../docs/core_catalog/bindings/image.lm2#L63938)
+
+  Appends chunk to the data in out. The given chunk should already have its chunk header. The out variable and outsize are updated to reflect the new reallocated buffer. Returns error code (0 if it went ok)
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_chunk_append(out := input_out; outsize := input_outsize; chunk := input_chunk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:1094](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1094) · [lodepng.h:1099](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1099)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_95c30cd6def3ade7).
+
+- [`image\lodepng_chunk_check_crc`](../../docs/core_catalog/bindings/image.lm2#L63616)
+
+  returns 0 if the crc is correct, 1 if it's incorrect (0 for OK as usual!)
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_chunk_check_crc(chunk := input_chunk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:1070](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1070) · [lodepng.h:1071](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1071)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_857fc7f65c859625).
+
+- [`image\lodepng_chunk_create`](../../docs/core_catalog/bindings/image.lm2#L64019)
+
+  Appends new chunk to out. The chunk to append is given by giving its length, type and data separately. The type is a 4-letter string. The out variable and outsize are updated to reflect the new reallocated buffer. Returns error code (0 if it went ok)
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_chunk_create(out := input_out; outsize := input_outsize; length := input_length; type := input_type; data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:1101](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1101) · [lodepng.h:1107](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1107)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_4e58c8b740030ae3).
+
+- [`image\lodepng_chunk_data`](../../docs/core_catalog/bindings/image.lm2#L63649)
+
+  get pointer to the data of the chunk, where the input points to the header of the chunk
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_chunk_data(chunk := input_chunk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:1066](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1066) · [lodepng.h:1067](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1067)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_19309b1e0b661c57).
+
+- [`image\lodepng_chunk_data_const`](../../docs/core_catalog/bindings/image.lm2#L63584)
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_chunk_data_const(chunk := input_chunk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:1068](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1068)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_3a4f49f323c571e5).
+
+- [`image\lodepng_chunk_find`](../../docs/core_catalog/bindings/image.lm2#L63803)
+
+  Finds the first chunk with the given type in the range [chunk, end), or returns NULL if not found.
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_chunk_find(chunk := input_chunk; end := input_end; type := input_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:1090](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1090) · [lodepng.h:1091](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1091)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_856195355132512f).
+
+- [`image\lodepng_chunk_find_const`](../../docs/core_catalog/bindings/image.lm2#L63758)
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_chunk_find_const(chunk := input_chunk; end := input_end; type := input_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:1092](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1092)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_837546cb5e998ca2).
+
+- [`image\lodepng_chunk_generate_crc`](../../docs/core_catalog/bindings/image.lm2#L63658)
+
+  generates the correct CRC from the data and puts it in the last 4 bytes of the chunk
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_chunk_generate_crc(chunk := input_chunk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:1073](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1073) · [lodepng.h:1074](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1074)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_b62d3d83e03e107f).
+
+- [`image\lodepng_chunk_length`](../../docs/core_catalog/bindings/image.lm2#L63623)
+
+  Gets the length of the data of the chunk. Total chunk length has 12 bytes more. There must be at least 4 bytes to read from. If the result value is too large, it may be corrupt data.
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_chunk_length(chunk := input_chunk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:1044](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1044) · [lodepng.h:1049](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1049)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_e2c04f972e478c6c).
+
+- [`image\lodepng_chunk_next`](../../docs/core_catalog/bindings/image.lm2#L63639)
+
+  Iterate to next chunks, allows iterating through all chunks of the PNG file. Input must be at the beginning of a chunk (result of a previous lodepng_chunk_next call, or the 8th byte of a PNG file which always has the first chunk), or alternatively may point to the first byte of the PNG file (which is not a chunk but the magic header, the function will then skip over it and return the first real chunk). Will output pointer to the start of the next chunk, or at or beyond end of the file if there is no more chunk after this or possibly if the chunk is corrupt. Start this process at the 8th byte of the PNG file. In a non-corrupt PNG file, the last chunk should have name "IEND".
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_chunk_next(chunk := input_chunk; end := input_end)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:1076](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1076) · [lodepng.h:1087](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1087)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_96866e22aa5c2733).
+
+- [`image\lodepng_chunk_next_const`](../../docs/core_catalog/bindings/image.lm2#L63575)
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_chunk_next_const(chunk := input_chunk; end := input_end)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:1088](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1088)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_e0aa9647e31e651e).
+
+- [`image\lodepng_chunk_private`](../../docs/core_catalog/bindings/image.lm2#L63600)
+
+  0: public, 1: private (see PNG standard)
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_chunk_private(chunk := input_chunk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:1060](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1060) · [lodepng.h:1061](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1061)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_76cbdbdd9beda4de).
+
+- [`image\lodepng_chunk_safetocopy`](../../docs/core_catalog/bindings/image.lm2#L63606)
+
+  0: the chunk is unsafe to copy, 1: the chunk is safe to copy (see PNG standard)
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_chunk_safetocopy(chunk := input_chunk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:1063](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1063) · [lodepng.h:1064](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1064)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_2ea9e4e2560964af).
+
+- [`image\lodepng_chunk_type`](../../docs/core_catalog/bindings/image.lm2#L63683)
+
+  puts the 4-byte type in null terminated string
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_chunk_type(type := input_type; chunk := input_chunk)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:1051](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1051) · [lodepng.h:1052](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1052)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_c2c4ffb24c61c247).
+
+- [`image\lodepng_chunk_type_equals`](../../docs/core_catalog/bindings/image.lm2#L63744)
+
+  check if the type is the given type
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_chunk_type_equals(chunk := input_chunk; type := input_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:1054](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1054) · [lodepng.h:1055](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1055)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_ebfc725fa75d230c).
+
+- [`image\lodepng_inspect_chunk`](../../docs/core_catalog/bindings/image.lm2#L64308)
+
+  Reads one metadata chunk (other than IHDR, which is handled by lodepng_inspect) of the PNG file and outputs what it read in the state. Returns error code on failure. Use lodepng_inspect first with a new state, then e.g. lodepng_chunk_find_const to find the desired chunk type, and if non null use lodepng_inspect_chunk (with chunk_pointer - start_of_file as pos). Supports most metadata chunks from the PNG standard (gAMA, bKGD, tEXt, ...). Ignores unsupported, unknown, non-metadata or IHDR chunks (without error). Requirements: &in[pos] must point to start of a chunk, must use regular lodepng_inspect first since format of most other chunks depends on IHDR, and if there is a PLTE chunk, that one must be inspected before tRNS or bKGD.
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_inspect_chunk(state := input_state; pos := input_pos; in := input_in; insize := input_insize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:998](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L998) · [lodepng.h:1010](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1010)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_948828f91e37bfec).
+
+- [`image\spng_get_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L60851)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_get_chunk_limits(ctx := input_ctx; chunk_size := input_chunk_size; cache_size := input_cache_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:456](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L456)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_320bdd9d66326134).
+
+- [`image\spng_get_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L60614)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_get_unknown_chunks(ctx := input_ctx; chunks := input_chunks; n_chunks := input_n_chunks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:500](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L500)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_d605b95fb618cd95).
+
+- [`image\spng_set_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L60865)
+
+  **Upstream usage excerpt:**
+
+  ```c
+  spng_set_crc_action(ctx, SPNG_CRC_USE, SPNG_CRC_USE);
+
+  /* Set memory usage limits for storing standard and unknown chunks,
+     this is important when reading untrusted files! */
+  size_t limit = 1024 * 1024 * 64;
+  spng_set_chunk_limits(ctx, limit, limit);
+
+  /* Set source PNG */
+  spng_set_png_file(ctx, png); /* or _buffer(), _stream() */
+
+  struct spng_ihdr ihdr;
+  ret = spng_get_ihdr(ctx, &ihdr);
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+
+  Source: [spng.h:455](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L455) · [example.c:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L112)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_c5cdda4b1ce8edfa).
+
+- [`image\spng_set_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L60628)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_set_unknown_chunks(ctx := input_ctx; chunks := input_chunks; n_chunks := input_n_chunks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:523](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L523)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_b1772870dbe4b966).
 
 <a id="family-metadata-text"></a>
 ### Text entries
@@ -63,14 +375,159 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 | `ctx`, `info`, `color` | PNG context or metadata description being read or modified. |
 | `key`, `text`, `n_text`, `langtag`, `transkey`, `str`, `font`, `code`, `oc`, `x`, `y`, `size` | Text keys/entries, language and translated key; text-drawing operations instead take a string, font, canvas and position. |
 
-- [`image\lodepng_add_itext`](../../docs/core_catalog/bindings/image.lm2#L78999)
-- [`image\lodepng_add_text`](../../docs/core_catalog/bindings/image.lm2#L79011)
-- [`image\lodepng_clear_itext`](../../docs/core_catalog/bindings/image.lm2#L78925)
-- [`image\lodepng_clear_text`](../../docs/core_catalog/bindings/image.lm2#L78930)
-- [`image\lodepng_error_text`](../../docs/core_catalog/bindings/image.lm2#L79114)
-- [`image\olivec_text`](../../docs/core_catalog/bindings/image.lm2#L80321)
-- [`image\spng_get_text`](../../docs/core_catalog/bindings/image.lm2#L75024)
-- [`image\spng_set_text`](../../docs/core_catalog/bindings/image.lm2#L74652)
+- [`image\lodepng_add_itext`](../../docs/core_catalog/bindings/image.lm2#L64229)
+
+  push back the 4 texts of 1 chunk at once
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_add_itext(info := input_info; key := input_key; langtag := input_langtag; transkey := input_transkey; str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:783](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L783) · [lodepng.h:783](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L783)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_26d5e7736706b048).
+
+- [`image\lodepng_add_text`](../../docs/core_catalog/bindings/image.lm2#L64244)
+
+  push back both texts at once
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_add_text(info := input_info; key := input_key; str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:780](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L780) · [lodepng.h:780](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L780)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_8bb31ea405765036).
+
+- [`image\lodepng_clear_itext`](../../docs/core_catalog/bindings/image.lm2#L64448)
+
+  use this to clear the itexts again after you filled them in
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_clear_itext(info := input_info)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:785](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L785) · [lodepng.h:785](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L785)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_750251b9d3ca687d).
+
+- [`image\lodepng_clear_text`](../../docs/core_catalog/bindings/image.lm2#L64454)
+
+  use this to clear the texts again after you filled them in
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_clear_text(info := input_info)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:781](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L781) · [lodepng.h:781](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L781)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_a4bb3a5e32ae5d04).
+
+- [`image\lodepng_error_text`](../../docs/core_catalog/bindings/image.lm2#L64493)
+
+  Returns an English description of the numerical error code.
+
+  **Upstream usage excerpt:**
+
+  ```c
+    unsigned error;
+    unsigned char* image = 0;
+    unsigned width, height;
+
+    error = lodepng_decode32_file(&image, &width, &height, filename);
+    if(error) printf("error %u: %s\n", error, lodepng_error_text(error));
+
+    /*use image here*/
+
+    free(image);
+  }
+
+  /*
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
+
+  Source: [lodepng.h:307](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L307) · [lodepng.h:308](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L308)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_239ae9440e2ecd14).
+
+- [`image\olivec_text`](../../docs/core_catalog/bindings/image.lm2#L64850)
+
+  **Upstream usage excerpt:**
+
+  ```c
+              }
+          }
+      }
+
+      size_t size = 8;
+      olivec_text(oc, "aboba", ABOBA_PADDING, HEIGHT - ABOBA_PADDING - olivec_default_font.height*size, olivec_default_font, size, 0xFFFFFFFF);
+
+      return oc;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
+
+  Source: [olive.c:433](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L433) · [dots3d.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L65)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_91dd8ebf683f2dd3).
+
+- [`image\spng_get_text`](../../docs/core_catalog/bindings/image.lm2#L60564)
+
+  **Upstream usage excerpt:**
+
+  ```c
+  }
+
+  uint32_t n_text = 0;
+  struct spng_text *text = NULL;
+
+  ret = spng_get_text(ctx, NULL, &n_text);
+
+  if(ret == SPNG_ECHUNKAVAIL) /* No text chunks in file */
+  {
+      ret = 0;
+      goto no_text;
+  }
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+
+  Source: [spng.h:494](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L494) · [example.c:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L217)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_85d86ee91fa46533).
+
+- [`image\spng_set_text`](../../docs/core_catalog/bindings/image.lm2#L60550)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_set_text(ctx := input_ctx; text := input_text; n_text := input_n_text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:517](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L517)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_4bce1856987fa2fe).
 
 <a id="family-metadata-color"></a>
 ### Color profiles and transparency
@@ -82,28 +539,313 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 | `ctx` | PNG context or metadata description being read or modified. |
 | `bkgd`, `chrm`, `chrm_int`, `gama_int`, `gamma`, `iccp`, `n_splt`, `phys`, `rendering_intent`, `sbit`, `splt`, `trns` | Metadata of the named PNG type: background, chromaticity, gamma/ICC, palette, transparency, EXIF or time. Get reads it; Set supplies a replacement. |
 
-- [`image\spng_get_bkgd`](../../docs/core_catalog/bindings/image.lm2#L74744)
-- [`image\spng_get_chrm`](../../docs/core_catalog/bindings/image.lm2#L74760)
-- [`image\spng_get_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L74776)
-- [`image\spng_get_gama`](../../docs/core_catalog/bindings/image.lm2#L74854)
-- [`image\spng_get_gama_int`](../../docs/core_catalog/bindings/image.lm2#L74843)
-- [`image\spng_get_iccp`](../../docs/core_catalog/bindings/image.lm2#L74881)
-- [`image\spng_get_phys`](../../docs/core_catalog/bindings/image.lm2#L74941)
-- [`image\spng_get_sbit`](../../docs/core_catalog/bindings/image.lm2#L74995)
-- [`image\spng_get_splt`](../../docs/core_catalog/bindings/image.lm2#L75012)
-- [`image\spng_get_srgb`](../../docs/core_catalog/bindings/image.lm2#L74973)
-- [`image\spng_get_trns`](../../docs/core_catalog/bindings/image.lm2#L75051)
-- [`image\spng_set_bkgd`](../../docs/core_catalog/bindings/image.lm2#L74749)
-- [`image\spng_set_chrm`](../../docs/core_catalog/bindings/image.lm2#L74765)
-- [`image\spng_set_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L74781)
-- [`image\spng_set_gama`](../../docs/core_catalog/bindings/image.lm2#L74455)
-- [`image\spng_set_gama_int`](../../docs/core_catalog/bindings/image.lm2#L74677)
-- [`image\spng_set_iccp`](../../docs/core_catalog/bindings/image.lm2#L74886)
-- [`image\spng_set_phys`](../../docs/core_catalog/bindings/image.lm2#L74946)
-- [`image\spng_set_sbit`](../../docs/core_catalog/bindings/image.lm2#L75000)
-- [`image\spng_set_splt`](../../docs/core_catalog/bindings/image.lm2#L74640)
-- [`image\spng_set_srgb`](../../docs/core_catalog/bindings/image.lm2#L74702)
-- [`image\spng_set_trns`](../../docs/core_catalog/bindings/image.lm2#L75056)
+- [`image\spng_get_bkgd`](../../docs/core_catalog/bindings/image.lm2#L60307)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_get_bkgd(ctx := input_ctx; bkgd := input_bkgd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:495](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L495)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_6fb9848c8f91d4d8).
+
+- [`image\spng_get_chrm`](../../docs/core_catalog/bindings/image.lm2#L60325)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_get_chrm(ctx := input_ctx; chrm := input_chrm)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:487](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L487)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_deaede90f813cb30).
+
+- [`image\spng_get_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L60343)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_get_chrm_int(ctx := input_ctx; chrm_int := input_chrm_int)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:488](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L488)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_d63205329bc59ec6).
+
+- [`image\spng_get_gama`](../../docs/core_catalog/bindings/image.lm2#L60823)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_get_gama(ctx := input_ctx; gamma := input_gamma)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:489](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L489)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_eee11fabec716af0).
+
+- [`image\spng_get_gama_int`](../../docs/core_catalog/bindings/image.lm2#L60785)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_get_gama_int(ctx := input_ctx; gama_int := input_gama_int)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:490](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L490)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_b5d0a2e23610f60c).
+
+- [`image\spng_get_iccp`](../../docs/core_catalog/bindings/image.lm2#L60397)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_get_iccp(ctx := input_ctx; iccp := input_iccp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:491](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L491)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_9cc24b9f62e4ac59).
+
+- [`image\spng_get_phys`](../../docs/core_catalog/bindings/image.lm2#L60453)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_get_phys(ctx := input_ctx; phys := input_phys)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:497](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L497)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_517f16e65effa478).
+
+- [`image\spng_get_sbit`](../../docs/core_catalog/bindings/image.lm2#L60502)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_get_sbit(ctx := input_ctx; sbit := input_sbit)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:492](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L492)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_f47f9d8011342bcc).
+
+- [`image\spng_get_splt`](../../docs/core_catalog/bindings/image.lm2#L60536)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_get_splt(ctx := input_ctx; splt := input_splt; n_splt := input_n_splt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:498](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L498)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_b2bc33c178583cec).
+
+- [`image\spng_get_srgb`](../../docs/core_catalog/bindings/image.lm2#L60811)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_get_srgb(ctx := input_ctx; rendering_intent := input_rendering_intent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:493](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L493)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_5d4f8083ddb456a8).
+
+- [`image\spng_get_trns`](../../docs/core_catalog/bindings/image.lm2#L60594)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_get_trns(ctx := input_ctx; trns := input_trns)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:486](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L486)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_63204cdff044708e).
+
+- [`image\spng_set_bkgd`](../../docs/core_catalog/bindings/image.lm2#L60313)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_set_bkgd(ctx := input_ctx; bkgd := input_bkgd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:518](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L518)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_20847bca5987fab3).
+
+- [`image\spng_set_chrm`](../../docs/core_catalog/bindings/image.lm2#L60331)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_set_chrm(ctx := input_ctx; chrm := input_chrm)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:510](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L510)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_d165cf79c69697a7).
+
+- [`image\spng_set_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L60349)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_set_chrm_int(ctx := input_ctx; chrm_int := input_chrm_int)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:511](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L511)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_ea4af888dd2f8b7f).
+
+- [`image\spng_set_gama`](../../docs/core_catalog/bindings/image.lm2#L60678)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_set_gama(ctx := input_ctx; gamma := input_gamma)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:512](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L512)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_872c65ae304a9c91).
+
+- [`image\spng_set_gama_int`](../../docs/core_catalog/bindings/image.lm2#L60640)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_set_gama_int(ctx := input_ctx; gamma := input_gamma)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:513](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L513)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_76554bfab8ea74de).
+
+- [`image\spng_set_iccp`](../../docs/core_catalog/bindings/image.lm2#L60403)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_set_iccp(ctx := input_ctx; iccp := input_iccp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:514](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L514)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_4ad1202d5dfc8748).
+
+- [`image\spng_set_phys`](../../docs/core_catalog/bindings/image.lm2#L60459)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_set_phys(ctx := input_ctx; phys := input_phys)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:520](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L520)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_bb795d9db1b20869).
+
+- [`image\spng_set_sbit`](../../docs/core_catalog/bindings/image.lm2#L60508)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_set_sbit(ctx := input_ctx; sbit := input_sbit)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:515](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L515)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_8f430d3fee5d574c).
+
+- [`image\spng_set_splt`](../../docs/core_catalog/bindings/image.lm2#L60522)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_set_splt(ctx := input_ctx; splt := input_splt; n_splt := input_n_splt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:521](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L521)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_4e4b724b67114884).
+
+- [`image\spng_set_srgb`](../../docs/core_catalog/bindings/image.lm2#L60666)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_set_srgb(ctx := input_ctx; rendering_intent := input_rendering_intent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:516](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L516)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_584d1d5b95625ef9).
+
+- [`image\spng_set_trns`](../../docs/core_catalog/bindings/image.lm2#L60600)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_set_trns(ctx := input_ctx; trns := input_trns)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:509](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L509)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_68a86cf2ff716256).
 
 <a id="family-metadata-fields"></a>
 ### Other image properties
@@ -115,13 +857,120 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 | `ctx`, `info` | PNG context or metadata description being read or modified. |
 | `hist`, `exif`, `exif_size`, `time` | Metadata of the named PNG type: background, chromaticity, gamma/ICC, palette, transparency, EXIF or time. Get reads it; Set supplies a replacement. |
 
-- [`image\lodepng_clear_exif`](../../docs/core_catalog/bindings/image.lm2#L78915)
-- [`image\lodepng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L78689)
-- [`image\spng_get_exif`](../../docs/core_catalog/bindings/image.lm2#L74816)
-- [`image\spng_get_hist`](../../docs/core_catalog/bindings/image.lm2#L74865)
-- [`image\spng_get_time`](../../docs/core_catalog/bindings/image.lm2#L75035)
-- [`image\spng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L74821)
-- [`image\spng_set_hist`](../../docs/core_catalog/bindings/image.lm2#L74870)
-- [`image\spng_set_time`](../../docs/core_catalog/bindings/image.lm2#L75040)
+- [`image\lodepng_clear_exif`](../../docs/core_catalog/bindings/image.lm2#L64436)
+
+  use this to clear the exif metadata again after you filled it in
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_clear_exif(info := input_info)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:793](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L793) · [lodepng.h:793](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L793)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_8e2df04a927711c7).
+
+- [`image\lodepng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L64276)
+
+  replaces if exists
+
+  **Call shape:**
+
+  ```lm2
+  image\lodepng\lodepng_set_exif(info := input_info; exif := input_exif; exif_size := input_exif_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lodepng.h:791](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L791) · [lodepng.h:792](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L792)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_a0534406bb2d535b).
+
+- [`image\spng_get_exif`](../../docs/core_catalog/bindings/image.lm2#L60361)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_get_exif(ctx := input_ctx; exif := input_exif)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:504](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L504)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_933bb68d5148cb4a).
+
+- [`image\spng_get_hist`](../../docs/core_catalog/bindings/image.lm2#L60379)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_get_hist(ctx := input_ctx; hist := input_hist)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:496](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L496)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_cd6e764b40429fae).
+
+- [`image\spng_get_time`](../../docs/core_catalog/bindings/image.lm2#L60576)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_get_time(ctx := input_ctx; time := input_time)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:499](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L499)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_43883c54941048ea).
+
+- [`image\spng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L60367)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_set_exif(ctx := input_ctx; exif := input_exif)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:527](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L527)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_ef6e8b6578d40e63).
+
+- [`image\spng_set_hist`](../../docs/core_catalog/bindings/image.lm2#L60385)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_set_hist(ctx := input_ctx; hist := input_hist)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:519](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L519)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_432676ad50ad00a4).
+
+- [`image\spng_set_time`](../../docs/core_catalog/bindings/image.lm2#L60582)
+
+  **Call shape:**
+
+  ```lm2
+  image\libspng\spng_set_time(ctx := input_ctx; time := input_time)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [spng.h:522](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L522)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_0561429a0da53c52).
 
 [All operator groups](../operators.en.md) · [Images](image.en.md)

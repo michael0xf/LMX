@@ -1,0 +1,84 @@
+C99Help_base_xoshiro:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "base:xoshiro"
+    []char: revision "2026-12-06"
+    []char: adapterFile "random.lm2"
+    []char: nativeFile "native/base_xoshiro.lmx"
+    []char: methodGuide "help/base_xoshiro.md#method-capi_7976a554554eb93e"
+    Brief:
+        []char: title "xoshiro256** random state"
+        []char: summary "Caller-owned pseudorandom state with deterministic stepping and jump operations. State must not consist entirely of zeros; this is not a cryptographic generator."
+        []char: operation "Advance the fixed state [1, 2, 3, 4] once and verify its first output."
+        []char: nativeSymbol "lmx_rng_next"
+        []char: cDeclaration "uint64_t lmx_rng_next ( lmx_rng * rng )"
+        []char: nativeResult "uint64_t"
+        []char: resultModel "c.uint64_t"
+        []char: adapterResult "c.uint64_t"
+        []char: version "author source snapshot 2026-11-25"
+        []char: license "LicenseRef-Public-Domain-and-Permissive"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "xoshiro256** — генератор случайных чисел"
+            []char: summary "Псевдослучайный генератор с состоянием вызывающего, детерминированным шагом и переходами jump. Состояние должно содержать ненулевой элемент; генератор не криптографический."
+            []char: operation "Один шаг из состояния [1, 2, 3, 4] и проверка первого результата."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Use an isolated deterministic test state; the call mutates it, so reset it before repeating the expected-value test."
+    ---
+    Fixture:
+        []char: entry "capi_7976a554554eb93e"
+        []char: adapter "random\\lmx_rng_next"
+        []char: call "random\\lmx_rng_next"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "rng"
+            []char: meaning "A writable lmx_rng whose four uint64_t state words are exactly [1, 2, 3, 4], reset before each example or test."
+    ---
+    Examples:
+        usage:
+            @c.lmx_rng: rng
+            return: c.uint64_t
+            run:
+                return: random\lmx_rng_next(rng := rng)
+    ---
+    Tests:
+        []char: file "base_xoshiro.help.lm2"
+        []char: entry "C99Help_base_xoshiro\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_base_xoshiro\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Advance the fixed state [1, 2, 3, 4] once and verify its first output."
+        behavior:
+            @c.lmx_rng: rng
+            return: int
+            check:
+                @c.lmx_rng: input00_00 rng
+                c.uint64_t: actual00 C99Help_base_xoshiro\Examples\usage\run(rng := input00_00)
+                if: actual00 != (11520)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/src/scientific_rng.c"
+            int: line 39
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Output is rotl(state[1]*5,7)*9; state[1]=2 gives 11520 before state mutation."
+            []char: sha256 "6b3513332564d062b67c9376406fc237f77558a5e4c4dfb36ea2085fc285b2dd"
+        upstream000:
+            []char: url "https://prng.di.unimi.it/"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://prng.di.unimi.it/xoshiro256starstar.c"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://prng.di.unimi.it/splitmix64.c"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream003:
+            []char: url "https://prng.di.unimi.it/f2x.c"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

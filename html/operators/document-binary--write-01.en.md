@@ -10,11 +10,11 @@ Group: `document\binary`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| CMP | [Help](../../docs/core_catalog/bindings/archives_cmp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L479) | Read and write MessagePack through caller-supplied I/O callbacks. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L28) | Converting binary data to Base64 and other text representations. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L366) | Additional APR services: encoding, containers, XML and data access. |
-| QCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lmx) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L10507) | CBOR encoding and decoding with semantic tags. |
-| TinyCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lmx) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L18650) | A compact CBOR encoder and decoder with caller-supplied memory buffers and explicit error results. |
+| CMP | [Help](../../docs/core_catalog/bindings/archives_cmp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L604) | Read and write MessagePack through caller-supplied I/O callbacks. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L38) | Converting binary data to Base64 and other text representations. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L507) | Additional APR services: encoding, containers, XML and data access. |
+| QCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L7817) | CBOR encoding and decoding with semantic tags. |
+| TinyCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L14425) | A compact CBOR encoder and decoder with caller-supplied memory buffers and explicit error results. |
 
 <a id="purpose-write"></a>
 ## Encoding and writing
@@ -33,148 +33,2121 @@ An encoder writes values and container boundaries in sequence. Close each array 
 | `nMantissa`, `Mantissa`, `nBase2Exponent`, `nBase10Exponent`, `bIsNegative`, `BigNumber` | Mantissa, sign and exponent for CBOR big numbers/fractions; Base2 and Base10 variants specify the exponent base. |
 | `parentEncoder`, `containerEncoder` | A nested encoder is linked to its parent; Nanopb takes a field descriptor and source object. Finish returns the encoded range, while callbacks handle output and teardown. |
 
-- [`document\binary\QCBOREncode_AddB64TextToMap`](../../docs/core_catalog/bindings/document.lm2#L12259)
-- [`document\binary\QCBOREncode_AddB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L11033)
-- [`document\binary\QCBOREncode_AddB64URLTextToMap`](../../docs/core_catalog/bindings/document.lm2#L12264)
-- [`document\binary\QCBOREncode_AddB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L11038)
-- [`document\binary\QCBOREncode_AddBigFloatBigNumToMap`](../../docs/core_catalog/bindings/document.lm2#L12407)
-- [`document\binary\QCBOREncode_AddBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11166)
-- [`document\binary\QCBOREncode_AddBigFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L12246)
-- [`document\binary\QCBOREncode_AddBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L11020)
-- [`document\binary\QCBOREncode_AddBinaryUUIDToMap`](../../docs/core_catalog/bindings/document.lm2#L12293)
-- [`document\binary\QCBOREncode_AddBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L11067)
-- [`document\binary\QCBOREncode_AddBoolToMap`](../../docs/core_catalog/bindings/document.lm2#L12128)
-- [`document\binary\QCBOREncode_AddBoolToMapN`](../../docs/core_catalog/bindings/document.lm2#L10901)
-- [`document\binary\QCBOREncode_AddBoolToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12133)
-- [`document\binary\QCBOREncode_AddBytesLenOnlyToMap`](../../docs/core_catalog/bindings/document.lm2#L12298)
-- [`document\binary\QCBOREncode_AddBytesLenOnlyToMapN`](../../docs/core_catalog/bindings/document.lm2#L11072)
-- [`document\binary\QCBOREncode_AddBytesToMap`](../../docs/core_catalog/bindings/document.lm2#L12303)
-- [`document\binary\QCBOREncode_AddBytesToMapN`](../../docs/core_catalog/bindings/document.lm2#L11077)
-- [`document\binary\QCBOREncode_AddBytesToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12308)
-- [`document\binary\QCBOREncode_AddDateEpochToMap`](../../docs/core_catalog/bindings/document.lm2#L12202)
-- [`document\binary\QCBOREncode_AddDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L10957)
-- [`document\binary\QCBOREncode_AddDateStringToMap`](../../docs/core_catalog/bindings/document.lm2#L14588)
-- [`document\binary\QCBOREncode_AddDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11289)
-- [`document\binary\QCBOREncode_AddDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11152)
-- [`document\binary\QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12393)
-- [`document\binary\QCBOREncode_AddDecimalFractionToMap`](../../docs/core_catalog/bindings/document.lm2#L12233)
-- [`document\binary\QCBOREncode_AddDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L11007)
-- [`document\binary\QCBOREncode_AddDoubleNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L12146)
-- [`document\binary\QCBOREncode_AddDoubleNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L10914)
-- [`document\binary\QCBOREncode_AddDoubleNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12151)
-- [`document\binary\QCBOREncode_AddDoubleToMap`](../../docs/core_catalog/bindings/document.lm2#L12156)
-- [`document\binary\QCBOREncode_AddDoubleToMapN`](../../docs/core_catalog/bindings/document.lm2#L10919)
-- [`document\binary\QCBOREncode_AddDoubleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12161)
-- [`document\binary\QCBOREncode_AddEncodedToMap`](../../docs/core_catalog/bindings/document.lm2#L12320)
-- [`document\binary\QCBOREncode_AddEncodedToMapN`](../../docs/core_catalog/bindings/document.lm2#L11089)
-- [`document\binary\QCBOREncode_AddEncodedToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12325)
-- [`document\binary\QCBOREncode_AddFloatNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L12174)
-- [`document\binary\QCBOREncode_AddFloatNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L10944)
-- [`document\binary\QCBOREncode_AddFloatNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12179)
-- [`document\binary\QCBOREncode_AddFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L12184)
-- [`document\binary\QCBOREncode_AddFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L10932)
-- [`document\binary\QCBOREncode_AddFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12189)
-- [`document\binary\QCBOREncode_AddInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L12214)
-- [`document\binary\QCBOREncode_AddInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L10969)
-- [`document\binary\QCBOREncode_AddInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12219)
-- [`document\binary\QCBOREncode_AddMIMEDataToMap`](../../docs/core_catalog/bindings/document.lm2#L12337)
-- [`document\binary\QCBOREncode_AddMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L11101)
-- [`document\binary\QCBOREncode_AddNULLToMap`](../../docs/core_catalog/bindings/document.lm2#L14397)
-- [`document\binary\QCBOREncode_AddNULLToMapN`](../../docs/core_catalog/bindings/document.lm2#L10836)
-- [`document\binary\QCBOREncode_AddNULLToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14402)
-- [`document\binary\QCBOREncode_AddNegativeBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L12276)
-- [`document\binary\QCBOREncode_AddNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11050)
-- [`document\binary\QCBOREncode_AddPositiveBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L12281)
-- [`document\binary\QCBOREncode_AddPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11055)
-- [`document\binary\QCBOREncode_AddRegexToMap`](../../docs/core_catalog/bindings/document.lm2#L12349)
-- [`document\binary\QCBOREncode_AddRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L11113)
-- [`document\binary\QCBOREncode_AddSZStringToMap`](../../docs/core_catalog/bindings/document.lm2#L14600)
-- [`document\binary\QCBOREncode_AddSZStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11301)
-- [`document\binary\QCBOREncode_AddSZStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14605)
-- [`document\binary\QCBOREncode_AddSimpleToMap`](../../docs/core_catalog/bindings/document.lm2#L12628)
-- [`document\binary\QCBOREncode_AddSimpleToMapN`](../../docs/core_catalog/bindings/document.lm2#L11444)
-- [`document\binary\QCBOREncode_AddSimpleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12633)
-- [`document\binary\QCBOREncode_AddTB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L11514)
-- [`document\binary\QCBOREncode_AddTB64TextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12813)
-- [`document\binary\QCBOREncode_AddTB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L11519)
-- [`document\binary\QCBOREncode_AddTB64URLTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12818)
-- [`document\binary\QCBOREncode_AddTBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11653)
-- [`document\binary\QCBOREncode_AddTBigFloatBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12777)
-- [`document\binary\QCBOREncode_AddTBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L11500)
-- [`document\binary\QCBOREncode_AddTBigFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12689)
-- [`document\binary\QCBOREncode_AddTBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L11550)
-- [`document\binary\QCBOREncode_AddTBinaryUUIDToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12849)
-- [`document\binary\QCBOREncode_AddTDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L11458)
-- [`document\binary\QCBOREncode_AddTDateEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12647)
-- [`document\binary\QCBOREncode_AddTDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11794)
-- [`document\binary\QCBOREncode_AddTDateStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L13029)
-- [`document\binary\QCBOREncode_AddTDaysEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L11471)
-- [`document\binary\QCBOREncode_AddTDaysEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12660)
-- [`document\binary\QCBOREncode_AddTDaysStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11799)
-- [`document\binary\QCBOREncode_AddTDaysStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L13034)
-- [`document\binary\QCBOREncode_AddTDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11638)
-- [`document\binary\QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12762)
-- [`document\binary\QCBOREncode_AddTDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L11486)
-- [`document\binary\QCBOREncode_AddTDecimalFractionToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12675)
-- [`document\binary\QCBOREncode_AddTMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L11563)
-- [`document\binary\QCBOREncode_AddTMIMEDataToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12862)
-- [`document\binary\QCBOREncode_AddTNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11532)
-- [`document\binary\QCBOREncode_AddTNegativeBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12831)
-- [`document\binary\QCBOREncode_AddTPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11537)
-- [`document\binary\QCBOREncode_AddTPositiveBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12836)
-- [`document\binary\QCBOREncode_AddTRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L11576)
-- [`document\binary\QCBOREncode_AddTRegexToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12875)
-- [`document\binary\QCBOREncode_AddTURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L11589)
-- [`document\binary\QCBOREncode_AddTURIToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12888)
-- [`document\binary\QCBOREncode_AddTextToMap`](../../docs/core_catalog/bindings/document.lm2#L12361)
-- [`document\binary\QCBOREncode_AddTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L11125)
-- [`document\binary\QCBOREncode_AddTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12366)
-- [`document\binary\QCBOREncode_AddUInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L12610)
-- [`document\binary\QCBOREncode_AddUInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L11431)
-- [`document\binary\QCBOREncode_AddUInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12615)
-- [`document\binary\QCBOREncode_AddURIToMap`](../../docs/core_catalog/bindings/document.lm2#L12378)
-- [`document\binary\QCBOREncode_AddURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L11137)
-- [`document\binary\QCBOREncode_AddUndefToMap`](../../docs/core_catalog/bindings/document.lm2#L14407)
-- [`document\binary\QCBOREncode_AddUndefToMapN`](../../docs/core_catalog/bindings/document.lm2#L10841)
-- [`document\binary\QCBOREncode_AddUndefToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14412)
-- [`document\binary\QCBOREncode_BstrWrapInMap`](../../docs/core_catalog/bindings/document.lm2#L14417)
-- [`document\binary\QCBOREncode_BstrWrapInMapN`](../../docs/core_catalog/bindings/document.lm2#L10846)
-- [`document\binary\QCBOREncode_BstrWrapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14422)
-- [`document\binary\QCBOREncode_CloseArray`](../../docs/core_catalog/bindings/document.lm2#L14073) — Close an open array.
-- [`document\binary\QCBOREncode_CloseArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14078) — Close an open indefinite length array.
-- [`document\binary\QCBOREncode_CloseBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L14305)
-- [`document\binary\QCBOREncode_CloseBstrWrap2`](../../docs/core_catalog/bindings/document.lm2#L10694) — Close a wrapping bstr.
-- [`document\binary\QCBOREncode_CloseBytes`](../../docs/core_catalog/bindings/document.lm2#L13046) — Close out a byte string written directly to encoded output.
-- [`document\binary\QCBOREncode_CloseMap`](../../docs/core_catalog/bindings/document.lm2#L14083) — Close an open map.
-- [`document\binary\QCBOREncode_CloseMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14088) — Close an open indefinite length map.
-- [`document\binary\QCBOREncode_OpenArray`](../../docs/core_catalog/bindings/document.lm2#L14103) — Indicates that the next items added are in an array.
-- [`document\binary\QCBOREncode_OpenArrayInMap`](../../docs/core_catalog/bindings/document.lm2#L14427)
-- [`document\binary\QCBOREncode_OpenArrayInMapN`](../../docs/core_catalog/bindings/document.lm2#L10851)
-- [`document\binary\QCBOREncode_OpenArrayInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14432)
-- [`document\binary\QCBOREncode_OpenArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14108) — Indicates that the next items added are in an indefinite length array.
-- [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L14437)
-- [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L10856)
-- [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14442)
-- [`document\binary\QCBOREncode_OpenBytes`](../../docs/core_catalog/bindings/document.lm2#L14248) — Set up to write a byte string value directly to encoded output.
-- [`document\binary\QCBOREncode_OpenBytesInMapN`](../../docs/core_catalog/bindings/document.lm2#L11205)
-- [`document\binary\QCBOREncode_OpenBytesInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14504)
-- [`document\binary\QCBOREncode_OpenMap`](../../docs/core_catalog/bindings/document.lm2#L14113) — Indicates that the next items added are in a map.
-- [`document\binary\QCBOREncode_OpenMapInMap`](../../docs/core_catalog/bindings/document.lm2#L14447)
-- [`document\binary\QCBOREncode_OpenMapInMapN`](../../docs/core_catalog/bindings/document.lm2#L10861)
-- [`document\binary\QCBOREncode_OpenMapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14452)
-- [`document\binary\QCBOREncode_OpenMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14118) — Indicates that the next items added are in an indefinite length map.
-- [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L14457)
-- [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L10866)
-- [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14462)
-- [`document\binary\QCBOREncode_Private_CloseMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13380)
-- [`document\binary\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13385)
-- [`document\binary\QCBOREncode_Private_OpenMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13390)
-- [`document\binary\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13395)
-- [`document\binary\cbor_encoder_close_container`](../../docs/core_catalog/bindings/document.lm2#L19070)
-- [`document\binary\cbor_encoder_close_container_checked`](../../docs/core_catalog/bindings/document.lm2#L19075)
-- [`document\binary\cmp_write_array`](../../docs/core_catalog/bindings/document.lm2#L920)
-- [`document\binary\cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L882)
-- [`document\binary\cmp_write_array32`](../../docs/core_catalog/bindings/document.lm2#L925)
+- [`document\binary\QCBOREncode_AddB64TextToMap`](../../docs/core_catalog/bindings/document.lm2#L11286)
+
+  Use QCBOREncode_AddTB64TextToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddB64TextToMap(pCtx := input_pCtx; szLabel := input_szLabel; B64Text := input_B64Text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2426](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2426) · [qcbor_encode.h:2428](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2428)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7ba1112261d1cc6d).
+
+- [`document\binary\QCBOREncode_AddB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10669)
+
+  Use QCBOREncode_AddTB64TextToMapN() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddB64TextToMapN(pCtx := input_pCtx; nLabel := input_nLabel; B64Text := input_B64Text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2430](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2430) · [qcbor_encode.h:2432](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2432)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3b823661a0dadfe3).
+
+- [`document\binary\QCBOREncode_AddB64URLTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11294)
+
+  Use QCBOREncode_AddTB64URLTextToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddB64URLTextToMap(pCtx := input_pCtx; szLabel := input_szLabel; B64Text := input_B64Text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2438](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2438) · [qcbor_encode.h:2440](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2440)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_121a34921b0888d9).
+
+- [`document\binary\QCBOREncode_AddB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10677)
+
+  Use QCBOREncode_AddTB64URLTextToMapN() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddB64URLTextToMapN(pCtx := input_pCtx; nLabel := input_nLabel; B64Text := input_B64Text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2444](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2444) · [qcbor_encode.h:2446](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2446)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1c1b9df43a2c9bf8).
+
+- [`document\binary\QCBOREncode_AddBigFloatBigNumToMap`](../../docs/core_catalog/bindings/document.lm2#L11527)
+
+  Use QCBOREncode_AddTBigFloatBigNumToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMap(pCtx := input_pCtx; szLabel := input_szLabel; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2393](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2393) · [qcbor_encode.h:2395](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2395)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_37ca9dadc56ab263).
+
+- [`document\binary\QCBOREncode_AddBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10823)
+
+  Use QCBOREncode_AddTBigFloatBigNumToMapN() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2401](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2401) · [qcbor_encode.h:2403](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2403)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8cc94a0cb03f6ac6).
+
+- [`document\binary\QCBOREncode_AddBigFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11579)
+
+  Use QCBOREncode_AddTBigFloatToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBigFloatToMap(pCtx := input_pCtx; szLabel := input_szLabel; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2372](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2372) · [qcbor_encode.h:2374](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2374)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_27d3ed680c38701d).
+
+- [`document\binary\QCBOREncode_AddBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L10919)
+
+  Use QCBOREncode_AddTBigFloatToMapN() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBigFloatToMapN(pCtx := input_pCtx; nLabel := input_nLabel; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2379](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2379) · [qcbor_encode.h:2381](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2381)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2ddc351002304c94).
+
+- [`document\binary\QCBOREncode_AddBinaryUUIDToMap`](../../docs/core_catalog/bindings/document.lm2#L11328)
+
+  Use QCBOREncode_AddTBinaryUUIDToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMap(pCtx := input_pCtx; szLabel := input_szLabel; Bytes := input_Bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2284](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2284) · [qcbor_encode.h:2286](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2286)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f96b159b6b25f8b2).
+
+- [`document\binary\QCBOREncode_AddBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L10711)
+
+  Use QCBOREncode_AddTBinaryUUIDToMapN() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Bytes := input_Bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2288](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2288) · [qcbor_encode.h:2290](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2290)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_fdfa761053be03b3).
+
+- [`document\binary\QCBOREncode_AddBoolToMap`](../../docs/core_catalog/bindings/document.lm2#L11940)
+
+  Use QCBOREncode_AddBoolToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBoolToMap(pCtx := input_pCtx; szLabel := input_szLabel; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2498](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2498) · [qcbor_encode.h:2500](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2500)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0ed7036221e72333).
+
+- [`document\binary\QCBOREncode_AddBoolToMapN`](../../docs/core_catalog/bindings/document.lm2#L10836)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBoolToMapN(pCtx := input_pCtx; nLabel := input_nLabel; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1557](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1557)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_5a9877ad6416b160).
+
+- [`document\binary\QCBOREncode_AddBoolToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11947)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBoolToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1554](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1554)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0053932039d23dda).
+
+- [`document\binary\QCBOREncode_AddBytesLenOnlyToMap`](../../docs/core_catalog/bindings/document.lm2#L11335)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMap(pCtx := input_pCtx; szLabel := input_szLabel; Bytes := input_Bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2666](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2666)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8da220cfb562480a).
+
+- [`document\binary\QCBOREncode_AddBytesLenOnlyToMapN`](../../docs/core_catalog/bindings/document.lm2#L10718)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Bytes := input_Bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2671](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2671)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b2b48ccfc2b1282e).
+
+- [`document\binary\QCBOREncode_AddBytesToMap`](../../docs/core_catalog/bindings/document.lm2#L11343)
+
+  Use QCBOREncode_AddBytesToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBytesToMap(pCtx := input_pCtx; szLabel := input_szLabel; Bytes := input_Bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2276](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2276) · [qcbor_encode.h:2278](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2278)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b183e9e1084f0b3a).
+
+- [`document\binary\QCBOREncode_AddBytesToMapN`](../../docs/core_catalog/bindings/document.lm2#L10725)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBytesToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Bytes := input_Bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:888](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L888)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_719be8c075a64963).
+
+- [`document\binary\QCBOREncode_AddBytesToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11350)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBytesToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; Bytes := input_Bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:885](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L885)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f436095f1c2aca57).
+
+- [`document\binary\QCBOREncode_AddDateEpochToMap`](../../docs/core_catalog/bindings/document.lm2#L11593)
+
+  Use QCBOREncode_AddTDateEpochToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDateEpochToMap(pCtx := input_pCtx; szLabel := input_szLabel; nDate := input_nDate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2268](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2268) · [qcbor_encode.h:2270](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2270)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_16382eae73da181b).
+
+- [`document\binary\QCBOREncode_AddDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L10850)
+
+  Use QCBOREncode_AddTDateEpochToMapN() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDateEpochToMapN(pCtx := input_pCtx; nLabel := input_nLabel; nDate := input_nDate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2272](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2272) · [qcbor_encode.h:2274](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2274)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_035901e701535699).
+
+- [`document\binary\QCBOREncode_AddDateStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11751)
+
+  Use QCBOREncode_AddTDateStringToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDateStringToMap(pCtx := input_pCtx; szLabel := input_szLabel; szDate := input_szDate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2486](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2486) · [qcbor_encode.h:2488](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2488)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3fc331892ef1abe2).
+
+- [`document\binary\QCBOREncode_AddDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L10933)
+
+  Use QCBOREncode_AddTDateStringToMapN instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDateStringToMapN(pCtx := input_pCtx; nLabel := input_nLabel; szDate := input_szDate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2492](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2492) · [qcbor_encode.h:2494](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2494)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0344642129de2da8).
+
+- [`document\binary\QCBOREncode_AddDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10806)
+
+  Use QCBOREncode_AddTDecimalFractionBigNumToMapN() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2358](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2358) · [qcbor_encode.h:2360](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2360)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3ce5209b9d31312a).
+
+- [`document\binary\QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11510)
+
+  Use QCBOREncode_AddTDecimalFractionBigNumToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2350](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2350) · [qcbor_encode.h:2352](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2352)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_44f8bfbd2287a318).
+
+- [`document\binary\QCBOREncode_AddDecimalFractionToMap`](../../docs/core_catalog/bindings/document.lm2#L11564)
+
+  Use QCBOREncode_AddTDecimalFractionToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDecimalFractionToMap(pCtx := input_pCtx; szLabel := input_szLabel; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2329](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2329) · [qcbor_encode.h:2331](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2331)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7a7cb70cfd82e704).
+
+- [`document\binary\QCBOREncode_AddDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L10904)
+
+  Use QCBOREncode_AddTDecimalFractionToMapN() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDecimalFractionToMapN(pCtx := input_pCtx; nLabel := input_nLabel; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2336](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2336) · [qcbor_encode.h:2338](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2338)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b0ed83355d8a7fbf).
+
+- [`document\binary\QCBOREncode_AddDoubleNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11961)
+
+  Use QCBOREncode_AddDoubleNoPreferredToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMap(pCtx := input_pCtx; szLabel := input_szLabel; dNum := input_dNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2255](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2255) · [qcbor_encode.h:2257](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2257)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a50fb9c72b6b14b7).
+
+- [`document\binary\QCBOREncode_AddDoubleNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L11194)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapN(pCtx := input_pCtx; nLabel := input_nLabel; dNum := input_dNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:720](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L720)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_e7c6824ddc443109).
+
+- [`document\binary\QCBOREncode_AddDoubleNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11968)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; dNum := input_dNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:717](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L717)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_01747b87feefaf81).
+
+- [`document\binary\QCBOREncode_AddDoubleToMap`](../../docs/core_catalog/bindings/document.lm2#L11976)
+
+  Use QCBOREncode_AddDoubleToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDoubleToMap(pCtx := input_pCtx; szLabel := input_szLabel; dNum := input_dNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2247](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2247) · [qcbor_encode.h:2249](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2249)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ad97eb14f1dd8dfc).
+
+- [`document\binary\QCBOREncode_AddDoubleToMapN`](../../docs/core_catalog/bindings/document.lm2#L11201)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDoubleToMapN(pCtx := input_pCtx; nLabel := input_nLabel; dNum := input_dNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:673](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L673)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_df866b18f70bbfd8).
+
+- [`document\binary\QCBOREncode_AddDoubleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11983)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDoubleToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; dNum := input_dNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:670](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L670)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_de62b74a3fea9251).
+
+- [`document\binary\QCBOREncode_AddEncodedToMap`](../../docs/core_catalog/bindings/document.lm2#L11363)
+
+  Use QCBOREncode_AddEncodedToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddEncodedToMap(pCtx := input_pCtx; szLabel := input_szLabel; Encoded := input_Encoded)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2538](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2538) · [qcbor_encode.h:2540](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2540)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2a8f5b6a50d16cbb).
+
+- [`document\binary\QCBOREncode_AddEncodedToMapN`](../../docs/core_catalog/bindings/document.lm2#L10737)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddEncodedToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Encoded := input_Encoded)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1973](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1973)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_90cfce567cc18a69).
+
+- [`document\binary\QCBOREncode_AddEncodedToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11370)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddEncodedToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; Encoded := input_Encoded)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1970](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1970)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_164ad9d8effa5cb0).
+
+- [`document\binary\QCBOREncode_AddFloatNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11997)
+
+  Use QCBOREncode_AddFloatNoPreferredToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMap(pCtx := input_pCtx; szLabel := input_szLabel; fNum := input_fNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2259](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2259) · [qcbor_encode.h:2261](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2261)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_93aa7cc12143f2de).
+
+- [`document\binary\QCBOREncode_AddFloatNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L11226)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapN(pCtx := input_pCtx; nLabel := input_nLabel; fNum := input_fNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:744](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L744)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_51e6c154aa3ab369).
+
+- [`document\binary\QCBOREncode_AddFloatNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12004)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; fNum := input_fNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:741](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L741)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a95d01768ccc2e78).
+
+- [`document\binary\QCBOREncode_AddFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L12012)
+
+  Use QCBOREncode_AddFloatToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddFloatToMap(pCtx := input_pCtx; szLabel := input_szLabel; fNum := input_fNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2251](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2251) · [qcbor_encode.h:2253](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2253)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_19607bfd5af0e6f4).
+
+- [`document\binary\QCBOREncode_AddFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L11214)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddFloatToMapN(pCtx := input_pCtx; nLabel := input_nLabel; dNum := input_dNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:696](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L696)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3502ecff52828ed9).
+
+- [`document\binary\QCBOREncode_AddFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12019)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddFloatToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; fNum := input_fNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:693](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L693)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_344730ac5fbda747).
+
+- [`document\binary\QCBOREncode_AddInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11606)
+
+  Use QCBOREncode_AddInt64ToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddInt64ToMap(pCtx := input_pCtx; szLabel := input_szLabel; nNum := input_nNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2230](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2230) · [qcbor_encode.h:2232](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2232)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_780cfb63070e7bf0).
+
+- [`document\binary\QCBOREncode_AddInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L10862)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddInt64ToMapN(pCtx := input_pCtx; nLabel := input_nLabel; nNum := input_nNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:536](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L536)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_13ef46b2b70f4cf4).
+
+- [`document\binary\QCBOREncode_AddInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11613)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddInt64ToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; nNum := input_nNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:533](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L533)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1557746cbd4a3ba4).
+
+- [`document\binary\QCBOREncode_AddMIMEDataToMap`](../../docs/core_catalog/bindings/document.lm2#L11383)
+
+  Use QCBOREncode_AddTMIMEDataToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddMIMEDataToMap(pCtx := input_pCtx; szLabel := input_szLabel; MIMEData := input_MIMEData)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2470](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2470) · [qcbor_encode.h:2472](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2472)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6f8cc28fcd3defb0).
+
+- [`document\binary\QCBOREncode_AddMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L10750)
+
+  Use QCBOREncode_AddTMIMEDataToMapN() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddMIMEDataToMapN(pCtx := input_pCtx; nLabel := input_nLabel; MIMEData := input_MIMEData)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2476](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2476) · [qcbor_encode.h:2478](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2478)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_fb5a5f99edd33a09).
+
+- [`document\binary\QCBOREncode_AddNULLToMap`](../../docs/core_catalog/bindings/document.lm2#L11831)
+
+  Use QCBOREncode_AddNULLToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddNULLToMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2502](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2502) · [qcbor_encode.h:2504](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2504)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7b0023d2366f2dfa).
+
+- [`document\binary\QCBOREncode_AddNULLToMapN`](../../docs/core_catalog/bindings/document.lm2#L10592)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddNULLToMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1579](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1579)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c981bce2b549e8e1).
+
+- [`document\binary\QCBOREncode_AddNULLToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11837)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddNULLToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1576](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1576)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2899ce3d63222ee0).
+
+- [`document\binary\QCBOREncode_AddNegativeBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11307)
+
+  Use QCBOREncode_AddTNegativeBignumToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddNegativeBignumToMap(pCtx := input_pCtx; szLabel := input_szLabel; BigNumber := input_BigNumber)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2312](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2312) · [qcbor_encode.h:2314](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2314)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_4b2b1b01655d335a).
+
+- [`document\binary\QCBOREncode_AddNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10690)
+
+  Use QCBOREncode_AddTNegativeBignumToMapN() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddNegativeBignumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; BigNumber := input_BigNumber)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2316](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2316) · [qcbor_encode.h:2318](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2318)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_e11bb083eaaca0cf).
+
+- [`document\binary\QCBOREncode_AddPositiveBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11315)
+
+  QCBOREncode_AddTPositiveBignumToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddPositiveBignumToMap(pCtx := input_pCtx; szLabel := input_szLabel; BigNumber := input_BigNumber)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2296](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2296) · [qcbor_encode.h:2298](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2298)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_56f5c3d79d6014ae).
+
+- [`document\binary\QCBOREncode_AddPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10698)
+
+  Use QCBOREncode_AddTPositiveBignumToMapN() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddPositiveBignumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; BigNumber := input_BigNumber)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2302](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2302) · [qcbor_encode.h:2304](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2304)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ec2badffec5df847).
+
+- [`document\binary\QCBOREncode_AddRegexToMap`](../../docs/core_catalog/bindings/document.lm2#L11396)
+
+  Use QCBOREncode_AddTRegexToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddRegexToMap(pCtx := input_pCtx; szLabel := input_szLabel; Regex := input_Regex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2454](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2454) · [qcbor_encode.h:2456](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2456)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_327e3989f317dfc0).
+
+- [`document\binary\QCBOREncode_AddRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L10763)
+
+  Use QCBOREncode_AddTRegexToMapN() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddRegexToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Regex := input_Regex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2460](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2460) · [qcbor_encode.h:2462](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2462)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a71ba1905f96956f).
+
+- [`document\binary\QCBOREncode_AddSZStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11764)
+
+  Use QCBOREncode_AddSZStringToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddSZStringToMap(pCtx := input_pCtx; szLabel := input_szLabel; szString := input_szString)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2242](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2242) · [qcbor_encode.h:2244](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2244)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_054857e7d082c95e).
+
+- [`document\binary\QCBOREncode_AddSZStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L10945)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddSZStringToMapN(pCtx := input_pCtx; nLabel := input_nLabel; szString := input_szString)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:626](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L626)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2e8210011507e0c3).
+
+- [`document\binary\QCBOREncode_AddSZStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11771)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddSZStringToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; szString := input_szString)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:623](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L623)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_65fc61bb01abb08c).
+
+- [`document\binary\QCBOREncode_AddSimpleToMap`](../../docs/core_catalog/bindings/document.lm2#L11541)
+
+  Use QCBOREncode_AddSimpleToMapSZ instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddSimpleToMap(pCtx := input_pCtx; szLabel := input_szLabel; uSimple := input_uSimple)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2510](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2510) · [qcbor_encode.h:2512](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2512)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_32bcf6e5b214ea13).
+
+- [`document\binary\QCBOREncode_AddSimpleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12058)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddSimpleToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uSimple := input_uSimple)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1633](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1633)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_bc99b056ae0b42f2).
+
+- [`document\binary\QCBOREncode_AddSimpleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11548)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddSimpleToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uSimple := input_uSimple)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1628](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1628)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_251619d97d4d44b1).
+
+- [`document\binary\QCBOREncode_AddTB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10973)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTB64TextToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1339](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1339)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_12c5ac79b6ced970).
+
+- [`document\binary\QCBOREncode_AddTB64TextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11651)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTB64TextToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1333](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1333)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_04a385c5d41c0474).
+
+- [`document\binary\QCBOREncode_AddTB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10981)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1372](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1372)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f688b0cdb69025f0).
+
+- [`document\binary\QCBOREncode_AddTB64URLTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11659)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1366](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1366)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_4a268222c72eb58e).
+
+- [`document\binary\QCBOREncode_AddTBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11096)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1266](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1266)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_9a72ba79a2b5f37e).
+
+- [`document\binary\QCBOREncode_AddTBigFloatBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11808)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1258](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1258)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_eb006b3997d8ea59).
+
+- [`document\binary\QCBOREncode_AddTBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L11158)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTBigFloatToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1222](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1222)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_5e8829f96465394a).
+
+- [`document\binary\QCBOREncode_AddTBigFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11272)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTBigFloatToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1215](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1215)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_631048c2ebae9c9b).
+
+- [`document\binary\QCBOREncode_AddTBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L11017)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; Bytes := input_Bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:981](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L981)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_aa0be28e832b35a3).
+
+- [`document\binary\QCBOREncode_AddTBinaryUUIDToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11695)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; Bytes := input_Bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:975](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L975)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0fd299e8e665ce3e).
+
+- [`document\binary\QCBOREncode_AddTDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L11111)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDateEpochToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; nDate := input_nDate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:821](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L821)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_fc5cf2b1b9973869).
+
+- [`document\binary\QCBOREncode_AddTDateEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11478)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDateEpochToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; nDate := input_nDate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:815](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L815)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8e2d4a933906cc86).
+
+- [`document\binary\QCBOREncode_AddTDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11173)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDateStringToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1491](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1491)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_53f42ccb6e963166).
+
+- [`document\binary\QCBOREncode_AddTDateStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11628)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDateStringToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1485](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1485)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6f25c1a7900b4275).
+
+- [`document\binary\QCBOREncode_AddTDaysEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L11125)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; nDays := input_nDays)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:860](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L860)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ba5fa92b55736a95).
+
+- [`document\binary\QCBOREncode_AddTDaysEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11492)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; nDays := input_nDays)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:854](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L854)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_9e8a656d658d3f65).
+
+- [`document\binary\QCBOREncode_AddTDaysStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11181)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDaysStringToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1534](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1534)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2c5c1eb91c14e6ba).
+
+- [`document\binary\QCBOREncode_AddTDaysStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11636)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDaysStringToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1528](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1528)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0544e969399f74e6).
+
+- [`document\binary\QCBOREncode_AddTDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11078)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1164](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1164)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0932281b956ed610).
+
+- [`document\binary\QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11790)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1156](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1156)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d48f6656486f4ed6).
+
+- [`document\binary\QCBOREncode_AddTDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L11142)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1121](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1121)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_bd3164b3a6d4b966).
+
+- [`document\binary\QCBOREncode_AddTDecimalFractionToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11256)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1114](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1114)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_00bb7e43f37c89d1).
+
+- [`document\binary\QCBOREncode_AddTMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L11031)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; MIMEData := input_MIMEData)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1450](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1450)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b9eb0d9d2734316d).
+
+- [`document\binary\QCBOREncode_AddTMIMEDataToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11709)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; MIMEData := input_MIMEData)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1444](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1444)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_cc7195ca69a186e1).
+
+- [`document\binary\QCBOREncode_AddTNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10995)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1060](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1060)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_830f5bc244fe9a88).
+
+- [`document\binary\QCBOREncode_AddTNegativeBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11673)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1054](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1054)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ea6b018e598b18a9).
+
+- [`document\binary\QCBOREncode_AddTPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11003)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1020](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1020)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_9798afdfb6834e41).
+
+- [`document\binary\QCBOREncode_AddTPositiveBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11681)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1014](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1014)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_acf9068428c074a6).
+
+- [`document\binary\QCBOREncode_AddTRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L11045)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTRegexToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; Regex := input_Regex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1404](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1404)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_61a5a3fc23665851).
+
+- [`document\binary\QCBOREncode_AddTRegexToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11723)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTRegexToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; Regex := input_Regex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1398](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1398)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_5460369e61ce1a73).
+
+- [`document\binary\QCBOREncode_AddTURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L11059)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTURIToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; URI := input_URI)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1307](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1307)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_cf888e74f3f54918).
+
+- [`document\binary\QCBOREncode_AddTURIToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11737)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTURIToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; URI := input_URI)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1301](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1301)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d9d8366878588873).
+
+- [`document\binary\QCBOREncode_AddTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11409)
+
+  Use QCBOREncode_AddTextToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTextToMap(pCtx := input_pCtx; szLabel := input_szLabel; Text := input_Text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2238](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2238) · [qcbor_encode.h:2240](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2240)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c0e5a0811fc63ad3).
+
+- [`document\binary\QCBOREncode_AddTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10775)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTextToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Text := input_Text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:608](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L608)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_e0d69865a7ced0e8).
+
+- [`document\binary\QCBOREncode_AddTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11416)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTextToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; Text := input_Text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:605](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L605)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_4e8ea98c25ae7037).
+
+- [`document\binary\QCBOREncode_AddUInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11443)
+
+  Use QCBOREncode_AddUInt64ToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddUInt64ToMap(pCtx := input_pCtx; szLabel := input_szLabel; uNum := input_uNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2234](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2234) · [qcbor_encode.h:2236](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2236)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2a7477cfbf939be3).
+
+- [`document\binary\QCBOREncode_AddUInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L10958)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddUInt64ToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uNum := input_uNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:560](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L560)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c53bdad16b9fc2a7).
+
+- [`document\binary\QCBOREncode_AddUInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11450)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddUInt64ToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uNum := input_uNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:557](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L557)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b096d533959ae064).
+
+- [`document\binary\QCBOREncode_AddURIToMap`](../../docs/core_catalog/bindings/document.lm2#L11429)
+
+  Use QCBOREncode_AddTURIToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddURIToMap(pCtx := input_pCtx; szLabel := input_szLabel; URI := input_URI)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2414](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2414) · [qcbor_encode.h:2416](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2416)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_12547a8e4ecf438f).
+
+- [`document\binary\QCBOREncode_AddURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L10788)
+
+  Use QCBOREncode_AddTURIToMapN() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddURIToMapN(pCtx := input_pCtx; nLabel := input_nLabel; URI := input_URI)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2418](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2418) · [qcbor_encode.h:2420](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2420)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_dd9b9a85a45f2216).
+
+- [`document\binary\QCBOREncode_AddUndefToMap`](../../docs/core_catalog/bindings/document.lm2#L11844)
+
+  Use QCBOREncode_AddUndefToMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddUndefToMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2506](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2506) · [qcbor_encode.h:2508](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2508)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_85a1eb30673ab3bf).
+
+- [`document\binary\QCBOREncode_AddUndefToMapN`](../../docs/core_catalog/bindings/document.lm2#L10598)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddUndefToMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1603](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1603)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ac918d3a4ad4e8a8).
+
+- [`document\binary\QCBOREncode_AddUndefToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11850)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddUndefToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1600](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1600)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_084b8200a1c96fcd).
+
+- [`document\binary\QCBOREncode_BstrWrapInMap`](../../docs/core_catalog/bindings/document.lm2#L11857)
+
+  Use QCBOREncode_BstrWrapInMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_BstrWrapInMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2534](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2534) · [qcbor_encode.h:2536](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2536)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_900b5474c33caa54).
+
+- [`document\binary\QCBOREncode_BstrWrapInMapN`](../../docs/core_catalog/bindings/document.lm2#L10604)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_BstrWrapInMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1883](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1883)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f4d41619faf0b2ed).
+
+- [`document\binary\QCBOREncode_BstrWrapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11863)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_BstrWrapInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1880](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1880)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_256893b4f4da49a1).
+
+- [`document\binary\QCBOREncode_CloseArray`](../../docs/core_catalog/bindings/document.lm2#L13330)
+
+  Close an open array.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_CloseArray(pCtx := input_pCtx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1681](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1681) · [qcbor_encode.h:1703](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1703)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d33c3a9638e20e49).
+
+- [`document\binary\QCBOREncode_CloseArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13337)
+
+  Close an open indefinite length array.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_CloseArrayIndefiniteLength(pCtx := input_pCtx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1795](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1795) · [qcbor_encode.h:1804](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1804)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7211e07611f448e8).
+
+- [`document\binary\QCBOREncode_CloseBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L12606)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_CloseBstrWrap(pCtx := input_pCtx; pWrappedCBOR := input_pWrappedCBOR)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1925](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1925)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c615c401475ca0bd).
+
+- [`document\binary\QCBOREncode_CloseBstrWrap2`](../../docs/core_catalog/bindings/document.lm2#L10570)
+
+  Close a wrapping bstr.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_CloseBstrWrap2(pCtx := input_pCtx; bIncludeCBORHead := input_bIncludeCBORHead; pWrappedCBOR := input_pWrappedCBOR)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1886](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1886) · [qcbor_encode.h:1922](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1922)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0ae4a9b3b9e4e298).
+
+- [`document\binary\QCBOREncode_CloseBytes`](../../docs/core_catalog/bindings/document.lm2#L12636)
+
+  Close out a byte string written directly to encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_CloseBytes(pCtx := input_pCtx; uAmount := input_uAmount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:936](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L936) · [qcbor_encode.h:951](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L951)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_260e624667ba42cc).
+
+- [`document\binary\QCBOREncode_CloseMap`](../../docs/core_catalog/bindings/document.lm2#L13346)
+
+  Close an open map.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_CloseMap(pCtx := input_pCtx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1749](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1749) · [qcbor_encode.h:1770](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1770)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_87056016a159aa6f).
+
+- [`document\binary\QCBOREncode_CloseMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13353)
+
+  Close an open indefinite length map.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_CloseMapIndefiniteLength(pCtx := input_pCtx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1831](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1831) · [qcbor_encode.h:1840](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1840)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f75c89fbe4b39e21).
+
+- [`document\binary\QCBOREncode_OpenArray`](../../docs/core_catalog/bindings/document.lm2#L13360)
+
+  Indicates that the next items added are in an array.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenArray(pCtx := input_pCtx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1638](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1638) · [qcbor_encode.h:1672](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1672)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b0e45de2f7f5a22f).
+
+- [`document\binary\QCBOREncode_OpenArrayInMap`](../../docs/core_catalog/bindings/document.lm2#L11870)
+
+  Use QCBOREncode_OpenArrayInMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenArrayInMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2516](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2516) · [qcbor_encode.h:2518](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2518)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2e086e284890ef6d).
+
+- [`document\binary\QCBOREncode_OpenArrayInMapN`](../../docs/core_catalog/bindings/document.lm2#L10610)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenArrayInMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1678](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1678)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_23e24a24707fa930).
+
+- [`document\binary\QCBOREncode_OpenArrayInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11876)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenArrayInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1675](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1675)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_228fb5fe1e89db6e).
+
+- [`document\binary\QCBOREncode_OpenArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13368)
+
+  Indicates that the next items added are in an indefinite length array.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLength(pCtx := input_pCtx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1773](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1773) · [qcbor_encode.h:1784](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1784)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0c95333196e102bb).
+
+- [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11883)
+
+  Use QCBOREncode_OpenArrayIndefiniteLengthInMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2524](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2524) · [qcbor_encode.h:2526](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2526)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_15d20460473dbe26).
+
+- [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L10616)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1791](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1791)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_608b0c7f1bef3437).
+
+- [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11889)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1787](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1787)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1f07b21e5bb87a3a).
+
+- [`document\binary\QCBOREncode_OpenBytes`](../../docs/core_catalog/bindings/document.lm2#L12568)
+
+  Set up to write a byte string value directly to encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenBytes(pCtx := input_pCtx; pPlace := input_pPlace)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.c:994](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L994) · [qcbor_encode.h:891](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L891)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0b32c8334303ff3f).
+
+- [`document\binary\QCBOREncode_OpenBytesInMapN`](../../docs/core_catalog/bindings/document.lm2#L11239)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenBytesInMapN(pCtx := input_pCtx; nLabel := input_nLabel; pPlace := input_pPlace)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:931](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L931)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d3d3fc87c4e65db8).
+
+- [`document\binary\QCBOREncode_OpenBytesInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11463)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenBytesInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; pPlace := input_pPlace)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:926](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L926)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8a360af2297c9be3).
+
+- [`document\binary\QCBOREncode_OpenMap`](../../docs/core_catalog/bindings/document.lm2#L13379)
+
+  Indicates that the next items added are in a map.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenMap(pCtx := input_pCtx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1708](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1708) · [qcbor_encode.h:1740](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1740)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_51161fbcc30cd078).
+
+- [`document\binary\QCBOREncode_OpenMapInMap`](../../docs/core_catalog/bindings/document.lm2#L11896)
+
+  Use QCBOREncode_OpenMapInMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenMapInMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2520](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2520) · [qcbor_encode.h:2522](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2522)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_869021cfab6248c7).
+
+- [`document\binary\QCBOREncode_OpenMapInMapN`](../../docs/core_catalog/bindings/document.lm2#L10622)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenMapInMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1746](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1746)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_57fefece97acf1b9).
+
+- [`document\binary\QCBOREncode_OpenMapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11902)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenMapInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1743](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1743)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_fca7b389d6e51444).
+
+- [`document\binary\QCBOREncode_OpenMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13387)
+
+  Indicates that the next items added are in an indefinite length map.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(pCtx := input_pCtx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1807](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1807) · [qcbor_encode.h:1818](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1818)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f5c16c4e87434922).
+
+- [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11909)
+
+  Use QCBOREncode_OpenMapIndefiniteLengthInMapSZ() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2529](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2529) · [qcbor_encode.h:2531](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2531)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_85f142e38ab6e7cc).
+
+- [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L10628)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1825](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1825)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6e90be68541a1f51).
+
+- [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11915)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1821](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1821)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_aaadf5865a951636).
+
+- [`document\binary\QCBOREncode_Private_CloseMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L12186)
+
+  Semi-private funcion used by public inline functions. See qcbor_encode.c
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_Private_CloseMapOrArray(pCtx := input_pCtx; uMajorType := input_uMajorType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2591](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2591) · [qcbor_encode.h:2593](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2593)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6f3c03d3c34312da).
+
+- [`document\binary\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L12193)
+
+  Semi-private funcion used by public inline functions. See qcbor_encode.c
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength(pCtx := input_pCtx; uMajorType := input_uMajorType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2597](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2597) · [qcbor_encode.h:2599](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2599)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_406f978d99005a8f).
+
+- [`document\binary\QCBOREncode_Private_OpenMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L12200)
+
+  Semi-private funcion used by public inline functions. See qcbor_encode.c
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_Private_OpenMapOrArray(pCtx := input_pCtx; uMajorType := input_uMajorType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2579](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2579) · [qcbor_encode.h:2581](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2581)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_fd49c6f2eb2ab14c).
+
+- [`document\binary\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L12207)
+
+  Semi-private funcion used by public inline functions. See qcbor_encode.c
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength(pCtx := input_pCtx; uMajorType := input_uMajorType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2585](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2585) · [qcbor_encode.h:2587](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2587)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_44627be16f57cc3d).
+
+- [`document\binary\cbor_encoder_close_container`](../../docs/core_catalog/bindings/document.lm2#L15084)
+
+  Closes the CBOR container (array or map) provided by `containerEncoder` and updates the CBOR stream provided by `encoder.` Both parameters must be the same as were passed to cbor_encoder_create_array() or cbor_encoder_create_map().
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encoder_close_container(parentEncoder := input_parentEncoder; containerEncoder := input_containerEncoder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cborencoder.c:568](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L568) · [cbor.h:272](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L272)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_ff38cfdaaceea25a).
+
+- [`document\binary\cbor_encoder_close_container_checked`](../../docs/core_catalog/bindings/document.lm2#L15090)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encoder_close_container_checked(parentEncoder := input_parentEncoder; containerEncoder := input_containerEncoder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cborencoder_close_container_checked.c:34](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder_close_container_checked.c#L34) · [cbor.h:273](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L273)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_3be371876f420812).
+
+- [`document\binary\cmp_write_array`](../../docs/core_catalog/bindings/document.lm2#L1401)
+
+  Writes an array to the backend.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_array(ctx := input_ctx; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:220](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L220) · [cmp.h:221](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L221)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_798f82f9d92ebb39).
+
+- [`document\binary\cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L1359)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_array16(ctx := input_ctx; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:439](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L439)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_aa08e38259e058c3).
+
+- [`document\binary\cmp_write_array32`](../../docs/core_catalog/bindings/document.lm2#L1407)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_array32(ctx := input_ctx; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:440](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L440)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_c7c04a6f37dcd583).
 
 ### Numbers and booleans
 
@@ -186,49 +2159,681 @@ An encoder writes values and container boundaries in sequence. Close each array 
 | `uTagRequirement` | A format type or semantic tag. In Protocol Buffers, field_number selects a field and wiretype defines its representation. |
 | `nMantissa`, `Mantissa`, `nBase2Exponent`, `nBase10Exponent`, `bIsNegative`, `BigNumber` | Mantissa, sign and exponent for CBOR big numbers/fractions; Base2 and Base10 variants specify the exponent base. |
 
-- [`document\binary\QCBOREncode_AddBigFloat`](../../docs/core_catalog/bindings/document.lm2#L10993)
-- [`document\binary\QCBOREncode_AddBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L12076)
-- [`document\binary\QCBOREncode_AddBool`](../../docs/core_catalog/bindings/document.lm2#L10681) — Add a standard Boolean.
-- [`document\binary\QCBOREncode_AddDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L10981)
-- [`document\binary\QCBOREncode_AddDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L12063)
-- [`document\binary\QCBOREncode_AddDouble`](../../docs/core_catalog/bindings/document.lm2#L10706) — Add a double-precision floating-point number to the encoded output.
-- [`document\binary\QCBOREncode_AddDoubleNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L10711) — Add a double-precision floating-point number without preferred encoding.
-- [`document\binary\QCBOREncode_AddFloat`](../../docs/core_catalog/bindings/document.lm2#L10758) — Add a single-precision floating-point number to the encoded output.
-- [`document\binary\QCBOREncode_AddFloatNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L10763) — Add a single-precision floating-point number without preferred encoding.
-- [`document\binary\QCBOREncode_AddInt64`](../../docs/core_catalog/bindings/document.lm2#L10877) — Add a signed 64-bit integer to the encoded output.
-- [`document\binary\QCBOREncode_AddNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L11889)
-- [`document\binary\QCBOREncode_AddPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L11894)
-- [`document\binary\QCBOREncode_AddTBigFloat`](../../docs/core_catalog/bindings/document.lm2#L13480) — Add a big floating-point number to the encoded output.
-- [`document\binary\QCBOREncode_AddTBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L13604) — Add a big floating-point number with a big number mantissa to the encoded output.
-- [`document\binary\QCBOREncode_AddTDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L13467) — Add a decimal fraction to the encoded output.
-- [`document\binary\QCBOREncode_AddTDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L13590) — Add a decimal fraction with a big number mantissa to the encoded output.
-- [`document\binary\QCBOREncode_AddTNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L13522) — Add a negative big number to the encoded output.
-- [`document\binary\QCBOREncode_AddTPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L13527) — Add a positive big number to the encoded output.
-- [`document\binary\QCBOREncode_AddUInt64`](../../docs/core_catalog/bindings/document.lm2#L13317) — Add an unsigned 64-bit integer to the encoded output.
-- [`document\binary\QCBOREncode_Private_AddPreferredDouble`](../../docs/core_catalog/bindings/document.lm2#L10722)
-- [`document\binary\QCBOREncode_Private_AddPreferredFloat`](../../docs/core_catalog/bindings/document.lm2#L10774)
-- [`document\binary\UsefulOutBuf_AppendDouble`](../../docs/core_catalog/bindings/document.lm2#L10733) — Append a double to the UsefulOutBuf
-- [`document\binary\UsefulOutBuf_AppendFloat`](../../docs/core_catalog/bindings/document.lm2#L10785) — Append a float to the UsefulOutBuf
-- [`document\binary\UsefulOutBuf_AppendUint16`](../../docs/core_catalog/bindings/document.lm2#L13164) — Append an integer to the UsefulOutBuf
-- [`document\binary\UsefulOutBuf_AppendUint32`](../../docs/core_catalog/bindings/document.lm2#L13200) — Append an integer to the UsefulOutBuf
-- [`document\binary\UsefulOutBuf_AppendUint64`](../../docs/core_catalog/bindings/document.lm2#L13339) — Append an integer to the UsefulOutBuf
-- [`document\binary\UsefulOutBuf_InsertDouble`](../../docs/core_catalog/bindings/document.lm2#L10746) — Insert a double into the UsefulOutBuf.
-- [`document\binary\UsefulOutBuf_InsertFloat`](../../docs/core_catalog/bindings/document.lm2#L10798) — Insert a float into the UsefulOutBuf.
-- [`document\binary\UsefulOutBuf_InsertUint16`](../../docs/core_catalog/bindings/document.lm2#L13177) — Insert a 16-bit integer into the UsefulOutBuf.
-- [`document\binary\UsefulOutBuf_InsertUint32`](../../docs/core_catalog/bindings/document.lm2#L13305) — Insert a 32-bit integer into the UsefulOutBuf.
-- [`document\binary\UsefulOutBuf_InsertUint64`](../../docs/core_catalog/bindings/document.lm2#L13368) — Insert a 64-bit integer into the UsefulOutBuf.
-- [`document\binary\cbor_encode_boolean`](../../docs/core_catalog/bindings/document.lm2#L18671)
-- [`document\binary\cbor_encode_double`](../../docs/core_catalog/bindings/document.lm2#L18683)
-- [`document\binary\cbor_encode_float`](../../docs/core_catalog/bindings/document.lm2#L18695)
-- [`document\binary\cbor_encode_float_as_half_float`](../../docs/core_catalog/bindings/document.lm2#L18700)
-- [`document\binary\cbor_encode_floating_point`](../../docs/core_catalog/bindings/document.lm2#L18738)
-- [`document\binary\cbor_encode_half_float`](../../docs/core_catalog/bindings/document.lm2#L18957)
-- [`document\binary\cbor_encode_int`](../../docs/core_catalog/bindings/document.lm2#L18712)
-- [`document\binary\cbor_encode_negative_int`](../../docs/core_catalog/bindings/document.lm2#L18858)
-- [`document\binary\cbor_encode_uint`](../../docs/core_catalog/bindings/document.lm2#L18880)
-- [`document\binary\cmp_write_bool`](../../docs/core_catalog/bindings/document.lm2#L486)
-- [`document\binary\cmp_write_decimal`](../../docs/core_catalog/bindings/document.lm2#L498)
-- [`document\binary\cmp_write_double`](../../docs/core_catalog/bindings/document.lm2#L503)
+- [`document\binary\QCBOREncode_AddBigFloat`](../../docs/core_catalog/bindings/document.lm2#L10888)
+
+  Use QCBOREncode_AddTBigFloat() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBigFloat(pCtx := input_pCtx; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2366](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2366) · [qcbor_encode.h:2368](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2368)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8c3310b3d1c98fb6).
+
+- [`document\binary\QCBOREncode_AddBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L10531)
+
+  Use QCBOREncode_AddTBigFloatBigNum() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBigFloatBigNum(pCtx := input_pCtx; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2386](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2386) · [qcbor_encode.h:2388](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2388)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8db36298ed9b31f1).
+
+- [`document\binary\QCBOREncode_AddBool`](../../docs/core_catalog/bindings/document.lm2#L10544)
+
+  Add a standard Boolean.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBool(pCtx := input_pCtx; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1540](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1540) · [qcbor_encode.h:1551](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1551)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8163573b9a7410f4).
+
+- [`document\binary\QCBOREncode_AddDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L10875)
+
+  Use QCBOREncode_AddTDecimalFraction() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDecimalFraction(pCtx := input_pCtx; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2323](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2323) · [qcbor_encode.h:2325](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2325)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_de03b68b2e90f32d).
+
+- [`document\binary\QCBOREncode_AddDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L10516)
+
+  Use QCBOREncode_AddTDecimalFractionBigNum() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNum(pCtx := input_pCtx; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2343](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2343) · [qcbor_encode.h:2345](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2345)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_67abd936248ab31a).
+
+- [`document\binary\QCBOREncode_AddDouble`](../../docs/core_catalog/bindings/document.lm2#L12512)
+
+  Add a double-precision floating-point number to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDouble(pCtx := input_pCtx; dNum := input_dNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:630](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L630) · [qcbor_encode.h:667](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L667)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_22e9f0f1c56f8760).
+
+- [`document\binary\QCBOREncode_AddDoubleNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12521)
+
+  Add a double-precision floating-point number without preferred encoding.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferred(pCtx := input_pCtx; dNum := input_dNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:699](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L699) · [qcbor_encode.h:714](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L714)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_44f541a9cdb257ab).
+
+- [`document\binary\QCBOREncode_AddFloat`](../../docs/core_catalog/bindings/document.lm2#L12536)
+
+  Add a single-precision floating-point number to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddFloat(pCtx := input_pCtx; fNum := input_fNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:676](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L676) · [qcbor_encode.h:690](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L690)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_599b14a0d22fed9c).
+
+- [`document\binary\QCBOREncode_AddFloatNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12545)
+
+  Add a single-precision floating-point number without preferred encoding.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddFloatNoPreferred(pCtx := input_pCtx; fNum := input_fNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:723](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L723) · [qcbor_encode.h:738](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L738)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f8379f8076741be0).
+
+- [`document\binary\QCBOREncode_AddInt64`](../../docs/core_catalog/bindings/document.lm2#L10655)
+
+  Add a signed 64-bit integer to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddInt64(pCtx := input_pCtx; nNum := input_nNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:489](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L489) · [qcbor_encode.h:530](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L530)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7d4a38de93f55aba).
+
+- [`document\binary\QCBOREncode_AddNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L10386)
+
+  Use QCBOREncode_AddTNegativeBignum() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddNegativeBignum(pCtx := input_pCtx; BigNumber := input_BigNumber)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2308](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2308) · [qcbor_encode.h:2310](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2310)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3ae51b14838e83af).
+
+- [`document\binary\QCBOREncode_AddPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L10393)
+
+  Use QCBOREncode_AddTPositiveBignum() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddPositiveBignum(pCtx := input_pCtx; BigNumber := input_BigNumber)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2292](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2292) · [qcbor_encode.h:2294](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2294)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_e9d11a8d13690ba7).
+
+- [`document\binary\QCBOREncode_AddTBigFloat`](../../docs/core_catalog/bindings/document.lm2#L12453)
+
+  Add a big floating-point number to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTBigFloat(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1171](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1171) · [qcbor_encode.h:1209](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1209)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b7ba66835d6933f7).
+
+- [`document\binary\QCBOREncode_AddTBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L12370)
+
+  Add a big floating-point number with a big number mantissa to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNum(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1229](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1229) · [qcbor_encode.h:1251](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1251)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6ed93b9ce87ba9bb).
+
+- [`document\binary\QCBOREncode_AddTDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L12432)
+
+  Add a decimal fraction to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDecimalFraction(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1067](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1067) · [qcbor_encode.h:1108](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1108)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_5541db1b82b5e91a).
+
+- [`document\binary\QCBOREncode_AddTDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L12350)
+
+  Add a decimal fraction with a big number mantissa to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1128](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1128) · [qcbor_encode.h:1149](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1149)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_36cba87e48d12ce3).
+
+- [`document\binary\QCBOREncode_AddTNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L12259)
+
+  Add a negative big number to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTNegativeBignum(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1026](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1026) · [qcbor_encode.h:1049](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1049)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_469a5eb2fc0558ed).
+
+- [`document\binary\QCBOREncode_AddTPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L12267)
+
+  Add a positive big number to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTPositiveBignum(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:987](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L987) · [qcbor_encode.h:1009](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1009)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_5c76516daae9f2c8).
+
+- [`document\binary\QCBOREncode_AddUInt64`](../../docs/core_catalog/bindings/document.lm2#L12136)
+
+  Add an unsigned 64-bit integer to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddUInt64(pCtx := input_pCtx; uNum := input_uNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:539](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L539) · [qcbor_encode.h:554](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L554)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_bfb5b767ddb4cd21).
+
+- [`document\binary\QCBOREncode_Private_AddPreferredDouble`](../../docs/core_catalog/bindings/document.lm2#L12032)
+
+  Semi-private function for adding a double with preferred encoding. See qcbor_encode.c
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_Private_AddPreferredDouble(pMe := input_pMe; dNum := input_dNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.c:643](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L643) · [qcbor_encode.h:2569](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2569)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a8b3ab26eaa1c3a4).
+
+- [`document\binary\QCBOREncode_Private_AddPreferredFloat`](../../docs/core_catalog/bindings/document.lm2#L12045)
+
+  Semi-private function for adding a float with preferred encoding. See qcbor_encode.c
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_Private_AddPreferredFloat(pMe := input_pMe; fNum := input_fNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.c:660](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L660) · [qcbor_encode.h:2574](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2574)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_26edc01e051e9057).
+
+- [`document\binary\UsefulOutBuf_AppendDouble`](../../docs/core_catalog/bindings/document.lm2#L13010)
+
+  Append a `double` to the `UsefulOutBuf`
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_AppendDouble(pUOutBuf := input_pUOutBuf; d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:1235](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1235) · [UsefulBuf.h:1246](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1246)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_43b50ed29bf0b49d).
+
+- [`document\binary\UsefulOutBuf_AppendFloat`](../../docs/core_catalog/bindings/document.lm2#L13039)
+
+  Append a `float` to the `UsefulOutBuf`
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_AppendFloat(pUOutBuf := input_pUOutBuf; f := input_f)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:1220](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1220) · [UsefulBuf.h:1231](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1231)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_92ff907c5b7ee3e9).
+
+- [`document\binary\UsefulOutBuf_AppendUint16`](../../docs/core_catalog/bindings/document.lm2#L12893)
+
+  Append an integer to the `UsefulOutBuf`
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_AppendUint16(pUOutBuf := input_pUOutBuf; uInteger16 := input_uInteger16)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:1174](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1174) · [UsefulBuf.h:1185](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1185)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_020a5200f25c469d).
+
+- [`document\binary\UsefulOutBuf_AppendUint32`](../../docs/core_catalog/bindings/document.lm2#L12923)
+
+  Append an integer to the `UsefulOutBuf`
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_AppendUint32(pUOutBuf := input_pUOutBuf; uInteger32 := input_uInteger32)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:1189](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1189) · [UsefulBuf.h:1200](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1200)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a5e96707dee58d99).
+
+- [`document\binary\UsefulOutBuf_AppendUint64`](../../docs/core_catalog/bindings/document.lm2#L12953)
+
+  Append an integer to the `UsefulOutBuf`
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_AppendUint64(pUOutBuf := input_pUOutBuf; uInteger64 := input_uInteger64)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:1204](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1204) · [UsefulBuf.h:1215](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1215)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_43f3c6950eea39d3).
+
+- [`document\binary\UsefulOutBuf_InsertDouble`](../../docs/core_catalog/bindings/document.lm2#L13026)
+
+  Insert a `double` into the `UsefulOutBuf`.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_InsertDouble(pUOutBuf := input_pUOutBuf; d := input_d; uPos := input_uPos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:1105](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1105) · [UsefulBuf.h:1117](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1117)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a9bb2aaad58365c0).
+
+- [`document\binary\UsefulOutBuf_InsertFloat`](../../docs/core_catalog/bindings/document.lm2#L13055)
+
+  Insert a `float` into the `UsefulOutBuf`.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_InsertFloat(pUOutBuf := input_pUOutBuf; f := input_f; uPos := input_uPos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:1088](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1088) · [UsefulBuf.h:1100](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1100)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6c88abef91a03ab9).
+
+- [`document\binary\UsefulOutBuf_InsertUint16`](../../docs/core_catalog/bindings/document.lm2#L12909)
+
+  Insert a 16-bit integer into the `UsefulOutBuf`.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_InsertUint16(pUOutBuf := input_pUOutBuf; uInteger16 := input_uInteger16; uPos := input_uPos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:1036](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1036) · [UsefulBuf.h:1048](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1048)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_623b83dc39a1f833).
+
+- [`document\binary\UsefulOutBuf_InsertUint32`](../../docs/core_catalog/bindings/document.lm2#L12939)
+
+  Insert a 32-bit integer into the `UsefulOutBuf`.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_InsertUint32(pUOutBuf := input_pUOutBuf; uInteger32 := input_uInteger32; uPos := input_uPos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:1053](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1053) · [UsefulBuf.h:1065](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1065)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b33894a3c4c3c0b3).
+
+- [`document\binary\UsefulOutBuf_InsertUint64`](../../docs/core_catalog/bindings/document.lm2#L12969)
+
+  Insert a 64-bit integer into the `UsefulOutBuf`.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_InsertUint64(pUOutBuf := input_pUOutBuf; uInteger64 := input_uInteger64; uPos := input_uPos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:1070](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1070) · [UsefulBuf.h:1082](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1082)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_931f2cbf7894f92a).
+
+- [`document\binary\cbor_encode_boolean`](../../docs/core_catalog/bindings/document.lm2#L15056)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encode_boolean(encoder := input_encoder; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cbor.h:255](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L255)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_fd9b235559a8a400).
+
+- [`document\binary\cbor_encode_double`](../../docs/core_catalog/bindings/document.lm2#L15214)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encode_double(encoder := input_encoder; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cbor.h:267](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L267)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_2ec45fef08afa3c8).
+
+- [`document\binary\cbor_encode_float`](../../docs/core_catalog/bindings/document.lm2#L15226)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encode_float(encoder := input_encoder; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cbor.h:265](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L265)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_667e2f5d3be5a8fa).
+
+- [`document\binary\cbor_encode_float_as_half_float`](../../docs/core_catalog/bindings/document.lm2#L15232)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encode_float_as_half_float(encoder := input_encoder; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cbor.h:264](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L264)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_5ad9e83294d022bc).
+
+- [`document\binary\cbor_encode_floating_point`](../../docs/core_catalog/bindings/document.lm2#L15044)
+
+  Appends the floating-point value of type `fpType` and pointed to by \a value to the CBOR stream provided by `encoder.` The value of `fpType` must be one of CborHalfFloatType, CborFloatType or CborDoubleType, otherwise the behavior of this function is undefined.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encode_floating_point(encoder := input_encoder; fpType := input_fpType; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cborencoder.c:398](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L398) · [cbor.h:252](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L252)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_7a72603aae96a3cf).
+
+- [`document\binary\cbor_encode_half_float`](../../docs/core_catalog/bindings/document.lm2#L15163)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encode_half_float(encoder := input_encoder; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cbor.h:262](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L262)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_516d0e40f68be172).
+
+- [`document\binary\cbor_encode_int`](../../docs/core_catalog/bindings/document.lm2#L15069)
+
+  Appends the signed 64-bit integer `value` to the CBOR stream provided by encoder.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encode_int(encoder := input_encoder; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cborencoder.c:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L366) · [cbor.h:244](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L244)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_870a3e6cf75adef5).
+
+- [`document\binary\cbor_encode_negative_int`](../../docs/core_catalog/bindings/document.lm2#L15177)
+
+  Appends the negative 64-bit integer whose absolute value is \a absolute_value to the CBOR stream provided by `encoder.`
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encode_negative_int(encoder := input_encoder; absolute_value := input_absolute_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cborencoder.c:353](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L353) · [cbor.h:245](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L245)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_804ef0db8e4520bf).
+
+- [`document\binary\cbor_encode_uint`](../../docs/core_catalog/bindings/document.lm2#L15189)
+
+  Appends the unsigned 64-bit integer `value` to the CBOR stream provided by encoder.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encode_uint(encoder := input_encoder; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cborencoder.c:342](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L342) · [cbor.h:243](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L243)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_0b001572144f2387).
+
+- [`document\binary\cmp_write_bool`](../../docs/core_catalog/bindings/document.lm2#L908)
+
+  Writes a boolean value to the backend
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_bool(ctx := input_ctx; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:173](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L173) · [cmp.h:174](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L174)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_b784a2e284b05fc3).
+
+- [`document\binary\cmp_write_decimal`](../../docs/core_catalog/bindings/document.lm2#L1566)
+
+  Writes a floating-point value (either single or double-precision) to the backend
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_decimal(ctx := input_ctx; d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:156](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L156) · [cmp.h:161](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L161)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_28824b8a4487b1d1).
+
+- [`document\binary\cmp_write_double`](../../docs/core_catalog/bindings/document.lm2#L1572)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_double(ctx := input_ctx; d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:419](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L419)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_bcd5e61b1a8445df).
 
 ### Strings, bytes and special values
 
@@ -239,77 +2844,1175 @@ An encoder writes values and container boundaries in sequence. Close each array 
 | `size`, `len`, `slen`, `length`, `uPos`, `uStart` | A container element count or string-data length; UsefulOutBuf positions and lengths are measured in bytes. |
 | `type`, `uTagRequirement`, `uTag`, `tag` | A format type or semantic tag. In Protocol Buffers, field_number selects a field and wiretype defines its representation. |
 
-- [`document\binary\QCBOREncode_AddB64Text`](../../docs/core_catalog/bindings/document.lm2#L11873)
-- [`document\binary\QCBOREncode_AddB64URLText`](../../docs/core_catalog/bindings/document.lm2#L11878)
-- [`document\binary\QCBOREncode_AddBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L11905)
-- [`document\binary\QCBOREncode_AddBytes`](../../docs/core_catalog/bindings/document.lm2#L11910) — Add a byte string to the encoded output.
-- [`document\binary\QCBOREncode_AddBytesLenOnly`](../../docs/core_catalog/bindings/document.lm2#L11915)
-- [`document\binary\QCBOREncode_AddDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L10810)
-- [`document\binary\QCBOREncode_AddDateString`](../../docs/core_catalog/bindings/document.lm2#L14371)
-- [`document\binary\QCBOREncode_AddMIMEData`](../../docs/core_catalog/bindings/document.lm2#L11937)
-- [`document\binary\QCBOREncode_AddNULL`](../../docs/core_catalog/bindings/document.lm2#L14053) — Add a NULL to the encoded output.
-- [`document\binary\QCBOREncode_AddSZString`](../../docs/core_catalog/bindings/document.lm2#L14616) — Add a UTF-8 text string to the encoded output.
-- [`document\binary\QCBOREncode_AddSimple`](../../docs/core_catalog/bindings/document.lm2#L13406) — Add a simple value.
-- [`document\binary\QCBOREncode_AddTB64Text`](../../docs/core_catalog/bindings/document.lm2#L13505) — Add Base64-encoded text to encoded output.
-- [`document\binary\QCBOREncode_AddTB64URLText`](../../docs/core_catalog/bindings/document.lm2#L13510) — Add base64url encoded data to encoded output.
-- [`document\binary\QCBOREncode_AddTBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L13539) — Add a binary UUID to the encoded output.
-- [`document\binary\QCBOREncode_AddTDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L13441) — Add an epoch-based date.
-- [`document\binary\QCBOREncode_AddTDateString`](../../docs/core_catalog/bindings/document.lm2#L13744) — Add an RFC 3339 date string
-- [`document\binary\QCBOREncode_AddTDaysEpoch`](../../docs/core_catalog/bindings/document.lm2#L13453) — Add an epoch-based day-count date.
-- [`document\binary\QCBOREncode_AddTDaysString`](../../docs/core_catalog/bindings/document.lm2#L13749) — Add a date-only string.
-- [`document\binary\QCBOREncode_AddTMIMEData`](../../docs/core_catalog/bindings/document.lm2#L13551) — MIME encoded data to the encoded output.
-- [`document\binary\QCBOREncode_AddTURI`](../../docs/core_catalog/bindings/document.lm2#L13575) — Add a text URI to the encoded output.
-- [`document\binary\QCBOREncode_AddTag`](../../docs/core_catalog/bindings/document.lm2#L13328) — Add a tag number.
-- [`document\binary\QCBOREncode_AddText`](../../docs/core_catalog/bindings/document.lm2#L11970) — Add a UTF-8 text string to the encoded output.
-- [`document\binary\QCBOREncode_AddURI`](../../docs/core_catalog/bindings/document.lm2#L11981)
-- [`document\binary\QCBOREncode_BstrWrap`](../../docs/core_catalog/bindings/document.lm2#L14063) — Indicate start of encoded CBOR to be wrapped in a bstr.
-- [`document\binary\QCBOREncode_CancelBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L14068) — Cancel byte string wrapping.
-- [`document\binary\QCBOREncode_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14098) — Indicate whether the output storage buffer is NULL.
-- [`document\binary\QCBOREncode_SubString`](../../docs/core_catalog/bindings/document.lm2#L13057) — Get a substring of encoded CBOR for cryptographic hash
-- [`document\binary\UsefulOutBuf_AppendByte`](../../docs/core_catalog/bindings/document.lm2#L13428) — Append a byte to the UsefulOutBuf
-- [`document\binary\UsefulOutBuf_AppendString`](../../docs/core_catalog/bindings/document.lm2#L14770) — Append a NULL-terminated string to the UsefulOutBuf
-- [`document\binary\UsefulOutBuf_InsertByte`](../../docs/core_catalog/bindings/document.lm2#L13832) — Insert a byte into the UsefulOutBuf.
-- [`document\binary\UsefulOutBuf_InsertString`](../../docs/core_catalog/bindings/document.lm2#L12460) — Insert a NULL-terminated string into the UsefulOutBuf.
-- [`document\binary\base64_encode_binary`](../../docs/core_catalog/bindings/document.lm2#L390) — Encode binary data as Base64.
-- [`document\binary\decode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L43) — Convert base16 (hex) to binary data.
-- [`document\binary\decode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L53) — Convert base32 or base32hex with or without padding to binary data.
-- [`document\binary\decode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L63) — Convert base64 or base64url with or without padding to binary data.
-- [`document\binary\encode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L73) — Convert binary data to base16 (hex).
-- [`document\binary\encode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L83) — Convert binary data to base32.
-- [`document\binary\encode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L93) — Convert binary data to base64.
-- [`document\binary\pdecode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L112) — Convert base16 (hex) to binary data, and return the results from a pool.
-- [`document\binary\pdecode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L122) — Convert base32 or base32hex with or without padding to binary data, and return the results from a pool.
-- [`document\binary\pdecode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L132) — Convert base64 or base64url with or without padding to binary data, and return the results from a pool.
-- [`document\binary\pencode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L142) — Convert binary data to base16 (hex), and return the results from a pool.
-- [`document\binary\pencode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L152) — Convert binary data to base32, and return the results from a pool.
-- [`document\binary\pencode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L162) — Convert binary data to base64, and return the results from a pool.
-- [`document\binary\cbor_encode_byte_string`](../../docs/core_catalog/bindings/document.lm2#L18776)
-- [`document\binary\cbor_encode_null`](../../docs/core_catalog/bindings/document.lm2#L18914)
-- [`document\binary\cbor_encode_simple_value`](../../docs/core_catalog/bindings/document.lm2#L18892)
-- [`document\binary\cbor_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L18869)
-- [`document\binary\cbor_encode_text_string`](../../docs/core_catalog/bindings/document.lm2#L18781)
-- [`document\binary\cbor_encode_text_stringz`](../../docs/core_catalog/bindings/document.lm2#L18946)
-- [`document\binary\cbor_encode_undefined`](../../docs/core_catalog/bindings/document.lm2#L18919)
-- [`document\binary\cbor_encoder_get_extra_bytes_needed`](../../docs/core_catalog/bindings/document.lm2#L18924)
-- [`document\binary\cbor_value_finish_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L19090)
-- [`document\binary\cmp_write_bin`](../../docs/core_catalog/bindings/document.lm2#L804)
-- [`document\binary\cmp_write_bin16`](../../docs/core_catalog/bindings/document.lm2#L786)
-- [`document\binary\cmp_write_bin16_marker`](../../docs/core_catalog/bindings/document.lm2#L887)
-- [`document\binary\cmp_write_bin32`](../../docs/core_catalog/bindings/document.lm2#L809)
-- [`document\binary\cmp_write_bin32_marker`](../../docs/core_catalog/bindings/document.lm2#L930)
-- [`document\binary\cmp_write_bin8`](../../docs/core_catalog/bindings/document.lm2#L849)
-- [`document\binary\cmp_write_bin8_marker`](../../docs/core_catalog/bindings/document.lm2#L1027)
-- [`document\binary\cmp_write_bin_marker`](../../docs/core_catalog/bindings/document.lm2#L935)
-- [`document\binary\cmp_write_ext`](../../docs/core_catalog/bindings/document.lm2#L707)
-- [`document\binary\cmp_write_ext16`](../../docs/core_catalog/bindings/document.lm2#L675)
-- [`document\binary\cmp_write_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L661)
-- [`document\binary\cmp_write_ext32`](../../docs/core_catalog/bindings/document.lm2#L712)
-- [`document\binary\cmp_write_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L688)
-- [`document\binary\cmp_write_ext8`](../../docs/core_catalog/bindings/document.lm2#L739)
-- [`document\binary\cmp_write_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L725)
-- [`document\binary\cmp_write_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L693)
-- [`document\binary\cmp_write_fixext1`](../../docs/core_catalog/bindings/document.lm2#L628)
-- [`document\binary\cmp_write_fixext16`](../../docs/core_catalog/bindings/document.lm2#L633)
+- [`document\binary\QCBOREncode_AddB64Text`](../../docs/core_catalog/bindings/document.lm2#L10368)
+
+  Use QCBOREncode_AddTB64Text() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddB64Text(pCtx := input_pCtx; B64Text := input_B64Text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2422](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2422) · [qcbor_encode.h:2424](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2424)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a616d2201b55f6ca).
+
+- [`document\binary\QCBOREncode_AddB64URLText`](../../docs/core_catalog/bindings/document.lm2#L10375)
+
+  Use QCBOREncode_AddTB64URLText() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddB64URLText(pCtx := input_pCtx; B64Text := input_B64Text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2434](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2434) · [qcbor_encode.h:2436](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2436)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_64240c88dd3bdd07).
+
+- [`document\binary\QCBOREncode_AddBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L10404)
+
+  Use QCBOREncode_AddTBinaryUUID() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBinaryUUID(pCtx := input_pCtx; Bytes := input_Bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2280](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2280) · [qcbor_encode.h:2282](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2282)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b3c4a47ced47db59).
+
+- [`document\binary\QCBOREncode_AddBytes`](../../docs/core_catalog/bindings/document.lm2#L10413)
+
+  Add a byte string to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBytes(pCtx := input_pCtx; Bytes := input_Bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:868](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L868) · [qcbor_encode.h:882](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L882)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_123eb2a2fe9749e8).
+
+- [`document\binary\QCBOREncode_AddBytesLenOnly`](../../docs/core_catalog/bindings/document.lm2#L10428)
+
+  Semi-private method to add only the type and length of a byte string.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddBytesLenOnly(pCtx := input_pCtx; Bytes := input_Bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2637](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2637) · [qcbor_encode.h:2662](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2662)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_da18987150e50bfc).
+
+- [`document\binary\QCBOREncode_AddDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L10582)
+
+  Use QCBOREncode_AddTDateEpoch() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDateEpoch(pCtx := input_pCtx; nDate := input_nDate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2264](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2264) · [qcbor_encode.h:2266](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2266)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_e7c7fa8af9fc6ed3).
+
+- [`document\binary\QCBOREncode_AddDateString`](../../docs/core_catalog/bindings/document.lm2#L11820)
+
+  Use QCBOREncode_AddTDateString() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddDateString(pCtx := input_pCtx; szDate := input_szDate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2482](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2482) · [qcbor_encode.h:2484](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2484)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_552b731ae8681f2c).
+
+- [`document\binary\QCBOREncode_AddMIMEData`](../../docs/core_catalog/bindings/document.lm2#L10455)
+
+  Use QCBOREncode_AddTMIMEData() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddMIMEData(pCtx := input_pCtx; MIMEData := input_MIMEData)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2466](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2466) · [qcbor_encode.h:2468](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2468)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2825120695121111).
+
+- [`document\binary\QCBOREncode_AddNULL`](../../docs/core_catalog/bindings/document.lm2#L13283)
+
+  Add a NULL to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddNULL(pCtx := input_pCtx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1560](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1560) · [qcbor_encode.h:1573](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1573)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_50773885ba193c4d).
+
+- [`document\binary\QCBOREncode_AddSZString`](../../docs/core_catalog/bindings/document.lm2#L11926)
+
+  Add a UTF-8 text string to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddSZString(pCtx := input_pCtx; szString := input_szString)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:611](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L611) · [qcbor_encode.h:620](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L620)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ae049ff88c80597f).
+
+- [`document\binary\QCBOREncode_AddSimple`](../../docs/core_catalog/bindings/document.lm2#L12123)
+
+  Add a simple value.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddSimple(pCtx := input_pCtx; uNum := input_uNum)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1606](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1606) · [qcbor_encode.h:1625](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1625)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_11786bd6aa0f684a).
+
+- [`document\binary\QCBOREncode_AddTB64Text`](../../docs/core_catalog/bindings/document.lm2#L12236)
+
+  Add Base64-encoded text to encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTB64Text(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1313](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1313) · [qcbor_encode.h:1328](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1328)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_9c53e670c0032226).
+
+- [`document\binary\QCBOREncode_AddTB64URLText`](../../docs/core_catalog/bindings/document.lm2#L12246)
+
+  Add base64url encoded data to encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTB64URLText(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1345](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1345) · [qcbor_encode.h:1361](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1361)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b4d69e1d64986e22).
+
+- [`document\binary\QCBOREncode_AddTBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L12282)
+
+  Add a binary UUID to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTBinaryUUID(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; Bytes := input_Bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:954](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L954) · [qcbor_encode.h:970](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L970)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3553f495834444ec).
+
+- [`document\binary\QCBOREncode_AddTDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L12394)
+
+  Add an epoch-based date.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDateEpoch(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; nDate := input_nDate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:775](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L775) · [qcbor_encode.h:810](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L810)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_65e617a5631f727e).
+
+- [`document\binary\QCBOREncode_AddTDateString`](../../docs/core_catalog/bindings/document.lm2#L12473)
+
+  Add an RFC 3339 date string
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDateString(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1456](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1456) · [qcbor_encode.h:1480](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1480)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ee6cb086fff05157).
+
+- [`document\binary\QCBOREncode_AddTDaysEpoch`](../../docs/core_catalog/bindings/document.lm2#L12411)
+
+  Add an epoch-based day-count date.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDaysEpoch(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; nDays := input_nDays)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:830](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L830) · [qcbor_encode.h:849](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L849)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ebd59f7fcb0761ea).
+
+- [`document\binary\QCBOREncode_AddTDaysString`](../../docs/core_catalog/bindings/document.lm2#L12487)
+
+  Add a date-only string.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTDaysString(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1497](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1497) · [qcbor_encode.h:1523](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1523)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f0a3b53923ac2f85).
+
+- [`document\binary\QCBOREncode_AddTMIMEData`](../../docs/core_catalog/bindings/document.lm2#L12297)
+
+  MIME encoded data to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTMIMEData(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; MIMEData := input_MIMEData)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1410](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1410) · [qcbor_encode.h:1439](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1439)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f776ee8e2d65153d).
+
+- [`document\binary\QCBOREncode_AddTURI`](../../docs/core_catalog/bindings/document.lm2#L12328)
+
+  Add a text URI to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTURI(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; URI := input_URI)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1276](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1276) · [qcbor_encode.h:1296](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1296)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_cdd691ed25ea22df).
+
+- [`document\binary\QCBOREncode_AddTag`](../../docs/core_catalog/bindings/document.lm2#L12154)
+
+  Add a tag number.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTag(pCtx := input_pCtx; uTag := input_uTag)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:748](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L748) · [qcbor_encode.h:772](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L772)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_9c30bd0346293e21).
+
+- [`document\binary\QCBOREncode_AddText`](../../docs/core_catalog/bindings/document.lm2#L10489)
+
+  Add a UTF-8 text string to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddText(pCtx := input_pCtx; Text := input_Text)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:563](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L563) · [qcbor_encode.h:602](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L602)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_03cbea4c681446d9).
+
+- [`document\binary\QCBOREncode_AddURI`](../../docs/core_catalog/bindings/document.lm2#L10500)
+
+  Use QCBOREncode_AddTURI() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddURI(pCtx := input_pCtx; URI := input_URI)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2410](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2410) · [qcbor_encode.h:2412](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2412)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6c9e7ce7c1aacb3c).
+
+- [`document\binary\QCBOREncode_BstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13311)
+
+  Indicate start of encoded CBOR to be wrapped in a bstr.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_BstrWrap(pCtx := input_pCtx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1845](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1845) · [qcbor_encode.h:1877](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1877)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7c62738cdbecb7e2).
+
+- [`document\binary\QCBOREncode_CancelBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13320)
+
+  Cancel byte string wrapping.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_CancelBstrWrap(pCtx := input_pCtx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.c:963](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L963) · [qcbor_encode.h:1928](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1928)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1ac16fb0aea0aec7).
+
+- [`document\binary\QCBOREncode_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L13250)
+
+  Indicate whether the output storage buffer is NULL.
+
+  **Result:** 1 if the output buffer is `NULL.`
+
+  As described in QCBOREncode_Init(), `Storage.ptr` may be give as `NULL`
+  for output size calculation. This returns 1 when that is the true, and 0 if not.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_IsBufferNULL(pCtx := input_pCtx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2066](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2066) · [qcbor_encode.h:2077](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2077)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c6a797e5dae0ace3).
+
+- [`document\binary\QCBOREncode_SubString`](../../docs/core_catalog/bindings/document.lm2#L12072)
+
+  Get a substring of encoded CBOR for cryptographic hash
+
+  **Result:** Pointer and length of of substring.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_SubString(pCtx := input_pCtx; uStart := input_uStart)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.c:1098](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L1098) · [qcbor_encode.h:2148](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2148)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_5b5ac1f25193aeb2).
+
+- [`document\binary\UsefulOutBuf_AppendByte`](../../docs/core_catalog/bindings/document.lm2#L12982)
+
+  Append a byte to the `UsefulOutBuf`
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_AppendByte(pUOutBuf := input_pUOutBuf; byte := input_byte)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:1161](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1161) · [UsefulBuf.h:1170](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1170)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3547bba9b6f8d936).
+
+- [`document\binary\UsefulOutBuf_AppendString`](../../docs/core_catalog/bindings/document.lm2#L12816)
+
+  Append a NULL-terminated string to the `UsefulOutBuf`
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_AppendString(pUOutBuf := input_pUOutBuf; szString := input_szString)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:1151](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1151) · [UsefulBuf.h:1157](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1157)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_135389ac075ec40d).
+
+- [`document\binary\UsefulOutBuf_InsertByte`](../../docs/core_catalog/bindings/document.lm2#L12997)
+
+  Insert a byte into the `UsefulOutBuf`.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_InsertByte(pUOutBuf := input_pUOutBuf; byte := input_byte; uPos := input_uPos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:1021](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1021) · [UsefulBuf.h:1031](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1031)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f169a66743292d86).
+
+- [`document\binary\UsefulOutBuf_InsertString`](../../docs/core_catalog/bindings/document.lm2#L12830)
+
+  Insert a NULL-terminated string into the UsefulOutBuf.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_InsertString(pUOutBuf := input_pUOutBuf; szString := input_szString; uPos := input_uPos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:1009](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1009) · [UsefulBuf.h:1016](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1016)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2aaf62a764bd359c).
+
+- [`document\binary\base64_encode_binary`](../../docs/core_catalog/bindings/document.lm2#L589)
+
+  Encode an EBCDIC string using base64encoding.
+
+  **Result:** the length of the encoded string
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr_util\base64_encode_binary(coded_dst := input_coded_dst; plain_src := input_plain_src; len_plain_src := input_len_plain_src)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_base64.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_base64.h#L72) · [apr_base64.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_base64.h#L79)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_fbd6edc84e2fb2f8).
+
+- [`document\binary\decode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L65)
+
+  Convert base16 (hex) to binary data.
+
+  **Result:** APR_SUCCESS, or APR_EINVAL if `slen` is not APR_ENCODE_STRING and
+  negative, or APR_NOTFOUND if `dest` is not NULL and `src` is NULL, or
+  APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
+  APR_ENCODE_STRING) is too big to decode, or APR_EINCOMPLETE if the source
+  length (based on `slen` or APR_ENCODE_STRING) is invalid for a base16
+  encoding, or APR_BADCH if a non base16 character is present and
+  APR_ENCODE_RELAXED is not specified.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\decode_base16_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L585) · [apr_encode.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L606)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4c9205777c369a1b).
+
+- [`document\binary\decode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L85)
+
+  Convert base32 or base32hex with or without padding to binary data.
+
+  **Result:** APR_SUCCESS, or APR_EINVAL if `slen` is not APR_ENCODE_STRING and
+  negative, or APR_NOTFOUND if `dest` is not NULL and `src` is NULL, or
+  APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
+  APR_ENCODE_STRING) is too big to decode, or APR_EINCOMPLETE if the source
+  length (based on `slen` or APR_ENCODE_STRING) is invalid for a base32
+  encoding, or APR_BADCH if a non base32 character is present and
+  APR_ENCODE_RELAXED is not specified.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\decode_base32_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L421) · [apr_encode.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L442)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_caef99ffcca2ed3c).
+
+- [`document\binary\decode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L105)
+
+  Convert base64 or base64url with or without padding to binary data.
+
+  **Result:** APR_SUCCESS, or APR_EINVAL if `slen` is not APR_ENCODE_STRING and
+  negative, or APR_NOTFOUND if `dest` is not NULL and `src` is NULL, or
+  APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
+  APR_ENCODE_STRING) is too big to decode, or APR_EINCOMPLETE if the source
+  length (based on `slen` or APR_ENCODE_STRING) is invalid for a base64
+  encoding, or APR_BADCH if a non base64 character is present and
+  APR_ENCODE_RELAXED is not specified.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\decode_base64_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L253) · [apr_encode.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L275)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_83e08e9cb4cb5d5d).
+
+- [`document\binary\encode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L441)
+
+  Convert binary data to base16 (hex).
+
+  **Result:** APR_SUCCESS, or APR_EINVAL if `slen` is negative, or APR_NOTFOUND
+  if `dest` is not NULL and `src` is NULL, or APR_ENOSPC if `dest` is NULL
+  and the source length (based on `slen` or APR_ENCODE_STRING) is too big to
+  encode.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\encode_base16_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L504) · [apr_encode.h:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L520)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_707f4b5ed133e322).
+
+- [`document\binary\encode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L457)
+
+  Convert binary data to base32.
+
+  **Result:** APR_SUCCESS, or APR_EINVAL if `slen` is negative, or APR_NOTFOUND
+  if `dest` is not NULL and `src` is NULL, or APR_ENOSPC if `dest` is NULL
+  and the source length (based on `slen` or APR_ENCODE_STRING) is too big to
+  encode.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\encode_base32_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L340) · [apr_encode.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L357)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_05475446fd031b31).
+
+- [`document\binary\encode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L474)
+
+  Convert binary data to base64.
+
+  **Result:** APR_SUCCESS, or APR_EINVAL if `slen` is negative, or APR_NOTFOUND
+  if `dest` is not NULL and `src` is NULL, or APR_ENOSPC if `dest` is NULL
+  and the source length (based on `slen` or APR_ENCODE_STRING) is too big to
+  encode.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\encode_base64_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L170) · [apr_encode.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L188)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4bddd0d97753e159).
+
+- [`document\binary\pdecode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L221)
+
+  Convert base16 (hex) to binary data, and return the results from a pool.
+
+  **Result:** A NUL terminated string allocated from the pool on success,
+  or NULL if src is NULL or allocation failed or the decoding is not
+  possible (see apr_decode_base16_binary errors).
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\pdecode_base16_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L627) · [apr_encode.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L641)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cca1eb2b12f2f6c2).
+
+- [`document\binary\pdecode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L235)
+
+  Convert base32 or base32hex with or without padding to binary data, and return the results from a pool.
+
+  **Result:** A NUL terminated string allocated from the pool on success,
+  or NULL if src is NULL or allocation failed or the decoding is not
+  possible (see apr_decode_base32_binary errors).
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\pdecode_base32_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L464) · [apr_encode.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L479)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4c71e00d05c83701).
+
+- [`document\binary\pdecode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L249)
+
+  Convert base64 or base64url with or without padding to binary data, and return the results from a pool.
+
+  **Result:** A NUL terminated string allocated from the pool on success,
+  or NULL if src is NULL or allocation failed or the decoding is not
+  possible (see apr_decode_base64_binary errors).
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\pdecode_base64_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L298) · [apr_encode.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L314)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ce384f583f23f9e5).
+
+- [`document\binary\pencode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L271)
+
+  Convert binary data to base16 (hex), and return the results from a pool.
+
+  **Result:** A NUL terminated string allocated from the pool on success,
+  or NULL if src is NULL or allocation failed or the encoding is not
+  possible (see apr_encode_base16_binary errors).
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\pencode_base16_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L543) · [apr_encode.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L557)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5e8dd1c9282f3be7).
+
+- [`document\binary\pencode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L284)
+
+  Convert binary data to base32, and return the results from a pool.
+
+  **Result:** A NUL terminated string allocated from the pool on success,
+  or NULL if src is NULL or allocation failed or the encoding is not
+  possible (see apr_encode_base32_binary errors).
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\pencode_base32_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L379) · [apr_encode.h:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L393)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_df90b5125e8ec03f).
+
+- [`document\binary\pencode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L298)
+
+  Convert binary data to base64, and return the results from a pool.
+
+  **Result:** A NUL terminated string allocated from the pool on success,
+  or NULL if src is NULL or allocation failed or the encoding is not
+  possible (see apr_encode_base64_binary errors).
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\pencode_base64_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L210) · [apr_encode.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L225)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8403892f34d54a45).
+
+- [`document\binary\cbor_encode_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15151)
+
+  Appends the byte string `string` of length `length` to the CBOR stream provided by `encoder.` CBOR byte strings are arbitrary raw data.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encode_byte_string(encoder := input_encoder; string := input_string; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cborencoder.c:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L457) · [cbor.h:251](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L251)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_9897ab74852ae1c3).
+
+- [`document\binary\cbor_encode_null`](../../docs/core_catalog/bindings/document.lm2#L15351)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encode_null(encoder := input_encoder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cbor.h:257](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L257)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_0c319438c6713f6e).
+
+- [`document\binary\cbor_encode_simple_value`](../../docs/core_catalog/bindings/document.lm2#L15202)
+
+  Appends the CBOR Simple Type of value `value` to the CBOR stream provided by encoder.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encode_simple_value(encoder := input_encoder; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cborencoder.c:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L381) · [cbor.h:246](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L246)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_f09bcc52bab29783).
+
+- [`document\binary\cbor_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L15027)
+
+  Appends the CBOR tag `tag` to the CBOR stream provided by `encoder.`
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encode_tag(encoder := input_encoder; tag := input_tag)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cborencoder.c:427](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L427) · [cbor.h:247](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L247)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_3c731a0a6687cfab).
+
+- [`document\binary\cbor_encode_text_string`](../../docs/core_catalog/bindings/document.lm2#L15118)
+
+  Appends the text string `string` of length `length` to the CBOR stream provided by `encoder.` CBOR requires that `string` be valid UTF-8, but TinyCBOR makes no verification of correctness.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encode_text_string(encoder := input_encoder; string := input_string; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cborencoder.c:468](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L468) · [cbor.h:248](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L248)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_0a4e4e1df444fd28).
+
+- [`document\binary\cbor_encode_text_stringz`](../../docs/core_catalog/bindings/document.lm2#L15102)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encode_text_stringz(encoder := input_encoder; string := input_string)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cbor.h:249](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L249)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_2c514d2518f2afbb).
+
+- [`document\binary\cbor_encode_undefined`](../../docs/core_catalog/bindings/document.lm2#L15356)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encode_undefined(encoder := input_encoder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cbor.h:259](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L259)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_e7f2f7406fd20a8b).
+
+- [`document\binary\cbor_encoder_get_extra_bytes_needed`](../../docs/core_catalog/bindings/document.lm2#L14443)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(encoder := input_encoder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cbor.h:285](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L285)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_a902960495df5f9d).
+
+- [`document\binary\cbor_value_finish_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L15404)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_value_finish_string_iteration(value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cbor.h:541](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L541)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_fe4672b56ff872cf).
+
+- [`document\binary\cmp_write_bin`](../../docs/core_catalog/bindings/document.lm2#L1315)
+
+  Writes binary data to the backend
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_bin(ctx := input_ctx; data := input_data; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:211](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L211) · [cmp.h:212](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L212)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_f7319ee4b9eb8076).
+
+- [`document\binary\cmp_write_bin16`](../../docs/core_catalog/bindings/document.lm2#L1300)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_bin16(ctx := input_ctx; data := input_data; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:434](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L434)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_cd257871b9acd186).
+
+- [`document\binary\cmp_write_bin16_marker`](../../docs/core_catalog/bindings/document.lm2#L1365)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_bin16_marker(ctx := input_ctx; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:433](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L433)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_d69dafc0201525dd).
+
+- [`document\binary\cmp_write_bin32`](../../docs/core_catalog/bindings/document.lm2#L1322)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_bin32(ctx := input_ctx; data := input_data; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:436](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L436)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_cab43d4d75b94f6b).
+
+- [`document\binary\cmp_write_bin32_marker`](../../docs/core_catalog/bindings/document.lm2#L1413)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_bin32_marker(ctx := input_ctx; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:435](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L435)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_529e6dbe75ce9b71).
+
+- [`document\binary\cmp_write_bin8`](../../docs/core_catalog/bindings/document.lm2#L1336)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_bin8(ctx := input_ctx; data := input_data; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:432](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L432)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_ddb1239a2dd62fc1).
+
+- [`document\binary\cmp_write_bin8_marker`](../../docs/core_catalog/bindings/document.lm2#L1529)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_bin8_marker(ctx := input_ctx; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:431](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L431)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_c450b79a4cd29f78).
+
+- [`document\binary\cmp_write_bin_marker`](../../docs/core_catalog/bindings/document.lm2#L1421)
+
+  Writes the binary data marker to the backend. This is useful if you are writing data in chunks instead of a single shot.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_bin_marker(ctx := input_ctx; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:214](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L214) · [cmp.h:218](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L218)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_47d19190a37e840b).
+
+- [`document\binary\cmp_write_ext`](../../docs/core_catalog/bindings/document.lm2#L1127)
+
+  Writes an extended type to the backend
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_ext(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:226](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L226) · [cmp.h:227](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L227)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_3831e1bf4c984107).
+
+- [`document\binary\cmp_write_ext16`](../../docs/core_catalog/bindings/document.lm2#L1087)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_ext16(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:461](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L461)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_7e9e698e49a5f143).
+
+- [`document\binary\cmp_write_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1071)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_ext16_marker(ctx := input_ctx; type := input_type; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:460](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L460)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_c06d5d9cbbb366bf).
+
+- [`document\binary\cmp_write_ext32`](../../docs/core_catalog/bindings/document.lm2#L1135)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_ext32(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:464](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L464)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_616527daebee7c3d).
+
+- [`document\binary\cmp_write_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1101)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_ext32_marker(ctx := input_ctx; type := input_type; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:463](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L463)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_b0ab43f7200f8dfb).
+
+- [`document\binary\cmp_write_ext8`](../../docs/core_catalog/bindings/document.lm2#L1165)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_ext8(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:458](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L458)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_6bae142263d72eed).
+
+- [`document\binary\cmp_write_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1149)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_ext8_marker(ctx := input_ctx; type := input_type; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:457](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L457)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_2e618ed425a6381b).
+
+- [`document\binary\cmp_write_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1110)
+
+  Writes the extended type marker to the backend. This is useful if you want to write the type's data in chunks instead of a single shot.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_ext_marker(ctx := input_ctx; type := input_type; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:230](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L230) · [cmp.h:234](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L234)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_abf4f14fe8d5eb9b).
+
+- [`document\binary\cmp_write_fixext1`](../../docs/core_catalog/bindings/document.lm2#L1029)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_fixext1(ctx := input_ctx; type := input_type; data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:447](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L447)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_8a2bfaef832b60d8).
+
+- [`document\binary\cmp_write_fixext16`](../../docs/core_catalog/bindings/document.lm2#L1036)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_fixext16(ctx := input_ctx; type := input_type; data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:455](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L455)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_b1b62887f7b19663).
 
 ### State, buffers and completion
 
@@ -322,109 +4025,901 @@ An encoder writes values and container boundaries in sequence. Close each array 
 | `nMantissa`, `nExponent`, `BigNumMantissa`, `bBigNumIsNegative` | Mantissa, sign and exponent for CBOR big numbers/fractions; Base2 and Base10 variants specify the exponent base. |
 | `parentEncoder`, `buffer`, `pBytes`, `Storage`, `pEncodedCBOR`, `uEncodedLen` | A nested encoder is linked to its parent; Nanopb takes a field descriptor and source object. Finish returns the encoded range, while callbacks handle output and teardown. |
 
-- [`document\binary\QCBOREncode_AddEncoded`](../../docs/core_catalog/bindings/document.lm2#L11926) — Add some already-encoded CBOR bytes.
-- [`document\binary\QCBOREncode_AddRegex`](../../docs/core_catalog/bindings/document.lm2#L11948)
-- [`document\binary\QCBOREncode_AddTRegex`](../../docs/core_catalog/bindings/document.lm2#L13563) — Add Perl Compatible Regular Expression.
-- [`document\binary\QCBOREncode_AddUndef`](../../docs/core_catalog/bindings/document.lm2#L14058) — Add an "undef" to the encoded output.
-- [`document\binary\QCBOREncode_EncodeHead`](../../docs/core_catalog/bindings/document.lm2#L10669) — Encode the head of a CBOR data item.
-- [`document\binary\QCBOREncode_Finish`](../../docs/core_catalog/bindings/document.lm2#L14193) — Get the encoded result.
-- [`document\binary\QCBOREncode_FinishGetSize`](../../docs/core_catalog/bindings/document.lm2#L14627) — Get the encoded CBOR size and error status.
-- [`document\binary\QCBOREncode_GetErrorState`](../../docs/core_catalog/bindings/document.lm2#L14093) — Get the encoding error state.
-- [`document\binary\QCBOREncode_Init`](../../docs/core_catalog/bindings/document.lm2#L11959)
-- [`document\binary\QCBOREncode_Private_AddBuffer`](../../docs/core_catalog/bindings/document.lm2#L13493)
-- [`document\binary\QCBOREncode_Private_AddExpMantissa`](../../docs/core_catalog/bindings/document.lm2#L13355)
-- [`document\binary\QCBOREncode_Private_AddType7`](../../docs/core_catalog/bindings/document.lm2#L13845)
-- [`document\binary\QCBOREncode_Private_AppendCBORHead`](../../docs/core_catalog/bindings/document.lm2#L13859)
-- [`document\binary\QCBOREncode_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L14123) — Retrieve the storage buffer passed in to QCBOREncode_Init().
-- [`document\binary\QCBOREncode_Tell`](../../docs/core_catalog/bindings/document.lm2#L14128) — Returns current end of encoded data.
-- [`document\binary\UsefulOutBuf_AppendData`](../../docs/core_catalog/bindings/document.lm2#L12448) — Append bytes to the UsefulOutBuf.
-- [`document\binary\UsefulOutBuf_AppendUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L12025) — Append a UsefulBuf into the UsefulOutBuf.
-- [`document\binary\UsefulOutBuf_AtStart`](../../docs/core_catalog/bindings/document.lm2#L14719) — Returns whether any data has been added to the UsefulOutBuf.
-- [`document\binary\UsefulOutBuf_InsertData`](../../docs/core_catalog/bindings/document.lm2#L12474) — Insert a data buffer into the UsefulOutBuf.
-- [`document\binary\UsefulOutBuf_InsertUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L12115) — Inserts bytes into the UsefulOutBuf.
-- [`document\binary\base64_encode`](../../docs/core_catalog/bindings/document.lm2#L385) — Encode a text string using base64encoding.
-- [`document\binary\base64_encode_len`](../../docs/core_catalog/bindings/document.lm2#L372) — Given the length of an un-encoded string, get the length of the encoded string.
-- [`document\binary\decode_base16`](../../docs/core_catalog/bindings/document.lm2#L38) — Convert base16 (hex) to text data.
-- [`document\binary\decode_base32`](../../docs/core_catalog/bindings/document.lm2#L48) — Convert base32 or base32hex with or without padding to text data.
-- [`document\binary\decode_base64`](../../docs/core_catalog/bindings/document.lm2#L58) — Convert base64 or base64url with or without padding to text data.
-- [`document\binary\encode_base16`](../../docs/core_catalog/bindings/document.lm2#L68) — Convert text data to base16 (hex).
-- [`document\binary\encode_base32`](../../docs/core_catalog/bindings/document.lm2#L78) — Convert text data to base32.
-- [`document\binary\encode_base64`](../../docs/core_catalog/bindings/document.lm2#L88) — Convert text data to base64.
-- [`document\binary\pdecode_base16`](../../docs/core_catalog/bindings/document.lm2#L107) — Convert base16 (hex) and return the results from a pool.
-- [`document\binary\pdecode_base32`](../../docs/core_catalog/bindings/document.lm2#L117) — Convert base32 or base32hex with or without padding to text data, and return the results from a pool.
-- [`document\binary\pdecode_base64`](../../docs/core_catalog/bindings/document.lm2#L127) — Convert base64 or base64url with or without padding to text data, and return the results from a pool.
-- [`document\binary\pencode_base16`](../../docs/core_catalog/bindings/document.lm2#L137) — Convert text data to base16 (hex), and return the results from a pool.
-- [`document\binary\pencode_base32`](../../docs/core_catalog/bindings/document.lm2#L147) — Convert text data to base32, and return the results from a pool.
-- [`document\binary\pencode_base64`](../../docs/core_catalog/bindings/document.lm2#L157) — Convert text data to base64, and return the results from a pool.
-- [`document\binary\cbor_encode_raw`](../../docs/core_catalog/bindings/document.lm2#L18764)
-- [`document\binary\cbor_encoder_create_array`](../../docs/core_catalog/bindings/document.lm2#L18793)
-- [`document\binary\cbor_encoder_create_map`](../../docs/core_catalog/bindings/document.lm2#L18805)
-- [`document\binary\cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L18935)
-- [`document\binary\cbor_encoder_init`](../../docs/core_catalog/bindings/document.lm2#L18819)
-- [`document\binary\cbor_encoder_init_writer`](../../docs/core_catalog/bindings/document.lm2#L18725)
-- [`document\binary\cmp_write_false`](../../docs/core_catalog/bindings/document.lm2#L1088)
-- [`document\binary\cmp_write_fixarray`](../../docs/core_catalog/bindings/document.lm2#L1032)
+- [`document\binary\QCBOREncode_AddEncoded`](../../docs/core_catalog/bindings/document.lm2#L10444)
+
+  Add some already-encoded CBOR bytes.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddEncoded(pCtx := input_pCtx; Encoded := input_Encoded)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1948](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1948) · [qcbor_encode.h:1967](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1967)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_975fb575b95f18af).
+
+- [`document\binary\QCBOREncode_AddRegex`](../../docs/core_catalog/bindings/document.lm2#L10466)
+
+  Use QCBOREncode_AddTRegex() instead
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddRegex(pCtx := input_pCtx; Regex := input_Regex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2450](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2450) · [qcbor_encode.h:2452](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2452)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2f82fea169b5d45a).
+
+- [`document\binary\QCBOREncode_AddTRegex`](../../docs/core_catalog/bindings/document.lm2#L12312)
+
+  Add Perl Compatible Regular Expression.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddTRegex(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; Regex := input_Regex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1378](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1378) · [qcbor_encode.h:1393](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1393)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_aaa8ed91f7428828).
+
+- [`document\binary\QCBOREncode_AddUndef`](../../docs/core_catalog/bindings/document.lm2#L13292)
+
+  Add an "undef" to the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_AddUndef(pCtx := input_pCtx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:1582](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1582) · [qcbor_encode.h:1597](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1597)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8cb5ac618d0d2da8).
+
+- [`document\binary\QCBOREncode_EncodeHead`](../../docs/core_catalog/bindings/document.lm2#L8156)
+
+  Encode the head of a CBOR data item.
+
+  **Result:** Pointer and length of the encoded head or
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_EncodeHead(Buffer := input_Buffer; uMajorType := input_uMajorType; uMinLen := input_uMinLen; uNumber := input_uNumber)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.c:265](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L265) · [qcbor_encode.h:2178](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2178)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ef6f1f9a89cb86b4).
+
+- [`document\binary\QCBOREncode_Finish`](../../docs/core_catalog/bindings/document.lm2#L12596)
+
+  Get the encoded result.
+
+  **Result:** QCBOR_SUCCESS                     Encoded CBOR is returned.
+
+  QCBOR_ERR_TOO_MANY_CLOSES         Nesting error
+
+  QCBOR_ERR_CLOSE_MISMATCH          Nesting error
+
+  QCBOR_ERR_ARRAY_OR_MAP_STILL_OPEN Nesting error
+
+  QCBOR_ERR_BUFFER_TOO_LARGE        Encoded output buffer size
+
+  QCBOR_ERR_BUFFER_TOO_SMALL        Encoded output buffer size
+
+  QCBOR_ERR_ARRAY_NESTING_TOO_DEEP  Implementation limit
+
+  QCBOR_ERR_ARRAY_TOO_LONG          Implementation limit
+
+  On success, the pointer and length of the encoded CBOR are returned
+  in `*pEncodedCBOR.` The pointer is the same pointer that was passed
+  in to QCBOREncode_Init(). Note that it is not const when passed to
+  QCBOREncode_Init(), but it is const when returned here.  The length
+  will be smaller than or equal to the length passed in when
+  QCBOREncode_Init() as this is the length of the actual result, not
+  the size of the buffer it was written to.
+
+  If a `NULL` was passed for `Storage.ptr` when QCBOREncode_Init()
+  was called, `NULL` will be returned here, but the length will be
+  that of the CBOR that would have been encoded.
+
+  Encoding errors primarily manifest here as most other encoding function
+  do no return an error. They just set the error state in the encode
+  context after which no encoding function does anything.
+
+  Three types of errors manifest here. The first type are nesting
+  errors where the number of `QCBOREncode_OpenXxx`() calls do not
+  match the number `QCBOREncode_CloseXxx`() calls. The solution is to
+  fix the calling code.
+
+  The second type of error is because the buffer given is either too
+  small or too large. The remedy is to give a correctly sized buffer.
+
+  The third type are due to limits in this implementation.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_Finish(pCtx := input_pCtx; pEncodedCBOR := input_pEncodedCBOR)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.c:1056](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L1056) · [qcbor_encode.h:1976](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1976)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_e6647c020fd84248).
+
+- [`document\binary\QCBOREncode_FinishGetSize`](../../docs/core_catalog/bindings/document.lm2#L12621)
+
+  Get the encoded CBOR and error status.
+
+  **Result:** The same errors as QCBOREncode_Finish().
+
+  This functions the same as QCBOREncode_Finish(), but only returns the
+  size of the encoded output.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_FinishGetSize(pCtx := input_pCtx; uEncodedLen := input_uEncodedLen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.c:1080](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L1080) · [qcbor_encode.h:2050](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2050)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a540d99b5d4e2cfc).
+
+- [`document\binary\QCBOREncode_GetErrorState`](../../docs/core_catalog/bindings/document.lm2#L13226)
+
+  Get the encoding error state.
+
+  **Result:** One of `QCBORError`. See return values from
+  QCBOREncode_Finish()
+
+  Normally encoding errors need only be handled at the end of
+  encoding when QCBOREncode_Finish() is called. This can be called to
+  get the error result before finish should there be a need to halt
+  encoding before QCBOREncode_Finish() is called.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_GetErrorState(pCtx := input_pCtx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2095](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2095) · [qcbor_encode.h:2109](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2109)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_70693b5c57065d9c).
+
+- [`document\binary\QCBOREncode_Init`](../../docs/core_catalog/bindings/document.lm2#L10356)
+
+  Initialize the encoder.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_Init(pCtx := input_pCtx; Storage := input_Storage)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.c:253](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L253) · [qcbor_encode.h:430](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L430)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_408f897c03725f99).
+
+- [`document\binary\QCBOREncode_Private_AddBuffer`](../../docs/core_catalog/bindings/document.lm2#L12221)
+
+  Semi-private funcion used by public inline functions. See qcbor_encode.c
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_Private_AddBuffer(pCtx := input_pCtx; uMajorType := input_uMajorType; Bytes := input_Bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2562](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2562) · [qcbor_encode.h:2564](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2564)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_af3d981c95ba879b).
+
+- [`document\binary\QCBOREncode_Private_AddExpMantissa`](../../docs/core_catalog/bindings/document.lm2#L12174)
+
+  Semi-private funcion used by public inline functions. See qcbor_encode.c
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_Private_AddExpMantissa(pCtx := input_pCtx; uTag := input_uTag; BigNumMantissa := input_BigNumMantissa; bBigNumIsNegative := input_bBigNumIsNegative; nMantissa := input_nMantissa; nExponent := input_nExponent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2603](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2603) · [qcbor_encode.h:2605](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2605)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c5414ce7ed5ad81c).
+
+- [`document\binary\QCBOREncode_Private_AddType7`](../../docs/core_catalog/bindings/document.lm2#L12106)
+
+  Semi-private method to add simple items and floating-point.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_Private_AddType7(pMe := input_pMe; uMinLen := input_uMinLen; uArgument := input_uArgument)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2613](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2613) · [qcbor_encode.h:2629](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2629)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1f0027d9b27dfd0a).
+
+- [`document\binary\QCBOREncode_Private_AppendCBORHead`](../../docs/core_catalog/bindings/document.lm2#L12089)
+
+  Semi-private funcion used by public inline functions. See qcbor_encode.c
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_Private_AppendCBORHead(pMe := input_pMe; uMajorType := input_uMajorType; uArgument := input_uArgument; uMinLen := input_uMinLen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.c:535](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L535) · [qcbor_encode.h:2555](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2555)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ba0daeeb620d8333).
+
+- [`document\binary\QCBOREncode_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L13238)
+
+  Retrieve the storage buffer passed in to QCBOREncode_Init().
+
+  **Result:** The output storage buffer passed to QCBOREncode_Init().
+
+  This doesn't give any information about how much has been encoded
+  or the error state. It just returns the exact `UsefulOutBuf` given
+  to QCBOREncode_Init().
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_RetrieveOutputStorage(pCtx := input_pCtx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2080](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2080) · [qcbor_encode.h:2092](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2092)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0c14e08a600a8956).
+
+- [`document\binary\QCBOREncode_Tell`](../../docs/core_catalog/bindings/document.lm2#L13272)
+
+  Returns current end of encoded data.
+
+  **Result:** Byte offset of end of encoded data.
+
+  The purpose of this is to enable cryptographic hashing over a
+  subpart of thus far CBOR-encoded data. Then perhaps a signature
+  over the hashed CBOR is added to the encoded output. There is
+  nothing specific to hashing or signing in this, so this can be used
+  for other too.
+
+  Call this to get the offset of the start of the encoded
+  to-be-hashed CBOR items, then call QCBOREncode_SubString().
+  QCBOREncode_Tell() can also be called twice, first to get the
+  offset of the start and second for the offset of the end. Those
+  offsets can be applied to the output storage buffer.
+
+  This will return successfully even if the encoder is in the error
+  state.
+
+  WARNING: All definite-length arrays and maps opened before the
+  first call to QCBOREncode_Tell() must not be closed until the
+  substring is obtained and processed. Similarly, every
+  definite-length array or map opened after the first call to
+  QCBOREncode_Tell() must be closed before the substring is obtained
+  and processed.  The same applies for opened byte strings. There is
+  no detection of these errors. This occurs because QCBOR goes back
+  and inserts the lengths of definite-length arrays and maps when
+  they are closed. This insertion will make the offsets incorrect.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\QCBOREncode_Tell(pCtx := input_pCtx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [qcbor_encode.h:2112](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2112) · [qcbor_encode.h:2145](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2145)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2df2ef5f2c86a43a).
+
+- [`document\binary\UsefulOutBuf_AppendData`](../../docs/core_catalog/bindings/document.lm2#L12879)
+
+  Append bytes to the `UsefulOutBuf`.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_AppendData(pUOutBuf := input_pUOutBuf; pBytes := input_pBytes; uLen := input_uLen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:1136](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1136) · [UsefulBuf.h:1146](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1146)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_628d1844a1850c99).
+
+- [`document\binary\UsefulOutBuf_AppendUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L12790)
+
+  Append a `UsefulBuf` into the `UsefulOutBuf`.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_AppendUsefulBuf(pUOutBuf := input_pUOutBuf; NewData := input_NewData)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:1123](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1123) · [UsefulBuf.h:1132](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1132)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_878181554c338cce).
+
+- [`document\binary\UsefulOutBuf_AtStart`](../../docs/core_catalog/bindings/document.lm2#L13568)
+
+  Returns whether any data has been added to the `UsefulOutBuf`.
+
+  **Result:** 1 if output position is at start, 0 if not.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_AtStart(pUOutBuf := input_pUOutBuf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:942](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L942) · [UsefulBuf.h:949](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L949)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d9044b9d41ffac7d).
+
+- [`document\binary\UsefulOutBuf_InsertData`](../../docs/core_catalog/bindings/document.lm2#L12864)
+
+  Insert a data buffer into the `UsefulOutBuf`.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_InsertData(pUOutBuf := input_pUOutBuf; pBytes := input_pBytes; uLen := input_uLen; uPos := input_uPos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.h:991](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L991) · [UsefulBuf.h:1003](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1003)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_aac6a6d14cfea7cc).
+
+- [`document\binary\UsefulOutBuf_InsertUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L12804)
+
+  Inserts bytes into the `UsefulOutBuf`.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\qcbor\UsefulOutBuf_InsertUsefulBuf(pUOutBuf := input_pUOutBuf; NewData := input_NewData; uPos := input_uPos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [UsefulBuf.c:187](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L187) · [UsefulBuf.h:952](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L952)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a6ae11544afc013f).
+
+- [`document\binary\base64_encode`](../../docs/core_catalog/bindings/document.lm2#L573)
+
+  Encode a text string using base64encoding.
+
+  **Result:** the length of the encoded string
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr_util\base64_encode(coded_dst := input_coded_dst; plain_src := input_plain_src; len_plain_src := input_len_plain_src)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_base64.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_base64.h#L62) · [apr_base64.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_base64.h#L69)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_becddb92e2c387dc).
+
+- [`document\binary\base64_encode_len`](../../docs/core_catalog/bindings/document.lm2#L529)
+
+  Given the length of an un-encoded string, get the length of the encoded string.
+
+  **Result:** the length of the string after it is encoded, including the
+  trailing \0
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr_util\base64_encode_len(len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_base64.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_base64.h#L53) · [apr_base64.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_base64.h#L60)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4995926417c4fdcd).
+
+- [`document\binary\decode_base16`](../../docs/core_catalog/bindings/document.lm2#L326)
+
+  Convert base16 (hex) to text data.
+
+  **Result:** APR_SUCCESS, or APR_EINVAL if `slen` is not APR_ENCODE_STRING and
+  negative, or APR_NOTFOUND if `dest` is not NULL and `src` is NULL, or
+  APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
+  APR_ENCODE_STRING) is too big to decode, or APR_EINCOMPLETE if the source
+  length (based on `slen` or APR_ENCODE_STRING) is invalid for a base16
+  encoding, or APR_BADCH if a non base16 character is present and
+  APR_ENCODE_RELAXED is not specified.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\decode_base16(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L561) · [apr_encode.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L582)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3165a34b7313dd81).
+
+- [`document\binary\decode_base32`](../../docs/core_catalog/bindings/document.lm2#L345)
+
+  Convert base32 or base32hex with or without padding to text data.
+
+  **Result:** APR_SUCCESS, or APR_EINVAL if `slen` is not APR_ENCODE_STRING and
+  negative, or APR_NOTFOUND if `dest` is not NULL and `src` is NULL, or
+  APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
+  APR_ENCODE_STRING) is too big to decode, or APR_EINCOMPLETE if the source
+  length (based on `slen` or APR_ENCODE_STRING) is invalid for a base32
+  encoding, or APR_BADCH if a non base32 character is present and
+  APR_ENCODE_RELAXED is not specified.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\decode_base32(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L397) · [apr_encode.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L418)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b5c1ce9bec8bffb5).
+
+- [`document\binary\decode_base64`](../../docs/core_catalog/bindings/document.lm2#L364)
+
+  Convert base64 or base64url with or without padding to text data.
+
+  **Result:** APR_SUCCESS, or APR_EINVAL if `slen` is not APR_ENCODE_STRING and
+  negative, or APR_NOTFOUND if `dest` is not NULL and `src` is NULL, or
+  APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
+  APR_ENCODE_STRING) is too big to decode, or APR_EINCOMPLETE if the source
+  length (based on `slen` or APR_ENCODE_STRING) is invalid for a base64
+  encoding, or APR_BADCH if a non base64 character is present and
+  APR_ENCODE_RELAXED is not specified.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\decode_base64(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L228) · [apr_encode.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L250)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_688b34c38afc3349).
+
+- [`document\binary\encode_base16`](../../docs/core_catalog/bindings/document.lm2#L381)
+
+  Convert text data to base16 (hex).
+
+  **Result:** APR_SUCCESS, or APR_EINVAL if `slen` is not APR_ENCODE_STRING and
+  negative, or APR_NOTFOUND if `dest` is not NULL and `src` is NULL, or
+  APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
+  APR_ENCODE_STRING) is too big to encode.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\encode_base16(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L483) · [apr_encode.h:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L501)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9db2edfa2a75cd61).
+
+- [`document\binary\encode_base32`](../../docs/core_catalog/bindings/document.lm2#L398)
+
+  Convert text data to base32.
+
+  **Result:** APR_SUCCESS, or APR_EINVAL if `slen` is not APR_ENCODE_STRING and
+  negative, or APR_NOTFOUND if `dest` is not NULL and `src` is NULL, or
+  APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
+  APR_ENCODE_STRING) is too big to encode.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\encode_base32(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L318) · [apr_encode.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L337)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d72d6aac7a7af5e2).
+
+- [`document\binary\encode_base64`](../../docs/core_catalog/bindings/document.lm2#L416)
+
+  Convert text data to base64.
+
+  **Result:** APR_SUCCESS, or APR_EINVAL if `slen` is not APR_ENCODE_STRING and
+  negative, or APR_NOTFOUND if `dest` is not NULL and `src` is NULL, or
+  APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
+  APR_ENCODE_STRING) is too big to encode.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\encode_base64(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L147) · [apr_encode.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L167)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c6abc19fc9e0d94b).
+
+- [`document\binary\pdecode_base16`](../../docs/core_catalog/bindings/document.lm2#L128)
+
+  Convert base16 (hex) and return the results from a pool.
+
+  **Result:** A NUL terminated string allocated from the pool on success,
+  or NULL if src is NULL or allocation failed or the decoding is not
+  possible (see apr_decode_base16 errors).
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\pdecode_base16(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L609) · [apr_encode.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L623)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_226196d816cff592).
+
+- [`document\binary\pdecode_base32`](../../docs/core_catalog/bindings/document.lm2#L142)
+
+  Convert base32 or base32hex with or without padding to text data, and return the results from a pool.
+
+  **Result:** A NUL terminated string allocated from the pool on success,
+  or NULL if src is NULL or allocation failed or the decoding is not
+  possible (see apr_decode_base32 errors).
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\pdecode_base32(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L445) · [apr_encode.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L460)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_297ece0fd111b1f5).
+
+- [`document\binary\pdecode_base64`](../../docs/core_catalog/bindings/document.lm2#L156)
+
+  Convert base64 or base64url with or without padding to text data, and return the results from a pool.
+
+  **Result:** A NUL terminated string allocated from the pool on success,
+  or NULL if src is NULL or allocation failed or the decoding is not
+  possible (see apr_decode_base64_binary errors).
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\pdecode_base64(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L278) · [apr_encode.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L294)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d51f3374bdae55f3).
+
+- [`document\binary\pencode_base16`](../../docs/core_catalog/bindings/document.lm2#L170)
+
+  Convert text data to base16 (hex), and return the results from a pool.
+
+  **Result:** A NUL terminated string allocated from the pool on success,
+  or NULL if src is NULL or allocation failed or the encoding is not
+  possible (see apr_encode_base16 errors).
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\pencode_base16(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L524) · [apr_encode.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L539)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6faed1cb2468169b).
+
+- [`document\binary\pencode_base32`](../../docs/core_catalog/bindings/document.lm2#L184)
+
+  Convert text data to base32, and return the results from a pool.
+
+  **Result:** A NUL terminated string allocated from the pool on success,
+  or NULL if src is NULL or allocation failed or the encoding is not
+  possible (see apr_encode_base32 errors).
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\pencode_base32(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L360) · [apr_encode.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L375)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8425c9b9605718ba).
+
+- [`document\binary\pencode_base64`](../../docs/core_catalog/bindings/document.lm2#L199)
+
+  Convert text data to base64, and return the results from a pool.
+
+  **Result:** A NUL terminated string allocated from the pool on success,
+  or NULL if src is NULL or allocation failed or the encoding is not
+  possible (see apr_encode_base64 errors).
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\apr\pencode_base64(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [apr_encode.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L191) · [apr_encode.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_encode.h#L207)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_68b889904b38692e).
+
+- [`document\binary\cbor_encode_raw`](../../docs/core_catalog/bindings/document.lm2#L15136)
+
+  Puts the data of length `length` in `raw` into to the encoding buffer of \a encoder. This function can be used if you have stored CBOR encoded data and want to push it to your current encoding buffer. Be aware, you are responsible for the data in `raw` is valid and that the validity of the resulting stream after this operation remains valid.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encode_raw(encoder := input_encoder; raw := input_raw; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cborencoder.c:480](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L480) · [cbor.h:253](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L253)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_19d3364e050caf23).
+
+- [`document\binary\cbor_encoder_create_array`](../../docs/core_catalog/bindings/document.lm2#L15250)
+
+  Creates a CBOR array in the CBOR stream provided by `parentEncoder` and initializes `arrayEncoder` so that items can be added to the array using the CborEncoder functions. The array must be terminated by calling either cbor_encoder_close_container() or cbor_encoder_close_container_checked() with the same `encoder` and `arrayEncoder` parameters.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encoder_create_array(parentEncoder := input_parentEncoder; arrayEncoder := input_arrayEncoder; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L523) · [cbor.h:270](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_b6416bcee224a875).
+
+- [`document\binary\cbor_encoder_create_map`](../../docs/core_catalog/bindings/document.lm2#L15267)
+
+  Creates a CBOR map in the CBOR stream provided by `parentEncoder` and initializes `mapEncoder` so that items can be added to the map using the CborEncoder functions. The map must be terminated by calling either cbor_encoder_close_container() or cbor_encoder_close_container_checked() with the same `encoder` and `mapEncoder` parameters.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encoder_create_map(parentEncoder := input_parentEncoder; mapEncoder := input_mapEncoder; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cborencoder.c:542](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L542) · [cbor.h:271](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L271)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_51dca7d4afcb8b06).
+
+- [`document\binary\cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L14620)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encoder_get_buffer_size(encoder := input_encoder; buffer := input_buffer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cbor.h:280](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L280)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_b4614a8ac8da2f6c).
+
+- [`document\binary\cbor_encoder_init`](../../docs/core_catalog/bindings/document.lm2#L15284)
+
+  Initializes a CborEncoder structure `encoder` by pointing it to buffer \a buffer of size `size.` The `flags` field is currently unused and must be zero.
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encoder_init(encoder := input_encoder; buffer := input_buffer; size := input_size; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cborencoder.c:190](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L190) · [cbor.h:241](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L241)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_1cbc8a834cc08c9e).
+
+- [`document\binary\cbor_encoder_init_writer`](../../docs/core_catalog/bindings/document.lm2#L15014)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\tinycbor\cbor_encoder_init_writer(encoder := input_encoder; writer := input_writer; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cbor.h:242](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L242)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_0c0b86380a757226).
+
+- [`document\binary\cmp_write_false`](../../docs/core_catalog/bindings/document.lm2#L2192)
+
+  Writes false to the backend
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_false(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:170](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L170) · [cmp.h:171](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L171)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_a983a6e7bdc377da).
+
+- [`document\binary\cmp_write_fixarray`](../../docs/core_catalog/bindings/document.lm2#L1535)
+
+  **Call shape:**
+
+  ```lm2
+  document\binary\cmp\cmp_write_fixarray(ctx := input_ctx; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [cmp.h:438](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L438)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_5591b46df7cfe23f).
 
 <a id="example-capi_4995926417c4fdcd"></a>
-#### Example: `document\binary\base64_encode_len`
+#### Call template: `document\binary\base64_encode_len`
 
 Calculate the destination capacity needed to Base64-encode three input bytes.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        int: len
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: document\binary\apr_util\prepared\base64_encode_len(request := activeRequest)
+            return: document\binary\base64_encode_len(len := len)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
-| `arg_len` | `3` — Input byte length, excluding any source NUL terminator. |
+| `len` | `3` — Input byte length, excluding any source NUL terminator. |
 
 Conditions of this example:
 
 - The result includes the destination NUL: three bytes produce four Base64 characters plus one terminator.
 
-The example check expects: `5`.
+The check expects the native result: `5`.
 
-[LMX example](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx#L47) · [LMX test](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx#L63)
+[LMX example](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2#L60)
+
+Test execution status: `NOT_RUN`.
 
 <a id="example-capi_b4614a8ac8da2f6c"></a>
-#### Example: `document\binary\cbor_encoder_get_buffer_size`
+#### Call template: `document\binary\cbor_encoder_get_buffer_size`
 
 Encode unsigned integer 24 and measure the resulting two-byte CBOR representation.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79: encoder
+        c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f: buffer
+        return: size_t
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: document\binary\tinycbor\prepared\cbor_encoder_get_buffer_size(request := activeRequest)
+            return: document\binary\cbor_encoder_get_buffer_size(encoder := encoder; buffer := buffer)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
-| `arg_encoder` | A CborEncoder initialized with an eight-byte destination and flags=0, after a successful cbor_encode_uint of 24. |
-| `arg_buffer` | The same original buffer pointer passed to cbor_encoder_init. |
+| `encoder` | A CborEncoder initialized with an eight-byte destination and flags=0, after a successful cbor_encode_uint of 24. |
+| `buffer` | The same original buffer pointer passed to cbor_encoder_init. |
 
 Conditions of this example:
 
 - Check cbor_encode_uint returned CborNoError before querying the buffer size; the destination must not have overflowed.
 - The buffer remains caller-owned. The encoder and original buffer pointer must refer to the same live allocation.
 
-The example check expects: `2`.
+The check expects the native result: `2`.
 
-[LMX example](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lmx#L55) · [LMX test](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lmx#L76)
+The check observes the result and output data:
 
-[All operator groups](../operators.en.md) · [Binary data formats](document-binary.en.md)
+| Observation | Expected |
+| --- | --- |
+| CBOR additional-information marker 24 followed by the byte value 24. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[24, 24]` |
+
+[LMX example](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2#L56) · [LMX test](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2#L76)
+
+Test execution status: `NOT_RUN`.

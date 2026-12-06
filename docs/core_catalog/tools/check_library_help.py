@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 import re
 
-from build_adapter_drafts import _read_component, binding_index
+from build_adapter_drafts import binding_index
 from check_lmx_sources import check as lexical_check
 
 PRIMITIVES = set('int unsigned long ulong llong ullong size_t i8 u8 i16 u16 i32 u32 i64 u64 float double short ushort char uchar bool _Bool ptrdiff_t'.split())
@@ -170,6 +170,8 @@ def header(text, root):
         if not line.startswith(prefix) or line.startswith(prefix + ' '):
             continue
         owned = line[len(prefix):]
+        if owned.startswith('#'):
+            continue
         if re.fullmatch(r'[^:]+:', owned):
             break
         match = re.fullmatch(r'([^:]+): (.+)', owned)
@@ -193,7 +195,8 @@ def run(project):
     project = Path(project).resolve()
     core = project / 'docs/core_catalog'
     errors, inputs, bounded, cache, counts = [], {}, [], {}, Counter()
-    grouped_bindings = binding_index(core)['entries']
+    native_index = binding_index(core)
+    grouped_bindings = {**native_index['entries'], **native_index.get('unavailable', {})}
     inputs['docs/core_catalog/bindings/index.json.gz'] = hashlib.sha256((core / 'bindings/index.json.gz').read_bytes()).hexdigest()
     def require(condition, scope, message):
         if not condition:
@@ -230,6 +233,8 @@ def run(project):
             guards = [f'if: {actual} < ({value}) - ({tolerance})', f'if: ({actual} <= ({value}) + ({tolerance})) = 0']
         elif kind == 'range':
             guards = [f'if: {actual} < ({spec["minimum_lmx"]})', f'if: ({actual} <= ({spec["maximum_lmx"]})) = 0']
+        elif kind in ('pointer_null', 'pointer_nonnull'):
+            guards = [f'if: {actual} ' + ('!=' if kind == 'pointer_null' else '=') + ' 0']
         else:
             require(bool(spec.get('expected_lmx')), scope, 'missing concrete expected result')
             guards = [f'if: {actual} != ({spec.get("expected_lmx", "")})']
@@ -245,20 +250,18 @@ def run(project):
         topics = manifest['topics']
         languages = brief_languages(manifest)
         source_ids = [row['id'] for row in json.loads(read(project / 'third_party/lmx_c99_compact/SOURCES.json'))['components']]
-        actual_ids = [topic['component'] for topic in topics]
-        require(len(source_ids) == 181 and len(set(source_ids)) == 181, 'coverage', 'expected exactly 181 unique SOURCES components')
-        require(sorted(actual_ids) == sorted(source_ids), 'coverage', 'help coverage differs from current SOURCES')
+        require(sorted(t['component'] for t in topics) == sorted(source_ids), 'coverage', 'help must cover current SOURCES exactly once')
         require(manifest['execution'] == 'NOT_RUN', 'manifest', 'execution status changed')
+        require(native_index['format'] == 'lmx.native-bindings.v2', 'manifest', 'native binding index required')
         index_path = core / 'bindings/_help_index.lmx'
         index_text = read(index_path)
         require(direct_strings(index_text, 'C99LibraryHelpIndex').get('language') == manifest['language'], 'index', 'default language differs')
-        index_fields = [(k, json.loads(v)) for k, v in STRINGS.findall(index_text)]
-        require(sorted(v for k, v in index_fields if k == 'component') == sorted(source_ids), 'index', 'index component coverage differs')
         index_entries = {}
         for name in re.findall(r'^        (item[0-9]+):$', index_text, re.M):
             record = direct_strings(index_text, 'C99LibraryHelpIndex\\Entries\\' + name)
             require(record['component'] not in index_entries, 'index', 'duplicate index component')
             index_entries[record['component']] = record
+        require(set(index_entries) == set(source_ids), 'index', 'component coverage differs')
         help_paths = [index_path]
         for topic in topics:
             cid = topic['component']
@@ -267,133 +270,133 @@ def run(project):
                 root = 'C99Help_' + key
                 selected = topic['selected_candidate']
                 binding = grouped_bindings[selected['id']]
-                for selected_field, index_field in (('binding_path', 'body_path'), ('public_path', 'public_path'),
-                                                     ('prepared_binding_path', 'prepared_binding_path')):
-                    require(selected[selected_field] == binding[index_field], cid, 'help route differs from grouped adapter index: ' + selected_field)
-                direct = selected['adapter_mode'] == 'direct_scalar'
-                paths = {name: core / directory / (key + suffix) for name, directory, suffix in (
-                    ('catalog', 'catalog', '.lmx'),
-                    ('plan', 'adapter_plans', '.lmx'), ('signatures', 'signatures/components', '.lmx'))}
-                paths['binding'] = project / selected['binding_source']['path']
-                require(paths['binding'].suffix == '.lm2', cid, 'adapter is not an L2 source')
-                bodies = {name: read(path) for name, path in paths.items()}
-                plans = [p for p in _read_component(paths['plan']) if p['id'] == topic['call_id']]
-                require(len(plans) == 1, cid, 'selected call not unique in primary adapter plan')
-                plan = plans[0]
-                for field in ('component', 'id', 'symbol', 'signature', 'binding_path', 'prepared_binding_path', 'adapter_mode', 'c_gate', 'availability'):
-                    require(normalized(str(selected[field])) == normalized(str(plan[field])), cid, 'candidate differs from primary plan: ' + field)
-                require(selected['source'] == plan['source'] and selected['native_return_c'] == plan['return']['c_type'], cid, 'selected C source/return differs from primary plan')
-                require(plan['callable'] and not selected['excluded_reason'], cid, 'selected call unavailable')
-                require(plan['profile'].get('native_gate_status') not in ('UNAVAILABLE', 'NOT_IMPLEMENTED') and plan['profile'].get('ffi_disposition') != 'unimplemented_declaration_contract', cid, 'unimplemented native gate')
-                require(plan['availability'] not in ('declared_unimplemented', 'declared_without_implementation') and not plan['availability'].startswith(('outside_', 'not_built_', 'header_only_not_in_selected_')), cid, 'unavailable native source profile')
-                for name in ('catalog', 'signatures'):
-                    require(topic['call_id'] in bodies[name], cid, 'selected ID absent from ' + name)
+                available = selected['id'] in native_index['entries']
+                require(selected['available'] == available, cid, 'native availability differs')
+                require(selected['symbol'] == binding['symbol'] and selected['signature'] == binding['source_signature'], cid, 'selected C declaration differs')
+                for stored_field, source_field in (('binding_path', 'body_path'), ('public_path', 'public_path'), ('c_gate', 'native_gate')):
+                    require(selected[stored_field] == binding[source_field], cid, 'native route differs: ' + stored_field)
+                native_result = binding['return'] or ('void' if available or selected['native_return_c'] == 'void' else 'unknown')
+                formals = binding['data']
+                require(selected['actual_data_header'] == {'formals': formals, 'required': [], 'return_type': native_result}, cid, 'stored DATA differs from native index')
+                require(selected['native_return_lmx'] == selected['exposed_return_lmx'] == topic['result_type'] == native_result, cid, 'native result differs')
                 provenance(selected['binding_source'], cid)
                 provenance(selected['source'], cid, False)
-                require((project / selected['binding_source']['path']).resolve() == paths['binding'].resolve(), cid, 'binding source is not adjacent adapter')
-                parent, entry = selected['binding_path'].rsplit('\\', 1)
-                observed = header(bodies['binding'], parent)
-                require(observed == selected['actual_data_header'], cid, 'actual adapter DATA header differs')
-                require(observed['formals'] == binding['data'] and not observed['required'], cid, 'grouped adapter DATA declarations differ')
-                require(bodies['binding'].splitlines()[selected['binding_source']['line'] - 1].strip() == entry + ':', cid, 'binding provenance line is not selected body')
-                invoke = block(bodies['binding'], selected['binding_path'])
-                native_type = normalized(plan['return']['lmx_type'])
-                require(selected['native_return_lmx'] == native_type, cid, 'native result metadata differs')
-                require(topic['result_type'] == (observed['return_type'] if direct else native_type), cid, 'help result differs from actual selected return contract')
-                formals = observed['formals'][0 if direct else 1:]
-                require(len(formals) == len(plan['parameters']) == len(selected['arguments']), cid, 'C/LMX arity mismatch')
-                aliases = []
-                for formal, param, stored in zip(formals, plan['parameters'], selected['arguments']):
-                    require(stored['c_name'] == param['c_name'] and stored['name'] == formal['name'], cid, 'argument mapping differs from source')
-                    aliases.append({formal['name'], param['c_name'], param['lmx_name']})
-                fixture_names = [arg['name'] for arg in topic.get('fixture_arguments', [])]
-                require(all(any(name in group for group in aliases) for name in fixture_names), cid, 'unknown fixture argument name')
-                if not direct:
-                    require(len(fixture_names) == len(aliases) and all(sum(name in group for name in fixture_names) == 1 for group in aliases), cid, 'prepared fixture does not cover C arguments exactly once')
-                help_path = core / 'bindings' / (key + '.help.lmx')
+                if available:
+                    text_binding = read(core / binding['adapter_file'])
+                    require(header(text_binding, binding['data_path']) == selected['actual_data_header'], cid, 'actual DATA differs from index')
+                    invoke = block(text_binding, binding['body_path'])
+                    operands = '; '.join(f['name'] for f in formals)
+                    require(binding['native_gate'] + '(' + operands + ')' in invoke, cid, 'native body does not pass exact native operands')
+                    require(binding['native_gate'].startswith('c.') and not binding['native_gate'].startswith('c.lmx_bridge_'), cid, 'body uses a bridge wrapper')
+                    require(text_binding.splitlines()[selected['binding_source']['line'] - 1].strip() == binding['body_path'].rsplit('\\', 1)[-1] + ':', cid, 'provenance is not the first method declaration')
+                    require(len(formals) == len(selected['arguments']), cid, 'native arity differs')
+                help_path = core / 'bindings' / (key + '.help.lm2')
                 text = read(help_path)
                 help_paths.append(help_path)
                 fields = [(k, json.loads(v)) for k, v in STRINGS.findall(text)]
                 root_fields = direct_strings(text, root)
-                fixture_fields = direct_strings(text, root + '\\Fixture')
-                require(fixture_fields.get('adapter') == selected['public_path'] and
-                        fixture_fields.get('call') == (selected['public_path'] if direct else selected['prepared_binding_path']),
-                        cid, 'fixture does not expose its real public and call routes')
-                require(not re.search(r'^\s*required:', text, re.M), cid, 'help adds a blanket required declaration')
+                native_requirements = binding.get('native_build_requirements', [])
+                require(selected.get('native_build_requirements', []) == native_requirements,
+                        cid, 'native build profile differs from the binding index')
+                for index, requirement in enumerate(native_requirements):
+                    require((f'nativeBuild{index:02}', requirement) in fields,
+                            cid, 'native build profile is missing from the example requirements')
+                if topic.get('fixture_arguments'):
+                    require([item['name'] for item in topic['fixture_arguments']] ==
+                            [item['name'] for item in selected['arguments']],
+                            cid, 'fixture argument names differ from the native DATA')
                 require(root_fields.get('language') == manifest['language'] and root_fields.get('component') == cid, cid, 'help identity/language differs')
+                require(not re.search(r'^\s*required:', text, re.M), cid, 'blanket required declaration')
+                require(not any(word in text for word in ('@Bridge', 'CallRequest', 'CallResult', 'BridgeLower', 'prepared_binding_path')), cid, 'runtime help still depends on bridge protocol')
+                require(not any(name in root_fields for name in ('catalogFile', 'plansFile', 'signaturesFile')), cid, 'runtime example links source censuses')
                 counts['translated_brief_fields'] += audit_brief(text, root, topic, languages, manifest['language'])
                 counts['brief_translations'] += len(languages) - 1
-                for field, location in (('adapterFile', paths['binding'].relative_to(core / 'bindings').as_posix()), ('catalogFile', '../catalog/' + key + '.lmx'), ('plansFile', '../adapter_plans/' + key + '.lmx'), ('signaturesFile', '../signatures/components/' + key + '.lmx')):
-                    require(root_fields.get(field) == location, cid, 'wrong adjacent companion link: ' + field)
+                require(root_fields.get('nativeFile') == 'native/' + key + '.lmx', cid, 'missing native declaration facts')
+                require(root_fields.get('methodGuide') == 'help/' + key + '.md#method-' + selected['id'], cid, 'missing per-method reference')
+                require((core / binding['help_file']).is_file(), cid, 'per-method guide missing')
                 for name, value in fields:
-                    if name in ('file', 'adapterFile', 'catalogFile', 'plansFile', 'signaturesFile'):
+                    if name in ('file', 'adapterFile', 'nativeFile'):
                         target = (help_path.parent / value).resolve()
                         read(target)
                         if target.name.endswith('.help.sources.lmx'):
                             help_paths.append(target)
-                    if name in ('entry', 'exampleEntry') and value.startswith(root + '\\'):
-                        block(text, value)
-                example_path, test_path = root + '\\Examples\\usage\\run', root + '\\Tests\\behavior\\check'
-                example, check = block(text, example_path), block(text, test_path)
-                require(('entry', test_path) in fields and ('exampleEntry', example_path) in fields, cid, 'missing executable test/example links')
-                require(('status', 'NOT_RUN') in fields, cid, 'LMX test execution status must stay NOT_RUN')
-                require(index_entries.get(cid, {}).get('file') == help_path.name and index_entries.get(cid, {}).get('entry') == root, cid, 'wrong index link for component')
-                require(index_entries.get(cid, {}).get('title') == topic['title'], cid, 'index title differs from default Brief')
-                require(example_path + '(' in check and 'return: 1' in check, cid, 'test does not invoke its real example and return success')
-                require(bool(topic['evidence']), cid, 'no source evidence')
+                require(index_entries.get(cid, {}).get('file') == help_path.name and index_entries.get(cid, {}).get('entry') == root, cid, 'index points to different help')
+                require(index_entries.get(cid, {}).get('title') == topic['title'], cid, 'index title differs')
                 for evidence in topic['evidence']:
                     provenance(evidence, cid)
-                if direct:
-                    require(selected['c_gate'] + '(' in invoke, cid, 'direct adapter body does not call selected native gate')
-                    require(observed['return_type'] == selected['exposed_return_lmx'] and observed['return_type'] in PRIMITIVES, cid, 'direct result is not its actual scalar header type')
-                    calls = re.findall(re.escape(selected['public_path']) + r'\(([^\n]*)\)', example)
-                    require(len(calls) == 1, cid, 'example does not call selected direct adapter once')
-                    if calls:
-                        require(re.findall(r'(\w+)\s*:=', calls[0]) == [f['name'] for f in formals], cid, 'direct actual names differ from binding DATA')
-                    cases = topic.get('direct_cases') or [{'args_lmx': [], 'expected_lmx': topic['expected_lmx']}]
-                    actual_calls = re.findall(re.escape(example_path) + r'\(([^\n]*)\)', check)
-                    require(len(actual_calls) == len(cases), cid, 'direct test call count differs from scenarios')
-                    for i, case in enumerate(cases):
-                        require(len(case['args_lmx']) == len(formals), cid, 'direct literal arity mismatch')
-                        if i < len(actual_calls):
-                            require(re.findall(r'(\w+)\s*:=', actual_calls[i]) == [f['name'] for f in formals], cid, 'test actual names differ from binding DATA')
-                            written = [part.strip() for part in actual_calls[i].split(';')] if actual_calls[i].strip() else []
-                            expected_actuals = [f'{formal["name"]} := {value}' for formal, value in zip(formals, case['args_lmx'])]
-                            require(written == expected_actuals, cid, 'direct test literals differ from source-grounded scenario')
-                        comparison(check, f'actual{i:02}', dict(topic, **case), cid)
-                else:
-                    prepared_path = selected['prepared_binding_path']
-                    prepared = block(bodies['binding'], prepared_path)
-                    prepared_header = header(bodies['binding'], prepared_path.rsplit('\\', 1)[0])
-                    require(prepared_header == {'formals': [{'name': 'request', 'type': '@BridgeData\\CallRequest'}], 'required': [], 'return_type': '@BridgeData\\CallResult'}, cid, 'prepared DATA header differs from single-request contract')
-                    require(selected['c_gate'] + '(' in prepared and prepared_path + '(request := activeRequest)' in example, cid, 'prepared example/native gate mismatch')
-                    require('outcome\\ok != 1' in check, cid, 'prepared bridge failure is not checked')
-                    if native_type not in ('void', '@BridgeAbi\\Pointer'):
-                        require('outcome\\value = 0' in check, cid, 'nonvoid result payload has no null guard')
-                    if not topic.get('needs_typed_oracle') and native_type != 'void':
-                        require(native_type in PRIMITIVES and '\\(outcome\\value)' in check and 'outcome\\value = 0' in check, cid, 'missing typed scalar result/null guard')
-                        expected = dict(topic, expected_lmx='wanted' if topic.get('fixture_expected') else topic.get('expected_lmx'))
-                        comparison(check, 'actual', expected, cid)
-                    elif native_type not in PRIMITIVES:
-                        require('\\(outcome\\value)' not in check, cid, 'opaque/void result is dereferenced as a scalar')
-                observers = ([topic['observation']] if topic.get('needs_typed_oracle') else []) + topic.get('postconditions', [])
-                require(direct or native_type in PRIMITIVES or bool(observers), cid, 'opaque/void result has no concrete output observation')
-                for raw_observation in observers:
-                    observation = dict(raw_observation)
-                    if raw_observation is topic.get('observation'):
-                        observation.setdefault('kind', topic['test_kind'])
-                        if 'tolerance_lmx' in topic:
-                            observation.setdefault('tolerance_lmx', topic['tolerance_lmx'])
+                require(bool(topic['evidence']), cid, 'no independent behavior evidence')
+                require(('status', 'NOT_RUN') in fields, cid, 'LMX execution must remain NOT_RUN')
+                if not available:
+                    require('            run:' not in text and '            check:' not in text, cid, 'unavailable operation has a fake executable example')
+                    counts['unavailable'] += 1
+                    counts['topics'] += 1
+                    continue
+                example_path, test_path = root + '\\Examples\\usage\\run', root + '\\Tests\\behavior\\check'
+                example, check = block(text, example_path), block(text, test_path)
+                require(('entry', test_path) in fields and ('exampleEntry', example_path) in fields, cid, 'missing example/check links')
+                forwarded = '; '.join(f['name'] + ' := ' + f['name'] for f in formals)
+                require(selected['public_path'] + '(' + forwarded + ')' in example, cid, 'example does not forward its own native DATA to the adapter')
+                require(example_path + '(' in check and 'return: 1' in check, cid, 'check does not invoke its example and return success')
+                cases = topic.get('direct_cases', [])
+                if not cases:
+                    cases = [{'args_lmx': [f['name'] for f in formals], 'expected_lmx': topic.get('expected_lmx')}]
+                require(all(len(c['args_lmx']) == len(formals) for c in cases), cid, 'scenario arity differs')
+                require(check.count(example_path + '(') == len(cases), cid, 'scenario call count differs')
+                fixture_expected = topic.get('fixture_expected')
+                raw_observers = ([topic['observation']] if topic.get('needs_typed_oracle') else []) + topic.get('postconditions', [])
+                observers = []
+                for raw in raw_observers:
+                    observation = dict(raw)
+                    observation.setdefault('kind', topic['test_kind'] if raw is topic.get('observation') else 'equal')
+                    if observation['kind'] in ('pointer_null', 'pointer_nonnull', 'fixture_equal'):
+                        observation['kind'] = 'equal'
+                    observation.setdefault('expected_lmx', topic.get('expected_lmx'))
+                    if raw is topic.get('observation') and 'tolerance_lmx' in topic:
+                        observation.setdefault('tolerance_lmx', topic['tolerance_lmx'])
                     token = ''.join(p[:1].upper() + p[1:] for p in re.findall('[A-Za-z0-9]+', observation['name']))
                     token = token if token and not token[0].isdigit() else 'Value' + token
-                    formal, local, actual = 'observe' + token, 'saved' + token, 'actual' + token
+                    formal, local = 'observe' + token, 'saved' + token
                     typ = observation['result_type']
-                    require(typ in PRIMITIVES or typ == '[]u8', cid, 'observer has an opaque result type')
-                    require(f'Observe{token} :: (@BridgeData\\CallResult: outcome; return: {typ})' in text, cid, 'observer signature missing')
-                    require(f'copy(@{formal}\\throws)' in check and f'{typ}: {actual} {local}(outcome := outcome)' in check, cid, 'typed observer invocation/throws propagation missing')
-                    require(0 <= check.find(local + ' ' + formal) < check.find(example_path + '('), cid, 'observer is not snapshotted before native call')
-                    comparison(check, actual, observation, cid)
-                counts['direct' if direct else 'prepared'] += 1
+                    require(typ in PRIMITIVES or typ == '[]u8', cid, 'observer result lacks explicit value type')
+                    input_fields = [f['type'] + ': input' + str(i) for i, f in enumerate(formals)]
+                    if native_result != 'void':
+                        input_fields.append(native_result + ': nativeResult')
+                    signature = '; '.join(input_fields + ['return: ' + typ])
+                    require(f'Observe{token} :: (' + signature + ')' in text, cid, 'observer does not take exact native inputs/result')
+                    require(f'copy(@{formal}\\throws)' in check, cid, 'observer exception contract missing')
+                    require(0 <= check.find(local + ' ' + formal) < check.find(example_path + '('), cid, 'observer reference not preserved before call')
+                    observers.append((token, local, typ, observation))
+                require(native_result != 'void' or bool(observers), cid, 'void operation has no output assertion')
+                for i, case in enumerate(cases):
+                    snapshots = []
+                    for pos, (formal, value) in enumerate(zip(formals, case['args_lmx'])):
+                        name = f'input{i:02}_{pos:02}'
+                        saved = formal['type'] + ': ' + name + ' ' + value
+                        require(saved in check, cid, 'native input snapshot differs from scenario')
+                        snapshots.append(name)
+                    call = example_path + '(' + '; '.join(f['name'] + ' := ' + saved for f, saved in zip(formals, snapshots)) + ')'
+                    require(call in check, cid, 'check passes different arguments to example')
+                    require(all(check.find(f['type'] + ': ' + saved + ' ') < check.find(call) for f, saved in zip(formals, snapshots)), cid, 'input snapshot occurs after native call')
+                    actual = f'actual{i:02}'
+                    if native_result != 'void':
+                        require(native_result + ': ' + actual + ' ' + call in check, cid, 'native result is wrapped or cast')
+                        if not topic.get('needs_typed_oracle'):
+                            spec = dict(topic, **case)
+                            if fixture_expected:
+                                spec['expected_lmx'] = 'wanted'
+                            comparison(check, actual, spec, cid)
+                    for token, local, typ, spec in observers:
+                        actual_observed = 'observed' + str(i) + token
+                        passed = ['input' + str(pos) + ' := ' + value for pos, value in enumerate(snapshots)]
+                        if native_result != 'void':
+                            passed.append('nativeResult := ' + actual)
+                        observation_call = typ + ': ' + actual_observed + ' ' + local + '(' + '; '.join(passed) + ')'
+                        require(observation_call in check and check.find(observation_call) > check.find(call), cid, 'observer does not inspect actual completed native call')
+                        spec = dict(spec)
+                        if fixture_expected and spec.get('expected_lmx') == fixture_expected['name']:
+                            spec['expected_lmx'] = 'wanted'
+                        comparison(check, actual_observed, spec, cid)
+                counts['native'] += 1
                 counts['topics'] += 1
             except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
                 errors.append({'scope': cid, 'error': str(exc)})
@@ -402,10 +405,11 @@ def run(project):
             result['file'] = path.relative_to(project).as_posix()
             bounded.append(result)
             require(not result['errors'] and not result['unsupported'], str(path.relative_to(project)), 'bounded lexical/layout check failed')
-        require({p.name for p in (core / 'bindings').glob('*.help.lmx')} == {re.sub('[^A-Za-z0-9_]', '_', cid) + '.help.lmx' for cid in source_ids}, 'coverage', 'extra or missing adjacent help files')
+        require({p.name for p in (core / 'bindings').glob('*.help.lm2')} == {re.sub('[^A-Za-z0-9_]', '_', cid) + '.help.lm2' for cid in source_ids}, 'coverage', 'extra or missing component help')
+        require(not list((core / 'bindings').glob('*.help.lmx')), 'coverage', 'obsolete help sources still exist beside their L2 replacements')
     except (OSError, ValueError, KeyError, TypeError) as exc:
         errors.append({'scope': 'manifest', 'error': str(exc)})
-    return {'format': 'lmx.library-help-source-audit.v1', 'status': 'FAIL' if errors else 'PASS',
+    return {'format': 'lmx.library-help-source-audit.v2', 'status': 'FAIL' if errors else 'PASS',
             'mode': 'BOUNDED_SOURCE_AUDIT_NOT_P0_NOT_RUNTIME', 'counts': dict(counts), 'errors': errors,
             'source_sha256': inputs, 'bounded_source_checks': bounded,
             'production_p0': 'NOT_RUN', 'production_translator': 'NOT_RUN', 'lmx_runtime': 'NOT_RUN',

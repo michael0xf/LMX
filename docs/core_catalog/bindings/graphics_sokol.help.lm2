@@ -1,0 +1,84 @@
+C99Help_graphics_sokol:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "graphics:sokol"
+    []char: revision "2026-12-06"
+    []char: adapterFile "image.lm2"
+    []char: nativeFile "native/graphics_sokol.lmx"
+    []char: methodGuide "help/graphics_sokol.md#method-capi_e48bd3f1f2923583"
+    Brief:
+        []char: title "Sokol argument parsing"
+        []char: summary "Sokol is a collection of independent single-header utilities; this example selects sokol_args without creating a graphics context."
+        []char: operation "Count the two supplied key/value arguments alpha=1 and beta=2."
+        []char: nativeSymbol "sargs_num_args"
+        []char: cDeclaration "SOKOL_ARGS_API_DECL int sargs_num_args ( void )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "09558a100857"
+        []char: license "zlib"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Разбор аргументов Sokol"
+            []char: summary "Sokol объединяет независимые однофайловые утилиты. Пример использует sokol_args без создания графического контекста."
+            []char: operation "Подсчёт двух переданных пар ключ/значение: alpha=1 и beta=2."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: condition00 "Build and admit SOKOL_ARGS_IMPL, initialize one isolated sargs instance with argc=3 and argv=[\"lmx-test\",\"alpha=1\",\"beta=2\"], then shut it down after the call."
+        []char: condition01 "For this exact count use a native host, or a web fixture with an empty URL query; additional URL arguments change the result."
+    ---
+    Fixture:
+        []char: entry "capi_e48bd3f1f2923583"
+        []char: adapter "image\\gpu\\sargs_num_args"
+        []char: call "image\\gpu\\sargs_num_args"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            return: int
+            run:
+                return: image\gpu\sargs_num_args()
+    ---
+    Tests:
+        []char: file "graphics_sokol.help.lm2"
+        []char: entry "C99Help_graphics_sokol\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_graphics_sokol\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Count the two supplied key/value arguments alpha=1 and beta=2."
+        behavior:
+            return: int
+            check:
+                int: actual00 C99Help_graphics_sokol\Examples\usage\run()
+                if: actual00 != (2)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/sokol/sokol_args.h"
+            int: line 65
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Native argument syntax supports key=value entries."
+            []char: sha256 "a16687264a61e8bd252c7ff09d9a9c5271d1a090117a54aebf1f33f5e8658486"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/sokol/sokol_args.h"
+            int: line 745
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Setup parses argc/argv and web builds additionally parse URL arguments."
+            []char: sha256 "a16687264a61e8bd252c7ff09d9a9c5271d1a090117a54aebf1f33f5e8658486"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/sokol/sokol_args.h"
+            int: line 786
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The getter requires valid setup and returns num_args."
+            []char: sha256 "a16687264a61e8bd252c7ff09d9a9c5271d1a090117a54aebf1f33f5e8658486"
+        upstream000:
+            []char: url "https://codeload.github.com/floooh/sokol/tar.gz/09558a10085705e664eed01bdaf0a6cdadd960dd"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/floooh/sokol"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

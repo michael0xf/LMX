@@ -1,0 +1,81 @@
+C99Help_documents_ezxml:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "documents:ezxml"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/documents_ezxml.lmx"
+    []char: methodGuide "help/documents_ezxml.md#method-capi_d40db43917262b03"
+    Brief:
+        []char: title "ezXML document trees"
+        []char: summary "Parse XML into trees with borrowed attribute/text strings. Parsed buffers and document ownership must be retained until dependent pointers are no longer used."
+        []char: operation "Look up a missing id attribute on a root element with no attributes or DTD defaults."
+        []char: nativeSymbol "ezxml_attr"
+        []char: cDeclaration "const char * ezxml_attr ( ezxml_t xml , const char * attr )"
+        []char: nativeResult "const char *"
+        []char: resultModel "c.lmx_documents_ezxml_readonly_char_8c60f8b37f"
+        []char: adapterResult "c.lmx_documents_ezxml_readonly_char_8c60f8b37f"
+        []char: version "0.8.6"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "ezXML — деревья XML"
+            []char: summary "Разбор XML в деревья с заимствованными строками атрибутов и текста. Буфер разбора и документ сохраняются до завершения использования зависимых указателей."
+            []char: operation "Поиск отсутствующего атрибута id у корня без атрибутов и значений по умолчанию из DTD."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        []char: entry "capi_d40db43917262b03"
+        []char: adapter "document\\markup\\ezxml_attr"
+        []char: call "document\\markup\\ezxml_attr"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "xml"
+            []char: meaning "A live ezxml root parsed from the exact writable XML buffer <root/>; keep the backing buffer and root alive."
+        argument01:
+            []char: name "attr"
+            []char: meaning "The absent attribute name."
+            []char: valueNotation "\"id\""
+    ---
+    Examples:
+        usage:
+            c.ezxml_t: xml
+            c.lmx_documents_ezxml_readonly_char_5a2ccfaee5: attr
+            return: c.lmx_documents_ezxml_readonly_char_8c60f8b37f
+            run:
+                return: document\markup\ezxml_attr(xml := xml; attr := attr)
+    ---
+    Tests:
+        []char: file "documents_ezxml.help.lm2"
+        []char: entry "C99Help_documents_ezxml\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_documents_ezxml\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Look up a missing id attribute on a root element with no attributes or DTD defaults."
+        behavior:
+            c.ezxml_t: xml
+            c.lmx_documents_ezxml_readonly_char_5a2ccfaee5: attr
+            return: int
+            check:
+                c.ezxml_t: input00_00 xml
+                c.lmx_documents_ezxml_readonly_char_5a2ccfaee5: input00_01 attr
+                c.lmx_documents_ezxml_readonly_char_8c60f8b37f: actual00 C99Help_documents_ezxml\Examples\usage\run(xml := input00_00; attr := input00_01)
+                if: actual00 != 0
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/ezxml/ezxml.c"
+            int: line 76
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "ReturnsNULL when neither an explicit attribute nor a matching default exists."
+            []char: sha256 "8f60356fd37b5128e6a9bdfb15cbd83fe33cc8f32b12b4f6815fa18168e4b221"
+        upstream000:
+            []char: url "https://downloads.sourceforge.net/project/ezxml/ezXML/ezXML%200.8.6/ezxml-0.8.6.tar.gz"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

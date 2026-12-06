@@ -1,0 +1,1039 @@
+C99Native_base_linmath:
+    []char: component "base:linmath"
+    Types:
+        lmx_base_linmath_float_const_7b1604574b:
+            []char: source "float const"
+            []char: role "parameter"
+        lmx_base_linmath_mat4x4_const_c270044a97:
+            []char: source "mat4x4 const"
+            []char: role "parameter"
+        lmx_base_linmath_quat_const_34dc5da195:
+            []char: source "quat const"
+            []char: role "parameter"
+        lmx_base_linmath_vec2_const_ccf9ce96d0:
+            []char: source "vec2 const"
+            []char: role "parameter"
+        lmx_base_linmath_vec3_const_bef78eeb67:
+            []char: source "vec3 const"
+            []char: role "parameter"
+        lmx_base_linmath_vec4_const_ce8a67bb80:
+            []char: source "vec4 const"
+            []char: role "parameter"
+    Entries:
+        capi_a91b25f97bef8e88:
+            []char: symbol "mat4x4_add"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_add ( mat4x4 M , mat4x4 const a , mat4x4 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 140
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_8ccb6d15de0c0dc7:
+            []char: symbol "mat4x4_arcball"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_arcball ( mat4x4 R , mat4x4 const M , vec2 const _a , vec2 const _b , float s )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 576
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+                []char: item1 "lmx_base_linmath_vec2_const_ccf9ce96d0"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_09c54dc7816ec8e4:
+            []char: symbol "mat4x4_col"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_col ( vec4 r , mat4x4 const M , int i )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 125
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_8dea46093a5fda1a:
+            []char: symbol "mat4x4_dup"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_dup ( mat4x4 M , mat4x4 const N )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 113
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_7548bf46b7a529f0:
+            []char: symbol "mat4x4_from_quat"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_from_quat ( mat4x4 M , quat const q )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 502
+            Aliases:
+                []char: item0 "lmx_base_linmath_quat_const_34dc5da195"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_9b2da424afddb6fa:
+            []char: symbol "mat4x4_from_vec3_mul_outer"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_from_vec3_mul_outer ( mat4x4 M , vec3 const a , vec3 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 202
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec3_const_bef78eeb67"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_c977f362f4cc7b41:
+            []char: symbol "mat4x4_frustum"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_frustum ( mat4x4 M , float l , float r , float b , float t , float n , float f )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 342
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_8afa026c8a3953bb:
+            []char: symbol "mat4x4_identity"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_identity ( mat4x4 M )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 106
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_dd82e666a6bd6b54:
+            []char: symbol "mat4x4_invert"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_invert ( mat4x4 T , mat4x4 const M )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 278
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_6ad1151670490ac7:
+            []char: symbol "mat4x4_look_at"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_look_at ( mat4x4 m , vec3 const eye , vec3 const center , vec3 const up )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 400
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec3_const_bef78eeb67"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_7597625fb04e8871:
+            []char: symbol "mat4x4_mul"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_mul ( mat4x4 M , mat4x4 const a , mat4x4 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 165
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_7b5a96bd2f0100e4:
+            []char: symbol "mat4x4_mul_vec4"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_mul_vec4 ( vec4 r , mat4x4 const M , vec4 const v )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 176
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+                []char: item1 "lmx_base_linmath_vec4_const_ce8a67bb80"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_b1084dc8db452964:
+            []char: symbol "mat4x4_ortho"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_ortho ( mat4x4 M , float l , float r , float b , float t , float n , float f )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 358
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_6d4d0c7a2a64debd:
+            []char: symbol "mat4x4_orthonormalize"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_orthonormalize ( mat4x4 R , mat4x4 const M )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 319
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_3faf16e0c33c8372:
+            []char: symbol "mat4x4_perspective"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_perspective ( mat4x4 m , float y_fov , float aspect , float n , float f )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 374
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_a590700f113d9380:
+            []char: symbol "mat4x4_rotate"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_rotate ( mat4x4 R , mat4x4 const M , float x , float y , float z , float angle )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 208
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_a778bbc83299b418:
+            []char: symbol "mat4x4_rotate_X"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_rotate_X ( mat4x4 Q , mat4x4 const M , float angle )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 242
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_9f9f4d15de279a44:
+            []char: symbol "mat4x4_rotate_Y"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_rotate_Y ( mat4x4 Q , mat4x4 const M , float angle )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 254
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_e789b9cc963d2cd5:
+            []char: symbol "mat4x4_rotate_Z"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_rotate_Z ( mat4x4 Q , mat4x4 const M , float angle )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 266
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_2a297bc79c9925f4:
+            []char: symbol "mat4x4_row"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_row ( vec4 r , mat4x4 const M , int i )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 119
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_e83854fb6389a433:
+            []char: symbol "mat4x4_scale"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_scale ( mat4x4 M , mat4x4 const a , float k )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 152
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_7dbff20d15e52dc9:
+            []char: symbol "mat4x4_scale_aniso"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_scale_aniso ( mat4x4 M , mat4x4 const a , float x , float y , float z )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 158
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_73a57e9e7bcc3072:
+            []char: symbol "mat4x4_sub"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_sub ( mat4x4 M , mat4x4 const a , mat4x4 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 146
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_6fad30afe3ef34b2:
+            []char: symbol "mat4x4_translate"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_translate ( mat4x4 T , float x , float y , float z )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 185
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_eb22c9b9f7de5934:
+            []char: symbol "mat4x4_translate_in_place"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_translate_in_place ( mat4x4 M , float x , float y , float z )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 192
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_8468552a2a3fa44b:
+            []char: symbol "mat4x4_transpose"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4_transpose ( mat4x4 M , mat4x4 const N )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 131
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_eb29e7bbed411826:
+            []char: symbol "mat4x4o_mul_quat"
+            []char: header "linmath.h"
+            []char: signature "static inline void mat4x4o_mul_quat ( mat4x4 R , mat4x4 const M , quat const q )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 532
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+                []char: item1 "lmx_base_linmath_quat_const_34dc5da195"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_0c6ed2899402f2dd:
+            []char: symbol "quat_conj"
+            []char: header "linmath.h"
+            []char: signature "static inline void quat_conj ( quat r , quat const q )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 467
+            Aliases:
+                []char: item0 "lmx_base_linmath_quat_const_34dc5da195"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_3ac1e07691cec9fe:
+            []char: symbol "quat_from_mat4x4"
+            []char: header "linmath.h"
+            []char: signature "static inline void quat_from_mat4x4 ( quat q , mat4x4 const M )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 546
+            Aliases:
+                []char: item0 "lmx_base_linmath_mat4x4_const_c270044a97"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_8bcc1fee37f014fc:
+            []char: symbol "quat_identity"
+            []char: header "linmath.h"
+            []char: signature "static inline void quat_identity ( quat q )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 449
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_820f9701500fc647:
+            []char: symbol "quat_mul"
+            []char: header "linmath.h"
+            []char: signature "static inline void quat_mul ( quat r , quat const p , quat const q )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 454
+            Aliases:
+                []char: item0 "lmx_base_linmath_quat_const_34dc5da195"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_2dbf83450b655fa5:
+            []char: symbol "quat_mul_vec3"
+            []char: header "linmath.h"
+            []char: signature "static inline void quat_mul_vec3 ( vec3 r , quat const q , vec3 const v )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 482
+            Aliases:
+                []char: item0 "lmx_base_linmath_quat_const_34dc5da195"
+                []char: item1 "lmx_base_linmath_vec3_const_bef78eeb67"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_6ddda6f6d81b91bc:
+            []char: symbol "quat_rotate"
+            []char: header "linmath.h"
+            []char: signature "static inline void quat_rotate ( quat r , float angle , vec3 const axis )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 474
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec3_const_bef78eeb67"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_7c57a17e3e2a4640:
+            []char: symbol "vec2_add"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec2_add ( vec2 r , vec2 const a , vec2 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 70
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec2_const_ccf9ce96d0"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_816ed4ecb7343a99:
+            []char: symbol "vec2_dup"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec2_dup ( vec2 r , vec2 const src )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 70
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec2_const_ccf9ce96d0"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_5c0df10b87cda4a9:
+            []char: symbol "vec2_len"
+            []char: header "linmath.h"
+            []char: signature "static inline float vec2_len ( vec2 const v )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 70
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec2_const_ccf9ce96d0"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_6fe99029c7aadc88:
+            []char: symbol "vec2_max"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec2_max ( vec2 r , vec2 const a , vec2 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 70
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec2_const_ccf9ce96d0"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_4526a73f6e67a342:
+            []char: symbol "vec2_min"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec2_min ( vec2 r , vec2 const a , vec2 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 70
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec2_const_ccf9ce96d0"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_bef171615258660d:
+            []char: symbol "vec2_mul_inner"
+            []char: header "linmath.h"
+            []char: signature "static inline float vec2_mul_inner ( vec2 const a , vec2 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 70
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec2_const_ccf9ce96d0"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_36efb80671c9a764:
+            []char: symbol "vec2_norm"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec2_norm ( vec2 r , vec2 const v )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 70
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec2_const_ccf9ce96d0"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_39048a8e9f420dac:
+            []char: symbol "vec2_scale"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec2_scale ( vec2 r , vec2 const v , float const s )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 70
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec2_const_ccf9ce96d0"
+                []char: item1 "lmx_base_linmath_float_const_7b1604574b"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_bb351ab02faf5012:
+            []char: symbol "vec2_sub"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec2_sub ( vec2 r , vec2 const a , vec2 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 70
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec2_const_ccf9ce96d0"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_8837e9f7a560dfec:
+            []char: symbol "vec3_add"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec3_add ( vec3 r , vec3 const a , vec3 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 71
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec3_const_bef78eeb67"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_a86acfcb885e9437:
+            []char: symbol "vec3_dup"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec3_dup ( vec3 r , vec3 const src )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 71
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec3_const_bef78eeb67"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_42d5cad74d4b3777:
+            []char: symbol "vec3_len"
+            []char: header "linmath.h"
+            []char: signature "static inline float vec3_len ( vec3 const v )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 71
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec3_const_bef78eeb67"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_125370c9e087d9bb:
+            []char: symbol "vec3_max"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec3_max ( vec3 r , vec3 const a , vec3 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 71
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec3_const_bef78eeb67"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_cc37153428952ed4:
+            []char: symbol "vec3_min"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec3_min ( vec3 r , vec3 const a , vec3 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 71
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec3_const_bef78eeb67"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_c2c0d25870ffffef:
+            []char: symbol "vec3_mul_cross"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec3_mul_cross ( vec3 r , vec3 const a , vec3 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 74
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec3_const_bef78eeb67"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_02d076ab6e28e8e5:
+            []char: symbol "vec3_mul_inner"
+            []char: header "linmath.h"
+            []char: signature "static inline float vec3_mul_inner ( vec3 const a , vec3 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 71
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec3_const_bef78eeb67"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_d08e79c165afb3f4:
+            []char: symbol "vec3_norm"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec3_norm ( vec3 r , vec3 const v )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 71
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec3_const_bef78eeb67"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_763aa2eac7af0f53:
+            []char: symbol "vec3_reflect"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec3_reflect ( vec3 r , vec3 const v , vec3 const n )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 81
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec3_const_bef78eeb67"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_47a40462dc5b626b:
+            []char: symbol "vec3_scale"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec3_scale ( vec3 r , vec3 const v , float const s )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 71
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec3_const_bef78eeb67"
+                []char: item1 "lmx_base_linmath_float_const_7b1604574b"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_70258d73d1786e94:
+            []char: symbol "vec3_sub"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec3_sub ( vec3 r , vec3 const a , vec3 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 71
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec3_const_bef78eeb67"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_1054cdafabdcde67:
+            []char: symbol "vec4_add"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec4_add ( vec4 r , vec4 const a , vec4 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 72
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec4_const_ce8a67bb80"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_592e2f3698f98abf:
+            []char: symbol "vec4_dup"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec4_dup ( vec4 r , vec4 const src )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 72
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec4_const_ce8a67bb80"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_fb32102f2f826c46:
+            []char: symbol "vec4_len"
+            []char: header "linmath.h"
+            []char: signature "static inline float vec4_len ( vec4 const v )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 72
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec4_const_ce8a67bb80"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_c2577f0dc927051e:
+            []char: symbol "vec4_max"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec4_max ( vec4 r , vec4 const a , vec4 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 72
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec4_const_ce8a67bb80"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_390b861e222afb84:
+            []char: symbol "vec4_min"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec4_min ( vec4 r , vec4 const a , vec4 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 72
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec4_const_ce8a67bb80"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_2e7fc4260d3a971f:
+            []char: symbol "vec4_mul_cross"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec4_mul_cross ( vec4 r , vec4 const a , vec4 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 89
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec4_const_ce8a67bb80"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_9b1fb88d351e0ac6:
+            []char: symbol "vec4_mul_inner"
+            []char: header "linmath.h"
+            []char: signature "static inline float vec4_mul_inner ( vec4 const a , vec4 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 72
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec4_const_ce8a67bb80"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_9208b0b639fad5d1:
+            []char: symbol "vec4_norm"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec4_norm ( vec4 r , vec4 const v )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 72
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec4_const_ce8a67bb80"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_842a6b2a5bc01aa4:
+            []char: symbol "vec4_reflect"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec4_reflect ( vec4 r , vec4 const v , vec4 const n )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 97
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec4_const_ce8a67bb80"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_7ad0cbf141e70f42:
+            []char: symbol "vec4_scale"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec4_scale ( vec4 r , vec4 const v , float const s )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 72
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec4_const_ce8a67bb80"
+                []char: item1 "lmx_base_linmath_float_const_7b1604574b"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"
+        capi_8633c19e00659e77:
+            []char: symbol "vec4_sub"
+            []char: header "linmath.h"
+            []char: signature "static inline void vec4_sub ( vec4 r , vec4 const a , vec4 const b )"
+            []char: source "third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 72
+            Aliases:
+                []char: item0 "lmx_base_linmath_vec4_const_ce8a67bb80"
+            Conditions:
+                []char: item0 "gcc default C99 profile for generated API expansion"
+            Targets:
+                []char: item0 "LMX::linmath"

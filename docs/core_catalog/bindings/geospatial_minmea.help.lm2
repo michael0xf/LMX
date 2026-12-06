@@ -1,0 +1,77 @@
+C99Help_geospatial_minmea:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "geospatial:minmea"
+    []char: revision "2026-12-06"
+    []char: adapterFile "geo.lm2"
+    []char: nativeFile "native/geospatial_minmea.lmx"
+    []char: methodGuide "help/geospatial_minmea.md#method-capi_5c12e8e371fabc52"
+    Brief:
+        []char: title "NMEA fixed-point values"
+        []char: summary "Parse NMEA navigation messages and convert the parser fixed-point values to native floating point."
+        []char: operation "Convert value 25 with scale 10 to 2.5."
+        []char: nativeSymbol "minmea_tofloat"
+        []char: cDeclaration "static inline float minmea_tofloat ( const struct minmea_float * f )"
+        []char: nativeResult "float"
+        []char: resultModel "float"
+        []char: adapterResult "float"
+        []char: version "1.0.0"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Значения NMEA с фиксированной точкой"
+            []char: summary "Разбор навигационных сообщений NMEA и преобразование полученных значений с фиксированной точкой в числа с плавающей точкой."
+            []char: operation "Преобразование значения 25 с масштабом 10 в 2.5."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        []char: entry "capi_5c12e8e371fabc52"
+        []char: adapter "geo\\minmea_tofloat"
+        []char: call "geo\\minmea_tofloat"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "f"
+            []char: meaning "Live minmea_float with value=25 and scale=10."
+    ---
+    Examples:
+        usage:
+            c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a: f
+            return: float
+            run:
+                return: geo\minmea_tofloat(f := f)
+    ---
+    Tests:
+        []char: file "geospatial_minmea.help.lm2"
+        []char: entry "C99Help_geospatial_minmea\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_geospatial_minmea\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Convert value 25 with scale 10 to 2.5."
+        behavior:
+            c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a: f
+            return: int
+            check:
+                c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a: input00_00 f
+                float: actual00 C99Help_geospatial_minmea\Examples\usage\run(f := input00_00)
+                if: actual00 != (2.5)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            int: line 278
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Nonzero scale yields value/scale; zero scale represents unknown and returns NaN."
+            []char: sha256 "dbfec3f7a1b168bd2729b7d4edef7722850823dc2b69f25eb26ae8c5a7171eac"
+        upstream000:
+            []char: url "https://github.com/kosma/minmea"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://codeload.github.com/kosma/minmea/tar.gz/a8745af0462870c1297fa4b8ee1ce13192485c3c"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

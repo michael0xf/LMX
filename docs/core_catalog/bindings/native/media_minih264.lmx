@@ -1,0 +1,76 @@
+C99Native_media_minih264:
+    []char: component "media:minih264"
+    Types:
+        lmx_media_minih264_readonly_H264E_create_param_t_b7702f6ef8:
+            []char: source "const H264E_create_param_t *"
+            []char: role "parameter"
+        lmx_media_minih264_readonly_H264E_run_param_t_68876384ee:
+            []char: source "const H264E_run_param_t *"
+            []char: role "parameter"
+        lmx_media_minih264_unsigned_char_ac32bcb845:
+            []char: source "unsigned char * *"
+            []char: role "parameter"
+    Entries:
+        capi_dc0749b163baf200:
+            []char: symbol "H264E_encode"
+            []char: header "minih264e.h"
+            []char: signature "int H264E_encode ( H264E_persist_t * enc , H264E_scratch_t * scratch , const H264E_run_param_t * run_param , H264E_io_yuv_t * frame , unsigned char * * coded_data , int * sizeof_coded_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 291
+            Aliases:
+                []char: item0 "lmx_media_minih264_readonly_H264E_run_param_t_68876384ee"
+                []char: item1 "lmx_media_minih264_unsigned_char_ac32bcb845"
+            Conditions:
+                []char: item0 "ifndef MINIH264_H"
+            Targets:
+                []char: item0 "LMX::minih264"
+        capi_2f2d699135e1cf63:
+            []char: symbol "H264E_init"
+            []char: header "minih264e.h"
+            []char: signature "int H264E_init ( H264E_persist_t * enc , const H264E_create_param_t * param )"
+            []char: source "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 277
+            Aliases:
+                []char: item0 "lmx_media_minih264_readonly_H264E_create_param_t_b7702f6ef8"
+            Conditions:
+                []char: item0 "ifndef MINIH264_H"
+            Targets:
+                []char: item0 "LMX::minih264"
+        capi_27a199f78f570bbc:
+            []char: symbol "H264E_set_vbv_state"
+            []char: header "minih264e.h"
+            []char: signature "void H264E_set_vbv_state ( H264E_persist_t * enc , int vbv_size_bytes , int vbv_fullness_bytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 308
+            Conditions:
+                []char: item0 "ifndef MINIH264_H"
+            Targets:
+                []char: item0 "LMX::minih264"
+        capi_456860c95259f83f:
+            []char: symbol "H264E_sizeof"
+            []char: header "minih264e.h"
+            []char: signature "int H264E_sizeof ( const H264E_create_param_t * param , int * sizeof_persist , int * sizeof_scratch )"
+            []char: source "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 264
+            Aliases:
+                []char: item0 "lmx_media_minih264_readonly_H264E_create_param_t_b7702f6ef8"
+            Conditions:
+                []char: item0 "ifndef MINIH264_H"
+            Targets:
+                []char: item0 "LMX::minih264"

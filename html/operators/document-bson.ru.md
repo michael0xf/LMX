@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libbson | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L21289) | Построение, обход и проверка BSON, включая Decimal128, OID и векторные значения. |
+| libbson | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L16721) | Построение, обход и проверка BSON, включая Decimal128, OID и векторные значения. |
 
 ## Содержание
 
@@ -36,46 +36,613 @@ Array builder добавляет элементы в порядке вызово
 | `value`, `child`, `iter`, `array`, `scope` | Добавляемое значение, готовый массив/документ или дочерний документ для пары begin/end. Child строится в памяти родителя и завершается соответствующим end. |
 | `length`, `binary`, `subtype`, `javascript`, `oid`, `regex`, `options`, `regex_length` | Содержимое выбранного BSON-типа: binary с subtype и длиной, ObjectId, regex с опциями или timestamp из секунд и increment. |
 
-- [`document\bson\bson_array_builder_append_array`](../../docs/core_catalog/bindings/document.lm2#L22987)
-- [`document\bson\bson_array_builder_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L22998)
-- [`document\bson\bson_array_builder_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L23003)
-- [`document\bson\bson_array_builder_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L23036)
-- [`document\bson\bson_array_builder_append_binary`](../../docs/core_catalog/bindings/document.lm2#L21933)
-- [`document\bson\bson_array_builder_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L21938)
-- [`document\bson\bson_array_builder_append_bool`](../../docs/core_catalog/bindings/document.lm2#L21502)
-- [`document\bson\bson_array_builder_append_code`](../../docs/core_catalog/bindings/document.lm2#L23052)
-- [`document\bson\bson_array_builder_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L23064)
-- [`document\bson\bson_array_builder_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L21607)
-- [`document\bson\bson_array_builder_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L23025)
-- [`document\bson\bson_array_builder_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L23109)
-- [`document\bson\bson_array_builder_append_document`](../../docs/core_catalog/bindings/document.lm2#L23114)
-- [`document\bson\bson_array_builder_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L23008)
-- [`document\bson\bson_array_builder_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L23013)
-- [`document\bson\bson_array_builder_append_double`](../../docs/core_catalog/bindings/document.lm2#L21561)
-- [`document\bson\bson_array_builder_append_int32`](../../docs/core_catalog/bindings/document.lm2#L21584)
-- [`document\bson\bson_array_builder_append_int64`](../../docs/core_catalog/bindings/document.lm2#L21612)
-- [`document\bson\bson_array_builder_append_iter`](../../docs/core_catalog/bindings/document.lm2#L23041)
-- [`document\bson\bson_array_builder_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L22951)
-- [`document\bson\bson_array_builder_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L22956)
-- [`document\bson\bson_array_builder_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L22961)
-- [`document\bson\bson_array_builder_append_null`](../../docs/core_catalog/bindings/document.lm2#L22966)
-- [`document\bson\bson_array_builder_append_oid`](../../docs/core_catalog/bindings/document.lm2#L23075)
-- [`document\bson\bson_array_builder_append_regex`](../../docs/core_catalog/bindings/document.lm2#L23098)
-- [`document\bson\bson_array_builder_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L22240)
-- [`document\bson\bson_array_builder_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L21951)
-- [`document\bson\bson_array_builder_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L22601)
-- [`document\bson\bson_array_builder_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L22638)
-- [`document\bson\bson_array_builder_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L23119)
-- [`document\bson\bson_array_builder_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L22971)
-- [`document\bson\bson_array_builder_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L21956)
-- [`document\bson\bson_array_builder_append_value`](../../docs/core_catalog/bindings/document.lm2#L23124)
-- [`document\bson\bson_array_builder_append_vector_elements`](../../docs/core_catalog/bindings/document.lm2#L23256)
-- [`document\bson\bson_array_builder_append_vector_float32_elements`](../../docs/core_catalog/bindings/document.lm2#L21710)
-- [`document\bson\bson_array_builder_append_vector_int8_elements`](../../docs/core_catalog/bindings/document.lm2#L21715)
-- [`document\bson\bson_array_builder_append_vector_packed_bit_elements`](../../docs/core_catalog/bindings/document.lm2#L21720)
-- [`document\bson\bson_array_builder_build`](../../docs/core_catalog/bindings/document.lm2#L23086) — Инициализировать out и переместить в него BSON. Построитель bab можно использовать повторно: новый массив начинается с индекса «0».
-- [`document\bson\bson_array_builder_destroy`](../../docs/core_catalog/bindings/document.lm2#L22976)
-- [`document\bson\bson_array_builder_new`](../../docs/core_catalog/bindings/document.lm2#L22702) — Создать построитель массива BSON верхнего уровня.
+- [`document\bson\bson_array_builder_append_array`](../../docs/core_catalog/bindings/document.lm2#L18445)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_array(bab := input_bab; array := input_array)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:597](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L597)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ada667ccff964679).
+
+- [`document\bson\bson_array_builder_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L18610)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_array_builder_begin(bab := input_bab; child := input_child)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1262](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1262)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5c25ab3cfc0c7ece).
+
+- [`document\bson\bson_array_builder_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L19987)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_array_builder_end(bab := input_bab; child := input_child)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1268](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1268)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1364a91bc3c4e77f).
+
+- [`document\bson\bson_array_builder_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L18468)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_array_from_vector(bab := input_bab; iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:616](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L616)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_927350e4683dedc4).
+
+- [`document\bson\bson_array_builder_append_binary`](../../docs/core_catalog/bindings/document.lm2#L18305)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_binary(bab := input_bab; subtype := input_subtype; binary := input_binary; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:638](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L638)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2dd22ac80be014e1).
+
+- [`document\bson\bson_array_builder_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L18321)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_binary_uninit(bab := input_bab; subtype := input_subtype; binary := input_binary; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:662](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L662)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_94b88d2df2cdbbbe).
+
+- [`document\bson\bson_array_builder_append_bool`](../../docs/core_catalog/bindings/document.lm2#L18289)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_bool(bab := input_bab; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:683](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L683)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b809e34ea9bed012).
+
+- [`document\bson\bson_array_builder_append_code`](../../docs/core_catalog/bindings/document.lm2#L18519)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_code(bab := input_bab; javascript := input_javascript)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:702](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L702)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_744621fcfc374fd4).
+
+- [`document\bson\bson_array_builder_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L18381)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_code_with_scope(bab := input_bab; javascript := input_javascript; scope := input_scope)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:723](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L723)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a84c1cd60bef3251).
+
+- [`document\bson\bson_array_builder_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L18345)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_date_time(bab := input_bab; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1189)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_82da6e1d320c24ca).
+
+- [`document\bson\bson_array_builder_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L18421)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_dbpointer(bab := input_bab; collection := input_collection; oid := input_oid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:743](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L743)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1c5d02e3f433b13c).
+
+- [`document\bson\bson_array_builder_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L18486)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_decimal128(bab := input_bab; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:921](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L921)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bf2bf15d5520b0d3).
+
+- [`document\bson\bson_array_builder_append_document`](../../docs/core_catalog/bindings/document.lm2#L18456)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_document(bab := input_bab; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:779](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L779)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d2f50ece0a4a49e3).
+
+- [`document\bson\bson_array_builder_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L18581)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_document_begin(bab := input_bab; child := input_child)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:804](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L804)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_02519f4e88645b68).
+
+- [`document\bson\bson_array_builder_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L18587)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_document_end(bab := input_bab; child := input_child)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:820](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L820)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f646393ffb18ced4).
+
+- [`document\bson\bson_array_builder_append_double`](../../docs/core_catalog/bindings/document.lm2#L18569)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_double(bab := input_bab; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:760](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L760)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2bc765e694217ebe).
+
+- [`document\bson\bson_array_builder_append_int32`](../../docs/core_catalog/bindings/document.lm2#L18333)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  // bson_array_builder_t example ... begin
+  bson_t parent = BSON_INITIALIZER;
+  bson_array_builder_t *bab;
+
+  bson_append_array_builder_begin(&parent, "foo", 3, &bab);
+  bson_array_builder_append_int32(bab, 9);
+  bson_array_builder_append_int32(bab, 8);
+  bson_array_builder_append_int32(bab, 7);
+  bson_append_array_builder_end(&parent, bab);
+
+  char *str = bson_as_relaxed_extended_json(&parent, NULL);
+  printf("%s\n", str); // Prints: { "foo" : [ 9, 8, 7 ] }
+  bson_free(str);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
+
+  Источник: [bson.h:885](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L885) · [creating.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L46)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7313b4768635e3aa).
+
+- [`document\bson\bson_array_builder_append_int64`](../../docs/core_catalog/bindings/document.lm2#L18351)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_int64(bab := input_bab; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:903](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L903)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9827922c69fd775e).
+
+- [`document\bson\bson_array_builder_append_iter`](../../docs/core_catalog/bindings/document.lm2#L18474)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_iter(bab := input_bab; iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:941](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L941)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_15d022f970615990).
+
+- [`document\bson\bson_array_builder_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L19996)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_maxkey(bab := input_bab)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:981](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L981)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_75b6f878e5dc252a).
+
+- [`document\bson\bson_array_builder_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L20001)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_minkey(bab := input_bab)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:961](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L961)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_75ddf02020f1d6d6).
+
+- [`document\bson\bson_array_builder_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L20006)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_now_utc(bab := input_bab)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1208](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1208)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1813a6c5ed51c3b1).
+
+- [`document\bson\bson_array_builder_append_null`](../../docs/core_catalog/bindings/document.lm2#L20011)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_null(bab := input_bab)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:998](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L998)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_987a0345c0bb7f75).
+
+- [`document\bson\bson_array_builder_append_oid`](../../docs/core_catalog/bindings/document.lm2#L18393)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_oid(bab := input_bab; oid := input_oid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1017](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1017)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b80c74849c899d21).
+
+- [`document\bson\bson_array_builder_append_regex`](../../docs/core_catalog/bindings/document.lm2#L18407)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_regex(bab := input_bab; regex := input_regex; options := input_options)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1048](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1048)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a170a646e14d11bb).
+
+- [`document\bson\bson_array_builder_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L18367)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_regex_w_len(bab := input_bab; regex := input_regex; regex_length := input_regex_length; options := input_options)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1080](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1080)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6d244af6a444dec0).
+
+- [`document\bson\bson_array_builder_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L18500)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_symbol(bab := input_bab; value := input_value; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1130](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1130)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e333da4f0f148b7c).
+
+- [`document\bson\bson_array_builder_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L18543)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_time_t(bab := input_bab; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1151](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1151)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_02f36d7e30c2a10a).
+
+- [`document\bson\bson_array_builder_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L18557)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_timestamp(bab := input_bab; timestamp := input_timestamp; increment := input_increment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1232](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1232)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_27818f210082feaf).
+
+- [`document\bson\bson_array_builder_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L18531)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_timeval(bab := input_bab; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1170](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1170)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_57c8cb9d5b173f1e).
+
+- [`document\bson\bson_array_builder_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L20016)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_undefined(bab := input_bab)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1251](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1251)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_895a48be22855a86).
+
+- [`document\bson\bson_array_builder_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L18507)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_utf8(bab := input_bab; value := input_value; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1106](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1106)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_17cef4508d5295d1).
+
+- [`document\bson\bson_array_builder_append_value`](../../docs/core_catalog/bindings/document.lm2#L18433)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_value(bab := input_bab; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:577](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_48ac620a98d1d7dd).
+
+- [`document\bson\bson_array_builder_append_vector_elements`](../../docs/core_catalog/bindings/document.lm2#L18152)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_vector_elements(builder := input_builder; iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:193](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L193)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_018836c37459d594).
+
+- [`document\bson\bson_array_builder_append_vector_float32_elements`](../../docs/core_catalog/bindings/document.lm2#L18116)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_vector_float32_elements(builder := input_builder; view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:185](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L185)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4f1d6d129e0f4981).
+
+- [`document\bson\bson_array_builder_append_vector_int8_elements`](../../docs/core_catalog/bindings/document.lm2#L18128)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_vector_int8_elements(builder := input_builder; view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:181](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L181)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8ce0626cbfc14827).
+
+- [`document\bson\bson_array_builder_append_vector_packed_bit_elements`](../../docs/core_catalog/bindings/document.lm2#L18140)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_vector_packed_bit_elements(builder := input_builder; view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L189)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_02db472fe81aa4f8).
+
+- [`document\bson\bson_array_builder_build`](../../docs/core_catalog/bindings/document.lm2#L18598)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  bson_array_builder_t *bab = bson_array_builder_new();
+
+  bson_array_builder_append_int32(bab, 9);
+  bson_array_builder_append_int32(bab, 8);
+  bson_array_builder_append_int32(bab, 7);
+  bson_array_builder_build(bab, &out);
+
+  char *str = bson_array_as_relaxed_extended_json(&out, NULL);
+  printf("%s\n", str); // Prints: [ 9, 8, 7 ]
+  bson_free(str);
+
+  bson_array_builder_destroy(bab);
+  // bson_array_builder_t top-level example ... end
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
+
+  Источник: [bson.h:566](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L566) · [creating.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L67)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cde2fb8373c7681f).
+
+- [`document\bson\bson_array_builder_destroy`](../../docs/core_catalog/bindings/document.lm2#L20024)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+        char *str = bson_array_as_relaxed_extended_json(&out, NULL);
+        printf("%s\n", str); // Prints: [ 9, 8, 7 ]
+        bson_free(str);
+
+        bson_array_builder_destroy(bab);
+        // bson_array_builder_t top-level example ... end
+     }
+
+     return 0;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
+
+  Источник: [bson.h:569](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L569) · [creating.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L73)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f1af81c47ed0e607).
+
+- [`document\bson\bson_array_builder_new`](../../docs/core_catalog/bindings/document.lm2#L19941)
+
+  bson_array_builder_new may be used to build a top-level BSON array. Example: `[1,2,3]`. To append an array field to a document (Example: `{ "field": [1,2,3] }`), use `bson_append_array_builder_begin`.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  }
+
+  {
+     // bson_array_builder_t top-level example ... begin
+     bson_t out;
+     bson_array_builder_t *bab = bson_array_builder_new();
+
+     bson_array_builder_append_int32(bab, 9);
+     bson_array_builder_append_int32(bab, 8);
+     bson_array_builder_append_int32(bab, 7);
+     bson_array_builder_build(bab, &out);
+
+     char *str = bson_array_as_relaxed_extended_json(&out, NULL);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
+
+  Источник: [bson.h:557](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L557) · [bson.h:561](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L561)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c4b770e8779e3486).
 
 ### Плотные векторные значения
 
@@ -86,22 +653,229 @@ Array builder добавляет элементы в порядке вызово
 | `view_out`, `view`, `element_count` | Представление плотного вектора и массив элементов. element_count и vector_offset_elements измеряются в элементах; view_out получает созданное представление. |
 | `binary_data`, `binary_data_len` | Двоичное или упакованное представление вектора. Длины и смещения с bytes/byte измеряются в байтах, отдельно от количества логических элементов. |
 
-- [`document\bson\bson_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L22294) — Если iter указывает на поддерживаемый тип вектора, преобразовать его в массив BSON и добавить в bson.
-- [`document\bson\bson_append_array_from_vector_float32`](../../docs/core_catalog/bindings/document.lm2#L22216)
-- [`document\bson\bson_append_array_from_vector_int8`](../../docs/core_catalog/bindings/document.lm2#L22221)
-- [`document\bson\bson_append_array_from_vector_packed_bit`](../../docs/core_catalog/bindings/document.lm2#L22226)
-- [`document\bson\bson_append_vector_float32_from_array`](../../docs/core_catalog/bindings/document.lm2#L22102)
-- [`document\bson\bson_append_vector_float32_uninit`](../../docs/core_catalog/bindings/document.lm2#L22171)
-- [`document\bson\bson_append_vector_int8_from_array`](../../docs/core_catalog/bindings/document.lm2#L22107)
-- [`document\bson\bson_append_vector_int8_uninit`](../../docs/core_catalog/bindings/document.lm2#L22176)
-- [`document\bson\bson_append_vector_packed_bit_from_array`](../../docs/core_catalog/bindings/document.lm2#L22112)
-- [`document\bson\bson_append_vector_packed_bit_uninit`](../../docs/core_catalog/bindings/document.lm2#L22181)
-- [`document\bson\bson_vector_float32_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L22564)
-- [`document\bson\bson_vector_float32_view_init`](../../docs/core_catalog/bindings/document.lm2#L22569)
-- [`document\bson\bson_vector_int8_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L22574)
-- [`document\bson\bson_vector_int8_view_init`](../../docs/core_catalog/bindings/document.lm2#L22579)
-- [`document\bson\bson_vector_packed_bit_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L22584)
-- [`document\bson\bson_vector_packed_bit_view_init`](../../docs/core_catalog/bindings/document.lm2#L22589)
+- [`document\bson\bson_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L19118)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_array_from_vector(bson := input_bson; key := input_key; key_length := input_key_length; iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:611](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L611)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_288d72de02d1e680).
+
+- [`document\bson\bson_append_array_from_vector_float32`](../../docs/core_catalog/bindings/document.lm2#L19480)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_array_from_vector_float32(bson := input_bson; key := input_key; key_length := input_key_length; view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:247](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L247)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b800bef23686e8c4).
+
+- [`document\bson\bson_append_array_from_vector_int8`](../../docs/core_catalog/bindings/document.lm2#L19448)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_array_from_vector_int8(bson := input_bson; key := input_key; key_length := input_key_length; view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:241](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L241)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3dc26361beef8dcf).
+
+- [`document\bson\bson_append_array_from_vector_packed_bit`](../../docs/core_catalog/bindings/document.lm2#L19464)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_array_from_vector_packed_bit(bson := input_bson; key := input_key; key_length := input_key_length; view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:256](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L256)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0d4f44d286916fcd).
+
+- [`document\bson\bson_append_vector_float32_from_array`](../../docs/core_catalog/bindings/document.lm2#L19299)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_vector_float32_from_array(bson := input_bson; key := input_key; key_length := input_key_length; iter := input_iter; error := input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:226](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L226)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f9675704973f5bb5).
+
+- [`document\bson\bson_append_vector_float32_uninit`](../../docs/core_catalog/bindings/document.lm2#L19162)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_vector_float32_uninit(bson := input_bson; key := input_key; key_length := input_key_length; element_count := input_element_count; view_out := input_view_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:204](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L204)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_114a3b2594e916da).
+
+- [`document\bson\bson_append_vector_int8_from_array`](../../docs/core_catalog/bindings/document.lm2#L19308)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_vector_int8_from_array(bson := input_bson; key := input_key; key_length := input_key_length; iter := input_iter; error := input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:219](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L219)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1b2f6c5788750083).
+
+- [`document\bson\bson_append_vector_int8_uninit`](../../docs/core_catalog/bindings/document.lm2#L19335)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_vector_int8_uninit(bson := input_bson; key := input_key; key_length := input_key_length; element_count := input_element_count; view_out := input_view_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L197)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2d3c96f5cd9442dc).
+
+- [`document\bson\bson_append_vector_packed_bit_from_array`](../../docs/core_catalog/bindings/document.lm2#L19317)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_vector_packed_bit_from_array(bson := input_bson; key := input_key; key_length := input_key_length; iter := input_iter; error := input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:233](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L233)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_54e4bbfa7ba0ab29).
+
+- [`document\bson\bson_append_vector_packed_bit_uninit`](../../docs/core_catalog/bindings/document.lm2#L19369)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_vector_packed_bit_uninit(bson := input_bson; key := input_key; key_length := input_key_length; element_count := input_element_count; view_out := input_view_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:211](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L211)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_aa68d0d4fb004f31).
+
+- [`document\bson\bson_vector_float32_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L19662)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_float32_const_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:146](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L146)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fbae0889daf04f65).
+
+- [`document\bson\bson_vector_float32_view_init`](../../docs/core_catalog/bindings/document.lm2#L19700)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_float32_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:142](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L142)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a973af5d055014c7).
+
+- [`document\bson\bson_vector_int8_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L19714)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_int8_const_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:137](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L137)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3d8c9848db716794).
+
+- [`document\bson\bson_vector_int8_view_init`](../../docs/core_catalog/bindings/document.lm2#L19752)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_int8_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:134](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L134)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a86ca992f2b71f1b).
+
+- [`document\bson\bson_vector_packed_bit_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L19766)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:156](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L156)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6953c3b99a81e101).
+
+- [`document\bson\bson_vector_packed_bit_view_init`](../../docs/core_catalog/bindings/document.lm2#L19804)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:151](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L151)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2780fc8e44cb9b5f).
 
 ### Вложенные документы и массивы
 
@@ -111,15 +885,173 @@ Array builder добавляет элементы в порядке вызово
 | `key`, `key_length` | Имя поля и длина имени в байтах; key_length допускает −1 для строки с NUL. dotkey задаёт путь для поиска потомка, first_exclude — первый исключаемый ключ при копировании. |
 | `child`, `value`, `array` | Добавляемое значение, готовый массив/документ или дочерний документ для пары begin/end. Child строится в памяти родителя и завершается соответствующим end. |
 
-- [`document\bson\bson_append_array`](../../docs/core_catalog/bindings/document.lm2#L22253) — Добавить массив BSON в `bson`.
-- [`document\bson\bson_append_array_begin`](../../docs/core_catalog/bindings/document.lm2#L22266)
-- [`document\bson\bson_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L22271)
-- [`document\bson\bson_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L23160)
-- [`document\bson\bson_append_array_end`](../../docs/core_catalog/bindings/document.lm2#L23165) — Завершить добавление массива в `bson`; после вызова `child` считается освобождённым и больше не используется.
-- [`document\bson\bson_append_array_unsafe_begin`](../../docs/core_catalog/bindings/document.lm2#L22276)
-- [`document\bson\bson_append_document`](../../docs/core_catalog/bindings/document.lm2#L22343) — Добавить поле `BSON_TYPE_DOCUMENT` в `bson`.
-- [`document\bson\bson_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L22281) — Добавить в `bson` новое поле с именем `key`.
-- [`document\bson\bson_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L23170) — Завершить добавление документа в `bson`; после вызова `child` считается освобождённым и больше не используется.
+- [`document\bson\bson_append_array`](../../docs/core_catalog/bindings/document.lm2#L19198)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_array(bson := input_bson; key := input_key; key_length := input_key_length; array := input_array)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:592](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L592)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c23578a4abd3540b).
+
+- [`document\bson\bson_append_array_begin`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_86d8096c51438810)
+
+  **Форма вызова:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+
+  Источник: [bson.h:846](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L846)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_86d8096c51438810).
+
+- [`document\bson\bson_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L19062)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  {
+     // bson_array_builder_t example ... begin
+     bson_t parent = BSON_INITIALIZER;
+     bson_array_builder_t *bab;
+
+     bson_append_array_builder_begin(&parent, "foo", 3, &bab);
+     bson_array_builder_append_int32(bab, 9);
+     bson_array_builder_append_int32(bab, 8);
+     bson_array_builder_append_int32(bab, 7);
+     bson_append_array_builder_end(&parent, bab);
+
+     char *str = bson_as_relaxed_extended_json(&parent, NULL);
+     printf("%s\n", str); // Prints: { "foo" : [ 9, 8, 7 ] }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
+
+  Источник: [bson.h:1257](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1257) · [creating.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L45)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_de0321af91c5d9ba).
+
+- [`document\bson\bson_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L19648)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  bson_append_array_builder_begin(&parent, "foo", 3, &bab);
+  bson_array_builder_append_int32(bab, 9);
+  bson_array_builder_append_int32(bab, 8);
+  bson_array_builder_append_int32(bab, 7);
+  bson_append_array_builder_end(&parent, bab);
+
+  char *str = bson_as_relaxed_extended_json(&parent, NULL);
+  printf("%s\n", str); // Prints: { "foo" : [ 9, 8, 7 ] }
+  bson_free(str);
+
+  bson_destroy(&parent);
+  // bson_array_builder_t example ... end
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
+
+  Источник: [bson.h:1265](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1265) · [creating.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L49)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fad70e7a6561a1c0).
+
+- [`document\bson\bson_append_array_end`](../../docs/core_catalog/bindings/document.lm2#L20139)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_array_end(bson := input_bson; child := input_child)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:866](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L866)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cee4358a3d95c185).
+
+- [`document\bson\bson_append_array_unsafe_begin`](../../docs/core_catalog/bindings/document.lm2#L19078)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_array_unsafe_begin(bson := input_bson; key := input_key; key_length := input_key_length; child := input_child)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:851](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L851)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_625e160f57c04665).
+
+- [`document\bson\bson_append_document`](../../docs/core_catalog/bindings/document.lm2#L19213)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_document(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:774](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L774)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_aa3cdd1915db9347).
+
+- [`document\bson\bson_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L19086)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  {
+     // bson_append_document_begin example ... begin
+     bson_t parent = BSON_INITIALIZER;
+     bson_t child;
+
+     bson_append_document_begin(&parent, "foo", 3, &child);
+     bson_append_int32(&child, "baz", 3, 1);
+     bson_append_document_end(&parent, &child);
+
+     char *str = bson_as_relaxed_extended_json(&parent, NULL);
+     printf("%s\n", str); // Prints: { "foo" : { "baz" : 1 } }
+     bson_free(str);
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
+
+  Источник: [bson.h:799](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L799) · [creating.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L28)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d6e24f4e86509837).
+
+- [`document\bson\bson_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L20145)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  bson_t parent = BSON_INITIALIZER;
+  bson_t child;
+
+  bson_append_document_begin(&parent, "foo", 3, &child);
+  bson_append_int32(&child, "baz", 3, 1);
+  bson_append_document_end(&parent, &child);
+
+  char *str = bson_as_relaxed_extended_json(&parent, NULL);
+  printf("%s\n", str); // Prints: { "foo" : { "baz" : 1 } }
+  bson_free(str);
+
+  bson_destroy(&parent);
+  // bson_append_document_begin example ... end
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
+
+  Источник: [bson.h:817](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L817) · [creating.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L30)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_47cb74e6dc38adfb).
 
 ### Скалярные поля
 
@@ -130,32 +1062,381 @@ Array builder добавляет элементы в порядке вызово
 | `value`, `scope`, `iter` | Добавляемое значение, готовый массив/документ или дочерний документ для пары begin/end. Child строится в памяти родителя и завершается соответствующим end. |
 | `length`, `binary`, `subtype`, `javascript`, `oid`, `regex`, `options`, `regex_length` | Содержимое выбранного BSON-типа: binary с subtype и длиной, ObjectId, regex с опциями или timestamp из секунд и increment. |
 
-- [`document\bson\bson_append_binary`](../../docs/core_catalog/bindings/document.lm2#L22197) — Добавить двоичный буфер в документ BSON.
-- [`document\bson\bson_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L22202)
-- [`document\bson\bson_append_bool`](../../docs/core_catalog/bindings/document.lm2#L22026) — Добавить поле `BSON_TYPE_BOOL` в `bson`.
-- [`document\bson\bson_append_code`](../../docs/core_catalog/bindings/document.lm2#L22312) — Добавить поле `BSON_TYPE_CODE` в документ BSON; `javascript` содержит выполняемый скрипт JavaScript.
-- [`document\bson\bson_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L22126) — Добавить поле `BSON_TYPE_CODEWSCOPE` в документ BSON; `javascript` содержит выполняемый скрипт JavaScript.
-- [`document\bson\bson_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L22068) — Добавить поле `BSON_TYPE_DATE_TIME` в `bson`.
-- [`document\bson\bson_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L22088)
-- [`document\bson\bson_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L22338) — Добавить поле `BSON_TYPE_DECIMAL128` в `bson`.
-- [`document\bson\bson_append_double`](../../docs/core_catalog/bindings/document.lm2#L22040) — Добавить поле `BSON_TYPE_DOUBLE` в `bson`.
-- [`document\bson\bson_append_int32`](../../docs/core_catalog/bindings/document.lm2#L22054) — Добавить поле `BSON_TYPE_INT32` в `bson`.
-- [`document\bson\bson_append_int64`](../../docs/core_catalog/bindings/document.lm2#L22073) — Добавить поле `BSON_TYPE_INT64` в `bson`.
-- [`document\bson\bson_append_iter`](../../docs/core_catalog/bindings/document.lm2#L22299) — Добавить в `bson` поле, эквивалентное полю, на которое указывает `iter`.
-- [`document\bson\bson_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L21968) — Добавить поле `BSON_TYPE_MAXKEY` в `bson`.
-- [`document\bson\bson_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L21973) — Добавить поле `BSON_TYPE_MINKEY` в `bson`.
-- [`document\bson\bson_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L21978) — Добавить в `bson` поле `BSON_TYPE_DATE_TIME` с текущим временем UTC.
-- [`document\bson\bson_append_null`](../../docs/core_catalog/bindings/document.lm2#L21983) — Добавить в `bson` поле со значением `NULL`.
-- [`document\bson\bson_append_oid`](../../docs/core_catalog/bindings/document.lm2#L22325) — Добавить в `bson` поле `BSON_TYPE_OID` из содержимого `oid`.
-- [`document\bson\bson_append_regex`](../../docs/core_catalog/bindings/document.lm2#L22140) — Добавить поле `BSON_TYPE_REGEX` в `bson`; `regex` содержит регулярное выражение, `options` — его параметры.
-- [`document\bson\bson_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L22156)
-- [`document\bson\bson_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L22368)
-- [`document\bson\bson_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L22387) — Добавить в `bson` поле `BSON_TYPE_DATE_TIME` из `time_t value` — числа секунд от эпохи UNIX в UTC.
-- [`document\bson\bson_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L22402) — Добавить поле `BSON_TYPE_TIMESTAMP` в `bson`.
-- [`document\bson\bson_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L22348) — Добавить в `bson` поле `BSON_TYPE_DATE_TIME` из заданной структуры `timeval`.
-- [`document\bson\bson_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L21988)
-- [`document\bson\bson_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L22373) — Добавить в `bson` поле с ключом `key` и значением `value` в UTF-8.
-- [`document\bson\bson_append_value`](../../docs/core_catalog/bindings/document.lm2#L22353)
+- [`document\bson\bson_append_binary`](../../docs/core_catalog/bindings/document.lm2#L19030)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_binary(bson := input_bson; key := input_key; key_length := input_key_length; subtype := input_subtype; binary := input_binary; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:632](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L632)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3ad0c947acc27329).
+
+- [`document\bson\bson_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L19249)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_binary_uninit(bson := input_bson; key := input_key; key_length := input_key_length; subtype := input_subtype; binary := input_binary; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:655](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L655)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_330949e13a7a6b60).
+
+- [`document\bson\bson_append_bool`](../../docs/core_catalog/bindings/document.lm2#L19538)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_bool(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:678](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L678)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8da70cb5a688286d).
+
+- [`document\bson\bson_append_code`](../../docs/core_catalog/bindings/document.lm2#L19046)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_code(bson := input_bson; key := input_key; key_length := input_key_length; javascript := input_javascript)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:697](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L697)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f7c39bdd1c4a3bcd).
+
+- [`document\bson\bson_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L19405)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_code_with_scope(bson := input_bson; key := input_key; key_length := input_key_length; javascript := input_javascript; scope := input_scope)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:717](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L717)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f634c5b11530df6e).
+
+- [`document\bson\bson_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L19570)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_date_time(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1184](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1184)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c58e7c8009ab340e).
+
+- [`document\bson\bson_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L19010)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_dbpointer(bson := input_bson; key := input_key; key_length := input_key_length; collection := input_collection; oid := input_oid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:738](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L738)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_300a3ab9d1679118).
+
+- [`document\bson\bson_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L19265)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_decimal128(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:916](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L916)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_df6791738468562c).
+
+- [`document\bson\bson_append_double`](../../docs/core_catalog/bindings/document.lm2#L19610)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_double(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:755](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L755)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8edbaaff940637db).
+
+- [`document\bson\bson_append_int32`](../../docs/core_catalog/bindings/document.lm2#L19554)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  // bson_append_document_begin example ... begin
+  bson_t parent = BSON_INITIALIZER;
+  bson_t child;
+
+  bson_append_document_begin(&parent, "foo", 3, &child);
+  bson_append_int32(&child, "baz", 3, 1);
+  bson_append_document_end(&parent, &child);
+
+  char *str = bson_as_relaxed_extended_json(&parent, NULL);
+  printf("%s\n", str); // Prints: { "foo" : { "baz" : 1 } }
+  bson_free(str);
+
+  bson_destroy(&parent);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
+
+  Источник: [bson.h:880](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L880) · [creating.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L29)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b7d22fef2ff1eebb).
+
+- [`document\bson\bson_append_int64`](../../docs/core_catalog/bindings/document.lm2#L19578)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_int64(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:898](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L898)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_27de59c4bff59954).
+
+- [`document\bson\bson_append_iter`](../../docs/core_catalog/bindings/document.lm2#L19126)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_iter(bson := input_bson; key := input_key; key_length := input_key_length; iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:936](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L936)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a954e29acf323b17).
+
+- [`document\bson\bson_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L19494)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_maxkey(bson := input_bson; key := input_key; key_length := input_key_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:976](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L976)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c67e5c8b5e90430d).
+
+- [`document\bson\bson_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L19501)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_minkey(bson := input_bson; key := input_key; key_length := input_key_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:956](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L956)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bc2917a06b1044d1).
+
+- [`document\bson\bson_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L19508)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_now_utc(bson := input_bson; key := input_key; key_length := input_key_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1203](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1203)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5bcd1805661d4baf).
+
+- [`document\bson\bson_append_null`](../../docs/core_catalog/bindings/document.lm2#L19515)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_null(bson := input_bson; key := input_key; key_length := input_key_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:993](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L993)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_63bbe01d450d0ecc).
+
+- [`document\bson\bson_append_oid`](../../docs/core_catalog/bindings/document.lm2#L19281)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_oid(bson := input_bson; key := input_key; key_length := input_key_length; oid := input_oid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1012](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1012)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_61e61fba4f988619).
+
+- [`document\bson\bson_append_regex`](../../docs/core_catalog/bindings/document.lm2#L19144)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_regex(bson := input_bson; key := input_key; key_length := input_key_length; regex := input_regex; options := input_options)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1043](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1043)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_105d417e6d8b9917).
+
+- [`document\bson\bson_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L19182)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_regex_w_len(bson := input_bson; key := input_key; key_length := input_key_length; regex := input_regex; regex_length := input_regex_length; options := input_options)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1076](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1076)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_89d7d417518eb74e).
+
+- [`document\bson\bson_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L19423)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_symbol(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1125](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1125)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6b7cf28c01b0c486).
+
+- [`document\bson\bson_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L19594)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_time_t(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1146](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1146)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1101fa6c2b752813).
+
+- [`document\bson\bson_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L19387)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_timestamp(bson := input_bson; key := input_key; key_length := input_key_length; timestamp := input_timestamp; increment := input_increment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1227](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1227)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b7350d493cb882df).
+
+- [`document\bson\bson_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L19102)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_timeval(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1165)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f6491ebf4d5df973).
+
+- [`document\bson\bson_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L19522)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_undefined(bson := input_bson; key := input_key; key_length := input_key_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1246](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1246)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1396984c546e9f83).
+
+- [`document\bson\bson_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L19432)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_utf8(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1101](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1101)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3c3e48fd6b2411ba).
+
+- [`document\bson\bson_append_value`](../../docs/core_catalog/bindings/document.lm2#L19229)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_value(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:572](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L572)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1621ff04bb3e4191).
 
 ### Создание и копирование документа
 
@@ -166,44 +1447,561 @@ Array builder добавляет элементы в порядке вызово
 | `data`, `src`, `dst`, `length`, `buf`, `str`, `len`, `size` | Исходный документ/байты и назначение копирования, длина или запрашиваемая ёмкость. Операции steal передают владение буфером; обычное представление над внешней памятью её не присваивает. |
 | `error`, `allow_multiple`, `fd`, `close_on_destroy`, `realloc_func`, `realloc_func_ctx`, `flags`, `mode` | Режим чтения/JSON-вывода, предел длины, диагностика и callbacks памяти. close_on_destroy определяет закрытие файлового дескриптора вместе с reader. |
 
-- [`document\bson\bson_concat`](../../docs/core_catalog/bindings/document.lm2#L23288)
-- [`document\bson\bson_context_new`](../../docs/core_catalog/bindings/document.lm2#L22799) — Инициализировать контекст с указанными флагами.
-- [`document\bson\bson_copy`](../../docs/core_catalog/bindings/document.lm2#L23134) — Скопировать `bson` в новую структуру `bson_t`.
-- [`document\bson\bson_copy_to`](../../docs/core_catalog/bindings/document.lm2#L23899) — Инициализировать dst и скопировать в него содержимое src.
-- [`document\bson\bson_copy_to_excluding_noinit`](../../docs/core_catalog/bindings/document.lm2#L22551) — Копирование в `dst` без вызова `bson_init()`.
-- [`document\bson\bson_copy_to_excluding_noinit_va`](../../docs/core_catalog/bindings/document.lm2#L22479)
-- [`document\bson\bson_init`](../../docs/core_catalog/bindings/document.lm2#L22936) — Инициализировать bson_t.
-- [`document\bson\bson_init_from_json`](../../docs/core_catalog/bindings/document.lm2#L22537)
-- [`document\bson\bson_init_static`](../../docs/core_catalog/bindings/document.lm2#L22415) — Инициализировать bson_t по буферу data и его длине length.
-- [`document\bson\bson_iter_init`](../../docs/core_catalog/bindings/document.lm2#L23483)
-- [`document\bson\bson_iter_init_find`](../../docs/core_catalog/bindings/document.lm2#L23495)
-- [`document\bson\bson_iter_init_find_case`](../../docs/core_catalog/bindings/document.lm2#L23500)
-- [`document\bson\bson_iter_init_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L22465)
-- [`document\bson\bson_iter_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L22439)
-- [`document\bson\bson_iter_init_from_data_at_offset`](../../docs/core_catalog/bindings/document.lm2#L22494)
-- [`document\bson\bson_json_data_reader_new`](../../docs/core_catalog/bindings/document.lm2#L21330)
-- [`document\bson\bson_json_opts_new`](../../docs/core_catalog/bindings/document.lm2#L21372)
-- [`document\bson\bson_json_reader_new`](../../docs/core_catalog/bindings/document.lm2#L21673)
-- [`document\bson\bson_json_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L21342)
-- [`document\bson\bson_json_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L23314)
-- [`document\bson\bson_new`](../../docs/core_catalog/bindings/document.lm2#L22752) — Выделить новую структуру `bson_t`.
-- [`document\bson\bson_new_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L22508) — Создать `bson_t` из заданных данных; `buf` содержит документ BSON либо равен нулевому указателю для выделения нового буфера.
-- [`document\bson\bson_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L21731) — Создать `bson_t`, скопировав данные из `data`, который должен содержать не менее `length` байтов.
-- [`document\bson\bson_new_from_json`](../../docs/core_catalog/bindings/document.lm2#L21907)
-- [`document\bson\bson_oid_copy`](../../docs/core_catalog/bindings/document.lm2#L23904)
-- [`document\bson\bson_oid_copy_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23909) — Скопировать содержимое `src` в `dst`.
-- [`document\bson\bson_oid_init`](../../docs/core_catalog/bindings/document.lm2#L23781)
-- [`document\bson\bson_oid_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L23792)
-- [`document\bson\bson_oid_init_from_string`](../../docs/core_catalog/bindings/document.lm2#L23803)
-- [`document\bson\bson_oid_init_from_string_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23808) — Преобразовать строку из 24 шестнадцатеричных символов в bson_oid_t без проверки входных данных.
-- [`document\bson\bson_reader_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L21736)
-- [`document\bson\bson_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L21347)
-- [`document\bson\bson_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L23829)
-- [`document\bson\bson_reader_new_from_handle`](../../docs/core_catalog/bindings/document.lm2#L21686)
-- [`document\bson\bson_reinit`](../../docs/core_catalog/bindings/document.lm2#L22941) — Повторно инициализировать bson_t, как последовательность bson_destroy() и bson_init().
-- [`document\bson\bson_sized_new`](../../docs/core_catalog/bindings/document.lm2#L22840) — Создать bson_t с буфером не меньше size байтов; size должен быть меньше INT_MAX.
-- [`document\bson\bson_value_copy`](../../docs/core_catalog/bindings/document.lm2#L23914)
-- [`document\bson\bson_writer_new`](../../docs/core_catalog/bindings/document.lm2#L22523)
+- [`document\bson\bson_concat`](../../docs/core_catalog/bindings/document.lm2#L18992)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_concat(dst := input_dst; src := input_src)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:1254](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1254)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e1e41ec2f3b71a76).
+
+- [`document\bson\bson_context_new`](../../docs/core_catalog/bindings/document.lm2#L16729)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_context_new(flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-context.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-context.h#L44)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_15b47c35928adc47).
+
+- [`document\bson\bson_copy`](../../docs/core_catalog/bindings/document.lm2#L17192)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_copy(bson := input_bson)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:277](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L277)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6d6edaad2cc5578a).
+
+- [`document\bson\bson_copy_to`](../../docs/core_catalog/bindings/document.lm2#L17862)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_copy_to(src := input_src; dst := input_dst)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:288](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L288)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_02d546972639ecc3).
+
+- [`document\bson\bson_copy_to_excluding_noinit`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_41cb49475db49c0b)
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [bson.h:299](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L299)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_41cb49475db49c0b).
+
+- [`document\bson\bson_copy_to_excluding_noinit_va`](../../docs/core_catalog/bindings/document.lm2#L17851)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_copy_to_excluding_noinit_va(src := input_src; dst := input_dst; first_exclude := input_first_exclude; args := input_args)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:302](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L302)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1b474b647316e458).
+
+- [`document\bson\bson_init`](../../docs/core_catalog/bindings/document.lm2#L20123)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+     return EXIT_FAILURE;
+  }
+
+  mongoc_client_set_error_api(client, 2);
+
+  bson_init(&query);
+  collection = mongoc_client_get_collection(client, "test", collection_name);
+  cursor = mongoc_collection_find_with_opts(collection,
+                                            &query,
+                                            NULL,  /* additional options */
+                                            NULL); /* read prefs, NULL for default */
+
+  while (mongoc_cursor_next(cursor, &doc)) {
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
+
+  Источник: [bson.h:205](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L205) · [example-client.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L50)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ae4425d06b4845ff).
+
+- [`document\bson\bson_init_from_json`](../../docs/core_catalog/bindings/document.lm2#L19351)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_init_from_json(bson := input_bson; data := input_data; len := input_len; error := input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:172](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L172)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2c7158b64156023a).
+
+- [`document\bson\bson_init_static`](../../docs/core_catalog/bindings/document.lm2#L19624)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_init_static(b := input_b; data := input_data; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:188](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L188)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_589e61fe26ab993e).
+
+- [`document\bson\bson_iter_init`](../../docs/core_catalog/bindings/document.lm2#L18749)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_init(iter := input_iter; bson := input_bson)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:199](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L199)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_23b0d6b6bba5c325).
+
+- [`document\bson\bson_iter_init_find`](../../docs/core_catalog/bindings/document.lm2#L18692)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_init_find(iter := input_iter; bson := input_bson; key := input_key)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:206](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L206)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_dfabb47221468d98).
+
+- [`document\bson\bson_iter_init_find_case`](../../docs/core_catalog/bindings/document.lm2#L18699)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_init_find_case(iter := input_iter; bson := input_bson; key := input_key)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:214](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L214)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a3393611f1c77b20).
+
+- [`document\bson\bson_iter_init_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L18715)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_init_find_w_len(iter := input_iter; bson := input_bson; key := input_key; keylen := input_keylen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:210](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L210)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e6b6c17efdea6aa4).
+
+- [`document\bson\bson_iter_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L18809)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_init_from_data(iter := input_iter; data := input_data; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:202](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L202)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e2ba4bb5af7ba8ef).
+
+- [`document\bson\bson_iter_init_from_data_at_offset`](../../docs/core_catalog/bindings/document.lm2#L18827)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_init_from_data_at_offset(iter := input_iter; data := input_data; length := input_length; offset := input_offset; keylen := input_keylen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:217](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L217)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f70a5d2e3f2c8168).
+
+- [`document\bson\bson_json_data_reader_new`](../../docs/core_catalog/bindings/document.lm2#L17312)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_json_data_reader_new(allow_multiple := input_allow_multiple; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-json.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L83)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9c9d0d4a3d5d23f4).
+
+- [`document\bson\bson_json_opts_new`](../../docs/core_catalog/bindings/document.lm2#L17324)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_json_opts_new(mode := input_mode; max_len := input_max_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-json.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L61)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_81c7113963f9adf9).
+
+- [`document\bson\bson_json_reader_new`](../../docs/core_catalog/bindings/document.lm2#L18223)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_json_reader_new(data := input_data; cb := input_cb; dcb := input_dcb; allow_multiple := input_allow_multiple; buf_size := input_buf_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-json.h:72](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L72)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a3b19f2dcdbc3344).
+
+- [`document\bson\bson_json_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18180)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_json_reader_new_from_fd(fd := input_fd; close_on_destroy := input_close_on_destroy)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-json.h:75](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L75)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1b688ec52799faf5).
+
+- [`document\bson\bson_json_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L17991)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_json_reader_new_from_file(filename := input_filename; error := input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-json.h:77](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L77)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6fea08e9ed8f0a7a).
+
+- [`document\bson\bson_new`](../../docs/core_catalog/bindings/document.lm2#L19959)
+
+  bson_new:
+
+  **Результат:** A newly allocated bson_t that should be freed with bson_destroy().
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_new()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [bson.h:155](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L155) · [bson.h:164](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L164)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_16f0a1130b980983).
+
+- [`document\bson\bson_new_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L19861)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_new_from_buffer(buf := input_buf; buf_len := input_buf_len; realloc_func := input_realloc_func; realloc_func_ctx := input_realloc_func_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:251](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L251)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d3d4812aa711dd62).
+
+- [`document\bson\bson_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18104)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_new_from_data(data := input_data; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:234](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L234)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f3e1e2a499113a02).
+
+- [`document\bson\bson_new_from_json`](../../docs/core_catalog/bindings/document.lm2#L18081)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_new_from_json(data := input_data; len := input_len; error := input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L168)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c49ec1d0553b01ab).
+
+- [`document\bson\bson_oid_copy`](../../docs/core_catalog/bindings/document.lm2#L17771)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_oid_copy(src := input_src; dst := input_dst)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-oid.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L38)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6ec278566a2052c2).
+
+- [`document\bson\bson_oid_copy_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17780)
+
+  bson_oid_copy_unsafe:
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_oid_copy_unsafe(src := input_src; dst := input_dst)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-oid.h:124](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L124) · [bson-oid.h:135](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L135)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6407199d4da10429).
+
+- [`document\bson\bson_oid_init`](../../docs/core_catalog/bindings/document.lm2#L18932)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_oid_init(oid := input_oid; context := input_context)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-oid.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L48)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c3298f1f82d38e15).
+
+- [`document\bson\bson_oid_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L18921)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_oid_init_from_data(oid := input_oid; data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-oid.h:50](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L50)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c65b565aad2600a5).
+
+- [`document\bson\bson_oid_init_from_string`](../../docs/core_catalog/bindings/document.lm2#L18900)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_oid_init_from_string(oid := input_oid; str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-oid.h:52](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L52)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_66c67186ced119db).
+
+- [`document\bson\bson_oid_init_from_string_unsafe`](../../docs/core_catalog/bindings/document.lm2#L18910)
+
+  bson_oid_init_from_string_unsafe:
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_oid_init_from_string_unsafe(oid := input_oid; str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-oid.h:199](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L199) · [bson-oid.h:211](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L211)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3ec5b41843bf1303).
+
+- [`document\bson\bson_reader_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18093)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_reader_new_from_data(data := input_data; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-reader.h:97](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L97)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c379ca0372ff8292).
+
+- [`document\bson\bson_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18191)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_reader_new_from_fd(fd := input_fd; close_on_destroy := input_close_on_destroy)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-reader.h:93](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L93)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ea83eae1a7083409).
+
+- [`document\bson\bson_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L18002)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_reader_new_from_file(path := input_path; error := input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-reader.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L95)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_61e6cd9a1a795d41).
+
+- [`document\bson\bson_reader_new_from_handle`](../../docs/core_catalog/bindings/document.lm2#L18241)
+
+  --------------------------------------------------------------------------
+
+  **Результат:** A newly allocated bson_reader_t if successful, otherwise NULL.
+  Free the successful result with bson_reader_destroy().
+
+  Side effects:
+  None.
+
+  --------------------------------------------------------------------------
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_reader_new_from_handle(handle := input_handle; rf := input_rf; df := input_df)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-reader.c:139](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.c#L139) · [bson-reader.h:91](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L91)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9a5ed374b45c27d0).
+
+- [`document\bson\bson_reinit`](../../docs/core_catalog/bindings/document.lm2#L20128)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_reinit(b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L218)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_dac63a2d3e95552e).
+
+- [`document\bson\bson_sized_new`](../../docs/core_catalog/bindings/document.lm2#L20287)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_sized_new(size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:264](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L264)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3e2380ee66efd6c6).
+
+- [`document\bson\bson_value_copy`](../../docs/core_catalog/bindings/document.lm2#L17929)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_value_copy(src := input_src; dst := input_dst)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-value.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-value.h#L32)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7ff4cbfd50dee2fe).
+
+- [`document\bson\bson_writer_new`](../../docs/core_catalog/bindings/document.lm2#L19879)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_writer_new(buf := input_buf; buflen := input_buflen; offset := input_offset; realloc_func := input_realloc_func; realloc_func_ctx := input_realloc_func_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-writer.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L43)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bc74c9a6aa814cf5).
 
 <a id="purpose-values"></a>
 ## Значения и преобразования
@@ -218,21 +2016,251 @@ OID, Decimal128, строки и векторы имеют отдельные п
 | `length`, `data`, `len` | Исходный документ/байты и назначение копирования, длина или запрашиваемая ёмкость. Операции steal передают владение буфером; обычное представление над внешней памятью её не присваивает. |
 | `opts`, `error` | Режим чтения/JSON-вывода, предел длины, диагностика и callbacks памяти. close_on_destroy определяет закрытие файлового дескриптора вместе с reader. |
 
-- [`document\bson\bson_array_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L23192)
-- [`document\bson\bson_array_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L23197)
-- [`document\bson\bson_array_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L23202)
-- [`document\bson\bson_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L23207) — Создать строку с `bson` в формате Canonical Extended JSON по спецификации MongoDB.
-- [`document\bson\bson_as_json_with_opts`](../../docs/core_catalog/bindings/document.lm2#L23229) — Создать строку с `bson` в выбранном формате JSON по спецификации MongoDB Extended JSON.
-- [`document\bson\bson_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L23212) — Создать строку с `bson` в формате Legacy JSON библиотеки libbson.
-- [`document\bson\bson_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L23217) — Создать строку с `bson` в формате Relaxed Extended JSON по спецификации MongoDB.
-- [`document\bson\bson_json_data_reader_ingest`](../../docs/core_catalog/bindings/document.lm2#L22451)
-- [`document\bson\bson_json_opts_destroy`](../../docs/core_catalog/bindings/document.lm2#L23818)
-- [`document\bson\bson_json_opts_set_outermost_array`](../../docs/core_catalog/bindings/document.lm2#L21524)
-- [`document\bson\bson_json_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L23839)
-- [`document\bson\bson_json_reader_read`](../../docs/core_catalog/bindings/document.lm2#L23866)
-- [`document\bson\bson_reader_set_destroy_func`](../../docs/core_catalog/bindings/document.lm2#L21653)
-- [`document\bson\bson_reader_set_read_func`](../../docs/core_catalog/bindings/document.lm2#L21658)
-- [`document\bson\bson_utf8_escape_for_json`](../../docs/core_catalog/bindings/document.lm2#L21802)
+- [`document\bson\bson_array_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17888)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_as_canonical_extended_json(bson := input_bson; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:551](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L551)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_385f84f4905aff9d).
+
+- [`document\bson\bson_array_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17894)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_as_legacy_extended_json(bson := input_bson; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:541](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L541)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3af1ad69afeff830).
+
+- [`document\bson\bson_array_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17900)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+     bson_array_builder_append_int32(bab, 9);
+     bson_array_builder_append_int32(bab, 8);
+     bson_array_builder_append_int32(bab, 7);
+     bson_array_builder_build(bab, &out);
+
+     char *str = bson_array_as_relaxed_extended_json(&out, NULL);
+     printf("%s\n", str); // Prints: [ 9, 8, 7 ]
+     bson_free(str);
+
+     bson_array_builder_destroy(bab);
+     // bson_array_builder_t top-level example ... end
+  }
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
+
+  Источник: [bson.h:546](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L546) · [creating.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L69)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_46846cb1066ea3a4).
+
+- [`document\bson\bson_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17906)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  {
+     bson_t *b;
+     char *j;
+
+     b = BCON_NEW("hello", BCON_UTF8("bson!"));
+     j = bson_as_canonical_extended_json(b, NULL);
+     printf("%s\n", j);
+
+     bson_free(j);
+     bson_destroy(b);
+
+     return 0;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
+
+  Источник: [bson.h:496](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L496) · [hello_bson.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/hello_bson.c#L28)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_25d289b90608df01).
+
+- [`document\bson\bson_as_json_with_opts`](../../docs/core_catalog/bindings/document.lm2#L17876)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_as_json_with_opts(bson := input_bson; length := input_length; opts := input_opts)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:474](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L474)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a7a3d7dfe32787d9).
+
+- [`document\bson\bson_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17912)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_as_legacy_extended_json(bson := input_bson; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:514](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L514)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fcd89a35c82a6e88).
+
+- [`document\bson\bson_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17918)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+     bson_append_document_begin(&parent, "foo", 3, &child);
+     bson_append_int32(&child, "baz", 3, 1);
+     bson_append_document_end(&parent, &child);
+
+     char *str = bson_as_relaxed_extended_json(&parent, NULL);
+     printf("%s\n", str); // Prints: { "foo" : { "baz" : 1 } }
+     bson_free(str);
+
+     bson_destroy(&parent);
+     // bson_append_document_begin example ... end
+  }
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
+
+  Источник: [bson.h:536](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L536) · [creating.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L32)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_052eae64cf706020).
+
+- [`document\bson\bson_json_data_reader_ingest`](../../docs/core_catalog/bindings/document.lm2#L18875)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_json_data_reader_ingest(reader := input_reader; data := input_data; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-json.h:85](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L85)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5b51aa55706d94dc).
+
+- [`document\bson\bson_json_opts_destroy`](../../docs/core_catalog/bindings/document.lm2#L20081)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_json_opts_destroy(opts := input_opts)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-json.h:63](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L63)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c8b46c5b442327f1).
+
+- [`document\bson\bson_json_opts_set_outermost_array`](../../docs/core_catalog/bindings/document.lm2#L18862)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_json_opts_set_outermost_array(opts := input_opts; is_outermost_array := input_is_outermost_array)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-json.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L65)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_dc09ce35fbac9dbb).
+
+- [`document\bson\bson_json_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L20090)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_json_reader_destroy(reader := input_reader)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-json.h:79](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L79)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e4f65e99cf1349f4).
+
+- [`document\bson\bson_json_reader_read`](../../docs/core_catalog/bindings/document.lm2#L18889)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_json_reader_read(reader := input_reader; bson := input_bson; error := input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-json.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L81)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_dd83901bd53965b8).
+
+- [`document\bson\bson_reader_set_destroy_func`](../../docs/core_catalog/bindings/document.lm2#L18943)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_reader_set_destroy_func(reader := input_reader; func := input_func)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-reader.h:103](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L103)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cdc1f46e3553adad).
+
+- [`document\bson\bson_reader_set_read_func`](../../docs/core_catalog/bindings/document.lm2#L18954)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_reader_set_read_func(reader := input_reader; func := input_func)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-reader.h:101](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L101)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0d5471d36c1c330a).
+
+- [`document\bson\bson_utf8_escape_for_json`](../../docs/core_catalog/bindings/document.lm2#L17941)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_utf8_escape_for_json(utf8 := input_utf8; utf8_len := input_utf8_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-utf8.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L34)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_938bc0703f6911dc).
 
 ### ObjectId и Decimal128
 
@@ -240,20 +2268,222 @@ OID, Decimal128, строки и векторы имеют отдельные п
 | --- | --- |
 | `oid`, `oid1`, `oid2`, `dec`, `str`, `string`, `len`, `length` | ObjectId или Decimal128 и их текстовое представление. ObjectId записывается 24 шестнадцатеричными символами; функции сравнения получают два OID. |
 
-- [`document\bson\bson_decimal128_from_string`](../../docs/core_catalog/bindings/document.lm2#L23935)
-- [`document\bson\bson_decimal128_from_string_w_len`](../../docs/core_catalog/bindings/document.lm2#L21641)
-- [`document\bson\bson_decimal128_to_string`](../../docs/core_catalog/bindings/document.lm2#L23277)
-- [`document\bson\bson_oid_compare`](../../docs/core_catalog/bindings/document.lm2#L23755)
-- [`document\bson\bson_oid_compare_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23760) — Сравнить oid1 и oid2 по соглашению qsort().
-- [`document\bson\bson_oid_equal`](../../docs/core_catalog/bindings/document.lm2#L23765)
-- [`document\bson\bson_oid_equal_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23770) — Проверить равенство `oid1` и `oid2`.
-- [`document\bson\bson_oid_get_time_t`](../../docs/core_catalog/bindings/document.lm2#L23729)
-- [`document\bson\bson_oid_get_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23734) — Получить время создания `oid`.
-- [`document\bson\bson_oid_hash`](../../docs/core_catalog/bindings/document.lm2#L23739)
-- [`document\bson\bson_oid_hash_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23744) — Вычислить хеш DJB по байтам oid.
-- [`document\bson\bson_oid_is_valid`](../../docs/core_catalog/bindings/document.lm2#L21780)
-- [`document\bson\bson_oid_parse_hex_char`](../../docs/core_catalog/bindings/document.lm2#L21295) — Преобразовать шестнадцатеричный символ 0–9, a–f или A–F в целое число.
-- [`document\bson\bson_oid_to_string`](../../docs/core_catalog/bindings/document.lm2#L21698)
+- [`document\bson\bson_decimal128_from_string`](../../docs/core_catalog/bindings/document.lm2#L17979)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_decimal128_from_string(string := input_string; dec := input_dec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-decimal128.h:54](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-decimal128.h#L54)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d102000482ecbead).
+
+- [`document\bson\bson_decimal128_from_string_w_len`](../../docs/core_catalog/bindings/document.lm2#L17967)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_decimal128_from_string_w_len(string := input_string; len := input_len; dec := input_dec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-decimal128.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-decimal128.h#L57)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4687f7f88da3e190).
+
+- [`document\bson\bson_decimal128_to_string`](../../docs/core_catalog/bindings/document.lm2#L17540)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_decimal128_to_string(dec := input_dec; str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-decimal128.h:49](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-decimal128.h#L49)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_97be4b1508bb3303).
+
+- [`document\bson\bson_oid_compare`](../../docs/core_catalog/bindings/document.lm2#L17096)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_oid_compare(oid1 := input_oid1; oid2 := input_oid2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-oid.h:36](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L36)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_544d783a73a094e4).
+
+- [`document\bson\bson_oid_compare_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17107)
+
+  bson_oid_compare_unsafe:
+
+  **Результат:** An integer < 0 if @oid1 is less than @oid2. Zero if they are equal.
+  An integer > 0 if @oid1 is greater than @oid2.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_oid_compare_unsafe(oid1 := input_oid1; oid2 := input_oid2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-oid.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L57) · [bson-oid.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L71)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_58ac9aa634226614).
+
+- [`document\bson\bson_oid_equal`](../../docs/core_catalog/bindings/document.lm2#L17075)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_oid_equal(oid1 := input_oid1; oid2 := input_oid2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-oid.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L40)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0bb5775a7421fcdb).
+
+- [`document\bson\bson_oid_equal_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17085)
+
+  bson_oid_equal_unsafe:
+
+  **Результат:** true if @oid1 and @oid2 are equal; otherwise false.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_oid_equal_unsafe(oid1 := input_oid1; oid2 := input_oid2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-oid.h:77](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L77) · [bson-oid.h:90](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L90)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4c00eede778f1dfd).
+
+- [`document\bson\bson_oid_get_time_t`](../../docs/core_catalog/bindings/document.lm2#L17116)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_oid_get_time_t(oid := input_oid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-oid.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L44)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0da7e12e0aa2050d).
+
+- [`document\bson\bson_oid_get_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17123)
+
+  bson_oid_get_time_t_unsafe:
+
+  **Результат:** A time_t containing the UNIX timestamp of generation.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_oid_get_time_t_unsafe(oid := input_oid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-oid.h:223](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L223) · [bson-oid.h:232](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L232)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_590bfc24e9dbc2b0).
+
+- [`document\bson\bson_oid_hash`](../../docs/core_catalog/bindings/document.lm2#L17132)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_oid_hash(oid := input_oid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-oid.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L46)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ea4c4998906e5d06).
+
+- [`document\bson\bson_oid_hash_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17142)
+
+  bson_oid_hash_unsafe:
+
+  **Результат:** A uint32_t containing a hash code.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_oid_hash_unsafe(oid := input_oid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-oid.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L95) · [bson-oid.h:109](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L109)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5cb7fd1d724f8eeb).
+
+- [`document\bson\bson_oid_is_valid`](../../docs/core_catalog/bindings/document.lm2#L18042)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_oid_is_valid(str := input_str; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-oid.h:42](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L42)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3d648f6f66147eba).
+
+- [`document\bson\bson_oid_parse_hex_char`](../../docs/core_catalog/bindings/document.lm2#L17276)
+
+  bson_oid_parse_hex_char:
+
+  **Результат:** An integer between 0 and 15.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_oid_parse_hex_char(hex := input_hex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-oid.h:141](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L141) · [bson-oid.h:152](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L152)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b507257395e7b727).
+
+- [`document\bson\bson_oid_to_string`](../../docs/core_catalog/bindings/document.lm2#L17760)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_oid_to_string(oid := input_oid; str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-oid.h:54](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-oid.h#L54)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5484ce8e8cf58652).
 
 ### UTF-8
 
@@ -261,10 +2491,61 @@ OID, Decimal128, строки и векторы имеют отдельные п
 | --- | --- |
 | `utf8`, `utf8_len`, `len`, `unichar`, `allow_null` | UTF-8 с длиной в байтах либо одна кодовая точка Unicode. allow_null разрешает байт NUL внутри проверяемого диапазона. |
 
-- [`document\bson\bson_utf8_from_unichar`](../../docs/core_catalog/bindings/document.lm2#L22678)
-- [`document\bson\bson_utf8_get_char`](../../docs/core_catalog/bindings/document.lm2#L23965)
-- [`document\bson\bson_utf8_next_char`](../../docs/core_catalog/bindings/document.lm2#L23970)
-- [`document\bson\bson_utf8_validate`](../../docs/core_catalog/bindings/document.lm2#L21815)
+- [`document\bson\bson_utf8_from_unichar`](../../docs/core_catalog/bindings/document.lm2#L17337)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_utf8_from_unichar(unichar := input_unichar; utf8 := input_utf8; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-utf8.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L40)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_41d16f89f6f004dd).
+
+- [`document\bson\bson_utf8_get_char`](../../docs/core_catalog/bindings/document.lm2#L17222)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_utf8_get_char(utf8 := input_utf8)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-utf8.h:36](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L36)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_53681e44c21d31fa).
+
+- [`document\bson\bson_utf8_next_char`](../../docs/core_catalog/bindings/document.lm2#L17231)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_utf8_next_char(utf8 := input_utf8)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-utf8.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L38)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_73a2bbd8935ee33b).
+
+- [`document\bson\bson_utf8_validate`](../../docs/core_catalog/bindings/document.lm2#L18067)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_utf8_validate(utf8 := input_utf8; utf8_len := input_utf8_len; allow_null := input_allow_null)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-utf8.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L32)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8d00c5b16d2bf8be).
 
 ### Представления, память и сведения о версии
 
@@ -273,43 +2554,294 @@ OID, Decimal128, строки и векторы имеют отдельные п
 | `bson` | Документ, array builder, reader/writer или итератор BSON. Итератор и вложенный builder работают с памятью своего документа. |
 | `view`, `v`, `value`, `key`, `vtable`, `error`, `domain`, `code` | Значение/представление BSON, ключ поиска либо таблица аллокаторов. Domain/code и format формируют диагностическую ошибку. |
 
-- [`document\bson\bson_context_get_default`](../../docs/core_catalog/bindings/document.lm2#L22717) — Получить указатель на bson_context_t, используемый приложением по умолчанию.
-- [`document\bson\bson_get_data`](../../docs/core_catalog/bindings/document.lm2#L23149) — Получить буфер данных `bson` длиной `bson->len` байтов.
-- [`document\bson\bson_get_major_version`](../../docs/core_catalog/bindings/document.lm2#L22722)
-- [`document\bson\bson_get_micro_version`](../../docs/core_catalog/bindings/document.lm2#L22727)
-- [`document\bson\bson_get_minor_version`](../../docs/core_catalog/bindings/document.lm2#L22732)
-- [`document\bson\bson_get_monotonic_time`](../../docs/core_catalog/bindings/document.lm2#L22737)
-- [`document\bson\bson_get_version`](../../docs/core_catalog/bindings/document.lm2#L22742)
-- [`document\bson\bson_has_field`](../../docs/core_catalog/bindings/document.lm2#L23181) — Проверить наличие поля `key` в `bson`.
-- [`document\bson\bson_is_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L24073)
-- [`document\bson\bson_mem_set_vtable`](../../docs/core_catalog/bindings/document.lm2#L24026)
-- [`document\bson\bson_next_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L26345) — Найти ближайшую большую степень двойки для `v` за постоянное число операций.
-- [`document\bson\bson_set_error`](../../docs/core_catalog/bindings/document.lm2#L22665)
-- [`document\bson\bson_value_destroy`](../../docs/core_catalog/bindings/document.lm2#L23980)
-- [`document\bson\bson_vector_binary_view_impl_as_const`](../../docs/core_catalog/bindings/document.lm2#L22850)
-- [`document\bson\bson_vector_float32_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L22860)
-- [`document\bson\bson_vector_int8_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L22880)
-- [`document\bson\bson_vector_packed_bit_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L22910)
+- [`document\bson\bson_context_get_default`](../../docs/core_catalog/bindings/document.lm2#L19949)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_context_get_default()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [bson-context.h:58](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-context.h#L58)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9536a00f9d8450ac).
+
+- [`document\bson\bson_get_data`](../../docs/core_catalog/bindings/document.lm2#L17174)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_get_data(bson := input_bson)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:353](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L353)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_81c1dccd6b0d0fd2).
+
+- [`document\bson\bson_get_major_version`](../../docs/core_catalog/bindings/document.lm2#L19919)
+
+  bson_get_major_version:
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_get_major_version()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [bson-version-functions.c:21](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.c#L21) · [bson-version-functions.h:29](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.h#L29)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_198a741c0cd2d423).
+
+- [`document\bson\bson_get_micro_version`](../../docs/core_catalog/bindings/document.lm2#L19925)
+
+  bson_get_micro_version:
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_get_micro_version()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [bson-version-functions.c:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.c#L43) · [bson-version-functions.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.h#L33)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_644d8d6ec642bb68).
+
+- [`document\bson\bson_get_minor_version`](../../docs/core_catalog/bindings/document.lm2#L19931)
+
+  bson_get_minor_version:
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_get_minor_version()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [bson-version-functions.c:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.c#L32) · [bson-version-functions.h:31](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.h#L31)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3477be4ff319dfda).
+
+- [`document\bson\bson_get_monotonic_time`](../../docs/core_catalog/bindings/document.lm2#L19891)
+
+  --------------------------------------------------------------------------
+
+  **Результат:** The monotonic clock in microseconds.
+
+  Side effects:
+  None.
+
+  --------------------------------------------------------------------------
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_get_monotonic_time()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [bson-clock.c:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-clock.c#L95) · [bson-clock.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-clock.h#L33)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4a769ac09f1854f1).
+
+- [`document\bson\bson_get_version`](../../docs/core_catalog/bindings/document.lm2#L19910)
+
+  bson_get_version:
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_get_version()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [bson-version-functions.c:54](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.c#L54) · [bson-version-functions.h:35](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.h#L35)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7ee1338abd8c6261).
+
+- [`document\bson\bson_has_field`](../../docs/core_catalog/bindings/document.lm2#L17836)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_has_field(bson := input_bson; key := input_key)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:378](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L378)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5f44bfe8a2946141).
+
+- [`document\bson\bson_is_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L17251)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_is_power_of_two(v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-types.h:466](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-types.h#L466)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_88e7b6a8dd1bdc55).
+
+- [`document\bson\bson_mem_set_vtable`](../../docs/core_catalog/bindings/document.lm2#L17063)
+
+  --------------------------------------------------------------------------
+
+  **Результат:** None.
+
+  Side effects:
+  None.
+
+  --------------------------------------------------------------------------
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_mem_set_vtable(vtable := input_vtable)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memory.c:461](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.c#L461) · [memory.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L39)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cb4e6427fa92f7b3).
+
+- [`document\bson\bson_next_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L20299)
+
+  bson_next_power_of_two:
+
+  **Результат:** The next power of 2 from @v.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_next_power_of_two(v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-types.h:436](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-types.h#L436) · [bson-types.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-types.h#L448)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_540eb701685154e0).
+
+- [`document\bson\bson_set_error`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a2e8e6ae5474efe1)
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [error.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L45)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a2e8e6ae5474efe1).
+
+- [`document\bson\bson_value_destroy`](../../docs/core_catalog/bindings/document.lm2#L20173)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_value_destroy(value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-value.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-value.h#L34)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a3f2ffe826b515df).
+
+- [`document\bson\bson_vector_binary_view_impl_as_const`](../../docs/core_catalog/bindings/document.lm2#L16740)
+
+  Implementation detail. Obtain a const reference from a non-const reference without re-validating.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_binary_view_impl_as_const(view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L65) · [bson-vector.h:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L67)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_62db4ed9dd33d10d).
+
+- [`document\bson\bson_vector_float32_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L16760)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_float32_view_as_const(view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:117](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L117)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ca81305b1753ef36).
+
+- [`document\bson\bson_vector_int8_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L16798)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_int8_view_as_const(view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:109](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L109)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_91d503d7c4fb4325).
+
+- [`document\bson\bson_vector_packed_bit_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L16846)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_as_const(view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:125](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L125)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5e208409477d38d6).
 
 <a id="example-capi_198a741c0cd2d423"></a>
 #### Пример: `document\bson\bson_get_major_version`
 
 Чтение старшей части версии библиотеки BSON.
 
-```lmx
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: document\bson\mongo_c_driver\prepared\bson_get_major_version(request := activeRequest)
+            return: document\bson\bson_get_major_version()
 ```
 
-В проверке примера ожидается: `2`.
+С этими начальными значениями вызов в CODE:
 
-[Пример на LMX](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx#L43) · [Тест на LMX](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx#L59)
+```lm2
+C99Help_databases_mongo_c_driver\Examples\usage\run()
+```
+
+Проверка ожидает нативный результат: `2`.
+
+[Пример LMX](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2#L40) · [Проверка LMX](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2#L52)
+
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="purpose-iteration"></a>
 ## Обход и поиск полей
@@ -324,28 +2856,321 @@ Examples:
 | `key`, `keylen`, `dotkey` | Имя поля и длина имени в байтах; key_length допускает −1 для строки с NUL. dotkey задаёт путь для поиска потомка, first_exclude — первый исключаемый ключ при копировании. |
 | `descendant`, `child`, `visitor`, `data` | Descendant/child получают итератор найденного или вложенного поля. Visitor задаёт обработчики типов, data передаётся им как пользовательский контекст. |
 
-- [`document\bson\bson_iter_find`](../../docs/core_catalog/bindings/document.lm2#L23575)
-- [`document\bson\bson_iter_find_case`](../../docs/core_catalog/bindings/document.lm2#L23580)
-- [`document\bson\bson_iter_find_descendant`](../../docs/core_catalog/bindings/document.lm2#L23564)
-- [`document\bson\bson_iter_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L22000)
-- [`document\bson\bson_iter_key`](../../docs/core_catalog/bindings/document.lm2#L23389)
-- [`document\bson\bson_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L23394)
-- [`document\bson\bson_iter_key_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23399) — Получить ключ, как bson_iter_key(), без проверки целостности.
-- [`document\bson\bson_iter_next`](../../docs/core_catalog/bindings/document.lm2#L23404)
-- [`document\bson\bson_iter_offset`](../../docs/core_catalog/bindings/document.lm2#L23409)
-- [`document\bson\bson_iter_overwrite_binary`](../../docs/core_catalog/bindings/document.lm2#L21842)
-- [`document\bson\bson_iter_overwrite_bool`](../../docs/core_catalog/bindings/document.lm2#L21513)
-- [`document\bson\bson_iter_overwrite_date_time`](../../docs/core_catalog/bindings/document.lm2#L21623)
-- [`document\bson\bson_iter_overwrite_decimal128`](../../docs/core_catalog/bindings/document.lm2#L23692)
-- [`document\bson\bson_iter_overwrite_double`](../../docs/core_catalog/bindings/document.lm2#L21572)
-- [`document\bson\bson_iter_overwrite_int32`](../../docs/core_catalog/bindings/document.lm2#L21595)
-- [`document\bson\bson_iter_overwrite_int64`](../../docs/core_catalog/bindings/document.lm2#L21628)
-- [`document\bson\bson_iter_overwrite_oid`](../../docs/core_catalog/bindings/document.lm2#L23697)
-- [`document\bson\bson_iter_overwrite_timestamp`](../../docs/core_catalog/bindings/document.lm2#L22650)
-- [`document\bson\bson_iter_recurse`](../../docs/core_catalog/bindings/document.lm2#L23511)
-- [`document\bson\bson_iter_type`](../../docs/core_catalog/bindings/document.lm2#L23434)
-- [`document\bson\bson_iter_type_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23439) — Получить тип, как bson_iter_type(), без проверки целостности.
-- [`document\bson\bson_iter_visit_all`](../../docs/core_catalog/bindings/document.lm2#L23709)
+- [`document\bson\bson_iter_find`](../../docs/core_catalog/bindings/document.lm2#L18761)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_find(iter := input_iter; key := input_key)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:281](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L281)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_60720ea7833f6ad3).
+
+- [`document\bson\bson_iter_find_case`](../../docs/core_catalog/bindings/document.lm2#L18767)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_find_case(iter := input_iter; key := input_key)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:289](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L289)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5ed59baac22c2e70).
+
+- [`document\bson\bson_iter_find_descendant`](../../docs/core_catalog/bindings/document.lm2#L18795)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_find_descendant(iter := input_iter; dotkey := input_dotkey; descendant := input_descendant)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:293](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L293)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_42b1efdee2c467bb).
+
+- [`document\bson\bson_iter_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L18781)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_find_w_len(iter := input_iter; key := input_key; keylen := input_keylen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:285](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L285)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b9ecd3bd881d1b44).
+
+- [`document\bson\bson_iter_key`](../../docs/core_catalog/bindings/document.lm2#L16990)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_key(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:350](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L350)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9fbe7e321df42efe).
+
+- [`document\bson\bson_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L17022)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_key_len(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:353](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L353)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cb79603ed85b9dfc).
+
+- [`document\bson\bson_iter_key_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16997)
+
+  bson_iter_key_unsafe:
+
+  **Результат:** A string that should not be modified or freed.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_key_unsafe(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:356](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L356) · [bson-iter.h:365](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L365)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_90b8873a8bcdf0fe).
+
+- [`document\bson\bson_iter_next`](../../docs/core_catalog/bindings/document.lm2#L20054)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_next(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:297](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L297)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_dceece65b10dd4fa).
+
+- [`document\bson\bson_iter_offset`](../../docs/core_catalog/bindings/document.lm2#L20072)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_offset(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:548](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L548)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_883de86d45c3f591).
+
+- [`document\bson\bson_iter_overwrite_binary`](../../docs/core_catalog/bindings/document.lm2#L18636)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_overwrite_binary(iter := input_iter; subtype := input_subtype; binary_len := input_binary_len; binary := input_binary)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:128](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L128)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_378ef0171070989e).
+
+- [`document\bson\bson_iter_overwrite_bool`](../../docs/core_catalog/bindings/document.lm2#L18621)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_overwrite_bool(iter := input_iter; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:529](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L529)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f804b16bda2b027d).
+
+- [`document\bson\bson_iter_overwrite_date_time`](../../docs/core_catalog/bindings/document.lm2#L18658)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_overwrite_date_time(iter := input_iter; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:541](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L541)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f2945e39f08023af).
+
+- [`document\bson\bson_iter_overwrite_decimal128`](../../docs/core_catalog/bindings/document.lm2#L18726)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_overwrite_decimal128(iter := input_iter; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:525](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L525)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b75b4273557bfd99).
+
+- [`document\bson\bson_iter_overwrite_double`](../../docs/core_catalog/bindings/document.lm2#L18851)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_overwrite_double(iter := input_iter; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:521](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L521)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_eac57ea174cf5de9).
+
+- [`document\bson\bson_iter_overwrite_int32`](../../docs/core_catalog/bindings/document.lm2#L18647)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_overwrite_int32(iter := input_iter; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:513](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L513)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1e21253425891569).
+
+- [`document\bson\bson_iter_overwrite_int64`](../../docs/core_catalog/bindings/document.lm2#L18664)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_overwrite_int64(iter := input_iter; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:517](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L517)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_05cb96b26fa648b1).
+
+- [`document\bson\bson_iter_overwrite_oid`](../../docs/core_catalog/bindings/document.lm2#L18737)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_overwrite_oid(iter := input_iter; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:533](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L533)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_87aed7d9cf859057).
+
+- [`document\bson\bson_iter_overwrite_timestamp`](../../docs/core_catalog/bindings/document.lm2#L18840)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_overwrite_timestamp(iter := input_iter; timestamp := input_timestamp; increment := input_increment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:537](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L537)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_50ff7e52c29b311e).
+
+- [`document\bson\bson_iter_recurse`](../../docs/core_catalog/bindings/document.lm2#L17691)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_recurse(iter := input_iter; child := input_child)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:509](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L509)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_754c3b01dc0afd9d).
+
+- [`document\bson\bson_iter_type`](../../docs/core_catalog/bindings/document.lm2#L16916)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_type(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:488](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L488)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1e409c8e9d83e5e7).
+
+- [`document\bson\bson_iter_type_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16923)
+
+  bson_iter_type_unsafe:
+
+  **Результат:** A bson_type_t.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_type_unsafe(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:491](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L491) · [bson-iter.h:500](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L500)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_81d3cf6e81973718).
+
+- [`document\bson\bson_iter_visit_all`](../../docs/core_catalog/bindings/document.lm2#L18678)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_visit_all(iter := input_iter; visitor := input_visitor; data := input_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:545](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L545)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a57051ccec106266).
 
 ### Чтение типизированного значения
 
@@ -355,54 +3180,718 @@ Examples:
 | `length`, `array_len`, `array`, `document_len`, `document`, `binary_len`, `binary`, `subtype` | Места для прочитанного значения и его длины. Диапазоны массива, документа, binary и scope ссылаются на данные BSON; их время жизни связано с документом. |
 | `view_out`, `dec`, `tv`, `collection_len`, `collection`, `timestamp`, `increment`, `iter_a` | Представление вектора, Decimal128, время или части специального значения; iter_a/iter_b задают два binary-значения для проверки равенства. |
 
-- [`document\bson\bson_iter_array`](../../docs/core_catalog/bindings/document.lm2#L23472)
-- [`document\bson\bson_iter_as_bool`](../../docs/core_catalog/bindings/document.lm2#L23324)
-- [`document\bson\bson_iter_as_double`](../../docs/core_catalog/bindings/document.lm2#L23329)
-- [`document\bson\bson_iter_as_int64`](../../docs/core_catalog/bindings/document.lm2#L23334)
-- [`document\bson\bson_iter_binary`](../../docs/core_catalog/bindings/document.lm2#L23653)
-- [`document\bson\bson_iter_binary_equal`](../../docs/core_catalog/bindings/document.lm2#L23460)
-- [`document\bson\bson_iter_binary_subtype`](../../docs/core_catalog/bindings/document.lm2#L23339)
-- [`document\bson\bson_iter_bool`](../../docs/core_catalog/bindings/document.lm2#L23344)
-- [`document\bson\bson_iter_bool_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23349) — Получить логическое значение, как bson_iter_bool(), без проверки целостности.
-- [`document\bson\bson_iter_code`](../../docs/core_catalog/bindings/document.lm2#L23591)
-- [`document\bson\bson_iter_code_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23596) — Получить код, как bson_iter_code(), без проверки целостности.
-- [`document\bson\bson_iter_codewscope`](../../docs/core_catalog/bindings/document.lm2#L23629)
-- [`document\bson\bson_iter_date_time`](../../docs/core_catalog/bindings/document.lm2#L23354)
-- [`document\bson\bson_iter_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L23524)
-- [`document\bson\bson_iter_decimal128`](../../docs/core_catalog/bindings/document.lm2#L23535)
-- [`document\bson\bson_iter_decimal128_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23540) — Получить decimal128, как bson_iter_decimal128(), без проверки целостности.
-- [`document\bson\bson_iter_document`](../../docs/core_catalog/bindings/document.lm2#L23552)
-- [`document\bson\bson_iter_double`](../../docs/core_catalog/bindings/document.lm2#L23359)
-- [`document\bson\bson_iter_double_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23364) — Получить double, как bson_iter_double(), без проверки целостности.
-- [`document\bson\bson_iter_dup_utf8`](../../docs/core_catalog/bindings/document.lm2#L23601)
-- [`document\bson\bson_iter_int32`](../../docs/core_catalog/bindings/document.lm2#L23369)
-- [`document\bson\bson_iter_int32_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23374) — Получить int32, как bson_iter_int32(), без проверки целостности.
-- [`document\bson\bson_iter_int64`](../../docs/core_catalog/bindings/document.lm2#L23379)
-- [`document\bson\bson_iter_int64_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23384) — Получить int64, как bson_iter_int64(), без проверки целостности.
-- [`document\bson\bson_iter_oid`](../../docs/core_catalog/bindings/document.lm2#L23414)
-- [`document\bson\bson_iter_oid_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23419) — Получить OID, как bson_iter_oid(), без проверки целостности.
-- [`document\bson\bson_iter_regex`](../../docs/core_catalog/bindings/document.lm2#L23640)
-- [`document\bson\bson_iter_symbol`](../../docs/core_catalog/bindings/document.lm2#L23606)
-- [`document\bson\bson_iter_time_t`](../../docs/core_catalog/bindings/document.lm2#L23424)
-- [`document\bson\bson_iter_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23429) — Получить время, как bson_iter_time_t(), без проверки целостности.
-- [`document\bson\bson_iter_timestamp`](../../docs/core_catalog/bindings/document.lm2#L23665)
-- [`document\bson\bson_iter_timeval`](../../docs/core_catalog/bindings/document.lm2#L23676)
-- [`document\bson\bson_iter_timeval_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23681) — Получить время, как bson_iter_timeval(), без проверки целостности.
-- [`document\bson\bson_iter_utf8`](../../docs/core_catalog/bindings/document.lm2#L23611)
-- [`document\bson\bson_iter_utf8_len_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23444) — Получить длину строки, на которую указывает iter.
-- [`document\bson\bson_iter_utf8_unsafe`](../../docs/core_catalog/bindings/document.lm2#L23616) — Получить строку UTF-8, как bson_iter_utf8(), без проверки целостности.
-- [`document\bson\bson_iter_value`](../../docs/core_catalog/bindings/document.lm2#L23449)
-- [`document\bson\bson_vector_float32_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L23991)
-- [`document\bson\bson_vector_float32_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L23996)
-- [`document\bson\bson_vector_int8_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L24001)
-- [`document\bson\bson_vector_int8_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L24006)
-- [`document\bson\bson_vector_packed_bit_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L24011)
-- [`document\bson\bson_vector_packed_bit_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L24016)
-- [`document\bson\bson_writer_begin`](../../docs/core_catalog/bindings/document.lm2#L24062)
-- [`document\bson\bson_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L24036)
-- [`document\bson\bson_writer_end`](../../docs/core_catalog/bindings/document.lm2#L24041)
-- [`document\bson\bson_writer_get_length`](../../docs/core_catalog/bindings/document.lm2#L24046)
-- [`document\bson\bson_writer_rollback`](../../docs/core_catalog/bindings/document.lm2#L24051)
+- [`document\bson\bson_iter_array`](../../docs/core_catalog/bindings/document.lm2#L17667)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_array(iter := input_iter; array_len := input_array_len; array := input_array)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:121](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L121)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7fc1997b6e04254d).
+
+- [`document\bson\bson_iter_as_bool`](../../docs/core_catalog/bindings/document.lm2#L16886)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_as_bool(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:476](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L476)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5f2c994278443913).
+
+- [`document\bson\bson_iter_as_double`](../../docs/core_catalog/bindings/document.lm2#L17039)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_as_double(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:176](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L176)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3012111229181444).
+
+- [`document\bson\bson_iter_as_int64`](../../docs/core_catalog/bindings/document.lm2#L16948)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_as_int64(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:253](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L253)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4bd51adc930a1dd8).
+
+- [`document\bson\bson_iter_binary`](../../docs/core_catalog/bindings/document.lm2#L17623)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_binary(iter := input_iter; subtype := input_subtype; binary_len := input_binary_len; binary := input_binary)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:125](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L125)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_231af2806ceba699).
+
+- [`document\bson\bson_iter_binary_equal`](../../docs/core_catalog/bindings/document.lm2#L16877)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_binary_equal(iter_a := input_iter_a; iter_b := input_iter_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:134](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L134)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cfc8f8a00dd45d1f).
+
+- [`document\bson\bson_iter_binary_subtype`](../../docs/core_catalog/bindings/document.lm2#L16907)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_binary_subtype(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:131](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L131)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_db5c235298410eb4).
+
+- [`document\bson\bson_iter_bool`](../../docs/core_catalog/bindings/document.lm2#L16891)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_bool(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:452](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L452)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7ed3b77373d21200).
+
+- [`document\bson\bson_iter_bool_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16898)
+
+  bson_iter_bool_unsafe:
+
+  **Результат:** true or false.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_bool_unsafe(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:455](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L455) · [bson-iter.h:464](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L464)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bea4310726c3eb09).
+
+- [`document\bson\bson_iter_code`](../../docs/core_catalog/bindings/document.lm2#L17703)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_code(iter := input_iter; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:138](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L138)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ea092c5ff93272a5).
+
+- [`document\bson\bson_iter_code_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17712)
+
+  bson_iter_code_unsafe:
+
+  **Результат:** A string that should not be modified or freed.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_code_unsafe(iter := input_iter; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:141](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L141) · [bson-iter.h:151](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L151)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_66ddf140c5fb4ac8).
+
+- [`document\bson\bson_iter_codewscope`](../../docs/core_catalog/bindings/document.lm2#L17556)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_codewscope(iter := input_iter; length := input_length; scope_len := input_scope_len; scope := input_scope)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:161](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L161)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_161596caa78aa80d).
+
+- [`document\bson\bson_iter_date_time`](../../docs/core_catalog/bindings/document.lm2#L16953)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_date_time(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:399](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L399)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_083d8c0e3bb92064).
+
+- [`document\bson\bson_iter_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L17596)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_dbpointer(iter := input_iter; collection_len := input_collection_len; collection := input_collection; oid := input_oid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L165)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7e172cf3a97caab2).
+
+- [`document\bson\bson_iter_decimal128`](../../docs/core_catalog/bindings/document.lm2#L17568)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_decimal128(iter := input_iter; dec := input_dec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:322](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L322)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9864a79c00423727).
+
+- [`document\bson\bson_iter_decimal128_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17581)
+
+  bson_iter_decimal128_unsafe:
+
+  **Результат:** A #bson_decimal128_t.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_decimal128_unsafe(iter := input_iter; dec := input_dec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:325](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L325) · [bson-iter.h:334](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L334)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6fc1c17a31589647).
+
+- [`document\bson\bson_iter_document`](../../docs/core_catalog/bindings/document.lm2#L17679)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_document(iter := input_iter; document_len := input_document_len; document := input_document)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:169](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L169)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4a139b12bf88197b).
+
+- [`document\bson\bson_iter_double`](../../docs/core_catalog/bindings/document.lm2#L17044)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_double(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:173](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L173)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8c31f236d85eee8b).
+
+- [`document\bson\bson_iter_double_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17052)
+
+  bson_iter_double_unsafe:
+
+  **Результат:** A double.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_double_unsafe(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:178](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L178) · [bson-iter.h:187](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L187)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_220c2b386a0d3a03).
+
+- [`document\bson\bson_iter_dup_utf8`](../../docs/core_catalog/bindings/document.lm2#L17735)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_dup_utf8(iter := input_iter; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:395](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L395)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2e0e6b897c42b812).
+
+- [`document\bson\bson_iter_int32`](../../docs/core_catalog/bindings/document.lm2#L16932)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_int32(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:221](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L221)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9e261f56da985841).
+
+- [`document\bson\bson_iter_int32_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16939)
+
+  bson_iter_int32_unsafe:
+
+  **Результат:** A 32-bit signed integer.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_int32_unsafe(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:224](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L224) · [bson-iter.h:233](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L233)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_03bcc75a88ce6f6c).
+
+- [`document\bson\bson_iter_int64`](../../docs/core_catalog/bindings/document.lm2#L16958)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_int64(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:249](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L249)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6139a0c23082e5f9).
+
+- [`document\bson\bson_iter_int64_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16965)
+
+  bson_iter_int64_unsafe:
+
+  **Результат:** A 64-bit signed integer.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_int64_unsafe(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:256](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L256) · [bson-iter.h:265](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L265)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6646ea38eedead56).
+
+- [`document\bson\bson_iter_oid`](../../docs/core_catalog/bindings/document.lm2#L16974)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_oid(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:301](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L301)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_90bc50d20e7565f2).
+
+- [`document\bson\bson_iter_oid_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16981)
+
+  bson_iter_oid_unsafe:
+
+  **Результат:** A #bson_oid_t that should not be modified or freed.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_oid_unsafe(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:304](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L304) · [bson-iter.h:313](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L313)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8f5c53f88a373ac2).
+
+- [`document\bson\bson_iter_regex`](../../docs/core_catalog/bindings/document.lm2#L17608)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_regex(iter := input_iter; options := input_options)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:480](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L480)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_63b4cc432c5c727b).
+
+- [`document\bson\bson_iter_symbol`](../../docs/core_catalog/bindings/document.lm2#L17718)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_symbol(iter := input_iter; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:484](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L484)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5c122c1d25eb062c).
+
+- [`document\bson\bson_iter_time_t`](../../docs/core_catalog/bindings/document.lm2#L17006)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_time_t(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:403](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L403)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_013820a5ce7b99ee).
+
+- [`document\bson\bson_iter_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17013)
+
+  bson_iter_time_t_unsafe:
+
+  **Результат:** A time_t containing the number of seconds since UNIX epoch
+  in UTC.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_time_t_unsafe(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:406](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L406) · [bson-iter.h:416](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L416)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_49fa56c8628c589e).
+
+- [`document\bson\bson_iter_timestamp`](../../docs/core_catalog/bindings/document.lm2#L17654)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_timestamp(iter := input_iter; timestamp := input_timestamp; increment := input_increment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L448)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a11dbe54a4e44afd).
+
+- [`document\bson\bson_iter_timeval`](../../docs/core_catalog/bindings/document.lm2#L17634)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_timeval(iter := input_iter; tv := input_tv)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:423](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L423)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f7b4100bed66fa49).
+
+- [`document\bson\bson_iter_timeval_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17641)
+
+  bson_iter_timeval_unsafe:
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_timeval_unsafe(iter := input_iter; tv := input_tv)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:426](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L426) · [bson-iter.h:434](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L434)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fe8f9fca4fe74911).
+
+- [`document\bson\bson_iter_utf8`](../../docs/core_catalog/bindings/document.lm2#L17724)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_utf8(iter := input_iter; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:374](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L374)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_73c32af600cde95b).
+
+- [`document\bson\bson_iter_utf8_len_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17030)
+
+  bson_iter_utf8_len_unsafe:
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_utf8_len_unsafe(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L95) · [bson-iter.h:104](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L104)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_dce0fdbd6471e48e).
+
+- [`document\bson\bson_iter_utf8_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17749)
+
+  bson_iter_utf8_unsafe:
+
+  **Результат:** A string that should not be modified or freed.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_utf8_unsafe(iter := input_iter; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:377](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L377) · [bson-iter.h:385](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L385)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f9b17180c191a23b).
+
+- [`document\bson\bson_iter_value`](../../docs/core_catalog/bindings/document.lm2#L20063)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_iter_value(iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-iter.h:92](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L92)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_663bcdd3e8ffb134).
+
+- [`document\bson\bson_vector_float32_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19674)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_float32_const_view_from_iter(view_out := input_view_out; iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:171](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L171)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d282e9e237746148).
+
+- [`document\bson\bson_vector_float32_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19686)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_float32_view_from_iter(view_out := input_view_out; iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L168)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d782c8895d9b5983).
+
+- [`document\bson\bson_vector_int8_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19726)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_int8_const_view_from_iter(view_out := input_view_out; iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L165)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2ae7dfaef2a8eb28).
+
+- [`document\bson\bson_vector_int8_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19738)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_int8_view_from_iter(view_out := input_view_out; iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:162](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L162)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fb33562af4103ed7).
+
+- [`document\bson\bson_vector_packed_bit_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19778)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_from_iter(view_out := input_view_out; iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:177](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L177)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8bb7360351cc38c8).
+
+- [`document\bson\bson_vector_packed_bit_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19790)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_from_iter(view_out := input_view_out; iter := input_iter)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L174)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3be2163b2ec7801d).
+
+- [`document\bson\bson_writer_begin`](../../docs/core_catalog/bindings/document.lm2#L19816)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_writer_begin(writer := input_writer; bson := input_bson)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-writer.h:49](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L49)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f61df43bfd84a702).
+
+- [`document\bson\bson_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L20191)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_writer_destroy(writer := input_writer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-writer.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L45)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_96b092e589d3e14a).
+
+- [`document\bson\bson_writer_end`](../../docs/core_catalog/bindings/document.lm2#L20196)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_writer_end(writer := input_writer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-writer.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L51)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d8530b64ad19b28d).
+
+- [`document\bson\bson_writer_get_length`](../../docs/core_catalog/bindings/document.lm2#L20183)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_writer_get_length(writer := input_writer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-writer.h:47](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L47)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bfbc5722981dc64d).
+
+- [`document\bson\bson_writer_rollback`](../../docs/core_catalog/bindings/document.lm2#L20201)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_writer_rollback(writer := input_writer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-writer.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L53)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9f966290e99f37de).
 
 <a id="purpose-validation"></a>
 ## Проверка и сравнение
@@ -414,13 +3903,105 @@ Examples:
 | `bson` | Документ, array builder, reader/writer или итератор BSON. Итератор и вложенный builder работают с памятью своего документа. |
 | `flags`, `offset`, `error`, `other`, `required_major`, `required_minor`, `required_micro` | Флаги проверки BSON и место ошибки/байтового смещения. Other задаёт второй документ для сравнения, тройка required_* — минимальную проверяемую версию. |
 
-- [`document\bson\bson_check_version`](../../docs/core_catalog/bindings/document.lm2#L21318)
-- [`document\bson\bson_compare`](../../docs/core_catalog/bindings/document.lm2#L23240) — Сравнить `bson` и `other` по правилам `qsort()`.
-- [`document\bson\bson_count_keys`](../../docs/core_catalog/bindings/document.lm2#L23139) — Подсчитать элементы в `bson`.
-- [`document\bson\bson_equal`](../../docs/core_catalog/bindings/document.lm2#L23245) — Проверить равенство `bson` и `other`.
-- [`document\bson\bson_validate`](../../docs/core_catalog/bindings/document.lm2#L21895) — Проверить документ BSON, обходя поля и проверяя их содержимое.
-- [`document\bson\bson_validate_with_error`](../../docs/core_catalog/bindings/document.lm2#L21883) — Проверить документ BSON, обходя поля и проверяя их содержимое.
-- [`document\bson\bson_validate_with_error_and_offset`](../../docs/core_catalog/bindings/document.lm2#L21829) — Проверить документ BSON, обходя поля и проверяя их содержимое.
+- [`document\bson\bson_check_version`](../../docs/core_catalog/bindings/document.lm2#L17300)
+
+  bson_check_version:
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_check_version(required_major := input_required_major; required_minor := input_required_minor; required_micro := input_required_micro)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-version-functions.c:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.c#L65) · [bson-version-functions.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.h#L37)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4af9a5c5b9c069a3).
+
+- [`document\bson\bson_compare`](../../docs/core_catalog/bindings/document.lm2#L17165)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_compare(bson := input_bson; other := input_other)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:392](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L392)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d9543cd59bfd5bb8).
+
+- [`document\bson\bson_count_keys`](../../docs/core_catalog/bindings/document.lm2#L17183)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_count_keys(bson := input_bson)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:363](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L363)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_38a53c6d47b65faa).
+
+- [`document\bson\bson_equal`](../../docs/core_catalog/bindings/document.lm2#L17154)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_equal(bson := input_bson; other := input_other)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:404](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L404)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a5c0b524c7263fa1).
+
+- [`document\bson\bson_validate`](../../docs/core_catalog/bindings/document.lm2#L17794)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_validate(bson := input_bson; flags := input_flags; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:418](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L418)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f7eba4bbe6a5ce0c).
+
+- [`document\bson\bson_validate_with_error`](../../docs/core_catalog/bindings/document.lm2#L17824)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_validate_with_error(bson := input_bson; flags := input_flags; error := input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:432](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L432)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a91a6e7c6643e407).
+
+- [`document\bson\bson_validate_with_error_and_offset`](../../docs/core_catalog/bindings/document.lm2#L17810)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_validate_with_error_and_offset(bson := input_bson; flags := input_flags; offset := input_offset; error := input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L448)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_893399d2ad94433b).
 
 <a id="purpose-io"></a>
 ## Чтение и запись
@@ -434,19 +4015,189 @@ Reader последовательно читает документы BSON из 
 | `byte_count`, `vector_offset_bytes`, `packed_values_out`, `packed_values` | Двоичное или упакованное представление вектора. Длины и смещения с bytes/byte измеряются в байтах, отдельно от количества логических элементов. |
 | `reader`, `reached_eof` | Reader хранит позицию чтения последовательности BSON; reached_eof получает признак достижения конца источника. |
 
-- [`document\bson\bson_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L23844)
-- [`document\bson\bson_reader_read`](../../docs/core_catalog/bindings/document.lm2#L23877)
-- [`document\bson\bson_reader_reset`](../../docs/core_catalog/bindings/document.lm2#L23849)
-- [`document\bson\bson_reader_tell`](../../docs/core_catalog/bindings/document.lm2#L23854)
-- [`document\bson\bson_vector_float32_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L21466)
-- [`document\bson\bson_vector_float32_view_read`](../../docs/core_catalog/bindings/document.lm2#L21471)
-- [`document\bson\bson_vector_float32_view_write`](../../docs/core_catalog/bindings/document.lm2#L21448)
-- [`document\bson\bson_vector_int8_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L21476)
-- [`document\bson\bson_vector_int8_view_read`](../../docs/core_catalog/bindings/document.lm2#L21490)
-- [`document\bson\bson_vector_int8_view_write`](../../docs/core_catalog/bindings/document.lm2#L21453)
-- [`document\bson\bson_vector_packed_bit_const_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L21399)
-- [`document\bson\bson_vector_packed_bit_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L21404)
-- [`document\bson\bson_vector_packed_bit_view_write_packed`](../../docs/core_catalog/bindings/document.lm2#L21386)
+- [`document\bson\bson_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L20108)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_reader_destroy(reader := input_reader)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-reader.h:99](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L99)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_530fa5aaf2af062d).
+
+- [`document\bson\bson_reader_read`](../../docs/core_catalog/bindings/document.lm2#L18966)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_reader_read(reader := input_reader; reached_eof := input_reached_eof)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-reader.h:105](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L105)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a93f3f0b240c1035).
+
+- [`document\bson\bson_reader_reset`](../../docs/core_catalog/bindings/document.lm2#L20114)
+
+  --------------------------------------------------------------------------
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_reader_reset(reader := input_reader)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-reader.c:795](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.c#L795) · [bson-reader.h:109](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L109)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cd991c412aca93ef).
+
+- [`document\bson\bson_reader_tell`](../../docs/core_catalog/bindings/document.lm2#L20100)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_reader_tell(reader := input_reader)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-reader.h:107](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L107)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ff0e9829707e4d03).
+
+- [`document\bson\bson_vector_float32_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L17353)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_float32_const_view_read(view := input_view; values_out := input_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:427](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L427)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_49738668c52ab27a).
+
+- [`document\bson\bson_vector_float32_view_read`](../../docs/core_catalog/bindings/document.lm2#L17369)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_float32_view_read(view := input_view; values_out := input_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:454](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L454)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_071a738bf19846f4).
+
+- [`document\bson\bson_vector_float32_view_write`](../../docs/core_catalog/bindings/document.lm2#L17385)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_float32_view_write(view := input_view; values := input_values; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:464](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L464)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e5b2c30042a57bf6).
+
+- [`document\bson\bson_vector_int8_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L17401)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_int8_const_view_read(view := input_view; values_out := input_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:380](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L380)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8b7f90294351613e).
+
+- [`document\bson\bson_vector_int8_view_read`](../../docs/core_catalog/bindings/document.lm2#L17417)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_int8_view_read(view := input_view; values_out := input_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:397](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L397)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_90d39ee2f8f07c6e).
+
+- [`document\bson\bson_vector_int8_view_write`](../../docs/core_catalog/bindings/document.lm2#L17433)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_int8_view_write(view := input_view; values := input_values; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:407](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L407)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ff764d4190bd224a).
+
+- [`document\bson\bson_vector_packed_bit_const_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L17449)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_read_packed(view := input_view; packed_values_out := input_packed_values_out; byte_count := input_byte_count; vector_offset_bytes := input_vector_offset_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:491](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L491)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d9dbf36bd8f5f825).
+
+- [`document\bson\bson_vector_packed_bit_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L17513)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_read_packed(view := input_view; packed_values_out := input_packed_values_out; byte_count := input_byte_count; vector_offset_bytes := input_vector_offset_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:508](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L508)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0a72c7dc0e57ee90).
+
+- [`document\bson\bson_vector_packed_bit_view_write_packed`](../../docs/core_catalog/bindings/document.lm2#L17481)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_write_packed(view := input_view; packed_values := input_packed_values; byte_count := input_byte_count; vector_offset_bytes := input_vector_offset_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:518](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L518)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f8cd8f6b4ab95c83).
 
 <a id="purpose-resources"></a>
 ## Память и контексты
@@ -460,15 +4211,139 @@ Reader последовательно читает документы BSON из 
 | `bson`, `context`, `ctx` | Документ, array builder, reader/writer или итератор BSON. Итератор и вложенный builder работают с памятью своего документа. |
 | `mem`, `num_bytes`, `src`, `dst`, `length`, `total_size`, `steal` | Исходный документ/байты и назначение копирования, длина или запрашиваемая ёмкость. Операции steal передают владение буфером; обычное представление над внешней памятью её не присваивает. |
 
-- [`document\bson\bson_bcon_magic`](../../docs/core_catalog/bindings/document.lm2#L22707)
-- [`document\bson\bson_bcone_magic`](../../docs/core_catalog/bindings/document.lm2#L22712)
-- [`document\bson\bson_context_destroy`](../../docs/core_catalog/bindings/document.lm2#L23266) — Освободить `bson_context_t`, созданный через `bson_context_new()`.
-- [`document\bson\bson_destroy`](../../docs/core_catalog/bindings/document.lm2#L23144) — Освободить ресурсы `bson`.
-- [`document\bson\bson_destroy_with_steal`](../../docs/core_catalog/bindings/document.lm2#L21537) — Удалить `bson`, как `bson_destroy()`; если `steal` ненулевой, вернуть буфер и передать владение им вызывающему коду.
-- [`document\bson\bson_realloc`](../../docs/core_catalog/bindings/document.lm2#L21747)
-- [`document\bson\bson_realloc_ctx`](../../docs/core_catalog/bindings/document.lm2#L21919)
-- [`document\bson\bson_reserve_buffer`](../../docs/core_catalog/bindings/document.lm2#L22625)
-- [`document\bson\bson_steal`](../../docs/core_catalog/bindings/document.lm2#L23293)
+- [`document\bson\bson_bcon_magic`](../../docs/core_catalog/bindings/document.lm2#L19899)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_bcon_magic()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [bson-bcon.h:241](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L241)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2da404cb00ffaa6d).
+
+- [`document\bson\bson_bcone_magic`](../../docs/core_catalog/bindings/document.lm2#L19904)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_bcone_magic()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [bson-bcon.h:243](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L243)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_42961195e2900d40).
+
+- [`document\bson\bson_context_destroy`](../../docs/core_catalog/bindings/document.lm2#L20033)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_context_destroy(context := input_context)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-context.h:50](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-context.h#L50)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_28f9bee9cd4b332f).
+
+- [`document\bson\bson_destroy`](../../docs/core_catalog/bindings/document.lm2#L20153)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+     b = BCON_NEW("hello", BCON_UTF8("bson!"));
+     j = bson_as_canonical_extended_json(b, NULL);
+     printf("%s\n", j);
+
+     bson_free(j);
+     bson_destroy(b);
+
+     return 0;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
+
+  Источник: [bson.h:312](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L312) · [hello_bson.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/hello_bson.c#L32)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a6e2a3766da26d22).
+
+- [`document\bson\bson_destroy_with_steal`](../../docs/core_catalog/bindings/document.lm2#L18980)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_destroy_with_steal(bson := input_bson; steal := input_steal; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:341](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L341)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_19f51a373b833db6).
+
+- [`document\bson\bson_realloc`](../../docs/core_catalog/bindings/document.lm2#L18253)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_realloc(mem := input_mem; num_bytes := input_num_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memory.h:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L55)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_dca9b99ba2bc004e).
+
+- [`document\bson\bson_realloc_ctx`](../../docs/core_catalog/bindings/document.lm2#L18277)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_realloc_ctx(mem := input_mem; num_bytes := input_num_bytes; ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memory.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L57)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_546760db6d4ab1b2).
+
+- [`document\bson\bson_reserve_buffer`](../../docs/core_catalog/bindings/document.lm2#L19636)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_reserve_buffer(bson := input_bson; total_size := input_total_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:315](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L315)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bfdef6ba1038f29e).
+
+- [`document\bson\bson_steal`](../../docs/core_catalog/bindings/document.lm2#L20164)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_steal(dst := input_dst; src := input_src)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson.h:318](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L318)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f89c3aedbc0fa77f).
 
 ### Представления векторных данных
 
@@ -477,25 +4352,273 @@ Reader последовательно читает документы BSON из 
 | `view`, `element_count`, `vector_offset_elements`, `unpacked_values_out`, `unpacked_values` | Представление плотного вектора и массив элементов. element_count и vector_offset_elements измеряются в элементах; view_out получает созданное представление. |
 | `byte_1` | Двоичное или упакованное представление вектора. Длины и смещения с bytes/byte измеряются в байтах, отдельно от количества логических элементов. |
 
-- [`document\bson\bson_vector_float32_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L22779)
-- [`document\bson\bson_vector_float32_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L22855)
-- [`document\bson\bson_vector_float32_view_length`](../../docs/core_catalog/bindings/document.lm2#L22865)
-- [`document\bson\bson_vector_int8_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L22784)
-- [`document\bson\bson_vector_int8_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L22870)
-- [`document\bson\bson_vector_int8_const_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L22875)
-- [`document\bson\bson_vector_int8_view_length`](../../docs/core_catalog/bindings/document.lm2#L22885)
-- [`document\bson\bson_vector_int8_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L22890)
-- [`document\bson\bson_vector_packed_bit_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L22789)
-- [`document\bson\bson_vector_packed_bit_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L22895)
-- [`document\bson\bson_vector_packed_bit_const_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L22900)
-- [`document\bson\bson_vector_packed_bit_const_view_padding`](../../docs/core_catalog/bindings/document.lm2#L22905)
-- [`document\bson\bson_vector_packed_bit_const_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L21430)
-- [`document\bson\bson_vector_packed_bit_view_length`](../../docs/core_catalog/bindings/document.lm2#L22915)
-- [`document\bson\bson_vector_packed_bit_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L22920)
-- [`document\bson\bson_vector_packed_bit_view_pack_bool`](../../docs/core_catalog/bindings/document.lm2#L21417)
-- [`document\bson\bson_vector_packed_bit_view_padding`](../../docs/core_catalog/bindings/document.lm2#L22925)
-- [`document\bson\bson_vector_packed_bit_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L21435)
-- [`document\bson\bson_vector_padding_from_header_byte_1`](../../docs/core_catalog/bindings/document.lm2#L24084)
+- [`document\bson\bson_vector_float32_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L20237)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_float32_binary_data_length(element_count := input_element_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:290](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L290)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8fa4cb0003d844c8).
+
+- [`document\bson\bson_vector_float32_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L16750)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_float32_const_view_length(view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:322](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L322)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_aae533d3138c9d7a).
+
+- [`document\bson\bson_vector_float32_view_length`](../../docs/core_catalog/bindings/document.lm2#L16769)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_float32_view_length(view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:328](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L328)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a694413a97304186).
+
+- [`document\bson\bson_vector_int8_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L20242)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_int8_binary_data_length(element_count := input_element_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:283](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L283)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f6dd3041ca17404f).
+
+- [`document\bson\bson_vector_int8_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L16788)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_int8_const_view_length(view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:310](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L310)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1a476afbe0805e3b).
+
+- [`document\bson\bson_vector_int8_const_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L16779)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_int8_const_view_pointer(view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:266](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L266)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_819ecd7973b6411b).
+
+- [`document\bson\bson_vector_int8_view_length`](../../docs/core_catalog/bindings/document.lm2#L16816)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_int8_view_length(view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:316](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L316)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bb82b5c5ae26e2db).
+
+- [`document\bson\bson_vector_int8_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L16807)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_int8_view_pointer(view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:274](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L274)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_000b0b5b3488b1ba).
+
+- [`document\bson\bson_vector_packed_bit_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L20247)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_binary_data_length(element_count := input_element_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:299](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L299)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_89f4665c901cb77c).
+
+- [`document\bson\bson_vector_packed_bit_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L16826)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_length(view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:367](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L367)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_52926d65db195ae6).
+
+- [`document\bson\bson_vector_packed_bit_const_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L16831)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_length_bytes(view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:334](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L334)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_71432da79d9af501).
+
+- [`document\bson\bson_vector_packed_bit_const_view_padding`](../../docs/core_catalog/bindings/document.lm2#L16836)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_padding(view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:353](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L353)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_de3eb2f9cc7a610d).
+
+- [`document\bson\bson_vector_packed_bit_const_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L17465)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_unpack_bool(view := input_view; unpacked_values_out := input_unpacked_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:545](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L545)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_da9453cd8327d741).
+
+- [`document\bson\bson_vector_packed_bit_view_length`](../../docs/core_catalog/bindings/document.lm2#L16855)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_length(view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:373](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L373)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_584ea7a0fe10932f).
+
+- [`document\bson\bson_vector_packed_bit_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L16860)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_length_bytes(view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:340](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L340)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_78451cac02c23346).
+
+- [`document\bson\bson_vector_packed_bit_view_pack_bool`](../../docs/core_catalog/bindings/document.lm2#L17497)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_pack_bool(view := input_view; unpacked_values := input_unpacked_values; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:577](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_12cc31872596b9ec).
+
+- [`document\bson\bson_vector_packed_bit_view_padding`](../../docs/core_catalog/bindings/document.lm2#L16865)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_padding(view := input_view)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:361](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L361)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2ac84c13b13b1fda).
+
+- [`document\bson\bson_vector_packed_bit_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L17529)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_unpack_bool(view := input_view; unpacked_values_out := input_unpacked_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:567](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L567)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5d00866c7dec6006).
+
+- [`document\bson\bson_vector_padding_from_header_byte_1`](../../docs/core_catalog/bindings/document.lm2#L17262)
+
+  Implementation detail, not part of documented API.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vector_padding_from_header_byte_1(byte_1 := input_byte_1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-vector.h:345](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L345) · [bson-vector.h:347](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-vector.h#L347)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_03854bb73eabd964).
 
 ### Память и строки
 
@@ -504,30 +4627,394 @@ Reader последовательно читает документы BSON из 
 | `str`, `size`, `num_bytes`, `mem`, `src`, `dst`, `buf` | Исходный документ/байты и назначение копирования, длина или запрашиваемая ёмкость. Операции steal передают владение буфером; обычное представление над внешней памятью её не присваивает. |
 | `format`, `alignment`, `num_elems`, `elem_size`, `varargs`, `args`, `ap`, `strv` | Выравнивание/число/размер элементов для памяти, формат и значения для строки либо основание разбора числа. Endptr указывает на первый непрочитанный символ. |
 
-- [`document\bson\bson_aligned_alloc`](../../docs/core_catalog/bindings/document.lm2#L22764)
-- [`document\bson\bson_aligned_alloc0`](../../docs/core_catalog/bindings/document.lm2#L22769)
-- [`document\bson\bson_array_alloc`](../../docs/core_catalog/bindings/document.lm2#L22825)
-- [`document\bson\bson_array_alloc0`](../../docs/core_catalog/bindings/document.lm2#L22830)
-- [`document\bson\bson_ascii_strtoll`](../../docs/core_catalog/bindings/document.lm2#L22012)
-- [`document\bson\bson_error_clear`](../../docs/core_catalog/bindings/document.lm2#L23303) — Сбросить bson_error_t в состояние без ошибки.
-- [`document\bson\bson_free`](../../docs/core_catalog/bindings/document.lm2#L23719)
-- [`document\bson\bson_gettimeofday`](../../docs/core_catalog/bindings/document.lm2#L23955)
-- [`document\bson\bson_isspace`](../../docs/core_catalog/bindings/document.lm2#L21306)
-- [`document\bson\bson_malloc`](../../docs/core_catalog/bindings/document.lm2#L22809)
-- [`document\bson\bson_malloc0`](../../docs/core_catalog/bindings/document.lm2#L22814)
-- [`document\bson\bson_mem_restore_vtable`](../../docs/core_catalog/bindings/document.lm2#L22747)
-- [`document\bson\bson_snprintf`](../../docs/core_catalog/bindings/document.lm2#L21870)
-- [`document\bson\bson_strcasecmp`](../../docs/core_catalog/bindings/document.lm2#L23888)
-- [`document\bson\bson_strdup`](../../docs/core_catalog/bindings/document.lm2#L23924)
-- [`document\bson\bson_strdup_printf`](../../docs/core_catalog/bindings/document.lm2#L21549)
-- [`document\bson\bson_strdupv_printf`](../../docs/core_catalog/bindings/document.lm2#L22613)
-- [`document\bson\bson_strerror_r`](../../docs/core_catalog/bindings/document.lm2#L21360)
-- [`document\bson\bson_strfreev`](../../docs/core_catalog/bindings/document.lm2#L23945)
-- [`document\bson\bson_strncpy`](../../docs/core_catalog/bindings/document.lm2#L22427)
-- [`document\bson\bson_strndup`](../../docs/core_catalog/bindings/document.lm2#L21791)
-- [`document\bson\bson_strnlen`](../../docs/core_catalog/bindings/document.lm2#L21769)
-- [`document\bson\bson_uint32_to_string`](../../docs/core_catalog/bindings/document.lm2#L22692)
-- [`document\bson\bson_vsnprintf`](../../docs/core_catalog/bindings/document.lm2#L21856)
-- [`document\bson\bson_zero_free`](../../docs/core_catalog/bindings/document.lm2#L21758)
+- [`document\bson\bson_aligned_alloc`](../../docs/core_catalog/bindings/document.lm2#L20222)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_aligned_alloc(alignment := input_alignment; num_bytes := input_num_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memory.h:47](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L47)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0dc0ec9621f3915e).
+
+- [`document\bson\bson_aligned_alloc0`](../../docs/core_catalog/bindings/document.lm2#L20228)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_aligned_alloc0(alignment := input_alignment; num_bytes := input_num_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memory.h:49](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L49)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8523a42aa2053927).
+
+- [`document\bson\bson_array_alloc`](../../docs/core_catalog/bindings/document.lm2#L20272)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_alloc(num_elems := input_num_elems; elem_size := input_elem_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memory.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L51)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e6cf5a9def3d52b8).
+
+- [`document\bson\bson_array_alloc0`](../../docs/core_catalog/bindings/document.lm2#L20278)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_alloc0(num_elems := input_num_elems; elem_size := input_elem_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memory.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L53)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_de5be01d1056143a).
+
+- [`document\bson\bson_ascii_strtoll`](../../docs/core_catalog/bindings/document.lm2#L18019)
+
+  --------------------------------------------------------------------------
+
+  **Результат:** The result of the conversion.
+
+  Side effects:
+  errno will be set on error.
+
+  --------------------------------------------------------------------------
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_ascii_strtoll(str := input_str; endptr := input_endptr; base := input_base)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-string.c:400](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.c#L400) · [bson-string.h:60](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L60)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ed2b18609a08565d).
+
+- [`document\bson\bson_error_clear`](../../docs/core_catalog/bindings/document.lm2#L20044)
+
+  Reset the content of a bson_error_t to indicate no error.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_error_clear(error := input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [error.h:50](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L50) · [error.h:60](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L60)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1bee20b5b919b4c5).
+
+- [`document\bson\bson_free`](../../docs/core_catalog/bindings/document.lm2#L19975)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+     b = BCON_NEW("hello", BCON_UTF8("bson!"));
+     j = bson_as_canonical_extended_json(b, NULL);
+     printf("%s\n", j);
+
+     bson_free(j);
+     bson_destroy(b);
+
+     return 0;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN.
+
+  Источник: [memory.h:59](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L59) · [hello_bson.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/hello_bson.c#L31)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ce721265f77302ba).
+
+- [`document\bson\bson_gettimeofday`](../../docs/core_catalog/bindings/document.lm2#L17241)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_gettimeofday(tv := input_tv)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-clock.h:35](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-clock.h#L35)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_01dd1d52d8504049).
+
+- [`document\bson\bson_isspace`](../../docs/core_catalog/bindings/document.lm2#L17286)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_isspace(c := input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-string.h:66](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L66)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_066c3c725df59ae6).
+
+- [`document\bson\bson_malloc`](../../docs/core_catalog/bindings/document.lm2#L20256)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_malloc(num_bytes := input_num_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memory.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L43)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_321d694deec0d88f).
+
+- [`document\bson\bson_malloc0`](../../docs/core_catalog/bindings/document.lm2#L20261)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_malloc0(num_bytes := input_num_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memory.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L45)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fc2459ffeddf997d).
+
+- [`document\bson\bson_mem_restore_vtable`](../../docs/core_catalog/bindings/document.lm2#L19966)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_mem_restore_vtable()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [memory.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L41)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e1e33f9faac13c42).
+
+- [`document\bson\bson_snprintf`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_778040cac0392684)
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [bson-string.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L51)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_778040cac0392684).
+
+- [`document\bson\bson_strcasecmp`](../../docs/core_catalog/bindings/document.lm2#L17204)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_strcasecmp(s1 := input_s1; s2 := input_s2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-string.h:63](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L63)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8cfc1764244052f0).
+
+- [`document\bson\bson_strdup`](../../docs/core_catalog/bindings/document.lm2#L17213)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  mongoc_init();
+
+  port = (argc == 3) ? atoi(argv[2]) : 27017;
+
+  if (!strncmp(argv[1], "mongodb://", 10) || !strncmp(argv[1], "mongodb+srv://", 14)) {
+     host_and_port = bson_strdup(argv[1]);
+  } else {
+     host_and_port = bson_strdup_printf("mongodb://%s:%hu", argv[1], port);
+  }
+
+  uri = mongoc_uri_new_with_error(host_and_port, &error);
+  if (!uri) {
+     fprintf(stderr,
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
+
+  Источник: [bson-string.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L33) · [mongoc-ping.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/mongoc-ping.c#L47)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b8d3f61ecb807f09).
+
+- [`document\bson\bson_strdup_printf`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5d22b1f93b2295e8)
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  port = (argc == 3) ? atoi(argv[2]) : 27017;
+
+  if (!strncmp(argv[1], "mongodb://", 10) || !strncmp(argv[1], "mongodb+srv://", 14)) {
+     host_and_port = bson_strdup(argv[1]);
+  } else {
+     host_and_port = bson_strdup_printf("mongodb://%s:%hu", argv[1], port);
+  }
+
+  uri = mongoc_uri_new_with_error(host_and_port, &error);
+  if (!uri) {
+     fprintf(stderr,
+             "failed to parse URI\n"
+             "error message: %s\n",
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
+
+  Источник: [bson-string.h:36](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L36) · [mongoc-ping.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/mongoc-ping.c#L49)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5d22b1f93b2295e8).
+
+- [`document\bson\bson_strdupv_printf`](../../docs/core_catalog/bindings/document.lm2#L17953)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_strdupv_printf(format := input_format; args := input_args)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-string.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L39)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a398e58eaba01f15).
+
+- [`document\bson\bson_strerror_r`](../../docs/core_catalog/bindings/document.lm2#L18205)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_strerror_r(err_code := input_err_code; buf := input_buf; buflen := input_buflen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [error.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L48)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1a72513c40a92232).
+
+- [`document\bson\bson_strfreev`](../../docs/core_catalog/bindings/document.lm2#L20210)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_strfreev(strv := input_strv)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-string.h:54](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L54)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e0b229260942ada1).
+
+- [`document\bson\bson_strncpy`](../../docs/core_catalog/bindings/document.lm2#L19829)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_strncpy(dst := input_dst; src := input_src; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-string.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L45)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bf099c62810f0df3).
+
+- [`document\bson\bson_strndup`](../../docs/core_catalog/bindings/document.lm2#L18053)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_strndup(str := input_str; n_bytes := input_n_bytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-string.h:42](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L42)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4e72824d94d09843).
+
+- [`document\bson\bson_strnlen`](../../docs/core_catalog/bindings/document.lm2#L18031)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_strnlen(s := input_s; maxlen := input_maxlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-string.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L57)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6b4bafea9a23068a).
+
+- [`document\bson\bson_uint32_to_string`](../../docs/core_catalog/bindings/document.lm2#L18168)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_uint32_to_string(value := input_value; strptr := input_strptr; str := input_str; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-keys.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-keys.h#L32)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2ca1bf6dc6048906).
+
+- [`document\bson\bson_vsnprintf`](../../docs/core_catalog/bindings/document.lm2#L19845)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_vsnprintf(str := input_str; size := input_size; format := input_format; ap := input_ap)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [bson-string.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L48)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a8b9a1ea0a24e75a).
+
+- [`document\bson\bson_zero_free`](../../docs/core_catalog/bindings/document.lm2#L18263)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_zero_free(mem := input_mem; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [memory.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L61)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2ca7242b6effe33b).
 
 [Все группы операторов](../operators.ru.md)

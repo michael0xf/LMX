@@ -1,0 +1,3291 @@
+C99Native_numeric_extra_softfloat:
+    []char: component "numeric_extra:softfloat"
+    Types:
+        lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c:
+            []char: source "const extFloat80_t *"
+            []char: role "parameter"
+        lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22:
+            []char: source "const float128_t *"
+            []char: role "parameter"
+    Entries:
+        capi_94277bf8aba65950:
+            []char: symbol "extF80M_add"
+            []char: header "softfloat.h"
+            []char: signature "void extF80M_add ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 294
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_db92bdb30b64849a:
+            []char: symbol "extF80M_div"
+            []char: header "softfloat.h"
+            []char: signature "void extF80M_div ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 297
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_9c10f0333a91d9a1:
+            []char: symbol "extF80M_eq"
+            []char: header "softfloat.h"
+            []char: signature "bool extF80M_eq ( const extFloat80_t * , const extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 300
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_e22a675c48404dea:
+            []char: symbol "extF80M_eq_signaling"
+            []char: header "softfloat.h"
+            []char: signature "bool extF80M_eq_signaling ( const extFloat80_t * , const extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 303
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_53f0887eb8142be3:
+            []char: symbol "extF80M_isSignalingNaN"
+            []char: header "softfloat.h"
+            []char: signature "bool extF80M_isSignalingNaN ( const extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 306
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_4cb8d3c3b0a5f3cd:
+            []char: symbol "extF80M_le"
+            []char: header "softfloat.h"
+            []char: signature "bool extF80M_le ( const extFloat80_t * , const extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 301
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_ca16ee433bf305b2:
+            []char: symbol "extF80M_le_quiet"
+            []char: header "softfloat.h"
+            []char: signature "bool extF80M_le_quiet ( const extFloat80_t * , const extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 304
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_a69c627293310b0b:
+            []char: symbol "extF80M_lt"
+            []char: header "softfloat.h"
+            []char: signature "bool extF80M_lt ( const extFloat80_t * , const extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 302
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_1e24a37a703d0176:
+            []char: symbol "extF80M_lt_quiet"
+            []char: header "softfloat.h"
+            []char: signature "bool extF80M_lt_quiet ( const extFloat80_t * , const extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 305
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_56152a505740c0f5:
+            []char: symbol "extF80M_mul"
+            []char: header "softfloat.h"
+            []char: signature "void extF80M_mul ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 296
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_60d73e88105d0653:
+            []char: symbol "extF80M_rem"
+            []char: header "softfloat.h"
+            []char: signature "void extF80M_rem ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 298
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_1002d6d4221d7474:
+            []char: symbol "extF80M_roundToInt"
+            []char: header "softfloat.h"
+            []char: signature "void extF80M_roundToInt ( const extFloat80_t * , uint_fast8_t , bool , extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 292
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_6e187ecc809b35af:
+            []char: symbol "extF80M_sqrt"
+            []char: header "softfloat.h"
+            []char: signature "void extF80M_sqrt ( const extFloat80_t * , extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 299
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_f4e8658ddc100e61:
+            []char: symbol "extF80M_sub"
+            []char: header "softfloat.h"
+            []char: signature "void extF80M_sub ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 295
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_0f856cf795768cc3:
+            []char: symbol "extF80M_to_f128M"
+            []char: header "softfloat.h"
+            []char: signature "void extF80M_to_f128M ( const extFloat80_t * , float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 290
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_fddd1b965fde99e8:
+            []char: symbol "extF80M_to_f16"
+            []char: header "softfloat.h"
+            []char: signature "float16_t extF80M_to_f16 ( const extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 287
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_f73e8cd9ef67150f:
+            []char: symbol "extF80M_to_f32"
+            []char: header "softfloat.h"
+            []char: signature "float32_t extF80M_to_f32 ( const extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 288
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_f3a52bcc6461a1d6:
+            []char: symbol "extF80M_to_f64"
+            []char: header "softfloat.h"
+            []char: signature "float64_t extF80M_to_f64 ( const extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 289
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_1f2b0b61dd1bb3d5:
+            []char: symbol "extF80M_to_i32"
+            []char: header "softfloat.h"
+            []char: signature "int_fast32_t extF80M_to_i32 ( const extFloat80_t * , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast32_t"
+            size_t: line 281
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_479160f805fe7565:
+            []char: symbol "extF80M_to_i32_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "int_fast32_t extF80M_to_i32_r_minMag ( const extFloat80_t * , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast32_t"
+            size_t: line 285
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_3494e5a8f4002ac5:
+            []char: symbol "extF80M_to_i64"
+            []char: header "softfloat.h"
+            []char: signature "int_fast64_t extF80M_to_i64 ( const extFloat80_t * , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast64_t"
+            size_t: line 282
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_9fbbe1d1c470c333:
+            []char: symbol "extF80M_to_i64_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "int_fast64_t extF80M_to_i64_r_minMag ( const extFloat80_t * , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast64_t"
+            size_t: line 286
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_dc14c34e1eedc9d0:
+            []char: symbol "extF80M_to_ui32"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast32_t extF80M_to_ui32 ( const extFloat80_t * , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast32_t"
+            size_t: line 279
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_f3bdf9cfce9935cb:
+            []char: symbol "extF80M_to_ui32_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast32_t extF80M_to_ui32_r_minMag ( const extFloat80_t * , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast32_t"
+            size_t: line 283
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_f610bb96bf8609d0:
+            []char: symbol "extF80M_to_ui64"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast64_t extF80M_to_ui64 ( const extFloat80_t * , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast64_t"
+            size_t: line 280
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_951a27482d72f6be:
+            []char: symbol "extF80M_to_ui64_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast64_t extF80M_to_ui64_r_minMag ( const extFloat80_t * , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast64_t"
+            size_t: line 284
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_2c57de8a60a96b38:
+            []char: symbol "extF80_add"
+            []char: header "softfloat.h"
+            []char: signature "extFloat80_t extF80_add ( extFloat80_t , extFloat80_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "extFloat80_t"
+            size_t: line 265
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_02c7fee9df80acbe:
+            []char: symbol "extF80_div"
+            []char: header "softfloat.h"
+            []char: signature "extFloat80_t extF80_div ( extFloat80_t , extFloat80_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "extFloat80_t"
+            size_t: line 268
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_4927f978f652b68d:
+            []char: symbol "extF80_eq"
+            []char: header "softfloat.h"
+            []char: signature "bool extF80_eq ( extFloat80_t , extFloat80_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 271
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_f2c93a4c8c3dc3b9:
+            []char: symbol "extF80_eq_signaling"
+            []char: header "softfloat.h"
+            []char: signature "bool extF80_eq_signaling ( extFloat80_t , extFloat80_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 274
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_e7f3d13c0dab62a7:
+            []char: symbol "extF80_isSignalingNaN"
+            []char: header "softfloat.h"
+            []char: signature "bool extF80_isSignalingNaN ( extFloat80_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 277
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_2fb942029a90981d:
+            []char: symbol "extF80_le"
+            []char: header "softfloat.h"
+            []char: signature "bool extF80_le ( extFloat80_t , extFloat80_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 272
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_1bf2f94eeb71d1c3:
+            []char: symbol "extF80_le_quiet"
+            []char: header "softfloat.h"
+            []char: signature "bool extF80_le_quiet ( extFloat80_t , extFloat80_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 275
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_d67e2002221dfbe5:
+            []char: symbol "extF80_lt"
+            []char: header "softfloat.h"
+            []char: signature "bool extF80_lt ( extFloat80_t , extFloat80_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 273
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_938ef553ab52c13d:
+            []char: symbol "extF80_lt_quiet"
+            []char: header "softfloat.h"
+            []char: signature "bool extF80_lt_quiet ( extFloat80_t , extFloat80_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 276
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_bbdda61bdb64d6aa:
+            []char: symbol "extF80_mul"
+            []char: header "softfloat.h"
+            []char: signature "extFloat80_t extF80_mul ( extFloat80_t , extFloat80_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "extFloat80_t"
+            size_t: line 267
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_32b5b9b54c923e1c:
+            []char: symbol "extF80_rem"
+            []char: header "softfloat.h"
+            []char: signature "extFloat80_t extF80_rem ( extFloat80_t , extFloat80_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "extFloat80_t"
+            size_t: line 269
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_9b12329295901522:
+            []char: symbol "extF80_roundToInt"
+            []char: header "softfloat.h"
+            []char: signature "extFloat80_t extF80_roundToInt ( extFloat80_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "extFloat80_t"
+            size_t: line 264
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_60b84e9cfac9b587:
+            []char: symbol "extF80_sqrt"
+            []char: header "softfloat.h"
+            []char: signature "extFloat80_t extF80_sqrt ( extFloat80_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "extFloat80_t"
+            size_t: line 270
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_e45a72ced8c7af0f:
+            []char: symbol "extF80_sub"
+            []char: header "softfloat.h"
+            []char: signature "extFloat80_t extF80_sub ( extFloat80_t , extFloat80_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "extFloat80_t"
+            size_t: line 266
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_7e3c8db0562c27d1:
+            []char: symbol "extF80_to_f128"
+            []char: header "softfloat.h"
+            []char: signature "float128_t extF80_to_f128 ( extFloat80_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float128_t"
+            size_t: line 263
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_ee6225fb6690d562:
+            []char: symbol "extF80_to_f16"
+            []char: header "softfloat.h"
+            []char: signature "float16_t extF80_to_f16 ( extFloat80_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 260
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_74c51d8a56a4db89:
+            []char: symbol "extF80_to_f32"
+            []char: header "softfloat.h"
+            []char: signature "float32_t extF80_to_f32 ( extFloat80_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 261
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_b34b4a89521e94b1:
+            []char: symbol "extF80_to_f64"
+            []char: header "softfloat.h"
+            []char: signature "float64_t extF80_to_f64 ( extFloat80_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 262
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_7e49cbd5044ea73e:
+            []char: symbol "extF80_to_i32"
+            []char: header "softfloat.h"
+            []char: signature "int_fast32_t extF80_to_i32 ( extFloat80_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast32_t"
+            size_t: line 254
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_9f9363ccebc9918d:
+            []char: symbol "extF80_to_i32_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "int_fast32_t extF80_to_i32_r_minMag ( extFloat80_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast32_t"
+            size_t: line 258
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_4af99881e5570623:
+            []char: symbol "extF80_to_i64"
+            []char: header "softfloat.h"
+            []char: signature "int_fast64_t extF80_to_i64 ( extFloat80_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast64_t"
+            size_t: line 255
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_55a2c4313a72ae71:
+            []char: symbol "extF80_to_i64_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "int_fast64_t extF80_to_i64_r_minMag ( extFloat80_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast64_t"
+            size_t: line 259
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_7be9f46360556049:
+            []char: symbol "extF80_to_ui32"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast32_t extF80_to_ui32 ( extFloat80_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast32_t"
+            size_t: line 252
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_9dcfba27417bd69a:
+            []char: symbol "extF80_to_ui32_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast32_t extF80_to_ui32_r_minMag ( extFloat80_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast32_t"
+            size_t: line 256
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_5c42ca9c97b4b34e:
+            []char: symbol "extF80_to_ui64"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast64_t extF80_to_ui64 ( extFloat80_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast64_t"
+            size_t: line 253
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_444b15c67f4f881e:
+            []char: symbol "extF80_to_ui64_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast64_t extF80_to_ui64_r_minMag ( extFloat80_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast64_t"
+            size_t: line 257
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_4a5d22ceae5fac7e:
+            []char: symbol "f128M_add"
+            []char: header "softfloat.h"
+            []char: signature "void f128M_add ( const float128_t * , const float128_t * , float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 353
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_27187426189e1c3d:
+            []char: symbol "f128M_div"
+            []char: header "softfloat.h"
+            []char: signature "void f128M_div ( const float128_t * , const float128_t * , float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 360
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_367e49654803618c:
+            []char: symbol "f128M_eq"
+            []char: header "softfloat.h"
+            []char: signature "bool f128M_eq ( const float128_t * , const float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 363
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_9ffe5a187fec92f8:
+            []char: symbol "f128M_eq_signaling"
+            []char: header "softfloat.h"
+            []char: signature "bool f128M_eq_signaling ( const float128_t * , const float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 366
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_5e30659d2e11738f:
+            []char: symbol "f128M_isSignalingNaN"
+            []char: header "softfloat.h"
+            []char: signature "bool f128M_isSignalingNaN ( const float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 369
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_16e05efc015b3bbf:
+            []char: symbol "f128M_le"
+            []char: header "softfloat.h"
+            []char: signature "bool f128M_le ( const float128_t * , const float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 364
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_78b28f0b8494876f:
+            []char: symbol "f128M_le_quiet"
+            []char: header "softfloat.h"
+            []char: signature "bool f128M_le_quiet ( const float128_t * , const float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 367
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_75a53630764a7267:
+            []char: symbol "f128M_lt"
+            []char: header "softfloat.h"
+            []char: signature "bool f128M_lt ( const float128_t * , const float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 365
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_1165404494c28f93:
+            []char: symbol "f128M_lt_quiet"
+            []char: header "softfloat.h"
+            []char: signature "bool f128M_lt_quiet ( const float128_t * , const float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 368
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_388180e5480360b7:
+            []char: symbol "f128M_mul"
+            []char: header "softfloat.h"
+            []char: signature "void f128M_mul ( const float128_t * , const float128_t * , float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 355
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_64d66187fe2ef2b8:
+            []char: symbol "f128M_mulAdd"
+            []char: header "softfloat.h"
+            []char: signature "void f128M_mulAdd ( const float128_t * , const float128_t * , const float128_t * , float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 357
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_cd5109b49ce58b90:
+            []char: symbol "f128M_rem"
+            []char: header "softfloat.h"
+            []char: signature "void f128M_rem ( const float128_t * , const float128_t * , float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 361
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_cf3c9892d0592494:
+            []char: symbol "f128M_roundToInt"
+            []char: header "softfloat.h"
+            []char: signature "void f128M_roundToInt ( const float128_t * , uint_fast8_t , bool , float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 352
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_c9458016fc81db43:
+            []char: symbol "f128M_sqrt"
+            []char: header "softfloat.h"
+            []char: signature "void f128M_sqrt ( const float128_t * , float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 362
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_2e028c130dffa245:
+            []char: symbol "f128M_sub"
+            []char: header "softfloat.h"
+            []char: signature "void f128M_sub ( const float128_t * , const float128_t * , float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 354
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_e4dce6287b99599c:
+            []char: symbol "f128M_to_extF80M"
+            []char: header "softfloat.h"
+            []char: signature "void f128M_to_extF80M ( const float128_t * , extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 351
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_fe112ec86e2f1854:
+            []char: symbol "f128M_to_f16"
+            []char: header "softfloat.h"
+            []char: signature "float16_t f128M_to_f16 ( const float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 348
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_63eb14305637199b:
+            []char: symbol "f128M_to_f32"
+            []char: header "softfloat.h"
+            []char: signature "float32_t f128M_to_f32 ( const float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 349
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_615a7a184f1fcd3c:
+            []char: symbol "f128M_to_f64"
+            []char: header "softfloat.h"
+            []char: signature "float64_t f128M_to_f64 ( const float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 350
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_b40a4221f0c1f748:
+            []char: symbol "f128M_to_i32"
+            []char: header "softfloat.h"
+            []char: signature "int_fast32_t f128M_to_i32 ( const float128_t * , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast32_t"
+            size_t: line 342
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_56869a0fb2313354:
+            []char: symbol "f128M_to_i32_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "int_fast32_t f128M_to_i32_r_minMag ( const float128_t * , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast32_t"
+            size_t: line 346
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_ea172e43efc039f4:
+            []char: symbol "f128M_to_i64"
+            []char: header "softfloat.h"
+            []char: signature "int_fast64_t f128M_to_i64 ( const float128_t * , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast64_t"
+            size_t: line 343
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_eeadbaa9f5e38b21:
+            []char: symbol "f128M_to_i64_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "int_fast64_t f128M_to_i64_r_minMag ( const float128_t * , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast64_t"
+            size_t: line 347
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_114faffd429aa6bd:
+            []char: symbol "f128M_to_ui32"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast32_t f128M_to_ui32 ( const float128_t * , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast32_t"
+            size_t: line 340
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_0de0a220ec2b84f8:
+            []char: symbol "f128M_to_ui32_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast32_t f128M_to_ui32_r_minMag ( const float128_t * , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast32_t"
+            size_t: line 344
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_9db65facb3c89e48:
+            []char: symbol "f128M_to_ui64"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast64_t f128M_to_ui64 ( const float128_t * , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast64_t"
+            size_t: line 341
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_9fda389957813416:
+            []char: symbol "f128M_to_ui64_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast64_t f128M_to_ui64_r_minMag ( const float128_t * , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast64_t"
+            size_t: line 345
+            Aliases:
+                []char: item0 "lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22"
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_e70e656bfc1fd2cc:
+            []char: symbol "f128_add"
+            []char: header "softfloat.h"
+            []char: signature "float128_t f128_add ( float128_t , float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float128_t"
+            size_t: line 325
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_1157ef3729ce03f4:
+            []char: symbol "f128_div"
+            []char: header "softfloat.h"
+            []char: signature "float128_t f128_div ( float128_t , float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float128_t"
+            size_t: line 329
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_21bab0c7a628db79:
+            []char: symbol "f128_eq"
+            []char: header "softfloat.h"
+            []char: signature "bool f128_eq ( float128_t , float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 332
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_a4eae39389ab0bdc:
+            []char: symbol "f128_eq_signaling"
+            []char: header "softfloat.h"
+            []char: signature "bool f128_eq_signaling ( float128_t , float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 335
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_28cd63699e3b2710:
+            []char: symbol "f128_isSignalingNaN"
+            []char: header "softfloat.h"
+            []char: signature "bool f128_isSignalingNaN ( float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 338
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_e03647c6046b8b6b:
+            []char: symbol "f128_le"
+            []char: header "softfloat.h"
+            []char: signature "bool f128_le ( float128_t , float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 333
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_c034cf49c61de0ba:
+            []char: symbol "f128_le_quiet"
+            []char: header "softfloat.h"
+            []char: signature "bool f128_le_quiet ( float128_t , float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 336
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_f4a88891c2ff3da4:
+            []char: symbol "f128_lt"
+            []char: header "softfloat.h"
+            []char: signature "bool f128_lt ( float128_t , float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 334
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_1f57d8d5e6c976a2:
+            []char: symbol "f128_lt_quiet"
+            []char: header "softfloat.h"
+            []char: signature "bool f128_lt_quiet ( float128_t , float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 337
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_bf405d39bea7a8d2:
+            []char: symbol "f128_mul"
+            []char: header "softfloat.h"
+            []char: signature "float128_t f128_mul ( float128_t , float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float128_t"
+            size_t: line 327
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_73c59907436a802e:
+            []char: symbol "f128_mulAdd"
+            []char: header "softfloat.h"
+            []char: signature "float128_t f128_mulAdd ( float128_t , float128_t , float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float128_t"
+            size_t: line 328
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_38b5224be755b261:
+            []char: symbol "f128_rem"
+            []char: header "softfloat.h"
+            []char: signature "float128_t f128_rem ( float128_t , float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float128_t"
+            size_t: line 330
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_c4b78dec8c708a76:
+            []char: symbol "f128_roundToInt"
+            []char: header "softfloat.h"
+            []char: signature "float128_t f128_roundToInt ( float128_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float128_t"
+            size_t: line 324
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_5ff6f7af24468277:
+            []char: symbol "f128_sqrt"
+            []char: header "softfloat.h"
+            []char: signature "float128_t f128_sqrt ( float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float128_t"
+            size_t: line 331
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_49b20d79936d47eb:
+            []char: symbol "f128_sub"
+            []char: header "softfloat.h"
+            []char: signature "float128_t f128_sub ( float128_t , float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float128_t"
+            size_t: line 326
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_75099c018224a30c:
+            []char: symbol "f128_to_extF80"
+            []char: header "softfloat.h"
+            []char: signature "extFloat80_t f128_to_extF80 ( float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "extFloat80_t"
+            size_t: line 323
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_1cba2a4a0bb6c817:
+            []char: symbol "f128_to_f16"
+            []char: header "softfloat.h"
+            []char: signature "float16_t f128_to_f16 ( float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 320
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_538a348f4e11022f:
+            []char: symbol "f128_to_f32"
+            []char: header "softfloat.h"
+            []char: signature "float32_t f128_to_f32 ( float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 321
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_1bca971257a2f4c7:
+            []char: symbol "f128_to_f64"
+            []char: header "softfloat.h"
+            []char: signature "float64_t f128_to_f64 ( float128_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 322
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_c26d786613038bba:
+            []char: symbol "f128_to_i32"
+            []char: header "softfloat.h"
+            []char: signature "int_fast32_t f128_to_i32 ( float128_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast32_t"
+            size_t: line 314
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_82c6dfae1e837a3b:
+            []char: symbol "f128_to_i32_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "int_fast32_t f128_to_i32_r_minMag ( float128_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast32_t"
+            size_t: line 318
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_c51bbf6ac76cfb0d:
+            []char: symbol "f128_to_i64"
+            []char: header "softfloat.h"
+            []char: signature "int_fast64_t f128_to_i64 ( float128_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast64_t"
+            size_t: line 315
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_03015f5808cacba7:
+            []char: symbol "f128_to_i64_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "int_fast64_t f128_to_i64_r_minMag ( float128_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast64_t"
+            size_t: line 319
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_be678feda884549a:
+            []char: symbol "f128_to_ui32"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast32_t f128_to_ui32 ( float128_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast32_t"
+            size_t: line 312
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_ff7fd6ecdfdfdff5:
+            []char: symbol "f128_to_ui32_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast32_t f128_to_ui32_r_minMag ( float128_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast32_t"
+            size_t: line 316
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_eeeabac9cea86602:
+            []char: symbol "f128_to_ui64"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast64_t f128_to_ui64 ( float128_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast64_t"
+            size_t: line 313
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_166b74eb3ea18aa4:
+            []char: symbol "f128_to_ui64_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast64_t f128_to_ui64_r_minMag ( float128_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast64_t"
+            size_t: line 317
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_5480714c999883ca:
+            []char: symbol "f16_add"
+            []char: header "softfloat.h"
+            []char: signature "float16_t f16_add ( float16_t , float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 157
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_5d3c905956ae4dcc:
+            []char: symbol "f16_div"
+            []char: header "softfloat.h"
+            []char: signature "float16_t f16_div ( float16_t , float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 161
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_1e5ece3dd9a6085b:
+            []char: symbol "f16_eq"
+            []char: header "softfloat.h"
+            []char: signature "bool f16_eq ( float16_t , float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 164
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_2cedf6ac2fef4200:
+            []char: symbol "f16_eq_signaling"
+            []char: header "softfloat.h"
+            []char: signature "bool f16_eq_signaling ( float16_t , float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 167
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_eeb4e8e65c25d83e:
+            []char: symbol "f16_isSignalingNaN"
+            []char: header "softfloat.h"
+            []char: signature "bool f16_isSignalingNaN ( float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 170
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_53f4e66b4d14c5ec:
+            []char: symbol "f16_le"
+            []char: header "softfloat.h"
+            []char: signature "bool f16_le ( float16_t , float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 165
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_c38367ae37aafbb7:
+            []char: symbol "f16_le_quiet"
+            []char: header "softfloat.h"
+            []char: signature "bool f16_le_quiet ( float16_t , float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 168
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_b33be2445b6e9bdc:
+            []char: symbol "f16_lt"
+            []char: header "softfloat.h"
+            []char: signature "bool f16_lt ( float16_t , float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 166
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_9a47e8520825d2af:
+            []char: symbol "f16_lt_quiet"
+            []char: header "softfloat.h"
+            []char: signature "bool f16_lt_quiet ( float16_t , float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 169
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_840d3e110aae4c0b:
+            []char: symbol "f16_mul"
+            []char: header "softfloat.h"
+            []char: signature "float16_t f16_mul ( float16_t , float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 159
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_644e0c15c30540a4:
+            []char: symbol "f16_mulAdd"
+            []char: header "softfloat.h"
+            []char: signature "float16_t f16_mulAdd ( float16_t , float16_t , float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 160
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_432477f7a1b7ed24:
+            []char: symbol "f16_rem"
+            []char: header "softfloat.h"
+            []char: signature "float16_t f16_rem ( float16_t , float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 162
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_febe3b1bfaf41f4f:
+            []char: symbol "f16_roundToInt"
+            []char: header "softfloat.h"
+            []char: signature "float16_t f16_roundToInt ( float16_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 156
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_6c9d879d129b7849:
+            []char: symbol "f16_sqrt"
+            []char: header "softfloat.h"
+            []char: signature "float16_t f16_sqrt ( float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 163
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_eedc30f6086699d9:
+            []char: symbol "f16_sub"
+            []char: header "softfloat.h"
+            []char: signature "float16_t f16_sub ( float16_t , float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 158
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_dfc4ff11c45061d1:
+            []char: symbol "f16_to_extF80"
+            []char: header "softfloat.h"
+            []char: signature "extFloat80_t f16_to_extF80 ( float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "extFloat80_t"
+            size_t: line 151
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_6f7e94b216025de0:
+            []char: symbol "f16_to_extF80M"
+            []char: header "softfloat.h"
+            []char: signature "void f16_to_extF80M ( float16_t , extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 154
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_3aed9e2361e75396:
+            []char: symbol "f16_to_f128"
+            []char: header "softfloat.h"
+            []char: signature "float128_t f16_to_f128 ( float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float128_t"
+            size_t: line 152
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_addf765250d37a86:
+            []char: symbol "f16_to_f128M"
+            []char: header "softfloat.h"
+            []char: signature "void f16_to_f128M ( float16_t , float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 155
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_37a8588cd062157d:
+            []char: symbol "f16_to_f32"
+            []char: header "softfloat.h"
+            []char: signature "float32_t f16_to_f32 ( float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 148
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_5cf6d280930e7ffd:
+            []char: symbol "f16_to_f64"
+            []char: header "softfloat.h"
+            []char: signature "float64_t f16_to_f64 ( float16_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 149
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_e47e41f55af57379:
+            []char: symbol "f16_to_i32"
+            []char: header "softfloat.h"
+            []char: signature "int_fast32_t f16_to_i32 ( float16_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast32_t"
+            size_t: line 142
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_aafbfef62f72b831:
+            []char: symbol "f16_to_i32_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "int_fast32_t f16_to_i32_r_minMag ( float16_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast32_t"
+            size_t: line 146
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_652e1bb744d6692f:
+            []char: symbol "f16_to_i64"
+            []char: header "softfloat.h"
+            []char: signature "int_fast64_t f16_to_i64 ( float16_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast64_t"
+            size_t: line 143
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_eec5038a3ae861d2:
+            []char: symbol "f16_to_i64_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "int_fast64_t f16_to_i64_r_minMag ( float16_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast64_t"
+            size_t: line 147
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_1a798365d89d4c60:
+            []char: symbol "f16_to_ui32"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast32_t f16_to_ui32 ( float16_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast32_t"
+            size_t: line 140
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_18fc02fb3415981c:
+            []char: symbol "f16_to_ui32_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast32_t f16_to_ui32_r_minMag ( float16_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast32_t"
+            size_t: line 144
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_056677fc1f126126:
+            []char: symbol "f16_to_ui64"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast64_t f16_to_ui64 ( float16_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast64_t"
+            size_t: line 141
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_7a84325ff4a13c28:
+            []char: symbol "f16_to_ui64_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast64_t f16_to_ui64_r_minMag ( float16_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast64_t"
+            size_t: line 145
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_1c243ee297004c7e:
+            []char: symbol "f32_add"
+            []char: header "softfloat.h"
+            []char: signature "float32_t f32_add ( float32_t , float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 192
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_906bc918952e7d7c:
+            []char: symbol "f32_div"
+            []char: header "softfloat.h"
+            []char: signature "float32_t f32_div ( float32_t , float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 196
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_fd52152f1afd7d6e:
+            []char: symbol "f32_eq"
+            []char: header "softfloat.h"
+            []char: signature "bool f32_eq ( float32_t , float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 199
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_0de97c8e36c23621:
+            []char: symbol "f32_eq_signaling"
+            []char: header "softfloat.h"
+            []char: signature "bool f32_eq_signaling ( float32_t , float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 202
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_85f75ff6579b686d:
+            []char: symbol "f32_isSignalingNaN"
+            []char: header "softfloat.h"
+            []char: signature "bool f32_isSignalingNaN ( float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 205
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_7f0c90ad9c95c5e7:
+            []char: symbol "f32_le"
+            []char: header "softfloat.h"
+            []char: signature "bool f32_le ( float32_t , float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 200
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_b381e09c412785d5:
+            []char: symbol "f32_le_quiet"
+            []char: header "softfloat.h"
+            []char: signature "bool f32_le_quiet ( float32_t , float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 203
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_514e1c00bc14146b:
+            []char: symbol "f32_lt"
+            []char: header "softfloat.h"
+            []char: signature "bool f32_lt ( float32_t , float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 201
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_afcb79a64d31dccf:
+            []char: symbol "f32_lt_quiet"
+            []char: header "softfloat.h"
+            []char: signature "bool f32_lt_quiet ( float32_t , float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 204
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_6610eaaa4e6c7374:
+            []char: symbol "f32_mul"
+            []char: header "softfloat.h"
+            []char: signature "float32_t f32_mul ( float32_t , float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 194
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_134c0c119f596a27:
+            []char: symbol "f32_mulAdd"
+            []char: header "softfloat.h"
+            []char: signature "float32_t f32_mulAdd ( float32_t , float32_t , float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 195
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_38a8e6fe8acdfb48:
+            []char: symbol "f32_rem"
+            []char: header "softfloat.h"
+            []char: signature "float32_t f32_rem ( float32_t , float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 197
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_4994121b4e3246b2:
+            []char: symbol "f32_roundToInt"
+            []char: header "softfloat.h"
+            []char: signature "float32_t f32_roundToInt ( float32_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 191
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_da15f789be9e1d22:
+            []char: symbol "f32_sqrt"
+            []char: header "softfloat.h"
+            []char: signature "float32_t f32_sqrt ( float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 198
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_59569f001979613b:
+            []char: symbol "f32_sub"
+            []char: header "softfloat.h"
+            []char: signature "float32_t f32_sub ( float32_t , float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 193
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_849c49e7bb0fc719:
+            []char: symbol "f32_to_extF80"
+            []char: header "softfloat.h"
+            []char: signature "extFloat80_t f32_to_extF80 ( float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "extFloat80_t"
+            size_t: line 186
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_66e23123cc04b97a:
+            []char: symbol "f32_to_extF80M"
+            []char: header "softfloat.h"
+            []char: signature "void f32_to_extF80M ( float32_t , extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 189
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_3e1627ba868a04fc:
+            []char: symbol "f32_to_f128"
+            []char: header "softfloat.h"
+            []char: signature "float128_t f32_to_f128 ( float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float128_t"
+            size_t: line 187
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_89df8c77abc0ff83:
+            []char: symbol "f32_to_f128M"
+            []char: header "softfloat.h"
+            []char: signature "void f32_to_f128M ( float32_t , float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 190
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_28aad585384401b0:
+            []char: symbol "f32_to_f16"
+            []char: header "softfloat.h"
+            []char: signature "float16_t f32_to_f16 ( float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 183
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_7db3420859b1d046:
+            []char: symbol "f32_to_f64"
+            []char: header "softfloat.h"
+            []char: signature "float64_t f32_to_f64 ( float32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 184
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_0b828faba2b87286:
+            []char: symbol "f32_to_i32"
+            []char: header "softfloat.h"
+            []char: signature "int_fast32_t f32_to_i32 ( float32_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast32_t"
+            size_t: line 177
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_63eb69b936060ee4:
+            []char: symbol "f32_to_i32_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "int_fast32_t f32_to_i32_r_minMag ( float32_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast32_t"
+            size_t: line 181
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_ddb89d6aa8b44a28:
+            []char: symbol "f32_to_i64"
+            []char: header "softfloat.h"
+            []char: signature "int_fast64_t f32_to_i64 ( float32_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast64_t"
+            size_t: line 178
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_3f52f440eb3a21f2:
+            []char: symbol "f32_to_i64_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "int_fast64_t f32_to_i64_r_minMag ( float32_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast64_t"
+            size_t: line 182
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_2028477b5d6154df:
+            []char: symbol "f32_to_ui32"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast32_t f32_to_ui32 ( float32_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast32_t"
+            size_t: line 175
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_98a289244468c645:
+            []char: symbol "f32_to_ui32_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast32_t f32_to_ui32_r_minMag ( float32_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast32_t"
+            size_t: line 179
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_d8aa5f118dccb1ad:
+            []char: symbol "f32_to_ui64"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast64_t f32_to_ui64 ( float32_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast64_t"
+            size_t: line 176
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_236609e67e664ff8:
+            []char: symbol "f32_to_ui64_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast64_t f32_to_ui64_r_minMag ( float32_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast64_t"
+            size_t: line 180
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_6be15be8fda95332:
+            []char: symbol "f64_add"
+            []char: header "softfloat.h"
+            []char: signature "float64_t f64_add ( float64_t , float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 227
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_d4957181f28596f8:
+            []char: symbol "f64_div"
+            []char: header "softfloat.h"
+            []char: signature "float64_t f64_div ( float64_t , float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 231
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_313bcb4f4ad97903:
+            []char: symbol "f64_eq"
+            []char: header "softfloat.h"
+            []char: signature "bool f64_eq ( float64_t , float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 234
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_74b0c44f609a993c:
+            []char: symbol "f64_eq_signaling"
+            []char: header "softfloat.h"
+            []char: signature "bool f64_eq_signaling ( float64_t , float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 237
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_4e35b65da2f7a2ec:
+            []char: symbol "f64_isSignalingNaN"
+            []char: header "softfloat.h"
+            []char: signature "bool f64_isSignalingNaN ( float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 240
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_f724c59f96d68642:
+            []char: symbol "f64_le"
+            []char: header "softfloat.h"
+            []char: signature "bool f64_le ( float64_t , float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 235
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_7989ee3a62904c78:
+            []char: symbol "f64_le_quiet"
+            []char: header "softfloat.h"
+            []char: signature "bool f64_le_quiet ( float64_t , float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 238
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_3fa1483a4dbf58de:
+            []char: symbol "f64_lt"
+            []char: header "softfloat.h"
+            []char: signature "bool f64_lt ( float64_t , float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 236
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_8e42d57607521465:
+            []char: symbol "f64_lt_quiet"
+            []char: header "softfloat.h"
+            []char: signature "bool f64_lt_quiet ( float64_t , float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 239
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_9420b1b8c354b179:
+            []char: symbol "f64_mul"
+            []char: header "softfloat.h"
+            []char: signature "float64_t f64_mul ( float64_t , float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 229
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_d1e7aa96cf23a65d:
+            []char: symbol "f64_mulAdd"
+            []char: header "softfloat.h"
+            []char: signature "float64_t f64_mulAdd ( float64_t , float64_t , float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 230
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_8aa8e33ed3f113fd:
+            []char: symbol "f64_rem"
+            []char: header "softfloat.h"
+            []char: signature "float64_t f64_rem ( float64_t , float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 232
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_4819eb8bf0337227:
+            []char: symbol "f64_roundToInt"
+            []char: header "softfloat.h"
+            []char: signature "float64_t f64_roundToInt ( float64_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 226
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_f43747a304a4ec1f:
+            []char: symbol "f64_sqrt"
+            []char: header "softfloat.h"
+            []char: signature "float64_t f64_sqrt ( float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 233
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_1b5a96a2a6076c40:
+            []char: symbol "f64_sub"
+            []char: header "softfloat.h"
+            []char: signature "float64_t f64_sub ( float64_t , float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 228
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_38eafd6b6a8d08af:
+            []char: symbol "f64_to_extF80"
+            []char: header "softfloat.h"
+            []char: signature "extFloat80_t f64_to_extF80 ( float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "extFloat80_t"
+            size_t: line 221
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_aca2746ce08ddcac:
+            []char: symbol "f64_to_extF80M"
+            []char: header "softfloat.h"
+            []char: signature "void f64_to_extF80M ( float64_t , extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 224
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_ea491535809c2176:
+            []char: symbol "f64_to_f128"
+            []char: header "softfloat.h"
+            []char: signature "float128_t f64_to_f128 ( float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float128_t"
+            size_t: line 222
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_3350cba54d40e24a:
+            []char: symbol "f64_to_f128M"
+            []char: header "softfloat.h"
+            []char: signature "void f64_to_f128M ( float64_t , float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 225
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_daba76c8b437021a:
+            []char: symbol "f64_to_f16"
+            []char: header "softfloat.h"
+            []char: signature "float16_t f64_to_f16 ( float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 218
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_2469eaac1af29340:
+            []char: symbol "f64_to_f32"
+            []char: header "softfloat.h"
+            []char: signature "float32_t f64_to_f32 ( float64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 219
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_b39fc24050b99e8f:
+            []char: symbol "f64_to_i32"
+            []char: header "softfloat.h"
+            []char: signature "int_fast32_t f64_to_i32 ( float64_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast32_t"
+            size_t: line 212
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_4c7ece6c702a4992:
+            []char: symbol "f64_to_i32_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "int_fast32_t f64_to_i32_r_minMag ( float64_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast32_t"
+            size_t: line 216
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_54311251a136ed87:
+            []char: symbol "f64_to_i64"
+            []char: header "softfloat.h"
+            []char: signature "int_fast64_t f64_to_i64 ( float64_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast64_t"
+            size_t: line 213
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_0970eaa65dfa1645:
+            []char: symbol "f64_to_i64_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "int_fast64_t f64_to_i64_r_minMag ( float64_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int_fast64_t"
+            size_t: line 217
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_47df121659794e20:
+            []char: symbol "f64_to_ui32"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast32_t f64_to_ui32 ( float64_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast32_t"
+            size_t: line 210
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_bb35110b97238306:
+            []char: symbol "f64_to_ui32_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast32_t f64_to_ui32_r_minMag ( float64_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast32_t"
+            size_t: line 214
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_3dff10b9188e7a36:
+            []char: symbol "f64_to_ui64"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast64_t f64_to_ui64 ( float64_t , uint_fast8_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast64_t"
+            size_t: line 211
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_7a3ff5f38ab3dadf:
+            []char: symbol "f64_to_ui64_r_minMag"
+            []char: header "softfloat.h"
+            []char: signature "uint_fast64_t f64_to_ui64_r_minMag ( float64_t , bool )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_fast64_t"
+            size_t: line 215
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_10b19992bd17699f:
+            []char: symbol "i32_to_extF80"
+            []char: header "softfloat.h"
+            []char: signature "extFloat80_t i32_to_extF80 ( int32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "extFloat80_t"
+            size_t: line 122
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_fcb4719d2ce6005d:
+            []char: symbol "i32_to_extF80M"
+            []char: header "softfloat.h"
+            []char: signature "void i32_to_extF80M ( int32_t , extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 125
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_5af0a93eec380674:
+            []char: symbol "i32_to_f128"
+            []char: header "softfloat.h"
+            []char: signature "float128_t i32_to_f128 ( int32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float128_t"
+            size_t: line 123
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_df25cf787b40def7:
+            []char: symbol "i32_to_f128M"
+            []char: header "softfloat.h"
+            []char: signature "void i32_to_f128M ( int32_t , float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 126
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_22bda176c9691dbc:
+            []char: symbol "i32_to_f16"
+            []char: header "softfloat.h"
+            []char: signature "float16_t i32_to_f16 ( int32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 118
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_5ed3a4857704fb89:
+            []char: symbol "i32_to_f32"
+            []char: header "softfloat.h"
+            []char: signature "float32_t i32_to_f32 ( int32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 119
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_1a08f820bca338b0:
+            []char: symbol "i32_to_f64"
+            []char: header "softfloat.h"
+            []char: signature "float64_t i32_to_f64 ( int32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 120
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_f78e2183c87fc9ea:
+            []char: symbol "i64_to_extF80"
+            []char: header "softfloat.h"
+            []char: signature "extFloat80_t i64_to_extF80 ( int64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "extFloat80_t"
+            size_t: line 131
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_5863428645b2266f:
+            []char: symbol "i64_to_extF80M"
+            []char: header "softfloat.h"
+            []char: signature "void i64_to_extF80M ( int64_t , extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 134
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_7c4d4013721787be:
+            []char: symbol "i64_to_f128"
+            []char: header "softfloat.h"
+            []char: signature "float128_t i64_to_f128 ( int64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float128_t"
+            size_t: line 132
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_42151f4d9d1e3575:
+            []char: symbol "i64_to_f128M"
+            []char: header "softfloat.h"
+            []char: signature "void i64_to_f128M ( int64_t , float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 135
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_032dcfbe10dfe46c:
+            []char: symbol "i64_to_f16"
+            []char: header "softfloat.h"
+            []char: signature "float16_t i64_to_f16 ( int64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 127
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_081060c4cf847de7:
+            []char: symbol "i64_to_f32"
+            []char: header "softfloat.h"
+            []char: signature "float32_t i64_to_f32 ( int64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 128
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_1a54e23e7563eaa6:
+            []char: symbol "i64_to_f64"
+            []char: header "softfloat.h"
+            []char: signature "float64_t i64_to_f64 ( int64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 129
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_6c03e5dc42ae5b4e:
+            []char: symbol "softfloat_raiseFlags"
+            []char: header "softfloat.h"
+            []char: signature "void softfloat_raiseFlags ( uint_fast8_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 95
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_722ab3432edc31dc:
+            []char: symbol "ui32_to_extF80"
+            []char: header "softfloat.h"
+            []char: signature "extFloat80_t ui32_to_extF80 ( uint32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "extFloat80_t"
+            size_t: line 104
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_282ff5ae017532f1:
+            []char: symbol "ui32_to_extF80M"
+            []char: header "softfloat.h"
+            []char: signature "void ui32_to_extF80M ( uint32_t , extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 107
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_b2a4324e0d66d0a3:
+            []char: symbol "ui32_to_f128"
+            []char: header "softfloat.h"
+            []char: signature "float128_t ui32_to_f128 ( uint32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float128_t"
+            size_t: line 105
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_ee11b7af19d433fd:
+            []char: symbol "ui32_to_f128M"
+            []char: header "softfloat.h"
+            []char: signature "void ui32_to_f128M ( uint32_t , float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 108
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_8bfbdb6e8f845964:
+            []char: symbol "ui32_to_f16"
+            []char: header "softfloat.h"
+            []char: signature "float16_t ui32_to_f16 ( uint32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 100
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_99742a7a9cfc8820:
+            []char: symbol "ui32_to_f32"
+            []char: header "softfloat.h"
+            []char: signature "float32_t ui32_to_f32 ( uint32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 101
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_52f05f046b9e3296:
+            []char: symbol "ui32_to_f64"
+            []char: header "softfloat.h"
+            []char: signature "float64_t ui32_to_f64 ( uint32_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 102
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_e8bdc436e2c60340:
+            []char: symbol "ui64_to_extF80"
+            []char: header "softfloat.h"
+            []char: signature "extFloat80_t ui64_to_extF80 ( uint64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "extFloat80_t"
+            size_t: line 113
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_2f3df2b04b59a405:
+            []char: symbol "ui64_to_extF80M"
+            []char: header "softfloat.h"
+            []char: signature "void ui64_to_extF80M ( uint64_t , extFloat80_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 116
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_e31075d1ac295b39:
+            []char: symbol "ui64_to_f128"
+            []char: header "softfloat.h"
+            []char: signature "float128_t ui64_to_f128 ( uint64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float128_t"
+            size_t: line 114
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+                []char: item1 "ifdef SOFTFLOAT_FAST_INT64"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_b5e816686d88197b:
+            []char: symbol "ui64_to_f128M"
+            []char: header "softfloat.h"
+            []char: signature "void ui64_to_f128M ( uint64_t , float128_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 117
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_2eae39082113d72b:
+            []char: symbol "ui64_to_f16"
+            []char: header "softfloat.h"
+            []char: signature "float16_t ui64_to_f16 ( uint64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float16_t"
+            size_t: line 109
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_06912acde5b8bfcf:
+            []char: symbol "ui64_to_f32"
+            []char: header "softfloat.h"
+            []char: signature "float32_t ui64_to_f32 ( uint64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float32_t"
+            size_t: line 110
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"
+        capi_3257adc27c9c1541:
+            []char: symbol "ui64_to_f64"
+            []char: header "softfloat.h"
+            []char: signature "float64_t ui64_to_f64 ( uint64_t )"
+            []char: source "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float64_t"
+            size_t: line 111
+            Conditions:
+                []char: item0 "ifndef softfloat_h"
+            Targets:
+                []char: item0 "LMX::softfloat"

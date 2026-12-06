@@ -1,0 +1,144 @@
+C99Native_numeric_extra_fp16:
+    []char: component "numeric_extra:fp16"
+    Types:
+    Entries:
+        capi_787b339a01eaeb12:
+            []char: symbol "fp16_alt_from_fp32_value"
+            []char: header "fp16/fp16.h"
+            []char: signature "static inline uint16_t fp16_alt_from_fp32_value ( float f )"
+            []char: source "third_party/lmx_c99_compact/vendor/fp16/include/fp16/fp16.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint16_t"
+            size_t: line 494
+            Conditions:
+                []char: item0 "ifndef FP16_FP16_H"
+            Targets:
+                []char: item0 "LMX::fp16"
+        capi_e9c66d559c0d3541:
+            []char: symbol "fp16_alt_to_fp32_bits"
+            []char: header "fp16/fp16.h"
+            []char: signature "static inline uint32_t fp16_alt_to_fp32_bits ( uint16_t h )"
+            []char: source "third_party/lmx_c99_compact/vendor/fp16/include/fp16/fp16.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint32_t"
+            size_t: line 319
+            Conditions:
+                []char: item0 "ifndef FP16_FP16_H"
+            Targets:
+                []char: item0 "LMX::fp16"
+        capi_d4fe9dfd00889900:
+            []char: symbol "fp16_alt_to_fp32_value"
+            []char: header "fp16/fp16.h"
+            []char: signature "static inline float fp16_alt_to_fp32_value ( uint16_t h )"
+            []char: source "third_party/lmx_c99_compact/vendor/fp16/include/fp16/fp16.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 392
+            Conditions:
+                []char: item0 "ifndef FP16_FP16_H"
+            Targets:
+                []char: item0 "LMX::fp16"
+        capi_e913ebfed223b8ee:
+            []char: symbol "fp16_ieee_from_fp32_value"
+            []char: header "fp16/fp16.h"
+            []char: signature "static inline uint16_t fp16_ieee_from_fp32_value ( float f )"
+            []char: source "third_party/lmx_c99_compact/vendor/fp16/include/fp16/fp16.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint16_t"
+            size_t: line 256
+            Conditions:
+                []char: item0 "ifndef FP16_FP16_H"
+            Targets:
+                []char: item0 "LMX::fp16"
+        capi_28c5f578890d1dbf:
+            []char: symbol "fp16_ieee_to_fp32_bits"
+            []char: header "fp16/fp16.h"
+            []char: signature "static inline uint32_t fp16_ieee_to_fp32_bits ( uint16_t h )"
+            []char: source "third_party/lmx_c99_compact/vendor/fp16/include/fp16/fp16.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint32_t"
+            size_t: line 33
+            Conditions:
+                []char: item0 "ifndef FP16_FP16_H"
+            Targets:
+                []char: item0 "LMX::fp16"
+        capi_489e42148ed8b5b6:
+            []char: symbol "fp16_ieee_to_fp32_value"
+            []char: header "fp16/fp16.h"
+            []char: signature "static inline float fp16_ieee_to_fp32_value ( uint16_t h )"
+            []char: source "third_party/lmx_c99_compact/vendor/fp16/include/fp16/fp16.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 115
+            Conditions:
+                []char: item0 "ifndef FP16_FP16_H"
+            Targets:
+                []char: item0 "LMX::fp16"
+        capi_116ba00baa7b24a7:
+            []char: symbol "lmx_fp16_alt_from_float"
+            []char: header "lmx_fp16.h"
+            []char: signature "uint16_t lmx_fp16_alt_from_float ( float value )"
+            []char: source "third_party/lmx_c99_compact/extensions/numeric_extra/include/lmx_fp16.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint16_t"
+            size_t: line 8
+            Conditions:
+                []char: item0 "ifndef LMX_FP16_H"
+            Targets:
+                []char: item0 "LMX::fp16"
+        capi_21e753e6992e30af:
+            []char: symbol "lmx_fp16_alt_to_float"
+            []char: header "lmx_fp16.h"
+            []char: signature "float lmx_fp16_alt_to_float ( uint16_t encoded )"
+            []char: source "third_party/lmx_c99_compact/extensions/numeric_extra/include/lmx_fp16.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 7
+            Conditions:
+                []char: item0 "ifndef LMX_FP16_H"
+            Targets:
+                []char: item0 "LMX::fp16"
+        capi_13a34a69631f0371:
+            []char: symbol "lmx_fp16_ieee_from_float"
+            []char: header "lmx_fp16.h"
+            []char: signature "uint16_t lmx_fp16_ieee_from_float ( float value )"
+            []char: source "third_party/lmx_c99_compact/extensions/numeric_extra/include/lmx_fp16.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint16_t"
+            size_t: line 6
+            Conditions:
+                []char: item0 "ifndef LMX_FP16_H"
+            Targets:
+                []char: item0 "LMX::fp16"
+        capi_e39a35e284e54833:
+            []char: symbol "lmx_fp16_ieee_to_float"
+            []char: header "lmx_fp16.h"
+            []char: signature "float lmx_fp16_ieee_to_float ( uint16_t encoded )"
+            []char: source "third_party/lmx_c99_compact/extensions/numeric_extra/include/lmx_fp16.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 5
+            Conditions:
+                []char: item0 "ifndef LMX_FP16_H"
+            Targets:
+                []char: item0 "LMX::fp16"

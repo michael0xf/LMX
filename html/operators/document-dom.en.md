@@ -10,7 +10,7 @@ Group: `document\dom`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L31754) | Build and inspect DOM objects with reference-counted strings and nodes. |
+| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L24447) | Build and inspect DOM objects with reference-counted strings and nodes. |
 
 ## Operations by purpose
 
@@ -40,18 +40,223 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 | `data` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
 | `parser`, `data`, `params`, `len`, `source`, `length`, `fragment`, `pause` | The parser and an input-text chunk with its byte length; params/enc sets options and encoding, and fragment selects document-fragment construction. |
 
-- [`document\dom\dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L37365)
-- [`document\dom\dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L37387)
-- [`document\dom\dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L37377)
-- [`document\dom\dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L37392)
-- [`document\dom\dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L37413)
-- [`document\dom\dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L32434)
-- [`document\dom\dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L32417)
-- [`document\dom\dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L32071) — Set the Parse pause state.
-- [`document\dom\dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L37397)
-- [`document\dom\dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L32369)
-- [`document\dom\dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L37402)
-- [`document\dom\dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L32422)
+- [`document\dom\dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33257)
+
+  Create a Hubbub parser instance for a document fragment
+
+  **Result:** Error code
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_hubbub_fragment_parser_create(params := input_params; document := input_document; parser := input_parser; fragment := input_fragment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [parser.c:868](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L868) · [parser.h:73](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L73)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3c8fe2ca89d9eb33).
+
+- [`document\dom\dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33695)
+
+  Notify parser that datastream is empty
+
+  **Result:** DOM_HUBBUB_OK                          on success,
+  DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on underlaying parser failure
+  DOMHUBBUB_UNKNOWN | <lwc_error>        on libwapcaplet failure
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_hubbub_parser_completed(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [parser.c:1031](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L1031) · [parser.h:90](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L90)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ab9d6a0f807683ea).
+
+- [`document\dom\dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33273)
+
+  Create a Hubbub parser instance
+
+  **Result:** Error code
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_hubbub_parser_create(params := input_params; parser := input_parser; document := input_document)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [parser.c:741](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L741) · [parser.h:68](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L68)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_22dd82d4acca2ccb).
+
+- [`document\dom\dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33704)
+
+  Destroy a Hubbub parser instance
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_hubbub_parser_destroy(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [parser.c:992](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L992) · [parser.h:79](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L79)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0df3eae5fc69d9d3).
+
+- [`document\dom\dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L33287)
+
+  Retrieve the document's encoding
+
+  **Result:** the encoding name
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_hubbub_parser_get_encoding(parser := input_parser; source := input_source)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [parser.c:1055](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L1055) · [parser.h:93](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L93)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bf9fbe7b242b8392).
+
+- [`document\dom\dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L33239)
+
+  insert data into the parse stream but do not parse it
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_hubbub_parser_insert_chunk(parser := input_parser; data := input_data; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [parser.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L86) · [parser.h:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L87)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c371a6fadd00e001).
+
+- [`document\dom\dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33225)
+
+  Parse a chunk of data
+
+  **Result:** DOM_HUBBUB_OK on success,
+  DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on failure
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_hubbub_parser_parse_chunk(parser := input_parser; data := input_data; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [parser.c:1010](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L1010) · [parser.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L82)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b50c667beada9fea).
+
+- [`document\dom\dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L33209)
+
+  Set the Parse pause state.
+
+  **Result:** DOM_HUBBUB_OK on success,
+  DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on failure
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_hubbub_parser_pause(parser := input_parser; pause := input_pause)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [parser.h:97](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L97) · [parser.h:105](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L105)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_20f78fe091e31cbc).
+
+- [`document\dom\dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33789)
+
+  Notify parser that datastream is empty
+
+  **Result:** DOM_XML_OK on success, DOM_XML_EXTERNAL_ERR | expat error on failure
+
+  This will force any remaining data through the parser
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_xml_parser_completed(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [expat_xmlparser.c:598](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/expat_xmlparser.c#L598) · [xmlparser.h:31](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L31)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_76fc9df448c63c6b).
+
+- [`document\dom\dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L24644)
+
+  Create an XML parser instance
+
+  **Result:** Pointer to instance, or NULL on memory exhaustion
+
+  int_enc is ignored due to it being made of bees.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_xml_parser_create(enc := input_enc; int_enc := input_int_enc; msg := input_msg; mctx := input_mctx; document := input_document)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [expat_xmlparser.c:466](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/expat_xmlparser.c#L466) · [xmlparser.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L20)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0540ac296697a9b0).
+
+- [`document\dom\dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33798)
+
+  Destroy an XML parser instance
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_xml_parser_destroy(parser := input_parser)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [expat_xmlparser.c:560](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/expat_xmlparser.c#L560) · [xmlparser.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L24)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0b769c88be061e49).
+
+- [`document\dom\dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33464)
+
+  Parse a chunk of data
+
+  **Result:** DOM_XML_OK on success, DOM_XML_EXTERNAL_ERR | expat error on failure
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_xml_parser_parse_chunk(parser := input_parser; data := input_data; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [expat_xmlparser.c:575](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/expat_xmlparser.c#L575) · [xmlparser.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L27)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_44c49a2d77b62056).
 
 <a id="purpose-attributes"></a>
 ## Attributes and namespaces
@@ -63,21 +268,264 @@ An attribute has a name, value and owning element. Namespace and type queries de
 | `a`, `attr` | The DOM document, node or specialized element whose content/property is processed. Its type determines the available operations. |
 | `value`, `result` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
 
-- [`document\dom\dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L32960)
-- [`document\dom\dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L32965)
-- [`document\dom\dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L33441)
-- [`document\dom\dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L33451)
-- [`document\dom\dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L32970)
-- [`document\dom\dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L33456)
-- [`document\dom\dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L32944)
-- [`document\dom\dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L33461)
-- [`document\dom\dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L33466)
-- [`document\dom\dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L32949)
-- [`document\dom\dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L31788)
-- [`document\dom\dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L32493)
-- [`document\dom\dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L32906)
-- [`document\dom\dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L33477)
-- [`document\dom\dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L32933)
+- [`document\dom\dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L26451)
+
+  Get the bool value of this attribute
+
+  **Result:** DOM_NO_ERR on success,
+  DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a bool
+  attribute
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_attr_get_bool(a := input_a; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [attr.c:332](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L332) · [attr.h:142](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L142)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_26eda91c0dfe246a).
+
+- [`document\dom\dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L26465)
+
+  Get the integer value of this attribute
+
+  **Result:** DOM_NO_ERR on success,
+  DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a integer
+  attribute
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_attr_get_integer(a := input_a; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [attr.c:198](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L198) · [attr.h:138](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L138)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3d8a68f74dfa1983).
+
+- [`document\dom\dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L24820)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_attr_get_name(attr := input_attr; result := input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [attr.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L53)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e566f430eee3ffd6).
+
+- [`document\dom\dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L24778)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_attr_get_schema_type_info(attr := input_attr; result := input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [attr.h:95](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L95)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_95c13a912ab02a0f).
+
+- [`document\dom\dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L26407)
+
+  Get the short value of this attribute
+
+  **Result:** DOM_NO_ERR on success,
+  DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a short
+  attribute
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_attr_get_short(a := input_a; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [attr.c:265](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L265) · [attr.h:140](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L140)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3c5182171d499ee1).
+
+- [`document\dom\dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L24790)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_attr_get_specified(attr := input_attr; result := input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [attr.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L61)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6862d2f09e1f662a).
+
+- [`document\dom\dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L33487)
+
+  Following are our implementation specific APIs.
+
+  **Result:** the type
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_attr_get_type(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [attr.c:187](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L187) · [attr.h:113](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L113)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_122ba09db486eb7e).
+
+- [`document\dom\dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L24826)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_attr_get_value(attr := input_attr; result := input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [attr.h:70](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L70)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_db536aeacf2af203).
+
+- [`document\dom\dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L24796)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_attr_is_id(attr := input_attr; result := input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [attr.h:104](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L104)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_091c9d78e3d5f3a2).
+
+- [`document\dom\dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L33496)
+
+  Make a attribute node readonly
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_attr_mark_readonly(a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [attr.c:399](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L399) · [attr.h:144](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L144)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1845c03f8e4e9029).
+
+- [`document\dom\dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L26393)
+
+  Set the bool value of this attribute
+
+  **Result:** DOM_NO_ERR on success,
+  DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a bool
+  attribute,
+  DOM_NO_MODIFICATION_ALLOWED_ERR if ::a is readonly
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_attr_set_bool(a := input_a; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [attr.c:351](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L351) · [attr.h:143](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L143)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9769bedb3c881030).
+
+- [`document\dom\dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L26437)
+
+  Set the integer value of this attribute
+
+  **Result:** DOM_NO_ERR on success,
+  DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a integer
+  attribute,
+  DOM_NO_MODIFICATION_ALLOWED_ERR if ::a is readonly
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_attr_set_integer(a := input_a; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [attr.c:217](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L217) · [attr.h:139](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L139)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_492120e30e7467f5).
+
+- [`document\dom\dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L26422)
+
+  Set the short value of this attribute
+
+  **Result:** DOM_NO_ERR on success,
+  DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a short
+  attribute,
+  DOM_NO_MODIFICATION_ALLOWED_ERR if ::a is readonly
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_attr_set_short(a := input_a; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [attr.c:284](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L284) · [attr.h:141](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L141)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_06a654ef9aee50c1).
+
+- [`document\dom\dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L24808)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_attr_set_value(attr := input_attr; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [attr.h:78](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L78)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c632eba367b2900d).
+
+- [`document\dom\dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L33475)
+
+  Optional client-callable namespace cleanup function
+
+  **Result:** DOM_NO_ERR on success.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_namespace_finalise()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [namespace.c:80](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/utils/namespace.c#L80) · [dom.h:121](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/dom.h#L121)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e1105d10562346f1).
 
 <a id="purpose-strings"></a>
 ## Strings and collections
@@ -91,61 +539,671 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 | `str`, `s1`, `s2`, `source`, `len`, `ptr`, `chr`, `i1` | DOM strings and comparison/copy ranges. UTF-8 and substring operations use the units specified by each string method; ascii_only restricts case conversion to ASCII. |
 | `list`, `col`, `index`, `name`, `length` | A collection, item index/name and length-result storage. Classes with n_classes is an array of the element’s class names. |
 
-- [`document\dom\dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L33637)
-- [`document\dom\dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L32820)
-- [`document\dom\dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L33654)
-- [`document\dom\dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L33611)
-- [`document\dom\dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L33616)
-- [`document\dom\dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L32837)
-- [`document\dom\dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L37486)
-- [`document\dom\dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L37437)
-- [`document\dom\dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L37442)
-- [`document\dom\dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L37464)
-- [`document\dom\dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L32476)
-- [`document\dom\dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L32481)
-- [`document\dom\dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L37491) — Get the raw character data of the dom_string.
-- [`document\dom\dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L37496)
-- [`document\dom\dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L37501)
-- [`document\dom\dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L32724)
-- [`document\dom\dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L32448)
-- [`document\dom\dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L37527)
-- [`document\dom\dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L37447)
-- [`document\dom\dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L37506)
-- [`document\dom\dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L37452)
-- [`document\dom\dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L37511)
-- [`document\dom\dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L32463)
-- [`document\dom\dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L32729)
-- [`document\dom\dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L32894)
-- [`document\dom\dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L32118)
-- [`document\dom\dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L32130)
-- [`document\dom\dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L37516)
-- [`document\dom\dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L36601)
-- [`document\dom\dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L36628)
-- [`document\dom\dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L34267)
-- [`document\dom\dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L36590)
-- [`document\dom\dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L36606)
-- [`document\dom\dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L36569)
-- [`document\dom\dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L36611)
-- [`document\dom\dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L36616)
-- [`document\dom\dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L36574)
+- [`document\dom\dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L27817)
+
+  Get the length of this dom_html_collection
+
+  **Result:** DOM_NO_ERR on success.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_html_collection_get_length(col := input_col; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [html_collection.c:109](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_collection.c#L109) · [html_collection.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_collection.h#L18)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e5ac8d8709e7ed8b).
+
+- [`document\dom\dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L27787)
+
+  Get the node with certain index
+
+  **Result:** DOM_NO_ERR on success.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_html_collection_item(col := input_col; index := input_index; node := input_node)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [html_collection.c:152](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_collection.c#L152) · [html_collection.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_collection.h#L20)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8b80a3f693bf0f14).
+
+- [`document\dom\dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L27803)
+
+  Get the node in the collection according name
+
+  **Result:** DOM_NO_ERR on success.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_html_collection_named_item(col := input_col; name := input_name; node := input_node)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [html_collection.c:204](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_collection.c#L204) · [html_collection.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_collection.h#L22)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5771697c4bcef093).
+
+- [`document\dom\dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L33541)
+
+  Claim a reference on this collection
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_html_collection_ref(col := input_col)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [html_collection.c:287](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_collection.c#L287) · [html_collection.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_collection.h#L25)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a7deca7081003c9e).
+
+- [`document\dom\dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L33547)
+
+  Relese a reference on this collection
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_html_collection_unref(col := input_col)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [html_collection.c:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_collection.c#L300) · [html_collection.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_collection.h#L26)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_be6f5ab1bcc698e1).
+
+- [`document\dom\dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L33390)
+
+  Get the UCS-4 character at position index, the index should be in [0, length), and length can be get by calling dom_string_length
+
+  **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_at(str := input_str; index := input_index; ch := input_ch)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:486](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L486) · [string.h:81](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L81)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d1441c5225c1e03f).
+
+- [`document\dom\dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L24488)
+
+  Get the byte length of this dom_string
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_byte_length(str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:906](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L906) · [string.h:78](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L78)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_faf6f2a2f9a6c60e).
+
+- [`document\dom\dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L24459)
+
+  Case insensitively compare two DOM strings
+
+  **Result:** true if strings match, false otherwise
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_caseless_isequal(s1 := input_s1; s2 := input_s2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:247](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L247) · [string.h:55](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L55)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f84968ec22e590a1).
+
+- [`document\dom\dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24691)
+
+  Case insensitively compare DOM string and lwc_string
+
+  **Result:** true if strings match, false otherwise
+
+  Returns false if either are NULL.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_caseless_lwc_isequal(s1 := input_s1; s2 := input_s2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:335](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L335) · [string.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L60)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d6c081f872517652).
+
+- [`document\dom\dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L33448)
+
+  Concatenate two dom strings
+
+  **Result:** DOM_NO_ERR on success, DOM_NO_MEM_ERR on memory exhaustion
+
+  The returned string will be referenced. The client
+  should dereference it once it has finished with it.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_concat(s1 := input_s1; s2 := input_s2; result := input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:533](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L533) · [string.h:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L87)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_af30744b5e0f119f).
+
+- [`document\dom\dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L24743)
+
+  Create a DOM string from a string of characters
+
+  **Result:** DOM_NO_ERR on success, DOM_NO_MEM_ERR on memory exhaustion
+
+  The returned string will already be referenced, so there is no need
+  to explicitly reference it.
+
+  The string of characters passed in will be copied for use by the
+  returned DOM string.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_create(ptr := input_ptr; len := input_len; str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L75) · [string.h:43](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L43)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cc2e0c17fd035f7c).
+
+- [`document\dom\dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L24754)
+
+  Create an interned DOM string from a string of characters
+
+  **Result:** DOM_NO_ERR on success, DOM_NO_MEM_ERR on memory exhaustion
+
+  The returned string will already be referenced, so there is no need
+  to explicitly reference it.
+
+  The string of characters passed in will be copied for use by the
+  returned DOM string.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_create_interned(ptr := input_ptr; len := input_len; str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L123) · [string.h:46](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L46)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cdab38d0e4071443).
+
+- [`document\dom\dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L24478)
+
+  Get the raw character data of the dom_string.
+
+  **Result:** The C string pointer
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_data(str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:887](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L887) · [string.h:71](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L71)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e3d8eec69efbb889).
+
+- [`document\dom\dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L33770)
+
+  Destroy a DOM string
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_destroy(str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L32) · [string.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L33)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bc4cc39fb54a9833).
+
+- [`document\dom\dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L33754)
+
+  Calculate a hash value from a dom string
+
+  **Result:** The hash value associated with the string
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_hash(str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:844](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L844) · [string.h:113](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L113)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d7c906152f506317).
+
+- [`document\dom\dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L33346)
+
+  Get the index of the first occurrence of a character in a dom string
+
+  **Result:** Character index of found character, or -1 if none found
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_index(str := input_str; chr := input_chr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:384](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L384) · [string.h:63](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L63)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_07ca2307c14f2321).
+
+- [`document\dom\dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L33431)
+
+  Insert data into a dom string at the given location
+
+  **Result:** DOM_NO_ERR          on success,
+  DOM_NO_MEM_ERR      on memory exhaustion,
+  DOM_INDEX_SIZE_ERR  if ::offset > len(::target).
+
+  The returned string will have its reference count increased. The client
+  should dereference it once it has finished with it.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_insert(target := input_target; source := input_source; offset := input_offset; result := input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:647](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L647) · [string.h:95](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L95)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_113604229fad01e0).
+
+- [`document\dom\dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L33332)
+
+  Obtain an interned representation of a dom string
+
+  **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_intern(str := input_str; lwcstr := input_lwcstr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:166](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L166) · [string.h:49](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L49)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_95246c1e7b569256).
+
+- [`document\dom\dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L24467)
+
+  Case sensitively compare two DOM strings
+
+  **Result:** true if strings match, false otherwise
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_isequal(s1 := input_s1; s2 := input_s2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:200](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L200) · [string.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L53)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_456e4765f59dd6fd).
+
+- [`document\dom\dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L33761)
+
+  Get the length, in characters, of a dom string
+
+  **Result:** The length of the string, in characters
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_length(str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:463](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L463) · [string.h:68](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L68)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5d0f532024de640c).
+
+- [`document\dom\dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24699)
+
+  Case sensitively compare DOM string and lwc_string
+
+  **Result:** true if strings match, false otherwise
+
+  Returns false if either are NULL.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_lwc_isequal(s1 := input_s1; s2 := input_s2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L300) · [string.h:58](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L58)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f696c731d25c8f1e).
+
+- [`document\dom\dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L33743)
+
+  Claim a reference on a DOM string
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_ref(str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L24) · [string.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L25)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_00e39f5757f8ffa0).
+
+- [`document\dom\dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L33411)
+
+  Replace a section of a dom string
+
+  **Result:** DOM_NO_ERR on success, DOM_NO_MEM_ERR on memory exhaustion.
+
+  The returned string will have its reference count increased. The client
+  should dereference it once it has finished with it.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_replace(target := input_target; source := input_source; i1 := input_i1; i2 := input_i2; result := input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:741](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L741) · [string.h:100](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L100)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e879e4f0e423a822).
+
+- [`document\dom\dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L33354)
+
+  Get the index of the last occurrence of a character in a dom string
+
+  **Result:** Character index of found character, or -1 if none found
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_rindex(str := input_str; chr := input_chr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:421](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L421) · [string.h:65](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L65)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2777e29a91c328b2).
+
+- [`document\dom\dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L33373)
+
+  Extract a substring from a dom string
+
+  **Result:** DOM_NO_ERR on success, DOM_NO_MEM_ERR on memory exhaustion
+
+  The returned string will have its reference count increased. The client
+  should dereference it once it has finished with it.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_substr(str := input_str; i1 := input_i1; i2 := input_i2; result := input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:588](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L588) · [string.h:91](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L91)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_02a86612b8add1fc).
+
+- [`document\dom\dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L33303)
+
+  Generate an lowercase version of the given string
+
+  **Result:** DOM_NO_ERR on success.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_tolower(source := input_source; ascii_only := input_ascii_only; lower := input_lower)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:966](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L966) · [string.h:109](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L109)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0f06760317d0337b).
+
+- [`document\dom\dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L33318)
+
+  Generate an uppercase version of the given string
+
+  **Result:** DOM_NO_ERR on success.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_toupper(source := input_source; ascii_only := input_ascii_only; upper := input_upper)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.c:920](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L920) · [string.h:105](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L105)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_48bd23621b97dfda).
+
+- [`document\dom\dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L33776)
+
+  Release a reference on a DOM string
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_string_unref(str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [string.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L35) · [string.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L36)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_fa4f38dd0dab1857).
+
+- [`document\dom\dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L26323)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_tokenlist_add(list := input_list; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tokenlist.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L39)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f3345fb6d84dfe3b).
+
+- [`document\dom\dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L26311)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_tokenlist_contains(list := input_list; value := input_value; contains := input_contains)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tokenlist.h:37](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L37)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3e428d7161f9f2d4).
+
+- [`document\dom\dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L25367)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_tokenlist_create(ele := input_ele; attr := input_attr; list := input_list)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tokenlist.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L21)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9686a29f5088d874).
+
+- [`document\dom\dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L26347)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_tokenlist_get_length(list := input_list; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tokenlist.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L23)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_83bfb8584b05765b).
+
+- [`document\dom\dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L26297)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_tokenlist_get_value(list := input_list; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tokenlist.h:31](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L31)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b730f70316d7ff2d).
+
+- [`document\dom\dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L24564)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_tokenlist_ref(list := input_list)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tokenlist.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L18)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_530eef5206da1e52).
+
+- [`document\dom\dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L26329)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_tokenlist_remove(list := input_list; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tokenlist.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L41)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ac9ab0a116bb9364).
+
+- [`document\dom\dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L26335)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_tokenlist_set_value(list := input_list; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tokenlist.h:34](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L34)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d5388a42dd20bc23).
+
+- [`document\dom\dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L24569)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_tokenlist_unref(list := input_list)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tokenlist.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L19)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_14d39661644dd59e).
 
 <a id="example-capi_faf6f2a2f9a6c60e"></a>
-### Example: `document\dom\dom_string_byte_length`
+### Call template: `document\dom\dom_string_byte_length`
 
 The DOM string containing ASCII LMX has byte length 3.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607: str
+        return: size_t
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: document\dom\libdom\prepared\dom_string_byte_length(request := activeRequest)
+            return: document\dom\dom_string_byte_length(str := str)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
@@ -155,9 +1213,11 @@ Conditions of this example:
 
 - Keep the string reference live and release it with dom_string_unref after the call; byte count is distinct from character count.
 
-The example check expects: `3`.
+The check expects the native result: `3`.
 
-[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx#L46) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx#L62)
+[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2#L59)
+
+Test execution status: `NOT_RUN`.
 
 <a id="purpose-events"></a>
 ## Events
@@ -170,15 +1230,152 @@ A listener holds an event handler. Register it on a target for an event type and
 | `namespace` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
 | `listener`, `et`, `type`, `capture`, `event`, `namespace`, `evt`, `handler` | An event target, listener and event type. Capture selects the phase; handler receives the event and pw, while success receives dispatch’s result. |
 
-- [`document\dom\dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L31762)
-- [`document\dom\dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L36638)
-- [`document\dom\dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L36643)
-- [`document\dom\dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L32349)
-- [`document\dom\dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L32399)
-- [`document\dom\dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L36126)
-- [`document\dom\dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L32354)
-- [`document\dom\dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L32404)
-- [`document\dom\dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L35477)
-- [`document\dom\dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L34554)
+- [`document\dom\dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L24585)
+
+  Create an EventListener
+
+  **Result:** DOM_NO_ERR on success, DOM_NO_MEM_ERR on memory exhaustion.
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_event_listener_create(handler := input_handler; pw := input_pw; listener := input_listener)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [event_listener.c:13](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/events/event_listener.c#L13) · [event_listener.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_listener.h#L20)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_536dc7fd13111ce2).
+
+- [`document\dom\dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L33506)
+
+  Claim a new reference on the listener object
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_event_listener_ref(listener := input_listener)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [event_listener.c:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/events/event_listener.c#L38) · [event_listener.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_listener.h#L23)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c9fc7253b6267b89).
+
+- [`document\dom\dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L33512)
+
+  Release a reference on the listener object
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_event_listener_unref(listener := input_listener)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [event_listener.c:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/events/event_listener.c#L48) · [event_listener.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_listener.h#L24)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_37f3be83ffb6c985).
+
+- [`document\dom\dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26566)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_event_target_add_event_listener(et := input_et; type := input_type; listener := input_listener; capture := input_capture)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [event_target.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L48)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cd975816a48092a8).
+
+- [`document\dom\dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26592)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_event_target_add_event_listener_ns(et := input_et; namespace := input_namespace; type := input_type; listener := input_listener; capture := input_capture)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [event_target.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L82)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e055b1cdb3d84e96).
+
+- [`document\dom\dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L26550)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_event_target_dispatch_event(et := input_et; evt := input_evt; success := input_success)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [event_target.h:72](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L72)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_96ff3a9d04ae7e04).
+
+- [`document\dom\dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26574)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_event_target_remove_event_listener(et := input_et; type := input_type; listener := input_listener; capture := input_capture)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [event_target.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L60)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_292c257040ea58cb).
+
+- [`document\dom\dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26601)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_event_target_remove_event_listener_ns(et := input_et; namespace := input_namespace; type := input_type; listener := input_listener; capture := input_capture)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [event_target.h:96](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L96)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_34c6d13115e62a69).
+
+- [`document\dom\dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L31306)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_html_script_element_get_event(element := input_element; event := input_event)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [html_script_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L57)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_50e8ebaebb4186e0).
+
+- [`document\dom\dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L31215)
+
+  **Call shape:**
+
+  ```lm2
+  document\dom\libdom\dom_html_script_element_set_event(ele := input_ele; event := input_event)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [html_script_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L60)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_09a5bb87eae0c804).
 
 [All operator groups](../operators.en.md)

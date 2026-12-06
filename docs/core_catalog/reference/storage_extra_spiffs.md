@@ -1,8 +1,8 @@
 # storage_extra:spiffs
 
-[Первичный LMX-каталог](../catalog/storage_extra_spiffs.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Исходные декларации](../bindings/source/catalog/storage_extra_spiffs.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [fs](../bindings/fs.lm2#L4149).
+Адаптеры: [fs](../bindings/fs.lm2#L3122).
 
 Версия: `0.3.7 README version at pinned snapshot`.
 Записей: **53**; кандидатов вызова: **42**; scalar prototypes: **0**.
@@ -16,9 +16,8 @@ CMake: `LMX::spiffs`.
 | function | 42 |
 | function_macro | 6 |
 
-Имена легко искать в секции `Entries`; первый элемент вложенного `spec` даёт индекс полной C-сигнатуры в `Signatures` (таблицы сгруппированы по 32 записи; формула поиска описана в формате). Все исходные позиции и варианты сохранены. Компонентные таблицы являются DATA, а не аргументами callable. Статус LMX runtime: `NOT_RUN`.
+[Справка по методам](../bindings/help/storage_extra_spiffs.md) содержит аргументы, описание, форму вызова и источники. Методы используют точные нативные типы и непосредственно вызывают `c.*`; исходная опись служит генерации и проверке происхождения. Доступность выбранного C-заголовка, профиля и реализации проверяется при сборке потребителя. Статус полного исполнения LMX: `NOT_RUN`.
 
-Для одной функции: `python3 tools/build_c_catalog.py --catalog-root . --emit-shim <capi_id> --shim-output /tmp/lmx_one.c` (из `docs/core_catalog`).
 
 ## Типизированные черновики 2026-11-29
 

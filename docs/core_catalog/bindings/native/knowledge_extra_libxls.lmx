@@ -1,0 +1,512 @@
+C99Native_knowledge_extra_libxls:
+    []char: component "knowledge_extra:libxls"
+    Types:
+        lmx_knowledge_extra_libxls_readonly_WORD_c32c966980:
+            []char: source "const WORD"
+            []char: role "parameter"
+        lmx_knowledge_extra_libxls_readonly_char_38c5f8148f:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_knowledge_extra_libxls_readonly_char_5d23915cda:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_knowledge_extra_libxls_readonly_unsigned_char_9a23fc4b98:
+            []char: source "const unsigned char *"
+            []char: role "parameter"
+        lmx_knowledge_extra_libxls_struct_st_cell_data_78c6ffd772:
+            []char: source "struct st_cell_data *"
+            []char: role "parameter"
+        lmx_knowledge_extra_libxls_struct_st_colinfo_data_ddf227b408:
+            []char: source "struct st_colinfo_data *"
+            []char: role "parameter"
+        lmx_knowledge_extra_libxls_struct_st_font_data_939199766d:
+            []char: source "struct st_font_data *"
+            []char: role "parameter"
+        lmx_knowledge_extra_libxls_struct_st_format_data_2695ed5f82:
+            []char: source "struct st_format_data *"
+            []char: role "parameter"
+        lmx_knowledge_extra_libxls_struct_st_row_data_ca2b42d1fd:
+            []char: source "struct st_row_data *"
+            []char: role "parameter"
+    Entries:
+        capi_f91225f3e3679465:
+            []char: symbol "codepage_decode"
+            []char: header "libxls/xlstool.h"
+            []char: signature "char * codepage_decode ( const char * s , size_t len , xlsWorkBook * pWB )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 42
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_libxls_readonly_char_5d23915cda"
+            Conditions:
+                []char: item0 "ifndef XLS_TOOL_INC"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_4d6e3214891075f1:
+            []char: symbol "get_string"
+            []char: header "libxls/xlstool.h"
+            []char: signature "char * get_string ( const char * s , size_t len , BYTE is2 , xlsWorkBook * pWB )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 45
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_libxls_readonly_char_5d23915cda"
+            Conditions:
+                []char: item0 "ifndef XLS_TOOL_INC"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_01b131cd2962fa7a:
+            []char: symbol "transcode_utf16_to_utf8"
+            []char: header "libxls/xlstool.h"
+            []char: signature "char * transcode_utf16_to_utf8 ( const char * s , size_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 44
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_libxls_readonly_char_5d23915cda"
+            Conditions:
+                []char: item0 "ifndef XLS_TOOL_INC"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_be2c6a85a71d6ef9:
+            []char: symbol "unicode_decode"
+            []char: header "libxls/xlstool.h"
+            []char: signature "char * unicode_decode ( const char * s , size_t len , xlsWorkBook * pWB )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 43
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_libxls_readonly_char_5d23915cda"
+            Conditions:
+                []char: item0 "ifndef XLS_TOOL_INC"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_7c4fafdf5f185b00:
+            []char: symbol "verbose"
+            []char: header "libxls/xlstool.h"
+            []char: signature "void verbose ( char * str )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 40
+            Conditions:
+                []char: item0 "ifndef XLS_TOOL_INC"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_98e5bc973eafaddd:
+            []char: symbol "xls"
+            []char: header "xls.h"
+            []char: signature "int xls ( int debug )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/xls.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 69
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_1f58092a9bb2c740:
+            []char: symbol "xls_cell"
+            []char: header "xls.h"
+            []char: signature "xlsCell * xls_cell ( xlsWorkSheet * pWS , WORD cellRow , WORD cellCol )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/xls.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "xlsCell *"
+            size_t: line 94
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_d67d553341954d94:
+            []char: symbol "xls_close_WB"
+            []char: header "xls.h"
+            []char: signature "void xls_close_WB ( xlsWorkBook * pWB )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/xls.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 80
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_1821ddb66162cc4a:
+            []char: symbol "xls_close_WS"
+            []char: header "xls.h"
+            []char: signature "void xls_close_WS ( xlsWorkSheet * pWS )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/xls.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 87
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_bea9aa3ea4ae67f0:
+            []char: symbol "xls_close_summaryInfo"
+            []char: header "xls.h"
+            []char: signature "void xls_close_summaryInfo ( xlsSummaryInfo * pSI )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/xls.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 90
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_d84bf9d1ce5965e3:
+            []char: symbol "xls_getCSS"
+            []char: header "libxls/xlstool.h"
+            []char: signature "char * xls_getCSS ( xlsWorkBook * pWB )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 56
+            Conditions:
+                []char: item0 "ifndef XLS_TOOL_INC"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_ae34785fdcd44863:
+            []char: symbol "xls_getColor"
+            []char: header "libxls/xlstool.h"
+            []char: signature "DWORD xls_getColor ( const WORD color , WORD def )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DWORD"
+            size_t: line 46
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_libxls_readonly_WORD_c32c966980"
+            Conditions:
+                []char: item0 "ifndef XLS_TOOL_INC"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_2cacd2a0f64e557d:
+            []char: symbol "xls_getError"
+            []char: header "xls.h"
+            []char: signature "const char * xls_getError ( xls_error_t code )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/xls.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 67
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_libxls_readonly_char_38c5f8148f"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_30011475b41714eb:
+            []char: symbol "xls_getVersion"
+            []char: header "xls.h"
+            []char: signature "const char * xls_getVersion ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/xls.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 66
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_libxls_readonly_char_38c5f8148f"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_ebc55cf8cb3dc39b:
+            []char: symbol "xls_getWorkSheet"
+            []char: header "xls.h"
+            []char: signature "xlsWorkSheet * xls_getWorkSheet ( xlsWorkBook * pWB , int num )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/xls.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "xlsWorkSheet *"
+            size_t: line 86
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_6cfd47a35de98340:
+            []char: symbol "xls_getfcell"
+            []char: header "libxls/xlstool.h"
+            []char: signature "char * xls_getfcell ( xlsWorkBook * pWB , struct st_cell_data * cell , BYTE * label )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 55
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_libxls_struct_st_cell_data_78c6ffd772"
+            Conditions:
+                []char: item0 "ifndef XLS_TOOL_INC"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_522df0bb30c79432:
+            []char: symbol "xls_open"
+            []char: header "xls.h"
+            []char: signature "xlsWorkBook * xls_open ( const char * file , const char * charset )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/xls.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "xlsWorkBook *"
+            size_t: line 83
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_libxls_readonly_char_5d23915cda"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_fd9de24b3fa4b246:
+            []char: symbol "xls_open_buffer"
+            []char: header "xls.h"
+            []char: signature "xlsWorkBook * xls_open_buffer ( const unsigned char * data , size_t data_len , const char * charset , xls_error_t * outError )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/xls.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "xlsWorkBook *"
+            size_t: line 78
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_libxls_readonly_unsigned_char_9a23fc4b98"
+                []char: item1 "lmx_knowledge_extra_libxls_readonly_char_5d23915cda"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_c3173d4f986fb965:
+            []char: symbol "xls_open_file"
+            []char: header "xls.h"
+            []char: signature "xlsWorkBook * xls_open_file ( const char * file , const char * charset , xls_error_t * outError )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/xls.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "xlsWorkBook *"
+            size_t: line 77
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_libxls_readonly_char_5d23915cda"
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_cb8934b986ec8584:
+            []char: symbol "xls_parseWorkBook"
+            []char: header "xls.h"
+            []char: signature "xls_error_t xls_parseWorkBook ( xlsWorkBook * pWB )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/xls.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "xls_error_t"
+            size_t: line 72
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_3dc46c6009dda7cf:
+            []char: symbol "xls_parseWorkSheet"
+            []char: header "xls.h"
+            []char: signature "xls_error_t xls_parseWorkSheet ( xlsWorkSheet * pWS )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/xls.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "xls_error_t"
+            size_t: line 73
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_57b635c37b2d674b:
+            []char: symbol "xls_row"
+            []char: header "xls.h"
+            []char: signature "xlsRow * xls_row ( xlsWorkSheet * pWS , WORD cellRow )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/xls.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "xlsRow *"
+            size_t: line 93
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_4a03f59f5356a653:
+            []char: symbol "xls_set_formula_hander"
+            []char: header "xls.h"
+            []char: signature "void xls_set_formula_hander ( xls_formula_handler handler )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/xls.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 70
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_8a0df3afbdacee4a:
+            []char: symbol "xls_showBOF"
+            []char: header "libxls/xlstool.h"
+            []char: signature "void xls_showBOF ( BOF * bof )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 57
+            Conditions:
+                []char: item0 "ifndef XLS_TOOL_INC"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_b918a3a435f86934:
+            []char: symbol "xls_showBookInfo"
+            []char: header "libxls/xlstool.h"
+            []char: signature "void xls_showBookInfo ( xlsWorkBook * pWB )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 48
+            Conditions:
+                []char: item0 "ifndef XLS_TOOL_INC"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_c7c4829f272a522e:
+            []char: symbol "xls_showCell"
+            []char: header "libxls/xlstool.h"
+            []char: signature "void xls_showCell ( struct st_cell_data * cell )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 51
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_libxls_struct_st_cell_data_78c6ffd772"
+            Conditions:
+                []char: item0 "ifndef XLS_TOOL_INC"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_51680f100faddefa:
+            []char: symbol "xls_showColinfo"
+            []char: header "libxls/xlstool.h"
+            []char: signature "void xls_showColinfo ( struct st_colinfo_data * col )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 50
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_libxls_struct_st_colinfo_data_ddf227b408"
+            Conditions:
+                []char: item0 "ifndef XLS_TOOL_INC"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_350c63804c7d8663:
+            []char: symbol "xls_showFont"
+            []char: header "libxls/xlstool.h"
+            []char: signature "void xls_showFont ( struct st_font_data * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 52
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_libxls_struct_st_font_data_939199766d"
+            Conditions:
+                []char: item0 "ifndef XLS_TOOL_INC"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_61d28ee1b1af92fa:
+            []char: symbol "xls_showFormat"
+            []char: header "libxls/xlstool.h"
+            []char: signature "void xls_showFormat ( struct st_format_data * format )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 54
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_libxls_struct_st_format_data_2695ed5f82"
+            Conditions:
+                []char: item0 "ifndef XLS_TOOL_INC"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_b1c61a26b91b3cbd:
+            []char: symbol "xls_showROW"
+            []char: header "libxls/xlstool.h"
+            []char: signature "void xls_showROW ( struct st_row_data * row )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 49
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_libxls_struct_st_row_data_ca2b42d1fd"
+            Conditions:
+                []char: item0 "ifndef XLS_TOOL_INC"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_dedeebe76c3fb80a:
+            []char: symbol "xls_showXF"
+            []char: header "libxls/xlstool.h"
+            []char: signature "void xls_showXF ( XF8 * xf )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 53
+            Conditions:
+                []char: item0 "ifndef XLS_TOOL_INC"
+            Targets:
+                []char: item0 "LMX::xls"
+        capi_530214781561285b:
+            []char: symbol "xls_summaryInfo"
+            []char: header "xls.h"
+            []char: signature "xlsSummaryInfo * xls_summaryInfo ( xlsWorkBook * pWB )"
+            []char: source "third_party/lmx_c99_compact/vendor/libxls/include/xls.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "xlsSummaryInfo *"
+            size_t: line 89
+            Conditions:
+                []char: item0 "isolated header preprocessing; dependency includes masked"
+            Targets:
+                []char: item0 "LMX::xls"

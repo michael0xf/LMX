@@ -1,0 +1,81 @@
+C99Help_netsurf_extra_libcss:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "netsurf_extra:libcss"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/netsurf_extra_libcss.lmx"
+    []char: methodGuide "help/netsurf_extra_libcss.md#method-capi_d727ee68b3b0352c"
+    Brief:
+        []char: title "CSS fixed-point values"
+        []char: summary "Parse and select CSS using fixed-point numeric representations for supported CSS values."
+        []char: operation "Integer 2 becomes fixed-point payload 2048 with ten fractional bits."
+        []char: nativeSymbol "css_int_to_fixed"
+        []char: cDeclaration "static inline css_fixed css_int_to_fixed ( const int a )"
+        []char: nativeResult "css_fixed"
+        []char: resultModel "c.css_fixed"
+        []char: adapterResult "c.css_fixed"
+        []char: version "0.9.2"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Значения CSS с фиксированной точкой"
+            []char: summary "Разбор CSS и подбор стилей с представлением поддерживаемых числовых значений в формате с фиксированной точкой."
+            []char: operation "Целое 2 преобразуется в значение 2048 с десятью дробными битами."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        []char: entry "capi_d727ee68b3b0352c"
+        []char: adapter "document\\css\\css_int_to_fixed"
+        []char: call "document\\css\\css_int_to_fixed"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "a"
+            []char: meaning "Integer source value."
+            []char: valueNotation "2"
+    ---
+    Examples:
+        usage:
+            c.lmx_netsurf_extra_libcss_readonly_int_8569929f9f: a
+            return: c.css_fixed
+            run:
+                return: document\css\css_int_to_fixed(a := a)
+    ---
+    Tests:
+        []char: file "netsurf_extra_libcss.help.lm2"
+        []char: entry "C99Help_netsurf_extra_libcss\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_netsurf_extra_libcss\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Integer 2 becomes fixed-point payload 2048 with ten fractional bits."
+        behavior:
+            c.lmx_netsurf_extra_libcss_readonly_int_8569929f9f: a
+            return: int
+            check:
+                c.lmx_netsurf_extra_libcss_readonly_int_8569929f9f: input00_00 a
+                c.css_fixed: actual00 C99Help_netsurf_extra_libcss\Examples\usage\run(a := input00_00)
+                if: actual00 != (2048)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libcss/include/libcss/fpmath.h"
+            int: line 20
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "css_fixed is int32_t with CSS_RADIX_POINT=10."
+            []char: sha256 "1c9ea4105579586484943a6f38e79d3878b5c40ea218aebe0b8ca53956ea8fb0"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libcss/include/libcss/fpmath.h"
+            int: line 80
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The conversion multiplies by 1<<10 and saturates only outside the int range."
+            []char: sha256 "1c9ea4105579586484943a6f38e79d3878b5c40ea218aebe0b8ca53956ea8fb0"
+        upstream000:
+            []char: url "https://github.com/netsurf-browser/libcss/tree/0c4f51901a152ae551987aabdb7881c4f55cdc08"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

@@ -1,0 +1,102 @@
+C99Native_graphics_msf_gif:
+    []char: component "graphics:msf_gif"
+    Types:
+    Entries:
+        capi_a98b7ab22c3a203c:
+            []char: symbol "msf_gif_begin"
+            []char: header "msf_gif.h"
+            []char: signature "int msf_gif_begin ( MsfGifState * handle , int width , int height )"
+            []char: source "third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 119
+            Conditions:
+                []char: item0 "ifndef MSF_GIF_H"
+            Targets:
+                []char: item0 "LMX::msf_gif"
+        capi_e2465970a924a42c:
+            []char: symbol "msf_gif_begin_to_file"
+            []char: header "msf_gif.h"
+            []char: signature "int msf_gif_begin_to_file ( MsfGifState * handle , int width , int height , MsfGifFileWriteFunc func , void * filePointer )"
+            []char: source "third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 176
+            Conditions:
+                []char: item0 "ifndef MSF_GIF_H"
+            Targets:
+                []char: item0 "LMX::msf_gif"
+        capi_e362bf5394bf3291:
+            []char: symbol "msf_gif_end"
+            []char: header "msf_gif.h"
+            []char: signature "MsfGifResult msf_gif_end ( MsfGifState * handle )"
+            []char: source "third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "MsfGifResult"
+            size_t: line 144
+            Conditions:
+                []char: item0 "ifndef MSF_GIF_H"
+            Targets:
+                []char: item0 "LMX::msf_gif"
+        capi_bfd93ef75c1c7915:
+            []char: symbol "msf_gif_end_to_file"
+            []char: header "msf_gif.h"
+            []char: signature "int msf_gif_end_to_file ( MsfGifState * handle )"
+            []char: source "third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 178
+            Conditions:
+                []char: item0 "ifndef MSF_GIF_H"
+            Targets:
+                []char: item0 "LMX::msf_gif"
+        capi_3ceab790ef2a7849:
+            []char: symbol "msf_gif_frame"
+            []char: header "msf_gif.h"
+            []char: signature "int msf_gif_frame ( MsfGifState * handle , uint8_t * pixelData , int centiSecondsPerFrame , int quality , int pitchInBytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 138
+            Conditions:
+                []char: item0 "ifndef MSF_GIF_H"
+            Targets:
+                []char: item0 "LMX::msf_gif"
+        capi_9736a133ad7c4c13:
+            []char: symbol "msf_gif_frame_to_file"
+            []char: header "msf_gif.h"
+            []char: signature "int msf_gif_frame_to_file ( MsfGifState * handle , uint8_t * pixelData , int centiSecondsPerFrame , int quality , int pitchInBytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 177
+            Conditions:
+                []char: item0 "ifndef MSF_GIF_H"
+            Targets:
+                []char: item0 "LMX::msf_gif"
+        capi_5cc2ad6823eafb44:
+            []char: symbol "msf_gif_free"
+            []char: header "msf_gif.h"
+            []char: signature "void msf_gif_free ( MsfGifResult result )"
+            []char: source "third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 149
+            Conditions:
+                []char: item0 "ifndef MSF_GIF_H"
+            Targets:
+                []char: item0 "LMX::msf_gif"

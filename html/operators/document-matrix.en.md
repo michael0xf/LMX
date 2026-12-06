@@ -10,7 +10,7 @@ Group: `document\matrix`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Matio | [Help](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L74421) | Read and write MATLAB MAT arrays with explicit dimension and element-type information. |
+| Matio | [Help](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L62518) | Read and write MATLAB MAT arrays with explicit dimension and element-type information. |
 
 ## Contents
 
@@ -27,43 +27,679 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 | `matvar`, `mat`, `index`, `name`, `fields`, `field_name`, `field_index`, `fieldname` | A MAT file, variable or selected cell/struct element. Select a field by name/index and a cell by index. |
 | `start`, `stride`, `edge`, `data`, `rank`, `dims`, `opt`, `compress` | Array shape and selection: start/stride/edge specifies per-axis origin, stride and element count. Class_type/data_type describes value class/representation; compress selects write compression. |
 
-- [`document\matrix\Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L75051)
-- [`document\matrix\Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L74862)
-- [`document\matrix\Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L74709)
-- [`document\matrix\Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L74648)
-- [`document\matrix\Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L74662)
-- [`document\matrix\Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L75000)
-- [`document\matrix\Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L74558)
-- [`document\matrix\Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L75020)
-- [`document\matrix\Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L74580)
-- [`document\matrix\Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L75064)
-- [`document\matrix\Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L74605)
-- [`document\matrix\Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L75025)
-- [`document\matrix\Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L75030)
-- [`document\matrix\Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L75035)
-- [`document\matrix\Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L74723)
-- [`document\matrix\Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L74833)
-- [`document\matrix\Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L74806)
-- [`document\matrix\Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L75040)
-- [`document\matrix\Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L74793)
-- [`document\matrix\Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L74620)
-- [`document\matrix\Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L74591)
-- [`document\matrix\Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L75005)
-- [`document\matrix\Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L74973)
-- [`document\matrix\Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L74953)
-- [`document\matrix\Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L74778)
-- [`document\matrix\Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L75010)
-- [`document\matrix\Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L74937)
-- [`document\matrix\Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L74942)
-- [`document\matrix\Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L74687)
-- [`document\matrix\Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L74692)
-- [`document\matrix\Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L74633)
-- [`document\matrix\Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L74847)
-- [`document\matrix\Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L74820)
-- [`document\matrix\Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L74736)
-- [`document\matrix\Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L74762)
-- [`document\matrix\Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L74978)
-- [`document\matrix\Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L74958)
+- [`document\matrix\Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L63237)
+
+  Adds a field to a structure
+
+  **Result:** 0 on success
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarAddStructField(matvar := input_matvar; fieldname := input_fieldname)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [matvar_struct.c:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L119) · [matio.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L304)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_62bdea1956fd1b3b).
+
+- [`document\matrix\Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L63308)
+
+  MAT variable functions
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarCalloc()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [mat.c:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1196) · [matio.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L285)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_23f1404b2baccebe).
+
+- [`document\matrix\Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L62700)
+
+  Creates a MAT Variable with the given name and (optionally) data
+
+  **Result:** A MAT variable that can be written to a file or otherwise used
+
+  **Upstream example:**
+
+  ```c
+      int rank=2, dims[2] = {3,2}, nfields = 3;
+      matvar_t **vars;
+
+      vars = malloc((3*2*nfields+1)*sizeof(matvar_t *));
+      vars[0]             = Mat_VarCreate(...);
+         :
+      vars[3*2*nfields-1] = Mat_VarCreate(...);
+      vars[3*2*nfields]   = NULL;
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Source: [mat.c:1251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1251) · [matio.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L287)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_0bc89ff60791ba18).
+
+- [`document\matrix\Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L62784)
+
+  Creates a structure MATLAB variable with the given name and fields
+
+  **Result:** Pointer to the new structure MATLAB variable on success, NULL on error
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarCreateStruct(name := input_name; rank := input_rank; dims := input_dims; fields := input_fields; nfields := input_nfields)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [matvar_struct.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L80) · [matio.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L290)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_c3526c350f5e7f2a).
+
+- [`document\matrix\Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L62764)
+
+  Creates a structure MATLAB variable with the given name and fields
+
+  **Result:** Pointer to the new structure MATLAB variable on success, NULL on error
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarCreateStruct2(name := input_name; rank := input_rank; dims := input_dims; fields := input_fields)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [matvar_struct.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L97) · [matio.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L293)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_73592af256724ed5).
+
+- [`document\matrix\Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L63069)
+
+  Deletes a variable from a file
+
+  **Result:** 0 on success
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarDelete(mat := input_mat; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:1589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1589) · [matio.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L295)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_237f5b0c5033445d).
+
+- [`document\matrix\Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L62891)
+
+  Duplicates a matvar_t structure
+
+  **Result:** Pointer to the duplicated matvar_t structure.
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarDuplicate(in := input_in; opt := input_opt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:1736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1736) · [matio.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L296)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_7208cb418400d258).
+
+- [`document\matrix\Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L63356)
+
+  Frees all the allocated memory associated with the structure
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarFree(matvar := input_matvar)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:1976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1976) · [matio.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L297)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_d28005bff9ff7151).
+
+- [`document\matrix\Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L62904)
+
+  Returns a pointer to the Cell array at a specific index
+
+  **Result:** Pointer to the Cell Array Field on success, NULL on error
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarGetCell(matvar := input_matvar; index := input_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [matvar_cell.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_cell.c#L13) · [matio.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L298)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_791506cf277c7a8a).
+
+- [`document\matrix\Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L62838)
+
+  Indexes a cell array
+
+  **Result:** an array of pointers to the cells
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarGetCells(matvar := input_matvar; start := input_start; stride := input_stride; edge := input_edge)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [matvar_cell.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_cell.c#L42) · [matio.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L299)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_239ec5a73ac5ce57).
+
+- [`document\matrix\Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L62934)
+
+  Indexes a cell array
+
+  **Result:** an array of pointers to the cells
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarGetCellsLinear(matvar := input_matvar; start := input_start; stride := input_stride; edge := input_edge)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [matvar_cell.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_cell.c#L132) · [matio.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L301)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_cd8ffccbfb291340).
+
+- [`document\matrix\Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L62615)
+
+  Returns the MCOS class name for an opaque/object variable
+
+  **Result:** Class name string, or NULL if not an MCOS variable
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarGetClassName(matvar := input_matvar)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:2642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2642) · [matio.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L317)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_04da0cb78b52aa8b).
+
+- [`document\matrix\Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L62637)
+
+  Returns the number of fields in a structure variable
+
+  **Result:** Number of fields
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarGetNumberOfFields(matvar := input_matvar)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [matvar_struct.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L184) · [matio.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L303)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_9c415487db8ccc25).
+
+- [`document\matrix\Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L62626)
+
+  Calculates the size of a matlab variable in bytes
+
+  **Result:** size of the variable in bytes, or 0 on error
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarGetSize(matvar := input_matvar)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:2339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2339) · [matio.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L302)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_566426dd470ad09a).
+
+- [`document\matrix\Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L62973)
+
+  Finds a field of a structure
+
+  **Result:** Pointer to the Structure Field on success, NULL on error
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarGetStructField(matvar := input_matvar; name_or_index := input_name_or_index; opt := input_opt; index := input_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [matvar_struct.c:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L311) · [matio.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L310)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_7a91f8e86d57b5b4).
+
+- [`document\matrix\Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L62989)
+
+  Finds a field of a structure by the field's index
+
+  **Result:** Pointer to the structure field on success, NULL on error
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarGetStructFieldByIndex(matvar := input_matvar; field_index := input_field_index; index := input_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [matvar_struct.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L225) · [matio.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L306)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_1d71c3566bddee65).
+
+- [`document\matrix\Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L62874)
+
+  Finds a field of a structure by the field's name
+
+  **Result:** Pointer to the structure field on success, NULL on error
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarGetStructFieldByName(matvar := input_matvar; field_name := input_field_name; index := input_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [matvar_struct.c:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L265) · [matio.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L308)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_f2d2e7cebbf0bc28).
+
+- [`document\matrix\Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L62604)
+
+  Returns the fieldnames of a structure variable
+
+  **Result:** Array of fieldnames
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarGetStructFieldnames(matvar := input_matvar)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [matvar_struct.c:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L205) · [matio.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L305)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_3f3a7e3d35995321).
+
+- [`document\matrix\Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L62858)
+
+  Indexes a structure
+
+  **Result:** A new structure array with fields indexed from `matvar.`
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarGetStructs(matvar := input_matvar; start := input_start; stride := input_stride; edge := input_edge; copy_fields := input_copy_fields)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [matvar_struct.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L352) · [matio.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L312)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_33d85b3493421b06).
+
+- [`document\matrix\Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L62954)
+
+  Indexes a structure
+
+  **Result:** A new structure with fields indexed from matvar
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarGetStructsLinear(matvar := input_matvar; start := input_start; stride := input_stride; edge := input_edge; copy_fields := input_copy_fields)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [matvar_struct.c:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L482) · [matio.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L314)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_177def12c9bebcc3).
+
+- [`document\matrix\Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L62916)
+
+  Prints the variable information
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarPrint(matvar := input_matvar; printdata := input_printdata)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:2473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2473) · [matio.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L316)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_e2d36f969794f612).
+
+- [`document\matrix\Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L63082)
+
+  Reads the variable with the given name from a MAT file
+
+  **Result:** Pointer to the `matvar_t` structure containing the MAT
+  variable information
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarRead(mat := input_mat; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:2931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2931) · [matio.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L318)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_bf36a80a4343004e).
+
+- [`document\matrix\Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L63187)
+
+  Reads MAT variable data from a file
+
+  **Result:** 0 on success
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarReadData(mat := input_mat; matvar := input_matvar; data := input_data; start := input_start; stride := input_stride; edge := input_edge)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:2661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2661) · [matio.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L319)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_31f6e2ce10ae92fc).
+
+- [`document\matrix\Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L63129)
+
+  Reads all the data for a matlab variable
+
+  **Result:** non-zero on error
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarReadDataAll(mat := input_mat; matvar := input_matvar)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:2718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2718) · [matio.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L321)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_f90828da1c2361cb).
+
+- [`document\matrix\Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L63209)
+
+  Reads a subset of a MAT variable using a 1-D indexing
+
+  **Result:** 0 on success
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarReadDataLinear(mat := input_mat; matvar := input_matvar; data := input_data; start := input_start; stride := input_stride; edge := input_edge)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:2739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2739) · [matio.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L322)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_9873043966bb4106).
+
+- [`document\matrix\Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L63090)
+
+  Reads the information of a variable with the given name from a MAT file
+
+  **Result:** Pointer to the `matvar_t` structure containing the MAT
+  variable information
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarReadInfo(mat := input_mat; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:2863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2863) · [matio.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L324)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_b00ed6a7aa741087).
+
+- [`document\matrix\Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L63338)
+
+  Reads the next variable in a MAT file
+
+  **Result:** Pointer to the `matvar_t` structure containing the MAT
+  variable information
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarReadNext(mat := input_mat)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:2980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2980) · [matio.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L325)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_220bffe162dc5319).
+
+- [`document\matrix\Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L63345)
+
+  Reads the information of the next variable in a MAT file
+
+  **Result:** Pointer to the `matvar_t` structure containing the MAT
+  variable information
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarReadNextInfo(mat := input_mat)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:2795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2795) · [matio.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L327)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a07a016d3b1b45d7).
+
+- [`document\matrix\Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L63106)
+
+  Reads the information of the next variable in a filtered MAT file
+
+  **Result:** Pointer to the `matvar_t` structure containing the MAT
+  variable information
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarReadNextInfoPredicate(mat := input_mat; pred := input_pred; user_data := input_user_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:2811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2811) · [matio.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L328)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_ffb737e24610a0ad).
+
+- [`document\matrix\Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L63115)
+
+  Reads the next variable in a filtered MAT file
+
+  **Result:** Pointer to the `matvar_t` structure containing the MAT
+  variable information
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarReadNextPredicate(mat := input_mat; pred := input_pred; user_data := input_user_data)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:2994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2994) · [matio.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L326)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_66feeedd1079788b).
+
+- [`document\matrix\Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L63271)
+
+  Sets the element of the cell array at the specific index
+
+  **Result:** Pointer to the previous cell element, or NULL if there was no
+  previous cell element or error.
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarSetCell(matvar := input_matvar; index := input_index; cell := input_cell)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [matvar_cell.c:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_cell.c#L170) · [matio.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L330)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_0af762344c187dc4).
+
+- [`document\matrix\Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L63289)
+
+  Sets the structure field to the given variable
+
+  **Result:** Pointer to the previous field (NULL if no previous field)
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarSetStructFieldByIndex(matvar := input_matvar; field_index := input_field_index; index := input_index; field := input_field)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [matvar_struct.c:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L556) · [matio.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L331)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_2316a516b93fd30b).
+
+- [`document\matrix\Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L63255)
+
+  Sets the structure field to the given variable
+
+  **Result:** Pointer to the previous field (NULL if no previous field)
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarSetStructFieldByName(matvar := input_matvar; field_name := input_field_name; index := input_index; field := input_field)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [matvar_struct.c:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L597) · [matio.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L333)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_910c71733fbca6f6).
+
+- [`document\matrix\Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L63146)
+
+  Writes the given MAT variable to a MAT file
+
+  **Result:** 0 on success
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarWrite(mat := input_mat; matvar := input_matvar; compress := input_compress)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:3088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L3088) · [matio.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L335)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a687c0f2eaeb2bc7).
+
+- [`document\matrix\Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L63165)
+
+  Writes/appends the given MAT variable to a version 7.3 MAT file
+
+  **Result:** 0 on success
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarWriteAppend(mat := input_mat; matvar := input_matvar; compress := input_compress; dim := input_dim)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:3183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L3183) · [matio.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L336)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_f8f3ed7c2c0ac8c4).
+
+- [`document\matrix\Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L62806)
+
+  Writes the given data to the MAT variable
+
+  **Result:** 1
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarWriteData(mat := input_mat; matvar := input_matvar; data := input_data; start := input_start; stride := input_stride; edge := input_edge)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:3062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L3062) · [matio.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L339)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_dc8135c294f75046).
+
+- [`document\matrix\Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L62820)
+
+  Writes the given MAT variable to a MAT file
+
+  **Result:** 1
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_VarWriteInfo(mat := input_mat; matvar := input_matvar)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:3041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L3041) · [matio.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L338)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_8fe1b55b76e3e58b).
 
 <a id="purpose-files"></a>
 ## Files and options
@@ -77,52 +713,462 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 | `rank`, `dims`, `index`, `matname`, `subs`, `mode`, `hdr_str`, `mat_file_ver` | File path/mode, header and MAT version. Rank/dims/index/subs converts linear and multidimensional indices; major/minor/release receives the library version. |
 | `format`, `varargs`, `level`, `prog_name`, `helpstr`, `log_func`, `verb`, `s` | A diagnostic-message format and values, output level and program name. Log_func supplies a custom MATIO message handler. |
 
-- [`document\matrix\Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L74492)
-- [`document\matrix\Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L74506)
-- [`document\matrix\Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L74479)
-- [`document\matrix\Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L74519)
-- [`document\matrix\Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L74907)
-- [`document\matrix\Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L74748)
-- [`document\matrix\Mat_Critical`](../../docs/core_catalog/bindings/document.lm2#L74531)
-- [`document\matrix\Mat_DebugMessage`](../../docs/core_catalog/bindings/document.lm2#L74461)
-- [`document\matrix\Mat_Error`](../../docs/core_catalog/bindings/document.lm2#L74536)
-- [`document\matrix\Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L74989)
-- [`document\matrix\Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L74912)
-- [`document\matrix\Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L74917)
-- [`document\matrix\Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L74922)
-- [`document\matrix\Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L74897)
-- [`document\matrix\Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L74927)
-- [`document\matrix\Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L74884)
-- [`document\matrix\Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L74857)
-- [`document\matrix\Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L75074)
-- [`document\matrix\Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L74674)
-- [`document\matrix\Mat_Message`](../../docs/core_catalog/bindings/document.lm2#L74541)
-- [`document\matrix\Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L74569)
-- [`document\matrix\Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L74932)
-- [`document\matrix\Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L74437)
-- [`document\matrix\Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L74448)
-- [`document\matrix\Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L74873)
-- [`document\matrix\Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L74427)
-- [`document\matrix\Mat_VerbMessage`](../../docs/core_catalog/bindings/document.lm2#L74466)
-- [`document\matrix\Mat_Warning`](../../docs/core_catalog/bindings/document.lm2#L74546)
+- [`document\matrix\Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L63005)
+
+  Other functions
+
+  **Result:** Single (linear) subscript
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_CalcSingleSubscript(rank := input_rank; dims := input_dims; subs := input_subs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:2163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2163) · [matio.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L342)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_4b7870784a51d670).
+
+- [`document\matrix\Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L63039)
+
+  Calculate a single subscript from a set of subscript values
+
+  **Result:** 0 on success
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_CalcSingleSubscript2(rank := input_rank; dims := input_dims; subs := input_subs; index := input_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:2211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2211) · [matio.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L344)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_1bb3065c6ee5943c).
+
+- [`document\matrix\Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L63021)
+
+  Calculate a set of subscript values from a single(linear) subscript
+
+  **Result:** Array of dimension subscripts
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_CalcSubscripts(rank := input_rank; dims := input_dims; index := input_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:2253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2253) · [matio.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L346)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_8495062b4e612b53).
+
+- [`document\matrix\Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L63055)
+
+  Calculate a set of subscript values from a single(linear) subscript
+
+  **Result:** Array of dimension subscripts
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_CalcSubscripts2(rank := input_rank; dims := input_dims; index := input_index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:2295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2295) · [matio.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L347)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_08e99f1257bce819).
+
+- [`document\matrix\Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L63320)
+
+  Closes an open Matlab MAT file
+
+  **Result:** 0 on success
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_Close(mat := input_mat)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L919) · [matio.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L276)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_970060d7a2afaa63).
+
+- [`document\matrix\Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L62717)
+
+  Create new Matlab MAT file
+
+  **Result:** A pointer to the MAT file or NULL if it failed.  This is not a
+  simple FILE * and should not be used as one.
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_CreateVer(matname := input_matname; hdr_str := input_hdr_str; mat_file_ver := input_mat_file_ver)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L667) · [matio.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L273)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_892d5a89fbe4c2b6).
+
+- [`document\matrix\Mat_Critical`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_764572380f522dcf)
+
+  **Call form:** variadic arguments require a finite typed specialization
+
+  Source: [matio.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L257)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_764572380f522dcf).
+
+- [`document\matrix\Mat_DebugMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_92577a2fdaafba24)
+
+  **Call form:** variadic arguments require a finite typed specialization
+
+  Source: [matio.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L266)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_92577a2fdaafba24).
+
+- [`document\matrix\Mat_Error`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_726c9349a840d28c)
+
+  **Call form:** variadic arguments require a finite typed specialization
+
+  Source: [matio.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L258)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_726c9349a840d28c).
+
+- [`document\matrix\Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L63223)
+
+  Gets a list of the variables of a MAT file
+
+  **Result:** Array of variable names
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_GetDir(mat := input_mat; n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:1037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1037) · [matio.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L282)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_7aace6b0c4141e69).
+
+- [`document\matrix\Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L62563)
+
+  Gets the file access mode of the given MAT file
+
+  **Result:** MAT file access mode
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_GetFileAccessMode(mat := input_mat)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L973) · [matio.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L278)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_628668d4fc2e7f43).
+
+- [`document\matrix\Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L62585)
+
+  Gets the filename for the given MAT file
+
+  **Result:** MAT filename
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_GetFilename(mat := input_mat)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L989) · [matio.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L279)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_c40510c58bb2f1c4).
+
+- [`document\matrix\Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L62592)
+
+  Gets the header for the given MAT file
+
+  **Result:** MAT header
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_GetHeader(mat := input_mat)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1005) · [matio.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L280)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_5e27162d17a3dbe7).
+
+- [`document\matrix\Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L63371)
+
+  Library function
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_GetLibraryVersion(major := input_major; minor := input_minor; release := input_release)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L649) · [matio.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L251)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_6e2028f0726b0831).
+
+- [`document\matrix\Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L62574)
+
+  Gets the version of the given MAT file
+
+  **Result:** MAT file version
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_GetVersion(mat := input_mat)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1021) · [matio.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L281)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_dac68f6e93d5db8a).
+
+- [`document\matrix\Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L62551)
+
+  Prints a helpstring to stdout and exits with status EXIT_SUCCESS (typically 0)
+
+  **Upstream example:**
+
+  ```c
+  char *helpstr[] = {"My Help string line1","My help string line 2",NULL};
+  Mat_Help(helpstr);
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Source: [io.c:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L408) · [matio.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L260)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_14a09d69a1866858).
+
+- [`document\matrix\Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L63299)
+
+  Closes the logging system
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_LogClose()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [io.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L428) · [matio.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L262)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_145845907154d34d).
+
+- [`document\matrix\Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L62540)
+
+  Initializes the logging system
+
+  **Result:** 0 on success
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_LogInit(prog_name := input_prog_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [io.c:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L443) · [matio.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L261)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_d8c13f6aae912530).
+
+- [`document\matrix\Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L62731)
+
+  Initializes the logging system
+
+  **Result:** 0 on success
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_LogInitFunc(prog_name := input_prog_name; log_func := input_log_func)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [io.c:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L463) · [matio.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L263)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_ccef6c225b427574).
+
+- [`document\matrix\Mat_Message`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_34106572540ce0cb)
+
+  **Call form:** variadic arguments require a finite typed specialization
+
+  Source: [matio.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L265)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_34106572540ce0cb).
+
+- [`document\matrix\Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L62746)
+
+  Opens an existing Matlab MAT file
+
+  **Result:** A pointer to the MAT file or NULL if it failed.  This is not a
+  simple FILE * and should not be used as one.
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_Open(matname := input_matname; mode := input_mode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L709) · [matio.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L277)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a87a9710926dc74f).
+
+- [`document\matrix\Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L63327)
+
+  Rewinds a Matlab MAT file to the first variable
+
+  **Result:** 0 on success
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_Rewind(mat := input_mat)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:1120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1120) · [matio.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L283)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_e4a0fd5db1f648b0).
+
+- [`document\matrix\Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L62659)
+
+  Set debug parameter
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_SetDebug(d := input_d)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [io.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L285) · [matio.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L256)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_455163f1ae540e99).
+
+- [`document\matrix\Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L62671)
+
+  io.c
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_SetVerbose(verb := input_verb; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [io.c:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L268) · [matio.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L254)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a48212b0db5c35bb).
+
+- [`document\matrix\Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L62528)
+
+  Calculate the size of MAT data types
+
+  **Result:** size of the data type in bytes
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_SizeOf(data_type := input_data_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [io.c:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L500) · [matio.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L269)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_3ded817195ca9354).
+
+- [`document\matrix\Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L62649)
+
+  Returns the size of a Matlab Class
+
+  **Result:** Size of the class
+
+  **Call shape:**
+
+  ```lm2
+  document\matrix\matio\Mat_SizeOfClass(class_type := input_class_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat.c:1148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1148) · [matio.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L270)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_27196d4aa267f7d1).
+
+- [`document\matrix\Mat_VerbMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_48e5e6df4d812756)
+
+  **Call form:** variadic arguments require a finite typed specialization
+
+  Source: [matio.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L267)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_48e5e6df4d812756).
+
+- [`document\matrix\Mat_Warning`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_73704d8df1bc3a3e)
+
+  **Call form:** variadic arguments require a finite typed specialization
+
+  Source: [matio.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L268)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_73704d8df1bc3a3e).
 
 <a id="example-capi_4b7870784a51d670"></a>
-### Example: `document\matrix\Mat_CalcSingleSubscript`
+### Call template: `document\matrix\Mat_CalcSingleSubscript`
 
 Convert one-based subscripts [2,3] in dimensions [2,3] to zero-based linear offset 5.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        int: rank
+        c.lmx_knowledge_extra_matio_readonly_int_f3e979897c: dims
+        c.lmx_knowledge_extra_matio_readonly_int_f3e979897c: subs
+        return: c.lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: document\matrix\matio\prepared\Mat_CalcSingleSubscript(request := activeRequest)
+            return: document\matrix\Mat_CalcSingleSubscript(rank := rank; dims := dims; subs := subs)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
@@ -130,12 +1176,8 @@ The prepared request contains these native arguments:
 | `dims` | Readable native int array [2,3]. |
 | `subs` | Readable native int array [2,3], using MATIO one-based multidimensional subscripts. |
 
-Conditions of this example:
+The check expects the native result: `5`.
 
-- The retained signature carries EXTERN in its type and exposes NativeValue; admit a native int projection instead of treating the wrapper as an integer.
+[LMX example](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L54) · [LMX test](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L69)
 
-The example check expects: `5`.
-
-[LMX example](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lmx#L58) · [LMX test](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lmx#L79)
-
-[All operator groups](../operators.en.md)
+Test execution status: `NOT_RUN`.

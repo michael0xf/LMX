@@ -1,0 +1,49 @@
+C99Native_documents_md4c:
+    []char: component "documents:md4c"
+    Types:
+        lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c:
+            []char: source "const MD_CHAR *"
+            []char: role "parameter"
+        lmx_documents_md4c_readonly_MD_PARSER_2815142f06:
+            []char: source "const MD_PARSER *"
+            []char: role "parameter"
+        lmx_documents_md4c_void_readonly_MD_CHAR_MD_SIZE_void_5b518aa4b7:
+            []char: source "void ( * ) ( const MD_CHAR * , MD_SIZE , void * )"
+            []char: role "parameter"
+    Entries:
+        capi_cc00007eea7cd145:
+            []char: symbol "md_html"
+            []char: header "md4c-html.h"
+            []char: signature "int md_html ( const MD_CHAR * input , MD_SIZE input_size , void ( * process_output ) ( const MD_CHAR * , MD_SIZE , void * ) , void * userdata , unsigned parser_flags , unsigned renderer_flags )"
+            []char: source "third_party/lmx_c99_compact/vendor/md4c/src/md4c-html.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 59
+            Aliases:
+                []char: item0 "lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c"
+                []char: item1 "lmx_documents_md4c_void_readonly_MD_CHAR_MD_SIZE_void_5b518aa4b7"
+            Conditions:
+                []char: item0 "ifndef MD4C_HTML_H"
+            Targets:
+                []char: item0 "LMX::md4c"
+                []char: item1 "LMX::md4c_html"
+        capi_30bf1b1fd3228f1f:
+            []char: symbol "md_parse"
+            []char: header "md4c.h"
+            []char: signature "int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , void * userdata )"
+            []char: source "third_party/lmx_c99_compact/vendor/md4c/src/md4c.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 488
+            Aliases:
+                []char: item0 "lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c"
+                []char: item1 "lmx_documents_md4c_readonly_MD_PARSER_2815142f06"
+            Conditions:
+                []char: item0 "ifndef MD4C_H"
+            Targets:
+                []char: item0 "LMX::md4c"
+                []char: item1 "LMX::md4c_html"

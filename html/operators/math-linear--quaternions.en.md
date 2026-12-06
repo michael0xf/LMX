@@ -12,9 +12,9 @@ A quaternion represents a rotation, and multiplication composes rotations. Facto
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| linmath.h | [Help](../../docs/core_catalog/bindings/base_linmath.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L40889) | Small float vector, matrix and quaternion operations. |
-| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L8117) | Vectors, matrices, quaternions and graphics transforms. |
-| libfixmatrix | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L39944) | Small matrices, vectors and quaternions built on libfixmath Q16.16 values. |
+| linmath.h | [Help](../../docs/core_catalog/bindings/base_linmath.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L31603) | Small float vector, matrix and quaternion operations. |
+| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L7752) | Vectors, matrices, quaternions and graphics transforms. |
+| libfixmatrix | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L30890) | Small matrices, vectors and quaternions built on libfixmath Q16.16 values. |
 
 <a id="purpose-quaternions"></a>
 ## Quaternions
@@ -32,71 +32,999 @@ Rotation representation, quaternion composition and interpolation.
 | `m`, `M` | Rotation matrix; `m` is input to the cglm conversion; in linmath, `M` is output for `mat4x4_from_quat` or input for `quat_from_mat4x4`. |
 | `dest`, `R` | Destination; `glms_*` returns the corresponding structure by value. |
 
-- [`math\linear\euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L16656) — creates NEW quaternion using rotation angles and does rotations in x y z order (roll pitch yaw)
-- [`math\linear\euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L16661) — creates NEW quaternion using rotation angles and does rotations in x y z order in left hand (roll pitch yaw)
-- [`math\linear\euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L16666) — creates NEW quaternion using rotation angles and does rotations in x y z order in right hand (roll pitch yaw)
-- [`math\linear\euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L16676) — creates NEW quaternion using rotation angles and does rotations in x z y order (roll yaw pitch)
-- [`math\linear\euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L16681) — creates NEW quaternion using rotation angles and does rotations in x z y order in left hand (roll yaw pitch)
-- [`math\linear\euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L16686) — creates NEW quaternion using rotation angles and does rotations in x z y order in right hand (roll yaw pitch)
-- [`math\linear\euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L16696) — creates NEW quaternion using rotation angles and does rotations in y x z order (pitch roll yaw)
-- [`math\linear\euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L16701) — creates NEW quaternion using rotation angles and does rotations in y x z order in left hand (pitch roll yaw)
-- [`math\linear\euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L16706) — creates NEW quaternion using rotation angles and does rotations in y x z order in right hand (pitch roll yaw)
-- [`math\linear\euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L16716) — creates NEW quaternion using rotation angles and does rotations in y z x order (pitch yaw roll)
-- [`math\linear\euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L16721) — creates NEW quaternion using rotation angles and does rotations in y z x order in left hand (pitch yaw roll)
-- [`math\linear\euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L16726) — creates NEW quaternion using rotation angles and does rotations in y z x order in right hand (pitch yaw roll)
-- [`math\linear\euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L16736) — creates NEW quaternion using rotation angles and does rotations in z x y order (yaw roll pitch)
-- [`math\linear\euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L16741) — creates NEW quaternion using rotation angles and does rotations in z x y order in left hand (yaw roll pitch)
-- [`math\linear\euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L16746) — creates NEW quaternion using rotation angles and does rotations in z x y order in right hand (yaw roll pitch)
-- [`math\linear\euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L16756) — creates NEW quaternion using rotation angles and does rotations in z y x order (yaw pitch roll)
-- [`math\linear\euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L16761) — creates NEW quaternion using rotation angles and does rotations in z y x order in left hand (yaw pitch roll)
-- [`math\linear\euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L16766) — creates NEW quaternion using rotation angles and does rotations in z y x order in right hand (yaw pitch roll)
-- [`math\linear\mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L17992) — convert mat3 to quaternion
-- [`math\linear\mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18002) — convert mat4's rotation part to quaternion
-- [`math\linear\quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L19449) — convert quaternion to mat3
-- [`math\linear\quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L19454) — convert quaternion to mat3 (transposed)
-- [`math\linear\quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L19459) — convert quaternion to mat4
-- [`math\linear\quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L19464) — convert quaternion to mat4 (transposed)
-- [`math\linear\glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L16781)
-- [`math\linear\glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L16791)
-- [`math\linear\glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L16801)
-- [`math\linear\glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L16811)
-- [`math\linear\glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L16821)
-- [`math\linear\glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L16831)
-- [`math\linear\glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L17972)
-- [`math\linear\glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L17982)
-- [`math\linear\glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L19394)
-- [`math\linear\glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L19399)
-- [`math\linear\glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L19404)
-- [`math\linear\glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L19409)
-- [`math\linear\glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L16513) — creates NEW quaternion using rotation angles and does rotations in x y z order (roll pitch yaw)
-- [`math\linear\glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L16518) — creates NEW quaternion using rotation angles and does rotations in x y z order in left hand (roll pitch yaw)
-- [`math\linear\glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L16523) — creates NEW quaternion using rotation angles and does rotations in x y z order in right hand (roll pitch yaw)
-- [`math\linear\glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L16533) — creates NEW quaternion using rotation angles and does rotations in x z y order (roll yaw pitch)
-- [`math\linear\glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L16538) — creates NEW quaternion using rotation angles and does rotations in x z y order in left hand (roll yaw pitch)
-- [`math\linear\glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L16543) — creates NEW quaternion using rotation angles and does rotations in x z y order in right hand (roll yaw pitch)
-- [`math\linear\glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L16553) — creates NEW quaternion using rotation angles and does rotations in y x z order (pitch roll yaw)
-- [`math\linear\glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L16558) — creates NEW quaternion using rotation angles and does rotations in y x z order in left hand (pitch roll yaw)
-- [`math\linear\glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L16563) — creates NEW quaternion using rotation angles and does rotations in y x z order in right hand (pitch roll yaw)
-- [`math\linear\glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L16573) — creates NEW quaternion using rotation angles and does rotations in y z x order (pitch yaw roll)
-- [`math\linear\glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L16578) — creates NEW quaternion using rotation angles and does rotations in y z x order in left hand (pitch yaw roll)
-- [`math\linear\glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L16583) — creates NEW quaternion using rotation angles and does rotations in y z x order in right hand (pitch yaw roll)
-- [`math\linear\glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L16593) — creates NEW quaternion using rotation angles and does rotations in z x y order (yaw roll pitch)
-- [`math\linear\glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L16598) — creates NEW quaternion using rotation angles and does rotations in z x y order in left hand (yaw roll pitch)
-- [`math\linear\glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L16603) — creates NEW quaternion using rotation angles and does rotations in z x y order in right hand (yaw roll pitch)
-- [`math\linear\glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L16613) — creates NEW quaternion using rotation angles and does rotations in z y x order (yaw pitch roll)
-- [`math\linear\glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L16618) — creates NEW quaternion using rotation angles and does rotations in z y x order in left hand (yaw pitch roll)
-- [`math\linear\glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L16623) — creates NEW quaternion using rotation angles and does rotations in z y x order in right hand (yaw pitch roll)
-- [`math\linear\glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L17623)
-- [`math\linear\glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L17648)
-- [`math\linear\glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L19298)
-- [`math\linear\glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L19303)
-- [`math\linear\glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L19308)
-- [`math\linear\glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L19313)
-- [`math\linear\mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L41147)
-- [`math\linear\mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L41170)
-- [`math\linear\qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L40312)
-- [`math\linear\quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L41236)
+- [`math\linear\euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L24504)
 
+  creates NEW quaternion using rotation angles and does rotations in x y z order (roll pitch yaw)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_xyz_quat(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:479](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L479) · [euler.h:488](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L488)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5cc68970f63f084b).
+
+- [`math\linear\euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24511)
+
+  creates NEW quaternion using rotation angles and does rotations in x y z order in left hand (roll pitch yaw)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_xyz_quat_lh(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_lh.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_lh.h#L29) · [euler_to_quat_lh.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_lh.h#L38)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_520ad81c885f1789).
+
+- [`math\linear\euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24518)
+
+  creates NEW quaternion using rotation angles and does rotations in x y z order in right hand (roll pitch yaw)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_xyz_quat_rh(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_rh.h:28](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_rh.h#L28) · [euler_to_quat_rh.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_rh.h#L37)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_adcca001cadef739).
+
+- [`math\linear\euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L24525)
+
+  creates NEW quaternion using rotation angles and does rotations in x z y order (roll yaw pitch)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_xzy_quat(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:496](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L496) · [euler.h:505](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L505)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9f1ab7b668b0d176).
+
+- [`math\linear\euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24532)
+
+  creates NEW quaternion using rotation angles and does rotations in x z y order in left hand (roll yaw pitch)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_xzy_quat_lh(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_lh.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_lh.h#L52) · [euler_to_quat_lh.h:61](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_lh.h#L61)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a9b8668959b9b276).
+
+- [`math\linear\euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24539)
+
+  creates NEW quaternion using rotation angles and does rotations in x z y order in right hand (roll yaw pitch)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_xzy_quat_rh(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_rh.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_rh.h#L52) · [euler_to_quat_rh.h:61](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_rh.h#L61)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d36b4965920d0bf7).
+
+- [`math\linear\euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L24546)
+
+  creates NEW quaternion using rotation angles and does rotations in y x z order (pitch roll yaw)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_yxz_quat(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:513](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L513) · [euler.h:522](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L522)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4672d5e95e34096a).
+
+- [`math\linear\euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24553)
+
+  creates NEW quaternion using rotation angles and does rotations in y x z order in left hand (pitch roll yaw)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_yxz_quat_lh(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_lh.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_lh.h#L75) · [euler_to_quat_lh.h:84](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_lh.h#L84)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_06be3bccca7a5d6b).
+
+- [`math\linear\euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24560)
+
+  creates NEW quaternion using rotation angles and does rotations in y x z order in right hand (pitch roll yaw)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_yxz_quat_rh(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_rh.h:76](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_rh.h#L76) · [euler_to_quat_rh.h:85](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_rh.h#L85)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_af7b9c1e496d6036).
+
+- [`math\linear\euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L24567)
+
+  creates NEW quaternion using rotation angles and does rotations in y z x order (pitch yaw roll)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_yzx_quat(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:530](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L530) · [euler.h:539](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L539)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e67f12b7ff3cfdd2).
+
+- [`math\linear\euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24574)
+
+  creates NEW quaternion using rotation angles and does rotations in y z x order in left hand (pitch yaw roll)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_yzx_quat_lh(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_lh.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_lh.h#L98) · [euler_to_quat_lh.h:107](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_lh.h#L107)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_38fefed19067fe81).
+
+- [`math\linear\euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24581)
+
+  creates NEW quaternion using rotation angles and does rotations in y z x order in right hand (pitch yaw roll)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_yzx_quat_rh(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_rh.h:99](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_rh.h#L99) · [euler_to_quat_rh.h:108](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_rh.h#L108)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_739f0fb394a05eeb).
+
+- [`math\linear\euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L24588)
+
+  creates NEW quaternion using rotation angles and does rotations in z x y order (yaw roll pitch)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_zxy_quat(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:547](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L547) · [euler.h:556](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L556)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_18534006e19f34d4).
+
+- [`math\linear\euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24595)
+
+  creates NEW quaternion using rotation angles and does rotations in z x y order in left hand (yaw roll pitch)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_zxy_quat_lh(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_lh.h:121](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_lh.h#L121) · [euler_to_quat_lh.h:130](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_lh.h#L130)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1b437f6a00f46ba9).
+
+- [`math\linear\euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24602)
+
+  creates NEW quaternion using rotation angles and does rotations in z x y order in right hand (yaw roll pitch)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_zxy_quat_rh(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_rh.h:123](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_rh.h#L123) · [euler_to_quat_rh.h:132](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_rh.h#L132)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8047b544ff5cc286).
+
+- [`math\linear\euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L24609)
+
+  creates NEW quaternion using rotation angles and does rotations in z y x order (yaw pitch roll)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_zyx_quat(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:564](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L564) · [euler.h:573](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L573)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6787b8827efbbb79).
+
+- [`math\linear\euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24616)
+
+  creates NEW quaternion using rotation angles and does rotations in z y x order in left hand (yaw pitch roll)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_zyx_quat_lh(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_lh.h:144](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_lh.h#L144) · [euler_to_quat_lh.h:153](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_lh.h#L153)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9a1ee5aab9f8ca0b).
+
+- [`math\linear\euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24623)
+
+  creates NEW quaternion using rotation angles and does rotations in z y x order in right hand (yaw pitch roll)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\euler_zyx_quat_rh(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_rh.h:146](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_rh.h#L146) · [euler_to_quat_rh.h:155](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/handed/euler_to_quat_rh.h#L155)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_58cfa58aca0f2e71).
+
+- [`math\linear\mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L19661)
+
+  convert mat3 to quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\mat3_quat(m := input_m; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat3.h:259](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3.h#L259) · [mat3.h:267](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3.h#L267)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2891b2d1dcb18843).
+
+- [`math\linear\mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L21258)
+
+  convert mat4's rotation part to quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\mat4_quat(m := input_m; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat4.h:442](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4.h#L442) · [mat4.h:450](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4.h#L450)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_72d92d38732c369a).
+
+- [`math\linear\quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L26191)
+
+  convert quaternion to mat3
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_mat3(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:570](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L570) · [quat.h:578](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L578)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_601240f3797aa9c5).
+
+- [`math\linear\quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L26198)
+
+  convert quaternion to mat3 (transposed)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_mat3t(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:609](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L609) · [quat.h:617](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L617)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ccaa736cfbe1b031).
+
+- [`math\linear\quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L26222)
+
+  convert quaternion to mat4
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_mat4(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:476](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L476) · [quat.h:484](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L484)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_436a9d086d2afb2f).
+
+- [`math\linear\quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L26229)
+
+  convert quaternion to mat4 (transposed)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_mat4t(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:523](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L523) · [quat.h:531](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L531)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3c0c42f62f4ec091).
+
+- [`math\linear\glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L24629)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_euler_xyz_quat(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/euler.h#L54)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0a4b3c12c8c4aeb7).
+
+- [`math\linear\glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L24635)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_euler_xzy_quat(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/euler.h#L58)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_77646948f55772d6).
+
+- [`math\linear\glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L24641)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_euler_yxz_quat(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/euler.h#L62)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b84d30bb795f9207).
+
+- [`math\linear\glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L24647)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_euler_yzx_quat(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:66](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/euler.h#L66)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0c58e0b8b60414ba).
+
+- [`math\linear\glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L24653)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_euler_zxy_quat(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/euler.h#L70)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e623a712fe63a2f).
+
+- [`math\linear\glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L24659)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_euler_zyx_quat(angles := input_angles; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/euler.h#L74)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f14decc153f00689).
+
+- [`math\linear\glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L19654)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_mat3_quat(m := input_m; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat3.h:57](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L57)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5f108a5817d1cad5).
+
+- [`math\linear\glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L21251)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_mat4_quat(m := input_m; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat4.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L78)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4039ebd3b06ff369).
+
+- [`math\linear\glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L26178)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_mat3(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:114](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L114)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5b6c164fef0dcd09).
+
+- [`math\linear\glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L26184)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_mat3t(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:118](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L118)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3b709f5e3f097bf6).
+
+- [`math\linear\glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L26209)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_mat4(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:106](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L106)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1a49a4cee849aafd).
+
+- [`math\linear\glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L26215)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_mat4t(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:110](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L110)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fa48fe179174b278).
+
+- [`math\linear\glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L13628)
+
+  creates NEW quaternion using rotation angles and does rotations in x y z order (roll pitch yaw)
+
+  **Result:** quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_xyz_quat(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:158](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L158) · [euler.h:167](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L167)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ca6d7ea73e0264c2).
+
+- [`math\linear\glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13634)
+
+  creates NEW quaternion using rotation angles and does rotations in x y z order in left hand (roll pitch yaw)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_xyz_quat_lh(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_lh.h:24](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_lh.h#L24) · [euler_to_quat_lh.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_lh.h#L33)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_60883d9cc5479a0a).
+
+- [`math\linear\glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13640)
+
+  creates NEW quaternion using rotation angles and does rotations in x y z order in right hand (roll pitch yaw)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_xyz_quat_rh(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_rh.h:24](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_rh.h#L24) · [euler_to_quat_rh.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_rh.h#L33)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ecb44a618ae34dc1).
+
+- [`math\linear\glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L13647)
+
+  creates NEW quaternion using rotation angles and does rotations in x z y order (roll yaw pitch)
+
+  **Result:** quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_xzy_quat(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:173](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L173) · [euler.h:182](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L182)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f8dc8dbc9f408a02).
+
+- [`math\linear\glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13653)
+
+  creates NEW quaternion using rotation angles and does rotations in x z y order in left hand (roll yaw pitch)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_xzy_quat_lh(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_lh.h:39](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_lh.h#L39) · [euler_to_quat_lh.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_lh.h#L48)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7c398a63d10d1cc8).
+
+- [`math\linear\glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13659)
+
+  creates NEW quaternion using rotation angles and does rotations in x z y order in right hand (roll yaw pitch)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_xzy_quat_rh(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_rh.h:39](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_rh.h#L39) · [euler_to_quat_rh.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_rh.h#L48)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ad7544c43f12e498).
+
+- [`math\linear\glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L13666)
+
+  creates NEW quaternion using rotation angles and does rotations in y x z order (pitch roll yaw)
+
+  **Result:** quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_yxz_quat(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:188](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L188) · [euler.h:197](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L197)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_40e9b3b86c9700c0).
+
+- [`math\linear\glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13672)
+
+  creates NEW quaternion using rotation angles and does rotations in y x z order in left hand (pitch roll yaw)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_yxz_quat_lh(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_lh.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_lh.h#L54) · [euler_to_quat_lh.h:63](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_lh.h#L63)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_93b005c80bbb85ca).
+
+- [`math\linear\glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13678)
+
+  creates NEW quaternion using rotation angles and does rotations in y x z order in right hand (pitch roll yaw)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_yxz_quat_rh(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_rh.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_rh.h#L54) · [euler_to_quat_rh.h:63](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_rh.h#L63)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b3f7b5a3c6248f9a).
+
+- [`math\linear\glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L13685)
+
+  creates NEW quaternion using rotation angles and does rotations in y z x order (pitch yaw roll)
+
+  **Result:** quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_yzx_quat(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:203](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L203) · [euler.h:212](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L212)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_424bc2d493483310).
+
+- [`math\linear\glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13691)
+
+  creates NEW quaternion using rotation angles and does rotations in y z x order in left hand (pitch yaw roll)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_yzx_quat_lh(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_lh.h:69](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_lh.h#L69) · [euler_to_quat_lh.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_lh.h#L78)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_afe7186f3bb8571c).
+
+- [`math\linear\glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13697)
+
+  creates NEW quaternion using rotation angles and does rotations in y z x order in right hand (pitch yaw roll)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_yzx_quat_rh(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_rh.h:69](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_rh.h#L69) · [euler_to_quat_rh.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_rh.h#L78)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_36514bef5cd85b85).
+
+- [`math\linear\glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L13704)
+
+  creates NEW quaternion using rotation angles and does rotations in z x y order (yaw roll pitch)
+
+  **Result:** quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_zxy_quat(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:218](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L218) · [euler.h:227](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L227)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a7d1402db1cdf4cc).
+
+- [`math\linear\glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13710)
+
+  creates NEW quaternion using rotation angles and does rotations in z x y order in left hand (yaw roll pitch)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_zxy_quat_lh(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_lh.h:84](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_lh.h#L84) · [euler_to_quat_lh.h:93](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_lh.h#L93)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2dee99c035fbc914).
+
+- [`math\linear\glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13716)
+
+  creates NEW quaternion using rotation angles and does rotations in z x y order in right hand (yaw roll pitch)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_zxy_quat_rh(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_rh.h:84](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_rh.h#L84) · [euler_to_quat_rh.h:93](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_rh.h#L93)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1014db6f8e011952).
+
+- [`math\linear\glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L13723)
+
+  creates NEW quaternion using rotation angles and does rotations in z y x order (yaw pitch roll)
+
+  **Result:** quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_zyx_quat(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler.h:233](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L233) · [euler.h:242](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/euler.h#L242)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e764c9a2d837840b).
+
+- [`math\linear\glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13729)
+
+  creates NEW quaternion using rotation angles and does rotations in z y x order in left hand (yaw pitch roll)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_zyx_quat_lh(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_lh.h:99](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_lh.h#L99) · [euler_to_quat_lh.h:108](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_lh.h#L108)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_78cc827869811a50).
+
+- [`math\linear\glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13735)
+
+  creates NEW quaternion using rotation angles and does rotations in z y x order in right hand (yaw pitch roll)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_euler_zyx_quat_rh(angles := input_angles)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [euler_to_quat_rh.h:99](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_rh.h#L99) · [euler_to_quat_rh.h:108](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/handed/euler_to_quat_rh.h#L108)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b048dd313b436db9).
+
+- [`math\linear\glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L10601)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_mat3_quat(m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat3.h:191](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L191)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9cec871dbe91a489).
+
+- [`math\linear\glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L11173)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_mat4_quat(m := input_m)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [mat4.h:300](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L300)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_07246ab4ba66c73c).
+
+- [`math\linear\glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L15597)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_mat3(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:372](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L372)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_63c2794ec8edc8cd).
+
+- [`math\linear\glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L15602)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_mat3t(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:386](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L386)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_260c2f6f033f02c3).
+
+- [`math\linear\glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L15611)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_mat4(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:344](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L344)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_967c49506bfe9f00).
+
+- [`math\linear\glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L15616)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_mat4t(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:358](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L358)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f44acaa118584523).
+
+- [`math\linear\mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L31862)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\linmath\mat4x4_from_quat(M := input_M; q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [linmath.h:502](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L502)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_7548bf46b7a529f0).
+
+- [`math\linear\mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L31759)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\linmath\mat4x4o_mul_quat(R := input_R; M := input_M; q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [linmath.h:532](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L532)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_eb29e7bbed411826).
+
+- [`math\linear\qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L31223)
+
+  Unit quaternion to rotation matrix
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\qf16_to_matrix(dest := input_dest; q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixquat.c:123](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.c#L123) · [fixquat.h:52](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L52)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_e895db2fac699dbc).
+
+- [`math\linear\quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L31979)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\linmath\quat_from_mat4x4(q := input_q; M := input_M)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [linmath.h:546](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L546)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_3ac1e07691cec9fe).
 
 <a id="family-arithmetic"></a>
 ### Arithmetic
@@ -108,68 +1036,921 @@ Rotation representation, quaternion composition and interpolation.
 | `angle`, `axis`, `x`, `y`, `z` | The axis is a vector or three components; the rotation angle is in radians. |
 | `s`, `power`, `weight` | Scale, exponent or averaging weight; in `qf16_*` these values are also Q16.16. |
 
-- [`math\linear\quat`](../../docs/core_catalog/bindings/math.lm2#L10900) — creates NEW quaternion with individual axis components
-- [`math\linear\quat_add`](../../docs/core_catalog/bindings/math.lm2#L18837) — add (componentwise) two quaternions and store result in dest
-- [`math\linear\quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L19424)
-- [`math\linear\quat_dot`](../../docs/core_catalog/bindings/math.lm2#L18810) — dot product of two quaternion
-- [`math\linear\quat_imag`](../../docs/core_catalog/bindings/math.lm2#L19434) — returns imaginary part of quaternion
-- [`math\linear\quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L19338) — returns length of imaginary part of quaternion
-- [`math\linear\quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L19439) — returns normalized imaginary part of quaternion
-- [`math\linear\quat_inv`](../../docs/core_catalog/bindings/math.lm2#L19444) — inverse of non-zero quaternion
-- [`math\linear\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L18842) — multiplies two quaternion and stores result in dest this is also called Hamilton Product
-- [`math\linear\quat_norm`](../../docs/core_catalog/bindings/math.lm2#L19343) — returns norm (magnitude) of quaternion
-- [`math\linear\quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L19348)
-- [`math\linear\quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L19469) — normalize quaternion and store result in dest
-- [`math\linear\quat_real`](../../docs/core_catalog/bindings/math.lm2#L19353) — returns real part of quaternion
-- [`math\linear\quat_sub`](../../docs/core_catalog/bindings/math.lm2#L18847) — subtract (componentwise) two quaternions and store result in dest
-- [`math\linear\quatv`](../../docs/core_catalog/bindings/math.lm2#L11306) — creates NEW quaternion with axis vector
-- [`math\linear\versor_print`](../../docs/core_catalog/bindings/math.lm2#L13230)
-- [`math\linear\glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L10895)
-- [`math\linear\glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L18822)
-- [`math\linear\glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L19369)
-- [`math\linear\glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L18785)
-- [`math\linear\glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L19379)
-- [`math\linear\glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L19248)
-- [`math\linear\glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L19384)
-- [`math\linear\glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L19389)
-- [`math\linear\glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L18827)
-- [`math\linear\glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L19253)
-- [`math\linear\glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L19258)
-- [`math\linear\glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L19414)
-- [`math\linear\glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L19263)
-- [`math\linear\glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L18832)
-- [`math\linear\glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L11301)
-- [`math\linear\glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L13160)
-- [`math\linear\glms_quat`](../../docs/core_catalog/bindings/math.lm2#L8157) — creates NEW quaternion with individual axis components
-- [`math\linear\glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L16934)
-- [`math\linear\glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L18790)
-- [`math\linear\glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L19278)
-- [`math\linear\glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L18795)
-- [`math\linear\glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L19283)
-- [`math\linear\glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L19288)
-- [`math\linear\glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L19293)
-- [`math\linear\glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L18800)
-- [`math\linear\glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L19318)
-- [`math\linear\glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L19323)
-- [`math\linear\glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L18805)
-- [`math\linear\glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L9138) — creates NEW quaternion with axis vector
-- [`math\linear\glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L13195)
-- [`math\linear\qf16_add`](../../docs/core_catalog/bindings/math.lm2#L40324)
-- [`math\linear\qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L40136)
-- [`math\linear\qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L40302)
-- [`math\linear\qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L40091)
-- [`math\linear\qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L40375)
-- [`math\linear\qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L40108)
-- [`math\linear\qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L40329)
-- [`math\linear\qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L40096)
-- [`math\linear\qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L40364)
-- [`math\linear\qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L40307)
-- [`math\linear\qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L40079)
-- [`math\linear\qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L40424)
-- [`math\linear\quat_conj`](../../docs/core_catalog/bindings/math.lm2#L41348)
-- [`math\linear\linmath\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L41337)
-- [`math\linear\quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L41360)
+- [`math\linear\quat`](../../docs/core_catalog/bindings/math.lm2#L26446)
 
+  creates NEW quaternion with individual axis components
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat(q := input_q; angle := input_angle; x := input_x; y := input_y; z := input_z)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:168](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L168) · [quat.h:179](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L179)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e1c4aa760e8e4f41).
+
+- [`math\linear\quat_add`](../../docs/core_catalog/bindings/math.lm2#L15371)
+
+  add (componentwise) two quaternions and store result in dest
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_add(p := input_p; q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:340](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L340) · [quat.h:349](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L349)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ca160fc41977cfbe).
+
+- [`math\linear\quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L15440)
+
+  conjugate of quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_conjugate(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:313](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L313) · [quat.h:321](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L321)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9a5014f58a3d44c6).
+
+- [`math\linear\quat_dot`](../../docs/core_catalog/bindings/math.lm2#L15405)
+
+  dot product of two quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_dot(p := input_p; q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:301](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L301) · [quat.h:309](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L309)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0fb1c52a043878ce).
+
+- [`math\linear\quat_imag`](../../docs/core_catalog/bindings/math.lm2#L26266)
+
+  returns imaginary part of quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_imag(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:377](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L377) · [quat.h:385](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L385)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e85f0f0528cfc895).
+
+- [`math\linear\quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L15497)
+
+  returns length of imaginary part of quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_imaglen(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:402](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L402) · [quat.h:409](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L409)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d746cf5d218f0b88).
+
+- [`math\linear\quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L26273)
+
+  returns normalized imaginary part of quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_imagn(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:391](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L391) · [quat.h:398](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L398)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d98c24d7919ef645).
+
+- [`math\linear\quat_inv`](../../docs/core_catalog/bindings/math.lm2#L15454)
+
+  inverse of non-zero quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_inv(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:326](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L326) · [quat.h:334](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L334)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_36b1028e2bc2d4d3).
+
+- [`math\linear\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L15379)
+
+  multiplies two quaternion and stores result in dest this is also called Hamilton Product
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_mul(p := input_p; q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:441](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L441) · [quat.h:455](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L455)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f32378c5153e06ba).
+
+- [`math\linear\quat_norm`](../../docs/core_catalog/bindings/math.lm2#L15503)
+
+  returns norm (magnitude) of quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_norm(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:227](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L227) · [quat.h:234](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L234)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9f429ccdb72066dd).
+
+- [`math\linear\quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L15534)
+
+  Macros: GLM_QUAT_IDENTITY_INIT GLM_QUAT_IDENTITY
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_normalize(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:8](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L8) · [quat.h:79](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L79)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2bcd857a0f165e19).
+
+- [`math\linear\quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L15461)
+
+  normalize quaternion and store result in dest
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_normalize_to(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:238](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L238) · [quat.h:246](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L246)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e398760657ccb109).
+
+- [`math\linear\quat_real`](../../docs/core_catalog/bindings/math.lm2#L15509)
+
+  returns real part of quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_real(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:366](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L366) · [quat.h:373](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L373)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_79dc5992ac0e3ac6).
+
+- [`math\linear\quat_sub`](../../docs/core_catalog/bindings/math.lm2#L15387)
+
+  subtract (componentwise) two quaternions and store result in dest
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_sub(p := input_p; q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:353](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L353) · [quat.h:362](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L362)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a0ab32a4e8c54fe8).
+
+- [`math\linear\quatv`](../../docs/core_catalog/bindings/math.lm2#L26419)
+
+  creates NEW quaternion with axis vector
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quatv(q := input_q; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:143](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L143) · [quat.h:152](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L152)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7ca60dc0dc2b0f5f).
+
+- [`math\linear\versor_print`](../../docs/core_catalog/bindings/math.lm2#L26167)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\versor_print(vec := input_vec; ostream := input_ostream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [io.h:367](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/io.h#L367)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ffdc56f44d3a94cf).
+
+- [`math\linear\glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L26436)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat(q := input_q; angle := input_angle; x := input_x; y := input_y; z := input_z)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L30)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dd9e74b49789275f).
+
+- [`math\linear\glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L15349)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_add(p := input_p; q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L70)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b7eee6d3d1dda7bd).
+
+- [`math\linear\glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L15415)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_conjugate(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L62)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_507ae540379321c8).
+
+- [`math\linear\glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L15398)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_dot(p := input_p; q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L58)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7fe5de6ea41a5b08).
+
+- [`math\linear\glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L26246)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_imag(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L82)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e94cb97383bed6ae).
+
+- [`math\linear\glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L15475)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_imaglen(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:90](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L90)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7a00d89b2b68648c).
+
+- [`math\linear\glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L26252)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_imagn(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L86)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_984bbebe6f0d0d58).
+
+- [`math\linear\glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L15427)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_inv(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:66](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L66)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8035cb5e165a2256).
+
+- [`math\linear\glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L15356)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_mul(p := input_p; q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L102)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_664ade40271e54e0).
+
+- [`math\linear\glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L15480)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_norm(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:46](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L46)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_21000115198cfa6c).
+
+- [`math\linear\glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L15522)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_normalize(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L54)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_883204ad1ece2bf2).
+
+- [`math\linear\glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L15433)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_normalize_to(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L50)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_52342a2088f32a64).
+
+- [`math\linear\glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L15485)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_real(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L78)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e14bd5a5df286067).
+
+- [`math\linear\glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L15363)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_sub(p := input_p; q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L74)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ede08e9a1d08d797).
+
+- [`math\linear\glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L26411)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quatv(q := input_q; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L34)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2364eb0bea04e09d).
+
+- [`math\linear\glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L26161)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_versor_print(vec := input_vec; ostream := input_ostream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [io.h:40](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/io.h#L40)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_edfc0418b0fe7670).
+
+- [`math\linear\glms_quat`](../../docs/core_catalog/bindings/math.lm2#L15776)
+
+  creates NEW quaternion with individual axis components
+
+  **Result:** quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat(angle := input_angle; x := input_x; y := input_y; z := input_z)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:139](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L139) · [quat.h:150](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L150)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f8bbde799de9ef3d).
+
+- [`math\linear\glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L7811)
+
+  makes given quat to identity
+
+  **Result:** identity quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L75) · [quat.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L82)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c1bb7fe7d6f690ad).
+
+- [`math\linear\glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L15546)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_add(p := input_p; q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:246](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L246)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ef6d5a191f0760d7).
+
+- [`math\linear\glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L15578)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_conjugate(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:217](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L217)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_886848ba0dcd36bc).
+
+- [`math\linear\glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L15569)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_dot(p := input_p; q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:205](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L205)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a2194da480cfece9).
+
+- [`math\linear\glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L15644)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_imaglen(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:287](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L287)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_321055e187cd32af).
+
+- [`math\linear\glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L15630)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_imagn(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:274](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L274)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e8ed1c3180df3a7e).
+
+- [`math\linear\glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L15583)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_inv(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:231](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L231)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1da69383a1faec1b).
+
+- [`math\linear\glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L15552)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_mul(p := input_p; q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:330](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L330)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f1dfb4bea85271b7).
+
+- [`math\linear\glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L15649)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_norm(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:178](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L178)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3a9d8bddc013282b).
+
+- [`math\linear\glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L15588)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_normalize(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:190](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L190)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_62d00984a0a2f64f).
+
+- [`math\linear\glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L15558)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_sub(p := input_p; q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:261](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L261)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_15cf092a9349e356).
+
+- [`math\linear\glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L26920)
+
+  creates NEW quaternion with axis vector
+
+  **Result:** quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quatv(angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:124](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L124) · [quat.h:133](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L133)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b47cf99c93a03516).
+
+- [`math\linear\glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L26483)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_versor_print(vec := input_vec; ostream := input_ostream)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [io.h:91](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/io.h#L91)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9c8091135693e8b4).
+
+- [`math\linear\qf16_add`](../../docs/core_catalog/bindings/math.lm2#L31307)
+
+  Add two quaternions, dest = q + r
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\qf16_add(dest := input_dest; q := input_q; r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixquat.h:23](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L23) · [fixquat.h:24](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L24)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_7e5420bcffd72436).
+
+- [`math\linear\qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L31332)
+
+  Weighted average of two quaternions Think of it as q = w * q1 + (1 - w) * q2, but the internal algorithm considers attitudes.
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\qf16_avg(dest := input_dest; q1 := input_q1; q2 := input_q2; weight := input_weight)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixquat.c:87](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.c#L87) · [fixquat.h:44](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L44)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_2449dd299436a853).
+
+- [`math\linear\qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L31251)
+
+  Conjugate of quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\qf16_conj(dest := input_dest; q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixquat.c:4](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.c#L4) · [fixquat.h:17](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L17)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_424ff4a7a943b459).
+
+- [`math\linear\qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L31285)
+
+  Divide quaternion by scalar
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\qf16_div_s(dest := input_dest; q := input_q; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixquat.c:42](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.c#L42) · [fixquat.h:29](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L29)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_0d7ed99fafeb573e).
+
+- [`math\linear\qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L30911)
+
+  Dot product of two quaternions
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\qf16_dot(q := input_q; r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixquat.h:32](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L32) · [fixquat.h:33](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L33)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_b8b10c164bbc214e).
+
+- [`math\linear\qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L31358)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\qf16_from_v3d(q := input_q; v := input_v; a := input_a)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixquat.h:58](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L58)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_caf67d397fb6d1ba).
+
+- [`math\linear\qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L31315)
+
+  Multiply two quaternions, dest = q * r.
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\qf16_mul(dest := input_dest; q := input_q; r := input_r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixquat.c:13](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.c#L13) · [fixquat.h:20](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L20)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_8ec9bb6f01782916).
+
+- [`math\linear\qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L31293)
+
+  Multiply quaternion by scalar
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\qf16_mul_s(dest := input_dest; q := input_q; s := input_s)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixquat.c:33](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.c#L33) · [fixquat.h:26](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L26)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_7c4add17fbb1e0a8).
+
+- [`math\linear\qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L30899)
+
+  Quaternion norm
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\qf16_norm(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixquat.c:56](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.c#L56) · [fixquat.h:35](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L35)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_5ca2106055515a97).
+
+- [`math\linear\qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L31258)
+
+  Normalize quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\qf16_normalize(dest := input_dest; q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixquat.c:62](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.c#L62) · [fixquat.h:38](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L38)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_ab3d6b934ae953d0).
+
+- [`math\linear\qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L31272)
+
+  Quaternion power (exponentation)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\qf16_pow(dest := input_dest; q := input_q; power := input_power)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixquat.c:68](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.c#L68) · [fixquat.h:41](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L41)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_f7e0c40787bdfe37).
+
+- [`math\linear\qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L31448)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\qf16_to_v3d(v := input_v; q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixquat.h:66](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L66)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_0080df7c5e529414).
+
+- [`math\linear\quat_conj`](../../docs/core_catalog/bindings/math.lm2#L31990)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\linmath\quat_conj(r := input_r; q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [linmath.h:467](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L467)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_0c6ed2899402f2dd).
+
+- [`math\linear\linmath\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L32003)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\linmath\quat_mul(r := input_r; p := input_p; q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [linmath.h:454](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L454)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_820f9701500fc647).
+
+- [`math\linear\quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L32097)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\linmath\quat_mul_vec3(r := input_r; q := input_q; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [linmath.h:482](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L482)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_2dbf83450b655fa5).
 
 <a id="family-rotation"></a>
 ### Rotation
@@ -182,40 +1963,491 @@ Rotation representation, quaternion composition and interpolation.
 | `angle` | Rotation angle in radians. |
 | `dest`, `r` | Resulting vector, quaternion or matrix of the appropriate type. |
 
-- [`math\linear\quat_angle`](../../docs/core_catalog/bindings/math.lm2#L19328) — returns angle of quaternion
-- [`math\linear\quat_axis`](../../docs/core_catalog/bindings/math.lm2#L19419)
-- [`math\linear\quat_for`](../../docs/core_catalog/bindings/math.lm2#L17012) — creates look rotation quaternion
-- [`math\linear\quat_forp`](../../docs/core_catalog/bindings/math.lm2#L17483) — creates look rotation quaternion using source and destination positions p suffix stands for position
-- [`math\linear\quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L16147) — compute quaternion rotating vector A to vector B
-- [`math\linear\quat_look`](../../docs/core_catalog/bindings/math.lm2#L17441) — creates view matrix using quaternion as camera orientation
-- [`math\linear\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18040) — rotate existing transform matrix using quaternion
-- [`math\linear\quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18062) — rotate existing transform matrix using quaternion at pivot point
-- [`math\linear\quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18067) — rotate NEW transform matrix using quaternion at pivot point
-- [`math\linear\quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L19503) — rotate vector using using quaternion
-- [`math\linear\glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L19238)
-- [`math\linear\glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L19364)
-- [`math\linear\glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L17007)
-- [`math\linear\glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L17478)
-- [`math\linear\glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L15322)
-- [`math\linear\glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L17436)
-- [`math\linear\glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18035)
-- [`math\linear\glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18744)
-- [`math\linear\glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18052)
-- [`math\linear\glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L17453)
-- [`math\linear\glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L19268)
-- [`math\linear\glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L19273)
-- [`math\linear\glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L16995)
-- [`math\linear\glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L17465)
-- [`math\linear\glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L14678)
-- [`math\linear\glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L17424)
-- [`math\linear\glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18023)
-- [`math\linear\glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18057)
-- [`math\linear\glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L19480)
-- [`math\linear\glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L19491)
-- [`math\linear\qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L40050)
-- [`math\linear\qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L40354)
-- [`math\linear\linmath\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L40961)
+- [`math\linear\quat_angle`](../../docs/core_catalog/bindings/math.lm2#L15491)
 
+  returns angle of quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_angle(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:413](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L413) · [quat.h:420](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L420)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_10e69ae1930261cc).
+
+- [`math\linear\quat_axis`](../../docs/core_catalog/bindings/math.lm2#L26259)
+
+  axis of quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_axis(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:429](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L429) · [quat.h:437](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L437)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5b1101405642b4ec).
+
+- [`math\linear\quat_for`](../../docs/core_catalog/bindings/math.lm2#L24328)
+
+  creates look rotation quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_for(dir := input_dir; up := input_up; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:810](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L810) · [quat.h:819](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L819)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_585c336c1b7c3470).
+
+- [`math\linear\quat_forp`](../../docs/core_catalog/bindings/math.lm2#L24250)
+
+  creates look rotation quaternion using source and destination positions p suffix stands for position
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_forp(from := input_from; to := input_to; up := input_up; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:833](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L833) · [quat.h:844](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L844)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_657527918721db07).
+
+- [`math\linear\quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L24308)
+
+  compute quaternion rotating vector A to vector B
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_from_vecs(a := input_a; b := input_b; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:196](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L196) · [quat.h:205](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L205)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4ec9f48341c9cbba).
+
+- [`math\linear\quat_look`](../../docs/core_catalog/bindings/math.lm2#L24680)
+
+  creates view matrix using quaternion as camera orientation
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_look(eye := input_eye; ori := input_ori; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:792](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L792) · [quat.h:801](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L801)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3c53974077fff667).
+
+- [`math\linear\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L21279)
+
+  rotate existing transform matrix using quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_rotate(m := input_m; q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:878](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L878) · [quat.h:887](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L887)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cd7705aee67b41d4).
+
+- [`math\linear\quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L21300)
+
+  rotate existing transform matrix using quaternion at pivot point
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_rotate_at(m := input_m; q := input_q; pivot := input_pivot)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:893](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L893) · [quat.h:902](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L902)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_466734ad535f41f4).
+
+- [`math\linear\quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L21308)
+
+  rotate NEW transform matrix using quaternion at pivot point
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_rotate_atm(m := input_m; q := input_q; pivot := input_pivot)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:912](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L912) · [quat.h:926](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L926)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dd9662f95e768749).
+
+- [`math\linear\quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L26299)
+
+  rotate vector using using quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_rotatev(q := input_q; v := input_v; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:850](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L850) · [quat.h:859](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L859)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_31cdce01698188c0).
+
+- [`math\linear\glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L15470)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_angle(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:94](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L94)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c23ae2ce134b9cf0).
+
+- [`math\linear\glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L26240)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_axis(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L98)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_578cb843d346c7e1).
+
+- [`math\linear\glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L24320)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_for(dir := input_dir; up := input_up; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:146](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L146)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_94f9f399fa7c423a).
+
+- [`math\linear\glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L24241)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_forp(from := input_from; to := input_to; up := input_up; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:150](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L150)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1559d8899d2cbcc7).
+
+- [`math\linear\glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L24300)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_from_vecs(a := input_a; b := input_b; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L42)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_780828be1cb63c52).
+
+- [`math\linear\glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L24672)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_look(eye := input_eye; ori := input_ori; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:142](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L142)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8aa65687e03d5422).
+
+- [`math\linear\glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L21271)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_rotate(m := input_m; q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:158](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L158)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8baba662a421076b).
+
+- [`math\linear\glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L21320)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_rotate_at(model := input_model; q := input_q; pivot := input_pivot)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:162](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L162)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0907491eb2746e92).
+
+- [`math\linear\glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L21292)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_rotate_atm(m := input_m; q := input_q; pivot := input_pivot)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:166](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L166)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_10d7f82c6a8b353a).
+
+- [`math\linear\glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L26286)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_rotatev(from := input_from; to := input_to; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:154](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L154)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dc8211c35554a622).
+
+- [`math\linear\glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L15639)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_angle(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:298](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L298)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_45f563228e041e6d).
+
+- [`math\linear\glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L15625)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_axis(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:310](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L310)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2a3c25b1519c09f9).
+
+- [`math\linear\glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L13746)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_for(dir := input_dir; up := input_up)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:502](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L502)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5e368fc9a602f940).
+
+- [`math\linear\glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L13930)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_forp(from := input_from; to := input_to; up := input_up)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:519](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L519)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_024d500f3fdf7e04).
+
+- [`math\linear\glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L13534)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_from_vecs(a := input_a; b := input_b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:165](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L165)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_256cb9dc76601d00).
+
+- [`math\linear\glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L25242)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_look(eye := input_eye; ori := input_ori)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:487](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L487)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fded54886c77ad0d).
+
+- [`math\linear\glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L22360)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_rotate(m := input_m; q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:549](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L549)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8f5b9d876a89cf2d).
+
+- [`math\linear\glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L22374)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_rotate_at(m := input_m; q := input_q; pivot := input_pivot)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:563](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L563)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c769f98810201a91).
+
+- [`math\linear\glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L26495)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_rotate_atm(q := input_q; pivot := input_pivot)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:581](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L581)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2d42269d3fd81992).
+
+- [`math\linear\glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L26506)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_rotatev(q := input_q; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:534](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L534)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_908c6d132529def6).
+
+- [`math\linear\qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L31346)
+
+  Unit quaternion from axis and angle. Axis should have unit length and angle in radians.
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\qf16_from_axis_angle(dest := input_dest; axis := input_axis; angle := input_angle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixquat.h:48](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L48) · [fixquat.h:50](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L50)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_46412928403c9f3d).
+
+- [`math\linear\qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L31437)
+
+  Rotate vector using quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\libfixmatrix\qf16_rotate(dest := input_dest; q := input_q; v := input_v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [fixquat.h:55](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L55) · [fixquat.h:56](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixquat.h#L56)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_adf80ad7aeb7cb19).
+
+- [`math\linear\linmath\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L32016)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\linmath\quat_rotate(r := input_r; angle := input_angle; axis := input_axis)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [linmath.h:474](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L474)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_6ddda6f6d81b91bc).
 
 <a id="family-construction"></a>
 ### Construction and representation
@@ -226,22 +2458,225 @@ Rotation representation, quaternion composition and interpolation.
 | `q`, `src`, `dest` | Source quaternion and copy destination; `identity` writes the identity quaternion. |
 | `count` | Number of quaternions in the array for `identity_array`. |
 
-- [`math\linear\quat_copy`](../../docs/core_catalog/bindings/math.lm2#L19429) — copy quaternion to another one
-- [`math\linear\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L19333) — makes given quat to identity
-- [`math\linear\quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L13832) — make given quaternion array's each element identity quaternion
-- [`math\linear\quat_init`](../../docs/core_catalog/bindings/math.lm2#L10919) — inits quaternion with raw values
-- [`math\linear\quat_make`](../../docs/core_catalog/bindings/math.lm2#L13712) — Create quaternion from pointer
-- [`math\linear\glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L19374)
-- [`math\linear\glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L19243)
-- [`math\linear\glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L13822)
-- [`math\linear\glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L10914)
-- [`math\linear\glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13647)
-- [`math\linear\glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L13932)
-- [`math\linear\glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L13827)
-- [`math\linear\glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L8734)
-- [`math\linear\glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L21151)
-- [`math\linear\linmath\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L41225)
+- [`math\linear\quat_copy`](../../docs/core_catalog/bindings/math.lm2#L15447)
 
+  copy quaternion to another one
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_copy(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:184](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L184) · [quat.h:192](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L192)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5871231e110cde7a).
+
+- [`math\linear\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L15528)
+
+  makes given quat to identity
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_identity(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:94](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L94) · [quat.h:101](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L101)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_17358ef8cfa21d14).
+
+- [`math\linear\quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L19084)
+
+  make given quaternion array's each element identity quaternion
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_identity_array(q := input_q; count := input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:106](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L106) · [quat.h:116](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L116)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c7fab8163e303aa5).
+
+- [`math\linear\quat_init`](../../docs/core_catalog/bindings/math.lm2#L26472)
+
+  inits quaternion with raw values
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_init(q := input_q; x := input_x; y := input_y; z := input_z; w := input_w)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:125](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L125) · [quat.h:136](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L136)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c30aded8ecd0e27a).
+
+- [`math\linear\quat_make`](../../docs/core_catalog/bindings/math.lm2#L18279)
+
+  Create quaternion from pointer
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_make(src := input_src; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:936](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L936) · [quat.h:944](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L944)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_55a1cd74b3cf1c10).
+
+- [`math\linear\glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L15421)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_copy(q := input_q; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L38)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e6f07ab51703caed).
+
+- [`math\linear\glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L15517)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_identity(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L18)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_40dfe408a41be291).
+
+- [`math\linear\glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L19077)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_identity_array(q := input_q; count := input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L22)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4719f70e81633690).
+
+- [`math\linear\glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L26462)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_init(q := input_q; x := input_x; y := input_y; z := input_z; w := input_w)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L26)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2dc97e5497c0afca).
+
+- [`math\linear\glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L18272)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_make(src := input_src; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:170](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L170)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6dc85711a5405cb1).
+
+- [`math\linear\glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L27804)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_identity()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [quat.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L82)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_197ffcbf357d855a).
+
+- [`math\linear\glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L19095)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_identity_array(q := input_q; count := input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L98)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_401b4032e2dfb0ed).
+
+- [`math\linear\glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L16735)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_init(x := input_x; y := input_y; z := input_z; w := input_w)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:118](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L118)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ccee383e4a9bed80).
+
+- [`math\linear\glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L9658)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_make(src := input_src)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:595](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L595)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b4e118fccd6a7ca6).
+
+- [`math\linear\linmath\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L31682)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\linmath\quat_identity(q := input_q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [linmath.h:449](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L449)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_8bcc1fee37f014fc).
 
 <a id="family-interpolate"></a>
 ### Interpolation
@@ -252,21 +2687,224 @@ Rotation representation, quaternion composition and interpolation.
 | `t` | Interpolation parameter: 0 selects the first quaternion, 1 the second. |
 | `dest` | Interpolation destination; `glms_*` returns it by value. |
 
-- [`math\linear\quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L12508) — interpolates between two quaternions using linear interpolation (LERP)
-- [`math\linear\quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L12513) — interpolates between two quaternions using linear interpolation (LERP)
-- [`math\linear\quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L12518) — interpolates between two quaternions taking the shortest rotation path using normalized linear interpolation (NLERP)
-- [`math\linear\quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L12523) — interpolates between two quaternions using spherical linear interpolation (SLERP)
-- [`math\linear\quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L12528) — interpolates between two quaternions using spherical linear interpolation (SLERP) and always takes the long path
-- [`math\linear\glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L12433)
-- [`math\linear\glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L12438)
-- [`math\linear\glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L12690)
-- [`math\linear\glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L12695)
-- [`math\linear\glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L12700)
-- [`math\linear\glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L12775)
-- [`math\linear\glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L12780)
-- [`math\linear\glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L12785)
-- [`math\linear\glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L12790)
-- [`math\linear\glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L12795)
+- [`math\linear\quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L26331)
 
+  interpolates between two quaternions using linear interpolation (LERP)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_lerp(from := input_from; to := input_to; t := input_t; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:648](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L648) · [quat.h:659](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L659)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fde879c02479b968).
+
+- [`math\linear\quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L26340)
+
+  interpolates between two quaternions using linear interpolation (LERP)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_lerpc(from := input_from; to := input_to; t := input_t; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:663](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L663) · [quat.h:674](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L674)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e4a32d13c23b79a8).
+
+- [`math\linear\quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L26350)
+
+  interpolates between two quaternions taking the shortest rotation path using normalized linear interpolation (NLERP)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_nlerp(from := input_from; to := input_to; t := input_t; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:678](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L678) · [quat.h:690](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L690)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fc1041796f792580).
+
+- [`math\linear\quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L26359)
+
+  interpolates between two quaternions using spherical linear interpolation (SLERP)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_slerp(from := input_from; to := input_to; t := input_t; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:701](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L701) · [quat.h:712](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L712)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c311331999ed46f4).
+
+- [`math\linear\quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L26368)
+
+  interpolates between two quaternions using spherical linear interpolation (SLERP) and always takes the long path
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\quat_slerp_longest(from := input_from; to := input_to; t := input_t; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:746](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L746) · [quat.h:757](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/quat.h#L757)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1cd2cdfb547532ca).
+
+- [`math\linear\glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L26314)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_lerp(from := input_from; to := input_to; t := input_t; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:122](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L122)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fa0ec3ebea31c458).
+
+- [`math\linear\glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L26322)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_lerpc(from := input_from; to := input_to; t := input_t; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:126](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L126)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d350a94e75f00742).
+
+- [`math\linear\glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L26382)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_nlerp(q := input_q; r := input_r; t := input_t; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:130](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L130)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9463e80fb690d993).
+
+- [`math\linear\glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L26390)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_slerp(q := input_q; r := input_r; t := input_t; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:134](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L134)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f2e414bb6d13c8ca).
+
+- [`math\linear\glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L26398)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glmc_quat_slerp_longest(q := input_q; r := input_r; t := input_t; dest := input_dest)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:138](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/quat.h#L138)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4be63a38e6e90f44).
+
+- [`math\linear\glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L26520)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_lerp(from := input_from; to := input_to; t := input_t)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:403](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L403)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_71b3229d8e8a0452).
+
+- [`math\linear\glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L26527)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_lerpc(from := input_from; to := input_to; t := input_t)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:420](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L420)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2261fd39ba081ea4).
+
+- [`math\linear\glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L26534)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_nlerp(from := input_from; to := input_to; t := input_t)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:438](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L438)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e8d76681b9dcc9ec).
+
+- [`math\linear\glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L26541)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_slerp(from := input_from; to := input_to; t := input_t)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:455](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L455)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bc561607a833b8f6).
+
+- [`math\linear\glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L26548)
+
+  **Call shape:**
+
+  ```lm2
+  math\linear\cglm\glms_quat_slerp_longest(from := input_from; to := input_to; t := input_t)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [quat.h:472](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L472)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7732a902f407a53b).
 
 [All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)

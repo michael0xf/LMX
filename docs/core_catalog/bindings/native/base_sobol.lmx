@@ -1,0 +1,295 @@
+C99Native_base_sobol:
+    []char: component "base:sobol"
+    Types:
+        lmx_base_sobol_double_0738b3c8e5:
+            []char: source "double [ ]"
+            []char: role "parameter"
+        lmx_base_sobol_float_2198e14e15:
+            []char: source "float [ ]"
+            []char: role "parameter"
+        lmx_base_sobol_long_long_int_6042f5167c:
+            []char: source "long long int"
+            []char: role "parameter"
+        lmx_base_sobol_long_long_int_62532b666f:
+            []char: source "long long int *"
+            []char: role "parameter"
+        lmx_base_sobol_long_long_int_d70f703420:
+            []char: source "long long int"
+            []char: role "result"
+        lmx_base_sobol_readonly_char_e1e8393f87:
+            []char: source "const char *"
+            []char: role "parameter"
+    Entries:
+        capi_e2f2b23ce8df5e52:
+            []char: symbol "lmx_sobol_i4_bit_hi1"
+            []char: header "lmx_sobol.h"
+            []char: signature "int lmx_sobol_i4_bit_hi1 ( int n )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 8
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"
+        capi_4293619bb2990ed0:
+            []char: symbol "lmx_sobol_i4_bit_lo0"
+            []char: header "lmx_sobol.h"
+            []char: signature "int lmx_sobol_i4_bit_lo0 ( int n )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 9
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"
+        capi_21a3a5887bf50a42:
+            []char: symbol "lmx_sobol_i4_sobol"
+            []char: header "lmx_sobol.h"
+            []char: signature "void lmx_sobol_i4_sobol ( int dim_num , int * seed , float quasi [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 10
+            Aliases:
+                []char: item0 "lmx_base_sobol_float_2198e14e15"
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"
+        capi_eaecd999e5c8238f:
+            []char: symbol "lmx_sobol_i4_sobol_generate"
+            []char: header "lmx_sobol.h"
+            []char: signature "float * lmx_sobol_i4_sobol_generate ( int m , int n , int skip )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float *"
+            size_t: line 11
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"
+        capi_1bb9e7eb8ef21eb4:
+            []char: symbol "lmx_sobol_i4_uniform"
+            []char: header "lmx_sobol.h"
+            []char: signature "int lmx_sobol_i4_uniform ( int b , int c , int * seed )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 12
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"
+        capi_4bf5803722066863:
+            []char: symbol "lmx_sobol_i8_bit_hi1"
+            []char: header "lmx_sobol.h"
+            []char: signature "int lmx_sobol_i8_bit_hi1 ( long long int n )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 14
+            Aliases:
+                []char: item0 "lmx_base_sobol_long_long_int_6042f5167c"
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"
+        capi_6aec9f78144493d4:
+            []char: symbol "lmx_sobol_i8_bit_lo0"
+            []char: header "lmx_sobol.h"
+            []char: signature "int lmx_sobol_i8_bit_lo0 ( long long int n )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 15
+            Aliases:
+                []char: item0 "lmx_base_sobol_long_long_int_6042f5167c"
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"
+        capi_5d89d35b53330372:
+            []char: symbol "lmx_sobol_i8_max"
+            []char: header "lmx_sobol.h"
+            []char: signature "long long int lmx_sobol_i8_max ( long long int i1 , long long int i2 )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "long long int"
+            size_t: line 16
+            Aliases:
+                []char: item0 "lmx_base_sobol_long_long_int_6042f5167c"
+                []char: item1 "lmx_base_sobol_long_long_int_d70f703420"
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"
+        capi_c7432dabe4d0b62b:
+            []char: symbol "lmx_sobol_i8_min"
+            []char: header "lmx_sobol.h"
+            []char: signature "long long int lmx_sobol_i8_min ( long long int i1 , long long int i2 )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "long long int"
+            size_t: line 17
+            Aliases:
+                []char: item0 "lmx_base_sobol_long_long_int_6042f5167c"
+                []char: item1 "lmx_base_sobol_long_long_int_d70f703420"
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"
+        capi_ecc1af41f18c7ad4:
+            []char: symbol "lmx_sobol_i8_sobol"
+            []char: header "lmx_sobol.h"
+            []char: signature "void lmx_sobol_i8_sobol ( int dim_num , long long int * seed , double quasi [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 18
+            Aliases:
+                []char: item0 "lmx_base_sobol_long_long_int_62532b666f"
+                []char: item1 "lmx_base_sobol_double_0738b3c8e5"
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"
+        capi_a3d3f56dd0689856:
+            []char: symbol "lmx_sobol_i8_sobol_generate"
+            []char: header "lmx_sobol.h"
+            []char: signature "double * lmx_sobol_i8_sobol_generate ( int m , int n , int skip )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double *"
+            size_t: line 19
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"
+        capi_1fb22e8da2737599:
+            []char: symbol "lmx_sobol_i8_uniform"
+            []char: header "lmx_sobol.h"
+            []char: signature "long long int lmx_sobol_i8_uniform ( long long int b , long long int c , int * seed )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "long long int"
+            size_t: line 20
+            Aliases:
+                []char: item0 "lmx_base_sobol_long_long_int_6042f5167c"
+                []char: item1 "lmx_base_sobol_long_long_int_d70f703420"
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"
+        capi_ee6516435c4caafb:
+            []char: symbol "lmx_sobol_r4_nint"
+            []char: header "lmx_sobol.h"
+            []char: signature "int lmx_sobol_r4_nint ( float x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 22
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"
+        capi_7b372a982e3c3a3b:
+            []char: symbol "lmx_sobol_r4_uniform_01"
+            []char: header "lmx_sobol.h"
+            []char: signature "float lmx_sobol_r4_uniform_01 ( int * seed )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 23
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"
+        capi_9703ea58babe1d68:
+            []char: symbol "lmx_sobol_r8_nint"
+            []char: header "lmx_sobol.h"
+            []char: signature "int lmx_sobol_r8_nint ( double x )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 25
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"
+        capi_0de5ce3d6c26ad63:
+            []char: symbol "lmx_sobol_r8_uniform_01"
+            []char: header "lmx_sobol.h"
+            []char: signature "double lmx_sobol_r8_uniform_01 ( int * seed )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 26
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"
+        capi_31fbb99a05d7ccf8:
+            []char: symbol "lmx_sobol_r8mat_write"
+            []char: header "lmx_sobol.h"
+            []char: signature "void lmx_sobol_r8mat_write ( const char * output_filename , int m , int n , double table [ ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 28
+            Aliases:
+                []char: item0 "lmx_base_sobol_readonly_char_e1e8393f87"
+                []char: item1 "lmx_base_sobol_double_0738b3c8e5"
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"
+        capi_336debb95638c716:
+            []char: symbol "lmx_sobol_tau_sobol"
+            []char: header "lmx_sobol.h"
+            []char: signature "int lmx_sobol_tau_sobol ( int dim_num )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_sobol.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 30
+            Conditions:
+                []char: item0 "ifndef LMX_SOBOL_H"
+            Targets:
+                []char: item0 "LMX::sobol"

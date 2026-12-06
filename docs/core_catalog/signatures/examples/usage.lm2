@@ -1,88 +1,28 @@
-# Load the selected bindings and signatures for base_sobol and genann_genann,
-# plus their ordinary catalog, ABI and BridgeLower dependencies.
-# The first example needs an admitted direct native entry. The second also
-# needs real BridgeLower and genann pointer/profile admission.
-DirectSignatureExample:
+# Load bindings/random.lm2 and signatures/components/base_sobol.lmx.
+HighestBitExample:
     return: int
     run:
         @C99Signatures_base_sobol\Facades\lmx_sobol_i4_bit_hi1: highest random\lmx_sobol_i4_bit_hi1
         return: highest(n := 7)
 
-# A typed native facade returns the managed CallResult, not the C double.
-TypedSignatureExample:
-    @: context
-    @BridgeAbi\Pointer: ann
-    double: value
-    return: @BridgeData\CallResult
+# Load bindings/math.lm2 and signatures/components/platform_extra_sdl3.lmx.
+# sqrt and atan use the same double/x DATA and return the native double.
+MathSignatureExample:
+    double: x 81
+    return: double
+    squareRoot:
+        @C99Signatures_platform_extra_sdl3\Facades\SDL_sqrt: operation math\sdl\sqrt
+        return: operation(x := x)
+    arcTangent:
+        @C99Signatures_platform_extra_sdl3\Facades\SDL_atan: operation math\sdl\atan
+        return: operation(x := x)
+
+# The native alias denotes exactly const genann * from bindings/native/.
+# ann must identify a live genann; the target retains its own DATA parent.
+GenannLinearExample:
+    c.lmx_genann_genann_readonly_genann_5be5289624: ann
+    double: a
+    return: double
     run:
-        throws: BridgeLowerError
         @C99Signatures_genann_genann\Facades\genann_act_linear: linear ml\genann_act_linear
-        return: linear(context := context; arg_ann := ann; arg_a := value)
-
-# Ordinary synchronous LMX callback implementation: the linear activation
-# returns its input and does not inspect the supplied network descriptor.
-# A matching LMX shape is not a C function pointer or callback registration.
-LinearActivation:
-    @BridgeAbi\Pointer: arg_ann
-    double: arg_a
-    return: double
-    apply:
-        return: arg_a
-
-CallbackSignatureExample:
-    @BridgeAbi\Pointer: ann
-    double: value
-    return: double
-    run:
-        @C99Signatures_genann_genann\Callbacks\genann_actfun: activation @LinearActivation\apply
-        return: activation(arg_ann := ann; arg_a := value)
-
-# One shared DATA describes five prepared matrix calls. Choosing a callable
-# remains explicit; the signature does not select an algorithm by its name.
-PreparedSignatureExample:
-    @BridgeData\CallRequest: request
-    return: @BridgeData\CallResult
-    run:
-        throws: BridgeLowerError
-        @C99MatrixSignatures\Prepared: multiply @MatrixNativePrepared\liquidFloatMul
-        return: multiply(request := request)
-
-# Construct the actual adapter record for the ordinary callback above.
-# nativeSignature is supplied by the admitted genann provider; it is never
-# synthesized from the C spelling by this LMX method.
-CallbackAdapterExample:
-    @BridgeAbi\Signature: nativeSignature
-    @: context
-    @: owner
-    []char: lifetime
-    return: @BridgeSignatureAdapters\Callback
-    make:
-        throws: BridgeLowerError
-        return: C99CallbackAdapters_genann_genann\Callbacks\genann_actfun\make(target := @LinearActivation\apply; nativeSignature := nativeSignature; context := context; owner := owner; lifetime := lifetime)
-
-# A normalized target receives a per-activation argument frame and returns
-# its first converted argument. Select a native profile whose result admits
-# that value. Missing input is an explicit error, not an invented return.
-EchoCallbackFrame:
-    @BridgeSignatureAdapters\CallbackFrame: call
-    return: @BridgeData\CallResult
-    echo:
-        throws: BridgeLowerError
-        if: length(call\arguments) = 0
-            throw: BridgeLowerError(5; "Echo callback needs one converted argument")
-        @: result (merge(@BridgeData\CallResult; ()))
-        result\ok := 1
-        result\value := call\arguments[0]
-        return: result
-
-NormalizedCallbackAdapterExample:
-    @BridgeAbi\Signature: nativeSignature
-    @: sourceContract
-    []char: sourceId
-    @: context
-    @: owner
-    []char: lifetime
-    return: @BridgeSignatureAdapters\Callback
-    make:
-        throws: BridgeLowerError
-        return: BridgeSignatureFrameCallbackBuild\make(target := @EchoCallbackFrame\echo; nativeSignature := nativeSignature; sourceContract := sourceContract; sourceId := sourceId; context := context; owner := owner; lifetime := lifetime)
+        return: linear(ann := ann; a := a)

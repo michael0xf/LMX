@@ -1,0 +1,638 @@
+C99Native_storage_extra_spiffs:
+    []char: component "storage_extra:spiffs"
+    Types:
+        lmx_storage_extra_spiffs_readonly_char_37c7de8107:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_storage_extra_spiffs_readonly_void_4ea8a15844:
+            []char: source "const void *"
+            []char: role "parameter"
+        lmx_storage_extra_spiffs_struct_spiffs_dirent_a3eab32cd0:
+            []char: source "struct spiffs_dirent *"
+            []char: role "result"
+        lmx_storage_extra_spiffs_struct_spiffs_dirent_c962c16e26:
+            []char: source "struct spiffs_dirent *"
+            []char: role "parameter"
+    Entries:
+        capi_987d276ada44983a:
+            []char: symbol "SPIFFS_buffer_bytes_for_cache"
+            []char: header "spiffs.h"
+            []char: signature "u32_t SPIFFS_buffer_bytes_for_cache ( spiffs * fs , u32_t num_pages )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "outside_selected_profile"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32_t"
+            size_t: line 815
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+                []char: item1 "if SPIFFS_BUFFER_HELP"
+                []char: item2 "if SPIFFS_CACHE"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_cbd45b4bc8c53f12:
+            []char: symbol "SPIFFS_buffer_bytes_for_filedescs"
+            []char: header "spiffs.h"
+            []char: signature "u32_t SPIFFS_buffer_bytes_for_filedescs ( spiffs * fs , u32_t num_descs )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32_t"
+            size_t: line 808
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+                []char: item1 "if SPIFFS_BUFFER_HELP"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_faad740fc7c28d8f:
+            []char: symbol "SPIFFS_bytes_to_ix_map_entries"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_bytes_to_ix_map_entries ( spiffs * fs , u32_t bytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 779
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+                []char: item1 "if SPIFFS_IX_MAP"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_031d6b881f475947:
+            []char: symbol "SPIFFS_check"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_check ( spiffs * fs )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 605
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_cbb5602700c22c54:
+            []char: symbol "SPIFFS_clearerr"
+            []char: header "spiffs.h"
+            []char: signature "void SPIFFS_clearerr ( spiffs * fs )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 574
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_173f1b6ea97c8787:
+            []char: symbol "SPIFFS_close"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_close ( spiffs * fs , spiffs_file fh )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 536
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_d1d0605692f34462:
+            []char: symbol "SPIFFS_closedir"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_closedir ( spiffs_DIR * d )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 591
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_3b805087fd28709b:
+            []char: symbol "SPIFFS_creat"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_creat ( spiffs * fs , const char * path , spiffs_mode mode )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 409
+            Aliases:
+                []char: item0 "lmx_storage_extra_spiffs_readonly_char_37c7de8107"
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_cb9acf17835425ae:
+            []char: symbol "SPIFFS_eof"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_eof ( spiffs * fs , spiffs_file fh )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 691
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_064dc8b54420982e:
+            []char: symbol "SPIFFS_errno"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_errno ( spiffs * fs )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 568
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_cbcbaa717885764c:
+            []char: symbol "SPIFFS_fflush"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_fflush ( spiffs * fs , spiffs_file fh )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 529
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_dca7746b18558b3d:
+            []char: symbol "SPIFFS_format"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_format ( spiffs * fs )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 634
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_b0f084af325fcfbc:
+            []char: symbol "SPIFFS_fremove"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_fremove ( spiffs * fs , spiffs_file fh )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 497
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_5234e69ce0b9efd2:
+            []char: symbol "SPIFFS_fstat"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_fstat ( spiffs * fs , spiffs_file fh , spiffs_stat * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 522
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_00062190d14f2844:
+            []char: symbol "SPIFFS_ftruncate"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_ftruncate ( spiffs * fs , spiffs_file fh , u32_t new_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 506
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_460b0907e5239997:
+            []char: symbol "SPIFFS_fupdate_meta"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_fupdate_meta ( spiffs * fs , spiffs_file fh , const void * meta )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 561
+            Aliases:
+                []char: item0 "lmx_storage_extra_spiffs_readonly_void_4ea8a15844"
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+                []char: item1 "if SPIFFS_OBJ_META_LEN"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_0174057ca7a93fa8:
+            []char: symbol "SPIFFS_gc"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_gc ( spiffs * fs , u32_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 684
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_5c1f460d045df2e3:
+            []char: symbol "SPIFFS_gc_quick"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_gc_quick ( spiffs * fs , u16_t max_free_pages )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 665
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_2736da3112d6b159:
+            []char: symbol "SPIFFS_info"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_info ( spiffs * fs , u32_t * total , u32_t * used )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 619
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_e299f66c1cbf6e30:
+            []char: symbol "SPIFFS_ix_map"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_ix_map ( spiffs * fs , spiffs_file fh , spiffs_ix_map * map , u32_t offset , u32_t len , spiffs_page_ix * map_buf )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 745
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+                []char: item1 "if SPIFFS_IX_MAP"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_fd36db41e0b707f7:
+            []char: symbol "SPIFFS_ix_map_entries_to_bytes"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_ix_map_entries_to_bytes ( spiffs * fs , u32_t map_page_ix_entries )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 790
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+                []char: item1 "if SPIFFS_IX_MAP"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_9164d3b0c2a61b3a:
+            []char: symbol "SPIFFS_ix_remap"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_ix_remap ( spiffs * fs , spiffs_file fh , u32_t offs )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 768
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+                []char: item1 "if SPIFFS_IX_MAP"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_0a84ba82c555a96d:
+            []char: symbol "SPIFFS_ix_unmap"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_ix_unmap ( spiffs * fs , spiffs_file fh )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 759
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+                []char: item1 "if SPIFFS_IX_MAP"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_5cc8653fdc3557d3:
+            []char: symbol "SPIFFS_lseek"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_lseek ( spiffs * fs , spiffs_file fh , s32_t offs , int whence )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 483
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_ba9e4ef8efb9bb83:
+            []char: symbol "SPIFFS_mount"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_mount ( spiffs * fs , spiffs_config * config , u8_t * work , u8_t * fd_space , u32_t fd_space_size , void * cache , u32_t cache_size , spiffs_check_callback check_cb_f )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 391
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_9f858b4a3277e95d:
+            []char: symbol "SPIFFS_mounted"
+            []char: header "spiffs.h"
+            []char: signature "u8_t SPIFFS_mounted ( spiffs * fs )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u8_t"
+            size_t: line 640
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_7828c9983e54fee1:
+            []char: symbol "SPIFFS_open"
+            []char: header "spiffs.h"
+            []char: signature "spiffs_file SPIFFS_open ( spiffs * fs , const char * path , spiffs_flags flags , spiffs_mode mode )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "spiffs_file"
+            size_t: line 420
+            Aliases:
+                []char: item0 "lmx_storage_extra_spiffs_readonly_char_37c7de8107"
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_e73c615f884b2035:
+            []char: symbol "SPIFFS_open_by_dirent"
+            []char: header "spiffs.h"
+            []char: signature "spiffs_file SPIFFS_open_by_dirent ( spiffs * fs , struct spiffs_dirent * e , spiffs_flags flags , spiffs_mode mode )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "spiffs_file"
+            size_t: line 435
+            Aliases:
+                []char: item0 "lmx_storage_extra_spiffs_struct_spiffs_dirent_c962c16e26"
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_6b5a3d4c7e487728:
+            []char: symbol "SPIFFS_open_by_page"
+            []char: header "spiffs.h"
+            []char: signature "spiffs_file SPIFFS_open_by_page ( spiffs * fs , spiffs_page_ix page_ix , spiffs_flags flags , spiffs_mode mode )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "spiffs_file"
+            size_t: line 451
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_9455808d5c3552c4:
+            []char: symbol "SPIFFS_opendir"
+            []char: header "spiffs.h"
+            []char: signature "spiffs_DIR * SPIFFS_opendir ( spiffs * fs , const char * name , spiffs_DIR * d )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "spiffs_DIR *"
+            size_t: line 585
+            Aliases:
+                []char: item0 "lmx_storage_extra_spiffs_readonly_char_37c7de8107"
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_d2d4d784d9a22385:
+            []char: symbol "SPIFFS_probe_fs"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_probe_fs ( spiffs_config * config )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 373
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+                []char: item1 "if SPIFFS_USE_MAGIC && SPIFFS_USE_MAGIC_LENGTH && SPIFFS_SINGLETON==0"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_5066c634cb8c45e1:
+            []char: symbol "SPIFFS_read"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_read ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 461
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_b4ad350957b1335f:
+            []char: symbol "SPIFFS_readdir"
+            []char: header "spiffs.h"
+            []char: signature "struct spiffs_dirent * SPIFFS_readdir ( spiffs_DIR * d , struct spiffs_dirent * e )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "struct spiffs_dirent *"
+            size_t: line 599
+            Aliases:
+                []char: item0 "lmx_storage_extra_spiffs_struct_spiffs_dirent_c962c16e26"
+                []char: item1 "lmx_storage_extra_spiffs_struct_spiffs_dirent_a3eab32cd0"
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_d73c4f68368b6d7d:
+            []char: symbol "SPIFFS_remove"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_remove ( spiffs * fs , const char * path )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 490
+            Aliases:
+                []char: item0 "lmx_storage_extra_spiffs_readonly_char_37c7de8107"
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_4fdf5f03beb3949b:
+            []char: symbol "SPIFFS_rename"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_rename ( spiffs * fs , const char * old , const char * newPath )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 544
+            Aliases:
+                []char: item0 "lmx_storage_extra_spiffs_readonly_char_37c7de8107"
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_f1174040a3d05cbb:
+            []char: symbol "SPIFFS_set_file_callback_func"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_set_file_callback_func ( spiffs * fs , spiffs_file_callback cb_func )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 714
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_3e398e7ee15d5ca2:
+            []char: symbol "SPIFFS_stat"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_stat ( spiffs * fs , const char * path , spiffs_stat * s )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 514
+            Aliases:
+                []char: item0 "lmx_storage_extra_spiffs_readonly_char_37c7de8107"
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_fd1061728c57b3a0:
+            []char: symbol "SPIFFS_tell"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_tell ( spiffs * fs , spiffs_file fh )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 698
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_bc3e2686f725ce0d:
+            []char: symbol "SPIFFS_unmount"
+            []char: header "spiffs.h"
+            []char: signature "void SPIFFS_unmount ( spiffs * fs )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 401
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_ecabda1cb65f9601:
+            []char: symbol "SPIFFS_update_meta"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_update_meta ( spiffs * fs , const char * name , const void * meta )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 553
+            Aliases:
+                []char: item0 "lmx_storage_extra_spiffs_readonly_char_37c7de8107"
+                []char: item1 "lmx_storage_extra_spiffs_readonly_void_4ea8a15844"
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+                []char: item1 "if SPIFFS_OBJ_META_LEN"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_9c3719bb0e0fe071:
+            []char: symbol "SPIFFS_vis"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_vis ( spiffs * fs )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 800
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+                []char: item1 "if SPIFFS_TEST_VISUALISATION"
+            Targets:
+                []char: item0 "LMX::spiffs"
+        capi_9d3ee9e9dc17d877:
+            []char: symbol "SPIFFS_write"
+            []char: header "spiffs.h"
+            []char: signature "s32_t SPIFFS_write ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )"
+            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "s32_t"
+            size_t: line 471
+            Conditions:
+                []char: item0 "ifndef SPIFFS_H_"
+            Targets:
+                []char: item0 "LMX::spiffs"

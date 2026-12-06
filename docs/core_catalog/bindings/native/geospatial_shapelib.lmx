@@ -1,0 +1,1256 @@
+C99Native_geospatial_shapelib:
+    []char: component "geospatial:shapelib"
+    Types:
+        lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026:
+            []char: source "const DBFHandle"
+            []char: role "parameter"
+        lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa:
+            []char: source "const SAHooks *"
+            []char: role "parameter"
+        lmx_geospatial_shapelib_readonly_SBNSearchHandle_630e6071fa:
+            []char: source "const SBNSearchHandle"
+            []char: role "parameter"
+        lmx_geospatial_shapelib_readonly_SHPDate_a5755aae2d:
+            []char: source "const SHPDate *"
+            []char: role "parameter"
+        lmx_geospatial_shapelib_readonly_SHPHandle_506253a62a:
+            []char: source "const SHPHandle"
+            []char: role "parameter"
+        lmx_geospatial_shapelib_readonly_SHPObject_fed7a7eaff:
+            []char: source "const SHPObject *"
+            []char: role "parameter"
+        lmx_geospatial_shapelib_readonly_SHPTreeDiskHandle_7c4a8c83f2:
+            []char: source "const SHPTreeDiskHandle"
+            []char: role "parameter"
+        lmx_geospatial_shapelib_readonly_SHPTree_5dfa90e91e:
+            []char: source "const SHPTree *"
+            []char: role "parameter"
+        lmx_geospatial_shapelib_readonly_char_10779af63e:
+            []char: source "const char"
+            []char: role "parameter"
+        lmx_geospatial_shapelib_readonly_char_8c27bd3066:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_geospatial_shapelib_readonly_double_5c5bc07d2c:
+            []char: source "const double *"
+            []char: role "parameter"
+        lmx_geospatial_shapelib_readonly_int_bbae6aa69e:
+            []char: source "const int *"
+            []char: role "parameter"
+        lmx_geospatial_shapelib_readonly_void_19b16d13fa:
+            []char: source "const void *"
+            []char: role "parameter"
+    Entries:
+        capi_e62ed04d199d72a8:
+            []char: symbol "DBFAddField"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFAddField ( DBFHandle hDBF , const char * pszFieldName , DBFFieldType eType , int nWidth , int nDecimals )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 505
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_6311a53e49a54560:
+            []char: symbol "DBFAddNativeFieldType"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFAddNativeFieldType ( DBFHandle hDBF , const char * pszFieldName , char chType , int nWidth , int nDecimals )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 508
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_f2143ce33fd2ba06:
+            []char: symbol "DBFAlterFieldDefn"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFAlterFieldDefn ( DBFHandle psDBF , int iField , const char * pszFieldName , char chType , int nWidth , int nDecimals )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 516
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_118b2ecd01496d0c:
+            []char: symbol "DBFCloneEmpty"
+            []char: header "shapefil.h"
+            []char: signature "DBFHandle SHPAPI_CALL DBFCloneEmpty ( const DBFHandle psDBF , const char * pszFilename )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DBFHandle"
+            size_t: line 566
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026"
+                []char: item1 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_69b74a21db160888:
+            []char: symbol "DBFClose"
+            []char: header "shapefil.h"
+            []char: signature "void SHPAPI_CALL DBFClose ( DBFHandle hDBF )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 569
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_43432f4ea6b843f3:
+            []char: symbol "DBFCreate"
+            []char: header "shapefil.h"
+            []char: signature "DBFHandle SHPAPI_CALL DBFCreate ( const char * pszDBFFile )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DBFHandle"
+            size_t: line 496
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_1f800c34a0e6a274:
+            []char: symbol "DBFCreateEx"
+            []char: header "shapefil.h"
+            []char: signature "DBFHandle SHPAPI_CALL DBFCreateEx ( const char * pszDBFFile , const char * pszCodePage )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DBFHandle"
+            size_t: line 497
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_bbbc9d39eeb277e8:
+            []char: symbol "DBFCreateLL"
+            []char: header "shapefil.h"
+            []char: signature "DBFHandle SHPAPI_CALL DBFCreateLL ( const char * pszDBFFile , const char * pszCodePage , const SAHooks * psHooks )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DBFHandle"
+            size_t: line 499
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+                []char: item1 "lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_e112e7e5653669c7:
+            []char: symbol "DBFDeleteField"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFDeleteField ( DBFHandle hDBF , int iField )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 512
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_9ad92e988e9cfd97:
+            []char: symbol "DBFGetCodePage"
+            []char: header "shapefil.h"
+            []char: signature "const char SHPAPI_CALL1 ( * ) DBFGetCodePage ( const DBFHandle psDBF )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char SHPAPI_CALL1 ( * )"
+            size_t: line 573
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: parenthesized declarator has no target"
+        capi_cf7b23ed3f7790a9:
+            []char: symbol "DBFGetFieldCount"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFGetFieldCount ( const DBFHandle psDBF )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 503
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_d524bfcb5be7ea8c:
+            []char: symbol "DBFGetFieldIndex"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFGetFieldIndex ( const DBFHandle psDBF , const char * pszFieldName )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 524
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026"
+                []char: item1 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_dd4e9e59dd08320b:
+            []char: symbol "DBFGetFieldInfo"
+            []char: header "shapefil.h"
+            []char: signature "DBFFieldType SHPAPI_CALL DBFGetFieldInfo ( const DBFHandle psDBF , int iField , char * pszFieldName , int * pnWidth , int * pnDecimals )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DBFFieldType"
+            size_t: line 520
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_7dd94e292b6d6e8d:
+            []char: symbol "DBFGetNativeFieldType"
+            []char: header "shapefil.h"
+            []char: signature "char SHPAPI_CALL DBFGetNativeFieldType ( const DBFHandle hDBF , int iField )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char"
+            size_t: line 571
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_f8c7fffdff3fb2f1:
+            []char: symbol "DBFGetRecordCount"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFGetRecordCount ( const DBFHandle psDBF )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 504
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_1cd9ebcaca83029b:
+            []char: symbol "DBFIsAttributeNULL"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFIsAttributeNULL ( const DBFHandle hDBF , int iShape , int iField )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 537
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_19f0b0ac9cd76dc8:
+            []char: symbol "DBFIsRecordDeleted"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFIsRecordDeleted ( const DBFHandle psDBF , int iShape )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 562
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_2ed6d5cb1774045e:
+            []char: symbol "DBFMarkRecordDeleted"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFMarkRecordDeleted ( DBFHandle psDBF , int iShape , int bIsDeleted )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 563
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_5bac70c4629dca64:
+            []char: symbol "DBFOpen"
+            []char: header "shapefil.h"
+            []char: signature "DBFHandle SHPAPI_CALL DBFOpen ( const char * pszDBFFile , const char * pszAccess )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DBFHandle"
+            size_t: line 491
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_ed7a8a5e03b1f371:
+            []char: symbol "DBFOpenLL"
+            []char: header "shapefil.h"
+            []char: signature "DBFHandle SHPAPI_CALL DBFOpenLL ( const char * pszDBFFile , const char * pszAccess , const SAHooks * psHooks )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "DBFHandle"
+            size_t: line 493
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+                []char: item1 "lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_bfa5338d8e437c00:
+            []char: symbol "DBFReadDateAttribute"
+            []char: header "shapefil.h"
+            []char: signature "SHPDate SHPAPI_CALL DBFReadDateAttribute ( DBFHandle hDBF , int iShape , int iField )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SHPDate"
+            size_t: line 535
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_3510e59544563123:
+            []char: symbol "DBFReadDoubleAttribute"
+            []char: header "shapefil.h"
+            []char: signature "double SHPAPI_CALL DBFReadDoubleAttribute ( DBFHandle hDBF , int iShape , int iField )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 529
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_716cc2a20e8c852a:
+            []char: symbol "DBFReadIntegerAttribute"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFReadIntegerAttribute ( DBFHandle hDBF , int iShape , int iField )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 527
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_e6eb346035c2fa30:
+            []char: symbol "DBFReadLogicalAttribute"
+            []char: header "shapefil.h"
+            []char: signature "const char SHPAPI_CALL1 ( * ) DBFReadLogicalAttribute ( DBFHandle hDBF , int iShape , int iField )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char SHPAPI_CALL1 ( * )"
+            size_t: line 534
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: parenthesized declarator has no target"
+        capi_bbb4707e8936138d:
+            []char: symbol "DBFReadStringAttribute"
+            []char: header "shapefil.h"
+            []char: signature "const char SHPAPI_CALL1 ( * ) DBFReadStringAttribute ( DBFHandle hDBF , int iShape , int iField )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char SHPAPI_CALL1 ( * )"
+            size_t: line 532
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: parenthesized declarator has no target"
+        capi_a6f5a02774453f3e:
+            []char: symbol "DBFReadTuple"
+            []char: header "shapefil.h"
+            []char: signature "const char SHPAPI_CALL1 ( * ) DBFReadTuple ( DBFHandle psDBF , int hEntity )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char SHPAPI_CALL1 ( * )"
+            size_t: line 558
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: parenthesized declarator has no target"
+        capi_0abc0284029bac60:
+            []char: symbol "DBFReorderFields"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFReorderFields ( DBFHandle psDBF , const int * panMap )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 514
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_int_bbae6aa69e"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_1f93d707183c4eb5:
+            []char: symbol "DBFSetLastModifiedDate"
+            []char: header "shapefil.h"
+            []char: signature "void SHPAPI_CALL DBFSetLastModifiedDate ( DBFHandle psDBF , int nYYSince1900 , int nMM , int nDD )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 575
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_623f678b414e0653:
+            []char: symbol "DBFSetWriteEndOfFileChar"
+            []char: header "shapefil.h"
+            []char: signature "void SHPAPI_CALL DBFSetWriteEndOfFileChar ( DBFHandle psDBF , int bWriteFlag )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 578
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_3c5a2d8e9b7ed53a:
+            []char: symbol "DBFUpdateHeader"
+            []char: header "shapefil.h"
+            []char: signature "void SHPAPI_CALL DBFUpdateHeader ( DBFHandle hDBF )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 570
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_5972e37d939055b3:
+            []char: symbol "DBFWriteAttributeDirectly"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFWriteAttributeDirectly ( DBFHandle psDBF , int hEntity , int iField , const void * pValue )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 556
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_void_19b16d13fa"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_b580c8c6eb4a9194:
+            []char: symbol "DBFWriteDateAttribute"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFWriteDateAttribute ( DBFHandle hDBF , int iShape , int iField , const SHPDate * dateFieldValue )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 553
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_SHPDate_a5755aae2d"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_e5c0acacfee7701e:
+            []char: symbol "DBFWriteDoubleAttribute"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFWriteDoubleAttribute ( DBFHandle hDBF , int iShape , int iField , double dFieldValue )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 542
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_9293fdbbd018212a:
+            []char: symbol "DBFWriteIntegerAttribute"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFWriteIntegerAttribute ( DBFHandle hDBF , int iShape , int iField , int nFieldValue )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 540
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_a1fb3a21a8baaaf0:
+            []char: symbol "DBFWriteLogicalAttribute"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFWriteLogicalAttribute ( DBFHandle hDBF , int iShape , int iField , const char lFieldValue )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 550
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_10779af63e"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_e04316de78b858f3:
+            []char: symbol "DBFWriteNULLAttribute"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFWriteNULLAttribute ( DBFHandle hDBF , int iShape , int iField )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 547
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_3a6e4069fc0c46fe:
+            []char: symbol "DBFWriteStringAttribute"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFWriteStringAttribute ( DBFHandle hDBF , int iShape , int iField , const char * pszFieldValue )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 544
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_5b96a251d6b58187:
+            []char: symbol "DBFWriteTuple"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL DBFWriteTuple ( DBFHandle psDBF , int hEntity , const void * pRawTuple )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 559
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_void_19b16d13fa"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_47bba231084448d8:
+            []char: symbol "SASetupDefaultHooks"
+            []char: header "shapefil.h"
+            []char: signature "void SHPAPI_CALL SASetupDefaultHooks ( SAHooks * psHooks )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 154
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_f8a996e87e68f258:
+            []char: symbol "SASetupUtf8Hooks"
+            []char: header "shapefil.h"
+            []char: signature "void SHPAPI_CALL SASetupUtf8Hooks ( SAHooks * psHooks )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 156
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+                []char: item1 "ifdef SHPAPI_UTF8_HOOKS"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_4c3a95578d51f3cf:
+            []char: symbol "SBNCloseDiskTree"
+            []char: header "shapefil.h"
+            []char: signature "void SHPAPI_CALL SBNCloseDiskTree ( SBNSearchHandle hSBN )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 405
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_04ea363aa761df7f:
+            []char: symbol "SBNOpenDiskTree"
+            []char: header "shapefil.h"
+            []char: signature "SBNSearchHandle SHPAPI_CALL SBNOpenDiskTree ( const char * pszSBNFilename , const SAHooks * psHooks )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SBNSearchHandle"
+            size_t: line 402
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+                []char: item1 "lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_f530265a350a0308:
+            []char: symbol "SBNSearchDiskTree"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL1 ( * ) SBNSearchDiskTree ( const SBNSearchHandle hSBN , const double * padfBoundsMin , const double * padfBoundsMax , int * pnShapeCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "int SHPAPI_CALL1 ( * )"
+            size_t: line 408
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_SBNSearchHandle_630e6071fa"
+                []char: item1 "lmx_geospatial_shapelib_readonly_double_5c5bc07d2c"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: parenthesized declarator has no target"
+        capi_791a9652eb0b7669:
+            []char: symbol "SBNSearchDiskTreeInteger"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL1 ( * ) SBNSearchDiskTreeInteger ( const SBNSearchHandle hSBN , int bMinX , int bMinY , int bMaxX , int bMaxY , int * pnShapeCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "int SHPAPI_CALL1 ( * )"
+            size_t: line 413
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_SBNSearchHandle_630e6071fa"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: parenthesized declarator has no target"
+        capi_fbd910666f5636af:
+            []char: symbol "SBNSearchFreeIds"
+            []char: header "shapefil.h"
+            []char: signature "void SHPAPI_CALL SBNSearchFreeIds ( int * panShapeId )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 417
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_37a064636768b6f6:
+            []char: symbol "SHPCheckBoundsOverlap"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL SHPCheckBoundsOverlap ( const double * , const double * , const double * , const double * , int )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 374
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_double_5c5bc07d2c"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_68ee366bec06b40a:
+            []char: symbol "SHPClose"
+            []char: header "shapefil.h"
+            []char: signature "void SHPAPI_CALL SHPClose ( SHPHandle hSHP )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 316
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_8f4de9ef3c1ecd4a:
+            []char: symbol "SHPCloseDiskTree"
+            []char: header "shapefil.h"
+            []char: signature "void SHPAPI_CALL SHPCloseDiskTree ( SHPTreeDiskHandle hDiskTree )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 386
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_b2ed158928c6df30:
+            []char: symbol "SHPComputeExtents"
+            []char: header "shapefil.h"
+            []char: signature "void SHPAPI_CALL SHPComputeExtents ( SHPObject * psObject )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 304
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_11a4e0339e3e6710:
+            []char: symbol "SHPCreate"
+            []char: header "shapefil.h"
+            []char: signature "SHPHandle SHPAPI_CALL SHPCreate ( const char * pszShapeFile , int nShapeType )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SHPHandle"
+            size_t: line 292
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_7eeca180b22e557a:
+            []char: symbol "SHPCreateLL"
+            []char: header "shapefil.h"
+            []char: signature "SHPHandle SHPAPI_CALL SHPCreateLL ( const char * pszShapeFile , int nShapeType , const SAHooks * psHooks )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SHPHandle"
+            size_t: line 293
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+                []char: item1 "lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_b3659026b8636f48:
+            []char: symbol "SHPCreateObject"
+            []char: header "shapefil.h"
+            []char: signature "SHPObject SHPAPI_CALL1 ( * ) SHPCreateObject ( int nSHPType , int nShapeId , int nParts , const int * panPartStart , const int * panPartType , int nVertices , const double * padfX , const double * padfY , const double * padfZ , const double * padfM )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "SHPObject SHPAPI_CALL1 ( * )"
+            size_t: line 306
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_int_bbae6aa69e"
+                []char: item1 "lmx_geospatial_shapelib_readonly_double_5c5bc07d2c"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: parenthesized declarator has no target"
+        capi_0566945f89c56218:
+            []char: symbol "SHPCreateSimpleObject"
+            []char: header "shapefil.h"
+            []char: signature "SHPObject SHPAPI_CALL1 ( * ) SHPCreateSimpleObject ( int nSHPType , int nVertices , const double * padfX , const double * padfY , const double * padfZ )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "SHPObject SHPAPI_CALL1 ( * )"
+            size_t: line 311
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_double_5c5bc07d2c"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: parenthesized declarator has no target"
+        capi_31ecc794d54302bf:
+            []char: symbol "SHPCreateTree"
+            []char: header "shapefil.h"
+            []char: signature "SHPTree SHPAPI_CALL1 ( * ) SHPCreateTree ( SHPHandle hSHP , int nDimension , int nMaxDepth , const double * padfBoundsMin , const double * padfBoundsMax )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "SHPTree SHPAPI_CALL1 ( * )"
+            size_t: line 361
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_double_5c5bc07d2c"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: parenthesized declarator has no target"
+        capi_7a08f69b99bbac8d:
+            []char: symbol "SHPDestroyObject"
+            []char: header "shapefil.h"
+            []char: signature "void SHPAPI_CALL SHPDestroyObject ( SHPObject * psObject )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 303
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_5b182e810949179a:
+            []char: symbol "SHPDestroyTree"
+            []char: header "shapefil.h"
+            []char: signature "void SHPAPI_CALL SHPDestroyTree ( SHPTree * hTree )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 363
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_9b7c26a8f172ed1b:
+            []char: symbol "SHPGetInfo"
+            []char: header "shapefil.h"
+            []char: signature "void SHPAPI_CALL SHPGetInfo ( const SHPHandle hSHP , int * pnEntities , int * pnShapeType , double * padfMinBound , double * padfMaxBound )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 295
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_SHPHandle_506253a62a"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_b18d30bf83dba872:
+            []char: symbol "SHPOpen"
+            []char: header "shapefil.h"
+            []char: signature "SHPHandle SHPAPI_CALL SHPOpen ( const char * pszShapeFile , const char * pszAccess )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SHPHandle"
+            size_t: line 273
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_8a06921562df298b:
+            []char: symbol "SHPOpenDiskTree"
+            []char: header "shapefil.h"
+            []char: signature "SHPTreeDiskHandle SHPAPI_CALL SHPOpenDiskTree ( const char * pszQIXFilename , const SAHooks * psHooks )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SHPTreeDiskHandle"
+            size_t: line 383
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+                []char: item1 "lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_8937de5c81c6209b:
+            []char: symbol "SHPOpenLL"
+            []char: header "shapefil.h"
+            []char: signature "SHPHandle SHPAPI_CALL SHPOpenLL ( const char * pszShapeFile , const char * pszAccess , const SAHooks * psHooks )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SHPHandle"
+            size_t: line 275
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+                []char: item1 "lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_8c58646909f7a763:
+            []char: symbol "SHPOpenLLEx"
+            []char: header "shapefil.h"
+            []char: signature "SHPHandle SHPAPI_CALL SHPOpenLLEx ( const char * pszShapeFile , const char * pszAccess , const SAHooks * psHooks , int bRestoreSHX )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "SHPHandle"
+            size_t: line 278
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+                []char: item1 "lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_991d29616347106a:
+            []char: symbol "SHPPartTypeName"
+            []char: header "shapefil.h"
+            []char: signature "const char SHPAPI_CALL1 ( * ) SHPPartTypeName ( int nPartType )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char SHPAPI_CALL1 ( * )"
+            size_t: line 320
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: parenthesized declarator has no target"
+        capi_2fe98898c5771bee:
+            []char: symbol "SHPReadObject"
+            []char: header "shapefil.h"
+            []char: signature "SHPObject SHPAPI_CALL1 ( * ) SHPReadObject ( const SHPHandle hSHP , int iShape )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "SHPObject SHPAPI_CALL1 ( * )"
+            size_t: line 299
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_SHPHandle_506253a62a"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: parenthesized declarator has no target"
+        capi_55725f896c611139:
+            []char: symbol "SHPRestoreSHX"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL SHPRestoreSHX ( const char * pszShapeFile , const char * pszAccess , const SAHooks * psHooks )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 282
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+                []char: item1 "lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_25914c3275f012fe:
+            []char: symbol "SHPRewindObject"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL SHPRewindObject ( const SHPHandle hSHP , SHPObject * psObject )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 314
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_SHPHandle_506253a62a"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_f0a5bf44ffab8850:
+            []char: symbol "SHPSearchDiskTree"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL1 ( * ) SHPSearchDiskTree ( FILE * fp , double * padfBoundsMin , double * padfBoundsMax , int * pnShapeCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "int SHPAPI_CALL1 ( * )"
+            size_t: line 378
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: parenthesized declarator has no target"
+        capi_1e152f7c09b5ebbe:
+            []char: symbol "SHPSearchDiskTreeEx"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL1 ( * ) SHPSearchDiskTreeEx ( const SHPTreeDiskHandle hDiskTree , double * padfBoundsMin , double * padfBoundsMax , int * pnShapeCount )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "int SHPAPI_CALL1 ( * )"
+            size_t: line 389
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_SHPTreeDiskHandle_7c4a8c83f2"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: parenthesized declarator has no target"
+        capi_a0282fee59cb9890:
+            []char: symbol "SHPSetFastModeReadObject"
+            []char: header "shapefil.h"
+            []char: signature "void SHPAPI_CALL SHPSetFastModeReadObject ( SHPHandle hSHP , int bFastMode )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 290
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_5f7510919ab37825:
+            []char: symbol "SHPTreeAddShapeId"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL SHPTreeAddShapeId ( SHPTree * hTree , SHPObject * psObject )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 367
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_d3c56df7173035f8:
+            []char: symbol "SHPTreeFindLikelyShapes"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL1 ( * ) SHPTreeFindLikelyShapes ( const SHPTree * hTree , double * padfBoundsMin , double * padfBoundsMax , int * )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "int SHPAPI_CALL1 ( * )"
+            size_t: line 372
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_SHPTree_5dfa90e91e"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: parenthesized declarator has no target"
+        capi_85395151d9e10ae6:
+            []char: symbol "SHPTreeTrimExtraNodes"
+            []char: header "shapefil.h"
+            []char: signature "void SHPAPI_CALL SHPTreeTrimExtraNodes ( SHPTree * hTree )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 369
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_613f2e10d654faa4:
+            []char: symbol "SHPTypeName"
+            []char: header "shapefil.h"
+            []char: signature "const char SHPAPI_CALL1 ( * ) SHPTypeName ( int nSHPType )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char SHPAPI_CALL1 ( * )"
+            size_t: line 319
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+            Requirements:
+                []char: item0 "the extracted source declaration is unresolved"
+                []char: item1 "result: parenthesized declarator has no target"
+        capi_6f7d8482a9651d68:
+            []char: symbol "SHPWriteHeader"
+            []char: header "shapefil.h"
+            []char: signature "void SHPAPI_CALL SHPWriteHeader ( SHPHandle hSHP )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 317
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_230f57fb958e9660:
+            []char: symbol "SHPWriteObject"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL SHPWriteObject ( SHPHandle hSHP , int iShape , const SHPObject * psObject )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 300
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_SHPObject_fed7a7eaff"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_4f9b22497cf685ed:
+            []char: symbol "SHPWriteTree"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL SHPWriteTree ( SHPTree * hTree , const char * pszFilename )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 365
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"
+        capi_82676b43bf6f6f65:
+            []char: symbol "SHPWriteTreeLL"
+            []char: header "shapefil.h"
+            []char: signature "int SHPAPI_CALL SHPWriteTreeLL ( SHPTree * hTree , const char * pszFilename , const SAHooks * psHooks )"
+            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 393
+            Aliases:
+                []char: item0 "lmx_geospatial_shapelib_readonly_char_8c27bd3066"
+                []char: item1 "lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa"
+            Conditions:
+                []char: item0 "ifndef SHAPEFILE_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::shapelib"

@@ -10,9 +10,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SQLite | [Справка](../../docs/core_catalog/bindings/base_sqlite3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L27482) | Встраиваемые SQL-базы, подготовленные запросы, транзакции и расширения. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L23622) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| libpq | [Справка](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L24309) | Подключение к PostgreSQL, выполнение SQL-запросов и чтение результатов. |
+| SQLite | [Справка](../../docs/core_catalog/bindings/base_sqlite3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L20555) | Встраиваемые SQL-базы, подготовленные запросы, транзакции и расширения. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L17569) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| libpq | [Справка](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L18117) | Подключение к PostgreSQL, выполнение SQL-запросов и чтение результатов. |
 
 <a id="purpose-connection"></a>
 ## Соединения и параметры
@@ -28,29 +28,396 @@
 | `filename`, `ppDb`, `conninfo`, `params`, `flags`, `zVfs` | Путь SQLite либо параметры подключения libpq/APR. flags и zVfs выбирают режим/VFS SQLite; ppDb получает открытое соединение. |
 | `arg1` | В sqlite3_close arg1 — соединение, в sqlite3_busy_timeout — соединение и миллисекунды (arg1, ms). У db_config arg1 — соединение, далее op выбирает смысл следующих аргументов. |
 
-- [`db\sql\PQclosePortal`](../../docs/core_catalog/bindings/db.lm2#L25573)
-- [`db\sql\PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L25248)
-- [`db\sql\PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L25685)
-- [`db\sql\PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L25690)
-- [`db\sql\PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L25253)
-- [`db\sql\PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L25258)
-- [`db\sql\PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L25263)
-- [`db\sql\PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L24595)
-- [`db\sql\PQfinish`](../../docs/core_catalog/bindings/db.lm2#L25303)
-- [`db\sql\PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L25867)
-- [`db\sql\PQreset`](../../docs/core_catalog/bindings/db.lm2#L25403)
-- [`db\sql\PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L25408)
-- [`db\sql\PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L25413)
-- [`db\sql\PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L25583)
-- [`db\sql\PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L25146)
-- [`db\sql\dbd_close`](../../docs/core_catalog/bindings/db.lm2#L23828)
-- [`db\sql\dbd_open`](../../docs/core_catalog/bindings/db.lm2#L23927)
-- [`db\sql\dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L23941)
-- [`db\sql\close`](../../docs/core_catalog/bindings/db.lm2#L29682) — Закрыть соединение с базой данных.
-- [`db\sql\close_v2`](../../docs/core_catalog/bindings/db.lm2#L29687)
-- [`db\sql\open`](../../docs/core_catalog/bindings/db.lm2#L30285)
-- [`db\sql\open16`](../../docs/core_catalog/bindings/db.lm2#L30290)
-- [`db\sql\open_v2`](../../docs/core_catalog/bindings/db.lm2#L29260)
+- [`db\sql\PQclosePortal`](../../docs/core_catalog/bindings/db.lm2#L19302)
+
+  PQclosePortal Close a previously created portal
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQclosePortal(conn := input_conn; portal := input_portal)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-exec.c:2547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2547) · [libpq-fe.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L618)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a0999f2735e6cf5f).
+
+- [`db\sql\PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L19994)
+
+  ---------------- PQconnectPoll
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQconnectPoll(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-connect.c:2880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L2880) · [libpq-fe.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L328)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_40aedac9b316bbf2).
+
+- [`db\sql\PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L18403)
+
+  Asynchronous (non-blocking)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQconnectStart(conninfo := input_conninfo)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-connect.c:928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L928) · [libpq-fe.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L324)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_eef84ccdc21c5c80).
+
+- [`db\sql\PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L18409)
+
+  Synchronous (blocking)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+          conninfo = argv[1];
+  else
+          conninfo = "dbname = postgres";
+
+  /* Make a connection to the database */
+  conn = PQconnectdb(conninfo);
+
+  /* Check to see that the backend connection was successfully made */
+  if (PQstatus(conn) != CONNECTION_OK)
+  {
+          fprintf(stderr, "%s", PQerrorMessage(conn));
+          exit_nicely(conn);
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
+
+  Источник: [fe-connect.c:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L796) · [libpq-fe.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L330)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_2ddfc3605fd1818d).
+
+- [`db\sql\PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L18221)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQconnectionNeedsPassword(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L418)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c3a619e8250a7eeb).
+
+- [`db\sql\PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L18226)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQconnectionUsedGSSAPI(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L420)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_3567d8859dfc4107).
+
+- [`db\sql\PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L18231)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQconnectionUsedPassword(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L419)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fd90d2e5a36024f0).
+
+- [`db\sql\PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L19864)
+
+  This is the default handler to return a client cert password from conn->sslpassword. Apps may install it explicitly if they want to prevent openssl from ever prompting on stdin.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(buf := input_buf; size := input_size; conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-secure-openssl.c:1930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-secure-openssl.c#L1930) · [libpq-fe.h:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L831)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1848d80ca12651af).
+
+- [`db\sql\PQfinish`](../../docs/core_catalog/bindings/db.lm2#L20177)
+
+  close the current connection and free the PGconn data structure
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  #include "libpq-fe.h"
+
+  static void
+  exit_nicely(PGconn *conn)
+  {
+          PQfinish(conn);
+          exit(1);
+  }
+
+  int
+  main(int argc, char **argv)
+  {
+          const char *conninfo;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
+
+  Источник: [fe-connect.c:5302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L5302) · [libpq-fe.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L342)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_135fd64ce24116bc).
+
+- [`db\sql\PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L18484)
+
+  More detailed way to tell libpq whether it needs to initialize OpenSSL
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQinitOpenSSL(do_ssl := input_do_ssl; do_crypto := input_do_crypto)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-secure.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-secure.c#L122) · [libpq-fe.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L437)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9a93daf5c6108986).
+
+- [`db\sql\PQreset`](../../docs/core_catalog/bindings/db.lm2#L20183)
+
+  Synchronous (blocking)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQreset(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-connect.c:5316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L5316) · [libpq-fe.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L365)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_2a5e68a16c1c201c).
+
+- [`db\sql\PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L20000)
+
+  PQresetPoll: resets the connection to the backend closes the existing connection and makes a new one
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQresetPoll(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-connect.c:5367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L5367) · [libpq-fe.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L363)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c1e3bbf5e177a551).
+
+- [`db\sql\PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L20075)
+
+  Asynchronous (non-blocking)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQresetStart(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-connect.c:5347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L5347) · [libpq-fe.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L361)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fb6b9afa7f627f9e).
+
+- [`db\sql\PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L19282)
+
+  PQsendClosePortal Submit a Close Portal command, but don't wait for it to finish
+
+  **Результат:** 1 if successfully submitted
+  0 if error (conn->errorMessage is set)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQsendClosePortal(conn := input_conn; portal := input_portal)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-exec.c:2578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2578) · [libpq-fe.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L620)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1574e6bb85dda079).
+
+- [`db\sql\PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L18143)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(hook := input_hook)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L830)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_841abab3e29dbefb).
+
+- [`db\sql\dbd_close`](../../docs/core_catalog/bindings/db.lm2#L17593)
+
+  apr_dbd_close: close a connection to a backend
+
+  **Результат:** APR_SUCCESS for success or error status
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\apr_util\dbd_close(driver := input_driver; handle := input_handle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_dbd.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L159) · [apr_dbd.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L165)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_a0419a6ef21d4ade).
+
+- [`db\sql\dbd_open`](../../docs/core_catalog/bindings/db.lm2#L18031)
+
+  apr_dbd_open: open a connection to a backend
+
+  **Результат:** APR_SUCCESS for success
+  APR_EGENERAL if driver exists but connection failed
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\apr_util\dbd_open(driver := input_driver; pool := input_pool; params := input_params; handle := input_handle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_dbd.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L145) · [apr_dbd.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1dc9920e6c348060).
+
+- [`db\sql\dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L17819)
+
+  apr_dbd_open_ex: open a connection to a backend
+
+  **Результат:** APR_SUCCESS for success
+  APR_EGENERAL if driver exists but connection failed
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\apr_util\dbd_open_ex(driver := input_driver; pool := input_pool; params := input_params; handle := input_handle; error := input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_dbd.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L108) · [apr_dbd.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L140)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_75d9368837832de1).
+
+- [`db\sql\close`](../../docs/core_catalog/bindings/db.lm2#L24592)
+
+  * CAPI3REF: Closing A Database Connection * DESTRUCTOR: sqlite3 * * ^The sqlite3_close() and sqlite3_close_v2() routines are destructors * for the [sqlite3] object. * ^Calls to sqlite3_close() and sqlite3_close_v2() return [SQLITE_OK] if * the [sqlite3] object is successfully destroyed and all associated * resources are deallocated. * * Ideally, applications should [sqlite3_finalize | finalize] all * [prepared statements], [sqlite3_blob_close | close] all [BLOB handles], and * [sqlite3_backup_finish | finish] all [sqlite3_backup] objects associated * with the [sqlite3] object prior to attempting to close the object. * ^If the database connection is associated with unfinalized prepared * statements, BLOB handlers, and/or unfinished sqlite3_backup objects then * sqlite3_close() will leave the database connection open and return * [SQLITE_BUSY]. ^If sqlite3_close_v2() is called with unfinalized prepared * statements, unclosed BLOB handlers, and/or unfinished sqlite3_backups, * it returns [SQLITE_OK] regardless, but instead of deallocating the database * connection immediately, it marks the database connection as an unusable * "zombie" and makes arrangements to automatically deallocate the database * connection after all prepared statements are finalized, all BLOB handles * are closed, and all backups have finished. The sqlite3_close_v2() interface * is intended for use with host languages that are garbage collected, and * where the order in which destructors are called is arbitrary. * * ^If an [sqlite3] object is destroyed while a transaction is open, * the transaction is automatically rolled back. * * The C parameter to [sqlite3_close(C)] and [sqlite3_close_v2(C)] * must be either a NULL * pointer or an [sqlite3] object pointer obtained * from [sqlite3_open()], [sqlite3_open16()], or * [sqlite3_open_v2()], and not previously closed. * ^Calling sqlite3_close() or sqlite3_close_v2() with a NULL pointer * argument is a harmless no-op.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\close(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:189726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189726) · [sqlite3.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L318)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cb59b44b1ad13b08).
+
+- [`db\sql\close_v2`](../../docs/core_catalog/bindings/db.lm2#L24597)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\close_v2(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L357)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f934fefe31fd494d).
+
+- [`db\sql\open`](../../docs/core_catalog/bindings/db.lm2#L20998)
+
+  * CAPI3REF: Opening A New Database Connection * CONSTRUCTOR: sqlite3 * * ^These routines open an SQLite database file as specified by the * filename argument. ^The filename argument is interpreted as UTF-8 for * sqlite3_open() and sqlite3_open_v2() and as UTF-16 in the native byte * order for sqlite3_open16(). ^(A [database connection] handle is usually * returned in *ppDb, even if an error occurs. The only exception is that * if SQLite is unable to allocate memory to hold the [sqlite3] object, * a NULL will be written into *ppDb instead of a pointer to the [sqlite3] * object.)^ ^(If the database is opened (and/or created) successfully, then * [SQLITE_OK] is returned. Otherwise an [error code] is returned.)^ ^The * [sqlite3_errmsg()] or [sqlite3_errmsg16()] routines can be used to obtain * an English language description of the error following a failure of any * of the sqlite3_open() routines. * * ^The default encoding will be UTF-8 for databases created using * sqlite3_open() or sqlite3_open_v2(). ^The default encoding for databases * created using sqlite3_open16() will be UTF-16 in the native byte order. * * Whether or not an error occurs when it is opened, resources * associated with the [database connection] handle should be released by * passing it to [sqlite3_close()] when it is no longer required. * * The sqlite3_open_v2() interface works like sqlite3_open() * except that it accepts two additional parameters for additional control * over the new database connection. ^(The flags parameter to * sqlite3_open_v2() must include, at a minimum, one of the following * three flag combinations:)^ * * <dl> * ^(<dt>[SQLITE_OPEN_READONLY]</dt> * <dd>The database is opened in read-only mode. If the database does * not already exist, an error is returned.</dd>)^ * * ^(<dt>[SQLITE_OPEN_READWRITE]</dt> * <dd>The database is opened for reading and writing if possible, or * reading only if the file is write protected by the operating * system. In either case the database must already exist, otherwise * an error is returned. For historical reasons, if opening in * read-write mode fails due to OS-level permissions, an attempt is * made to open it in read-only mode. [sqlite3_db_readonly()] can be * used to determine whether the database is actually * read-write.</dd>)^ * * ^(<dt>[SQLITE_OPEN_READWRITE] | [SQLITE_OPEN_CREATE]</dt> * <dd>The database is opened for reading and writing, and is created if * it does not already exist. This is the behavior that is always used for * sqlite3_open() and sqlite3_open16().</dd>)^ * </dl> * * In addition to the required flags, the following optional flags are * also supported: * * <dl> * ^(<dt>[SQLITE_OPEN_URI]</dt> * <dd>The filename can be interpreted as a URI if this flag is set.</dd>)^ * * ^(<dt>[SQLITE_OPEN_MEMORY]</dt> * <dd>The database will be opened as an in-memory database. The database * is named by the "filename" argument for the purposes of cache-sharing, * if shared cache mode is enabled, but the "filename" is otherwise ignored. * </dd>)^ * * ^(<dt>[SQLITE_OPEN_NOMUTEX]</dt> * <dd>The new database connection will use the "multi-thread" * [threading mode].)^ This means that separate threads are allowed * to use SQLite at the same time, as long as each thread is using * a different [database connection]. * * ^(<dt>[SQLITE_OPEN_FULLMUTEX]</dt> * <dd>The new database connection will use the "serialized" * [threading mode].)^ This means the multiple threads can safely * attempt to use the same database connection at the same time. * (Mutexes will block any actual concurrency, but in this mode * there is no harm in trying.) * * ^(<dt>[SQLITE_OPEN_SHAREDCACHE]</dt> * <dd>The database is opened with [shared cache] enabled, overriding * the default shared cache setting provided by * [sqlite3_enable_shared_cache()].)^ * The [use of shared cache mode is discouraged] and hence shared cache * capabilities may be omitted from many builds of SQLite. In such cases, * this option is a no-op. * * ^(<dt>[SQLITE_OPEN_PRIVATECACHE]</dt> * <dd>The database is opened with [shared cache] disabled, overriding * the default shared cache setting provided by * [sqlite3_enable_shared_cache()].)^ * * [[OPEN_EXRESCODE]] ^(<dt>[SQLITE_OPEN_EXRESCODE]</dt> * <dd>The database connection comes up in "extended result code mode". * In other words, the database behaves as if * [sqlite3_extended_result_codes(db,1)] were called on the database * connection as soon as the connection is created. In addition to setting * the extended result code mode, this flag also causes [sqlite3_open_v2()] * to return an extended result code.</dd> * * [[OPEN_NOFOLLOW]] ^(<dt>[SQLITE_OPEN_NOFOLLOW]</dt> * <dd>The database filename is not allowed to contain a symbolic link</dd> * </dl>)^ * * If the 3rd parameter to sqlite3_open_v2() is not one of the * required combinations shown above optionally combined with other * [SQLITE_OPEN_READONLY | SQLITE_OPEN_* bits] * then the behavior is undefined. Historic versions of SQLite * have silently ignored surplus bits in the flags parameter to * sqlite3_open_v2(), however that behavior might not be carried through * into future versions of SQLite and so applications should not rely * upon it. Note in particular that the SQLITE_OPEN_EXCLUSIVE flag is a no-op * for sqlite3_open_v2(). The SQLITE_OPEN_EXCLUSIVE does *not* cause * the open to fail if the database already exists. The SQLITE_OPEN_EXCLUSIVE * flag is intended for use by the [sqlite3_vfs|VFS interface] only, and not * by sqlite3_open_v2(). * * ^The fourth parameter to sqlite3_open_v2() is the name of the * [sqlite3_vfs] object that defines the operating system interface that * the new database connection should use. ^If the fourth parameter is * a NULL pointer then the default [sqlite3_vfs] object is used. * * ^If the filename is ":memory:", then a private, temporary in-memory database * is created for the connection. ^This in-memory database will vanish when * the database connection is closed. Future versions of SQLite might * make use of additional special filenames that begin with the ":" character. * It is recommended that when a database filename actually does begin with * a ":" character you should prefix the filename with a pathname such as * "./" to avoid ambiguity. * * ^If the filename is an empty string, then a private, temporary * on-disk database will be created. ^This private database will be * automatically deleted as soon as the database connection is closed. * * [[URI filenames in sqlite3_open()]] <h3>URI Filenames</h3> * * ^If [URI filename] interpretation is enabled, and the filename argument * begins with "file:", then the filename is interpreted as a URI. ^URI * filename interpretation is enabled if the [SQLITE_OPEN_URI] flag is * set in the third argument to sqlite3_open_v2(), or if it has * been enabled globally using the [SQLITE_CONFIG_URI] option with the * [sqlite3_config()] method or by the [SQLITE_USE_URI] compile-time option. * URI filename interpretation is turned off * by default, but future releases of SQLite might enable URI filename * interpretation by default. See "[URI filenames]" for additional * information. * * URI filenames are parsed according to RFC 3986. ^If the URI contains an * authority, then it must be either an empty string or the string * "localhost". ^If the authority is not an empty string or "localhost", an * error is returned to the caller. ^The fragment component of a URI, if * present, is ignored. * * ^SQLite uses the path component of the URI as the name of the disk file * which contains the database. ^If the path begins with a '/' character, * then it is interpreted as an absolute path. ^If the path does not begin * with a '/' (meaning that the authority section is omitted from the URI) * then the path is interpreted as a relative path. * ^(On windows, the first component of an absolute path * is a drive specification (e.g. "C:").)^ * * [[core URI query parameters]] * The query component of a URI may contain parameters that are interpreted * either by SQLite itself, or by a [VFS | custom VFS implementation]. * SQLite and its built-in [VFSes] interpret the * following query parameters: * * <ul> * <li> vfs : ^The "vfs" parameter may be used to specify the name of * a VFS object that provides the operating system interface that should * be used to access the database file on disk. ^If this option is set to * an empty string the default VFS object is used. ^Specifying an unknown * VFS is an error. ^If sqlite3_open_v2() is used and the vfs option is * present, then the VFS specified by the option takes precedence over * the value passed as the fourth parameter to sqlite3_open_v2(). * * <li> mode : ^(The mode parameter may be set to either "ro", "rw", * "rwc", or "memory". Attempting to set it to any other value is * an error)^. * ^If "ro" is specified, then the database is opened for read-only * access, just as if the [SQLITE_OPEN_READONLY] flag had been set in the * third argument to sqlite3_open_v2(). ^If the mode option is set to * "rw", then the database is opened for read-write (but not create) * access, as if SQLITE_OPEN_READWRITE (but not SQLITE_OPEN_CREATE) had * been set. ^Value "rwc" is equivalent to setting both * SQLITE_OPEN_READWRITE and SQLITE_OPEN_CREATE. ^If the mode option is * set to "memory" then a pure [in-memory database] that never reads * or writes from disk is used. ^It is an error to specify a value for * the mode parameter that is less restrictive than that specified by * the flags passed in the third parameter to sqlite3_open_v2(). * * <li> cache : ^The cache parameter may be set to either "shared" or * "private". ^Setting it to "shared" is equivalent to setting the * SQLITE_OPEN_SHAREDCACHE bit in the flags argument passed to * sqlite3_open_v2(). ^Setting the cache parameter to "private" is * equivalent to setting the SQLITE_OPEN_PRIVATECACHE bit. * ^If sqlite3_open_v2() is used and the "cache" parameter is present in * a URI filename, its value overrides any behavior requested by setting * SQLITE_OPEN_PRIVATECACHE or SQLITE_OPEN_SHAREDCACHE flag. * * <li> psow : ^The psow parameter indicates whether or not the * [powersafe overwrite] property does or does not apply to the * storage media on which the database file resides. * * <li> nolock : ^The nolock parameter is a boolean query parameter * which if set disables file locking in rollback journal modes. This * is useful for accessing a database on a filesystem that does not * support locking. Caution: Database corruption might result if two * or more processes write to the same database and any one of those * processes uses nolock=1. * * <li> immutable : ^The immutable parameter is a boolean query * parameter that indicates that the database file is stored on * read-only media. ^When immutable is set, SQLite assumes that the * database file cannot be changed, even by a process with higher * privilege, and so the database is opened read-only and all locking * and change detection is disabled. Caution: Setting the immutable * property on a database file that does in fact change can result * in incorrect query results and/or [SQLITE_CORRUPT] errors. * See also: [SQLITE_IOCAP_IMMUTABLE]. * * </ul> * * ^Specifying an unknown parameter in the query component of a URI is not an * error. Future versions of SQLite might understand additional query * parameters. See "[query parameters with special meaning to SQLite]" for * additional information. * * [[URI filename examples]] <h3>URI filename examples</h3> * * <table border="1" align=center cellpadding=5> * <tr><th> URI filenames <th> Results * <tr><td> file:data.db <td> * Open the file "data.db" in the current directory. * <tr><td> file:/home/fred/data.db * file:///home/fred/data.db * file://localhost/home/fred/data.db <td> * Open the database file "/home/fred/data.db". * <tr><td> file://darkstar/home/fred/data.db <td> * An error. "darkstar" is not a recognized authority. * <tr><td style="white-space:nowrap"> * file:///C:/Documents%20and%20Settings/fred/Desktop/data.db * <td> Windows only: Open the file "data.db" on fred's desktop on drive * C:. Note that the %20 escaping in this example is not strictly * necessary - space characters can be used literally * in URI filenames. * <tr><td> file:data.db?mode=ro&cache=private <td> * Open file "data.db" in the current directory for read-only access. * Regardless of whether or not shared-cache mode is enabled by * default, use a private cache. * <tr><td> file:/home/fred/data.db?vfs=unix-dotfile <td> * Open file "/home/fred/data.db". Use the special VFS "unix-dotfile" * that uses dot-files in place of posix advisory locking. * <tr><td> file:data.db?mode=readonly <td> * An error. "readonly" is not a valid option for the "mode" parameter. * Use "ro" instead: "file:data.db?mode=ro". * </table> * * ^URI hexadecimal escape sequences (%HH) are supported within the path and * query components of a URI. A hexadecimal escape sequence consists of a * percent sign - "%" - followed by exactly two hexadecimal digits * specifying an octet value. ^Before the path or query components of a * URI filename are interpreted, they are encoded using UTF-8 and all * hexadecimal escape sequences replaced by a single byte containing the * corresponding octet. If this process generates an invalid UTF-8 encoding, * the results are undefined. * * Note to Windows users: The encoding used for the filename argument * of sqlite3_open() and sqlite3_open_v2() must be UTF-8, not whatever * codepage is currently defined. Filenames containing international * characters must be converted to UTF-8 prior to passing them into * sqlite3_open() or sqlite3_open_v2(). * * Note to Windows Runtime users: The temporary directory must be set * prior to calling sqlite3_open() or sqlite3_open_v2(). Otherwise, various * features that require the use of temporary files may fail. * * See also: [sqlite3_temp_directory]
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\open(filename := input_filename; ppDb := input_ppDb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:192101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192101) · [sqlite3.h:3750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3750)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b1344ff538ee4437).
+
+- [`db\sql\open16`](../../docs/core_catalog/bindings/db.lm2#L21027)
+
+  * Open a new database handle.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\open16(filename := input_filename; ppDb := input_ppDb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:192121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192121) · [sqlite3.h:4032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4032)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f3f4e2577c4c258b).
+
+- [`db\sql\open_v2`](../../docs/core_catalog/bindings/db.lm2#L21014)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\open_v2(filename := input_filename; ppDb := input_ppDb; flags := input_flags; zVfs := input_zVfs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.h:4036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4036)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bfa0ea99e1c243fe).
 
 ### Параметры соединения и доступа
 
@@ -61,24 +428,269 @@
 | `ms`, `varargs`, `encoding`, `op`, `N` | Таймаут, кодировка, код настройки или конкретная база/файл. Для ожидания сокета forRead/forWrite выбирают события, end_time задаёт срок. |
 | `arg1`, `arg2`, `arg3` | В sqlite3_close arg1 — соединение, в sqlite3_busy_timeout — соединение и миллисекунды (arg1, ms). У db_config arg1 — соединение, далее op выбирает смысл следующих аргументов. |
 
-- [`db\sql\PQclientEncoding`](../../docs/core_catalog/bindings/db.lm2#L25243)
-- [`db\sql\PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L25268)
-- [`db\sql\PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L25483)
-- [`db\sql\PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L25706)
-- [`db\sql\PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L25353)
-- [`db\sql\PQoptions`](../../docs/core_catalog/bindings/db.lm2#L25368)
-- [`db\sql\PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L25516)
-- [`db\sql\PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L25494)
-- [`db\sql\PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L25443)
-- [`db\sql\PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L25448)
-- [`db\sql\PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L25663)
-- [`db\sql\busy_handler`](../../docs/core_catalog/bindings/db.lm2#L28768)
-- [`db\sql\busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L27970) — Задать время ожидания занятой базы данных.
-- [`db\sql\compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L27488)
-- [`db\sql\compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L30612)
-- [`db\sql\config`](../../docs/core_catalog/bindings/db.lm2#L27530) — Настроить библиотеку SQLite.
-- [`db\sql\db_config`](../../docs/core_catalog/bindings/db.lm2#L28087) — Настроить соединения с базой данных.
-- [`db\sql\setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L28184) — Задать время ожидания `Setlk`.
+- [`db\sql\PQclientEncoding`](../../docs/core_catalog/bindings/db.lm2#L18216)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQclientEncoding(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L421)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8dde6bdd53981b7c).
+
+- [`db\sql\PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L20168)
+
+  return the connection options used by a live connection
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQconninfo(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-connect.c:7417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7417) · [libpq-fe.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L351)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6cf3398d17f83664).
+
+- [`db\sql\PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L20225)
+
+  free the data structure returned by PQconndefaults() or PQconninfoParse()
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQconninfoFree(connOptions := input_connOptions)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L354) · [libpq-fe.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L355)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_52121c86e83cf04b).
+
+- [`db\sql\PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L18789)
+
+  parse connection options in same way as PQconnectdb
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQconninfoParse(conninfo := input_conninfo; errmsg := input_errmsg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-connect.c:6165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L6165) · [libpq-fe.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L348)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_40dd27759e00f603).
+
+- [`db\sql\PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L20057)
+
+  Routines for managing an asynchronous query
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQisBusy(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-exec.c:2042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2042) · [libpq-fe.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L532)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_eb9f0e6c4b851751).
+
+- [`db\sql\PQoptions`](../../docs/core_catalog/bindings/db.lm2#L18290)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQoptions(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L406)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_659cd3481e2a06ac).
+
+- [`db\sql\PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L19245)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQsetClientEncoding(conn := input_conn; encoding := input_encoding)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L422)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c0ec5f7560a1f09c).
+
+- [`db\sql\PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L19234)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQsslAttribute(conn := input_conn; attribute_name := input_attribute_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L427)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_e13bce1f165db1d9).
+
+- [`db\sql\PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L20009)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQsslAttributeNames(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L428)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_168a90da81afb603).
+
+- [`db\sql\PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L20100)
+
+  SSL information functions
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQsslInUse(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L424) · [libpq-fe.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L425)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6437f8275ec19391).
+
+- [`db\sql\PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L19398)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQsslStruct(conn := input_conn; struct_name := input_struct_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L426)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_ebbc602c948bdeef).
+
+- [`db\sql\busy_handler`](../../docs/core_catalog/bindings/db.lm2#L21410)
+
+  * CAPI3REF: Register A Callback To Handle SQLITE_BUSY Errors * KEYWORDS: {busy-handler callback} {busy handler} * METHOD: sqlite3 * * ^The sqlite3_busy_handler(D,X,P) routine sets a callback function X * that might be invoked with argument P whenever * an attempt is made to access a database table associated with * [database connection] D when another thread * or process has the table locked. * The sqlite3_busy_handler() interface is used to implement * [sqlite3_busy_timeout()] and [PRAGMA busy_timeout]. * * ^If the busy callback is NULL, then [SQLITE_BUSY] * is returned immediately upon encountering the lock. ^If the busy callback * is not NULL, then the callback might be invoked with two arguments. * * ^The first argument to the busy handler is a copy of the void* pointer which * is the third argument to sqlite3_busy_handler(). ^The second argument to * the busy handler callback is the number of times that the busy handler has * been invoked previously for the same locking event. ^If the * busy callback returns 0, then no additional attempts are made to * access the database and [SQLITE_BUSY] is returned * to the application. * ^If the callback returns non-zero, then another attempt * is made to access the database and the cycle repeats. * * The presence of a busy handler does not guarantee that it will be invoked * when there is lock contention. ^If SQLite determines that invoking the busy * handler could result in a deadlock, it will go ahead and return [SQLITE_BUSY] * to the application instead of invoking the * busy handler. * Consider a scenario where one process is holding a read lock that * it is trying to promote to a reserved lock and * a second process is holding a reserved lock that it is trying * to promote to an exclusive lock. The first process cannot proceed * because it is blocked by the second and the second process cannot * proceed because it is blocked by the first. If both processes * invoke the busy handlers, neither will make any progress. Therefore, * SQLite returns [SQLITE_BUSY] for the first process, hoping that this * will induce the first process to release its read lock and allow * the second process to proceed. * * ^The default busy callback is NULL. * * ^(There can only be a single busy handler defined for each * [database connection]. Setting a new busy handler clears any * previously set handler.)^ ^Note that calling [sqlite3_busy_timeout()] * or evaluating [PRAGMA busy_timeout=N] will change the * busy handler and thus clear any previously set busy handler. * * The busy callback should not take any actions which modify the * database connection that invoked the busy handler. In other words, * the busy handler is not reentrant. Any such actions * result in undefined behavior. * * A busy handler must not close the database connection * or [prepared statement] that invoked the busy handler.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\busy_handler(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:190166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190166) · [sqlite3.h:3009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3009)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fe74d2bb7cd96f4d).
+
+- [`db\sql\busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L23123)
+
+  * CAPI3REF: Set A Busy Timeout * METHOD: sqlite3 * * ^This routine sets a [sqlite3_busy_handler | busy handler] that sleeps * for a specified amount of time when a table is locked. ^The handler * will sleep multiple times until at least "ms" milliseconds of sleeping * have accumulated. ^After at least "ms" milliseconds of sleeping, * the handler returns 0 which causes [sqlite3_step()] to return * [SQLITE_BUSY]. * * ^Calling this routine with an argument less than or equal to zero * turns off all busy handlers. * * ^(There can only be a single busy handler for a particular * [database connection] at any given moment. If another busy handler * was defined (using [sqlite3_busy_handler()]) prior to calling * this routine, that other busy handler is cleared.)^ * * See also: [PRAGMA busy_timeout]
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\busy_timeout(arg1 := input_arg1; ms := input_ms)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:190223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190223) · [sqlite3.h:3070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3070)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_38df05db6916d7dd).
+
+- [`db\sql\compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L20778)
+
+  * Return the N-th compile-time option string. If N is out of range, * return a NULL pointer.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\compileoption_get(N := input_N)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:193611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193611) · [sqlite3.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L217)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5ef40bfcfae99a6b).
+
+- [`db\sql\compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L20632)
+
+  * CAPI3REF: Run-Time Library Compilation Options Diagnostics * * ^The sqlite3_compileoption_used() function returns 0 or 1 * indicating whether the specified option was defined at * compile time. ^The SQLITE_ prefix may be omitted from the * option name passed to sqlite3_compileoption_used(). * * ^The sqlite3_compileoption_get() function allows iterating * over the list of options that were defined at compile time by * returning the N-th compile time option string. ^If N is out of range, * sqlite3_compileoption_get() returns a NULL pointer. ^The SQLITE_ * prefix is omitted from any strings returned by * sqlite3_compileoption_get(). * * ^Support for the diagnostic functions sqlite3_compileoption_used() * and sqlite3_compileoption_get() may be omitted by specifying the * [SQLITE_OMIT_COMPILEOPTION_DIAGS] option at compile time. * * See also: SQL functions [sqlite_compileoption_used()] and * [sqlite_compileoption_get()] and the [compile_options pragma].
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\compileoption_used(zOptName := input_zOptName)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:193575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193575) · [sqlite3.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L193)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_741f8af29f4db37b).
+
+- [`db\sql\config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef68998fd2592423)
+
+  * CAPI3REF: Configuring The SQLite Library * * The sqlite3_config() interface is used to make global configuration * changes to SQLite in order to tune SQLite to the specific needs of * the application. The default configuration is recommended for most * applications and so this routine is usually not necessary. It is * provided to support rare applications with unusual needs. * * The sqlite3_config() interface is not threadsafe. The application * must ensure that no other SQLite interfaces are invoked by other * threads while sqlite3_config() is running. * * The first argument to sqlite3_config() is an integer * [configuration option] that determines * what property of SQLite is to be configured. Subsequent arguments * vary depending on the [configuration option] * in the first argument. * * For most configuration options, the sqlite3_config() interface * may only be invoked prior to library initialization using * [sqlite3_initialize()] or after shutdown by [sqlite3_shutdown()]. * The exceptional configuration options that may be invoked at any time * are called "anytime configuration options". * ^If sqlite3_config() is called after [sqlite3_initialize()] and before * [sqlite3_shutdown()] with a first argument that is not an anytime * configuration option, then the sqlite3_config() call will * return SQLITE_MISUSE. * Note, however, that ^sqlite3_config() can be called as part of the * implementation of an application-defined [sqlite3_os_init()]. * * ^When a configuration option is set, sqlite3_config() returns [SQLITE_OK]. * ^If the option is unknown or SQLite is unable to set the option * then this routine returns a non-zero [error code].
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [sqlite3.h:1694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1694) · [sqlite3.h:1729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1729)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef68998fd2592423).
+
+- [`db\sql\db_config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_807cf0845ec7fe13)
+
+  * CAPI3REF: Configure database connections * METHOD: sqlite3 * * The sqlite3_db_config() interface is used to make configuration * changes to a [database connection]. The interface is similar to * [sqlite3_config()] except that the changes apply to a single * [database connection] (specified in the first argument). * * The second argument to sqlite3_db_config(D,V,...) is the * [SQLITE_DBCONFIG_LOOKASIDE | configuration verb] - an integer code * that indicates what aspect of the [database connection] is being configured. * Subsequent arguments vary depending on the configuration verb. * * ^Calls to sqlite3_db_config() return SQLITE_OK if and only if * the call is considered successful.
+
+  **Форма вызова:** variadic arguments require a finite typed specialization
+
+  Источник: [sqlite3.h:1731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1731) · [sqlite3.h:1748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1748)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_807cf0845ec7fe13).
+
+- [`db\sql\setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L23252)
+
+  * CAPI3REF: Set the Setlk Timeout * METHOD: sqlite3 * * This routine is only useful in SQLITE_ENABLE_SETLK_TIMEOUT builds. If * the VFS supports blocking locks, it sets the timeout in ms used by * eligible locks taken on wal mode databases by the specified database * handle. In non-SQLITE_ENABLE_SETLK_TIMEOUT builds, or if the VFS does * not support blocking locks, this function is a no-op. * * Passing 0 to this function disables blocking locks altogether. Passing * -1 to this function requests that the VFS blocks for a long time - * indefinitely if possible. The results of passing any other negative value * are undefined. * * Internally, each SQLite database handle stores two timeout values - the * busy-timeout (used for rollback mode databases, or if the VFS does not * support blocking locks) and the setlk-timeout (used for blocking locks * on wal-mode databases). The sqlite3_busy_timeout() method sets both * values, this function sets only the setlk-timeout value. Therefore, * to configure separate busy-timeout and setlk-timeout values for a single * database handle, call sqlite3_busy_timeout() followed by this function. * * Whenever the number of connections to a wal mode database falls from * 1 to 0, the last connection takes an exclusive lock on the database, * then checkpoints and deletes the wal file. While it is doing this, any * new connection that tries to read from the database fails with an * SQLITE_BUSY error. Or, if the SQLITE_SETLK_BLOCK_ON_CONNECT flag is * passed to this API, the new connection blocks until the exclusive lock * has been released.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\setlk_timeout(arg1 := input_arg1; ms := input_ms; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:190246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190246) · [sqlite3.h:3093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3093)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e62820e6929cc853).
 
 ### Сведения о соединении и ресурсах
 
@@ -90,46 +702,658 @@
 | `N`, `zDbName`, `op`, `zDatabase`, `zJournal`, `zWal`, `sock`, `forRead` | Таймаут, кодировка, код настройки или конкретная база/файл. Для ожидания сокета forRead/forWrite выбирают события, end_time задаёт срок. |
 | `arg1`, `arg2`, `arg3`, `arg4`, `arg5` | В sqlite3_close arg1 — соединение, в sqlite3_busy_timeout — соединение и миллисекунды (arg1, ms). У db_config arg1 — соединение, далее op выбирает смысл следующих аргументов. |
 
-- [`db\sql\PQconndefaults`](../../docs/core_catalog/bindings/db.lm2#L25115)
-- [`db\sql\PQdb`](../../docs/core_catalog/bindings/db.lm2#L25278)
-- [`db\sql\PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L25338)
-- [`db\sql\PQhost`](../../docs/core_catalog/bindings/db.lm2#L25343)
-- [`db\sql\PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L25348)
-- [`db\sql\PQpass`](../../docs/core_catalog/bindings/db.lm2#L25373)
-- [`db\sql\PQping`](../../docs/core_catalog/bindings/db.lm2#L25695)
-- [`db\sql\PQport`](../../docs/core_catalog/bindings/db.lm2#L25388)
-- [`db\sql\PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L25393)
-- [`db\sql\PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L25428)
-- [`db\sql\PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L25755)
-- [`db\sql\PQsocket`](../../docs/core_catalog/bindings/db.lm2#L25438)
-- [`db\sql\PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L24329)
-- [`db\sql\PQstatus`](../../docs/core_catalog/bindings/db.lm2#L25453)
-- [`db\sql\PQtty`](../../docs/core_catalog/bindings/db.lm2#L25463)
-- [`db\sql\PQuser`](../../docs/core_catalog/bindings/db.lm2#L25473)
-- [`db\sql\dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L23858)
-- [`db\sql\dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L23871)
-- [`db\sql\context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L29692) — Получить соединение с базой данных из контекста SQL-функции.
-- [`db\sql\create_filename`](../../docs/core_catalog/bindings/db.lm2#L29481) — Создавать и освобождать имена файлов VFS.
-- [`db\sql\db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L29702) — Сбросить кеши на диск в ходе транзакции.
-- [`db\sql\db_filename`](../../docs/core_catalog/bindings/db.lm2#L30174) — Получить имя файла для соединения с базой данных.
-- [`db\sql\db_handle`](../../docs/core_catalog/bindings/db.lm2#L29707) — Получить дескриптор базы данных подготовленного SQL-запроса.
-- [`db\sql\db_mutex`](../../docs/core_catalog/bindings/db.lm2#L29712) — Получить mutex соединения с базой данных.
-- [`db\sql\db_name`](../../docs/core_catalog/bindings/db.lm2#L28014) — Получить имя схемы для соединения с базой данных.
-- [`db\sql\db_readonly`](../../docs/core_catalog/bindings/db.lm2#L30179) — Проверить, открыта ли база данных только для чтения.
-- [`db\sql\db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L29717) — Освободить память, используемую соединением с базой данных.
-- [`db\sql\db_status`](../../docs/core_catalog/bindings/db.lm2#L28686)
-- [`db\sql\db_status64`](../../docs/core_catalog/bindings/db.lm2#L28672)
-- [`db\sql\enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L30647) — Включить или выключить общий кеш страниц.
-- [`db\sql\filename_database`](../../docs/core_catalog/bindings/db.lm2#L29616) — Преобразовывать имена файлов.
-- [`db\sql\filename_journal`](../../docs/core_catalog/bindings/db.lm2#L29621)
-- [`db\sql\filename_wal`](../../docs/core_catalog/bindings/db.lm2#L29626)
-- [`db\sql\free_filename`](../../docs/core_catalog/bindings/db.lm2#L29631)
-- [`db\sql\hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29601)
-- [`db\sql\limit`](../../docs/core_catalog/bindings/db.lm2#L28172) — Настройка ограничений во время выполнения.
-- [`db\sql\soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L30641)
-- [`db\sql\soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29606) — Ограничить размер кучи.
-- [`db\sql\uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L27747)
-- [`db\sql\uri_int64`](../../docs/core_catalog/bindings/db.lm2#L27760)
-- [`db\sql\uri_key`](../../docs/core_catalog/bindings/db.lm2#L27722)
+- [`db\sql\PQconndefaults`](../../docs/core_catalog/bindings/db.lm2#L19921)
+
+  get info about connection options known to PQconnectdb
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQconndefaults()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [fe-connect.c:2176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L2176) · [libpq-fe.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L345)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9a1e18835fd02f0a).
+
+- [`db\sql\PQdb`](../../docs/core_catalog/bindings/db.lm2#L18270)
+
+  Accessor functions for PGconn objects
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQdb(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-connect.c:7476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7476) · [libpq-fe.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L398)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_800110ccae66107f).
+
+- [`db\sql\PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L20051)
+
+  Return true if GSSAPI encryption is in use
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQgssEncInUse(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-secure-gssapi.c:774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-secure-gssapi.c#L774) · [libpq-fe.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L440)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_22504fbe18361486).
+
+- [`db\sql\PQhost`](../../docs/core_catalog/bindings/db.lm2#L18280)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQhost(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L402)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fa1a70c2384010a5).
+
+- [`db\sql\PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L18285)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQhostaddr(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L403)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f345c1bfb592b769).
+
+- [`db\sql\PQpass`](../../docs/core_catalog/bindings/db.lm2#L18295)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQpass(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L401)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fe7ea39cdccb8474).
+
+- [`db\sql\PQping`](../../docs/core_catalog/bindings/db.lm2#L18393)
+
+  PQping
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQping(conninfo := input_conninfo)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-connect.c:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L830) · [libpq-fe.h:562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L562)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6e2d3baf67cf8618).
+
+- [`db\sql\PQport`](../../docs/core_catalog/bindings/db.lm2#L18300)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQport(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L404)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_608f8b8d54740278).
+
+- [`db\sql\PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L18247)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQprotocolVersion(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L411)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1536917162c64970).
+
+- [`db\sql\PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L18252)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQserverVersion(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L413)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_49d20a699dab8821).
+
+- [`db\sql\PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L18453)
+
+  ---------------- PQsetdbLogin
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQsetdbLogin(pghost := input_pghost; pgport := input_pgport; pgoptions := input_pgoptions; pgtty := input_pgtty; dbName := input_dbName; login := input_login; pwd := input_pwd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-connect.c:2218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L2218) · [libpq-fe.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L334)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_07cb86e3c1e643f5).
+
+- [`db\sql\PQsocket`](../../docs/core_catalog/bindings/db.lm2#L18260)
+
+  In Windows, socket values are unsigned, and an invalid socket value (INVALID_SOCKET) is ~0, which equals -1 in comparisons (with no compiler warning). Ideally we would return an unsigned value for PQsocket() on Windows, but that would cause the function's return value to differ from Unix, so we just return -1 for invalid sockets. http://msdn.microsoft.com/en-us/library/windows/desktop/cc507522%28v=vs.85%29.aspx http://stackoverflow.com/questions/10817252/why-is-invalid-socket-defined-as-0-in-winsock2-h-c
+
+  **Фрагмент исходного примера:**
+
+  ```c
+   * facilities.
+   */
+  int			sock;
+  fd_set		input_mask;
+
+  sock = PQsocket(conn);
+
+  if (sock < 0)
+          break;				/* shouldn't happen */
+
+  FD_ZERO(&input_mask);
+  FD_SET(sock, &input_mask);
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и четыре NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
+
+  Источник: [fe-connect.c:7660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7660) · [libpq-fe.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L415)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_0973d5d1bdfcd4a4).
+
+- [`db\sql\PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L18872)
+
+  Poll a socket for reading and/or writing with an optional timeout
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQsocketPoll(sock := input_sock; forRead := input_forRead; forWrite := input_forWrite; end_time := input_end_time)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-misc.c:1273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1273) · [libpq-fe.h:711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L711)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7c0046fbe1bb1c37).
+
+- [`db\sql\PQstatus`](../../docs/core_catalog/bindings/db.lm2#L18184)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  /* Make a connection to the database */
+  conn = PQconnectdb(conninfo);
+
+  /* Check to see that the backend connection was successfully made */
+  if (PQstatus(conn) != CONNECTION_OK)
+  {
+          fprintf(stderr, "%s", PQerrorMessage(conn));
+          exit_nicely(conn);
+  }
+
+  /* Set always-secure search path, so malicious users can't take control. */
+  res = PQexec(conn,
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
+
+  Источник: [libpq-fe.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L407) · [testlibpq.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq.c#L44)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9b2050117e282cc1).
+
+- [`db\sql\PQtty`](../../docs/core_catalog/bindings/db.lm2#L18306)
+
+  No longer does anything, but the function remains for API backwards compatibility.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQtty(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [fe-connect.c:7560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7560) · [libpq-fe.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L405)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_accd3a7c7c3ee010).
+
+- [`db\sql\PQuser`](../../docs/core_catalog/bindings/db.lm2#L18311)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQuser(conn := input_conn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [libpq-fe.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L400)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_d1d4ae74e15e059b).
+
+- [`db\sql\dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L17799)
+
+  check_conn: check status of a database connection
+
+  **Результат:** APR_SUCCESS or error
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\apr_util\dbd_check_conn(driver := input_driver; pool := input_pool; handle := input_handle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_dbd.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L186) · [apr_dbd.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L193)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ec09b7891bd18b77).
+
+- [`db\sql\dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L17721)
+
+  apr_dbd_set_dbname: select database name. May be a no-op if not supported.
+
+  **Результат:** 0 for success or error code
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\apr_util\dbd_set_dbname(driver := input_driver; pool := input_pool; handle := input_handle; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [apr_dbd.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L196) · [apr_dbd.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L204)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_614a4ae39d730047).
+
+- [`db\sql\context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L24863)
+
+  * CAPI3REF: Database Connection For Functions * METHOD: sqlite3_context * * ^The sqlite3_context_db_handle() interface returns a copy of * the pointer to the [database connection] (the 1st parameter) * of the [sqlite3_create_function()] * and [sqlite3_create_function16()] routines that originally * registered the application defined function.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\context_db_handle(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:94286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94286) · [sqlite3.h:6320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6320)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4e030dfc1904c4ae).
+
+- [`db\sql\create_filename`](../../docs/core_catalog/bindings/db.lm2#L20928)
+
+  * CAPI3REF: Create and Destroy VFS Filenames * * These interfaces are provided for use by [VFS shim] implementations and * are not useful outside of that context. * * The sqlite3_create_filename(D,J,W,N,P) allocates memory to hold a version of * database filename D with corresponding journal file J and WAL file W and * an array P of N URI Key/Value pairs. The result from * sqlite3_create_filename(D,J,W,N,P) is a pointer to a database filename that * is safe to pass to routines like: * <ul> * <li> [sqlite3_uri_parameter()], * <li> [sqlite3_uri_boolean()], * <li> [sqlite3_uri_int64()], * <li> [sqlite3_uri_key()], * <li> [sqlite3_filename_database()], * <li> [sqlite3_filename_journal()], or * <li> [sqlite3_filename_wal()]. * </ul> * If a memory allocation error occurs, sqlite3_create_filename() might * return a NULL pointer. The memory obtained from sqlite3_create_filename(X) * must be released by a corresponding call to sqlite3_free_filename(Y). * * The P parameter in sqlite3_create_filename(D,J,W,N,P) should be an array * of 2*N pointers to strings. Each pair of pointers in this array corresponds * to a key and value for a query parameter. The P parameter may be a NULL * pointer if N is zero. None of the 2*N pointers in the P array may be * NULL pointers and key pointers should not be empty strings. * None of the D, J, or W parameters to sqlite3_create_filename(D,J,W,N,P) may * be NULL pointers, though they can be empty strings. * * The sqlite3_free_filename(Y) routine releases a memory allocation * previously obtained from sqlite3_create_filename(). Invoking * sqlite3_free_filename(Y) where Y is a NULL pointer is a harmless no-op. * * If the Y parameter to sqlite3_free_filename(Y) is anything other * than a NULL pointer or a pointer previously acquired from * sqlite3_create_filename(), then bad things such as heap * corruption or segfaults may occur. The value Y should not be * used again after sqlite3_free_filename(Y) has been called. This means * that if the [sqlite3_vfs.xOpen()] method of a VFS has been called using Y, * then the corresponding [sqlite3_module.xClose() method should also be * invoked prior to calling sqlite3_free_filename(Y).
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\create_filename(zDatabase := input_zDatabase; zJournal := input_zJournal; zWal := input_zWal; nParam := input_nParam; azParam := input_azParam)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:193234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193234) · [sqlite3.h:4163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4163)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b0e2c4b8eee4cad2).
+
+- [`db\sql\db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L24606)
+
+  * CAPI3REF: Flush caches to disk mid-transaction * METHOD: sqlite3 * * ^If a write-transaction is open on [database connection] D when the * [sqlite3_db_cacheflush(D)] interface is invoked, any dirty * pages in the pager-cache that are not currently in use are written out * to disk. A dirty page may be in use if a database cursor created by an * active SQL statement is reading from it, or if it is page 1 of a database * file (page 1 is always "in use"). ^The [sqlite3_db_cacheflush(D)] * interface flushes caches for all schemas - "main", "temp", and * any [attached] databases. * * ^If this function needs to obtain extra database locks before dirty pages * can be flushed to disk, it does so. ^If those locks cannot be obtained * immediately and there is a busy-handler callback configured, it is invoked * in the usual manner. ^If the required lock still cannot be obtained, then * the database is skipped and an attempt made to flush any dirty pages * belonging to the next (if any) database. ^If any databases are skipped * because locks cannot be obtained, but no other error occurs, this * function returns SQLITE_BUSY. * * ^If any other error occurs while flushing dirty pages to disk (for * example an IO error or out-of-memory condition), then processing is * abandoned and an SQLite [error code] is returned to the caller immediately. * * ^Otherwise, if no error occurs, [sqlite3_db_cacheflush()] returns SQLITE_OK. * * ^This function does not set the database handle error code or message * returned by the [sqlite3_errcode()] and [sqlite3_errmsg()] functions.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\db_cacheflush(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:189285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189285) · [sqlite3.h:10857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10857)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ff01cf500b14c235).
+
+- [`db\sql\db_filename`](../../docs/core_catalog/bindings/db.lm2#L21597)
+
+  * CAPI3REF: Return The Filename For A Database Connection * METHOD: sqlite3 * * ^The sqlite3_db_filename(D,N) interface returns a pointer to the filename * associated with database N of connection D. * ^If there is no attached database N on the database * connection D, or if database N is a temporary or in-memory database, then * this function will return either a NULL pointer or an empty string. * * ^The string value returned by this routine is owned and managed by * the database connection. ^The value will be valid until the database N * is [DETACH]-ed or until the database connection closes. * * ^The filename returned by this function is the output of the * xFullPathname method of the [VFS]. ^In other words, the filename * will be an absolute pathname, even if the filename used * to open the database originally was a URI or relative pathname. * * If the filename pointer returned by this routine is not NULL, then it * can be used as the filename input parameter to these routines: * <ul> * <li> [sqlite3_uri_parameter()] * <li> [sqlite3_uri_boolean()] * <li> [sqlite3_uri_int64()] * <li> [sqlite3_filename_database()] * <li> [sqlite3_filename_journal()] * <li> [sqlite3_filename_wal()] * </ul>
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\db_filename(db := input_db; zDbName := input_zDbName)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:193405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193405) · [sqlite3.h:7055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7055)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8fbf4fc0ef0a09ef).
+
+- [`db\sql\db_handle`](../../docs/core_catalog/bindings/db.lm2#L25105)
+
+  * CAPI3REF: Find The Database Handle Of A Prepared Statement * METHOD: sqlite3_stmt * * ^The sqlite3_db_handle interface returns the [database connection] handle * to which a [prepared statement] belongs. ^The [database connection] * returned by sqlite3_db_handle is the same [database connection] * that was the first argument * to the [sqlite3_prepare_v2()] call (or its variants) that was used to * create the statement in the first place.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\db_handle(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:95362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95362) · [sqlite3.h:7020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7020)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ee27609a8233fe47).
+
+- [`db\sql\db_mutex`](../../docs/core_catalog/bindings/db.lm2#L24689)
+
+  * CAPI3REF: Retrieve the mutex for a database connection * METHOD: sqlite3 * * ^This interface returns a pointer to the [sqlite3_mutex] object that * serializes access to the [database connection] given in the argument * when the [threading mode] is Serialized. * ^If the [threading mode] is Single-thread or Multi-thread then this * routine returns a NULL pointer.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\db_mutex(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:189248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189248) · [sqlite3.h:8656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8656)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8467ada5f9df7b03).
+
+- [`db\sql\db_name`](../../docs/core_catalog/bindings/db.lm2#L23152)
+
+  * CAPI3REF: Return The Schema Name For A Database Connection * METHOD: sqlite3 * * ^The sqlite3_db_name(D,N) interface returns a pointer to the schema name * for the N-th database on database connection D, or a NULL pointer if N is * out of range. An N value of 0 means the main database file. An N of 1 is * the "temp" schema. Larger values of N correspond to various ATTACH-ed * databases. * * Space to hold the string that is returned by sqlite3_db_name() is managed * by SQLite itself. The string might be deallocated by any operation that * changes the schema, including [ATTACH] or [DETACH] or calls to * [sqlite3_serialize()] or [sqlite3_deserialize()], even operations that * occur on a different thread. Applications that need to * remember the string long-term should make their own copy. Applications that * are accessing the same database connection simultaneously on multiple * threads should mutex-protect calls to this API and should make their own * private copy of the result prior to releasing the mutex.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\db_name(db := input_db; N := input_N)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:193385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193385) · [sqlite3.h:7033](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7033)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_053651a828523ed2).
+
+- [`db\sql\db_readonly`](../../docs/core_catalog/bindings/db.lm2#L21611)
+
+  * CAPI3REF: Determine if a database is read-only * METHOD: sqlite3 * * ^The sqlite3_db_readonly(D,N) interface returns 1 if the database N * of connection D is read-only, 0 if it is read/write, or -1 if N is not * the name of a database on connection D.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\db_readonly(db := input_db; zDbName := input_zDbName)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:193421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193421) · [sqlite3.h:7087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7087)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cd46868aab6f2840).
+
+- [`db\sql\db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L24615)
+
+  * CAPI3REF: Free Memory Used By A Database Connection * METHOD: sqlite3 * * ^The sqlite3_db_release_memory(D) interface attempts to free as much heap * memory as possible from database connection D. Unlike the * [sqlite3_release_memory()] interface, this interface is in effect even * when the [SQLITE_ENABLE_MEMORY_MANAGEMENT] compile-time option is * omitted. * * See also: [sqlite3_release_memory()]
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\db_release_memory(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:189261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189261) · [sqlite3.h:7405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7405)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b467eea7e8963018).
+
+- [`db\sql\db_status`](../../docs/core_catalog/bindings/db.lm2#L23367)
+
+  * CAPI3REF: Database Connection Status * METHOD: sqlite3 * * ^This interface is used to retrieve runtime status information * about a single [database connection]. ^The first argument is the * database connection object to be interrogated. ^The second argument * is an integer constant, taken from the set of * [SQLITE_DBSTATUS options], that * determines the parameter to interrogate. The set of * [SQLITE_DBSTATUS options] is likely * to grow in future releases of SQLite. * * ^The current value of the requested parameter is written into *pCur * and the highest instantaneous value is written into *pHiwtr. ^If * the resetFlg is true, then the highest instantaneous value is * reset back down to the current value. * * ^The sqlite3_db_status() routine returns SQLITE_OK on success and a * non-zero [error code] on failure. * * ^The sqlite3_db_status64(D,O,C,H,R) routine works exactly the same * way as sqlite3_db_status(D,O,C,H,R) routine except that the C and H * parameters are pointer to 64-bit integers (type: sqlite3_int64) instead * of pointers to 32-bit integers, which allows larger status values * to be returned. If a status value exceeds 2,147,483,647 then * sqlite3_db_status() will truncate the value whereas sqlite3_db_status64() * will return the full value. * * See also: [sqlite3_status()] and [sqlite3_stmt_status()].
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\db_status(arg1 := input_arg1; op := input_op; pCur := input_pCur; pHiwtr := input_pHiwtr; resetFlg := input_resetFlg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.h:9120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9120) · [sqlite3.h:9151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9151)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3a057499e65c4bea).
+
+- [`db\sql\db_status64`](../../docs/core_catalog/bindings/db.lm2#L23346)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\db_status64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.h:9152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9152)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0c0ccfdab8d73ac1).
+
+- [`db\sql\enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L20802)
+
+  * CAPI3REF: Enable Or Disable Shared Pager Cache * * ^(This routine enables or disables the sharing of the database cache * and schema data structures between [database connection | connections] * to the same database. Sharing is enabled if the argument is true * and disabled if the argument is false.)^ * * This interface is omitted if SQLite is compiled with * [-DSQLITE_OMIT_SHARED_CACHE]. The [-DSQLITE_OMIT_SHARED_CACHE] * compile-time option is recommended because the * [use of shared cache mode is discouraged]. * * ^Cache sharing is enabled and disabled for an entire process. * This is a change as of SQLite [version 3.5.0] ([dateof:3.5.0]). * In prior versions of SQLite, * sharing was enabled or disabled for each thread separately. * * ^(The cache sharing mode set by this interface effects all subsequent * calls to [sqlite3_open()], [sqlite3_open_v2()], and [sqlite3_open16()]. * Existing database connections continue to use the sharing mode * that was in effect at the time they were opened.)^ * * ^(This routine returns [SQLITE_OK] if shared cache was enabled or disabled * successfully. An [error code] is returned otherwise.)^ * * ^Shared cache is disabled by default. It is recommended that it stay * that way. In other words, do not use this routine. This interface * continues to be provided for historical compatibility, but its use is * discouraged. Any use of shared cache is discouraged. If shared cache * must be used, it is recommended that shared cache only be enabled for * individual database connections using the [sqlite3_open_v2()] interface * with the [SQLITE_OPEN_SHAREDCACHE] flag. * * Note: This method is disabled on MacOS X 10.7 and iOS version 5.0 * and will always return SQLITE_MISUSE. On those systems, * shared cache mode should be enabled per-database connection via * [sqlite3_open_v2()] with [SQLITE_OPEN_SHAREDCACHE]. * * This interface is threadsafe on processors where writing a * 32-bit integer is atomic. * * See Also: [SQLite Shared-Cache Mode]
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\enable_shared_cache(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:72819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L72819) · [sqlite3.h:7343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7343)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a5f8e0423f9f73ca).
+
+- [`db\sql\filename_database`](../../docs/core_catalog/bindings/db.lm2#L20716)
+
+  * CAPI3REF: Translate filenames * * These routines are available to [VFS|custom VFS implementations] for * translating filenames between the main database file, the journal file, * and the WAL file. * * If F is the name of an sqlite database file, journal file, or WAL file * passed by the SQLite core into the VFS, then sqlite3_filename_database(F) * returns the name of the corresponding database file. * * If F is the name of an sqlite database file, journal file, or WAL file * passed by the SQLite core into the VFS, or if F is a database filename * obtained from [sqlite3_db_filename()], then sqlite3_filename_journal(F) * returns the name of the corresponding rollback journal file. * * If F is the name of an sqlite database file, journal file, or WAL file * that was passed by the SQLite core into the VFS, or if F is a database * filename obtained from [sqlite3_db_filename()], then * sqlite3_filename_wal(F) returns the name of the corresponding * WAL file. * * In all of the above, if F is not the name of a database, journal or WAL * filename passed into the VFS from the SQLite core and F is not the * return value from [sqlite3_db_filename()], then the result is * undefined and is likely a memory access violation.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\filename_database(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.h:4113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4113) · [sqlite3.h:4140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4140)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3105247726da05c6).
+
+- [`db\sql\filename_journal`](../../docs/core_catalog/bindings/db.lm2#L20721)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\filename_journal(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.h:4141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4141)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7a44ff40296cf362).
+
+- [`db\sql\filename_wal`](../../docs/core_catalog/bindings/db.lm2#L20726)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\filename_wal(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.h:4142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4142)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_81d7b9ac367ec0c9).
+
+- [`db\sql\free_filename`](../../docs/core_catalog/bindings/db.lm2#L20734)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\free_filename(arg1 := input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.h:4215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4215)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1ec15449ce437cb1).
+
+- [`db\sql\hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L20748)
+
+  * Set the hard heap-size limit for the library. An argument of zero * disables the hard heap limit. A negative argument is a no-op used * to obtain the return value without affecting the hard heap limit. * * The return value is the value of the hard heap limit just prior to * calling this interface. * * Setting the hard heap limit will also activate the soft heap limit * and constrain the soft heap limit to be no more than the hard heap * limit.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\hard_heap_limit64(N := input_N)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:31951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L31951) · [sqlite3.h:7484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7484)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_96addae727b9c47b).
+
+- [`db\sql\limit`](../../docs/core_catalog/bindings/db.lm2#L23235)
+
+  * CAPI3REF: Run-time Limits * METHOD: sqlite3 * * ^(This interface allows the size of various constructs to be limited * on a connection by connection basis. The first parameter is the * [database connection] whose limit is to be set or queried. The * second parameter is one of the [limit categories] that define a * class of constructs to be size limited. The third parameter is the * new limit for that construct.)^ * * ^If the new limit is a negative number, the limit is unchanged. * ^(For each limit category SQLITE_LIMIT_<i>NAME</i> there is a * [limits | hard upper bound] * set at compile-time by a C preprocessor macro called * [limits | SQLITE_MAX_<i>NAME</i>]. * (The "_LIMIT_" in the name is changed to "_MAX_".))^ * ^Attempts to increase a limit above its hard upper bound are * silently truncated to the hard upper bound. * * ^Regardless of whether or not the limit was changed, the * [sqlite3_limit()] interface returns the prior value of the limit. * ^Hence, to find the current value of a limit without changing it, * simply invoke this interface with the third parameter set to -1. * * Run-time limits are intended for use in applications that manage * both their own internal database and also databases that are controlled * by untrusted external sources. An example application might be a * web browser that has its own databases for storing history and * separate databases controlled by JavaScript applications downloaded * off the Internet. The internal databases can be given the * large, default limits. Databases managed by external sources can * be given much smaller limits designed to prevent a denial of service * attack. Developers might also want to use the [sqlite3_set_authorizer()] * interface to further control untrusted SQL. The size of the database * created by an untrusted script can be contained using the * [max_page_count] [PRAGMA]. * * New run-time limit categories may be added in future releases.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\limit(arg1 := input_arg1; id := input_id; newVal := input_newVal)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:191397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191397) · [sqlite3.h:4342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4342)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_55cb1f20c8f9f1e2).
+
+- [`db\sql\soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L20789)
+
+  * CAPI3REF: Deprecated Soft Heap Limit Interface * DEPRECATED * * This is a deprecated version of the [sqlite3_soft_heap_limit64()] * interface. This routine is provided for historical compatibility * only. All new applications should use the * [sqlite3_soft_heap_limit64()] interface rather than this one.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\soft_heap_limit(N := input_N)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.h:7486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7486) · [sqlite3.h:7495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7495)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_51f30e3e2f6cc9a5).
+
+- [`db\sql\soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L20757)
+
+  * CAPI3REF: Impose A Limit On Heap Size * * These interfaces impose limits on the amount of heap memory that will be * used by all database connections within a single process. * * ^The sqlite3_soft_heap_limit64() interface sets and/or queries the * soft limit on the amount of heap memory that may be allocated by SQLite. * ^SQLite strives to keep heap memory utilization below the soft heap * limit by reducing the number of pages held in the page cache * as heap memory usages approaches the limit. * ^The soft heap limit is "soft" because even though SQLite strives to stay * below the limit, it will exceed the limit rather than generate * an [SQLITE_NOMEM] error. In other words, the soft heap limit * is advisory only. * * ^The sqlite3_hard_heap_limit64(N) interface sets a hard upper bound of * N bytes on the amount of memory that will be allocated. ^The * sqlite3_hard_heap_limit64(N) interface is similar to * sqlite3_soft_heap_limit64(N) except that memory allocations will fail * when the hard heap limit is reached. * * ^The return value from both sqlite3_soft_heap_limit64() and * sqlite3_hard_heap_limit64() is the size of * the heap limit prior to the call, or negative in the case of an * error. ^If the argument N is negative * then no change is made to the heap limit. Hence, the current * size of heap limits can be determined by invoking * sqlite3_soft_heap_limit64(-1) or sqlite3_hard_heap_limit(-1). * * ^Setting the heap limits to zero disables the heap limiter mechanism. * * ^The soft heap limit may not be greater than the hard heap limit. * ^If the hard heap limit is enabled and if sqlite3_soft_heap_limit(N) * is invoked with a value of N that is greater than the hard heap limit, * the soft heap limit is set to the value of the hard heap limit. * ^The soft heap limit is automatically enabled whenever the hard heap * limit is enabled. ^When sqlite3_hard_heap_limit64(N) is invoked and * the soft heap limit is outside the range of 1..N, then the soft heap * limit is set to N. ^Invoking sqlite3_soft_heap_limit64(0) when the * hard heap limit is enabled makes the soft heap limit equal to the * hard heap limit. * * The memory allocation limits can also be adjusted using * [PRAGMA soft_heap_limit] and [PRAGMA hard_heap_limit]. * * ^(The heap limits are not enforced in the current implementation * if one or more of following conditions are true: * * <ul> * <li> The limit value is set to zero. * <li> Memory accounting is disabled using a combination of the * [sqlite3_config]([SQLITE_CONFIG_MEMSTATUS],...) start-time option and * the [SQLITE_DEFAULT_MEMSTATUS] compile-time option. * <li> An alternative page cache implementation is specified using * [sqlite3_config]([SQLITE_CONFIG_PCACHE2],...). * <li> The page cache allocates from its own memory pool supplied * by [sqlite3_config]([SQLITE_CONFIG_PAGECACHE],...) rather than * from the heap. * </ul>)^ * * The circumstances under which SQLite will enforce the heap limits may * change in future releases of SQLite.
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\soft_heap_limit64(N := input_N)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.c:31910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L31910) · [sqlite3.h:7419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7419)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f5f0c1e1305103c7).
+
+- [`db\sql\uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L21125)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\uri_boolean(z := input_z; zParam := input_zParam; bDefault := input_bDefault)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.h:4109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4109)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5900abc2d7735c9b).
+
+- [`db\sql\uri_int64`](../../docs/core_catalog/bindings/db.lm2#L21111)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\uri_int64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.h:4110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4110)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fb2baf64b4c94840).
+
+- [`db\sql\uri_key`](../../docs/core_catalog/bindings/db.lm2#L21137)
+
+  **Форма вызова:**
+
+  ```lm2
+  db\sql\sqlite3\uri_key(z := input_z; N := input_N)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [sqlite3.h:4111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4111)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f8e6219babec8ef6).
 
 [Все группы операторов](../operators.ru.md) · [Базы данных SQL](db-sql.ru.md)

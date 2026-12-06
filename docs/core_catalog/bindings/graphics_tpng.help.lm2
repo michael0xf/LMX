@@ -1,0 +1,126 @@
+C99Help_graphics_tpng:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "graphics:tpng"
+    []char: revision "2026-12-06"
+    []char: adapterFile "image.lm2"
+    []char: nativeFile "native/graphics_tpng.lmx"
+    []char: methodGuide "help/graphics_tpng.md#method-capi_fccffc9fb2add23b"
+    Brief:
+        []char: title "PNG signature validation"
+        []char: summary "Decode a PNG byte buffer into allocated RGBA pixels with explicit width and height outputs."
+        []char: operation "Reject an 8-byte zero signature and reset both output dimensions to zero."
+        []char: nativeSymbol "tpng_get_rgba"
+        []char: cDeclaration "uint8_t * tpng_get_rgba ( const uint8_t * rawData , uint32_t rawSize , uint32_t * w , uint32_t * h )"
+        []char: nativeResult "uint8_t *"
+        []char: resultModel "@c.uint8_t"
+        []char: adapterResult "@c.uint8_t"
+        []char: version "v1.0"
+        []char: license "MIT including tinfl notices"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Проверка сигнатуры PNG"
+            []char: summary "Декодирование PNG из буфера байтов в выделенную память RGBA с отдельными выходами ширины и высоты."
+            []char: operation "Отклонение восьмибайтовой нулевой сигнатуры со сбросом обеих выходных размерностей в ноль."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_fccffc9fb2add23b"
+        []char: adapter "image\\tpng_get_rgba"
+        []char: call "image\\tpng_get_rgba"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "rawData"
+            []char: meaning "Exactly eight readable bytes, all zero."
+        argument01:
+            []char: name "rawSize"
+            []char: meaning "Actual input byte length."
+            []char: valueNotation "8"
+        argument02:
+            []char: name "w"
+            []char: meaning "Writable uint32_t initialized to 99."
+        argument03:
+            []char: name "h"
+            []char: meaning "Writable uint32_t initialized to 99."
+    ---
+    Contracts:
+        ObserveWidth :: (c.lmx_graphics_tpng_readonly_uint8_t_6b56843431: input0; c.uint32_t: input1; @c.uint32_t: input2; @c.uint32_t: input3; @c.uint8_t: nativeResult; return: u32)
+        ObserveHeight :: (c.lmx_graphics_tpng_readonly_uint8_t_6b56843431: input0; c.uint32_t: input1; @c.uint32_t: input2; @c.uint32_t: input3; @c.uint8_t: nativeResult; return: u32)
+    ---
+    Examples:
+        usage:
+            c.lmx_graphics_tpng_readonly_uint8_t_6b56843431: rawData
+            c.uint32_t: rawSize
+            @c.uint32_t: w
+            @c.uint32_t: h
+            return: @c.uint8_t
+            run:
+                return: image\tpng_get_rgba(rawData := rawData; rawSize := rawSize; w := w; h := h)
+    ---
+    Tests:
+        []char: file "graphics_tpng.help.lm2"
+        []char: entry "C99Help_graphics_tpng\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_graphics_tpng\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Reject an 8-byte zero signature and reset both output dimensions to zero."
+        observationWidth:
+            []char: argument "observeWidth"
+            []char: meaning "Observe *w after rejection."
+            []char: resultType "u32"
+            []char: expected "0"
+        observationHeight:
+            []char: argument "observeHeight"
+            []char: meaning "Observe *h after rejection."
+            []char: resultType "u32"
+            []char: expected "0"
+        behavior:
+            c.lmx_graphics_tpng_readonly_uint8_t_6b56843431: rawData
+            c.uint32_t: rawSize
+            @c.uint32_t: w
+            @c.uint32_t: h
+            @C99Help_graphics_tpng\Contracts\ObserveWidth: observeWidth
+            @C99Help_graphics_tpng\Contracts\ObserveHeight: observeHeight
+            return: int
+            check:
+                throws: copy(@observeWidth\throws) copy(@observeHeight\throws)
+                @C99Help_graphics_tpng\Contracts\ObserveWidth: savedWidth observeWidth
+                @C99Help_graphics_tpng\Contracts\ObserveHeight: savedHeight observeHeight
+                c.lmx_graphics_tpng_readonly_uint8_t_6b56843431: input00_00 rawData
+                c.uint32_t: input00_01 rawSize
+                @c.uint32_t: input00_02 w
+                @c.uint32_t: input00_03 h
+                @c.uint8_t: actual00 C99Help_graphics_tpng\Examples\usage\run(rawData := input00_00; rawSize := input00_01; w := input00_02; h := input00_03)
+                if: actual00 != 0
+                    return: 0
+                u32: observed0Width savedWidth(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                if: observed0Width != (0)
+                    return: 0
+                u32: observed0Height savedHeight(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                if: observed0Height != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tpng/tpng.c"
+            int: line 262
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Outputs are cleared before reading the eight-byte PNG signature; a mismatch cleans up and returns null."
+            []char: sha256 "602c2cd58d8fd14d3bb27d9650da0064318203ee77c59792cf9b5b16157dcc6f"
+        upstream000:
+            []char: url "https://codeload.github.com/jcorks/tPNG/tar.gz/6fed937e35b17fb888f9b14461a55641dac972be"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/jcorks/tPNG"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://github.com/jcorks/tPNG/releases/tag/v1.0"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

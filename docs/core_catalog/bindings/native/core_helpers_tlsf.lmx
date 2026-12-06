@@ -1,0 +1,284 @@
+C99Native_core_helpers_tlsf:
+    []char: component "core_helpers:tlsf"
+    Types:
+    Entries:
+        capi_a4a44249e1e80267:
+            []char: symbol "tlsf_add_pool"
+            []char: header "tlsf.h"
+            []char: signature "pool_t tlsf_add_pool ( tlsf_t tlsf , void * mem , size_t bytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pool_t"
+            size_t: line 59
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_3fc7eeb5bb58776d:
+            []char: symbol "tlsf_align_size"
+            []char: header "tlsf.h"
+            []char: signature "size_t tlsf_align_size ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 73
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_77116bb8edac684c:
+            []char: symbol "tlsf_alloc_overhead"
+            []char: header "tlsf.h"
+            []char: signature "size_t tlsf_alloc_overhead ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 77
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_f0d9f2e58c0cf353:
+            []char: symbol "tlsf_block_size"
+            []char: header "tlsf.h"
+            []char: signature "size_t tlsf_block_size ( void * ptr )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 69
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_f0d9dcc7295e2083:
+            []char: symbol "tlsf_block_size_max"
+            []char: header "tlsf.h"
+            []char: signature "size_t tlsf_block_size_max ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 75
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_7cae2946c705ca8a:
+            []char: symbol "tlsf_block_size_min"
+            []char: header "tlsf.h"
+            []char: signature "size_t tlsf_block_size_min ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 74
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_6cd6e0531a558856:
+            []char: symbol "tlsf_check"
+            []char: header "tlsf.h"
+            []char: signature "int tlsf_check ( tlsf_t tlsf )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 83
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_dbe1c9de6b052ea6:
+            []char: symbol "tlsf_check_pool"
+            []char: header "tlsf.h"
+            []char: signature "int tlsf_check_pool ( pool_t pool )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 84
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_1ee0a5cb384c014b:
+            []char: symbol "tlsf_create"
+            []char: header "tlsf.h"
+            []char: signature "tlsf_t tlsf_create ( void * mem )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "tlsf_t"
+            size_t: line 53
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_2240c27fdeb3c84b:
+            []char: symbol "tlsf_create_with_pool"
+            []char: header "tlsf.h"
+            []char: signature "tlsf_t tlsf_create_with_pool ( void * mem , size_t bytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "tlsf_t"
+            size_t: line 54
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_7f5bb61fc008155c:
+            []char: symbol "tlsf_destroy"
+            []char: header "tlsf.h"
+            []char: signature "void tlsf_destroy ( tlsf_t tlsf )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 55
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_31a02f439095fba3:
+            []char: symbol "tlsf_free"
+            []char: header "tlsf.h"
+            []char: signature "void tlsf_free ( tlsf_t tlsf , void * ptr )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 66
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_1444dfad5bbe19a9:
+            []char: symbol "tlsf_get_pool"
+            []char: header "tlsf.h"
+            []char: signature "pool_t tlsf_get_pool ( tlsf_t tlsf )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pool_t"
+            size_t: line 56
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_461df9bc6b916efa:
+            []char: symbol "tlsf_malloc"
+            []char: header "tlsf.h"
+            []char: signature "void * tlsf_malloc ( tlsf_t tlsf , size_t bytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 63
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_95e289a10228409f:
+            []char: symbol "tlsf_memalign"
+            []char: header "tlsf.h"
+            []char: signature "void * tlsf_memalign ( tlsf_t tlsf , size_t align , size_t bytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 64
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_2bbccca5cf0ba6e6:
+            []char: symbol "tlsf_pool_overhead"
+            []char: header "tlsf.h"
+            []char: signature "size_t tlsf_pool_overhead ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 76
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_c81c88dc3c771f71:
+            []char: symbol "tlsf_realloc"
+            []char: header "tlsf.h"
+            []char: signature "void * tlsf_realloc ( tlsf_t tlsf , void * ptr , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 65
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_d7ec2c6ba1a89a6f:
+            []char: symbol "tlsf_remove_pool"
+            []char: header "tlsf.h"
+            []char: signature "void tlsf_remove_pool ( tlsf_t tlsf , pool_t pool )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 60
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_3d226a183b34852d:
+            []char: symbol "tlsf_size"
+            []char: header "tlsf.h"
+            []char: signature "size_t tlsf_size ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 72
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"
+        capi_d07765b0f992f17d:
+            []char: symbol "tlsf_walk_pool"
+            []char: header "tlsf.h"
+            []char: signature "void tlsf_walk_pool ( pool_t pool , tlsf_walker walker , void * user )"
+            []char: source "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 81
+            Conditions:
+                []char: item0 "ifndef INCLUDED_tlsf"
+            Targets:
+                []char: item0 "LMX::tlsf"

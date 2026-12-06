@@ -1,0 +1,104 @@
+C99Help_text_hash_extra_inih:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "text_hash_extra:inih"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/text_hash_extra_inih.lmx"
+    []char: methodGuide "help/text_hash_extra_inih.md#method-capi_1117ef09b39579e4"
+    Brief:
+        []char: title "inih: error line reporting"
+        []char: summary "INI parsing calls a synchronous handler for parsed entries and reports the first malformed line."
+        []char: operation "Parse [app] followed by an unterminated [broken section header and check that the error line is 2."
+        []char: nativeSymbol "ini_parse_string"
+        []char: cDeclaration "INI_API int ini_parse_string ( const char * string , ini_handler handler , void * user )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "63 in upstream Meson; pinned upstream commit"
+        []char: license "BSD-3-Clause"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "inih — номер строки с ошибкой"
+            []char: summary "Разбор INI с синхронным обработчиком записей и указанием первой некорректной строки."
+            []char: operation "Разбор [app] и следующего незакрытого заголовка [broken с проверкой номера ошибочной строки 2."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "The malformed second line lacks ']'; this oracle does not depend on whether bare key names are permitted."
+        []char: condition01 "The callback is a C-callable synchronous computation and does not wait for an asynchronous Message result."
+        []char: condition02 "The input and callback context are borrowed for the parse. Copy any strings the handler needs to retain beyond its invocation."
+    ---
+    Fixture:
+        []char: entry "capi_1117ef09b39579e4"
+        []char: adapter "document\\config\\ini_parse_string"
+        []char: call "document\\config\\ini_parse_string"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "string"
+            []char: meaning "A NUL-terminated input containing the exact bytes [app], newline, [broken, newline."
+        argument01:
+            []char: name "handler"
+            []char: meaning "An admitted synchronous ini_handler compatible with the selected INI_HANDLER_LINENO profile; it returns success immediately for any valid callback."
+        argument02:
+            []char: name "user"
+            []char: meaning "A valid fixture-owned callback context, or an admitted null pointer if the handler ignores user."
+    ---
+    Examples:
+        usage:
+            c.lmx_text_hash_extra_inih_readonly_char_e6799d0278: string
+            c.ini_handler: handler
+            @: user
+            return: int
+            run:
+                return: document\config\ini_parse_string(string := string; handler := handler; user := user)
+    ---
+    Tests:
+        []char: file "text_hash_extra_inih.help.lm2"
+        []char: entry "C99Help_text_hash_extra_inih\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_text_hash_extra_inih\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Parse [app] followed by an unterminated [broken section header and check that the error line is 2."
+        behavior:
+            c.lmx_text_hash_extra_inih_readonly_char_e6799d0278: string
+            c.ini_handler: handler
+            @: user
+            return: int
+            check:
+                c.lmx_text_hash_extra_inih_readonly_char_e6799d0278: input00_00 string
+                c.ini_handler: input00_01 handler
+                @: input00_02 user
+                int: actual00 C99Help_text_hash_extra_inih\Examples\usage\run(string := input00_00; handler := input00_01; user := input00_02)
+                if: actual00 != (2)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/inih/ini.h"
+            int: line 97
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for ini_parse_string."
+            []char: sha256 "db3995229183d50d42cb675bf048f04525aed857fe3e4e39a54a1d7dd2f0f2e9"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/inih/ini.c"
+            int: line 217
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Records the current line number when a section header is unterminated."
+            []char: sha256 "3d8c8e582fa6cdb7185620feb76cca43af5d37d1afce8680bc351adcc74a360f"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/inih/ini.c"
+            int: line 321
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Uses the string length and the common stream parser."
+            []char: sha256 "3d8c8e582fa6cdb7185620feb76cca43af5d37d1afce8680bc351adcc74a360f"
+        upstream000:
+            []char: url "https://github.com/benhoyt/inih"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://codeload.github.com/benhoyt/inih/tar.gz/18d8e283993c752731d31176241f9da136454789"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

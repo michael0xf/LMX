@@ -1,0 +1,152 @@
+C99Help_graphics_msf_gif:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "graphics:msf_gif"
+    []char: revision "2026-12-06"
+    []char: adapterFile "image.lm2"
+    []char: nativeFile "native/graphics_msf_gif.lmx"
+    []char: methodGuide "help/graphics_msf_gif.md#method-capi_a98b7ab22c3a203c"
+    Brief:
+        []char: title "In-memory GIF encoding"
+        []char: summary "Encode animated GIF frames into owned memory buffers, with explicit encoder and result cleanup."
+        []char: operation "Start a 16 by 16 GIF and verify its generated GIF89a logical-screen header."
+        []char: nativeSymbol "msf_gif_begin"
+        []char: cDeclaration "int msf_gif_begin ( MsfGifState * handle , int width , int height )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "v2.4"
+        []char: license "MIT OR Unlicense"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Кодирование GIF в памяти"
+            []char: summary "Кодирование кадров анимированного GIF в буферы с явным освобождением кодера и результата."
+            []char: operation "Начало GIF 16 × 16 и проверка сформированного заголовка логического экрана GIF89a."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "The fixture owns and finalizes the encoder with msf_gif_end, then releases any returned buffer with msf_gif_free."
+        []char: condition01 "The retained header writes width/height bytes from native integers, so this concrete byte oracle requires the supported little-endian native profile."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_a98b7ab22c3a203c"
+        []char: adapter "image\\msf_gif_begin"
+        []char: call "image\\msf_gif_begin"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "handle"
+            []char: meaning "Writable zero-initialized MsfGifState not already owning an active encoding."
+        argument01:
+            []char: name "width"
+            []char: meaning "Logical-screen width."
+            []char: valueNotation "16"
+        argument02:
+            []char: name "height"
+            []char: meaning "Logical-screen height."
+            []char: valueNotation "16"
+    ---
+    Contracts:
+        ObserveHeaderBytes :: (@c.MsfGifState: input0; int: input1; int: input2; int: nativeResult; return: []u8)
+        ObserveHeaderWidth :: (@c.MsfGifState: input0; int: input1; int: input2; int: nativeResult; return: int)
+        ObserveHeaderHeight :: (@c.MsfGifState: input0; int: input1; int: input2; int: nativeResult; return: int)
+    ---
+    Examples:
+        usage:
+            @c.MsfGifState: handle
+            int: width
+            int: height
+            return: int
+            run:
+                return: image\msf_gif_begin(handle := handle; width := width; height := height)
+    ---
+    Tests:
+        []char: file "graphics_msf_gif.help.lm2"
+        []char: entry "C99Help_graphics_msf_gif\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_graphics_msf_gif\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Start a 16 by 16 GIF and verify its generated GIF89a logical-screen header."
+        observationHeaderBytes:
+            []char: argument "observeHeaderBytes"
+            []char: meaning "Read exactly the first six bytes of the completed GIF file. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
+            []char: resultType "[]u8"
+            []char: expected "[71, 73, 70, 56, 57, 97]"
+        observationHeaderWidth:
+            []char: argument "observeHeaderWidth"
+            []char: meaning "Decode header bytes 6..7 as little-endian unsigned width."
+            []char: resultType "int"
+            []char: expected "16"
+        observationHeaderHeight:
+            []char: argument "observeHeaderHeight"
+            []char: meaning "Decode header bytes 8..9 as little-endian unsigned height."
+            []char: resultType "int"
+            []char: expected "16"
+        behavior:
+            @c.MsfGifState: handle
+            int: width
+            int: height
+            @C99Help_graphics_msf_gif\Contracts\ObserveHeaderBytes: observeHeaderBytes
+            @C99Help_graphics_msf_gif\Contracts\ObserveHeaderWidth: observeHeaderWidth
+            @C99Help_graphics_msf_gif\Contracts\ObserveHeaderHeight: observeHeaderHeight
+            return: int
+            check:
+                throws: copy(@observeHeaderBytes\throws) copy(@observeHeaderWidth\throws) copy(@observeHeaderHeight\throws)
+                @C99Help_graphics_msf_gif\Contracts\ObserveHeaderBytes: savedHeaderBytes observeHeaderBytes
+                @C99Help_graphics_msf_gif\Contracts\ObserveHeaderWidth: savedHeaderWidth observeHeaderWidth
+                @C99Help_graphics_msf_gif\Contracts\ObserveHeaderHeight: savedHeaderHeight observeHeaderHeight
+                @c.MsfGifState: input00_00 handle
+                int: input00_01 width
+                int: input00_02 height
+                int: actual00 C99Help_graphics_msf_gif\Examples\usage\run(handle := input00_00; width := input00_01; height := input00_02)
+                if: actual00 != (1)
+                    return: 0
+                []u8: observed0HeaderBytes savedHeaderBytes(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                if: length(observed0HeaderBytes) != 6
+                    return: 0
+                if: observed0HeaderBytes[0] != 71
+                    return: 0
+                if: observed0HeaderBytes[1] != 73
+                    return: 0
+                if: observed0HeaderBytes[2] != 70
+                    return: 0
+                if: observed0HeaderBytes[3] != 56
+                    return: 0
+                if: observed0HeaderBytes[4] != 57
+                    return: 0
+                if: observed0HeaderBytes[5] != 97
+                    return: 0
+                int: observed0HeaderWidth savedHeaderWidth(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                if: observed0HeaderWidth != (16)
+                    return: 0
+                int: observed0HeaderHeight savedHeaderHeight(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                if: observed0HeaderHeight != (16)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h"
+            int: line 560
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Begin validates dimensions, initializes state and allocates its work storage."
+            []char: sha256 "bbe057075f7455fa6c80e4ba489c2289385d3214c2e704c4f4546ae75ad136cf"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h"
+            int: line 589
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The first buffer is populated with GIF89a and little-endian dimensions; successful initialization returns 1."
+            []char: sha256 "bbe057075f7455fa6c80e4ba489c2289385d3214c2e704c4f4546ae75ad136cf"
+        upstream000:
+            []char: url "https://codeload.github.com/notnullnotvoid/msf_gif/tar.gz/f56d744e0962fdf66f89a8c2e1188c69579d1845"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/notnullnotvoid/msf_gif"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://github.com/notnullnotvoid/msf_gif/releases/tag/v2.4"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

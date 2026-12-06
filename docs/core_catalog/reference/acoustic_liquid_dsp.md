@@ -1,8 +1,8 @@
 # acoustic:liquid_dsp
 
-[Первичный LMX-каталог](../catalog/acoustic_liquid_dsp.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Исходные декларации](../bindings/source/catalog/acoustic_liquid_dsp.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [audio\dsp](../bindings/audio.lm2#L4636).
+Адаптеры: [audio\dsp](../bindings/audio.lm2#L3835).
 
 Версия: `1.8.3`.
 Записей: **2610**; кандидатов вызова: **2390**; scalar prototypes: **0**.
@@ -17,9 +17,8 @@ CMake: `LMX::liquid_dsp`.
 | function_macro | 194 |
 | template | 11 |
 
-Имена легко искать в секции `Entries`; первый элемент вложенного `spec` даёт индекс полной C-сигнатуры в `Signatures` (таблицы сгруппированы по 32 записи; формула поиска описана в формате). Все исходные позиции и варианты сохранены. Компонентные таблицы являются DATA, а не аргументами callable. Статус LMX runtime: `NOT_RUN`.
+[Справка по методам](../bindings/help/acoustic_liquid_dsp.md) содержит аргументы, описание, форму вызова и источники. Методы используют точные нативные типы и непосредственно вызывают `c.*`; исходная опись служит генерации и проверке происхождения. Доступность выбранного C-заголовка, профиля и реализации проверяется при сборке потребителя. Статус полного исполнения LMX: `NOT_RUN`.
 
-Для одной функции: `python3 tools/build_c_catalog.py --catalog-root . --emit-shim <capi_id> --shim-output /tmp/lmx_one.c` (из `docs/core_catalog`).
 
 ## Матричный профиль — проверка 2026-11-28
 

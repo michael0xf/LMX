@@ -1,0 +1,124 @@
+C99Help_storage_extra_heatshrink:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "storage_extra:heatshrink"
+    []char: revision "2026-12-06"
+    []char: adapterFile "archive.lm2"
+    []char: nativeFile "native/storage_extra_heatshrink.lmx"
+    []char: methodGuide "help/storage_extra_heatshrink.md#method-capi_0789c79a656d9661"
+    Brief:
+        []char: title "heatshrink: pending decoder output"
+        []char: summary "Streaming compression for constrained systems uses sink, poll and finish states rather than assuming one input call produces all output."
+        []char: operation "Check that finish reports MORE while a literal-A compressed stream has been sunk but not polled."
+        []char: nativeSymbol "heatshrink_decoder_finish"
+        []char: cDeclaration "HSD_finish_res heatshrink_decoder_finish ( heatshrink_decoder * hsd )"
+        []char: nativeResult "HSD_finish_res"
+        []char: resultModel "c.HSD_finish_res"
+        []char: adapterResult "c.HSD_finish_res"
+        []char: version "0.4.1"
+        []char: license "ISC"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "heatshrink — ожидающий вывод декодера"
+            []char: summary "Потоковое сжатие для ограниченных систем с состояниями sink, poll и finish. Приём входа и получение результата выполняются отдельными операциями."
+            []char: operation "Проверка результата MORE у finish после sink сжатого потока с литералом A, но до poll."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Use matching encoder/decoder window parameters. The bytes contain a literal marker and ASCII A, followed by zero padding."
+        []char: condition01 "The fixture checks the sink result and consumed-byte count. After the assertion, drain output and finish before releasing the decoder."
+        []char: condition02 "The fixture owns the decoder and its input/output storage; finish does not consume the pending bytes."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_0789c79a656d9661"
+        []char: adapter "archive\\heatshrink_decoder_finish"
+        []char: call "archive\\heatshrink_decoder_finish"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "hsd"
+            []char: meaning "A reset decoder with window_sz2=8 and lookahead_sz2=4, successfully sunk with both bytes 0xA0,0x80 and not yet polled."
+    ---
+    Contracts:
+        ObserveLaterDrainedOutput :: (@c.heatshrink_decoder: input0; c.HSD_finish_res: nativeResult; return: []u8)
+        ObserveDrainedFinishStatus :: (@c.heatshrink_decoder: input0; c.HSD_finish_res: nativeResult; return: int)
+    ---
+    Examples:
+        usage:
+            @c.heatshrink_decoder: hsd
+            return: c.HSD_finish_res
+            run:
+                return: archive\heatshrink_decoder_finish(hsd := hsd)
+    ---
+    Tests:
+        []char: file "storage_extra_heatshrink.help.lm2"
+        []char: entry "C99Help_storage_extra_heatshrink\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_storage_extra_heatshrink\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Check that finish reports MORE while a literal-A compressed stream has been sunk but not polled."
+        observationLaterDrainedOutput:
+            []char: argument "observeLaterDrainedOutput"
+            []char: meaning "After the pending-result assertion, synchronously poll and drain the SAME decoder used by this request, respecting produced and consumed byte counts. Publish the resulting one-byte output as a live LMX []u8 array and retain the final finish status for the next observer. Do not poll before the selected finish call."
+            []char: resultType "[]u8"
+            []char: expected "[65]"
+        observationDrainedFinishStatus:
+            []char: argument "observeDrainedFinishStatus"
+            []char: meaning "Read the actual final HSDR_FINISH_DONE result after the preceding drain observer has consumed the pending stream; 0 is the pinned enum ordinal."
+            []char: resultType "int"
+            []char: expected "0"
+        behavior:
+            @c.heatshrink_decoder: hsd
+            @C99Help_storage_extra_heatshrink\Contracts\ObserveLaterDrainedOutput: observeLaterDrainedOutput
+            @C99Help_storage_extra_heatshrink\Contracts\ObserveDrainedFinishStatus: observeDrainedFinishStatus
+            return: int
+            check:
+                throws: copy(@observeLaterDrainedOutput\throws) copy(@observeDrainedFinishStatus\throws)
+                @C99Help_storage_extra_heatshrink\Contracts\ObserveLaterDrainedOutput: savedLaterDrainedOutput observeLaterDrainedOutput
+                @C99Help_storage_extra_heatshrink\Contracts\ObserveDrainedFinishStatus: savedDrainedFinishStatus observeDrainedFinishStatus
+                @c.heatshrink_decoder: input00_00 hsd
+                c.HSD_finish_res: actual00 C99Help_storage_extra_heatshrink\Examples\usage\run(hsd := input00_00)
+                if: actual00 != (1)
+                    return: 0
+                []u8: observed0LaterDrainedOutput savedLaterDrainedOutput(input0 := input00_00; nativeResult := actual00)
+                if: length(observed0LaterDrainedOutput) != 1
+                    return: 0
+                if: observed0LaterDrainedOutput[0] != 65
+                    return: 0
+                int: observed0DrainedFinishStatus savedDrainedFinishStatus(input0 := input00_00; nativeResult := actual00)
+                if: observed0DrainedFinishStatus != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.h"
+            int: line 98
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for heatshrink_decoder_finish."
+            []char: sha256 "2678f67add847b08b5debd234e2435135f3b83c8e5cee565789cf9f8c4887096"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.h"
+            int: line 24
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The finish enum assigns DONE=0 and MORE=1."
+            []char: sha256 "2678f67add847b08b5debd234e2435135f3b83c8e5cee565789cf9f8c4887096"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.c"
+            int: line 337
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "For the initial tag-bit state, nonempty buffered input returns HSDR_FINISH_MORE."
+            []char: sha256 "5ced6bb057741a5772edaf46f7c8466b5da1751d7e704ffdb79eedd5aadf7821"
+        upstream000:
+            []char: url "https://github.com/atomicobject/heatshrink"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/atomicobject/heatshrink/commit/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://codeload.github.com/atomicobject/heatshrink/tar.gz/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

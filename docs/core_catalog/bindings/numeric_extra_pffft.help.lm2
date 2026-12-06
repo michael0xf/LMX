@@ -1,0 +1,88 @@
+C99Help_numeric_extra_pffft:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "numeric_extra:pffft"
+    []char: revision "2026-12-06"
+    []char: adapterFile "math.lm2"
+    []char: nativeFile "native/numeric_extra_pffft.lmx"
+    []char: methodGuide "help/numeric_extra_pffft.md#method-capi_59749e9a3e6b7a49"
+    Brief:
+        []char: title "PFFFT: choose a power-of-two length"
+        []char: summary "Single- and double-precision FFT support with aligned buffers and transform-specific size restrictions."
+        []char: operation "Round a requested working length of 17 upward to the next power of two."
+        []char: nativeSymbol "pffft_next_power_of_two"
+        []char: cDeclaration "PFFFT_EXPORT int pffft_next_power_of_two ( int N )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "snapshot bffd965c3b07"
+        []char: license "BSD-like NCAR/UCAR (3 conditions)"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "PFFFT — длина, равная степени двух"
+            []char: summary "FFT одинарной и двойной точности с выровненными буферами и ограничениями размера для конкретного преобразования."
+            []char: operation "Округление требуемой рабочей длины 17 вверх до следующей степени двух."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "This helper only rounds to a power of two. Before constructing a transform, still check the selected real/complex transform's supported minimum length and factorization."
+    ---
+    Fixture:
+        []char: entry "capi_59749e9a3e6b7a49"
+        []char: adapter "math\\transform\\pffft_next_power_of_two"
+        []char: call "math\\transform\\pffft_next_power_of_two"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "N"
+            []char: meaning "A positive input length well within the signed int range."
+            []char: valueNotation "17"
+    ---
+    Examples:
+        usage:
+            int: N
+            return: int
+            run:
+                return: math\transform\pffft_next_power_of_two(N := N)
+    ---
+    Tests:
+        []char: file "numeric_extra_pffft.help.lm2"
+        []char: entry "C99Help_numeric_extra_pffft\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_numeric_extra_pffft\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Round a requested working length of 17 upward to the next power of two."
+        behavior:
+            int: N
+            return: int
+            check:
+                int: input00_00 N
+                int: actual00 C99Help_numeric_extra_pffft\Examples\usage\run(N := input00_00)
+                if: actual00 != (32)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h"
+            int: line 297
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for pffft_next_power_of_two."
+            []char: sha256 "0935379f8b7904b1140050b2c6196c1b86dc08b11fc67da8773df965678469fb"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/pffft/src/pffft_common.c"
+            int: line 25
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Spreads the highest set bit after decrementing and returns the next power of two."
+            []char: sha256 "3e89b8c5d345227f5e8f3a35ba04c6713b119687c752834784cdf48823ed0467"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/pffft/src/pffft_common.c"
+            int: line 49
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The public helper delegates to that rounding routine."
+            []char: sha256 "3e89b8c5d345227f5e8f3a35ba04c6713b119687c752834784cdf48823ed0467"
+        upstream000:
+            []char: url "https://codeload.github.com/marton78/pffft/tar.gz/bffd965c3b07acff8c222ce17f573a2343fd4aad"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_sound | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L923) | Загрузка звуковых источников, воспроизведение и микширование через объекты движка. |
-| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L43170) | Создание аудиоустройств и обработка PCM с явным владением. |
+| cute_sound | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L735) | Загрузка звуковых источников, воспроизведение и микширование через объекты движка. |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L37149) | Создание аудиоустройств и обработка PCM с явным владением. |
 
 <a id="purpose-engine"></a>
 ## Звуковой движок и граф обработки
@@ -32,38 +32,479 @@
 | `gainDB`, `volume` | Усиление в dB либо линейная громкость. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` задаёт настройки. `pAllocationCallbacks` управляет выделением памяти; в вариантах с готовым heap размер сначала получают через `pHeapSizeInBytes`. |
 
-- [`audio\cs_update`](../../docs/core_catalog/bindings/audio.lm2#L961) — Обновить состояние; вызывать один раз на игровой такт.
-- [`audio\ma_engine_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47330)
-- [`audio\ma_engine_get_channels`](../../docs/core_catalog/bindings/audio.lm2#L49357)
-- [`audio\ma_engine_get_device`](../../docs/core_catalog/bindings/audio.lm2#L49362)
-- [`audio\ma_engine_get_endpoint`](../../docs/core_catalog/bindings/audio.lm2#L49367)
-- [`audio\ma_engine_get_gain_db`](../../docs/core_catalog/bindings/audio.lm2#L49372)
-- [`audio\ma_engine_get_log`](../../docs/core_catalog/bindings/audio.lm2#L49382)
-- [`audio\ma_engine_get_node_graph`](../../docs/core_catalog/bindings/audio.lm2#L49387)
-- [`audio\ma_engine_get_resource_manager`](../../docs/core_catalog/bindings/audio.lm2#L49392)
-- [`audio\ma_engine_get_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L49397)
-- [`audio\ma_engine_get_time`](../../docs/core_catalog/bindings/audio.lm2#L49402)
-- [`audio\ma_engine_get_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L49407)
-- [`audio\ma_engine_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L49412)
-- [`audio\ma_engine_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L49417)
-- [`audio\ma_engine_init`](../../docs/core_catalog/bindings/audio.lm2#L48204)
-- [`audio\ma_engine_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L45838)
-- [`audio\ma_engine_node_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L48298)
-- [`audio\ma_engine_node_init`](../../docs/core_catalog/bindings/audio.lm2#L47967)
-- [`audio\ma_engine_node_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L48458)
-- [`audio\ma_engine_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L49453)
-- [`audio\ma_engine_play_sound`](../../docs/core_catalog/bindings/audio.lm2#L49489)
-- [`audio\ma_engine_play_sound_ex`](../../docs/core_catalog/bindings/audio.lm2#L46240)
-- [`audio\ma_engine_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46981)
-- [`audio\ma_engine_set_gain_db`](../../docs/core_catalog/bindings/audio.lm2#L43882)
-- [`audio\ma_engine_set_time`](../../docs/core_catalog/bindings/audio.lm2#L44786)
-- [`audio\ma_engine_set_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L44791)
-- [`audio\ma_engine_set_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44796)
-- [`audio\ma_engine_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L43893)
-- [`audio\ma_engine_start`](../../docs/core_catalog/bindings/audio.lm2#L49422)
-- [`audio\ma_engine_stop`](../../docs/core_catalog/bindings/audio.lm2#L49427)
-- [`audio\ma_engine_uninit`](../../docs/core_catalog/bindings/audio.lm2#L49432)
+- [`audio\cs_update`](../../docs/core_catalog/bindings/audio.lm2#L856)
 
+  Call this function once per game-tick.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\cute_sound\cs_update(dt := input_dt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cute_sound.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L207) · [cute_sound.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L210)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_55d0ac352aafe132).
+
+- [`audio\ma_engine_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47212)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_config_init()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [miniaudio.h:11330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11330)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_9787b3d79c4b5692).
+
+- [`audio\ma_engine_get_channels`](../../docs/core_catalog/bindings/audio.lm2#L37338)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_get_channels(pEngine := input_pEngine)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11376)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_02d3cceefb2e8775).
+
+- [`audio\ma_engine_get_device`](../../docs/core_catalog/bindings/audio.lm2#L47574)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_get_device(pEngine := input_pEngine)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11367)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_ac907b91c7a09a25).
+
+- [`audio\ma_engine_get_endpoint`](../../docs/core_catalog/bindings/audio.lm2#L47592)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_get_endpoint(pEngine := input_pEngine)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11369)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_3a2be6c3c8104f13).
+
+- [`audio\ma_engine_get_gain_db`](../../docs/core_catalog/bindings/audio.lm2#L47560)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_get_gain_db(pEngine := input_pEngine)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11384)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_2da181cf1ed8689e).
+
+- [`audio\ma_engine_get_log`](../../docs/core_catalog/bindings/audio.lm2#L47583)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_get_log(pEngine := input_pEngine)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11368)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_7f2df14b5825c11f).
+
+- [`audio\ma_engine_get_node_graph`](../../docs/core_catalog/bindings/audio.lm2#L47601)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_get_node_graph(pEngine := input_pEngine)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11363)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_a807224648320ead).
+
+- [`audio\ma_engine_get_resource_manager`](../../docs/core_catalog/bindings/audio.lm2#L47610)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_get_resource_manager(pEngine := input_pEngine)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11365)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_2a11342ccf67b69c).
+
+- [`audio\ma_engine_get_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L37348)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_get_sample_rate(pEngine := input_pEngine)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11377)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_a75e67638e298ec9).
+
+- [`audio\ma_engine_get_time`](../../docs/core_catalog/bindings/audio.lm2#L37358)
+
+  Deprecated. Use ma_engine_get_time_in_pcm_frames(). Will be removed in version 0.12.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_get_time(pEngine := input_pEngine)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11374) · [miniaudio.h:11374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11374)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_cf9f0245cbacb3c3).
+
+- [`audio\ma_engine_get_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L37363)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_get_time_in_milliseconds(pEngine := input_pEngine)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11371)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_204cd355d69bd3bc).
+
+- [`audio\ma_engine_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L37368)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_get_time_in_pcm_frames(pEngine := input_pEngine)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11370)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b7944904f0eb46f0).
+
+- [`audio\ma_engine_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L47565)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_get_volume(pEngine := input_pEngine)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11382)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_5bf06335f5fd0c4f).
+
+- [`audio\ma_engine_init`](../../docs/core_catalog/bindings/audio.lm2#L39164)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  if (argc < 2) {
+      printf("No input file.");
+      return -1;
+  }
+
+  result = ma_engine_init(NULL, &engine);
+  if (result != MA_SUCCESS) {
+      printf("Failed to initialize audio engine.");
+      return -1;
+  }
+
+  ma_engine_play_sound(&engine, argv[1], NULL);
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Аудиофайл пользователя и аудиоустройство воспроизведения.; Интерактивный запуск; аудиоустройства при отборе не открывались.
+
+  Источник: [miniaudio.h:11360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11360) · [engine_hello_world.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/engine_hello_world.c#L20)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_6de7f70cafaee2e5).
+
+- [`audio\ma_engine_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43062)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_node_config_init(pEngine := input_pEngine; type := input_type; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11177)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_01ec5d9cc6a46e8a).
+
+- [`audio\ma_engine_node_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39176)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_node_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11216)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_9a7e602ceb4592d9).
+
+- [`audio\ma_engine_node_init`](../../docs/core_catalog/bindings/audio.lm2#L39204)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_node_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pEngineNode := input_pEngineNode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11218)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_25de12b35e642c68).
+
+- [`audio\ma_engine_node_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39190)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_node_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pEngineNode := input_pEngineNode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11217)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_a0b07604bf4ec396).
+
+- [`audio\ma_engine_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43210)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_node_uninit(pEngineNode := input_pEngineNode; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11219)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_42ef92a0676187fa).
+
+- [`audio\ma_engine_play_sound`](../../docs/core_catalog/bindings/audio.lm2#L42982)
+
+  Fire and forget.
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  if (result != MA_SUCCESS) {
+      printf("Failed to initialize audio engine.");
+      return -1;
+  }
+
+  ma_engine_play_sound(&engine, argv[1], NULL);
+
+  printf("Press Enter to quit...");
+  getchar();
+
+  ma_engine_uninit(&engine);
+
+  return 0;
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Аудиофайл пользователя и аудиоустройство воспроизведения.; Интерактивный запуск; аудиоустройства при отборе не открывались.
+
+  Источник: [miniaudio.h:11403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11403) · [miniaudio.h:11403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11403)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_919a857add33e6e8).
+
+- [`audio\ma_engine_play_sound_ex`](../../docs/core_catalog/bindings/audio.lm2#L42967)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_play_sound_ex(pEngine := input_pEngine; pFilePath := input_pFilePath; pNode := input_pNode; nodeInputBusIndex := input_nodeInputBusIndex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11402)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_9d3beee4737b0b77).
+
+- [`audio\ma_engine_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43226)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_read_pcm_frames(pEngine := input_pEngine; pFramesOut := input_pFramesOut; frameCount := input_frameCount; pFramesRead := input_pFramesRead)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11362)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_53cdbb444a50cefb).
+
+- [`audio\ma_engine_set_gain_db`](../../docs/core_catalog/bindings/audio.lm2#L43188)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_set_gain_db(pEngine := input_pEngine; gainDB := input_gainDB)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11383)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_eae2c05d26e79ff2).
+
+- [`audio\ma_engine_set_time`](../../docs/core_catalog/bindings/audio.lm2#L43164)
+
+  Deprecated. Use ma_engine_set_time_in_pcm_frames(). Will be removed in version 0.12.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_set_time(pEngine := input_pEngine; globalTime := input_globalTime)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11375) · [miniaudio.h:11375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11375)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_a03bdb621a14d71d).
+
+- [`audio\ma_engine_set_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L43170)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_set_time_in_milliseconds(pEngine := input_pEngine; globalTime := input_globalTime)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11373)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_7ba0d6dfa296d605).
+
+- [`audio\ma_engine_set_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43176)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_set_time_in_pcm_frames(pEngine := input_pEngine; globalTime := input_globalTime)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11372)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_edc30f7f5cf26c80).
+
+- [`audio\ma_engine_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L43199)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_set_volume(pEngine := input_pEngine; volume := input_volume)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11381)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_fb54a38901680d58).
+
+- [`audio\ma_engine_start`](../../docs/core_catalog/bindings/audio.lm2#L47526)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_start(pEngine := input_pEngine)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11379)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_c5a06c30e9fa237b).
+
+- [`audio\ma_engine_stop`](../../docs/core_catalog/bindings/audio.lm2#L47531)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_engine_stop(pEngine := input_pEngine)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:11380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11380)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b553552c33f56b5c).
+
+- [`audio\ma_engine_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47618)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      ma_engine_play_sound(&engine, argv[1], NULL);
+
+      printf("Press Enter to quit...");
+      getchar();
+
+      ma_engine_uninit(&engine);
+
+      return 0;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Аудиофайл пользователя и аудиоустройство воспроизведения.; Интерактивный запуск; аудиоустройства при отборе не открывались.
+
+  Источник: [miniaudio.h:11361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11361) · [engine_hello_world.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/engine_hello_world.c#L31)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_46422ae207f8687c).
 
 <a id="family-audio-gain"></a>
 ### Громкость и панорама
@@ -77,24 +518,243 @@
 | `volumeBeg`, `volumeEnd`, `pVolume` | Начальная/конечная линейная громкость; `pVolume` получает текущее общее усиление `gainer`. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` задаёт настройки. `pAllocationCallbacks` управляет выделением памяти; в вариантах с готовым heap размер сначала получают через `pHeapSizeInBytes`. |
 
-- [`audio\ma_fader_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47577)
-- [`audio\ma_fader_get_current_volume`](../../docs/core_catalog/bindings/audio.lm2#L49524)
-- [`audio\ma_fader_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L49537)
-- [`audio\ma_fader_init`](../../docs/core_catalog/bindings/audio.lm2#L48215)
-- [`audio\ma_fader_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46253)
-- [`audio\ma_fader_set_fade`](../../docs/core_catalog/bindings/audio.lm2#L44455)
-- [`audio\ma_fader_set_fade_ex`](../../docs/core_catalog/bindings/audio.lm2#L44522)
-- [`audio\ma_gainer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47475)
-- [`audio\ma_gainer_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L48303)
-- [`audio\ma_gainer_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L49698)
-- [`audio\ma_gainer_init`](../../docs/core_catalog/bindings/audio.lm2#L48006)
-- [`audio\ma_gainer_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L48497)
-- [`audio\ma_gainer_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46294)
-- [`audio\ma_gainer_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L43904)
-- [`audio\ma_gainer_set_gains`](../../docs/core_catalog/bindings/audio.lm2#L49687)
-- [`audio\ma_gainer_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L43915)
-- [`audio\ma_gainer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L49676)
+- [`audio\ma_fader_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40768)
 
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_fader_config_init(format := input_format; channels := input_channels; sampleRate := input_sampleRate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:5118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5118)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_ee12363e797ff2ad).
+
+- [`audio\ma_fader_get_current_volume`](../../docs/core_catalog/bindings/audio.lm2#L37378)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_fader_get_current_volume(pFader := input_pFader)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:5134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5134)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_1430f79dda70e46b).
+
+- [`audio\ma_fader_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L39231)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_fader_get_data_format(pFader := input_pFader; pFormat := input_pFormat; pChannels := input_pChannels; pSampleRate := input_pSampleRate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:5131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5131)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_2e85c27985fc128f).
+
+- [`audio\ma_fader_init`](../../docs/core_catalog/bindings/audio.lm2#L39216)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_fader_init(pConfig := input_pConfig; pFader := input_pFader)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:5129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5129)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_0db1b849762f55ba).
+
+- [`audio\ma_fader_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43292)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_fader_process_pcm_frames(pFader := input_pFader; pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:5130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5130)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_8f06fdf10677f8c3).
+
+- [`audio\ma_fader_set_fade`](../../docs/core_catalog/bindings/audio.lm2#L43259)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_fader_set_fade(pFader := input_pFader; volumeBeg := input_volumeBeg; volumeEnd := input_volumeEnd; lengthInFrames := input_lengthInFrames)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:5132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5132)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_9ae25c16ecda077e).
+
+- [`audio\ma_fader_set_fade_ex`](../../docs/core_catalog/bindings/audio.lm2#L43276)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_fader_set_fade_ex(pFader := input_pFader; volumeBeg := input_volumeBeg; volumeEnd := input_volumeEnd; lengthInFrames := input_lengthInFrames; startOffsetInFrames := input_startOffsetInFrames)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:5133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5133)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_c8da51edf1ebc658).
+
+- [`audio\ma_gainer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L38322)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_gainer_config_init(channels := input_channels; smoothTimeInFrames := input_smoothTimeInFrames)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:5047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5047)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b934b723ad87ad0f).
+
+- [`audio\ma_gainer_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39283)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_gainer_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:5063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5063)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_25c954cad7f5b8d5).
+
+- [`audio\ma_gainer_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L39243)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_gainer_get_master_volume(pGainer := input_pGainer; pVolume := input_pVolume)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:5071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5071)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_f839fa768b175c7b).
+
+- [`audio\ma_gainer_init`](../../docs/core_catalog/bindings/audio.lm2#L39257)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_gainer_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pGainer := input_pGainer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:5065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5065)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_6d8af87c04dd646c).
+
+- [`audio\ma_gainer_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39271)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_gainer_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pGainer := input_pGainer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:5064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5064)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_502518392d0cab90).
+
+- [`audio\ma_gainer_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43342)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_gainer_process_pcm_frames(pGainer := input_pGainer; pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:5067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5067)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_ed8b6fd03a292b12).
+
+- [`audio\ma_gainer_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L43315)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_gainer_set_gain(pGainer := input_pGainer; newGain := input_newGain)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:5068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5068)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_0aa2dac42d18a64c).
+
+- [`audio\ma_gainer_set_gains`](../../docs/core_catalog/bindings/audio.lm2#L43354)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_gainer_set_gains(pGainer := input_pGainer; pNewGains := input_pNewGains)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:5069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5069)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_e0699f91bf7b94a6).
+
+- [`audio\ma_gainer_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L43326)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_gainer_set_master_volume(pGainer := input_pGainer; volume := input_volume)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:5070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5070)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b24202a671bd12f3).
+
+- [`audio\ma_gainer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43303)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_gainer_uninit(pGainer := input_pGainer; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:5066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5066)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_eba3c3c23be9a703).
 
 <a id="family-audio-graph"></a>
 ### Граф и узлы обработки
@@ -108,41 +768,611 @@
 | `volume` | Линейная громкость выходной шины. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` задаёт настройки. `pAllocationCallbacks` управляет выделением памяти; в вариантах с готовым heap размер сначала получают через `pHeapSizeInBytes`. |
 
-- [`audio\ma_node_attach_output_bus`](../../docs/core_catalog/bindings/audio.lm2#L45526)
-- [`audio\ma_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47335)
-- [`audio\ma_node_detach_all_output_buses`](../../docs/core_catalog/bindings/audio.lm2#L50106)
-- [`audio\ma_node_detach_output_bus`](../../docs/core_catalog/bindings/audio.lm2#L44996)
-- [`audio\ma_node_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L50271)
-- [`audio\ma_node_get_input_bus_count`](../../docs/core_catalog/bindings/audio.lm2#L50111)
-- [`audio\ma_node_get_input_channels`](../../docs/core_catalog/bindings/audio.lm2#L44974)
-- [`audio\ma_node_get_node_graph`](../../docs/core_catalog/bindings/audio.lm2#L50116)
-- [`audio\ma_node_get_output_bus_count`](../../docs/core_catalog/bindings/audio.lm2#L50121)
-- [`audio\ma_node_get_output_bus_volume`](../../docs/core_catalog/bindings/audio.lm2#L45001)
-- [`audio\ma_node_get_output_channels`](../../docs/core_catalog/bindings/audio.lm2#L45006)
-- [`audio\ma_node_get_state`](../../docs/core_catalog/bindings/audio.lm2#L50126)
-- [`audio\ma_node_get_state_by_time`](../../docs/core_catalog/bindings/audio.lm2#L44963)
-- [`audio\ma_node_get_state_by_time_range`](../../docs/core_catalog/bindings/audio.lm2#L45850)
-- [`audio\ma_node_get_state_time`](../../docs/core_catalog/bindings/audio.lm2#L45017)
-- [`audio\ma_node_get_time`](../../docs/core_catalog/bindings/audio.lm2#L50131)
-- [`audio\ma_node_graph_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47438)
-- [`audio\ma_node_graph_get_channels`](../../docs/core_catalog/bindings/audio.lm2#L50141)
-- [`audio\ma_node_graph_get_endpoint`](../../docs/core_catalog/bindings/audio.lm2#L50146)
-- [`audio\ma_node_graph_get_processing_size_in_frames`](../../docs/core_catalog/bindings/audio.lm2#L50151)
-- [`audio\ma_node_graph_get_time`](../../docs/core_catalog/bindings/audio.lm2#L50156)
-- [`audio\ma_node_graph_init`](../../docs/core_catalog/bindings/audio.lm2#L48086)
-- [`audio\ma_node_graph_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46994)
-- [`audio\ma_node_graph_set_time`](../../docs/core_catalog/bindings/audio.lm2#L44952)
-- [`audio\ma_node_graph_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50167)
-- [`audio\ma_node_init`](../../docs/core_catalog/bindings/audio.lm2#L50236)
-- [`audio\ma_node_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L50284)
-- [`audio\ma_node_set_output_bus_volume`](../../docs/core_catalog/bindings/audio.lm2#L45334)
-- [`audio\ma_node_set_state`](../../docs/core_catalog/bindings/audio.lm2#L45022)
-- [`audio\ma_node_set_state_time`](../../docs/core_catalog/bindings/audio.lm2#L45862)
-- [`audio\ma_node_set_time`](../../docs/core_catalog/bindings/audio.lm2#L44985)
-- [`audio\ma_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50325)
-- [`audio\ma_splitter_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47443)
-- [`audio\ma_splitter_node_init`](../../docs/core_catalog/bindings/audio.lm2#L50259)
-- [`audio\ma_splitter_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51206)
+- [`audio\ma_node_attach_output_bus`](../../docs/core_catalog/bindings/audio.lm2#L44008)
 
+  **Фрагмент исходного примера:**
+
+  ```c
+          printf("ERROR: Failed to initialize low pass filter node.");
+          return -1;
+      }
+
+      /* Connect the output bus of the low pass filter node to the input bus of the endpoint. */
+      ma_node_attach_output_bus(&g_lpfNode, 0, ma_node_graph_get_endpoint(&g_nodeGraph), 0);
+
+      /* Set the volume of the low pass filter to make it more of less impactful. */
+      ma_node_set_output_bus_volume(&g_lpfNode, 0, LPF_BIAS);
+  }
+
+
+  /* Echo / Delay. */
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
+
+  Источник: [miniaudio.h:10818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10818) · [node_graph.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L121)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_c95c0a2f9db14e1b).
+
+- [`audio\ma_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47220)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_config_init()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [miniaudio.h:10735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10735)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_6f357d5926ab338c).
+
+- [`audio\ma_node_detach_all_output_buses`](../../docs/core_catalog/bindings/audio.lm2#L47787)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_detach_all_output_buses(pNode := input_pNode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10820)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_3ac06cd618d0b33f).
+
+- [`audio\ma_node_detach_output_bus`](../../docs/core_catalog/bindings/audio.lm2#L43978)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_detach_output_bus(pNode := input_pNode; outputBusIndex := input_outputBusIndex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10819)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_a71dedfe18716cef).
+
+- [`audio\ma_node_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L44189)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_get_heap_size(pNodeGraph := input_pNodeGraph; pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10809)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_e2babac4e240f685).
+
+- [`audio\ma_node_get_input_bus_count`](../../docs/core_catalog/bindings/audio.lm2#L37492)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_get_input_bus_count(pNode := input_pNode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10814)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_3f436d8149f193f4).
+
+- [`audio\ma_node_get_input_channels`](../../docs/core_catalog/bindings/audio.lm2#L39878)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_get_input_channels(pNode := input_pNode; inputBusIndex := input_inputBusIndex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10816)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_d8745a146d393f0c).
+
+- [`audio\ma_node_get_node_graph`](../../docs/core_catalog/bindings/audio.lm2#L37515)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_get_node_graph(pNode := input_pNode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10813)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_5d8d03719b7f8016).
+
+- [`audio\ma_node_get_output_bus_count`](../../docs/core_catalog/bindings/audio.lm2#L37497)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_get_output_bus_count(pNode := input_pNode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10815)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_363b70dc619c1132).
+
+- [`audio\ma_node_get_output_bus_volume`](../../docs/core_catalog/bindings/audio.lm2#L39900)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_get_output_bus_volume(pNode := input_pNode; outputBusIndex := input_outputBusIndex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10822)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_2bd8a2fffe8c7354).
+
+- [`audio\ma_node_get_output_channels`](../../docs/core_catalog/bindings/audio.lm2#L39889)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_get_output_channels(pNode := input_pNode; outputBusIndex := input_outputBusIndex)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10817)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_5b4b55a02ef04297).
+
+- [`audio\ma_node_get_state`](../../docs/core_catalog/bindings/audio.lm2#L37483)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_get_state(pNode := input_pNode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10824)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_5b2078ee6e18c986).
+
+- [`audio\ma_node_get_state_by_time`](../../docs/core_catalog/bindings/audio.lm2#L39912)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_get_state_by_time(pNode := input_pNode; globalTime := input_globalTime)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10827)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_0a76bc1ba227b892).
+
+- [`audio\ma_node_get_state_by_time_range`](../../docs/core_catalog/bindings/audio.lm2#L39926)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_get_state_by_time_range(pNode := input_pNode; globalTimeBeg := input_globalTimeBeg; globalTimeEnd := input_globalTimeEnd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10828)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_e9151160fe5b64ce).
+
+- [`audio\ma_node_get_state_time`](../../docs/core_catalog/bindings/audio.lm2#L39866)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_get_state_time(pNode := input_pNode; state := input_state)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10826)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_866a76334ad74f61).
+
+- [`audio\ma_node_get_time`](../../docs/core_catalog/bindings/audio.lm2#L37506)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_get_time(pNode := input_pNode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10829)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_fb7090328d100f10).
+
+- [`audio\ma_node_graph_config_init`](../../docs/core_catalog/bindings/audio.lm2#L38331)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  int iarg;
+  ma_result result;
+
+  /* We'll set up our nodes starting from the end and working our way back to the start. We'll need to set up the graph first. */
+  {
+      ma_node_graph_config nodeGraphConfig = ma_node_graph_config_init(CHANNELS);
+
+      result = ma_node_graph_init(&nodeGraphConfig, NULL, &g_nodeGraph);
+      if (result != MA_SUCCESS) {
+          printf("ERROR: Failed to initialize node graph.");
+          return -1;
+      }
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
+
+  Источник: [miniaudio.h:10840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10840) · [node_graph.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L100)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_f408c22376022b49).
+
+- [`audio\ma_node_graph_get_channels`](../../docs/core_catalog/bindings/audio.lm2#L37525)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_graph_get_channels(pNodeGraph := input_pNodeGraph)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10863)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_6270d641d818aa29).
+
+- [`audio\ma_node_graph_get_endpoint`](../../docs/core_catalog/bindings/audio.lm2#L47797)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+          printf("ERROR: Failed to initialize low pass filter node.");
+          return -1;
+      }
+
+      /* Connect the output bus of the low pass filter node to the input bus of the endpoint. */
+      ma_node_attach_output_bus(&g_lpfNode, 0, ma_node_graph_get_endpoint(&g_nodeGraph), 0);
+
+      /* Set the volume of the low pass filter to make it more of less impactful. */
+      ma_node_set_output_bus_volume(&g_lpfNode, 0, LPF_BIAS);
+  }
+
+
+  /* Echo / Delay. */
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
+
+  Источник: [miniaudio.h:10861](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10861) · [node_graph.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L121)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_4cd34eb24a669938).
+
+- [`audio\ma_node_graph_get_processing_size_in_frames`](../../docs/core_catalog/bindings/audio.lm2#L37530)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_graph_get_processing_size_in_frames(pNodeGraph := input_pNodeGraph)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10866)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_8fd851221de879b4).
+
+- [`audio\ma_node_graph_get_time`](../../docs/core_catalog/bindings/audio.lm2#L37539)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_graph_get_time(pNodeGraph := input_pNodeGraph)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10864)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_f1417526079c1862).
+
+- [`audio\ma_node_graph_init`](../../docs/core_catalog/bindings/audio.lm2#L39940)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  /* We'll set up our nodes starting from the end and working our way back to the start. We'll need to set up the graph first. */
+  {
+      ma_node_graph_config nodeGraphConfig = ma_node_graph_config_init(CHANNELS);
+
+      result = ma_node_graph_init(&nodeGraphConfig, NULL, &g_nodeGraph);
+      if (result != MA_SUCCESS) {
+          printf("ERROR: Failed to initialize node graph.");
+          return -1;
+      }
+  }
+
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
+
+  Источник: [miniaudio.h:10859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10859) · [node_graph.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L102)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b36aeb7c90e2f926).
+
+- [`audio\ma_node_graph_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44281)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  {
+      /*
+      Hearing the output of the node graph is as easy as reading straight into the output buffer. You just need to
+      make sure you use a consistent data format or else you'll need to do your own conversion.
+      */
+      ma_node_graph_read_pcm_frames(&g_nodeGraph, pOutput, frameCount, NULL);
+
+      (void)pInput;   /* Unused. */
+      (void)pDevice;  /* Unused. */
+  }
+
+  int main(int argc, char** argv)
+  {
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
+
+  Источник: [miniaudio.h:10862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10862) · [node_graph.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L87)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_1f80946359537442).
+
+- [`audio\ma_node_graph_set_time`](../../docs/core_catalog/bindings/audio.lm2#L44265)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_graph_set_time(pNodeGraph := input_pNodeGraph; globalTime := input_globalTime)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10865](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10865)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_d9e990423c61539a).
+
+- [`audio\ma_node_graph_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44031)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+          /* Low Pass Filter */
+          ma_lpf_node_uninit(&g_lpfNode, NULL);
+
+          /* Node Graph */
+          ma_node_graph_uninit(&g_nodeGraph, NULL);
+      }
+
+      return 0;
+  }
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
+
+  Источник: [miniaudio.h:10860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10860) · [node_graph.c:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L244)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_3273860907c25166).
+
+- [`audio\ma_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44205)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_init(pNodeGraph := input_pNodeGraph; pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pNode := input_pNode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10811)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_2a95ad48febfccea).
+
+- [`audio\ma_node_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L44175)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_init_preallocated(pNodeGraph := input_pNodeGraph; pConfig := input_pConfig; pHeap := input_pHeap; pNode := input_pNode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10810)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_6817930cdbac5535).
+
+- [`audio\ma_node_set_output_bus_volume`](../../docs/core_catalog/bindings/audio.lm2#L43992)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+      /* Connect the output bus of the low pass filter node to the input bus of the endpoint. */
+      ma_node_attach_output_bus(&g_lpfNode, 0, ma_node_graph_get_endpoint(&g_nodeGraph), 0);
+
+      /* Set the volume of the low pass filter to make it more of less impactful. */
+      ma_node_set_output_bus_volume(&g_lpfNode, 0, LPF_BIAS);
+  }
+
+
+  /* Echo / Delay. */
+  {
+      ma_delay_node_config delayNodeConfig = ma_delay_node_config_init(CHANNELS, SAMPLE_RATE, (ma_uint32)(SAMPLE_RATE * DELAY_IN_SECONDS), DECAY);
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
+
+  Источник: [miniaudio.h:10821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10821) · [node_graph.c:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L124)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_2179fd0711d30020).
+
+- [`audio\ma_node_set_state`](../../docs/core_catalog/bindings/audio.lm2#L43952)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_set_state(pNode := input_pNode; state := input_state)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10823)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_67f9d7db42facdaf).
+
+- [`audio\ma_node_set_state_time`](../../docs/core_catalog/bindings/audio.lm2#L43966)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_set_state_time(pNode := input_pNode; state := input_state; globalTime := input_globalTime)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10825)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_24e7152a21f387b9).
+
+- [`audio\ma_node_set_time`](../../docs/core_catalog/bindings/audio.lm2#L44020)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_set_time(pNode := input_pNode; localTime := input_localTime)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10830)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_14b48ac2e6e1ecbb).
+
+- [`audio\ma_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43940)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\miniaudio\ma_node_uninit(pNode := input_pNode; pAllocationCallbacks := input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [miniaudio.h:10812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10812)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_312025ca1d768c34).
+
+- [`audio\ma_splitter_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L38340)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+  }
+
+
+  /* Splitter. */
+  {
+      ma_splitter_node_config splitterNodeConfig = ma_splitter_node_config_init(CHANNELS);
+
+      result = ma_splitter_node_init(&g_nodeGraph, &splitterNodeConfig, NULL, &g_splitterNode);
+      if (result != MA_SUCCESS) {
+          printf("ERROR: Failed to initialize splitter node.");
+          return -1;
+      }
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
+
+  Источник: [miniaudio.h:10900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10900) · [node_graph.c:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L148)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_40a46d3c5f3b79c0).
+
+- [`audio\ma_splitter_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44253)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+
+  /* Splitter. */
+  {
+      ma_splitter_node_config splitterNodeConfig = ma_splitter_node_config_init(CHANNELS);
+
+      result = ma_splitter_node_init(&g_nodeGraph, &splitterNodeConfig, NULL, &g_splitterNode);
+      if (result != MA_SUCCESS) {
+          printf("ERROR: Failed to initialize splitter node.");
+          return -1;
+      }
+
+      /* Connect output bus 0 to the input bus of the low pass filter node, and output bus 1 to the input bus of the delay node. */
+      ma_node_attach_output_bus(&g_splitterNode, 0, &g_lpfNode,   0);
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
+
+  Источник: [miniaudio.h:10908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10908) · [node_graph.c:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L150)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b04e5793a90f5ee6).
+
+- [`audio\ma_splitter_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46509)
+
+  **Фрагмент исходного примера:**
+
+  ```c
+      ma_data_source_node_uninit(&g_pSoundNodes[iSound].node, NULL);
+      ma_decoder_uninit(&g_pSoundNodes[iSound].decoder);
+  }
+
+  /* Splitter. */
+  ma_splitter_node_uninit(&g_splitterNode, NULL);
+
+  /* Echo / Delay */
+  ma_delay_node_uninit(&g_delayNode, NULL);
+
+  /* Low Pass Filter */
+  ma_lpf_node_uninit(&g_lpfNode, NULL);
+
+  ```
+
+  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
+
+  Источник: [miniaudio.h:10909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10909) · [node_graph.c:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L235)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_98ccbda2c3e50a4c).
 
 [Все группы операторов](../operators.ru.md) · [Звук](audio.ru.md)

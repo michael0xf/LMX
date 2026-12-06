@@ -1,8 +1,8 @@
 # platform_extra:apr
 
-[Первичный LMX-каталог](../catalog/platform_extra_apr.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Исходные декларации](../bindings/source/catalog/platform_extra_apr.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\binary](../bindings/document.lm2#L28) · [fs](../bindings/fs.lm2#L3) · [net](../bindings/net.lm2#L31) · [net\event](../bindings/net.lm2#L10513) · [os](../bindings/os.lm2#L16) · [os\memory](../bindings/os.lm2#L3614) · [os\thread](../bindings/os.lm2#L9252) · [os\time](../bindings/os.lm2#L15002) · [random](../bindings/random.lm2#L8) · [seq](../bindings/seq.lm2#L6) · [text](../bindings/text.lm2#L9).
+Адаптеры: [document\binary](../bindings/document.lm2#L38) · [fs](../bindings/fs.lm2#L9) · [net](../bindings/net.lm2#L19) · [net\event](../bindings/net.lm2#L7449) · [os](../bindings/os.lm2#L14) · [os\memory](../bindings/os.lm2#L2506) · [os\thread](../bindings/os.lm2#L6696) · [os\time](../bindings/os.lm2#L11138) · [random](../bindings/random.lm2#L13) · [seq](../bindings/seq.lm2#L12) · [text](../bindings/text.lm2#L17).
 
 Версия: `1.7.6`.
 Записей: **756**; кандидатов вызова: **558**; scalar prototypes: **0**.
@@ -18,9 +18,8 @@ CMake: `LMX::apr`.
 | function_macro | 166 |
 | template | 6 |
 
-Имена легко искать в секции `Entries`; первый элемент вложенного `spec` даёт индекс полной C-сигнатуры в `Signatures` (таблицы сгруппированы по 32 записи; формула поиска описана в формате). Все исходные позиции и варианты сохранены. Компонентные таблицы являются DATA, а не аргументами callable. Статус LMX runtime: `NOT_RUN`.
+[Справка по методам](../bindings/help/platform_extra_apr.md) содержит аргументы, описание, форму вызова и источники. Методы используют точные нативные типы и непосредственно вызывают `c.*`; исходная опись служит генерации и проверке происхождения. Доступность выбранного C-заголовка, профиля и реализации проверяется при сборке потребителя. Статус полного исполнения LMX: `NOT_RUN`.
 
-Для одной функции: `python3 tools/build_c_catalog.py --catalog-root . --emit-shim <capi_id> --shim-output /tmp/lmx_one.c` (из `docs/core_catalog`).
 
 ## Типизированные черновики 2026-11-29
 

@@ -1,0 +1,207 @@
+C99Native_orbits_sgp4:
+    []char: component "orbits:sgp4"
+    Types:
+        lmx_orbits_sgp4_double_3_a5a19cfc72:
+            []char: source "double [ 3 ]"
+            []char: role "parameter"
+    Entries:
+        capi_e5b083b5177ef7f8:
+            []char: symbol "dpper"
+            []char: header "SGP4.h"
+            []char: signature "void dpper ( double e3 , double ee2 , double peo , double pgho , double pho , double pinco , double plo , double se2 , double se3 , double sgh2 , double sgh3 , double sgh4 , double sh2 , double sh3 , double si2 , double si3 , double sl2 , double sl3 , double sl4 , double t , double xgh2 , double xgh3 , double xgh4 , double xh2 , double xh3 , double xi2 , double xi3 , double xl2 , double xl3 , double xl4 , double zmol , double zmos , char init , ElsetRec * rec , char opsmode )"
+            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 251
+            Conditions:
+                []char: item0 "ifndef __sgp4header__"
+            Targets:
+                []char: item0 "LMX::sgp4"
+        capi_9b9904d9db6a9cfc:
+            []char: symbol "dscom"
+            []char: header "SGP4.h"
+            []char: signature "void dscom ( double epoch , double ep , double argpp , double tc , double inclp , double nodep , double np , ElsetRec * rec )"
+            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 260
+            Conditions:
+                []char: item0 "ifndef __sgp4header__"
+            Targets:
+                []char: item0 "LMX::sgp4"
+        capi_fb4d76cc4ddbd5fc:
+            []char: symbol "dsinit"
+            []char: header "SGP4.h"
+            []char: signature "void dsinit ( double tc , double xpidot , ElsetRec * rec )"
+            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 263
+            Conditions:
+                []char: item0 "ifndef __sgp4header__"
+            Targets:
+                []char: item0 "LMX::sgp4"
+        capi_3ed810363f5a1837:
+            []char: symbol "dspace"
+            []char: header "SGP4.h"
+            []char: signature "void dspace ( double tc , ElsetRec * rec )"
+            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 265
+            Conditions:
+                []char: item0 "ifndef __sgp4header__"
+            Targets:
+                []char: item0 "LMX::sgp4"
+        capi_140d403250088d3c:
+            []char: symbol "getRV"
+            []char: header "TLE.h"
+            []char: signature "void getRV ( TLE * tle , double minutesAfterEpoch , double r [ 3 ] , double v [ 3 ] )"
+            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/TLE.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 34
+            Aliases:
+                []char: item0 "lmx_orbits_sgp4_double_3_a5a19cfc72"
+            Conditions:
+                []char: item0 "ifndef __sgp4tleheader__"
+            Targets:
+                []char: item0 "LMX::sgp4"
+        capi_11f80119cd8d76ac:
+            []char: symbol "getRVForDate"
+            []char: header "TLE.h"
+            []char: signature "void getRVForDate ( TLE * tle , long millisSince1970 , double r [ 3 ] , double v [ 3 ] )"
+            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/TLE.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 32
+            Aliases:
+                []char: item0 "lmx_orbits_sgp4_double_3_a5a19cfc72"
+            Conditions:
+                []char: item0 "ifndef __sgp4tleheader__"
+            Targets:
+                []char: item0 "LMX::sgp4"
+        capi_335838512bf0a658:
+            []char: symbol "getgravconst"
+            []char: header "SGP4.h"
+            []char: signature "void getgravconst ( int whichconst , ElsetRec * rec )"
+            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 273
+            Conditions:
+                []char: item0 "ifndef __sgp4header__"
+            Targets:
+                []char: item0 "LMX::sgp4"
+        capi_321d925afa0ec545:
+            []char: symbol "gstime"
+            []char: header "SGP4.h"
+            []char: signature "double gstime ( double jdut1 )"
+            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 275
+            Conditions:
+                []char: item0 "ifndef __sgp4header__"
+            Targets:
+                []char: item0 "LMX::sgp4"
+        capi_c8c3fa1d86f6a2b3:
+            []char: symbol "initl"
+            []char: header "SGP4.h"
+            []char: signature "void initl ( double epoch , ElsetRec * rec )"
+            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 267
+            Conditions:
+                []char: item0 "ifndef __sgp4header__"
+            Targets:
+                []char: item0 "LMX::sgp4"
+        capi_66143cc0ee8ca1e7:
+            []char: symbol "jday"
+            []char: header "SGP4.h"
+            []char: signature "void jday ( int year , int mon , int day , int hr , int minute , double sec , double * jd , double * jdfrac )"
+            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 277
+            Conditions:
+                []char: item0 "ifndef __sgp4header__"
+            Targets:
+                []char: item0 "LMX::sgp4"
+        capi_0a7762e8915ff483:
+            []char: symbol "parseEpoch"
+            []char: header "TLE.h"
+            []char: signature "long parseEpoch ( ElsetRec * rec , char * str )"
+            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/TLE.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "long"
+            size_t: line 30
+            Conditions:
+                []char: item0 "ifndef __sgp4tleheader__"
+            Targets:
+                []char: item0 "LMX::sgp4"
+        capi_d70ec05929b7d3cb:
+            []char: symbol "parseLines"
+            []char: header "TLE.h"
+            []char: signature "void parseLines ( TLE * tle , char * line1 , char * line2 )"
+            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/TLE.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 28
+            Conditions:
+                []char: item0 "ifndef __sgp4tleheader__"
+            Targets:
+                []char: item0 "LMX::sgp4"
+        capi_8d2e944f9c998fbb:
+            []char: symbol "sgp4"
+            []char: header "SGP4.h"
+            []char: signature "bool sgp4 ( ElsetRec * satrec , double tsince , double * r , double * v )"
+            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 271
+            Conditions:
+                []char: item0 "ifndef __sgp4header__"
+            Targets:
+                []char: item0 "LMX::sgp4"
+        capi_e57a6d2055f8f964:
+            []char: symbol "sgp4init"
+            []char: header "SGP4.h"
+            []char: signature "bool sgp4init ( char opsmode , ElsetRec * satrec )"
+            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 269
+            Conditions:
+                []char: item0 "ifndef __sgp4header__"
+            Targets:
+                []char: item0 "LMX::sgp4"

@@ -1,0 +1,121 @@
+C99Native_base_xoshiro:
+    []char: component "base:xoshiro"
+    Types:
+        lmx_base_xoshiro_readonly_uint64_t_4_6660246752:
+            []char: source "const uint64_t [ 4 ]"
+            []char: role "parameter"
+    Entries:
+        capi_f2f92e1e72142ad3:
+            []char: symbol "c99_gsl_rng_uniform"
+            []char: header "c99_gsl.h"
+            []char: signature "static inline double c99_gsl_rng_uniform ( lmx_rng * rng )"
+            []char: source "third_party/lmx_c99_compact/include/c99_gsl.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 34
+            Conditions:
+                []char: item0 "ifndef C99_GSL_H"
+            Targets:
+                []char: item0 "LMX::rng"
+        capi_f2777f54811d33f3:
+            []char: symbol "lmx_rng_jump"
+            []char: header "lmx_rng.h"
+            []char: signature "void lmx_rng_jump ( lmx_rng * rng )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_rng.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 12
+            Conditions:
+                []char: item0 "ifndef LMX_RNG_H"
+            Targets:
+                []char: item0 "LMX::rng"
+        capi_00e5ef6fcc01711f:
+            []char: symbol "lmx_rng_jump_ce"
+            []char: header "lmx_rng.h"
+            []char: signature "void lmx_rng_jump_ce ( lmx_rng * rng , uint64_t c , uint32_t e )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_rng.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 14
+            Conditions:
+                []char: item0 "ifndef LMX_RNG_H"
+            Targets:
+                []char: item0 "LMX::rng"
+        capi_6c3cf423212f5210:
+            []char: symbol "lmx_rng_jump_n"
+            []char: header "lmx_rng.h"
+            []char: signature "void lmx_rng_jump_n ( lmx_rng * rng , const uint64_t jump [ 4 ] )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_rng.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 15
+            Aliases:
+                []char: item0 "lmx_base_xoshiro_readonly_uint64_t_4_6660246752"
+            Conditions:
+                []char: item0 "ifndef LMX_RNG_H"
+            Targets:
+                []char: item0 "LMX::rng"
+        capi_ad1bf3aec6be9f2e:
+            []char: symbol "lmx_rng_long_jump"
+            []char: header "lmx_rng.h"
+            []char: signature "void lmx_rng_long_jump ( lmx_rng * rng )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_rng.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 13
+            Conditions:
+                []char: item0 "ifndef LMX_RNG_H"
+            Targets:
+                []char: item0 "LMX::rng"
+        capi_7976a554554eb93e:
+            []char: symbol "lmx_rng_next"
+            []char: header "lmx_rng.h"
+            []char: signature "uint64_t lmx_rng_next ( lmx_rng * rng )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_rng.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint64_t"
+            size_t: line 11
+            Conditions:
+                []char: item0 "ifndef LMX_RNG_H"
+            Targets:
+                []char: item0 "LMX::rng"
+        capi_57e95fda36331ea3:
+            []char: symbol "lmx_rng_seed"
+            []char: header "lmx_rng.h"
+            []char: signature "void lmx_rng_seed ( lmx_rng * rng , uint64_t seed )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_rng.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 10
+            Conditions:
+                []char: item0 "ifndef LMX_RNG_H"
+            Targets:
+                []char: item0 "LMX::rng"
+        capi_134ad63c085e06c4:
+            []char: symbol "lmx_rng_uniform"
+            []char: header "lmx_rng.h"
+            []char: signature "double lmx_rng_uniform ( lmx_rng * rng )"
+            []char: source "third_party/lmx_c99_compact/include/lmx_rng.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 17
+            Conditions:
+                []char: item0 "ifndef LMX_RNG_H"
+            Targets:
+                []char: item0 "LMX::rng"

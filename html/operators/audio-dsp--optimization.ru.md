@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L4636) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
+| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L3835) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
 
 <a id="purpose-optimization"></a>
 ## Поиск оптимума и генетические алгоритмы
@@ -29,22 +29,228 @@
 | `_v`, `_rank`, `_len`, `_descending` | Массив значений, выходной порядок индексов, число элементов и направление сортировки. |
 | `_u0`, `_u1` | Значения оценок, между которыми выбирает пороговая функция. |
 
-- [`audio\dsp\optim_threshold_switch`](../../docs/core_catalog/bindings/audio.lm2#L5098)
-- [`audio\dsp\optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L11121) — Отсортировать значения кандидатов по индексу.
-- [`audio\dsp\qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L18429)
-- [`audio\dsp\qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L5614)
-- [`audio\dsp\qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18434)
-- [`audio\dsp\qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L18439)
-- [`audio\dsp\qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L18444)
-- [`audio\dsp\qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L18449)
-- [`audio\dsp\qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L18454)
-- [`audio\dsp\qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L6463)
-- [`audio\dsp\qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L6647)
-- [`audio\dsp\qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L6635)
-- [`audio\dsp\qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L18459)
-- [`audio\dsp\qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L18464)
-- [`audio\dsp\qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L18469)
+- [`audio\dsp\optim_threshold_switch`](../../docs/core_catalog/bindings/audio.lm2#L22760)
 
+  MODULE : optimization
+
+  **Результат:** (_u0 > _u1) if (_minimize == 1)
+  (_u0 < _u1) otherwise
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\optim_threshold_switch(_u0 := input__u0; _u1 := input__u1; _minimize := input__minimize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [optim.common.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/optim.common.c#L33) · [liquid.h:10103](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10103)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f5e98ba5f6e6ed4a).
+
+- [`audio\dsp\optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L25970)
+
+  sort candidate values by index
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\optim_sort(_v := input__v; _rank := input__rank; _len := input__len; _descending := input__descending)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [optim.common.c:48](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/optim.common.c#L48) · [liquid.h:10119](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10119)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ef1decf81b95cb33).
+
+- [`audio\dsp\qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L9506)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qs1dsearch_copy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10223](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10223)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c249b688db89f04c).
+
+- [`audio\dsp\qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18282)
+
+  create quasi-newton method search object
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qs1dsearch_create(_u := input__u; _userdata := input__userdata; _direction := input__direction)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [qs1dsearch.c:42](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/qs1dsearch.c#L42) · [liquid.h:10218](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10218)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4fe267c3f3eb04ec).
+
+- [`audio\dsp\qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9529)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qs1dsearch_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10222](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10222)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b75fc930a7858480).
+
+- [`audio\dsp\qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L9534)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qs1dsearch_execute(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10230](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10230)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_36d8471482c332e2).
+
+- [`audio\dsp\qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L9558)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qs1dsearch_get_num_steps(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10231](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10231)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ce2b1f1072463abb).
+
+- [`audio\dsp\qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L9515)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qs1dsearch_get_opt_u(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10233](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10233)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e6ea4fdc0dfed443).
+
+- [`audio\dsp\qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L9520)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qs1dsearch_get_opt_v(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10232](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10232)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5bea141e2ee8acb4).
+
+- [`audio\dsp\qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L20222)
+
+  perform initial search
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qs1dsearch_init(_q := input__q; _v0 := input__v0)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [qs1dsearch.c:96](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/qs1dsearch.c#L96) · [liquid.h:10226](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10226)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7a61d5e36111e1d2).
+
+- [`audio\dsp\qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L20250)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qs1dsearch_init_bounds(_q := input__q; _vn := input__vn; _vp := input__vp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10228](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10228)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_094aa5efabebdfbc).
+
+- [`audio\dsp\qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L20237)
+
+  perform initial search along a particular direction
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qs1dsearch_init_direction(_q := input__q; _v_init := input__v_init; _step := input__step)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [qs1dsearch.c:126](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/qs1dsearch.c#L126) · [liquid.h:10227](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10227)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_25b1e0b8637cb419).
+
+- [`audio\dsp\qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9539)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qs1dsearch_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10224](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10224)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e65dc547f272989b).
+
+- [`audio\dsp\qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L9544)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qs1dsearch_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10225](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10225)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d82b41198ef98a33).
+
+- [`audio\dsp\qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L9549)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qs1dsearch_step(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10229](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10229)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4d87f2665c3ca8da).
 
 <a id="family-dsp-genetic"></a>
 ### Генетический поиск
@@ -58,32 +264,405 @@
 | `_population_size`, `_mutation_rate` | Размер популяции и вероятность мутации. |
 | `_max_iterations`, `_target_utility`, `_utility_opt` | Лимит итераций, целевая оценка и место для найденной оценки. |
 
-- [`audio\dsp\chromosome_copy`](../../docs/core_catalog/bindings/audio.lm2#L15294) — Скопировать признаки хромосомы; остальные внутренние параметры должны совпадать.
-- [`audio\dsp\chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L11274) — Создать хромосому с разной разрядностью признаков.
-- [`audio\dsp\chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L20867) — Создать хромосому с одинаковой разрядностью всех признаков.
-- [`audio\dsp\chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L15283) — Создать хромосому копированием родителя.
-- [`audio\dsp\chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L7521) — Получить хромосому `_c` скрещиванием родителей `_p1` и `_p2` в позиции `_threshold`.
-- [`audio\dsp\chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L15063) — Удалить объект хромосомы.
-- [`audio\dsp\chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L15068) — Получить число признаков хромосомы.
-- [`audio\dsp\chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L7699) — Инициализировать хромосому целыми значениями.
-- [`audio\dsp\chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L15073) — Инициализировать хромосому случайным значением.
-- [`audio\dsp\chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L7704) — Инициализировать хромосому значениями с плавающей точкой.
-- [`audio\dsp\chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L10069) — Мутировать хромосому `_c` в позиции `_index`.
-- [`audio\dsp\chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L15078) — Вывести значения хромосомы в двоичном виде.
-- [`audio\dsp\chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L15083) — Вывести значения хромосомы в формате с плавающей точкой.
-- [`audio\dsp\chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L15088) — Обнулить признаки хромосомы.
-- [`audio\dsp\chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L10074)
-- [`audio\dsp\chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L10079)
-- [`audio\dsp\gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L5644) — Создать простой объект генетического поиска с внутренними параметрами.
-- [`audio\dsp\gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L5630) — Создать объект генетического поиска с заданными параметрами.
-- [`audio\dsp\gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L17154) — Удалить объект генетического поиска.
-- [`audio\dsp\gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L17159) — Выполнить одно поколение эволюционного поиска.
-- [`audio\dsp\gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L7596)
-- [`audio\dsp\gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L17164) — Вывести внутренние параметры поиска.
-- [`audio\dsp\gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L10314) — Выполнять поиск до предела итераций или достижения целевой полезности.
-- [`audio\dsp\gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L6147) — Задать частоту мутаций генетического поиска.
-- [`audio\dsp\gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L10754) — Задать размер популяции и отбора.
+- [`audio\dsp\chromosome_copy`](../../docs/core_catalog/bindings/audio.lm2#L4744)
 
+  copy existing chromosomes' internal traits (all other internal parameters must be equal)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\chromosome_copy(_parent := input__parent; _child := input__child)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:175](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L175) · [liquid.h:10287](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10287)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d18214b273954ff5).
+
+- [`audio\dsp\chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L18675)
+
+  create a chromosome object, variable bits/trait
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\chromosome_create(_bits_per_trait := input__bits_per_trait; _num_traits := input__num_traits)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:98](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L98) · [liquid.h:10276](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10276)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0115a0f832a3024b).
+
+- [`audio\dsp\chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L30625)
+
+  create a chromosome object, all traits same resolution
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\chromosome_create_basic(_num_traits := input__num_traits; _bits_per_trait := input__bits_per_trait)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:136](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L136) · [liquid.h:10280](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10280)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_98d48f5d0a736501).
+
+- [`audio\dsp\chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L4732)
+
+  create a chromosome object, cloning a parent
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\chromosome_create_clone(_parent := input__parent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:162](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L162) · [liquid.h:10284](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10284)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5a3d0ddd27d1e63d).
+
+- [`audio\dsp\chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L13068)
+
+  Resulting chromosome _c is a crossover of parents _p1 and _p2 at _threshold
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\chromosome_crossover(_p1 := input__p1; _p2 := input__p2; _c := input__c; _threshold := input__threshold)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:297](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L297) · [liquid.h:10316](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10316)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fe6de6a38f0e5944).
+
+- [`audio\dsp\chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4688)
+
+  Destroy a chromosome object
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\chromosome_destroy(_c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10291](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10291) · [liquid.h:10292](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10292)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f5414c3cf3088d77).
+
+- [`audio\dsp\chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L4722)
+
+  get number of traits in chromosome
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\chromosome_get_num_traits(_c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10294](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10294) · [liquid.h:10295](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10295)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_35cf56ece392f5a1).
+
+- [`audio\dsp\chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L13081)
+
+  initialize chromosome on integer values
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\chromosome_init(_c := input__c; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:237](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L237) · [liquid.h:10306](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10306)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cfbc6a9a220c8a4c).
+
+- [`audio\dsp\chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L4694)
+
+  Initializes chromosome to random value
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\chromosome_init_random(_c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10322](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10322) · [liquid.h:10323](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10323)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_76b6164353499601).
+
+- [`audio\dsp\chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L13094)
+
+  initialize chromosome on floating-point values
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\chromosome_initf(_c := input__c; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:252](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L252) · [liquid.h:10310](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10310)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5d326d6322b3a846).
+
+- [`audio\dsp\chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L13119)
+
+  Mutates chromosome _c at _index
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\chromosome_mutate(_c := input__c; _index := input__index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:270](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L270) · [liquid.h:10313](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10313)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a5f3b1f272915e83).
+
+- [`audio\dsp\chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L4700)
+
+  Print chromosome values to screen (binary representation)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\chromosome_print(_c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10297](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10297) · [liquid.h:10298](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10298)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e7941fccf7b6cd9e).
+
+- [`audio\dsp\chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L4706)
+
+  Print chromosome values to screen (floating-point representation)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\chromosome_printf(_c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10300](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10300) · [liquid.h:10301](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10301)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_308f5d3e6855fa8a).
+
+- [`audio\dsp\chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L4712)
+
+  clear chromosome (set traits to zero)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\chromosome_reset(_c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:228](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L228) · [liquid.h:10303](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10303)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6b834b56fad854e0).
+
+- [`audio\dsp\chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L13131)
+
+  Returns integer representation of chromosome
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\chromosome_value(_c := input__c; _index := input__index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10325](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10325) · [liquid.h:10326](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10326)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_01c1c0dfb9fba0ad).
+
+- [`audio\dsp\chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L13107)
+
+  Returns floating-point representation of chromosome
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\chromosome_valuef(_c := input__c; _index := input__index)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10329](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10329) · [liquid.h:10330](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10330)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fa01661c00d7d056).
+
+- [`audio\dsp\gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L16836)
+
+  Create a simple gasearch object; parameters are specified internally _utility : chromosome fitness utility function
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\gasearch_create(_u := input__u; _userdata := input__userdata; _parent := input__parent; _minmax := input__minmax)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:385](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L385) · [liquid.h:10339](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10339)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_29352d152dae95f3).
+
+- [`audio\dsp\gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L16857)
+
+  Create a gasearch object, specifying search parameters
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\gasearch_create_advanced(_utility := input__utility; _userdata := input__userdata; _parent := input__parent; _minmax := input__minmax; _population_size := input__population_size; _mutation_rate := input__mutation_rate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:398](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L398) · [liquid.h:10349](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10349)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e35bd3226ebf1881).
+
+- [`audio\dsp\gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7049)
+
+  Destroy a gasearch object
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\gasearch_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:471](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L471) · [liquid.h:10364](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10364)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_765cb2bf46b05db5).
+
+- [`audio\dsp\gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L7055)
+
+  Iterate over one evolution of the search algorithm
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\gasearch_evolve(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:574](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L574) · [liquid.h:10390](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10390)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9ef1287f6804543f).
+
+- [`audio\dsp\gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L16775)
+
+  Get optimal chromosome
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\gasearch_getopt(_q := input__q; _c := input__c; _utility_opt := input__utility_opt)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:610](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L610) · [liquid.h:10393](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10393)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d06a34aa2f482fe2).
+
+- [`audio\dsp\gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L7061)
+
+  Print search parameter internals
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\gasearch_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:487](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L487) · [liquid.h:10367](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10367)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9bf159d9bad7157e).
+
+- [`audio\dsp\gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L16803)
+
+  Execute the search for a maximum number of iterations or target utility
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\gasearch_run(_q := input__q; _max_iterations := input__max_iterations; _target_utility := input__target_utility)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:554](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L554) · [liquid.h:10382](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10382)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2ebd265335e861eb).
+
+- [`audio\dsp\gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L16788)
+
+  Set mutation rate for gasearch object
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\gasearch_set_mutation_rate(_q := input__q; _mutation_rate := input__mutation_rate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:543](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L543) · [liquid.h:10370](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10370)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_13e6698285f35f65).
+
+- [`audio\dsp\gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L16818)
+
+  Set population/selection size
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\gasearch_set_population_size(_q := input__q; _population_size := input__population_size; _selection_size := input__selection_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gasearch.c:500](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L500) · [liquid.h:10374](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10374)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_027dacff78d49925).
 
 <a id="family-dsp-gradient"></a>
 ### Поиск по градиенту
@@ -96,18 +675,181 @@
 | `_g` | Вектор вычисленного градиента. |
 | `_max_iterations`, `_target_utility` | Условия остановки: число итераций и целевая оценка. |
 
-- [`audio\dsp\gradsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L11170) — Создать объект градиентного поиска.
-- [`audio\dsp\gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L17274) — Удалить объект градиентного поиска.
-- [`audio\dsp\gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L10319) — Выполнять итерации поиска до выполнения условий остановки.
-- [`audio\dsp\gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L17279) — Вывести текущее состояние поиска.
-- [`audio\dsp\gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L17284) — Выполнить одну итерацию и вернуть текущую полезность.
-- [`audio\dsp\qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L11156) — Создать простой объект квазиньютоновского поиска с внутренними параметрами.
-- [`audio\dsp\qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L15118) — Удалить объект квазиньютоновского поиска.
-- [`audio\dsp\qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L10324) — Выполнять итерации поиска до выполнения условий остановки.
-- [`audio\dsp\qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L15123) — Вывести текущее состояние поиска.
-- [`audio\dsp\qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L15128)
-- [`audio\dsp\qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L15133) — Выполнить одну итерацию и вернуть текущую полезность.
+- [`audio\dsp\gradsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L23611)
 
+  Create a gradient search object _u : utility function pointer
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\gradsearch_create(_userdata := input__userdata; _v := input__v; _num_parameters := input__num_parameters; _utility := input__utility; _direction := input__direction)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gradsearch.c:92](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gradsearch.c#L92) · [liquid.h:10177](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10177)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_718f0315d49916a6).
+
+- [`audio\dsp\gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7242)
+
+  Destroy a gradsearch object
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\gradsearch_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10189](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10189) · [liquid.h:10190](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10190)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d48ab9b984391b79).
+
+- [`audio\dsp\gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L17029)
+
+  Execute the search for multiple iterations until stopping criteria are met
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\gradsearch_execute(_q := input__q; _max_iterations := input__max_iterations; _target_utility := input__target_utility)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gradsearch.c:216](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gradsearch.c#L216) · [liquid.h:10198](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10198)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0353b1db4778515c).
+
+- [`audio\dsp\gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L7248)
+
+  Prints current status of search
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\gradsearch_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [gradsearch.c:135](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gradsearch.c#L135) · [liquid.h:10192](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10192)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f653b3474fc45b69).
+
+- [`audio\dsp\gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L7233)
+
+  Iterate one single step, returning the current utility
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\gradsearch_step(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10195](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10195) · [liquid.h:10196](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10196)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0ea29c50e10756b2).
+
+- [`audio\dsp\qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L23593)
+
+  Create a simple qnsearch object; parameters are specified internally _get_utility : utility function pointer
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qnsearch_create(_userdata := input__userdata; _v := input__v; _num_parameters := input__num_parameters; _u := input__u; _direction := input__direction)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [qnsearch.c:68](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/qnsearch.c#L68) · [liquid.h:10239](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10239)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3f932a6d86775346).
+
+- [`audio\dsp\qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9275)
+
+  Destroy a qnsearch object
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qnsearch_destroy(_g := input__g)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10251](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10251) · [liquid.h:10252](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10252)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7ffb76280af57f9e).
+
+- [`audio\dsp\qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L20015)
+
+  Execute the search for multiple iterations until stopping criteria are met
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qnsearch_execute(_q := input__q; _max_iterations := input__max_iterations; _target_utility := input__target_utility)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10263](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10263) · [liquid.h:10267](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10267)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_63282b56b529181b).
+
+- [`audio\dsp\qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9281)
+
+  Prints current status of search
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qnsearch_print(_g := input__g)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10254](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10254) · [liquid.h:10255](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10255)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6f2d1c7838ff5316).
+
+- [`audio\dsp\qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L9287)
+
+  Resets internal state
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qnsearch_reset(_g := input__g)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10257](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10257) · [liquid.h:10258](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10258)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2ff1c8464dbe6e8b).
+
+- [`audio\dsp\qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L9293)
+
+  Iterate one single step, returning the current utility
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\qnsearch_step(_g := input__g)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:10260](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10260) · [liquid.h:10261](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10261)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1ebf5d099a40c097).
 
 <a id="family-dsp-test-objectives"></a>
 ### Функции для оценки поиска
@@ -117,9 +859,52 @@
 | `_v`, `_n` | Вектор из `_n` параметров тестовой функции оценки. |
 | `_userdata` | Данные, передаваемые функции оценки вызывающим алгоритмом. |
 
-- [`audio\dsp\liquid_multimodal`](../../docs/core_catalog/bindings/audio.lm2#L11069) — Вычислить n-мерную мультимодальную целевую функцию с минимумом при `_v = {0,0,0,…}`.
-- [`audio\dsp\liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L11074) — Вычислить n-мерную целевую функцию Rosenbrock с минимумом при `_v = {1,1,1,…}`.
-- [`audio\dsp\liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L11079) — Вычислить n-мерную спиральную целевую функцию с минимумом при `_v = {0,0,0,…}`.
+- [`audio\dsp\liquid_multimodal`](../../docs/core_catalog/bindings/audio.lm2#L23558)
 
+  n-dimensional multimodal utility function (minimum at _v = {0,0,0...}
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_multimodal(_userdata := input__userdata; _v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utilities.c:77](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/utilities.c#L77) · [liquid.h:10154](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10154)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a256ca722ef5a9f2).
+
+- [`audio\dsp\liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L23566)
+
+  n-dimensional Rosenbrock utility function (minimum at _v = {1,1,1...}
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_rosenbrock(_userdata := input__userdata; _v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utilities.c:31](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/utilities.c#L31) · [liquid.h:10138](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10138)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cf40c698549ba71e).
+
+- [`audio\dsp\liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L23574)
+
+  n-dimensional spiral utility function (minimum at _v = {0,0,0...}
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_spiral(_userdata := input__userdata; _v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utilities.c:104](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/utilities.c#L104) · [liquid.h:10162](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10162)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f3eeffc2015a3c50).
 
 [Все группы операторов](../operators.ru.md) · [Обработка сигналов](audio-dsp.ru.md)

@@ -1,0 +1,91 @@
+C99Help_media_TinySoundFont:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "media:TinySoundFont"
+    []char: revision "2026-12-06"
+    []char: adapterFile "audio.lm2"
+    []char: nativeFile "native/media_TinySoundFont.lmx"
+    []char: methodGuide "help/media_TinySoundFont.md#method-capi_8f224458342e90f4"
+    Brief:
+        []char: title "MIDI loader validation"
+        []char: summary "TinySoundFont synthesizes SoundFont audio and its companion TinyMidiLoader parses MIDI messages from memory or streams."
+        []char: operation "Reject fourteen zero bytes as an invalid MThd header."
+        []char: nativeSymbol "tml_load_memory"
+        []char: cDeclaration "TMLDEF tml_message * tml_load_memory ( const void * buffer , int size )"
+        []char: nativeResult "TMLDEF tml_message *"
+        []char: resultModel "c.lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5"
+        []char: adapterResult "c.lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5"
+        []char: version "header v0.9; pinned commit"
+        []char: license "MIT (TinySoundFont); Zlib (TinyMidiLoader, embedded in tml.h)"
+        []char: nativeAvailability "native_selected_profile_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Проверка MIDI-загрузчика"
+            []char: summary "TinySoundFont синтезирует звук SoundFont; сопутствующий TinyMidiLoader разбирает MIDI-сообщения из памяти или потоков."
+            []char: operation "Отклонение 14 нулевых байтов как неверного заголовка MThd."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "This call requires the companion TML implementation to be compiled and admitted, not only the TSF synthesizer."
+    ---
+    Fixture:
+        []char: entry "capi_8f224458342e90f4"
+        []char: adapter "audio\\tml_load_memory"
+        []char: call "audio\\tml_load_memory"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "buffer"
+            []char: meaning "Exactly 14 readable bytes, all zero."
+        argument01:
+            []char: name "size"
+            []char: meaning "Actual input byte count."
+            []char: valueNotation "14"
+    ---
+    Examples:
+        usage:
+            c.lmx_media_TinySoundFont_readonly_void_9ac8cb098f: buffer
+            int: size
+            return: c.lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5
+            run:
+                return: audio\tml_load_memory(buffer := buffer; size := size)
+    ---
+    Tests:
+        []char: file "media_TinySoundFont.help.lm2"
+        []char: entry "C99Help_media_TinySoundFont\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_media_TinySoundFont\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Reject fourteen zero bytes as an invalid MThd header."
+        behavior:
+            c.lmx_media_TinySoundFont_readonly_void_9ac8cb098f: buffer
+            int: size
+            return: int
+            check:
+                c.lmx_media_TinySoundFont_readonly_void_9ac8cb098f: input00_00 buffer
+                int: input00_01 size
+                c.lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5: actual00 C99Help_media_TinySoundFont\Examples\usage\run(buffer := input00_00; size := input00_01)
+                if: actual00 != 0
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tinysoundfont/tml.h"
+            int: line 227
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The memory stream limits reads to the supplied size."
+            []char: sha256 "e0136a411378f27f20894bf8132f53dcb5240c148cb56ab09283e4c4454b6ae8"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tinysoundfont/tml.h"
+            int: line 384
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "tml_load begins with a null message result and rejects an invalid fourteen-byte MThd header before allocating tracks."
+            []char: sha256 "e0136a411378f27f20894bf8132f53dcb5240c148cb56ab09283e4c4454b6ae8"
+        upstream000:
+            []char: url "https://codeload.github.com/schellingb/TinySoundFont/tar.gz/a3621a19c6504885cd9583e6e26c35bc954fc8ec"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/schellingb/TinySoundFont"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

@@ -1,0 +1,1728 @@
+C99Native_media_h264bsd:
+    []char: component "media:h264bsd"
+    Types:
+        lmx_media_h264bsd_i32_16_9667daccb5:
+            []char: source "i32 [ ] [ 16 ]"
+            []char: role "parameter"
+        lmx_media_h264bsd_readonly_neighbour_t_a80c833f7b:
+            []char: source "const neighbour_t *"
+            []char: role "result"
+        lmx_media_h264bsd_readonly_picParamSet_t_fd5f30836e:
+            []char: source "const picParamSet_t *"
+            []char: role "parameter"
+        lmx_media_h264bsd_readonly_seqParamSet_t_3352924985:
+            []char: source "const seqParamSet_t *"
+            []char: role "parameter"
+        lmx_media_h264bsd_readonly_strmData_t_2afada3e0c:
+            []char: source "const strmData_t *"
+            []char: role "parameter"
+    Entries:
+        capi_964cfbb9c1c94a4c:
+            []char: symbol "abs"
+            []char: header "h264bsd_util.h"
+            []char: signature "i32 abs ( i32 a )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "i32"
+            size_t: line 178
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_UTIL_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_cd69c1cba3d2e1c3:
+            []char: symbol "clip"
+            []char: header "h264bsd_util.h"
+            []char: signature "i32 clip ( i32 x , i32 y , i32 z )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "i32"
+            size_t: line 179
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_UTIL_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_30389ad9f77b4304:
+            []char: symbol "h264bsdActivateParamSets"
+            []char: header "h264bsd_storage.h"
+            []char: signature "u32 h264bsdActivateParamSets ( storage_t * pStorage , u32 ppsId , u32 isIdr )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 164
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_STORAGE_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_5951aef988d939ad:
+            []char: symbol "h264bsdAlloc"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "storage_t * h264bsdAlloc ( )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "storage_t *"
+            size_t: line 88
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+            Requirements:
+                []char: item0 "C99 f() does not establish the argument contract"
+        capi_c493a317820c48d2:
+            []char: symbol "h264bsdAllocateDpbImage"
+            []char: header "h264bsd_dpb.h"
+            []char: signature "u8 * h264bsdAllocateDpbImage ( dpbStorage_t * dpb )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u8 *"
+            size_t: line 120
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DPB_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_579f9a88f15a1e05:
+            []char: symbol "h264bsdCheckAccessUnitBoundary"
+            []char: header "h264bsd_storage.h"
+            []char: signature "u32 h264bsdCheckAccessUnitBoundary ( strmData_t * strm , nalUnit_t * nuNext , storage_t * storage , u32 * accessUnitBoundaryFlag )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 168
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_STORAGE_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_0db8ed298694531d:
+            []char: symbol "h264bsdCheckDeltaPicOrderCnt"
+            []char: header "h264bsd_slice_header.h"
+            []char: signature "u32 h264bsdCheckDeltaPicOrderCnt ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , u32 picOrderPresentFlag , i32 * deltaPicOrderCnt )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 166
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_SLICE_HEADER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_1174148e5fbc6891:
+            []char: symbol "h264bsdCheckDeltaPicOrderCntBottom"
+            []char: header "h264bsd_slice_header.h"
+            []char: signature "u32 h264bsdCheckDeltaPicOrderCntBottom ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , i32 * deltaPicOrderCntBottom )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 160
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_SLICE_HEADER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_81591d8beefe24c3:
+            []char: symbol "h264bsdCheckFrameNum"
+            []char: header "h264bsd_slice_header.h"
+            []char: signature "u32 h264bsdCheckFrameNum ( strmData_t * pStrmData , u32 maxFrameNum , u32 * frameNum )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 143
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_SLICE_HEADER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_854002bebf34e96e:
+            []char: symbol "h264bsdCheckGapsInFrameNum"
+            []char: header "h264bsd_dpb.h"
+            []char: signature "u32 h264bsdCheckGapsInFrameNum ( dpbStorage_t * dpb , u32 frameNum , u32 isRefPic , u32 gapsAllowed )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 140
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DPB_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_6db9ea50442da3cf:
+            []char: symbol "h264bsdCheckIdrPicId"
+            []char: header "h264bsd_slice_header.h"
+            []char: signature "u32 h264bsdCheckIdrPicId ( strmData_t * pStrmData , u32 maxFrameNum , nalUnitType_e nalUnitType , u32 * idrPicId )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 148
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_SLICE_HEADER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_e9dd66b725dd4ab7:
+            []char: symbol "h264bsdCheckPicOrderCntLsb"
+            []char: header "h264bsd_slice_header.h"
+            []char: signature "u32 h264bsdCheckPicOrderCntLsb ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , u32 * picOrderCntLsb )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 154
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_SLICE_HEADER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_cf139f0a061b16fd:
+            []char: symbol "h264bsdCheckPpsId"
+            []char: header "h264bsd_slice_header.h"
+            []char: signature "u32 h264bsdCheckPpsId ( strmData_t * pStrmData , u32 * ppsId )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 141
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_SLICE_HEADER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_fefd7a42662d0e33:
+            []char: symbol "h264bsdCheckPriorPicsFlag"
+            []char: header "h264bsd_slice_header.h"
+            []char: signature "u32 h264bsdCheckPriorPicsFlag ( u32 * noOutputOfPriorPicsFlag , const strmData_t * pStrmData , const seqParamSet_t * pSeqParamSet , const picParamSet_t * pPicParamSet , nalUnitType_e nalUnitType )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 180
+            Aliases:
+                []char: item0 "lmx_media_h264bsd_readonly_strmData_t_2afada3e0c"
+                []char: item1 "lmx_media_h264bsd_readonly_seqParamSet_t_3352924985"
+                []char: item2 "lmx_media_h264bsd_readonly_picParamSet_t_fd5f30836e"
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_SLICE_HEADER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_7b562c93a5e8138e:
+            []char: symbol "h264bsdCheckRedundantPicCnt"
+            []char: header "h264bsd_slice_header.h"
+            []char: signature "u32 h264bsdCheckRedundantPicCnt ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , picParamSet_t * pPicParamSet , nalUnitType_e nalUnitType , u32 * redundantPicCnt )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 173
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_SLICE_HEADER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_90e7a9011b0c9f94:
+            []char: symbol "h264bsdCheckValidParamSets"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "u32 h264bsdCheckValidParamSets ( storage_t * pStorage )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 82
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_6088d056e53aaeea:
+            []char: symbol "h264bsdClearMbLayer"
+            []char: header "h264bsd_macroblock_layer.h"
+            []char: signature "u32 h264bsdClearMbLayer ( macroblockLayer_t * pMbLayer , u32 size )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 208
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_MACROBLOCK_LAYER_H"
+                []char: item1 "ifdef H264DEC_NEON"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_6bc174804c2ab2a4:
+            []char: symbol "h264bsdCompareSeqParamSets"
+            []char: header "h264bsd_seq_param_set.h"
+            []char: signature "u32 h264bsdCompareSeqParamSets ( seqParamSet_t * pSps1 , seqParamSet_t * pSps2 )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_seq_param_set.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 84
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_SEQ_PARAM_SET_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_c7d4a661db36e98d:
+            []char: symbol "h264bsdComputeSliceGroupMap"
+            []char: header "h264bsd_storage.h"
+            []char: signature "void h264bsdComputeSliceGroupMap ( storage_t * pStorage , u32 sliceGroupChangeCycle )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 165
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_STORAGE_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_01075c0dd3ed3069:
+            []char: symbol "h264bsdConceal"
+            []char: header "h264bsd_conceal.h"
+            []char: signature "u32 h264bsdConceal ( storage_t * pStorage , image_t * currImage , u32 sliceType )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_conceal.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 52
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_CONCEAL_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_98a5337727438e35:
+            []char: symbol "h264bsdConvertToBGRA"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "void h264bsdConvertToBGRA ( u32 width , u32 height , u8 * data , u32 * pOutput )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 92
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_264231cb63c00539:
+            []char: symbol "h264bsdConvertToRGBA"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "void h264bsdConvertToRGBA ( u32 width , u32 height , u8 * data , u32 * pOutput )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 91
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_29584b41e7b9e2a0:
+            []char: symbol "h264bsdConvertToYCbCrA"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "void h264bsdConvertToYCbCrA ( u32 width , u32 height , u8 * data , u32 * pOutput )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 93
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_d95083c99fbd0633:
+            []char: symbol "h264bsdCountLeadingZeros"
+            []char: header "h264bsd_util.h"
+            []char: signature "u32 h264bsdCountLeadingZeros ( u32 value , u32 length )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 166
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_UTIL_H"
+                []char: item1 "ifndef H264DEC_NEON"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_439d7a02394763d4:
+            []char: symbol "h264bsdCroppingParams"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "void h264bsdCroppingParams ( storage_t * pStorage , u32 * croppingFlag , u32 * left , u32 * width , u32 * top , u32 * height )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 78
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_c1b625c2f0adf553:
+            []char: symbol "h264bsdDecode"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "u32 h264bsdDecode ( storage_t * pStorage , u8 * byteStrm , u32 len , u32 picId , u32 * readBytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 65
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_178837f759e78f26:
+            []char: symbol "h264bsdDecodeExpGolombMapped"
+            []char: header "h264bsd_vlc.h"
+            []char: signature "u32 h264bsdDecodeExpGolombMapped ( strmData_t * pStrmData , u32 * value , u32 isIntra )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vlc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 57
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_VLC_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_a0d615548b14b32e:
+            []char: symbol "h264bsdDecodeExpGolombSigned"
+            []char: header "h264bsd_vlc.h"
+            []char: signature "u32 h264bsdDecodeExpGolombSigned ( strmData_t * pStrmData , i32 * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vlc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 55
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_VLC_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_79617c18407b9545:
+            []char: symbol "h264bsdDecodeExpGolombTruncated"
+            []char: header "h264bsd_vlc.h"
+            []char: signature "u32 h264bsdDecodeExpGolombTruncated ( strmData_t * pStrmData , u32 * value , u32 greaterThanOne )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vlc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 60
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_VLC_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_a886825cfffaf152:
+            []char: symbol "h264bsdDecodeExpGolombUnsigned"
+            []char: header "h264bsd_vlc.h"
+            []char: signature "u32 h264bsdDecodeExpGolombUnsigned ( strmData_t * pStrmData , u32 * value )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vlc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 53
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_VLC_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_f127c7289ff61b3f:
+            []char: symbol "h264bsdDecodeMacroblock"
+            []char: header "h264bsd_macroblock_layer.h"
+            []char: signature "u32 h264bsdDecodeMacroblock ( mbStorage_t * pMb , macroblockLayer_t * pMbLayer , image_t * currImage , dpbStorage_t * dpb , i32 * qpY , u32 mbNum , u32 constrainedIntraPredFlag , u8 * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 200
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_MACROBLOCK_LAYER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_1d8d36d391e6dd1d:
+            []char: symbol "h264bsdDecodeMacroblockLayer"
+            []char: header "h264bsd_macroblock_layer.h"
+            []char: signature "u32 h264bsdDecodeMacroblockLayer ( strmData_t * pStrmData , macroblockLayer_t * pMbLayer , mbStorage_t * pMb , u32 sliceType , u32 numRefIdxActive )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 191
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_MACROBLOCK_LAYER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_6f60c16618fc31a5:
+            []char: symbol "h264bsdDecodeNalUnit"
+            []char: header "h264bsd_nal_unit.h"
+            []char: signature "u32 h264bsdDecodeNalUnit ( strmData_t * pStrmData , nalUnit_t * pNalUnit )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_nal_unit.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 74
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_NAL_UNIT_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_f39c65f309ebcf44:
+            []char: symbol "h264bsdDecodePicOrderCnt"
+            []char: header "h264bsd_pic_order_cnt.h"
+            []char: signature "i32 h264bsdDecodePicOrderCnt ( pocStorage_t * poc , seqParamSet_t * sps , sliceHeader_t * sliceHeader , nalUnit_t * pNalUnit )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_order_cnt.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "i32"
+            size_t: line 65
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_PIC_ORDER_CNT_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_be94eaeff1db64dd:
+            []char: symbol "h264bsdDecodePicParamSet"
+            []char: header "h264bsd_pic_param_set.h"
+            []char: signature "u32 h264bsdDecodePicParamSet ( strmData_t * pStrmData , picParamSet_t * pPicParamSet )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_param_set.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 74
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_PIC_PARAM_SET_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_020e9d6074e0b5d6:
+            []char: symbol "h264bsdDecodeResidualBlockCavlc"
+            []char: header "h264bsd_cavlc.h"
+            []char: signature "u32 h264bsdDecodeResidualBlockCavlc ( strmData_t * pStrmData , i32 * coeffLevel , i32 nc , u32 maxNumCoeff )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_cavlc.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 52
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_CAVLC_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_797ef26fa893361f:
+            []char: symbol "h264bsdDecodeSeiMessage"
+            []char: header "h264bsd_sei.h"
+            []char: signature "u32 h264bsdDecodeSeiMessage ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , seiMessage_t * pSeiMessage , u32 numSliceGroups )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_sei.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 246
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_SEI_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_e90b532a937a7790:
+            []char: symbol "h264bsdDecodeSeqParamSet"
+            []char: header "h264bsd_seq_param_set.h"
+            []char: signature "u32 h264bsdDecodeSeqParamSet ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_seq_param_set.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 81
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_SEQ_PARAM_SET_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_9ba2b212d6e708d9:
+            []char: symbol "h264bsdDecodeSliceData"
+            []char: header "h264bsd_slice_data.h"
+            []char: signature "u32 h264bsdDecodeSliceData ( strmData_t * pStrmData , storage_t * pStorage , image_t * currImage , sliceHeader_t * pSliceHeader )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_data.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 54
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_SLICE_DATA_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_b543ee9a4291dc61:
+            []char: symbol "h264bsdDecodeSliceGroupMap"
+            []char: header "h264bsd_slice_group_map.h"
+            []char: signature "void h264bsdDecodeSliceGroupMap ( u32 * map , picParamSet_t * pps , u32 sliceGroupChangeCycle , u32 picWidth , u32 picHeight )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_group_map.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 53
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_SLICE_GROUP_MAP_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_c50b0b5fcf92f1b4:
+            []char: symbol "h264bsdDecodeSliceHeader"
+            []char: header "h264bsd_slice_header.h"
+            []char: signature "u32 h264bsdDecodeSliceHeader ( strmData_t * pStrmData , sliceHeader_t * pSliceHeader , seqParamSet_t * pSeqParamSet , picParamSet_t * pPicParamSet , nalUnit_t * pNalUnit )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 135
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_SLICE_HEADER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_1617ef3ec9108f8f:
+            []char: symbol "h264bsdDecodeVuiParameters"
+            []char: header "h264bsd_vui.h"
+            []char: signature "u32 h264bsdDecodeVuiParameters ( strmData_t * pStrmData , vuiParameters_t * pVuiParameters )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vui.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 127
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_VUI_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_56edf3d82b3b6999:
+            []char: symbol "h264bsdDpbOutputPicture"
+            []char: header "h264bsd_dpb.h"
+            []char: signature "dpbOutPicture_t * h264bsdDpbOutputPicture ( dpbStorage_t * dpb )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "dpbOutPicture_t *"
+            size_t: line 143
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DPB_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_425f413b59555bf9:
+            []char: symbol "h264bsdExtractNalUnit"
+            []char: header "h264bsd_byte_stream.h"
+            []char: signature "u32 h264bsdExtractNalUnit ( u8 * pByteStream , u32 len , strmData_t * pStrmData , u32 * readBytes )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_byte_stream.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 51
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_BYTE_STREAM_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_7a04e6c7054e3e58:
+            []char: symbol "h264bsdFillBlock"
+            []char: header "h264bsd_reconstruct.h"
+            []char: signature "void h264bsdFillBlock ( u8 * ref , u8 * fill , i32 x0 , i32 y0 , u32 width , u32 height , u32 blockWidth , u32 blockHeight , u32 fillScanLength )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 72
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_RECONSTRUCT_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_69a14b56f2011420:
+            []char: symbol "h264bsdFillRow7"
+            []char: header "h264bsd_reconstruct.h"
+            []char: signature "void h264bsdFillRow7 ( u8 * ref , u8 * fill , i32 left , i32 center , i32 right )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 203
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_RECONSTRUCT_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_dc57902dcaabb57f:
+            []char: symbol "h264bsdFilterPicture"
+            []char: header "h264bsd_deblocking.h"
+            []char: signature "void h264bsdFilterPicture ( image_t * image , mbStorage_t * mb )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_deblocking.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 52
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DEBLOCKING_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_8868a3288054e45a:
+            []char: symbol "h264bsdFlushBits"
+            []char: header "h264bsd_stream.h"
+            []char: signature "u32 h264bsdFlushBits ( strmData_t * pStrmData , u32 numBits )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_stream.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 63
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_STREAM_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_3f1b68bc2b3b62eb:
+            []char: symbol "h264bsdFlushBuffer"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "void h264bsdFlushBuffer ( storage_t * pStorage )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 84
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_acc63da2101fb572:
+            []char: symbol "h264bsdFlushDpb"
+            []char: header "h264bsd_dpb.h"
+            []char: signature "void h264bsdFlushDpb ( dpbStorage_t * dpb )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 145
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DPB_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_c7c21b60f0282daa:
+            []char: symbol "h264bsdFree"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "void h264bsdFree ( storage_t * pStorage )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 89
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_6c972a1f804afe88:
+            []char: symbol "h264bsdFreeDpb"
+            []char: header "h264bsd_dpb.h"
+            []char: signature "void h264bsdFreeDpb ( dpbStorage_t * dpb )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 147
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DPB_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_d9def4e63af4b46b:
+            []char: symbol "h264bsdGetBits"
+            []char: header "h264bsd_stream.h"
+            []char: signature "u32 h264bsdGetBits ( strmData_t * pStrmData , u32 numBits )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_stream.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 59
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_STREAM_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_fdbe85514e459fad:
+            []char: symbol "h264bsdGetNeighbourMb"
+            []char: header "h264bsd_neighbour.h"
+            []char: signature "mbStorage_t * h264bsdGetNeighbourMb ( mbStorage_t * pMb , neighbourMb_e neighbour )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mbStorage_t *"
+            size_t: line 69
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_NEIGHBOUR_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_687c36def289e346:
+            []char: symbol "h264bsdGetNeighbourPels"
+            []char: header "h264bsd_intra_prediction.h"
+            []char: signature "void h264bsdGetNeighbourPels ( image_t * image , u8 * above , u8 * left , u32 mbNum )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 64
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_INTRA_PREDICTION_H"
+                []char: item1 "ifndef H264DEC_OMXDL"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_dfcb44ba833de815:
+            []char: symbol "h264bsdGetRefPicData"
+            []char: header "h264bsd_dpb.h"
+            []char: signature "u8 * h264bsdGetRefPicData ( dpbStorage_t * dpb , u32 index )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u8 *"
+            size_t: line 122
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DPB_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_e999410b22010c2b:
+            []char: symbol "h264bsdInit"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "u32 h264bsdInit ( storage_t * pStorage , u32 noOutputReordering )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 64
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_ad7b814ea506c5d5:
+            []char: symbol "h264bsdInitDpb"
+            []char: header "h264bsd_dpb.h"
+            []char: signature "u32 h264bsdInitDpb ( dpbStorage_t * dpb , u32 picSizeInMbs , u32 dpbSize , u32 numRefFrames , u32 maxFrameNum , u32 noReordering )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 102
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DPB_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_22238c7504f53c6d:
+            []char: symbol "h264bsdInitMbNeighbours"
+            []char: header "h264bsd_neighbour.h"
+            []char: signature "void h264bsdInitMbNeighbours ( mbStorage_t * pMbStorage , u32 picWidth , u32 picSizeInMbs )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 66
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_NEIGHBOUR_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_72a3187b4728ae36:
+            []char: symbol "h264bsdInitRefPicList"
+            []char: header "h264bsd_dpb.h"
+            []char: signature "void h264bsdInitRefPicList ( dpbStorage_t * dpb )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 118
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DPB_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_43ea02b036cd194e:
+            []char: symbol "h264bsdInitStorage"
+            []char: header "h264bsd_storage.h"
+            []char: signature "void h264bsdInitStorage ( storage_t * pStorage )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 158
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_STORAGE_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_28e37bd1f0987b97:
+            []char: symbol "h264bsdInterPrediction"
+            []char: header "h264bsd_inter_prediction.h"
+            []char: signature "u32 h264bsdInterPrediction ( mbStorage_t * pMb , macroblockLayer_t * pMbLayer , dpbStorage_t * dpb , u32 mbNum , image_t * image , u8 * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_inter_prediction.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 53
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_INTER_PREDICTION_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_292820b9aef5ab22:
+            []char: symbol "h264bsdInterpolateChromaHor"
+            []char: header "h264bsd_reconstruct.h"
+            []char: signature "void h264bsdInterpolateChromaHor ( u8 * pRef , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 xFrac , u32 chromaPartWidth , u32 chromaPartHeight )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 83
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_RECONSTRUCT_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_8a07b90eb85010f2:
+            []char: symbol "h264bsdInterpolateChromaHorVer"
+            []char: header "h264bsd_reconstruct.h"
+            []char: signature "void h264bsdInterpolateChromaHorVer ( u8 * ref , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 xFrac , u32 yFrac , u32 chromaPartWidth , u32 chromaPartHeight )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 105
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_RECONSTRUCT_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_abc96977cdd27008:
+            []char: symbol "h264bsdInterpolateChromaVer"
+            []char: header "h264bsd_reconstruct.h"
+            []char: signature "void h264bsdInterpolateChromaVer ( u8 * pRef , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 yFrac , u32 chromaPartWidth , u32 chromaPartHeight )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 94
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_RECONSTRUCT_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_329ffed4f5c73b8b:
+            []char: symbol "h264bsdInterpolateHorHalf"
+            []char: header "h264bsd_reconstruct.h"
+            []char: signature "void h264bsdInterpolateHorHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 138
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_RECONSTRUCT_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_df782ee064db3416:
+            []char: symbol "h264bsdInterpolateHorQuarter"
+            []char: header "h264bsd_reconstruct.h"
+            []char: signature "void h264bsdInterpolateHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 horOffset )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 148
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_RECONSTRUCT_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_c8d1cabd6db659b9:
+            []char: symbol "h264bsdInterpolateHorVerQuarter"
+            []char: header "h264bsd_reconstruct.h"
+            []char: signature "void h264bsdInterpolateHorVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 horVerOffset )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 159
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_RECONSTRUCT_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_20e234fad4438fd9:
+            []char: symbol "h264bsdInterpolateMidHalf"
+            []char: header "h264bsd_reconstruct.h"
+            []char: signature "void h264bsdInterpolateMidHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 170
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_RECONSTRUCT_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_cfa505135aa089d3:
+            []char: symbol "h264bsdInterpolateMidHorQuarter"
+            []char: header "h264bsd_reconstruct.h"
+            []char: signature "void h264bsdInterpolateMidHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 horOffset )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 191
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_RECONSTRUCT_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_17d2cec8eb918880:
+            []char: symbol "h264bsdInterpolateMidVerQuarter"
+            []char: header "h264bsd_reconstruct.h"
+            []char: signature "void h264bsdInterpolateMidVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 verOffset )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 180
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_RECONSTRUCT_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_b712f13b26b16e2b:
+            []char: symbol "h264bsdInterpolateVerHalf"
+            []char: header "h264bsd_reconstruct.h"
+            []char: signature "void h264bsdInterpolateVerHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 117
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_RECONSTRUCT_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_ef7fc9fd00a72f6b:
+            []char: symbol "h264bsdInterpolateVerQuarter"
+            []char: header "h264bsd_reconstruct.h"
+            []char: signature "void h264bsdInterpolateVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 verOffset )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 127
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_RECONSTRUCT_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_446275260a8f3a01:
+            []char: symbol "h264bsdIntra16x16Prediction"
+            []char: header "h264bsd_intra_prediction.h"
+            []char: signature "u32 h264bsdIntra16x16Prediction ( mbStorage_t * pMb , u8 * data , i32 residual [ ] [ 16 ] , u8 * above , u8 * left , u32 constrainedIntraPred )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 58
+            Aliases:
+                []char: item0 "lmx_media_h264bsd_i32_16_9667daccb5"
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_INTRA_PREDICTION_H"
+                []char: item1 "ifndef H264DEC_OMXDL"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_3ba0fd1fdcdb8fbf:
+            []char: symbol "h264bsdIntra4x4Prediction"
+            []char: header "h264bsd_intra_prediction.h"
+            []char: signature "u32 h264bsdIntra4x4Prediction ( mbStorage_t * pMb , u8 * data , macroblockLayer_t * mbLayer , u8 * above , u8 * left , u32 constrainedIntraPred )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 55
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_INTRA_PREDICTION_H"
+                []char: item1 "ifndef H264DEC_OMXDL"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_4b894d0350c67b9c:
+            []char: symbol "h264bsdIntraChromaPrediction"
+            []char: header "h264bsd_intra_prediction.h"
+            []char: signature "u32 h264bsdIntraChromaPrediction ( mbStorage_t * pMb , u8 * data , i32 residual [ ] [ 16 ] , u8 * above , u8 * left , u32 predMode , u32 constrainedIntraPred )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 61
+            Aliases:
+                []char: item0 "lmx_media_h264bsd_i32_16_9667daccb5"
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_INTRA_PREDICTION_H"
+                []char: item1 "ifndef H264DEC_OMXDL"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_d905bc8433842a0e:
+            []char: symbol "h264bsdIntraPrediction"
+            []char: header "h264bsd_intra_prediction.h"
+            []char: signature "u32 h264bsdIntraPrediction ( mbStorage_t * pMb , macroblockLayer_t * mbLayer , image_t * image , u32 mbNum , u32 constrainedIntraPred , u8 * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 52
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_INTRA_PREDICTION_H"
+                []char: item1 "ifndef H264DEC_OMXDL"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_9d64f73680fc2cfa:
+            []char: symbol "h264bsdIsByteAligned"
+            []char: header "h264bsd_stream.h"
+            []char: signature "u32 h264bsdIsByteAligned ( strmData_t * )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_stream.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 65
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_STREAM_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_244dbf9ddb9f073f:
+            []char: symbol "h264bsdIsEndOfPicture"
+            []char: header "h264bsd_storage.h"
+            []char: signature "u32 h264bsdIsEndOfPicture ( storage_t * pStorage )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 161
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_STORAGE_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_4ca6aeee957e07bd:
+            []char: symbol "h264bsdIsNeighbourAvailable"
+            []char: header "h264bsd_neighbour.h"
+            []char: signature "u32 h264bsdIsNeighbourAvailable ( mbStorage_t * pMb , mbStorage_t * pNeighbour )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 71
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_NEIGHBOUR_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_4f267c23a1fa8cd7:
+            []char: symbol "h264bsdIsStartOfPicture"
+            []char: header "h264bsd_storage.h"
+            []char: signature "u32 h264bsdIsStartOfPicture ( storage_t * pStorage )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 160
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_STORAGE_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_d0a5348bd356ca82:
+            []char: symbol "h264bsdMarkDecRefPic"
+            []char: header "h264bsd_dpb.h"
+            []char: signature "u32 h264bsdMarkDecRefPic ( dpbStorage_t * dpb , decRefPicMarking_t * mark , image_t * image , u32 frameNum , i32 picOrderCnt , u32 isIdr , u32 picId , u32 numErrMbs )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 130
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DPB_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_4def623b1bb73491:
+            []char: symbol "h264bsdMarkSliceCorrupted"
+            []char: header "h264bsd_slice_data.h"
+            []char: signature "void h264bsdMarkSliceCorrupted ( storage_t * pStorage , u32 firstMbInSlice )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_data.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 57
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_SLICE_DATA_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_18db15f107ca08ac:
+            []char: symbol "h264bsdMatrixCoefficients"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "u32 h264bsdMatrixCoefficients ( storage_t * pStorage )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 77
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_a460881b55ccd7a0:
+            []char: symbol "h264bsdMbPartPredMode"
+            []char: header "h264bsd_macroblock_layer.h"
+            []char: signature "mbPartPredMode_e h264bsdMbPartPredMode ( mbType_e mbType )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "mbPartPredMode_e"
+            size_t: line 206
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_MACROBLOCK_LAYER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_2e010c3bc7e85ca7:
+            []char: symbol "h264bsdMoreRbspData"
+            []char: header "h264bsd_util.h"
+            []char: signature "u32 h264bsdMoreRbspData ( strmData_t * strmData )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 172
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_UTIL_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_7077fa7d821a036d:
+            []char: symbol "h264bsdNeighbour4x4BlockA"
+            []char: header "h264bsd_neighbour.h"
+            []char: signature "const neighbour_t * h264bsdNeighbour4x4BlockA ( u32 blockIndex )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const neighbour_t *"
+            size_t: line 73
+            Aliases:
+                []char: item0 "lmx_media_h264bsd_readonly_neighbour_t_a80c833f7b"
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_NEIGHBOUR_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_441e5a3b61c0859f:
+            []char: symbol "h264bsdNeighbour4x4BlockB"
+            []char: header "h264bsd_neighbour.h"
+            []char: signature "const neighbour_t * h264bsdNeighbour4x4BlockB ( u32 blockIndex )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const neighbour_t *"
+            size_t: line 74
+            Aliases:
+                []char: item0 "lmx_media_h264bsd_readonly_neighbour_t_a80c833f7b"
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_NEIGHBOUR_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_da7708e07403da08:
+            []char: symbol "h264bsdNeighbour4x4BlockC"
+            []char: header "h264bsd_neighbour.h"
+            []char: signature "const neighbour_t * h264bsdNeighbour4x4BlockC ( u32 blockIndex )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const neighbour_t *"
+            size_t: line 75
+            Aliases:
+                []char: item0 "lmx_media_h264bsd_readonly_neighbour_t_a80c833f7b"
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_NEIGHBOUR_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_7d5e1c50547e4214:
+            []char: symbol "h264bsdNeighbour4x4BlockD"
+            []char: header "h264bsd_neighbour.h"
+            []char: signature "const neighbour_t * h264bsdNeighbour4x4BlockD ( u32 blockIndex )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const neighbour_t *"
+            size_t: line 76
+            Aliases:
+                []char: item0 "lmx_media_h264bsd_readonly_neighbour_t_a80c833f7b"
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_NEIGHBOUR_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_5126d8296006af97:
+            []char: symbol "h264bsdNextMbAddress"
+            []char: header "h264bsd_util.h"
+            []char: signature "u32 h264bsdNextMbAddress ( u32 * pSliceGroupMap , u32 picSizeInMbs , u32 currMbAddr )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 174
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_UTIL_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_c063a63c80af8cae:
+            []char: symbol "h264bsdNextOutputPicture"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "u8 * h264bsdNextOutputPicture ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u8 *"
+            size_t: line 69
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_bf0a65bd2bc1c67e:
+            []char: symbol "h264bsdNextOutputPictureBGRA"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "u32 * h264bsdNextOutputPictureBGRA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32 *"
+            size_t: line 71
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_f7978bacba2f298c:
+            []char: symbol "h264bsdNextOutputPictureRGBA"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "u32 * h264bsdNextOutputPictureRGBA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32 *"
+            size_t: line 70
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_15de9c4d105ffd52:
+            []char: symbol "h264bsdNextOutputPictureYCbCrA"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "u32 * h264bsdNextOutputPictureYCbCrA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32 *"
+            size_t: line 72
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_8c122af9a1d95035:
+            []char: symbol "h264bsdNumMbPart"
+            []char: header "h264bsd_macroblock_layer.h"
+            []char: signature "u32 h264bsdNumMbPart ( mbType_e mbType )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 195
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_MACROBLOCK_LAYER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_4d9d9dcc53e87aab:
+            []char: symbol "h264bsdNumSubMbPart"
+            []char: header "h264bsd_macroblock_layer.h"
+            []char: signature "u32 h264bsdNumSubMbPart ( subMbType_e subMbType )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 196
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_MACROBLOCK_LAYER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_286216f5492e4d39:
+            []char: symbol "h264bsdPicHeight"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "u32 h264bsdPicHeight ( storage_t * pStorage )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 75
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_6d5be7998ad2af01:
+            []char: symbol "h264bsdPicWidth"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "u32 h264bsdPicWidth ( storage_t * pStorage )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 74
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_dc0ed52d2cdfae7c:
+            []char: symbol "h264bsdPredModeIntra16x16"
+            []char: header "h264bsd_macroblock_layer.h"
+            []char: signature "u32 h264bsdPredModeIntra16x16 ( mbType_e mbType )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 204
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_MACROBLOCK_LAYER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_e25035e4e205a74f:
+            []char: symbol "h264bsdPredictSamples"
+            []char: header "h264bsd_reconstruct.h"
+            []char: signature "void h264bsdPredictSamples ( u8 * data , mv_t * mv , image_t * refPic , u32 xA , u32 yA , u32 partX , u32 partY , u32 partWidth , u32 partHeight )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 52
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_RECONSTRUCT_H"
+                []char: item1 "ifndef H264DEC_OMXDL"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_7601d609de7ec625:
+            []char: symbol "h264bsdProcessBlock"
+            []char: header "h264bsd_transform.h"
+            []char: signature "u32 h264bsdProcessBlock ( i32 * data , u32 qp , u32 skip , u32 coeffMap )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_transform.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 50
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_TRANSFORM_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_3d41c472e7d9f2f5:
+            []char: symbol "h264bsdProcessChromaDc"
+            []char: header "h264bsd_transform.h"
+            []char: signature "void h264bsdProcessChromaDc ( i32 * data , u32 qp )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_transform.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 52
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_TRANSFORM_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_c41a555846e8967f:
+            []char: symbol "h264bsdProcessLumaDc"
+            []char: header "h264bsd_transform.h"
+            []char: signature "void h264bsdProcessLumaDc ( i32 * data , u32 qp )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_transform.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 51
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_TRANSFORM_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_615725e872c3fa2a:
+            []char: symbol "h264bsdProfile"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "u32 h264bsdProfile ( storage_t * pStorage )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 86
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_caa7d5da9a81d948:
+            []char: symbol "h264bsdRbspTrailingBits"
+            []char: header "h264bsd_util.h"
+            []char: signature "u32 h264bsdRbspTrailingBits ( strmData_t * strmData )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 170
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_UTIL_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_72f3c6d65475bb8e:
+            []char: symbol "h264bsdReorderRefPicList"
+            []char: header "h264bsd_dpb.h"
+            []char: signature "u32 h264bsdReorderRefPicList ( dpbStorage_t * dpb , refPicListReordering_t * order , u32 currFrameNum , u32 numRefIdxActive )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 124
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DPB_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_c1d16e32da79d3d5:
+            []char: symbol "h264bsdResetDpb"
+            []char: header "h264bsd_dpb.h"
+            []char: signature "u32 h264bsdResetDpb ( dpbStorage_t * dpb , u32 picSizeInMbs , u32 dpbSize , u32 numRefFrames , u32 maxFrameNum , u32 noReordering )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 110
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DPB_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_6045a21513f85652:
+            []char: symbol "h264bsdResetStorage"
+            []char: header "h264bsd_storage.h"
+            []char: signature "void h264bsdResetStorage ( storage_t * pStorage )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 159
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_STORAGE_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_183b82f896aae20d:
+            []char: symbol "h264bsdSampleAspectRatio"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "void h264bsdSampleAspectRatio ( storage_t * pStorage , u32 * sarWidth , u32 * sarHeight )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 80
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_01bb584f85f220df:
+            []char: symbol "h264bsdSetCurrImageMbPointers"
+            []char: header "h264bsd_util.h"
+            []char: signature "void h264bsdSetCurrImageMbPointers ( image_t * image , u32 mbNum )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 176
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_UTIL_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_8e743eec98933d86:
+            []char: symbol "h264bsdShowBits32"
+            []char: header "h264bsd_stream.h"
+            []char: signature "u32 h264bsdShowBits32 ( strmData_t * pStrmData )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_stream.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 61
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_STREAM_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_f9ff8ff378b7025d:
+            []char: symbol "h264bsdShutdown"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "void h264bsdShutdown ( storage_t * pStorage )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 67
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_4c539e78770fd624:
+            []char: symbol "h264bsdStorePicParamSet"
+            []char: header "h264bsd_storage.h"
+            []char: signature "u32 h264bsdStorePicParamSet ( storage_t * pStorage , picParamSet_t * pPicParamSet )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 163
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_STORAGE_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_09fdf163378b50fa:
+            []char: symbol "h264bsdStoreSeqParamSet"
+            []char: header "h264bsd_storage.h"
+            []char: signature "u32 h264bsdStoreSeqParamSet ( storage_t * pStorage , seqParamSet_t * pSeqParamSet )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 162
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_STORAGE_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_e48290d94100ed56:
+            []char: symbol "h264bsdSubMbPartMode"
+            []char: header "h264bsd_macroblock_layer.h"
+            []char: signature "subMbPartMode_e h264bsdSubMbPartMode ( subMbType_e subMbType )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "subMbPartMode_e"
+            size_t: line 198
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_MACROBLOCK_LAYER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_88a711d626c8030a:
+            []char: symbol "h264bsdValidParamSets"
+            []char: header "h264bsd_storage.h"
+            []char: signature "u32 h264bsdValidParamSets ( storage_t * pStorage )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 174
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_STORAGE_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_2dfffe7cd461e528:
+            []char: symbol "h264bsdVideoRange"
+            []char: header "h264bsd_decoder.h"
+            []char: signature "u32 h264bsdVideoRange ( storage_t * pStorage )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "u32"
+            size_t: line 76
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_DECODER_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_d31a2e527fceba26:
+            []char: symbol "h264bsdWriteMacroblock"
+            []char: header "h264bsd_image.h"
+            []char: signature "void h264bsdWriteMacroblock ( image_t * image , u8 * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_image.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 61
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_IMAGE_H"
+            Targets:
+                []char: item0 "LMX::h264bsd"
+        capi_15865c2a605ca3ba:
+            []char: symbol "h264bsdWriteOutputBlocks"
+            []char: header "h264bsd_image.h"
+            []char: signature "void h264bsdWriteOutputBlocks ( image_t * image , u32 mbNum , u8 * data , i32 residual [ ] [ 16 ] )"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_image.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 64
+            Aliases:
+                []char: item0 "lmx_media_h264bsd_i32_16_9667daccb5"
+            Conditions:
+                []char: item0 "ifndef H264SWDEC_IMAGE_H"
+                []char: item1 "ifndef H264DEC_OMXDL"
+            Targets:
+                []char: item0 "LMX::h264bsd"

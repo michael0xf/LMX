@@ -1,0 +1,712 @@
+C99Native_documents_cgltf:
+    []char: component "documents:cgltf"
+    Types:
+        lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42:
+            []char: source "const cgltf_accessor *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_accessor_57cac4f47f:
+            []char: source "const cgltf_accessor *"
+            []char: role "result"
+        lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba:
+            []char: source "const cgltf_animation *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_animation_channel_f1a9adde69:
+            []char: source "const cgltf_animation_channel *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_animation_sampler_c724c71477:
+            []char: source "const cgltf_animation_sampler *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_buffer_dfae081829:
+            []char: source "const cgltf_buffer *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_buffer_view_2ac8d75065:
+            []char: source "const cgltf_buffer_view *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_camera_39bc243d07:
+            []char: source "const cgltf_camera *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_data_52c867423e:
+            []char: source "const cgltf_data *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_extras_7a3447b305:
+            []char: source "const cgltf_extras *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_image_045ff9e694:
+            []char: source "const cgltf_image *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_light_fd1038aa19:
+            []char: source "const cgltf_light *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_material_627716442e:
+            []char: source "const cgltf_material *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_mesh_3ce60b4296:
+            []char: source "const cgltf_mesh *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_node_21a1443267:
+            []char: source "const cgltf_node *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_options_1a79f93886:
+            []char: source "const cgltf_options *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_primitive_6f80614091:
+            []char: source "const cgltf_primitive *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_sampler_c34a9a2aa9:
+            []char: source "const cgltf_sampler *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_scene_d9593fc15a:
+            []char: source "const cgltf_scene *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_skin_5d399cedaa:
+            []char: source "const cgltf_skin *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_cgltf_texture_126a6d3999:
+            []char: source "const cgltf_texture *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_char_7f4ccf108b:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_documents_cgltf_readonly_uint8_t_3db4d76d34:
+            []char: source "const uint8_t *"
+            []char: role "result"
+        lmx_documents_cgltf_readonly_void_1a5545e8fd:
+            []char: source "const void *"
+            []char: role "parameter"
+    Entries:
+        capi_26bdbde06744c159:
+            []char: symbol "cgltf_accessor_index"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_accessor_index ( const cgltf_data * data , const cgltf_accessor * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 891
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_1a7cf4ba615bf17a:
+            []char: symbol "cgltf_accessor_read_float"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_bool cgltf_accessor_read_float ( const cgltf_accessor * accessor , cgltf_size index , cgltf_float * out , cgltf_size element_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_bool"
+            size_t: line 875
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_bfbd00176ce64d81:
+            []char: symbol "cgltf_accessor_read_index"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_accessor_read_index ( const cgltf_accessor * accessor , cgltf_size index )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 877
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_b0d34facfba52ca6:
+            []char: symbol "cgltf_accessor_read_uint"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_bool cgltf_accessor_read_uint ( const cgltf_accessor * accessor , cgltf_size index , cgltf_uint * out , cgltf_size element_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_bool"
+            size_t: line 876
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_d8b78ada0ce5b661:
+            []char: symbol "cgltf_accessor_unpack_floats"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_accessor_unpack_floats ( const cgltf_accessor * accessor , cgltf_float * out , cgltf_size float_count )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 883
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_1b650f772050df3e:
+            []char: symbol "cgltf_accessor_unpack_indices"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_accessor_unpack_indices ( const cgltf_accessor * accessor , void * out , cgltf_size out_component_size , cgltf_size index_count )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 884
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_9ca5b42c229447fc:
+            []char: symbol "cgltf_animation_channel_index"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_animation_channel_index ( const cgltf_animation * animation , const cgltf_animation_channel * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 904
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_animation_channel_f1a9adde69"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_f6fdee61f769c570:
+            []char: symbol "cgltf_animation_index"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_animation_index ( const cgltf_data * data , const cgltf_animation * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 902
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_eb2e8ffe4929340e:
+            []char: symbol "cgltf_animation_sampler_index"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_animation_sampler_index ( const cgltf_animation * animation , const cgltf_animation_sampler * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 903
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_animation_sampler_c724c71477"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_db2f8b5a4264cf92:
+            []char: symbol "cgltf_buffer_index"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_buffer_index ( const cgltf_data * data , const cgltf_buffer * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 893
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_buffer_dfae081829"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_7334e23afc76799c:
+            []char: symbol "cgltf_buffer_view_data"
+            []char: header "cgltf.h"
+            []char: signature "const uint8_t * cgltf_buffer_view_data ( const cgltf_buffer_view * view )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const uint8_t *"
+            size_t: line 871
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_buffer_view_2ac8d75065"
+                []char: item1 "lmx_documents_cgltf_readonly_uint8_t_3db4d76d34"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_fe3ca672e21d7856:
+            []char: symbol "cgltf_buffer_view_index"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_buffer_view_index ( const cgltf_data * data , const cgltf_buffer_view * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 892
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_buffer_view_2ac8d75065"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_528a5e1b0c4c5d28:
+            []char: symbol "cgltf_calc_size"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_calc_size ( cgltf_type type , cgltf_component_type component_type )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 881
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_0876fd4ae0781d18:
+            []char: symbol "cgltf_camera_index"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_camera_index ( const cgltf_data * data , const cgltf_camera * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 898
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_camera_39bc243d07"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_02de531a783504ac:
+            []char: symbol "cgltf_component_size"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_component_size ( cgltf_component_type component_type )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 880
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_ec5d557425e57217:
+            []char: symbol "cgltf_copy_extras_json"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_result cgltf_copy_extras_json ( const cgltf_data * data , const cgltf_extras * extras , char * dest , cgltf_size * dest_size )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_result"
+            size_t: line 887
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_extras_7a3447b305"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_4b7ac177013ac904:
+            []char: symbol "cgltf_decode_string"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_decode_string ( char * string )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 861
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_50c98a9ff743973d:
+            []char: symbol "cgltf_decode_uri"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_decode_uri ( char * uri )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 862
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_171cc78049b42f77:
+            []char: symbol "cgltf_find_accessor"
+            []char: header "cgltf.h"
+            []char: signature "const cgltf_accessor * cgltf_find_accessor ( const cgltf_primitive * prim , cgltf_attribute_type type , cgltf_int index )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const cgltf_accessor *"
+            size_t: line 873
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_primitive_6f80614091"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_accessor_57cac4f47f"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_3584c5cfd7558263:
+            []char: symbol "cgltf_free"
+            []char: header "cgltf.h"
+            []char: signature "void cgltf_free ( cgltf_data * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 866
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_1e9d0f5097a81139:
+            []char: symbol "cgltf_image_index"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_image_index ( const cgltf_data * data , const cgltf_image * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 894
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_image_045ff9e694"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_fc6b95275a286c3b:
+            []char: symbol "cgltf_light_index"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_light_index ( const cgltf_data * data , const cgltf_light * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 899
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_light_fd1038aa19"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_3ecfdbde1ed5c3ff:
+            []char: symbol "cgltf_load_buffer_base64"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_result cgltf_load_buffer_base64 ( const cgltf_options * options , cgltf_size size , const char * base64 , void * * out_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_result"
+            size_t: line 859
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
+                []char: item1 "lmx_documents_cgltf_readonly_char_7f4ccf108b"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_d5ade72101be0f63:
+            []char: symbol "cgltf_load_buffers"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_result cgltf_load_buffers ( const cgltf_options * options , cgltf_data * data , const char * gltf_path )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_result"
+            size_t: line 854
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
+                []char: item1 "lmx_documents_cgltf_readonly_char_7f4ccf108b"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_7279770fd6922458:
+            []char: symbol "cgltf_material_index"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_material_index ( const cgltf_data * data , const cgltf_material * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 890
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_material_627716442e"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_6fd247c65a86bf2c:
+            []char: symbol "cgltf_mesh_index"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_mesh_index ( const cgltf_data * data , const cgltf_mesh * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 889
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_mesh_3ce60b4296"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_6765d7f87c6fcb47:
+            []char: symbol "cgltf_node_index"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_node_index ( const cgltf_data * data , const cgltf_node * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 900
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_node_21a1443267"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_943678db7a8db365:
+            []char: symbol "cgltf_node_transform_local"
+            []char: header "cgltf.h"
+            []char: signature "void cgltf_node_transform_local ( const cgltf_node * node , cgltf_float * out_matrix )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 868
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_node_21a1443267"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_fc4a7701e044c46e:
+            []char: symbol "cgltf_node_transform_world"
+            []char: header "cgltf.h"
+            []char: signature "void cgltf_node_transform_world ( const cgltf_node * node , cgltf_float * out_matrix )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 869
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_node_21a1443267"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_0e4d6da9bdb099c2:
+            []char: symbol "cgltf_num_components"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_num_components ( cgltf_type type )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 879
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_638011558c3e39a9:
+            []char: symbol "cgltf_parse"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_result cgltf_parse ( const cgltf_options * options , const void * data , cgltf_size size , cgltf_data * * out_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_result"
+            size_t: line 843
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
+                []char: item1 "lmx_documents_cgltf_readonly_void_1a5545e8fd"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_0e31ea90af83e755:
+            []char: symbol "cgltf_parse_file"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_result cgltf_parse_file ( const cgltf_options * options , const char * path , cgltf_data * * out_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_result"
+            size_t: line 849
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
+                []char: item1 "lmx_documents_cgltf_readonly_char_7f4ccf108b"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_11b85207d942ff09:
+            []char: symbol "cgltf_sampler_index"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_sampler_index ( const cgltf_data * data , const cgltf_sampler * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 896
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_sampler_c34a9a2aa9"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_6aae2e916ef147b3:
+            []char: symbol "cgltf_scene_index"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_scene_index ( const cgltf_data * data , const cgltf_scene * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 901
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_scene_d9593fc15a"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_05c1d324e7c8a5c5:
+            []char: symbol "cgltf_skin_index"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_skin_index ( const cgltf_data * data , const cgltf_skin * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 897
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_skin_5d399cedaa"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_5cabe6041b41d7de:
+            []char: symbol "cgltf_texture_index"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_size cgltf_texture_index ( const cgltf_data * data , const cgltf_texture * object )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 895
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_texture_126a6d3999"
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_fba943c21f20a301:
+            []char: symbol "cgltf_validate"
+            []char: header "cgltf.h"
+            []char: signature "cgltf_result cgltf_validate ( cgltf_data * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_result"
+            size_t: line 864
+            Conditions:
+                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_f19bd2a52afdf8d9:
+            []char: symbol "cgltf_write"
+            []char: header "cgltf_write.h"
+            []char: signature "cgltf_size cgltf_write ( const cgltf_options * options , char * buffer , cgltf_size size , const cgltf_data * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf_write.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_size"
+            size_t: line 43
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
+                []char: item1 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+            Conditions:
+                []char: item0 "ifndef CGLTF_WRITE_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"
+        capi_f9bda05ccc3cd4b0:
+            []char: symbol "cgltf_write_file"
+            []char: header "cgltf_write.h"
+            []char: signature "cgltf_result cgltf_write_file ( const cgltf_options * options , const char * path , const cgltf_data * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf_write.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "cgltf_result"
+            size_t: line 42
+            Aliases:
+                []char: item0 "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
+                []char: item1 "lmx_documents_cgltf_readonly_char_7f4ccf108b"
+                []char: item2 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+            Conditions:
+                []char: item0 "ifndef CGLTF_WRITE_H_INCLUDED__"
+            Targets:
+                []char: item0 "LMX::cgltf"

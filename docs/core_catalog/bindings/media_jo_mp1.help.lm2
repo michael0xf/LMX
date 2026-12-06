@@ -1,0 +1,130 @@
+C99Help_media_jo_mp1:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "media:jo_mp1"
+    []char: revision "2026-12-06"
+    []char: adapterFile "audio.lm2"
+    []char: nativeFile "native/media_jo_mp1.lmx"
+    []char: methodGuide "help/media_jo_mp1.md#method-capi_dd7db9a5c2d6654c"
+    Brief:
+        []char: title "MPEG Layer I validation"
+        []char: summary "Decode MPEG Layer I audio through the generated C99 pointer-based view of the upstream reference-parameter API."
+        []char: operation "Reject the sync-like header FF F0 00 00 followed by four zero bytes because it is not a supported Layer I header."
+        []char: nativeSymbol "jo_read_mp1"
+        []char: cDeclaration "extern bool jo_read_mp1 ( const void * input , int inputSize , short ** output , int * outputSize , int * hz , int * channels )"
+        []char: nativeResult "bool"
+        []char: resultModel "c.bool"
+        []char: adapterResult "c.bool"
+        []char: version "1.00 (upstream date 2014-26-1)"
+        []char: license "LicenseRef-Public-Domain-Jon-Olick"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Проверка MPEG Layer I"
+            []char: summary "Декодирование MPEG Layer I через C99-интерфейс, представляющий исходные ссылочные параметры указателями."
+            []char: operation "Отклонение заголовка FF F0 00 00 с четырьмя нулевыми байтами: это неподдерживаемый заголовок Layer I."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_dd7db9a5c2d6654c"
+        []char: adapter "audio\\jo_read_mp1"
+        []char: call "audio\\jo_read_mp1"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "input"
+            []char: meaning "Eight readable bytes [255,240,0,0,0,0,0,0]."
+        argument01:
+            []char: name "inputSize"
+            []char: meaning "Actual input size."
+            []char: valueNotation "8"
+        argument02:
+            []char: name "output"
+            []char: meaning "Writable slot for a native short pointer, initialized to null; no existing allocation may be discarded here."
+        argument03:
+            []char: name "outputSize"
+            []char: meaning "Writable native int initialized to 99."
+        argument04:
+            []char: name "hz"
+            []char: meaning "Writable native int initialized to 99."
+        argument05:
+            []char: name "channels"
+            []char: meaning "Writable native int initialized to 99."
+    ---
+    Contracts:
+        ObserveOutputSamples :: (c.lmx_media_jo_mp1_readonly_void_076ce333ff: input0; int: input1; @@c.short: input2; @int: input3; @int: input4; @int: input5; c.bool: nativeResult; return: int)
+    ---
+    Examples:
+        usage:
+            c.lmx_media_jo_mp1_readonly_void_076ce333ff: input
+            int: inputSize
+            @@c.short: output
+            @int: outputSize
+            @int: hz
+            @int: channels
+            return: c.bool
+            run:
+                return: audio\jo_read_mp1(input := input; inputSize := inputSize; output := output; outputSize := outputSize; hz := hz; channels := channels)
+    ---
+    Tests:
+        []char: file "media_jo_mp1.help.lm2"
+        []char: entry "C99Help_media_jo_mp1\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_media_jo_mp1\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Reject the sync-like header FF F0 00 00 followed by four zero bytes because it is not a supported Layer I header."
+        observationOutputSamples:
+            []char: argument "observeOutputSamples"
+            []char: meaning "Observe the reset outputSize; no PCM samples were produced."
+            []char: resultType "int"
+            []char: expected "0"
+        behavior:
+            c.lmx_media_jo_mp1_readonly_void_076ce333ff: input
+            int: inputSize
+            @@c.short: output
+            @int: outputSize
+            @int: hz
+            @int: channels
+            @C99Help_media_jo_mp1\Contracts\ObserveOutputSamples: observeOutputSamples
+            return: int
+            check:
+                throws: copy(@observeOutputSamples\throws)
+                @C99Help_media_jo_mp1\Contracts\ObserveOutputSamples: savedOutputSamples observeOutputSamples
+                c.lmx_media_jo_mp1_readonly_void_076ce333ff: input00_00 input
+                int: input00_01 inputSize
+                @@c.short: input00_02 output
+                @int: input00_03 outputSize
+                @int: input00_04 hz
+                @int: input00_05 channels
+                c.bool: actual00 C99Help_media_jo_mp1\Examples\usage\run(input := input00_00; inputSize := input00_01; output := input00_02; outputSize := input00_03; hz := input00_04; channels := input00_05)
+                if: actual00 != (0)
+                    return: 0
+                int: observed0OutputSamples savedOutputSamples(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; input5 := input00_05; nativeResult := actual00)
+                if: observed0OutputSamples != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/extensions/media/cmake/generate_views.py"
+            int: line 51
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "C++ references are translated to explicit C pointer outputs."
+            []char: sha256 "a255e276ba3f5996de6b0b54493796ba2a9a49296a43b29a22554487fdbcbe1b"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/jo_mp1/jo_mp1.cpp"
+            int: line 236
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Output and size are reset before scanning; the sync-like header fails the required 0xFFFE0000 mask and returns false."
+            []char: sha256 "c145b998f81356066778835510453c1230386c29929e6712678d822ffeb8f4b3"
+        upstream000:
+            []char: url "https://www.jonolick.com/uploads/7/9/2/1/7921194/jo_mp1.cpp"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://www.jonolick.com/code.html"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

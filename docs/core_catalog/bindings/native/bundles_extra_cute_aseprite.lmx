@@ -1,0 +1,56 @@
+C99Native_bundles_extra_cute_aseprite:
+    []char: component "bundles_extra:cute_aseprite"
+    Types:
+        lmx_bundles_extra_cute_aseprite_readonly_char_c40be75f2c:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_bundles_extra_cute_aseprite_readonly_void_dcf2a6eae8:
+            []char: source "const void *"
+            []char: role "parameter"
+    Entries:
+        capi_eb71cc28916198ee:
+            []char: symbol "cute_aseprite_free"
+            []char: header "cute_aseprite.h"
+            []char: signature "void cute_aseprite_free ( ase_t * aseprite )"
+            []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_aseprite.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 109
+            Conditions:
+                []char: item0 "ifndef CUTE_ASEPRITE_H"
+            Targets:
+                []char: item0 "LMX::cute_aseprite"
+        capi_b2567857a78fadec:
+            []char: symbol "cute_aseprite_load_from_file"
+            []char: header "cute_aseprite.h"
+            []char: signature "ase_t * cute_aseprite_load_from_file ( const char * path , void * mem_ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_aseprite.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ase_t *"
+            size_t: line 107
+            Aliases:
+                []char: item0 "lmx_bundles_extra_cute_aseprite_readonly_char_c40be75f2c"
+            Conditions:
+                []char: item0 "ifndef CUTE_ASEPRITE_H"
+            Targets:
+                []char: item0 "LMX::cute_aseprite"
+        capi_99b452c5565428c3:
+            []char: symbol "cute_aseprite_load_from_memory"
+            []char: header "cute_aseprite.h"
+            []char: signature "ase_t * cute_aseprite_load_from_memory ( const void * memory , int size , void * mem_ctx )"
+            []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_aseprite.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ase_t *"
+            size_t: line 108
+            Aliases:
+                []char: item0 "lmx_bundles_extra_cute_aseprite_readonly_void_dcf2a6eae8"
+            Conditions:
+                []char: item0 "ifndef CUTE_ASEPRITE_H"
+            Targets:
+                []char: item0 "LMX::cute_aseprite"

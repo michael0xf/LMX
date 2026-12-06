@@ -1,0 +1,736 @@
+C99Native_documents_libyaml:
+    []char: component "documents:libyaml"
+    Types:
+        lmx_documents_libyaml_readonly_char_3fc1f221ef:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_documents_libyaml_readonly_unsigned_char_cd5376addc:
+            []char: source "const unsigned char *"
+            []char: role "parameter"
+        lmx_documents_libyaml_readonly_yaml_char_t_66340d358b:
+            []char: source "const yaml_char_t *"
+            []char: role "parameter"
+        lmx_documents_libyaml_unsigned_char_b55692427b:
+            []char: source "unsigned char *"
+            []char: role "parameter"
+    Entries:
+        capi_aa8772a89603b566:
+            []char: symbol "yaml_alias_event_initialize"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_alias_event_initialize ( yaml_event_t * event , const yaml_char_t * anchor )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 555
+            Aliases:
+                []char: item0 "lmx_documents_libyaml_readonly_yaml_char_t_66340d358b"
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_d208e0a9f6c2cf40:
+            []char: symbol "yaml_document_add_mapping"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_document_add_mapping ( yaml_document_t * document , const yaml_char_t * tag , yaml_mapping_style_t style )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 931
+            Aliases:
+                []char: item0 "lmx_documents_libyaml_readonly_yaml_char_t_66340d358b"
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_75203c21606f8642:
+            []char: symbol "yaml_document_add_scalar"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_document_add_scalar ( yaml_document_t * document , const yaml_char_t * tag , const yaml_char_t * value , int length , yaml_scalar_style_t style )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 898
+            Aliases:
+                []char: item0 "lmx_documents_libyaml_readonly_yaml_char_t_66340d358b"
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_616ae835c8c7f099:
+            []char: symbol "yaml_document_add_sequence"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_document_add_sequence ( yaml_document_t * document , const yaml_char_t * tag , yaml_sequence_style_t style )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 915
+            Aliases:
+                []char: item0 "lmx_documents_libyaml_readonly_yaml_char_t_66340d358b"
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_e8549628be11afe1:
+            []char: symbol "yaml_document_append_mapping_pair"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_document_append_mapping_pair ( yaml_document_t * document , int mapping , int key , int value )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 960
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_f828f9735d289732:
+            []char: symbol "yaml_document_append_sequence_item"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_document_append_sequence_item ( yaml_document_t * document , int sequence , int item )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 945
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_2d3a77310999549b:
+            []char: symbol "yaml_document_delete"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_document_delete ( yaml_document_t * document )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 847
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_e4b0bb01db806874:
+            []char: symbol "yaml_document_end_event_initialize"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_document_end_event_initialize ( yaml_event_t * event , int implicit )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 543
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_374859ede9aab319:
+            []char: symbol "yaml_document_get_node"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( yaml_node_t * ) yaml_document_get_node ( yaml_document_t * document , int index )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "yaml_node_t *"
+            size_t: line 862
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_407a4af8de805eae:
+            []char: symbol "yaml_document_get_root_node"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( yaml_node_t * ) yaml_document_get_root_node ( yaml_document_t * document )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "yaml_node_t *"
+            size_t: line 881
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_2bdee284069d4a92:
+            []char: symbol "yaml_document_initialize"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_document_initialize ( yaml_document_t * document , yaml_version_directive_t * version_directive , yaml_tag_directive_t * tag_directives_start , yaml_tag_directive_t * tag_directives_end , int start_implicit , int end_implicit )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 834
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_34a292517f1964a0:
+            []char: symbol "yaml_document_start_event_initialize"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_document_start_event_initialize ( yaml_event_t * event , yaml_version_directive_t * version_directive , yaml_tag_directive_t * tag_directives_start , yaml_tag_directive_t * tag_directives_end , int implicit )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 524
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_1470938906b3d461:
+            []char: symbol "yaml_emitter_close"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_emitter_close ( yaml_emitter_t * emitter )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 1982
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_026502298859ccb8:
+            []char: symbol "yaml_emitter_delete"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_emitter_delete ( yaml_emitter_t * emitter )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 1833
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_519ad1ebd882cc1f:
+            []char: symbol "yaml_emitter_dump"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_emitter_dump ( yaml_emitter_t * emitter , yaml_document_t * document )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 1999
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_db07db0376b5f832:
+            []char: symbol "yaml_emitter_emit"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_emitter_emit ( yaml_emitter_t * emitter , yaml_event_t * event )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 1956
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_b31cc29627ac10a0:
+            []char: symbol "yaml_emitter_flush"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_emitter_flush ( yaml_emitter_t * emitter )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 2010
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_146a6e56f19d81ea:
+            []char: symbol "yaml_emitter_initialize"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_emitter_initialize ( yaml_emitter_t * emitter )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 1824
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_dfee24bf8ae67038:
+            []char: symbol "yaml_emitter_open"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_emitter_open ( yaml_emitter_t * emitter )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 1969
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_47cd6092b191ed54:
+            []char: symbol "yaml_emitter_set_break"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_emitter_set_break ( yaml_emitter_t * emitter , yaml_break_t line_break )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 1939
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_0daf0d54090aca0e:
+            []char: symbol "yaml_emitter_set_canonical"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_emitter_set_canonical ( yaml_emitter_t * emitter , int canonical )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 1899
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_2f7502fa4e4616bc:
+            []char: symbol "yaml_emitter_set_encoding"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_emitter_set_encoding ( yaml_emitter_t * emitter , yaml_encoding_t encoding )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 1888
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_3ef51ff19062bd6d:
+            []char: symbol "yaml_emitter_set_indent"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_emitter_set_indent ( yaml_emitter_t * emitter , int indent )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 1909
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_a3553ff50ea31b1a:
+            []char: symbol "yaml_emitter_set_output"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_emitter_set_output ( yaml_emitter_t * emitter , yaml_write_handler_t * handler , void * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 1877
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_298c088b0780f441:
+            []char: symbol "yaml_emitter_set_output_file"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_emitter_set_output_file ( yaml_emitter_t * emitter , FILE * file )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 1865
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_b87d3db75bc675f6:
+            []char: symbol "yaml_emitter_set_output_string"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_emitter_set_output_string ( yaml_emitter_t * emitter , unsigned char * output , size_t size , size_t * size_written )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 1851
+            Aliases:
+                []char: item0 "lmx_documents_libyaml_unsigned_char_b55692427b"
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_d7e71f1a79311bca:
+            []char: symbol "yaml_emitter_set_unicode"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_emitter_set_unicode ( yaml_emitter_t * emitter , int unicode )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 1929
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_f3e7d40768469049:
+            []char: symbol "yaml_emitter_set_width"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_emitter_set_width ( yaml_emitter_t * emitter , int width )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 1919
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_5adb1a7fb7cbbba3:
+            []char: symbol "yaml_event_delete"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_event_delete ( yaml_event_t * event )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 657
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_1a91736824a0826b:
+            []char: symbol "yaml_get_max_nest_level"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_get_max_nest_level ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 1477
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_c51473f694120975:
+            []char: symbol "yaml_get_version"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_get_version ( int * major , int * minor , int * patch )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 70
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_fe32af449fdb6bfb:
+            []char: symbol "yaml_get_version_string"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( const char * ) yaml_get_version_string ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "const char *"
+            size_t: line 59
+            Aliases:
+                []char: item0 "lmx_documents_libyaml_readonly_char_3fc1f221ef"
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_bafafde262dd29cf:
+            []char: symbol "yaml_mapping_end_event_initialize"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_mapping_end_event_initialize ( yaml_event_t * event )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 648
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_eab280842ec8bc29:
+            []char: symbol "yaml_mapping_start_event_initialize"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_mapping_start_event_initialize ( yaml_event_t * event , const yaml_char_t * anchor , const yaml_char_t * tag , int implicit , yaml_mapping_style_t style )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 635
+            Aliases:
+                []char: item0 "lmx_documents_libyaml_readonly_yaml_char_t_66340d358b"
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_ff77ab45a161a1e3:
+            []char: symbol "yaml_parser_delete"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_parser_delete ( yaml_parser_t * parser )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 1332
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_0b9aafe4da5a38ce:
+            []char: symbol "yaml_parser_initialize"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_parser_initialize ( yaml_parser_t * parser )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 1323
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_123d0afba056685c:
+            []char: symbol "yaml_parser_load"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_parser_load ( yaml_parser_t * parser , yaml_document_t * document )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 1457
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_3c71e56ca4bb5cc4:
+            []char: symbol "yaml_parser_parse"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_parser_parse ( yaml_parser_t * parser , yaml_event_t * event )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 1432
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_1d61867547553cc2:
+            []char: symbol "yaml_parser_scan"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_parser_scan ( yaml_parser_t * parser , yaml_token_t * token )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 1408
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_4fd6a018efd7f0d5:
+            []char: symbol "yaml_parser_set_encoding"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_parser_set_encoding ( yaml_parser_t * parser , yaml_encoding_t encoding )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 1384
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_1c3463a2b87c72db:
+            []char: symbol "yaml_parser_set_input"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_parser_set_input ( yaml_parser_t * parser , yaml_read_handler_t * handler , void * data )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 1373
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_4cb66fe9f4078aed:
+            []char: symbol "yaml_parser_set_input_file"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_parser_set_input_file ( yaml_parser_t * parser , FILE * file )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 1361
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_a8565292d2ff7967:
+            []char: symbol "yaml_parser_set_input_string"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_parser_set_input_string ( yaml_parser_t * parser , const unsigned char * input , size_t size )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 1347
+            Aliases:
+                []char: item0 "lmx_documents_libyaml_readonly_unsigned_char_cd5376addc"
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_9349c36760223bc5:
+            []char: symbol "yaml_scalar_event_initialize"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_scalar_event_initialize ( yaml_event_t * event , const yaml_char_t * anchor , const yaml_char_t * tag , const yaml_char_t * value , int length , int plain_implicit , int quoted_implicit , yaml_scalar_style_t style )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 580
+            Aliases:
+                []char: item0 "lmx_documents_libyaml_readonly_yaml_char_t_66340d358b"
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_88cb000880398ea7:
+            []char: symbol "yaml_sequence_end_event_initialize"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_sequence_end_event_initialize ( yaml_event_t * event )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 616
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_d7175f78dfe9b20f:
+            []char: symbol "yaml_sequence_start_event_initialize"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_sequence_start_event_initialize ( yaml_event_t * event , const yaml_char_t * anchor , const yaml_char_t * tag , int implicit , yaml_sequence_style_t style )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 603
+            Aliases:
+                []char: item0 "lmx_documents_libyaml_readonly_yaml_char_t_66340d358b"
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_b61e8c0853d4a3dc:
+            []char: symbol "yaml_set_max_nest_level"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_set_max_nest_level ( int max )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 1491
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_f94ec5d9acb59493:
+            []char: symbol "yaml_stream_end_event_initialize"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_stream_end_event_initialize ( yaml_event_t * event )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 502
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_388ac85491bb65b4:
+            []char: symbol "yaml_stream_start_event_initialize"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( int ) yaml_stream_start_event_initialize ( yaml_event_t * event , yaml_encoding_t encoding )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "int"
+            size_t: line 490
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"
+        capi_41d5ade9f8a89567:
+            []char: symbol "yaml_token_delete"
+            []char: header "yaml.h"
+            []char: signature "YAML_DECLARE ( void ) yaml_token_delete ( yaml_token_t * token )"
+            []char: source "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "exact_return_wrapper:YAML_DECLARE"
+            []char: return_source "void"
+            size_t: line 345
+            Conditions:
+                []char: item0 "ifndef YAML_H"
+            Targets:
+                []char: item0 "LMX::libyaml"

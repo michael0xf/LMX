@@ -12,7 +12,7 @@ MQTT sends messages through a broker using named topics. Connect, subscribe, pub
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| coreMQTT | [Help](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L29556) | MQTT client protocol state with application-supplied transport, clock and event callbacks. |
+| coreMQTT | [Help](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L22679) | MQTT client protocol state with application-supplied transport, clock and event callbacks. |
 
 ## Contents
 
@@ -40,20 +40,249 @@ The following methods operate on the selected family’s state and data.
 | `remainingLength`, `pFixedBuffer`, `pReasonCode`, `pSessionPresent` | remainingLength is the calculated Remaining Length field; pFixedBuffer is serialization output. pReasonCode supplies the disconnect reason, while pSessionPresent receives the resumed-session flag from CONNACK. |
 | `pOptionalMqttPacketType`, `isRequestProblemInfoSet`, `pPacketMaxSizeValue` | The optional packet type enables checking whether an added property is allowed. ValidateConnectProperties returns Request Problem Information presence through isRequestProblemInfoSet and Maximum Packet Size through pPacketMaxSizeValue. |
 
-- [`net\mqtt\MQTTPropAdd_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L30151)
-- [`net\mqtt\MQTTPropAdd_WillDelayInterval`](../../docs/core_catalog/bindings/net.lm2#L30175)
-- [`net\mqtt\MQTT_CheckConnectStatus`](../../docs/core_catalog/bindings/net.lm2#L30360)
-- [`net\mqtt\MQTT_Connect`](../../docs/core_catalog/bindings/net.lm2#L29702)
-- [`net\mqtt\MQTT_DeserializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L30189)
-- [`net\mqtt\MQTT_Disconnect`](../../docs/core_catalog/bindings/net.lm2#L30392)
-- [`net\mqtt\MQTT_ProcessLoop`](../../docs/core_catalog/bindings/net.lm2#L30375)
-- [`net\mqtt\MQTT_ReceiveLoop`](../../docs/core_catalog/bindings/net.lm2#L30380)
-- [`net\mqtt\MQTT_SerializeConnect`](../../docs/core_catalog/bindings/net.lm2#L29733)
-- [`net\mqtt\MQTT_SerializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L29921)
-- [`net\mqtt\MQTT_ValidateConnectProperties`](../../docs/core_catalog/bindings/net.lm2#L30825)
-- [`net\mqtt\MQTT_ValidateDisconnectProperties`](../../docs/core_catalog/bindings/net.lm2#L30257)
-- [`net\mqtt\MQTT_ValidateWillProperties`](../../docs/core_catalog/bindings/net.lm2#L30493)
-- [`net\mqtt\updateContextWithConnectProps`](../../docs/core_catalog/bindings/net.lm2#L30473) — Updates the MQTT context with connect properties from the property builder.
+- [`net\mqtt\MQTTPropAdd_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L24187)
+
+  @[declare_mqttpropadd_sessionexpiry]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_SessionExpiry(pPropertyBuilder := input_pPropertyBuilder; sessionExpiry := input_sessionExpiry; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2116](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2116) · [core_mqtt_serializer.h:2117](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2117)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_020adaadf5d8cbec).
+
+- [`net\mqtt\MQTTPropAdd_WillDelayInterval`](../../docs/core_catalog/bindings/net.lm2#L24215)
+
+  @[declare_mqttpropadd_willdelayinterval]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_WillDelayInterval(pPropertyBuilder := input_pPropertyBuilder; willDelayInterval := input_willDelayInterval; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2341](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2341) · [core_mqtt_serializer.h:2342](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2342)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_5d34096de6257af0).
+
+- [`net\mqtt\MQTT_CheckConnectStatus`](../../docs/core_catalog/bindings/net.lm2#L22710)
+
+  @[declare_mqtt_checkconnectstatus]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_CheckConnectStatus(pContext := input_pContext)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:735](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L735) · [core_mqtt.h:736](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L736)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_df2fdfdc9ff9f04e).
+
+- [`net\mqtt\MQTT_Connect`](../../docs/core_catalog/bindings/net.lm2#L23842)
+
+  @[declare_mqtt_connect]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_Connect(pContext := input_pContext; pConnectInfo := input_pConnectInfo; pWillInfo := input_pWillInfo; timeoutMs := input_timeoutMs; pSessionPresent := input_pSessionPresent; pPropertyBuilder := input_pPropertyBuilder; pWillPropertyBuilder := input_pWillPropertyBuilder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:897](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L897) · [core_mqtt.h:898](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L898)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_9c0abddd63d2f0e4).
+
+- [`net\mqtt\MQTT_DeserializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L23018)
+
+  @[declare_mqtt_deserializedisconnect]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_DeserializeDisconnect(pPacket := input_pPacket; maxPacketSize := input_maxPacketSize; pDisconnectInfo := input_pDisconnectInfo; pPropBuffer := input_pPropBuffer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:3208](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3208) · [core_mqtt_serializer.h:3209](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3209)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_bd30f87c1b39ba8a).
+
+- [`net\mqtt\MQTT_Disconnect`](../../docs/core_catalog/bindings/net.lm2#L23857)
+
+  @[declare_mqtt_disconnect]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_Disconnect(pContext := input_pContext; pPropertyBuilder := input_pPropertyBuilder; pReasonCode := input_pReasonCode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:1222](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1222) · [core_mqtt.h:1223](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1223)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_8afa7f80f26697ca).
+
+- [`net\mqtt\MQTT_ProcessLoop`](../../docs/core_catalog/bindings/net.lm2#L24300)
+
+  @[declare_mqtt_processloop]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_ProcessLoop(pContext := input_pContext)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:1293](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1293) · [core_mqtt.h:1294](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1294)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_1a5922107cc84476).
+
+- [`net\mqtt\MQTT_ReceiveLoop`](../../docs/core_catalog/bindings/net.lm2#L24306)
+
+  @[declare_mqtt_receiveloop]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_ReceiveLoop(pContext := input_pContext)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:1368](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1368) · [core_mqtt.h:1369](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1369)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_0d2932f6e9ac996c).
+
+- [`net\mqtt\MQTT_SerializeConnect`](../../docs/core_catalog/bindings/net.lm2#L22834)
+
+  @[declare_mqtt_serializeconnect]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_SerializeConnect(pConnectInfo := input_pConnectInfo; pWillInfo := input_pWillInfo; pConnectProperties := input_pConnectProperties; pWillProperties := input_pWillProperties; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:931](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L931) · [core_mqtt_serializer.h:932](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L932)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_a2636d6222da806e).
+
+- [`net\mqtt\MQTT_SerializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L23527)
+
+  @[declare_mqtt_serializedisconnect]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_SerializeDisconnect(pDisconnectProperties := input_pDisconnectProperties; pReasonCode := input_pReasonCode; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1641](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1641) · [core_mqtt_serializer.h:1642](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1642)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_9ee650ab19994f55).
+
+- [`net\mqtt\MQTT_ValidateConnectProperties`](../../docs/core_catalog/bindings/net.lm2#L23510)
+
+  @[declare_mqtt_validateconnectproperties]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_ValidateConnectProperties(pPropertyBuilder := input_pPropertyBuilder; isRequestProblemInfoSet := input_isRequestProblemInfoSet; pPacketMaxSizeValue := input_pPacketMaxSizeValue)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2027](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2027) · [core_mqtt_serializer.h:2028](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2028)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_538191ebd0e4a50f).
+
+- [`net\mqtt\MQTT_ValidateDisconnectProperties`](../../docs/core_catalog/bindings/net.lm2#L23802)
+
+  @[declare_mqtt_validatedisconnectproperties]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_ValidateDisconnectProperties(connectSessionExpiry := input_connectSessionExpiry; pPropertyBuilder := input_pPropertyBuilder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:3166](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3166) · [core_mqtt_serializer.h:3167](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3167)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_9c32cba12688eeba).
+
+- [`net\mqtt\MQTT_ValidateWillProperties`](../../docs/core_catalog/bindings/net.lm2#L22744)
+
+  @[declare_mqtt_validatewillproperties]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_ValidateWillProperties(pPropertyBuilder := input_pPropertyBuilder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2010](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2010) · [core_mqtt_serializer.h:2011](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2011)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_de7bafee284594c3).
+
+- [`net\mqtt\updateContextWithConnectProps`](../../docs/core_catalog/bindings/net.lm2#L23353)
+
+  Updates the MQTT context with connect properties from the property builder.
+
+  **Result:** Returns one of the following:
+  - #MQTTSuccess if properties were successfully updated
+  - #MQTTBadParameter, MQTTBadResponse if invalid parameters are passed
+
+  Example
+
+  **Upstream example:**
+
+  ```c
+  // Variables used in this example.
+  MQTTStatus_t status;
+  MQTTPropBuilder_t propBuilder = { 0 };
+  MQTTConnectionProperties_t connectionProperties = { 0 };
+
+  // Initialize property builder with desired properties
+  // ...
+
+  // Update connect properties
+  status = updateContextWithConnectProps( &propBuilder, &connectionProperties );
+
+  if(status == MQTTSuccess)
+  {
+      // Properties successfully updated in the context
+  }
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Source: [core_mqtt_serializer.h:2481](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2481) · [core_mqtt_serializer.h:2517](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2517)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_67837a5665a0b094).
 
 ### State and parameter queries
 
@@ -65,9 +294,53 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `pConnectInfo`, `pWillInfo`, `pConnectProperties`, `pWillProperties`, `pDisconnectProperties`, `pReasonCode` | Connection, will, or disconnect inputs and their properties determine the corresponding packet size. |
 | `pRemainingLength`, `pPacketSize`, `maxPacketSize` | Outputs receive Remaining Length and total packet size; maxPacketSize supplies the allowed maximum. All sizes are bytes. |
 
-- [`net\mqtt\MQTTPropGet_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L30717)
-- [`net\mqtt\MQTT_GetConnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L30340)
-- [`net\mqtt\MQTT_GetDisconnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29685)
+- [`net\mqtt\MQTTPropGet_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L23143)
+
+  @[declare_mqttpropget_sessionexpiry]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_SessionExpiry(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pSessionExpiry := input_pSessionExpiry)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2640](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2640) · [core_mqtt_serializer.h:2641](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2641)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_37af41d7ad40d16b).
+
+- [`net\mqtt\MQTT_GetConnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L22855)
+
+  @[declare_mqtt_getconnectpacketsize]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_GetConnectPacketSize(pConnectInfo := input_pConnectInfo; pWillInfo := input_pWillInfo; pConnectProperties := input_pConnectProperties; pWillProperties := input_pWillProperties; pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:860](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L860) · [core_mqtt_serializer.h:861](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L861)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_1c723857b704eeea).
+
+- [`net\mqtt\MQTT_GetDisconnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L23191)
+
+  @[declare_mqtt_getdisconnectpacketsize]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(pDisconnectProperties := input_pDisconnectProperties; pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize; maxPacketSize := input_maxPacketSize; pReasonCode := input_pReasonCode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1579](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1579) · [core_mqtt_serializer.h:1580](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1580)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_1c3e6a9551739f29).
 
 ### State preparation and reset
 
@@ -75,7 +348,21 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `pConnectProperties` is a mutable MQTTConnectionProperties_t; MQTT_InitConnect sets its initial values.
 
-- [`net\mqtt\MQTT_InitConnect`](../../docs/core_catalog/bindings/net.lm2#L30350)
+- [`net\mqtt\MQTT_InitConnect`](../../docs/core_catalog/bindings/net.lm2#L24283)
+
+  @[declare_mqtt_initconnect]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_InitConnect(pConnectProperties := input_pConnectProperties)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1981](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1981) · [core_mqtt_serializer.h:1982](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1982)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_113d7732d9142bd0).
 
 <a id="purpose-security"></a>
 ## Authentication and secure channel
@@ -88,10 +375,69 @@ Set the client identifier, credentials and TLS settings before connecting.
 | `authData`, `authDataLength`, `authMethod`, `authMethodLength` | Authentication data and method name are supplied with separate byte lengths. |
 | `pAuthData`, `pAuthDataLen`, `pAuthMethod`, `pAuthMethodLen` | Output pointers and lengths receive the authentication data and method name from the property; text is returned together with its length. |
 
-- [`net\mqtt\MQTTPropAdd_AuthData`](../../docs/core_catalog/bindings/net.lm2#L29777)
-- [`net\mqtt\MQTTPropAdd_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L29790)
-- [`net\mqtt\MQTTPropGet_AuthData`](../../docs/core_catalog/bindings/net.lm2#L30517)
-- [`net\mqtt\MQTTPropGet_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L30530)
+- [`net\mqtt\MQTTPropAdd_AuthData`](../../docs/core_catalog/bindings/net.lm2#L24005)
+
+  @[declare_mqttpropadd_authdata]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_AuthData(pPropertyBuilder := input_pPropertyBuilder; authData := input_authData; authDataLength := input_authDataLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2274](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2274) · [core_mqtt_serializer.h:2275](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2275)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_9590823e0c0b715a).
+
+- [`net\mqtt\MQTTPropAdd_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L24021)
+
+  @[declare_mqttpropadd_authmethod]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_AuthMethod(pPropertyBuilder := input_pPropertyBuilder; authMethod := input_authMethod; authMethodLength := input_authMethodLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2250](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2250) · [core_mqtt_serializer.h:2251](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2251)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_d36690a449e2d66d).
+
+- [`net\mqtt\MQTTPropGet_AuthData`](../../docs/core_catalog/bindings/net.lm2#L23208)
+
+  @[declare_mqttpropget_authdata]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_AuthData(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pAuthData := input_pAuthData; pAuthDataLen := input_pAuthDataLen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2891](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2891) · [core_mqtt_serializer.h:2892](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2892)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_f5d4a3ead5ec06ac).
+
+- [`net\mqtt\MQTTPropGet_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L23224)
+
+  @[declare_mqttpropget_authmethod]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_AuthMethod(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pAuthMethod := input_pAuthMethod; pAuthMethodLen := input_pAuthMethodLen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2873](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2873) · [core_mqtt_serializer.h:2874](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2874)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_66dfc5b4549f9771).
 
 <a id="purpose-subscription"></a>
 ## Subscriptions
@@ -105,16 +451,165 @@ A subscription associates a topic filter with message delivery; unsubscribe remo
 | `subscriptionId`, `pSubscriptionId`, `currentIndex`, `isSubscriptionIdAvailable` | subscriptionId is added to the properties; Get returns it through pSubscriptionId and advances currentIndex. isSubscriptionIdAvailable states whether the server supports these identifiers. |
 | `pRemainingLength`, `pPacketSize`, `remainingLength`, `maxPacketSize`, `pFixedBuffer` | Get calculates Remaining Length and total byte size under maxPacketSize; Serialize takes the calculated remainingLength and writes the packet to pFixedBuffer. |
 
-- [`net\mqtt\MQTTPropAdd_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L30163)
-- [`net\mqtt\MQTTPropGet_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L30753)
-- [`net\mqtt\MQTT_GetSubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L29951)
-- [`net\mqtt\MQTT_GetUnsubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L29966)
-- [`net\mqtt\MQTT_SerializeSubscribe`](../../docs/core_catalog/bindings/net.lm2#L29997)
-- [`net\mqtt\MQTT_SerializeUnsubscribe`](../../docs/core_catalog/bindings/net.lm2#L30012)
-- [`net\mqtt\MQTT_Subscribe`](../../docs/core_catalog/bindings/net.lm2#L29857)
-- [`net\mqtt\MQTT_Unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L29862)
-- [`net\mqtt\MQTT_ValidateSubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L29563)
-- [`net\mqtt\MQTT_ValidateUnsubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L30488)
+- [`net\mqtt\MQTTPropAdd_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L24201)
+
+  @[declare_mqttpropadd_subscriptionid]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_SubscriptionId(pPropertyBuilder := input_pPropertyBuilder; subscriptionId := input_subscriptionId; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2073](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2073) · [core_mqtt_serializer.h:2074](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2074)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_f2eeb239943134d3).
+
+- [`net\mqtt\MQTTPropGet_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L23157)
+
+  @[declare_mqttpropget_subscriptionid]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_SubscriptionId(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pSubscriptionId := input_pSubscriptionId)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2992](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2992) · [core_mqtt_serializer.h:2993](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2993)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_c647db9401085c99).
+
+- [`net\mqtt\MQTT_GetSubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L23701)
+
+  @[declare_mqtt_getsubscribepacketsize]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_GetSubscribePacketSize(pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; pSubscribeProperties := input_pSubscribeProperties; pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize; maxPacketSize := input_maxPacketSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1006](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1006) · [core_mqtt_serializer.h:1007](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1007)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_9a79bd3e8d2cd692).
+
+- [`net\mqtt\MQTT_GetUnsubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L23721)
+
+  @[declare_mqtt_getunsubscribepacketsize]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_GetUnsubscribePacketSize(pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; pUnsubscribeProperties := input_pUnsubscribeProperties; pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize; maxPacketSize := input_maxPacketSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1146](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1146) · [core_mqtt_serializer.h:1147](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1147)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_a7215df37926e9d2).
+
+- [`net\mqtt\MQTT_SerializeSubscribe`](../../docs/core_catalog/bindings/net.lm2#L23660)
+
+  @[declare_mqtt_serializesubscribe]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_SerializeSubscribe(pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; pSubscribeProperties := input_pSubscribeProperties; packetId := input_packetId; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1081](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1081) · [core_mqtt_serializer.h:1082](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1082)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_265485ba9a9cc30f).
+
+- [`net\mqtt\MQTT_SerializeUnsubscribe`](../../docs/core_catalog/bindings/net.lm2#L23680)
+
+  @[declare_mqtt_serializeunsubscribe]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_SerializeUnsubscribe(pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; pUnsubscribeProperties := input_pUnsubscribeProperties; packetId := input_packetId; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1231](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1231) · [core_mqtt_serializer.h:1232](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1232)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_c4646e035c9f179a).
+
+- [`net\mqtt\MQTT_Subscribe`](../../docs/core_catalog/bindings/net.lm2#L23893)
+
+  @[declare_mqtt_subscribe]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_Subscribe(pContext := input_pContext; pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; packetId := input_packetId; pPropertyBuilder := input_pPropertyBuilder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:972](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L972) · [core_mqtt.h:974](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L974)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_03699fb2de384032).
+
+- [`net\mqtt\MQTT_Unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L23903)
+
+  @[declare_mqtt_unsubscribe]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_Unsubscribe(pContext := input_pContext; pSubscriptionList := input_pSubscriptionList; subscriptionCount := input_subscriptionCount; packetId := input_packetId; pPropertyBuilder := input_pPropertyBuilder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:1168](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1168) · [core_mqtt.h:1169](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1169)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_24bb9501aa341744).
+
+- [`net\mqtt\MQTT_ValidateSubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L22813)
+
+  @[declare_mqtt_validatesubscribeproperties]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_ValidateSubscribeProperties(isSubscriptionIdAvailable := input_isSubscriptionIdAvailable; propBuilder := input_propBuilder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2476](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2476) · [core_mqtt_serializer.h:2477](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2477)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_b0dfb4fc79c2b83c).
+
+- [`net\mqtt\MQTT_ValidateUnsubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L22738)
+
+  @[declare_mqtt_validateunsubscribeproperties]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(pPropertyBuilder := input_pPropertyBuilder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:3106](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3106) · [core_mqtt_serializer.h:3107](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3107)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_3e23495357a397c9).
 
 <a id="purpose-messages"></a>
 ## Publishing and messages
@@ -134,24 +629,315 @@ The following methods operate on the selected family’s state and data.
 | `opType`, `qos`, `pCursor`, `pNewState` | opType and qos select a state transition; pNewState receives the new state. pCursor holds the position while enumerating publications to resend. |
 | `remainingLength`, `pFixedBuffer`, `pBuffer`, `pHeaderSize`, `headerSize`, `pHeader`, `set` | Serialization writes to pFixedBuffer/pBuffer using calculated Remaining Length; pHeaderSize/headerSize returns the header byte length. pHeader is a mutable header and set enables or clears DUP. |
 
-- [`net\mqtt\MQTTPropAdd_MessageExpiry`](../../docs/core_catalog/bindings/net.lm2#L30139)
-- [`net\mqtt\MQTTPropAdd_PayloadFormat`](../../docs/core_catalog/bindings/net.lm2#L29601)
-- [`net\mqtt\MQTTPropAdd_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L29842)
-- [`net\mqtt\MQTTPropAdd_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L30114)
-- [`net\mqtt\MQTTPropAdd_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L30102)
-- [`net\mqtt\MQTT_CalculateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L30269)
-- [`net\mqtt\MQTT_DeserializePublish`](../../docs/core_catalog/bindings/net.lm2#L29670)
-- [`net\mqtt\MQTT_MatchTopic`](../../docs/core_catalog/bindings/net.lm2#L29981) — A utility function that determines whether the passed topic filter and topic name match according to the MQTT 5.0 protocol specification.
-- [`net\mqtt\MQTT_Publish`](../../docs/core_catalog/bindings/net.lm2#L29876)
-- [`net\mqtt\MQTT_PublishToResend`](../../docs/core_catalog/bindings/net.lm2#L30440)
-- [`net\mqtt\MQTT_SerializePublish`](../../docs/core_catalog/bindings/net.lm2#L29907)
-- [`net\mqtt\MQTT_SerializePublishHeader`](../../docs/core_catalog/bindings/net.lm2#L29892)
-- [`net\mqtt\MQTT_SerializePublishHeaderWithoutTopic`](../../docs/core_catalog/bindings/net.lm2#L30202)
-- [`net\mqtt\MQTT_UpdateDuplicatePublishFlag`](../../docs/core_catalog/bindings/net.lm2#L29588)
-- [`net\mqtt\MQTT_UpdateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L30063)
-- [`net\mqtt\MQTT_ValidatePublishAckProperties`](../../docs/core_catalog/bindings/net.lm2#L30483)
-- [`net\mqtt\MQTT_ValidatePublishParams`](../../docs/core_catalog/bindings/net.lm2#L30232)
-- [`net\mqtt\MQTT_ValidatePublishProperties`](../../docs/core_catalog/bindings/net.lm2#L30245)
+- [`net\mqtt\MQTTPropAdd_MessageExpiry`](../../docs/core_catalog/bindings/net.lm2#L24173)
+
+  @[declare_mqttpropadd_messageexpiry]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_MessageExpiry(pPropertyBuilder := input_pPropertyBuilder; messageExpiry := input_messageExpiry; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2319](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2319) · [core_mqtt_serializer.h:2320](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2320)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_2c930bdfdfc96837).
+
+- [`net\mqtt\MQTTPropAdd_PayloadFormat`](../../docs/core_catalog/bindings/net.lm2#L23960)
+
+  @[declare_mqttpropadd_payloadformat]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_PayloadFormat(pPropertyBuilder := input_pPropertyBuilder; payloadFormat := input_payloadFormat; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2297](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2297) · [core_mqtt_serializer.h:2298](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2298)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_b7dfa846bf6e3535).
+
+- [`net\mqtt\MQTTPropAdd_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L24069)
+
+  @[declare_mqttpropadd_responsetopic]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_ResponseTopic(pPropertyBuilder := input_pPropertyBuilder; responseTopic := input_responseTopic; responseTopicLength := input_responseTopicLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2386](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2386) · [core_mqtt_serializer.h:2387](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2387)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_62aad1d266c3c4bf).
+
+- [`net\mqtt\MQTTPropAdd_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L24144)
+
+  @[declare_mqttpropadd_topicalias]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_TopicAlias(pPropertyBuilder := input_pPropertyBuilder; topicAlias := input_topicAlias; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2363](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2363) · [core_mqtt_serializer.h:2364](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2364)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_ad3351b550a5c591).
+
+- [`net\mqtt\MQTTPropAdd_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L24130)
+
+  @[declare_mqttpropadd_topicaliasmax]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_TopicAliasMax(pPropertyBuilder := input_pPropertyBuilder; topicAliasMax := input_topicAliasMax; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2183](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2183) · [core_mqtt_serializer.h:2184](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2184)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_c776ab01a844035e).
+
+- [`net\mqtt\MQTT_CalculateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L22785)
+
+  DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_CalculateStatePublish(opType := input_opType; qos := input_qos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_state.h:96](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L96) · [core_mqtt_state.h:100](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L100)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_a4fb5bb74c01c85d).
+
+- [`net\mqtt\MQTT_DeserializePublish`](../../docs/core_catalog/bindings/net.lm2#L23001)
+
+  @[declare_mqtt_deserializepublish]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_DeserializePublish(pIncomingPacket := input_pIncomingPacket; pPacketId := input_pPacketId; pPublishInfo := input_pPublishInfo; propBuffer := input_propBuffer; maxPacketSize := input_maxPacketSize; topicAliasMax := input_topicAliasMax)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1785](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1785) · [core_mqtt_serializer.h:1786](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1786)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_69ffa011f7f90bc5).
+
+- [`net\mqtt\MQTT_MatchTopic`](../../docs/core_catalog/bindings/net.lm2#L23759)
+
+  A utility function that determines whether the passed topic filter and topic name match according to the MQTT 5.0 protocol specification.
+
+  **Result:** Returns one of the following:
+  - #MQTTBadParameter, if any of the input parameters is invalid.
+  - #MQTTSuccess, if the matching operation was performed.
+
+  Example
+
+  **Upstream example:**
+
+  ```c
+
+  // Variables used in this example.
+  const char * pTopic = "topic/match/1";
+  const char * pFilter = "topic/#";
+  MQTTStatus_t status = MQTTSuccess;
+  bool match = false;
+
+  status = MQTT_MatchTopic( pTopic, strlen( pTopic ), pFilter, strlen( pFilter ), &match );
+  // Our parameters were valid, so this will return success.
+  assert( status == MQTTSuccess );
+
+  // For this specific example, we already know this value is true. This
+  // check is placed here as an example for use with variable topic names.
+  if( match )
+  {
+       // Application can decide what to do with the matching topic name.
+  }
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Source: [core_mqtt.h:1383](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1383) · [core_mqtt.h:1431](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1431)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_629031c47f1f59fa).
+
+- [`net\mqtt\MQTT_Publish`](../../docs/core_catalog/bindings/net.lm2#L23874)
+
+  @[declare_mqtt_publish]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_Publish(pContext := input_pContext; pPublishInfo := input_pPublishInfo; packetId := input_packetId; pPropertyBuilder := input_pPropertyBuilder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:1052](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1052) · [core_mqtt.h:1053](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1053)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_e77f66c41ce981fa).
+
+- [`net\mqtt\MQTT_PublishToResend`](../../docs/core_catalog/bindings/net.lm2#L22902)
+
+  @[declare_mqtt_publishtoresend]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_PublishToResend(pMqttContext := input_pMqttContext; pCursor := input_pCursor)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_state.h:283](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L283) · [core_mqtt_state.h:284](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L284)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_c7ab69fbaf6e928b).
+
+- [`net\mqtt\MQTT_SerializePublish`](../../docs/core_catalog/bindings/net.lm2#L23599)
+
+  @[declare_mqtt_serializepublish]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_SerializePublish(pPublishInfo := input_pPublishInfo; pPublishProperties := input_pPublishProperties; packetId := input_packetId; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1374](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1374) · [core_mqtt_serializer.h:1375](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1375)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_6aa76bec08a441b6).
+
+- [`net\mqtt\MQTT_SerializePublishHeader`](../../docs/core_catalog/bindings/net.lm2#L23639)
+
+  @[declare_mqtt_serializepublishheader]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_SerializePublishHeader(pPublishInfo := input_pPublishInfo; pPublishProperties := input_pPublishProperties; packetId := input_packetId; remainingLength := input_remainingLength; pFixedBuffer := input_pFixedBuffer; pHeaderSize := input_pHeaderSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1479](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1479) · [core_mqtt_serializer.h:1480](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1480)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_ea8ea10bc5c8b4b6).
+
+- [`net\mqtt\MQTT_SerializePublishHeaderWithoutTopic`](../../docs/core_catalog/bindings/net.lm2#L23580)
+
+  @[declare_mqtt_serializepublishheaderwithouttopic]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_SerializePublishHeaderWithoutTopic(pPublishInfo := input_pPublishInfo; remainingLength := input_remainingLength; pBuffer := input_pBuffer; headerSize := input_headerSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1395](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1395) · [core_mqtt_serializer.h:1396](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1396)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_938530d19bceb4f7).
+
+- [`net\mqtt\MQTT_UpdateDuplicatePublishFlag`](../../docs/core_catalog/bindings/net.lm2#L24260)
+
+  @[declare_mqtt_updateduplicatepublishflag]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_UpdateDuplicatePublishFlag(pHeader := input_pHeader; set := input_set)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1963](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1963) · [core_mqtt_serializer.h:1964](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1964)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_bcd4ef9be2a65be0).
+
+- [`net\mqtt\MQTT_UpdateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L22889)
+
+  DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_UpdateStatePublish(pMqttContext := input_pMqttContext; packetId := input_packetId; opType := input_opType; qos := input_qos; pNewState := input_pNewState)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_state.h:118](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L118) · [core_mqtt_state.h:122](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L122)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_1e182755fee5f5cd).
+
+- [`net\mqtt\MQTT_ValidatePublishAckProperties`](../../docs/core_catalog/bindings/net.lm2#L22732)
+
+  @[declare_mqtt_validatepublishackproperties]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(pPropertyBuilder := input_pPropertyBuilder)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:3094](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3094) · [core_mqtt_serializer.h:3095](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3095)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_d0381a9f9e922e05).
+
+- [`net\mqtt\MQTT_ValidatePublishParams`](../../docs/core_catalog/bindings/net.lm2#L23618)
+
+  @[declare_mqtt_validatepublishparams]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_ValidatePublishParams(pPublishInfo := input_pPublishInfo; retainAvailable := input_retainAvailable; maxQos := input_maxQos; topicAlias := input_topicAlias; maxPacketSize := input_maxPacketSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:3078](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3078) · [core_mqtt_serializer.h:3079](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3079)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_b41a2e035354b90f).
+
+- [`net\mqtt\MQTT_ValidatePublishProperties`](../../docs/core_catalog/bindings/net.lm2#L23789)
+
+  @[declare_mqtt_validatepublishproperties]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_ValidatePublishProperties(serverTopicAliasMax := input_serverTopicAliasMax; propBuilder := input_propBuilder; topicAlias := input_topicAlias)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:3035](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3035) · [core_mqtt_serializer.h:3036](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3036)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_3be22df7f6a27719).
 
 ### State and parameter queries
 
@@ -163,12 +949,101 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `pMessageExpiry`, `pPayloadFormat`, `pResponseTopic`, `pResponseTopicLength`, `pTopicAlias`, `pTopicAliasMax` | Outputs receive message lifetime in seconds, format indicator, response topic with byte length, topic alias, or its maximum value. |
 | `pPublishInfo`, `pPublishProperties`, `pRemainingLength`, `pPacketSize`, `maxPacketSize` | Publication information and properties are size-calculation inputs; pointers receive Remaining Length and total size. maxPacketSize is the byte limit. |
 
-- [`net\mqtt\MQTTPropGet_MessageExpiryInterval`](../../docs/core_catalog/bindings/net.lm2#L30605)
-- [`net\mqtt\MQTTPropGet_PayloadFormatIndicator`](../../docs/core_catalog/bindings/net.lm2#L30617)
-- [`net\mqtt\MQTTPropGet_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L30668)
-- [`net\mqtt\MQTTPropGet_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L30765)
-- [`net\mqtt\MQTTPropGet_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L30777)
-- [`net\mqtt\MQTT_GetPublishPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29717)
+- [`net\mqtt\MQTTPropGet_MessageExpiryInterval`](../../docs/core_catalog/bindings/net.lm2#L23129)
+
+  @[declare_mqttpropget_messageexpiryinterval]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_MessageExpiryInterval(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pMessageExpiry := input_pMessageExpiry)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2924](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2924) · [core_mqtt_serializer.h:2925](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2925)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_6c4768da95a75b52).
+
+- [`net\mqtt\MQTTPropGet_PayloadFormatIndicator`](../../docs/core_catalog/bindings/net.lm2#L23439)
+
+  @[declare_mqttpropget_payloadformatindicator]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_PayloadFormatIndicator(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pPayloadFormat := input_pPayloadFormat)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2908](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2908) · [core_mqtt_serializer.h:2909](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2909)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_8b36683648f32e7d).
+
+- [`net\mqtt\MQTTPropGet_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L23320)
+
+  @[declare_mqttpropget_responsetopic]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_ResponseTopic(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pResponseTopic := input_pResponseTopic; pResponseTopicLength := input_pResponseTopicLength)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2957](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2957) · [core_mqtt_serializer.h:2958](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2958)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_718501402e74148a).
+
+- [`net\mqtt\MQTTPropGet_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L23410)
+
+  @[declare_mqttpropget_topicalias]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_TopicAlias(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pTopicAlias := input_pTopicAlias)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2940](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2940) · [core_mqtt_serializer.h:2941](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2941)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_51b14ea12f0a4d41).
+
+- [`net\mqtt\MQTTPropGet_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L23396)
+
+  @[declare_mqttpropget_topicaliasmax]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_TopicAliasMax(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pTopicAliasMax := input_pTopicAliasMax)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2738](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2738) · [core_mqtt_serializer.h:2739](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2739)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_50ab2678c1a342fa).
+
+- [`net\mqtt\MQTT_GetPublishPacketSize`](../../docs/core_catalog/bindings/net.lm2#L23563)
+
+  @[declare_mqtt_getpublishpacketsize]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_GetPublishPacketSize(pPublishInfo := input_pPublishInfo; pPublishProperties := input_pPublishProperties; pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize; maxPacketSize := input_maxPacketSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1299](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1299) · [core_mqtt_serializer.h:1300](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1300)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_61316868c9086e7e).
 
 <a id="purpose-configuration"></a>
 ## Properties, callbacks and diagnostics
@@ -189,29 +1064,419 @@ The following methods operate on the selected family’s state and data.
 | `pBuffer`, `pIndex`, `pFixedBuffer`, `pAllocatedMem`, `pVec` | ProcessIncomingPacketTypeAndLength reads pBuffer up to the pIndex boundary and fills pIncomingPacket. Serialization writes pFixedBuffer; SerializeMQTTVec concatenates pVec spans into preallocated pAllocatedMem. |
 | `state`, `status` | Publication state or status code whose textual description is returned. |
 
-- [`net\mqtt\MQTTPropAdd_ContentType`](../../docs/core_catalog/bindings/net.lm2#L29803)
-- [`net\mqtt\MQTTPropAdd_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L29816)
-- [`net\mqtt\MQTTPropAdd_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L30127)
-- [`net\mqtt\MQTTPropAdd_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L29829)
-- [`net\mqtt\MQTTPropAdd_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L30090)
-- [`net\mqtt\MQTTPropAdd_RequestProbInfo`](../../docs/core_catalog/bindings/net.lm2#L29613)
-- [`net\mqtt\MQTTPropAdd_RequestRespInfo`](../../docs/core_catalog/bindings/net.lm2#L29625)
-- [`net\mqtt\MQTTPropAdd_UserProp`](../../docs/core_catalog/bindings/net.lm2#L30837)
-- [`net\mqtt\MQTT_CalculateStateAck`](../../docs/core_catalog/bindings/net.lm2#L30281)
-- [`net\mqtt\MQTT_DeserializeAck`](../../docs/core_catalog/bindings/net.lm2#L30416)
-- [`net\mqtt\MQTT_DeserializeConnAck`](../../docs/core_catalog/bindings/net.lm2#L30429)
-- [`net\mqtt\MQTT_Ping`](../../docs/core_catalog/bindings/net.lm2#L30370)
-- [`net\mqtt\MQTT_ProcessIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L30325)
-- [`net\mqtt\MQTT_PubrelToResend`](../../docs/core_catalog/bindings/net.lm2#L30452)
-- [`net\mqtt\MQTT_RemoveStateRecord`](../../docs/core_catalog/bindings/net.lm2#L30035)
-- [`net\mqtt\MQTT_ReserveState`](../../docs/core_catalog/bindings/net.lm2#L30048)
-- [`net\mqtt\MQTT_SerializeAck`](../../docs/core_catalog/bindings/net.lm2#L30217)
-- [`net\mqtt\MQTT_SerializeMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L30313)
-- [`net\mqtt\MQTT_SerializePingreq`](../../docs/core_catalog/bindings/net.lm2#L30402)
-- [`net\mqtt\MQTT_SkipNextProperty`](../../docs/core_catalog/bindings/net.lm2#L30504) — Skip the next property in the property builder without extracting its value.
-- [`net\mqtt\MQTT_State_strerror`](../../docs/core_catalog/bindings/net.lm2#L30291)
-- [`net\mqtt\MQTT_Status_strerror`](../../docs/core_catalog/bindings/net.lm2#L30301)
-- [`net\mqtt\MQTT_UpdateStateAck`](../../docs/core_catalog/bindings/net.lm2#L30077)
+- [`net\mqtt\MQTTPropAdd_ContentType`](../../docs/core_catalog/bindings/net.lm2#L24037)
+
+  @[declare_mqttpropadd_contenttype]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_ContentType(pPropertyBuilder := input_pPropertyBuilder; contentType := input_contentType; contentTypeLength := input_contentTypeLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2433](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2433) · [core_mqtt_serializer.h:2434](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2434)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_2a3ca48202837f0b).
+
+- [`net\mqtt\MQTTPropAdd_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L24101)
+
+  @[declare_mqttpropadd_correlationdata]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_CorrelationData(pPropertyBuilder := input_pPropertyBuilder; pCorrelationData := input_pCorrelationData; correlationLength := input_correlationLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2409](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2409) · [core_mqtt_serializer.h:2410](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2410)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_d743d891e5e74115).
+
+- [`net\mqtt\MQTTPropAdd_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L24159)
+
+  @[declare_mqttpropadd_maxpacketsize]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(pPropertyBuilder := input_pPropertyBuilder; maxPacketSize := input_maxPacketSize; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2161](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2161) · [core_mqtt_serializer.h:2162](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2162)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_8ff26d4df14604b6).
+
+- [`net\mqtt\MQTTPropAdd_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L24053)
+
+  @[declare_mqttpropadd_reasonstring]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_ReasonString(pPropertyBuilder := input_pPropertyBuilder; pReasonString := input_pReasonString; reasonStringLength := input_reasonStringLength; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2457](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2457) · [core_mqtt_serializer.h:2458](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2458)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_a6358408d2ebaee5).
+
+- [`net\mqtt\MQTTPropAdd_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L24116)
+
+  @[declare_mqttpropadd_receivemax]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_ReceiveMax(pPropertyBuilder := input_pPropertyBuilder; receiveMax := input_receiveMax; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2139](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2139) · [core_mqtt_serializer.h:2140](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2140)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_2f2fc5cf39ceddfb).
+
+- [`net\mqtt\MQTTPropAdd_RequestProbInfo`](../../docs/core_catalog/bindings/net.lm2#L23974)
+
+  @[declare_mqttpropadd_requestprobinfo]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_RequestProbInfo(pPropertyBuilder := input_pPropertyBuilder; requestProblemInfo := input_requestProblemInfo; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2227](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2227) · [core_mqtt_serializer.h:2228](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2228)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_b537bf9daa59358a).
+
+- [`net\mqtt\MQTTPropAdd_RequestRespInfo`](../../docs/core_catalog/bindings/net.lm2#L23988)
+
+  @[declare_mqttpropadd_requestrespinfo]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_RequestRespInfo(pPropertyBuilder := input_pPropertyBuilder; requestResponseInfo := input_requestResponseInfo; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2205](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2205) · [core_mqtt_serializer.h:2206](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2206)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_0e6d8357c5b44597).
+
+- [`net\mqtt\MQTTPropAdd_UserProp`](../../docs/core_catalog/bindings/net.lm2#L24084)
+
+  @[declare_mqttpropadd_userprop]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropAdd_UserProp(pPropertyBuilder := input_pPropertyBuilder; userProperty := input_userProperty; pOptionalMqttPacketType := input_pOptionalMqttPacketType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2095](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2095) · [core_mqtt_serializer.h:2096](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2096)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_30ec8b5e42c644d0).
+
+- [`net\mqtt\MQTT_CalculateStateAck`](../../docs/core_catalog/bindings/net.lm2#L22772)
+
+  DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_CalculateStateAck(packetType := input_packetType; opType := input_opType; qos := input_qos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_state.h:158](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L158) · [core_mqtt_state.h:162](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L162)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_7c8d14d19559ee84).
+
+- [`net\mqtt\MQTT_DeserializeAck`](../../docs/core_catalog/bindings/net.lm2#L23066)
+
+  @[declare_mqtt_deserializeack]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_DeserializeAck(pIncomingPacket := input_pIncomingPacket; pPacketId := input_pPacketId; pReasonCode := input_pReasonCode; pPropBuffer := input_pPropBuffer; pConnectProperties := input_pConnectProperties)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1837](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1837) · [core_mqtt_serializer.h:1838](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1838)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_9364256606c4f124).
+
+- [`net\mqtt\MQTT_DeserializeConnAck`](../../docs/core_catalog/bindings/net.lm2#L23083)
+
+  @[declare_mqtt_deserializeconnack]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_DeserializeConnAck(pIncomingPacket := input_pIncomingPacket; pSessionPresent := input_pSessionPresent; pPropBuffer := input_pPropBuffer; pConnectProperties := input_pConnectProperties)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1857](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1857) · [core_mqtt_serializer.h:1858](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1858)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_c2e44f110d6ae810).
+
+- [`net\mqtt\MQTT_Ping`](../../docs/core_catalog/bindings/net.lm2#L24294)
+
+  @[declare_mqtt_ping]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_Ping(pContext := input_pContext)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:1094](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1094) · [core_mqtt.h:1095](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1095)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_a331a14a130a92ab).
+
+- [`net\mqtt\MQTT_ProcessIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L23774)
+
+  @[declare_mqtt_processincomingpackettypeandlength]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_ProcessIncomingPacketTypeAndLength(pBuffer := input_pBuffer; pIndex := input_pIndex; pIncomingPacket := input_pIncomingPacket)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1948](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1948) · [core_mqtt_serializer.h:1949](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1949)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_c7d4d4533a225913).
+
+- [`net\mqtt\MQTT_PubrelToResend`](../../docs/core_catalog/bindings/net.lm2#L22961)
+
+  DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_PubrelToResend(pMqttContext := input_pMqttContext; pCursor := input_pCursor; pState := input_pState)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_state.h:208](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L208) · [core_mqtt_state.h:212](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L212)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_33f9218425ddcd0c).
+
+- [`net\mqtt\MQTT_RemoveStateRecord`](../../docs/core_catalog/bindings/net.lm2#L22946)
+
+  DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_RemoveStateRecord(pMqttContext := input_pMqttContext; packetId := input_packetId)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_state.h:139](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L139) · [core_mqtt_state.h:143](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L143)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_e79566c946346920).
+
+- [`net\mqtt\MQTT_ReserveState`](../../docs/core_catalog/bindings/net.lm2#L22870)
+
+  DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_ReserveState(pMqttContext := input_pMqttContext; packetId := input_packetId; qos := input_qos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_state.h:77](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L77) · [core_mqtt_state.h:81](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L81)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_25cd881128422a01).
+
+- [`net\mqtt\MQTT_SerializeAck`](../../docs/core_catalog/bindings/net.lm2#L22980)
+
+  @[declare_mqtt_serializeack]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_SerializeAck(pFixedBuffer := input_pFixedBuffer; packetType := input_packetType; packetId := input_packetId; pAckProperties := input_pAckProperties; pReasonCode := input_pReasonCode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1534](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1534) · [core_mqtt_serializer.h:1535](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1535)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_444d9d9c84ecc699).
+
+- [`net\mqtt\MQTT_SerializeMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L24272)
+
+  @[declare_mqtt_serializemqttvec]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_SerializeMQTTVec(pAllocatedMem := input_pAllocatedMem; pVec := input_pVec)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:1664](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1664) · [core_mqtt.h:1665](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1665)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_27b90dde8054491a).
+
+- [`net\mqtt\MQTT_SerializePingreq`](../../docs/core_catalog/bindings/net.lm2#L22721)
+
+  @[declare_mqtt_serializepingreq]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_SerializePingreq(pFixedBuffer := input_pFixedBuffer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1714](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1714) · [core_mqtt_serializer.h:1715](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1715)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_0689370d10704bef).
+
+- [`net\mqtt\MQTT_SkipNextProperty`](../../docs/core_catalog/bindings/net.lm2#L23100)
+
+  Skip the next property in the property builder without extracting its value.
+
+  **Result:** #MQTTSuccess if the property is successfully skipped;
+  #MQTTBadParameter if parameters are invalid, property ID is unknown, or
+  the property data extends beyond the buffer bounds;
+  #MQTTEndOfProperties if currentIndex is already at or past the end of properties.
+
+  Example
+
+  **Upstream example:**
+
+  ```c
+
+  // Variables used in this example.
+  MQTTStatus_t status;
+  MQTTPropBuilder_t propertyBuilder = { 0 };
+  size_t currentIndex = 0;
+  uint8_t propertyType;
+
+  // Initialize property builder with received properties
+  // (initialization details out of scope for this example)
+  initializePropertyBuilder( &propertyBuilder );
+
+  // Iterate through all properties
+  while( currentIndex < propertyBuilder.currentIndex )
+  {
+      // Get the property type at current position
+      status = MQTT_GetNextPropertyType( &propertyBuilder, &currentIndex, &propertyType );
+
+      if( status != MQTTSuccess )
+      {
+          break;
+      }
+
+      // Only extract user properties, skip all others
+      if( propertyType == MQTT_USER_PROPERTY_ID )
+      {
+          MQTTUserProperty_t userProp;
+          status = MQTTPropGet_UserProp( &propertyBuilder, &currentIndex, &userProp );
+          // Process user property...
+      }
+      else
+      {
+          // Skip this property
+          status = MQTT_SkipNextProperty( &propertyBuilder, &currentIndex );
+      }
+
+      if( status != MQTTSuccess )
+      {
+          break;
+      }
+  }
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Source: [core_mqtt_serializer.h:2545](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2545) · [core_mqtt_serializer.h:2611](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2611)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_4d65f54fae9159ac).
+
+- [`net\mqtt\MQTT_State_strerror`](../../docs/core_catalog/bindings/net.lm2#L22688)
+
+  DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_State_strerror(state := input_state)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_state.h:297](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L297) · [core_mqtt_state.h:301](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L301)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_bda955c889a987e4).
+
+- [`net\mqtt\MQTT_Status_strerror`](../../docs/core_catalog/bindings/net.lm2#L22699)
+
+  @[declare_mqtt_status_strerror]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_Status_strerror(status := input_status)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:1633](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1633) · [core_mqtt.h:1634](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1634)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_e18f22aa6bc5b44f).
+
+- [`net\mqtt\MQTT_UpdateStateAck`](../../docs/core_catalog/bindings/net.lm2#L22921)
+
+  DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_UpdateStateAck(pMqttContext := input_pMqttContext; packetId := input_packetId; packetType := input_packetType; opType := input_opType; pNewState := input_pNewState)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_state.h:183](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L183) · [core_mqtt_state.h:187](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_state.h#L187)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_636a1cb2ae4111e0).
 
 ### State and parameter queries
 
@@ -226,48 +1491,416 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `pVec`, `pOutput`, `readFunc`, `pNetworkContext`, `pIncomingPacket` | pOutput receives the total byte length of pVec spans. readFunc reads the transport with pNetworkContext and fills pIncomingPacket type and length. |
 | `pContext`, `packetType`, `pSubackPacket`, `pUnsubackPacket`, `pPayloadStart`, `pPayloadSize` | pContext supplies the next packet ID; packetType selects a textual name. SUBACK/UNSUBACK parsing returns reason-code storage through pPayloadStart and its length through pPayloadSize. |
 
-- [`net\mqtt\MQTTPropGet_AssignedClientId`](../../docs/core_catalog/bindings/net.lm2#L30543)
-- [`net\mqtt\MQTTPropGet_ContentType`](../../docs/core_catalog/bindings/net.lm2#L30556)
-- [`net\mqtt\MQTTPropGet_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L30569)
-- [`net\mqtt\MQTTPropGet_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L30581)
-- [`net\mqtt\MQTTPropGet_MaxQos`](../../docs/core_catalog/bindings/net.lm2#L30593)
-- [`net\mqtt\MQTTPropGet_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L30630)
-- [`net\mqtt\MQTTPropGet_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L30642)
-- [`net\mqtt\MQTTPropGet_ResponseInfo`](../../docs/core_catalog/bindings/net.lm2#L30655)
-- [`net\mqtt\MQTTPropGet_RetainAvailable`](../../docs/core_catalog/bindings/net.lm2#L30680)
-- [`net\mqtt\MQTTPropGet_ServerKeepAlive`](../../docs/core_catalog/bindings/net.lm2#L30692)
-- [`net\mqtt\MQTTPropGet_ServerRef`](../../docs/core_catalog/bindings/net.lm2#L30705)
-- [`net\mqtt\MQTTPropGet_SharedSubAvailable`](../../docs/core_catalog/bindings/net.lm2#L30729)
-- [`net\mqtt\MQTTPropGet_SubsIdAvailable`](../../docs/core_catalog/bindings/net.lm2#L30741)
-- [`net\mqtt\MQTTPropGet_UserProp`](../../docs/core_catalog/bindings/net.lm2#L30789)
-- [`net\mqtt\MQTTPropGet_WildcardId`](../../docs/core_catalog/bindings/net.lm2#L30801)
-- [`net\mqtt\MQTT_GetAckPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29935)
-- [`net\mqtt\MQTT_GetBytesInMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L30872)
-- [`net\mqtt\MQTT_GetIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L29576)
-- [`net\mqtt\MQTT_GetNextPropertyType`](../../docs/core_catalog/bindings/net.lm2#L30813) — Get the property type at the current index in the property builder.
-- [`net\mqtt\MQTT_GetPacketId`](../../docs/core_catalog/bindings/net.lm2#L30365)
-- [`net\mqtt\MQTT_GetPacketTypeString`](../../docs/core_catalog/bindings/net.lm2#L30883) — Get a human-readable string representation of an MQTT packet type.
-- [`net\mqtt\MQTT_GetPingreqPacketSize`](../../docs/core_catalog/bindings/net.lm2#L30462)
-- [`net\mqtt\MQTT_GetSubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L30849)
-- [`net\mqtt\MQTT_GetUnsubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L30861)
+- [`net\mqtt\MQTTPropGet_AssignedClientId`](../../docs/core_catalog/bindings/net.lm2#L23240)
+
+  @[declare_mqttpropget_assignedclientid]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_AssignedClientId(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pClientId := input_pClientId; pClientIdLength := input_pClientIdLength)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2721](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2721) · [core_mqtt_serializer.h:2722](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2722)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_4df13b8cc858d3dd).
+
+- [`net\mqtt\MQTTPropGet_ContentType`](../../docs/core_catalog/bindings/net.lm2#L23256)
+
+  @[declare_mqttpropget_contenttype]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_ContentType(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pContentType := input_pContentType; pContentTypeLength := input_pContentTypeLength)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:3014](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3014) · [core_mqtt_serializer.h:3015](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3015)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_1bce9e276fbf2c61).
+
+- [`net\mqtt\MQTTPropGet_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L23272)
+
+  @[declare_mqttpropget_correlationdata]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_CorrelationData(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pCorrelationData := input_pCorrelationData; pCorrelationDataLength := input_pCorrelationDataLength)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2975](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2975) · [core_mqtt_serializer.h:2976](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2976)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_994fcabe5bca3fc0).
+
+- [`net\mqtt\MQTTPropGet_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L23115)
+
+  @[declare_mqttpropget_maxpacketsize]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_MaxPacketSize(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pMaxPacketSize := input_pMaxPacketSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2704](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2704) · [core_mqtt_serializer.h:2705](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2705)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_313dd111494ea9cf).
+
+- [`net\mqtt\MQTTPropGet_MaxQos`](../../docs/core_catalog/bindings/net.lm2#L23425)
+
+  @[declare_mqttpropget_maxqos]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_MaxQos(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pMaxQos := input_pMaxQos)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2672](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2672) · [core_mqtt_serializer.h:2673](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2673)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_afeb82016f0cac8d).
+
+- [`net\mqtt\MQTTPropGet_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L23288)
+
+  @[declare_mqttpropget_reasonstring]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_ReasonString(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pReasonString := input_pReasonString; pReasonStringLength := input_pReasonStringLength)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2755](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2755) · [core_mqtt_serializer.h:2756](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2756)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_af2ceab6c9c14cd1).
+
+- [`net\mqtt\MQTTPropGet_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L23368)
+
+  @[declare_mqttpropget_receivemax]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_ReceiveMax(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pReceiveMax := input_pReceiveMax)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2656](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2656) · [core_mqtt_serializer.h:2657](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2657)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_ceb36551d122890d).
+
+- [`net\mqtt\MQTTPropGet_ResponseInfo`](../../docs/core_catalog/bindings/net.lm2#L23304)
+
+  @[declare_mqttpropget_responseinfo]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_ResponseInfo(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pResponseInfo := input_pResponseInfo; pResponseInfoLength := input_pResponseInfoLength)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2837](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2837) · [core_mqtt_serializer.h:2838](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2838)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_7085adc8c382cab7).
+
+- [`net\mqtt\MQTTPropGet_RetainAvailable`](../../docs/core_catalog/bindings/net.lm2#L23453)
+
+  @[declare_mqttpropget_retainavailable]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_RetainAvailable(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pRetainAvailable := input_pRetainAvailable)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2688](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2688) · [core_mqtt_serializer.h:2689](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2689)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_4df11d3c4cb3970e).
+
+- [`net\mqtt\MQTTPropGet_ServerKeepAlive`](../../docs/core_catalog/bindings/net.lm2#L23382)
+
+  @[declare_mqttpropget_serverkeepalive]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_ServerKeepAlive(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pServerKeepAlive := input_pServerKeepAlive)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2820](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2820) · [core_mqtt_serializer.h:2821](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2821)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_de796e6810948947).
+
+- [`net\mqtt\MQTTPropGet_ServerRef`](../../docs/core_catalog/bindings/net.lm2#L23336)
+
+  @[declare_mqttpropget_serverref]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_ServerRef(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pServerRef := input_pServerRef; pServerRefLength := input_pServerRefLength)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2855](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2855) · [core_mqtt_serializer.h:2856](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2856)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_fa824fe3a138a975).
+
+- [`net\mqtt\MQTTPropGet_SharedSubAvailable`](../../docs/core_catalog/bindings/net.lm2#L23467)
+
+  @[declare_mqttpropget_sharedsubavailable]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_SharedSubAvailable(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pSharedSubAvailable := input_pSharedSubAvailable)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2804](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2804) · [core_mqtt_serializer.h:2805](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2805)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_223da0a4e30d4087).
+
+- [`net\mqtt\MQTTPropGet_SubsIdAvailable`](../../docs/core_catalog/bindings/net.lm2#L23481)
+
+  @[declare_mqttpropget_subsidavailable]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_SubsIdAvailable(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pSubsIdAvailable := input_pSubsIdAvailable)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2788](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2788) · [core_mqtt_serializer.h:2789](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2789)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_aa57318c129bd9f3).
+
+- [`net\mqtt\MQTTPropGet_UserProp`](../../docs/core_catalog/bindings/net.lm2#L23172)
+
+  @[declare_mqttpropget_userprop]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_UserProp(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pUserProperty := input_pUserProperty)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2624](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2624) · [core_mqtt_serializer.h:2625](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2625)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_49382cee898c331d).
+
+- [`net\mqtt\MQTTPropGet_WildcardId`](../../docs/core_catalog/bindings/net.lm2#L23495)
+
+  @[declare_mqttpropget_wildcardid]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropGet_WildcardId(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; pWildcardAvailable := input_pWildcardAvailable)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2772](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2772) · [core_mqtt_serializer.h:2773](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2773)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_7bce458e30f97dc3).
+
+- [`net\mqtt\MQTT_GetAckPacketSize`](../../docs/core_catalog/bindings/net.lm2#L24247)
+
+  @[declare_mqtt_getackpacketsize]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_GetAckPacketSize(pRemainingLength := input_pRemainingLength; pPacketSize := input_pPacketSize; maxPacketSize := input_maxPacketSize; ackPropertyLength := input_ackPropertyLength)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:3147](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3147) · [core_mqtt_serializer.h:3148](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L3148)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_9a52b004f97be573).
+
+- [`net\mqtt\MQTT_GetBytesInMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L23734)
+
+  @[declare_mqtt_getbytesinmqttvec]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_GetBytesInMQTTVec(pVec := input_pVec; pOutput := input_pOutput)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:1650](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1650) · [core_mqtt.h:1651](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1651)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_268ae07e5f160dd7).
+
+- [`net\mqtt\MQTT_GetIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L22800)
+
+  @[declare_mqtt_getincomingpackettypeandlength]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_GetIncomingPacketTypeAndLength(readFunc := input_readFunc; pNetworkContext := input_pNetworkContext; pIncomingPacket := input_pIncomingPacket)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1924](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1924) · [core_mqtt_serializer.h:1925](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1925)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_507192d317d912c5).
+
+- [`net\mqtt\MQTT_GetNextPropertyType`](../../docs/core_catalog/bindings/net.lm2#L23544)
+
+  Get the property type at the current index in the property builder.
+
+  **Result:** #MQTTSuccess if property type is retrieved and valid;
+  #MQTTBadParameter if invalid parameters are passed, index is out of bounds,
+  or the property type is not recognized.
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_GetNextPropertyType(pPropertyBuilder := input_pPropertyBuilder; currentIndex := input_currentIndex; property := input_property)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:2520](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2520) · [core_mqtt_serializer.h:2541](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2541)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_b1fbea9814f0582d).
+
+- [`net\mqtt\MQTT_GetPacketId`](../../docs/core_catalog/bindings/net.lm2#L24316)
+
+  @[declare_mqtt_getpacketid]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_GetPacketId(pContext := input_pContext)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:1379](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1379) · [core_mqtt.h:1380](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1380)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_587391547ed397fb).
+
+- [`net\mqtt\MQTT_GetPacketTypeString`](../../docs/core_catalog/bindings/net.lm2#L22757)
+
+  Get a human-readable string representation of an MQTT packet type.
+
+  **Result:** A pointer to a constant string containing the packet type name.
+  Returns "UNKNOWN" if the packet type is not recognized.
+
+  **Upstream example:**
+
+  ```c
+  uint8_t packetType = MQTT_PACKET_TYPE_PUBLISH;
+  const char * packetName = MQTT_GetPacketTypeString( packetType );
+  printf( "Received packet: %s\n", packetName ); // Prints "Received packet: PUBLISH"
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Source: [core_mqtt.h:1669](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1669) · [core_mqtt.h:1691](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1691)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_7f8485c0a53372a9).
+
+- [`net\mqtt\MQTT_GetPingreqPacketSize`](../../docs/core_catalog/bindings/net.lm2#L24327)
+
+  @[declare_mqtt_getpingreqpacketsize]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(pPacketSize := input_pPacketSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1672](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1672) · [core_mqtt_serializer.h:1673](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1673)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_f145150c079a04d4).
+
+- [`net\mqtt\MQTT_GetSubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L23033)
+
+  @[declare_mqtt_getsubackstatuscodes]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_GetSubAckStatusCodes(pSubackPacket := input_pSubackPacket; pPayloadStart := input_pPayloadStart; pPayloadSize := input_pPayloadSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:1544](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1544) · [core_mqtt.h:1545](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1545)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_3871823bbc064420).
+
+- [`net\mqtt\MQTT_GetUnsubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L23047)
+
+  @[declare_mqtt_getunsubackstatuscodes]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_GetUnsubAckStatusCodes(pUnsubackPacket := input_pUnsubackPacket; pPayloadStart := input_pPayloadStart; pPayloadSize := input_pPayloadSize)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:1620](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1620) · [core_mqtt.h:1621](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1621)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_f53d371c4c9ebf5d).
 
 <a id="example-capi_587391547ed397fb"></a>
-#### Example: `net\mqtt\MQTT_GetPacketId`
+#### Call template: `net\mqtt\MQTT_GetPacketId`
 
 Read and advance the first packet identifier from a prepared context.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        @c.MQTTContext_t: pContext
+        return: c.uint16_t
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: net\mqtt\coremqtt\prepared\MQTT_GetPacketId(request := activeRequest)
+            return: net\mqtt\MQTT_GetPacketId(pContext := pContext)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
@@ -277,10 +1910,17 @@ Conditions of this example:
 
 - Use the configured pre/post state hooks and exclusive context ownership; the call advances the counter but sends no packet.
 
-The example check expects: `1`.
+The check expects the native result: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lmx#L51) · [LMX test](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lmx#L72)
+The check observes the result and output data:
 
+| Observation | Expected |
+| --- | --- |
+| Read the actual updated context field nextPacketId. | `2` |
+
+[LMX example](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lm2#L70)
+
+Test execution status: `NOT_RUN`.
 
 ### State preparation and reset
 
@@ -293,10 +1933,69 @@ Creation and initialization prepare working state; reset returns it to the start
 | `storeFunction`, `retrieveFunction`, `clearFunction` | Callbacks store, retrieve, and remove packets pending retransmission. |
 | `pOutgoingPublishRecords`, `outgoingPublishCount`, `pIncomingPublishRecords`, `incomingPublishCount`, `pAckPropsBuf`, `ackPropsBufLength` | QoS record arrays and their element capacities track outgoing/incoming publications; pAckPropsBuf is ACK-property storage with ackPropsBufLength-byte capacity. |
 
-- [`net\mqtt\MQTTPropertyBuilder_Init`](../../docs/core_catalog/bindings/net.lm2#L29746)
-- [`net\mqtt\MQTT_Init`](../../docs/core_catalog/bindings/net.lm2#L29654)
-- [`net\mqtt\MQTT_InitRetransmits`](../../docs/core_catalog/bindings/net.lm2#L29639)
-- [`net\mqtt\MQTT_InitStatefulQoS`](../../docs/core_catalog/bindings/net.lm2#L29763)
+- [`net\mqtt\MQTTPropertyBuilder_Init`](../../docs/core_catalog/bindings/net.lm2#L24230)
+
+  @[declare_mqttpropertybuilder_init]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTTPropertyBuilder_Init(pPropertyBuilder := input_pPropertyBuilder; buffer := input_buffer; length := input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt_serializer.h:1996](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1996) · [core_mqtt_serializer.h:1997](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L1997)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_496dc9102fa575a2).
+
+- [`net\mqtt\MQTT_Init`](../../docs/core_catalog/bindings/net.lm2#L23922)
+
+  @[declare_mqtt_init]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_Init(pContext := input_pContext; pTransportInterface := input_pTransportInterface; getTimeFunction := input_getTimeFunction; userCallback := input_userCallback; pNetworkBuffer := input_pNetworkBuffer)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:532](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L532) · [core_mqtt.h:533](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L533)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_9490d2c3e51fdb36).
+
+- [`net\mqtt\MQTT_InitRetransmits`](../../docs/core_catalog/bindings/net.lm2#L23819)
+
+  @[declare_mqtt_initretransmits]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_InitRetransmits(pContext := input_pContext; storeFunction := input_storeFunction; retrieveFunction := input_retrieveFunction; clearFunction := input_clearFunction)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:718](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L718) · [core_mqtt.h:719](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L719)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_415dc71e34f909ca).
+
+- [`net\mqtt\MQTT_InitStatefulQoS`](../../docs/core_catalog/bindings/net.lm2#L23945)
+
+  @[declare_mqtt_initstatefulqos]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_InitStatefulQoS(pContext := input_pContext; pOutgoingPublishRecords := input_pOutgoingPublishRecords; outgoingPublishCount := input_outgoingPublishCount; pIncomingPublishRecords := input_pIncomingPublishRecords; incomingPublishCount := input_incomingPublishCount; pAckPropsBuf := input_pAckPropsBuf; ackPropsBufLength := input_ackPropsBufLength)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:619](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L619) · [core_mqtt.h:620](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L620)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_0121c0739081b371).
 
 ### Settings and callbacks
 
@@ -304,6 +2003,20 @@ Settings control subsequent work; a callback connects an event to an application
 
 `pContext` and `packetId` identify a QoS > 0 publication awaiting acknowledgement. CancelCallback removes its pending callback; it does not cancel an already transmitted publication.
 
-- [`net\mqtt\MQTT_CancelCallback`](../../docs/core_catalog/bindings/net.lm2#L30024)
+- [`net\mqtt\MQTT_CancelCallback`](../../docs/core_catalog/bindings/net.lm2#L22934)
+
+  @[declare_mqtt_cancelcallback]
+
+  **Call shape:**
+
+  ```lm2
+  net\mqtt\coremqtt\MQTT_CancelCallback(pContext := input_pContext; packetId := input_packetId)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [core_mqtt.h:1076](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1076) · [core_mqtt.h:1077](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1077)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_199a2d89cd1ea87e).
 
 [All operator groups](../operators.en.md)

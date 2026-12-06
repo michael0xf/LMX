@@ -1,0 +1,78 @@
+C99Help_archives_kuba_zip:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "archives:kuba_zip"
+    []char: revision "2026-12-06"
+    []char: adapterFile "archive.lm2"
+    []char: nativeFile "native/archives_kuba_zip.lmx"
+    []char: methodGuide "help/archives_kuba_zip.md#method-capi_f65ca532064869ff"
+    Brief:
+        []char: title "Kuba ZIP archives"
+        []char: summary "Create, read and append ZIP archives through an archive handle and an explicitly opened current entry. Close the entry before closing the archive."
+        []char: operation "Read the uncompressed size of an in-memory ZIP entry containing abc."
+        []char: nativeSymbol "zip_entry_size"
+        []char: cDeclaration "extern ZIP_EXPORT unsigned long long zip_entry_size ( struct zip_t * zip )"
+        []char: nativeResult "unsigned long long"
+        []char: resultModel "c.lmx_archives_kuba_zip_unsigned_long_long_defbd7650f"
+        []char: adapterResult "c.lmx_archives_kuba_zip_unsigned_long_long_defbd7650f"
+        []char: version "v0.3.15+miniz.3.1.2"
+        []char: license "MIT; bundled miniz retains MIT and Unlicense notices"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Kuba — ZIP-архивы"
+            []char: summary "Создание, чтение и дополнение ZIP-архивов через дескриптор архива и явно открытую текущую запись. Запись закрывается перед архивом."
+            []char: operation "Чтение несжатого размера записи ZIP в памяти, содержащей abc."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Build or load an in-memory ZIP fixture with sample.txt containing exactly three bytes; retain the archive and its backing buffer during the query."
+    ---
+    Fixture:
+        []char: entry "capi_f65ca532064869ff"
+        []char: adapter "archive\\zip_entry_size"
+        []char: call "archive\\zip_entry_size"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "zip"
+            []char: meaning "A live read-mode zip_t with the entry sample.txt open; its exact uncompressed bytes are ASCII abc."
+    ---
+    Examples:
+        usage:
+            c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338: zip
+            return: c.lmx_archives_kuba_zip_unsigned_long_long_defbd7650f
+            run:
+                return: archive\zip_entry_size(zip := zip)
+    ---
+    Tests:
+        []char: file "archives_kuba_zip.help.lm2"
+        []char: entry "C99Help_archives_kuba_zip\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_archives_kuba_zip\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Read the uncompressed size of an in-memory ZIP entry containing abc."
+        behavior:
+            c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338: zip
+            return: int
+            check:
+                c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338: input00_00 zip
+                c.lmx_archives_kuba_zip_unsigned_long_long_defbd7650f: actual00 C99Help_archives_kuba_zip\Examples\usage\run(zip := input00_00)
+                if: actual00 != (3)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.c"
+            int: line 2381
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "zip_entry_size delegates to entry.uncomp_size."
+            []char: sha256 "510b20d9bca1c201f6feecc8714b0388ff902f5286f88759c63659193ef0173d"
+        upstream000:
+            []char: url "https://codeload.github.com/kuba--/zip/tar.gz/v0.3.15%2Bminiz.3.1.2"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/kuba--/zip/releases/tag/v0.3.15+miniz.3.1.2"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

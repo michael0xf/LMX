@@ -1,0 +1,159 @@
+C99Help_media_jo_mpeg:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "media:jo_mpeg"
+    []char: revision "2026-12-06"
+    []char: adapterFile "video.lm2"
+    []char: nativeFile "native/media_jo_mpeg.lmx"
+    []char: methodGuide "help/media_jo_mpeg.md#method-capi_4b1df25f0240a045"
+    Brief:
+        []char: title "Small MPEG video encoder"
+        []char: summary "Write MPEG video frames to a caller-owned FILE through the retained C99 view; the encoder has a void return."
+        []char: operation "Encode one black 16 by 16 RGBX frame at 30 fps and verify its MPEG sequence header."
+        []char: nativeSymbol "jo_write_mpeg"
+        []char: cDeclaration "extern void jo_write_mpeg ( FILE * fp , const unsigned char * rgbx , int width , int height , int fps )"
+        []char: nativeResult "void"
+        []char: resultModel "void"
+        []char: adapterResult "void"
+        []char: version "1.03 (2024-08-15)"
+        []char: license "LicenseRef-Public-Domain-Jon-Olick"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Компактный видеокодер MPEG"
+            []char: summary "Запись кадров MPEG в FILE вызывающего через C99-интерфейс. Кодер имеет тип результата void."
+            []char: operation "Кодирование чёрного кадра RGBX 16 × 16 при 30 fps и проверка заголовка последовательности MPEG."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "After the call the fixture flushes and rewinds or closes/reopens its own output before observing bytes; it checks I/O failures independently."
+        []char: condition01 "There is no scalar return value to dereference; inspect the actual encoded output."
+        []char: condition02 "Close the stream and remove only the isolated fixture file after verification."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_4b1df25f0240a045"
+        []char: adapter "video\\jo_write_mpeg"
+        []char: call "video\\jo_write_mpeg"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "fp"
+            []char: meaning "Writable seekable binary FILE opened for an isolated temporary output; ownership remains with the fixture."
+        argument01:
+            []char: name "rgbx"
+            []char: meaning "Exactly 16*16*4 readable RGBX bytes initialized to zero."
+        argument02:
+            []char: name "width"
+            []char: meaning "Frame width."
+            []char: valueNotation "16"
+        argument03:
+            []char: name "height"
+            []char: meaning "Frame height."
+            []char: valueNotation "16"
+        argument04:
+            []char: name "fps"
+            []char: meaning "Requested frame rate."
+            []char: valueNotation "30"
+    ---
+    Contracts:
+        ObserveSequenceStartCode :: (@c.FILE: input0; c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2: input1; int: input2; int: input3; int: input4; return: u32)
+        ObserveHeaderWidth :: (@c.FILE: input0; c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2: input1; int: input2; int: input3; int: input4; return: int)
+        ObserveHeaderHeight :: (@c.FILE: input0; c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2: input1; int: input2; int: input3; int: input4; return: int)
+        ObserveFrameRateByte :: (@c.FILE: input0; c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2: input1; int: input2; int: input3; int: input4; return: u8)
+    ---
+    Examples:
+        usage:
+            @c.FILE: fp
+            c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2: rgbx
+            int: width
+            int: height
+            int: fps
+            run:
+                video\jo_write_mpeg(fp := fp; rgbx := rgbx; width := width; height := height; fps := fps)
+    ---
+    Tests:
+        []char: file "media_jo_mpeg.help.lm2"
+        []char: entry "C99Help_media_jo_mpeg\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_media_jo_mpeg\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Encode one black 16 by 16 RGBX frame at 30 fps and verify its MPEG sequence header."
+        observationSequenceStartCode:
+            []char: argument "observeSequenceStartCode"
+            []char: meaning "Read the first four output bytes as a big-endian integer; 435 is 0x000001B3."
+            []char: resultType "u32"
+            []char: expected "435"
+        observationHeaderWidth:
+            []char: argument "observeHeaderWidth"
+            []char: meaning "Decode width from header byte4<<4 | byte5>>4."
+            []char: resultType "int"
+            []char: expected "16"
+        observationHeaderHeight:
+            []char: argument "observeHeaderHeight"
+            []char: meaning "Decode height from (byte5&15)<<8 | byte6."
+            []char: resultType "int"
+            []char: expected "16"
+        observationFrameRateByte:
+            []char: argument "observeFrameRateByte"
+            []char: meaning "For fps=30 the implementation writes 0x15 at byte7."
+            []char: resultType "u8"
+            []char: expected "21"
+        behavior:
+            @c.FILE: fp
+            c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2: rgbx
+            int: width
+            int: height
+            int: fps
+            @C99Help_media_jo_mpeg\Contracts\ObserveSequenceStartCode: observeSequenceStartCode
+            @C99Help_media_jo_mpeg\Contracts\ObserveHeaderWidth: observeHeaderWidth
+            @C99Help_media_jo_mpeg\Contracts\ObserveHeaderHeight: observeHeaderHeight
+            @C99Help_media_jo_mpeg\Contracts\ObserveFrameRateByte: observeFrameRateByte
+            return: int
+            check:
+                throws: copy(@observeSequenceStartCode\throws) copy(@observeHeaderWidth\throws) copy(@observeHeaderHeight\throws) copy(@observeFrameRateByte\throws)
+                @C99Help_media_jo_mpeg\Contracts\ObserveSequenceStartCode: savedSequenceStartCode observeSequenceStartCode
+                @C99Help_media_jo_mpeg\Contracts\ObserveHeaderWidth: savedHeaderWidth observeHeaderWidth
+                @C99Help_media_jo_mpeg\Contracts\ObserveHeaderHeight: savedHeaderHeight observeHeaderHeight
+                @C99Help_media_jo_mpeg\Contracts\ObserveFrameRateByte: savedFrameRateByte observeFrameRateByte
+                @c.FILE: input00_00 fp
+                c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2: input00_01 rgbx
+                int: input00_02 width
+                int: input00_03 height
+                int: input00_04 fps
+                C99Help_media_jo_mpeg\Examples\usage\run(fp := input00_00; rgbx := input00_01; width := input00_02; height := input00_03; fps := input00_04)
+                u32: observed0SequenceStartCode savedSequenceStartCode(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04)
+                if: observed0SequenceStartCode != (435)
+                    return: 0
+                int: observed0HeaderWidth savedHeaderWidth(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04)
+                if: observed0HeaderWidth != (16)
+                    return: 0
+                int: observed0HeaderHeight savedHeaderHeight(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04)
+                if: observed0HeaderHeight != (16)
+                    return: 0
+                u8: observed0FrameRateByte savedFrameRateByte(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04)
+                if: observed0FrameRateByte != (21)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/extensions/media/cmake/generate_views.py"
+            int: line 46
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The retained build generates a C99 view for jo_mpeg."
+            []char: sha256 "a255e276ba3f5996de6b0b54493796ba2a9a49296a43b29a22554487fdbcbe1b"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp"
+            int: line 196
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The void encoder writes sequence code 00 00 01 B3, then twelve-bit dimensions and a frame-rate byte."
+            []char: sha256 "e2deed1dd356297b2d7235d153008c6f662d03e327d0b79ce8ac535cd797dfed"
+        upstream000:
+            []char: url "https://www.jonolick.com/uploads/7/9/2/1/7921194/jo_mpeg.cpp"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://www.jonolick.com/code.html"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

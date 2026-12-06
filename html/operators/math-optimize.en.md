@@ -12,7 +12,7 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libLBFGS | [Help](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L44561) | Minimize differentiable objectives through a synchronous value-and-gradient callback and optional progress callback. |
+| libLBFGS | [Help](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L34917) | Minimize differentiable objectives through a synchronous value-and-gradient callback and optional progress callback. |
 
 <a id="purpose-operations"></a>
 ## Minimization and optimization
@@ -25,29 +25,113 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 | `param`, `ptr_fx` | Stopping/line-search parameters and final objective-value destination. |
 | `err` | Completion code to obtain its textual description. |
 
-- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L44594) — Start a L-BFGS optimization.
-- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L44615) — Free an array of variables.
-- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L44577) — Allocate an array for variables.
-- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L44605) — Initialize L-BFGS parameters to the default values.
-- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L44567) — Get string description of an lbfgs() return code.
+- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L34973)
+
+  Start a L-BFGS optimization.
+
+  **Result:** int         The status code. This function returns zero if the
+  minimization process terminates without an error. A
+  non-zero value indicates an error.
+
+  **Call shape:**
+
+  ```lm2
+  math\optimize\liblbfgs\lbfgs(n := input_n; x := input_x; ptr_fx := input_ptr_fx; proc_evaluate := input_proc_evaluate; proc_progress := input_proc_progress; instance := input_instance; param := input_param)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lbfgs.h:440](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L440) · [lbfgs.h:477](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L477)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_3269b6dba5e31cab).
+
+- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L34993)
+
+  Free an array of variables.
+
+  **Call shape:**
+
+  ```lm2
+  math\optimize\liblbfgs\lbfgs_free(x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lbfgs.h:510](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L510) · [lbfgs.h:516](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L516)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_1dc3cc24d811870c).
+
+- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L34936)
+
+  Allocate an array for variables.
+
+  **Call shape:**
+
+  ```lm2
+  math\optimize\liblbfgs\lbfgs_malloc(n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lbfgs.h:497](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L497) · [lbfgs.h:508](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L508)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_8e3faacc08ad183c).
+
+- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L34983)
+
+  Initialize L-BFGS parameters to the default values.
+
+  **Call shape:**
+
+  ```lm2
+  math\optimize\liblbfgs\lbfgs_parameter_init(param := input_param)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lbfgs.h:487](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L487) · [lbfgs.h:495](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L495)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_e3835af35a545eca).
+
+- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L34926)
+
+  Get string description of an lbfgs() return code.
+
+  **Call shape:**
+
+  ```lm2
+  math\optimize\liblbfgs\lbfgs_strerror(err := input_err)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [lbfgs.h:518](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L518) · [lbfgs.h:523](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L523)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_e8f10d24b8998dfb).
 
 <a id="example-capi_3269b6dba5e31cab"></a>
-### Example: `math\optimize\lbfgs`
+### Call template: `math\optimize\lbfgs`
 
 Recognize the zero vector as the minimizer of sum(x[i]*x[i]) and return LBFGS_ALREADY_MINIMIZED.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        int: n
+        @c.lbfgsfloatval_t: x
+        @c.lbfgsfloatval_t: ptr_fx
+        c.lbfgs_evaluate_t: proc_evaluate
+        c.lbfgs_progress_t: proc_progress
+        @: instance
+        @c.lbfgs_parameter_t: param
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: math\optimize\liblbfgs\prepared\lbfgs(request := activeRequest)
+            return: math\optimize\lbfgs(n := n; x := x; ptr_fx := ptr_fx; proc_evaluate := proc_evaluate; proc_progress := proc_progress; instance := instance; param := param)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
@@ -63,9 +147,14 @@ Conditions of this example:
 
 - Use the actual configured lbfgsfloatval_t representation in all buffers and callbacks; release x with lbfgs_free.
 
-The example check expects: `2`.
+The check expects the native result: `2`.
 
-[LMX example](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx#L70) · [LMX test](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx#L91)
+The check observes the result and output data:
 
+| Observation | Expected |
+| --- | --- |
+| Observe ptr_fx through a projection for configured lbfgsfloatval_t; the retained default is double. | `0.0` |
 
-[All operator groups](../operators.en.md)
+[LMX example](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2#L76) · [LMX test](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2#L101)
+
+Test execution status: `NOT_RUN`.

@@ -1,0 +1,353 @@
+C99Native_systems_tinycthread:
+    []char: component "systems:tinycthread"
+    Types:
+        lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5:
+            []char: source "const struct timespec *"
+            []char: role "parameter"
+        lmx_systems_tinycthread_struct_timespec_267a937256:
+            []char: source "struct timespec *"
+            []char: role "parameter"
+    Entries:
+        capi_29328a620c741055:
+            []char: symbol "cnd_broadcast"
+            []char: header "tinycthread.h"
+            []char: signature "int cnd_broadcast ( cnd_t * cond )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 279
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_d840eefd9d5ec224:
+            []char: symbol "cnd_destroy"
+            []char: header "tinycthread.h"
+            []char: signature "void cnd_destroy ( cnd_t * cond )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 259
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_2276719ae21a476a:
+            []char: symbol "cnd_init"
+            []char: header "tinycthread.h"
+            []char: signature "int cnd_init ( cnd_t * cond )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 254
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_f98b5b27791c87b1:
+            []char: symbol "cnd_signal"
+            []char: header "tinycthread.h"
+            []char: signature "int cnd_signal ( cnd_t * cond )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 269
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_6cd86149e05ecfa6:
+            []char: symbol "cnd_timedwait"
+            []char: header "tinycthread.h"
+            []char: signature "int cnd_timedwait ( cnd_t * cond , mtx_t * mtx , const struct timespec * ts )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 305
+            Aliases:
+                []char: item0 "lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5"
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_7940997da910fc59:
+            []char: symbol "cnd_wait"
+            []char: header "tinycthread.h"
+            []char: signature "int cnd_wait ( cnd_t * cond , mtx_t * mtx )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 291
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_119d50abe17cb7d6:
+            []char: symbol "mtx_destroy"
+            []char: header "tinycthread.h"
+            []char: signature "void mtx_destroy ( mtx_t * mtx )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 205
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_c9ec46b33ddf0e4d:
+            []char: symbol "mtx_init"
+            []char: header "tinycthread.h"
+            []char: signature "int mtx_init ( mtx_t * mtx , int type )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 200
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_f53e11efe3b3d51e:
+            []char: symbol "mtx_lock"
+            []char: header "tinycthread.h"
+            []char: signature "int mtx_lock ( mtx_t * mtx )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 215
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_f2a12ebae9124e1f:
+            []char: symbol "mtx_timedlock"
+            []char: header "tinycthread.h"
+            []char: signature "int mtx_timedlock ( mtx_t * mtx , const struct timespec * ts )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 219
+            Aliases:
+                []char: item0 "lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5"
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_da17b18e1ba435d7:
+            []char: symbol "mtx_trylock"
+            []char: header "tinycthread.h"
+            []char: signature "int mtx_trylock ( mtx_t * mtx )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 229
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_c4e904628b6bb302:
+            []char: symbol "mtx_unlock"
+            []char: header "tinycthread.h"
+            []char: signature "int mtx_unlock ( mtx_t * mtx )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 236
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_2c3107e411f68857:
+            []char: symbol "thrd_create"
+            []char: header "tinycthread.h"
+            []char: signature "int thrd_create ( thrd_t * thr , thrd_start_t func , void * arg )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 336
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_0fb1f069aa7ff255:
+            []char: symbol "thrd_current"
+            []char: header "tinycthread.h"
+            []char: signature "thrd_t thrd_current ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "thrd_t"
+            size_t: line 341
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_55d276627c6d821b:
+            []char: symbol "thrd_detach"
+            []char: header "tinycthread.h"
+            []char: signature "int thrd_detach ( thrd_t thr )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 345
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_dd46ba538bf8ad27:
+            []char: symbol "thrd_equal"
+            []char: header "tinycthread.h"
+            []char: signature "int thrd_equal ( thrd_t thr0 , thrd_t thr1 )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 352
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_04aa9365a56af247:
+            []char: symbol "thrd_exit"
+            []char: header "tinycthread.h"
+            []char: signature "void thrd_exit ( int res )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 357
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_2f84f25e3140cbce:
+            []char: symbol "thrd_join"
+            []char: header "tinycthread.h"
+            []char: signature "int thrd_join ( thrd_t thr , int * res )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 368
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_eda223a0470adaa0:
+            []char: symbol "thrd_sleep"
+            []char: header "tinycthread.h"
+            []char: signature "int thrd_sleep ( const struct timespec * time_point , struct timespec * remaining )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 380
+            Aliases:
+                []char: item0 "lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5"
+                []char: item1 "lmx_systems_tinycthread_struct_timespec_267a937256"
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_79b424762d76bcdc:
+            []char: symbol "thrd_yield"
+            []char: header "tinycthread.h"
+            []char: signature "void thrd_yield ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 386
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_f5f067a9a75ec3c2:
+            []char: symbol "tss_create"
+            []char: header "tinycthread.h"
+            []char: signature "int tss_create ( tss_t * key , tss_dtor_t dtor )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 410
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_3dc0631076aa5509:
+            []char: symbol "tss_delete"
+            []char: header "tinycthread.h"
+            []char: signature "void tss_delete ( tss_t key )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 417
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_93e89d85a219885b:
+            []char: symbol "tss_get"
+            []char: header "tinycthread.h"
+            []char: signature "void * tss_get ( tss_t key )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void *"
+            size_t: line 424
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"
+        capi_1647d13164c4813b:
+            []char: symbol "tss_set"
+            []char: header "tinycthread.h"
+            []char: signature "int tss_set ( tss_t key , void * val )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 433
+            Conditions:
+                []char: item0 "ifndef _TINYCTHREAD_H_"
+            Targets:
+                []char: item0 "LMX::tinycthread"

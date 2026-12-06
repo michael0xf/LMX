@@ -1,0 +1,3293 @@
+C99Native_pdf_extra_pdfio:
+    []char: component "pdf_extra:pdfio"
+    Types:
+        lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_pdf_extra_pdfio_readonly_char_const_b8a26da8ca:
+            []char: source "const char * const *"
+            []char: role "parameter"
+        lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9:
+            []char: source "const char *"
+            []char: role "result"
+        lmx_pdf_extra_pdfio_readonly_double_3_3_a27c7b94a2:
+            []char: source "const double [ 3 ] [ 3 ]"
+            []char: role "parameter"
+        lmx_pdf_extra_pdfio_readonly_double_3_55995bbdd1:
+            []char: source "const double [ 3 ]"
+            []char: role "parameter"
+        lmx_pdf_extra_pdfio_readonly_double_cefd6b01b1:
+            []char: source "const double *"
+            []char: role "parameter"
+        lmx_pdf_extra_pdfio_readonly_int_928b0ae28d:
+            []char: source "const int *"
+            []char: role "result"
+        lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e:
+            []char: source "const unsigned char *"
+            []char: role "parameter"
+        lmx_pdf_extra_pdfio_readonly_void_c798e83306:
+            []char: source "const void *"
+            []char: role "parameter"
+        lmx_pdf_extra_pdfio_unsigned_char_01f285b7da:
+            []char: source "unsigned char *"
+            []char: role "result"
+        lmx_pdf_extra_pdfio_unsigned_short_e8f6521b88:
+            []char: source "unsigned short"
+            []char: role "result"
+    Entries:
+        capi_1b3155b96ef3418e:
+            []char: symbol "pdfioArrayAppendArray"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioArrayAppendArray ( pdfio_array_t * a , pdfio_array_t * value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 132
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_a3a65ca1df58d5a9:
+            []char: symbol "pdfioArrayAppendBinary"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioArrayAppendBinary ( pdfio_array_t * a , const unsigned char * value , size_t valuelen ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 133
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_f12ec090c48c204c:
+            []char: symbol "pdfioArrayAppendBoolean"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioArrayAppendBoolean ( pdfio_array_t * a , bool value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 134
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_49584214d88253d8:
+            []char: symbol "pdfioArrayAppendDate"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioArrayAppendDate ( pdfio_array_t * a , time_t value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 135
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_e09a975179ac17a8:
+            []char: symbol "pdfioArrayAppendDict"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioArrayAppendDict ( pdfio_array_t * a , pdfio_dict_t * value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 136
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_13175d3256cdc4bb:
+            []char: symbol "pdfioArrayAppendName"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioArrayAppendName ( pdfio_array_t * a , const char * value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 137
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_e52d5a6fcb4db201:
+            []char: symbol "pdfioArrayAppendNumber"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioArrayAppendNumber ( pdfio_array_t * a , double value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 138
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_0659fad67cedef73:
+            []char: symbol "pdfioArrayAppendObj"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioArrayAppendObj ( pdfio_array_t * a , pdfio_obj_t * value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 139
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_d88155222432ef01:
+            []char: symbol "pdfioArrayAppendString"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioArrayAppendString ( pdfio_array_t * a , const char * value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 140
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_9b6df76da86683ba:
+            []char: symbol "pdfioArrayCopy"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_array_t * pdfioArrayCopy ( pdfio_file_t * pdf , pdfio_array_t * a ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_array_t *"
+            size_t: line 141
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_0a9d87dfcc2ecb2b:
+            []char: symbol "pdfioArrayCreate"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_array_t * pdfioArrayCreate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_array_t *"
+            size_t: line 142
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_6a19a7e1fd01e939:
+            []char: symbol "pdfioArrayCreateColorFromICCObj"
+            []char: header "pdfio-content.h"
+            []char: signature "extern pdfio_array_t * pdfioArrayCreateColorFromICCObj ( pdfio_file_t * pdf , pdfio_obj_t * icc_object ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_array_t *"
+            size_t: line 65
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_0cc06e5fcf141931:
+            []char: symbol "pdfioArrayCreateColorFromMatrix"
+            []char: header "pdfio-content.h"
+            []char: signature "extern pdfio_array_t * pdfioArrayCreateColorFromMatrix ( pdfio_file_t * pdf , size_t num_colors , double gamma , const double matrix [ 3 ] [ 3 ] , const double white_point [ 3 ] ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_array_t *"
+            size_t: line 66
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_double_3_3_a27c7b94a2"
+                []char: item1 "lmx_pdf_extra_pdfio_readonly_double_3_55995bbdd1"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_d8c292ef14facb46:
+            []char: symbol "pdfioArrayCreateColorFromPalette"
+            []char: header "pdfio-content.h"
+            []char: signature "extern pdfio_array_t * pdfioArrayCreateColorFromPalette ( pdfio_file_t * pdf , size_t num_colors , const unsigned char * colors ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_array_t *"
+            size_t: line 67
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_c0d0ef9dd3498f50:
+            []char: symbol "pdfioArrayCreateColorFromPrimaries"
+            []char: header "pdfio-content.h"
+            []char: signature "extern pdfio_array_t * pdfioArrayCreateColorFromPrimaries ( pdfio_file_t * pdf , size_t num_colors , double gamma , double wx , double wy , double rx , double ry , double gx , double gy , double bx , double by ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_array_t *"
+            size_t: line 68
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_b18764a8e7aae02e:
+            []char: symbol "pdfioArrayCreateColorFromStandard"
+            []char: header "pdfio-content.h"
+            []char: signature "extern pdfio_array_t * pdfioArrayCreateColorFromStandard ( pdfio_file_t * pdf , size_t num_colors , pdfio_cs_t cs )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_array_t *"
+            size_t: line 69
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_ed3b6f95970ba498:
+            []char: symbol "pdfioArrayGetArray"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_array_t * pdfioArrayGetArray ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_array_t *"
+            size_t: line 143
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_d4c001a8b27eb874:
+            []char: symbol "pdfioArrayGetBinary"
+            []char: header "pdfio.h"
+            []char: signature "extern unsigned char * pdfioArrayGetBinary ( pdfio_array_t * a , size_t n , size_t * length ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned char *"
+            size_t: line 144
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_unsigned_char_01f285b7da"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_855bfcc9408afd67:
+            []char: symbol "pdfioArrayGetBoolean"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioArrayGetBoolean ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 145
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_ba3175cdd74c1cd2:
+            []char: symbol "pdfioArrayGetDate"
+            []char: header "pdfio.h"
+            []char: signature "extern time_t pdfioArrayGetDate ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "time_t"
+            size_t: line 146
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_0013afe182a653e5:
+            []char: symbol "pdfioArrayGetDict"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_dict_t * pdfioArrayGetDict ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_dict_t *"
+            size_t: line 147
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_b42190da4c35685d:
+            []char: symbol "pdfioArrayGetName"
+            []char: header "pdfio.h"
+            []char: signature "extern const char * pdfioArrayGetName ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 148
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_644109ee9227e8f5:
+            []char: symbol "pdfioArrayGetNumber"
+            []char: header "pdfio.h"
+            []char: signature "extern double pdfioArrayGetNumber ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 149
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_5a377cfc177162a5:
+            []char: symbol "pdfioArrayGetObj"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_obj_t * pdfioArrayGetObj ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 150
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_98004f45defe6c26:
+            []char: symbol "pdfioArrayGetSize"
+            []char: header "pdfio.h"
+            []char: signature "extern size_t pdfioArrayGetSize ( pdfio_array_t * a ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 151
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_ad8f8df992374a2f:
+            []char: symbol "pdfioArrayGetString"
+            []char: header "pdfio.h"
+            []char: signature "extern const char * pdfioArrayGetString ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 152
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_1a762650a2955b6b:
+            []char: symbol "pdfioArrayGetType"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_valtype_t pdfioArrayGetType ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_valtype_t"
+            size_t: line 153
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_8d8fa98a07dbc8d8:
+            []char: symbol "pdfioArrayRemove"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioArrayRemove ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 154
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_fe05d65dab9bdebe:
+            []char: symbol "pdfioContentBeginMarked"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentBeginMarked ( pdfio_stream_t * st , const char * tag , pdfio_dict_t * dict ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 72
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_736ccbbdc5748892:
+            []char: symbol "pdfioContentClip"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentClip ( pdfio_stream_t * st , bool even_odd ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 73
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_f804db2d77f5232a:
+            []char: symbol "pdfioContentDrawImage"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentDrawImage ( pdfio_stream_t * st , const char * name , double x , double y , double w , double h ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 74
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_2931cb3a9b38fa9b:
+            []char: symbol "pdfioContentEndMarked"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentEndMarked ( pdfio_stream_t * st ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 75
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_62290b2cd4956539:
+            []char: symbol "pdfioContentFill"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentFill ( pdfio_stream_t * st , bool even_odd ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 76
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_8a825eddf831991a:
+            []char: symbol "pdfioContentFillAndStroke"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentFillAndStroke ( pdfio_stream_t * st , bool even_odd ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 77
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_e76f9d4d5575d852:
+            []char: symbol "pdfioContentMatrixConcat"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentMatrixConcat ( pdfio_stream_t * st , pdfio_matrix_t m ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 78
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_2403ecd85f2ab93d:
+            []char: symbol "pdfioContentMatrixRotate"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentMatrixRotate ( pdfio_stream_t * st , double degrees ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 79
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_a35cc59cd2011c96:
+            []char: symbol "pdfioContentMatrixScale"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentMatrixScale ( pdfio_stream_t * st , double sx , double sy ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 80
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_f3e2895601f52d91:
+            []char: symbol "pdfioContentMatrixTranslate"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentMatrixTranslate ( pdfio_stream_t * st , double tx , double ty ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 81
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_2b074edc7cba1d7b:
+            []char: symbol "pdfioContentPathClose"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentPathClose ( pdfio_stream_t * st ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 82
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_2400790a543ab6c5:
+            []char: symbol "pdfioContentPathCurve"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentPathCurve ( pdfio_stream_t * st , double x1 , double y1 , double x2 , double y2 , double x3 , double y3 ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 83
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_05c139fa17f813f9:
+            []char: symbol "pdfioContentPathCurve13"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentPathCurve13 ( pdfio_stream_t * st , double x1 , double y1 , double x3 , double y3 ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 84
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_59db04057fa6c94d:
+            []char: symbol "pdfioContentPathCurve23"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentPathCurve23 ( pdfio_stream_t * st , double x2 , double y2 , double x3 , double y3 ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 85
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_142547a1f5f81c48:
+            []char: symbol "pdfioContentPathEnd"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentPathEnd ( pdfio_stream_t * st ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 86
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_6dc1da7d167950b7:
+            []char: symbol "pdfioContentPathLineTo"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentPathLineTo ( pdfio_stream_t * st , double x , double y ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 87
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_7151ed5598ab2762:
+            []char: symbol "pdfioContentPathMoveTo"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentPathMoveTo ( pdfio_stream_t * st , double x , double y ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 88
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_21145a614bd24101:
+            []char: symbol "pdfioContentPathRect"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentPathRect ( pdfio_stream_t * st , double x , double y , double width , double height ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 89
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_b98461d5b6852b6d:
+            []char: symbol "pdfioContentRestore"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentRestore ( pdfio_stream_t * st ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 90
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_4f83d7353c43eb0f:
+            []char: symbol "pdfioContentSave"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSave ( pdfio_stream_t * st ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 91
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_69971e4747beb8d0:
+            []char: symbol "pdfioContentSetDashPattern"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetDashPattern ( pdfio_stream_t * st , double phase , double on , double off ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 92
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_f23cadd76c510abc:
+            []char: symbol "pdfioContentSetFillColorDeviceCMYK"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetFillColorDeviceCMYK ( pdfio_stream_t * st , double c , double m , double y , double k ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 93
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_5c45572c435e16bc:
+            []char: symbol "pdfioContentSetFillColorDeviceGray"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetFillColorDeviceGray ( pdfio_stream_t * st , double g ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 94
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_0941b04df0008f97:
+            []char: symbol "pdfioContentSetFillColorDeviceRGB"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetFillColorDeviceRGB ( pdfio_stream_t * st , double r , double g , double b ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 95
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_3617514c1a1f72d2:
+            []char: symbol "pdfioContentSetFillColorGray"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetFillColorGray ( pdfio_stream_t * st , double g ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 96
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_6fa5184ba3e03fa0:
+            []char: symbol "pdfioContentSetFillColorRGB"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetFillColorRGB ( pdfio_stream_t * st , double r , double g , double b ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 97
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_14e2a08904d3f6f9:
+            []char: symbol "pdfioContentSetFillColorSpace"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetFillColorSpace ( pdfio_stream_t * st , const char * name ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 98
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_717bc506cd33f850:
+            []char: symbol "pdfioContentSetFlatness"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetFlatness ( pdfio_stream_t * st , double f ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 99
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_a1aa5ddfe4ff2e85:
+            []char: symbol "pdfioContentSetLineCap"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetLineCap ( pdfio_stream_t * st , pdfio_linecap_t lc ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 100
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_71e76462834d4d55:
+            []char: symbol "pdfioContentSetLineJoin"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetLineJoin ( pdfio_stream_t * st , pdfio_linejoin_t lj ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 101
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_eb2a06a86ad24845:
+            []char: symbol "pdfioContentSetLineWidth"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetLineWidth ( pdfio_stream_t * st , double width ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 102
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_6dbd35187854ac98:
+            []char: symbol "pdfioContentSetMiterLimit"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetMiterLimit ( pdfio_stream_t * st , double limit ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 103
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_326b2d5f095e7a9d:
+            []char: symbol "pdfioContentSetStrokeColorDeviceCMYK"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetStrokeColorDeviceCMYK ( pdfio_stream_t * st , double c , double m , double y , double k ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 104
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_8edeff5831e9d58b:
+            []char: symbol "pdfioContentSetStrokeColorDeviceGray"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetStrokeColorDeviceGray ( pdfio_stream_t * st , double g ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 105
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_453b81892e90f9cf:
+            []char: symbol "pdfioContentSetStrokeColorDeviceRGB"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetStrokeColorDeviceRGB ( pdfio_stream_t * st , double r , double g , double b ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 106
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_8e84516cba91447b:
+            []char: symbol "pdfioContentSetStrokeColorGray"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetStrokeColorGray ( pdfio_stream_t * st , double g ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 107
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_c4ab5b17c9b3613d:
+            []char: symbol "pdfioContentSetStrokeColorRGB"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetStrokeColorRGB ( pdfio_stream_t * st , double r , double g , double b ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 108
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_fe6fac3cc55937cb:
+            []char: symbol "pdfioContentSetStrokeColorSpace"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetStrokeColorSpace ( pdfio_stream_t * st , const char * name ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 109
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_6401884f7c91839b:
+            []char: symbol "pdfioContentSetTextCharacterSpacing"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetTextCharacterSpacing ( pdfio_stream_t * st , double spacing ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 110
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_03b7d4f811c0fc36:
+            []char: symbol "pdfioContentSetTextFont"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetTextFont ( pdfio_stream_t * st , const char * name , double size ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 111
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_29f7c0baad9d8d47:
+            []char: symbol "pdfioContentSetTextLeading"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetTextLeading ( pdfio_stream_t * st , double leading ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 112
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_4da7e77588c4850a:
+            []char: symbol "pdfioContentSetTextMatrix"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetTextMatrix ( pdfio_stream_t * st , pdfio_matrix_t m ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 113
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_3f51cac8b6bee61d:
+            []char: symbol "pdfioContentSetTextRenderingMode"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetTextRenderingMode ( pdfio_stream_t * st , pdfio_textrendering_t mode ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 114
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_50dd6ba19cf64f1c:
+            []char: symbol "pdfioContentSetTextRise"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetTextRise ( pdfio_stream_t * st , double rise ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 115
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_27099eb5337c6964:
+            []char: symbol "pdfioContentSetTextWordSpacing"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetTextWordSpacing ( pdfio_stream_t * st , double spacing ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 116
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_2ba44347923507e0:
+            []char: symbol "pdfioContentSetTextXScaling"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentSetTextXScaling ( pdfio_stream_t * st , double percent ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 117
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_67d88a5d3f4d66eb:
+            []char: symbol "pdfioContentStroke"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentStroke ( pdfio_stream_t * st ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 118
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_bd3e56e483ff65c1:
+            []char: symbol "pdfioContentTextBegin"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentTextBegin ( pdfio_stream_t * st ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 119
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_08756c8eda5dfd77:
+            []char: symbol "pdfioContentTextEnd"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentTextEnd ( pdfio_stream_t * st ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 120
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_7c49212f4010fba2:
+            []char: symbol "pdfioContentTextMeasure"
+            []char: header "pdfio-content.h"
+            []char: signature "extern double pdfioContentTextMeasure ( pdfio_obj_t * font , const char * s , double size ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 121
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_2a9729c147729077:
+            []char: symbol "pdfioContentTextMoveLine"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentTextMoveLine ( pdfio_stream_t * st , double tx , double ty ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 122
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_103b6013ebcf958c:
+            []char: symbol "pdfioContentTextMoveTo"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentTextMoveTo ( pdfio_stream_t * st , double tx , double ty ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 123
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_24b7490dcaf81833:
+            []char: symbol "pdfioContentTextNewLine"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentTextNewLine ( pdfio_stream_t * st ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 124
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_239f77af6a6b69bf:
+            []char: symbol "pdfioContentTextNewLineShow"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentTextNewLineShow ( pdfio_stream_t * st , double ws , double cs , bool unicode , const char * s ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 125
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_5b95c2427c2d51dc:
+            []char: symbol "pdfioContentTextNewLineShowf"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentTextNewLineShowf ( pdfio_stream_t * st , double ws , double cs , bool unicode , const char * format , ... ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 126
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_75cd13b37193d279:
+            []char: symbol "pdfioContentTextNextLine"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentTextNextLine ( pdfio_stream_t * st ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 127
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_56b6686b30dd04be:
+            []char: symbol "pdfioContentTextShow"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentTextShow ( pdfio_stream_t * st , bool unicode , const char * s ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 128
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_55c177b6b7717180:
+            []char: symbol "pdfioContentTextShowJustified"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentTextShowJustified ( pdfio_stream_t * st , bool unicode , size_t num_fragments , const double * offsets , const char * const * fragments ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 130
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_double_cefd6b01b1"
+                []char: item1 "lmx_pdf_extra_pdfio_readonly_char_const_b8a26da8ca"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_65eedb18d8721ca4:
+            []char: symbol "pdfioContentTextShowf"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioContentTextShowf ( pdfio_stream_t * st , bool unicode , const char * format , ... ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 129
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_dcea4bff082ebb68:
+            []char: symbol "pdfioDictClear"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioDictClear ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 156
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_28f401304fa125cf:
+            []char: symbol "pdfioDictCopy"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_dict_t * pdfioDictCopy ( pdfio_file_t * pdf , pdfio_dict_t * dict ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_dict_t *"
+            size_t: line 157
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_e5966116ce8840a5:
+            []char: symbol "pdfioDictCreate"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_dict_t * pdfioDictCreate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_dict_t *"
+            size_t: line 158
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_5311a9a5e732262c:
+            []char: symbol "pdfioDictGetArray"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_array_t * pdfioDictGetArray ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_array_t *"
+            size_t: line 159
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_ff0235f42d6affb6:
+            []char: symbol "pdfioDictGetBinary"
+            []char: header "pdfio.h"
+            []char: signature "extern unsigned char * pdfioDictGetBinary ( pdfio_dict_t * dict , const char * key , size_t * length ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned char *"
+            size_t: line 160
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+                []char: item1 "lmx_pdf_extra_pdfio_unsigned_char_01f285b7da"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_9e68e57ff023da41:
+            []char: symbol "pdfioDictGetBoolean"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioDictGetBoolean ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 161
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_a413c6aa81077318:
+            []char: symbol "pdfioDictGetDate"
+            []char: header "pdfio.h"
+            []char: signature "extern time_t pdfioDictGetDate ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "time_t"
+            size_t: line 162
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_2e2523a00a02bf11:
+            []char: symbol "pdfioDictGetDict"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_dict_t * pdfioDictGetDict ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_dict_t *"
+            size_t: line 163
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_7f28308c4830d8da:
+            []char: symbol "pdfioDictGetKey"
+            []char: header "pdfio.h"
+            []char: signature "extern const char * pdfioDictGetKey ( pdfio_dict_t * dict , size_t n ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 164
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_33a23cff58521e3b:
+            []char: symbol "pdfioDictGetName"
+            []char: header "pdfio.h"
+            []char: signature "extern const char * pdfioDictGetName ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 165
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+                []char: item1 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_2a874837a6573db7:
+            []char: symbol "pdfioDictGetNumPairs"
+            []char: header "pdfio.h"
+            []char: signature "extern size_t pdfioDictGetNumPairs ( pdfio_dict_t * dict ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 166
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_e689e203ad953e3d:
+            []char: symbol "pdfioDictGetNumber"
+            []char: header "pdfio.h"
+            []char: signature "extern double pdfioDictGetNumber ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 167
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_8d1da5fc2af4030c:
+            []char: symbol "pdfioDictGetObj"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_obj_t * pdfioDictGetObj ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 168
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_01ea15476b91ddce:
+            []char: symbol "pdfioDictGetRect"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_rect_t * pdfioDictGetRect ( pdfio_dict_t * dict , const char * key , pdfio_rect_t * rect ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_rect_t *"
+            size_t: line 169
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_450b4d135b979dfd:
+            []char: symbol "pdfioDictGetString"
+            []char: header "pdfio.h"
+            []char: signature "extern const char * pdfioDictGetString ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 170
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+                []char: item1 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_9495b9dd0e11908c:
+            []char: symbol "pdfioDictGetType"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_valtype_t pdfioDictGetType ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_valtype_t"
+            size_t: line 171
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_a4de7bb3787b64e7:
+            []char: symbol "pdfioDictIterateKeys"
+            []char: header "pdfio.h"
+            []char: signature "extern void pdfioDictIterateKeys ( pdfio_dict_t * dict , pdfio_dict_cb_t cb , void * cb_data ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 172
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_de0f585b6029b62d:
+            []char: symbol "pdfioDictSetArray"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioDictSetArray ( pdfio_dict_t * dict , const char * key , pdfio_array_t * value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 173
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_abd578f3f8cadc6d:
+            []char: symbol "pdfioDictSetBinary"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioDictSetBinary ( pdfio_dict_t * dict , const char * key , const unsigned char * value , size_t valuelen ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 174
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+                []char: item1 "lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_75c769e441c49f6c:
+            []char: symbol "pdfioDictSetBoolean"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioDictSetBoolean ( pdfio_dict_t * dict , const char * key , bool value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 175
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_e794d9a2ffe9cea6:
+            []char: symbol "pdfioDictSetDate"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioDictSetDate ( pdfio_dict_t * dict , const char * key , time_t value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 176
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_dc5e5c51091c2976:
+            []char: symbol "pdfioDictSetDict"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioDictSetDict ( pdfio_dict_t * dict , const char * key , pdfio_dict_t * value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 177
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_d6c7b222bb8f3fab:
+            []char: symbol "pdfioDictSetName"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioDictSetName ( pdfio_dict_t * dict , const char * key , const char * value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 178
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_33fedf66778837c9:
+            []char: symbol "pdfioDictSetNull"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioDictSetNull ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 179
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_a592f32ef6534d33:
+            []char: symbol "pdfioDictSetNumber"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioDictSetNumber ( pdfio_dict_t * dict , const char * key , double value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 180
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_cebb6605eb8c13ba:
+            []char: symbol "pdfioDictSetObj"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioDictSetObj ( pdfio_dict_t * dict , const char * key , pdfio_obj_t * value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 181
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_6091de99c0c3604e:
+            []char: symbol "pdfioDictSetRect"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioDictSetRect ( pdfio_dict_t * dict , const char * key , pdfio_rect_t * value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 182
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_0ca0e8a64b666478:
+            []char: symbol "pdfioDictSetString"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioDictSetString ( pdfio_dict_t * dict , const char * key , const char * value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 183
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_7ded590aebc08b0b:
+            []char: symbol "pdfioDictSetStringf"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioDictSetStringf ( pdfio_dict_t * dict , const char * key , const char * format , ... ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 184
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_7079aad292a6be4e:
+            []char: symbol "pdfioFileAddOutputIntent"
+            []char: header "pdfio-content.h"
+            []char: signature "extern void pdfioFileAddOutputIntent ( pdfio_file_t * pdf , const char * subtype , const char * condition , const char * cond_id , const char * reg_name , const char * info , pdfio_obj_t * profile ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 133
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_8c7d83320cc8b4b1:
+            []char: symbol "pdfioFileClose"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioFileClose ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 186
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_9bd08d6935a5b5fe:
+            []char: symbol "pdfioFileCreate"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_file_t * pdfioFileCreate ( const char * filename , const char * version , pdfio_rect_t * media_box , pdfio_rect_t * crop_box , pdfio_error_cb_t error_cb , void * error_data ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_file_t *"
+            size_t: line 187
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_83678cc67e2bdbe3:
+            []char: symbol "pdfioFileCreateArrayObj"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_obj_t * pdfioFileCreateArrayObj ( pdfio_file_t * pdf , pdfio_array_t * array ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 188
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_8970ad8773ffa630:
+            []char: symbol "pdfioFileCreateFontObjFromBase"
+            []char: header "pdfio-content.h"
+            []char: signature "extern pdfio_obj_t * pdfioFileCreateFontObjFromBase ( pdfio_file_t * pdf , const char * name ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 134
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_62d9dbc86026d62f:
+            []char: symbol "pdfioFileCreateFontObjFromData"
+            []char: header "pdfio-content.h"
+            []char: signature "extern pdfio_obj_t * pdfioFileCreateFontObjFromData ( pdfio_file_t * pdf , const void * data , size_t datasize , bool unicode ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 135
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_void_c798e83306"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_541b7818418f4d20:
+            []char: symbol "pdfioFileCreateFontObjFromFile"
+            []char: header "pdfio-content.h"
+            []char: signature "extern pdfio_obj_t * pdfioFileCreateFontObjFromFile ( pdfio_file_t * pdf , const char * filename , bool unicode ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 136
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_9660ffe5004b27a6:
+            []char: symbol "pdfioFileCreateICCObjFromData"
+            []char: header "pdfio-content.h"
+            []char: signature "extern pdfio_obj_t * pdfioFileCreateICCObjFromData ( pdfio_file_t * pdf , const unsigned char * data , size_t datalen , size_t num_colors ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 137
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_732da73ede054eeb:
+            []char: symbol "pdfioFileCreateICCObjFromFile"
+            []char: header "pdfio-content.h"
+            []char: signature "extern pdfio_obj_t * pdfioFileCreateICCObjFromFile ( pdfio_file_t * pdf , const char * filename , size_t num_colors ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 138
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_bcd8ecace4475d34:
+            []char: symbol "pdfioFileCreateImageObjFromData"
+            []char: header "pdfio-content.h"
+            []char: signature "extern pdfio_obj_t * pdfioFileCreateImageObjFromData ( pdfio_file_t * pdf , const unsigned char * data , size_t width , size_t height , size_t num_colors , pdfio_array_t * color_data , bool alpha , bool interpolate ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 139
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_a680ea7c40fe031f:
+            []char: symbol "pdfioFileCreateImageObjFromFile"
+            []char: header "pdfio-content.h"
+            []char: signature "extern pdfio_obj_t * pdfioFileCreateImageObjFromFile ( pdfio_file_t * pdf , const char * filename , bool interpolate ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 140
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_b0a89d4f8e4e2c25:
+            []char: symbol "pdfioFileCreateNameObj"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_obj_t * pdfioFileCreateNameObj ( pdfio_file_t * pdf , const char * name ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 189
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_537d048bcaa53a6a:
+            []char: symbol "pdfioFileCreateNumberObj"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_obj_t * pdfioFileCreateNumberObj ( pdfio_file_t * pdf , double number ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 190
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_2c92acc93ae015b4:
+            []char: symbol "pdfioFileCreateObj"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_obj_t * pdfioFileCreateObj ( pdfio_file_t * pdf , pdfio_dict_t * dict ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 191
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_8bccf6e25ad6ec03:
+            []char: symbol "pdfioFileCreateOutput"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_file_t * pdfioFileCreateOutput ( pdfio_output_cb_t output_cb , void * output_ctx , const char * version , pdfio_rect_t * media_box , pdfio_rect_t * crop_box , pdfio_error_cb_t error_cb , void * error_data ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_file_t *"
+            size_t: line 192
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_74341e051cc26654:
+            []char: symbol "pdfioFileCreatePage"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_stream_t * pdfioFileCreatePage ( pdfio_file_t * pdf , pdfio_dict_t * dict ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_stream_t *"
+            size_t: line 194
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_abf103b33629f376:
+            []char: symbol "pdfioFileCreateStringObj"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_obj_t * pdfioFileCreateStringObj ( pdfio_file_t * pdf , const char * s ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 195
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_dca4b105afdc5e09:
+            []char: symbol "pdfioFileCreateTemporary"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_file_t * pdfioFileCreateTemporary ( char * buffer , size_t bufsize , const char * version , pdfio_rect_t * media_box , pdfio_rect_t * crop_box , pdfio_error_cb_t error_cb , void * error_data ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_file_t *"
+            size_t: line 196
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_e47e272a28ab7f2e:
+            []char: symbol "pdfioFileFindObj"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_obj_t * pdfioFileFindObj ( pdfio_file_t * pdf , size_t number ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 197
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_a617f56ae03191bc:
+            []char: symbol "pdfioFileGetAuthor"
+            []char: header "pdfio.h"
+            []char: signature "extern const char * pdfioFileGetAuthor ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 198
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_49b3974d4832d03a:
+            []char: symbol "pdfioFileGetCatalog"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_dict_t * pdfioFileGetCatalog ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_dict_t *"
+            size_t: line 199
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_dda0ee773c21930c:
+            []char: symbol "pdfioFileGetCreationDate"
+            []char: header "pdfio.h"
+            []char: signature "extern time_t pdfioFileGetCreationDate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "time_t"
+            size_t: line 200
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_0baacf83b9eef2e2:
+            []char: symbol "pdfioFileGetCreator"
+            []char: header "pdfio.h"
+            []char: signature "extern const char * pdfioFileGetCreator ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 201
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_81edc6144a9d8934:
+            []char: symbol "pdfioFileGetID"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_array_t * pdfioFileGetID ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_array_t *"
+            size_t: line 202
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_191cf252350cbe23:
+            []char: symbol "pdfioFileGetKeywords"
+            []char: header "pdfio.h"
+            []char: signature "extern const char * pdfioFileGetKeywords ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 203
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_2a3154217aa0ede6:
+            []char: symbol "pdfioFileGetLanguage"
+            []char: header "pdfio.h"
+            []char: signature "extern const char * pdfioFileGetLanguage ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 204
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_a2625f64189c0220:
+            []char: symbol "pdfioFileGetModificationDate"
+            []char: header "pdfio.h"
+            []char: signature "extern time_t pdfioFileGetModificationDate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "time_t"
+            size_t: line 205
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_d2d1e65c257cc68b:
+            []char: symbol "pdfioFileGetName"
+            []char: header "pdfio.h"
+            []char: signature "extern const char * pdfioFileGetName ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 206
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_322089d78a78cf0b:
+            []char: symbol "pdfioFileGetNumObjs"
+            []char: header "pdfio.h"
+            []char: signature "extern size_t pdfioFileGetNumObjs ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 207
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_0f84f2a6e707f7fe:
+            []char: symbol "pdfioFileGetNumPages"
+            []char: header "pdfio.h"
+            []char: signature "extern size_t pdfioFileGetNumPages ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 208
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_32042c636a7f8331:
+            []char: symbol "pdfioFileGetObj"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_obj_t * pdfioFileGetObj ( pdfio_file_t * pdf , size_t n ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 209
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_2ab1f53e766b754d:
+            []char: symbol "pdfioFileGetPage"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_obj_t * pdfioFileGetPage ( pdfio_file_t * pdf , size_t n ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 210
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_2cf55b91a7bd2ac7:
+            []char: symbol "pdfioFileGetPermissions"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_permission_t pdfioFileGetPermissions ( pdfio_file_t * pdf , pdfio_encryption_t * encryption ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_permission_t"
+            size_t: line 211
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_f7dd830c197fdd13:
+            []char: symbol "pdfioFileGetProducer"
+            []char: header "pdfio.h"
+            []char: signature "extern const char * pdfioFileGetProducer ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 212
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_bc819fc664b890e8:
+            []char: symbol "pdfioFileGetSubject"
+            []char: header "pdfio.h"
+            []char: signature "extern const char * pdfioFileGetSubject ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 213
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_5a1d4e5bcf60b5e4:
+            []char: symbol "pdfioFileGetTitle"
+            []char: header "pdfio.h"
+            []char: signature "extern const char * pdfioFileGetTitle ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 214
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_091a2bb6edade493:
+            []char: symbol "pdfioFileGetVersion"
+            []char: header "pdfio.h"
+            []char: signature "extern const char * pdfioFileGetVersion ( pdfio_file_t * pdf ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 215
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_1c0b0a11ed43c41b:
+            []char: symbol "pdfioFileOpen"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_file_t * pdfioFileOpen ( const char * filename , pdfio_password_cb_t password_cb , void * password_data , pdfio_error_cb_t error_cb , void * error_data ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_file_t *"
+            size_t: line 216
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_03fd6e027cc3f3d9:
+            []char: symbol "pdfioFileSetAuthor"
+            []char: header "pdfio.h"
+            []char: signature "extern void pdfioFileSetAuthor ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 217
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_b5e47a2de78ce8d2:
+            []char: symbol "pdfioFileSetCreationDate"
+            []char: header "pdfio.h"
+            []char: signature "extern void pdfioFileSetCreationDate ( pdfio_file_t * pdf , time_t value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 218
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_f9f77c374fa85ccd:
+            []char: symbol "pdfioFileSetCreator"
+            []char: header "pdfio.h"
+            []char: signature "extern void pdfioFileSetCreator ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 219
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_568f9aab629f302c:
+            []char: symbol "pdfioFileSetKeywords"
+            []char: header "pdfio.h"
+            []char: signature "extern void pdfioFileSetKeywords ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 220
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_f3d58a5d9e760e7e:
+            []char: symbol "pdfioFileSetLanguage"
+            []char: header "pdfio.h"
+            []char: signature "extern void pdfioFileSetLanguage ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 221
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_e19fdbc3fba785f3:
+            []char: symbol "pdfioFileSetModificationDate"
+            []char: header "pdfio.h"
+            []char: signature "extern void pdfioFileSetModificationDate ( pdfio_file_t * pdf , time_t value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 222
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_c8fa7890f1fc5060:
+            []char: symbol "pdfioFileSetPermissions"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioFileSetPermissions ( pdfio_file_t * pdf , pdfio_permission_t permissions , pdfio_encryption_t encryption , const char * owner_password , const char * user_password ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 223
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_a83dc8964710e454:
+            []char: symbol "pdfioFileSetSubject"
+            []char: header "pdfio.h"
+            []char: signature "extern void pdfioFileSetSubject ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 224
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_e0d9dd90df18127f:
+            []char: symbol "pdfioFileSetTitle"
+            []char: header "pdfio.h"
+            []char: signature "extern void pdfioFileSetTitle ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 225
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_663a1ea8da87e7af:
+            []char: symbol "pdfioImageGetBytesPerLine"
+            []char: header "pdfio-content.h"
+            []char: signature "extern size_t pdfioImageGetBytesPerLine ( pdfio_obj_t * obj ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 143
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_e08c9a4261551b90:
+            []char: symbol "pdfioImageGetHeight"
+            []char: header "pdfio-content.h"
+            []char: signature "extern double pdfioImageGetHeight ( pdfio_obj_t * obj ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 144
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_a8bfb63f2398818a:
+            []char: symbol "pdfioImageGetWidth"
+            []char: header "pdfio-content.h"
+            []char: signature "extern double pdfioImageGetWidth ( pdfio_obj_t * obj ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 145
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_34c9ef56968a2b02:
+            []char: symbol "pdfioObjClose"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioObjClose ( pdfio_obj_t * obj ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 227
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_e7def77c0216898d:
+            []char: symbol "pdfioObjCopy"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_obj_t * pdfioObjCopy ( pdfio_file_t * pdf , pdfio_obj_t * srcobj ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_obj_t *"
+            size_t: line 228
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_7a06f2cece8653a8:
+            []char: symbol "pdfioObjCreateStream"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_stream_t * pdfioObjCreateStream ( pdfio_obj_t * obj , pdfio_filter_t compression ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_stream_t *"
+            size_t: line 229
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_b1d8f3725e17f6ff:
+            []char: symbol "pdfioObjGetArray"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_array_t * pdfioObjGetArray ( pdfio_obj_t * obj ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_array_t *"
+            size_t: line 230
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_58d42c4a492e5772:
+            []char: symbol "pdfioObjGetDict"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_dict_t * pdfioObjGetDict ( pdfio_obj_t * obj ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_dict_t *"
+            size_t: line 231
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_0181f98d2d295c21:
+            []char: symbol "pdfioObjGetGeneration"
+            []char: header "pdfio.h"
+            []char: signature "extern unsigned short pdfioObjGetGeneration ( pdfio_obj_t * obj ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "unsigned short"
+            size_t: line 232
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_unsigned_short_e8f6521b88"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_b90ea813a21b7f01:
+            []char: symbol "pdfioObjGetLength"
+            []char: header "pdfio.h"
+            []char: signature "extern size_t pdfioObjGetLength ( pdfio_obj_t * obj ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 233
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_53ab49c41b1c5ba9:
+            []char: symbol "pdfioObjGetName"
+            []char: header "pdfio.h"
+            []char: signature "extern const char * pdfioObjGetName ( pdfio_obj_t * obj ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 234
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_6656f1208ec031d1:
+            []char: symbol "pdfioObjGetNumber"
+            []char: header "pdfio.h"
+            []char: signature "extern size_t pdfioObjGetNumber ( pdfio_obj_t * obj ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 235
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_347c30898d7522d0:
+            []char: symbol "pdfioObjGetSubtype"
+            []char: header "pdfio.h"
+            []char: signature "extern const char * pdfioObjGetSubtype ( pdfio_obj_t * obj ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 236
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_407e8f1f96cca2c1:
+            []char: symbol "pdfioObjGetType"
+            []char: header "pdfio.h"
+            []char: signature "extern const char * pdfioObjGetType ( pdfio_obj_t * obj ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 237
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_c66df76a41024d38:
+            []char: symbol "pdfioObjOpenStream"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_stream_t * pdfioObjOpenStream ( pdfio_obj_t * obj , bool decode ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_stream_t *"
+            size_t: line 238
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_3083fee127addc05:
+            []char: symbol "pdfioPageCopy"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioPageCopy ( pdfio_file_t * pdf , pdfio_obj_t * srcpage ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 240
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_0636184d04090281:
+            []char: symbol "pdfioPageDictAddColorSpace"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioPageDictAddColorSpace ( pdfio_dict_t * dict , const char * name , pdfio_array_t * data ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 148
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_594e29f8a624b1d9:
+            []char: symbol "pdfioPageDictAddFont"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioPageDictAddFont ( pdfio_dict_t * dict , const char * name , pdfio_obj_t * obj ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 149
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_a7de139d690938e1:
+            []char: symbol "pdfioPageDictAddImage"
+            []char: header "pdfio-content.h"
+            []char: signature "extern bool pdfioPageDictAddImage ( pdfio_dict_t * dict , const char * name , pdfio_obj_t * obj ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 150
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_CONTENT_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_1e072020267469b5:
+            []char: symbol "pdfioPageGetNumStreams"
+            []char: header "pdfio.h"
+            []char: signature "extern size_t pdfioPageGetNumStreams ( pdfio_obj_t * page ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 241
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_efb75499db865525:
+            []char: symbol "pdfioPageOpenStream"
+            []char: header "pdfio.h"
+            []char: signature "extern pdfio_stream_t * pdfioPageOpenStream ( pdfio_obj_t * page , size_t n , bool decode ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "pdfio_stream_t *"
+            size_t: line 242
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_b25329a67df41f71:
+            []char: symbol "pdfioStreamClose"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioStreamClose ( pdfio_stream_t * st ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 244
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_73b1d76620870f54:
+            []char: symbol "pdfioStreamConsume"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioStreamConsume ( pdfio_stream_t * st , size_t bytes ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 245
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_a2721e1c2d10c5d6:
+            []char: symbol "pdfioStreamGetToken"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioStreamGetToken ( pdfio_stream_t * st , char * buffer , size_t bufsize ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 246
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_f1b50d6a0e77034a:
+            []char: symbol "pdfioStreamPeek"
+            []char: header "pdfio.h"
+            []char: signature "extern ssize_t pdfioStreamPeek ( pdfio_stream_t * st , void * buffer , size_t bytes ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ssize_t"
+            size_t: line 247
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_fe9c9099165e144e:
+            []char: symbol "pdfioStreamPrintf"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioStreamPrintf ( pdfio_stream_t * st , const char * format , ... ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 248
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_9577cb75de8d6e2a:
+            []char: symbol "pdfioStreamPutChar"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioStreamPutChar ( pdfio_stream_t * st , int ch ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 249
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_be635a34b8fe5100:
+            []char: symbol "pdfioStreamPuts"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioStreamPuts ( pdfio_stream_t * st , const char * s ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 250
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_37f9b05a7022d43a:
+            []char: symbol "pdfioStreamRead"
+            []char: header "pdfio.h"
+            []char: signature "extern ssize_t pdfioStreamRead ( pdfio_stream_t * st , void * buffer , size_t bytes ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ssize_t"
+            size_t: line 251
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_b62dbe94266a35d7:
+            []char: symbol "pdfioStreamWrite"
+            []char: header "pdfio.h"
+            []char: signature "extern bool pdfioStreamWrite ( pdfio_stream_t * st , const void * buffer , size_t bytes ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 252
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_void_c798e83306"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_8f39231666704616:
+            []char: symbol "pdfioStringCreate"
+            []char: header "pdfio.h"
+            []char: signature "extern char * pdfioStringCreate ( pdfio_file_t * pdf , const char * s ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 254
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_c9bc6f4ed40c468d:
+            []char: symbol "pdfioStringCreatef"
+            []char: header "pdfio.h"
+            []char: signature "extern char * pdfioStringCreatef ( pdfio_file_t * pdf , const char * format , ... ) _PDFIO_PUBLIC"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "SOURCE_REQUIREMENTS"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 255
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef PDFIO_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+            Requirements:
+                []char: item0 "variadic arguments require a finite typed specialization"
+        capi_7cc0b7c7aa248637:
+            []char: symbol "ttfCreate"
+            []char: header "ttf.h"
+            []char: signature "extern ttf_t * ttfCreate ( const char * filename , size_t idx , ttf_err_cb_t err_cb , void * err_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ttf_t *"
+            size_t: line 83
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_ca483cd1b5c50341:
+            []char: symbol "ttfCreateData"
+            []char: header "ttf.h"
+            []char: signature "extern ttf_t * ttfCreateData ( const void * data , size_t data_size , size_t idx , ttf_err_cb_t err_cb , void * err_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ttf_t *"
+            size_t: line 84
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_void_c798e83306"
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_ebe7fc22008a296f:
+            []char: symbol "ttfDelete"
+            []char: header "ttf.h"
+            []char: signature "extern void ttfDelete ( ttf_t * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 85
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_507901e4d377d1b0:
+            []char: symbol "ttfGetAscent"
+            []char: header "ttf.h"
+            []char: signature "extern int ttfGetAscent ( ttf_t * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 86
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_3a08f36611769fa8:
+            []char: symbol "ttfGetBounds"
+            []char: header "ttf.h"
+            []char: signature "extern ttf_rect_t * ttfGetBounds ( ttf_t * font , ttf_rect_t * bounds )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ttf_rect_t *"
+            size_t: line 87
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_76b2cc8cc8b4439f:
+            []char: symbol "ttfGetCMap"
+            []char: header "ttf.h"
+            []char: signature "extern const int * ttfGetCMap ( ttf_t * font , size_t * num_cmap )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const int *"
+            size_t: line 88
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_int_928b0ae28d"
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_758866442027eea6:
+            []char: symbol "ttfGetCapHeight"
+            []char: header "ttf.h"
+            []char: signature "extern int ttfGetCapHeight ( ttf_t * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 89
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_913a7cbf7661a70c:
+            []char: symbol "ttfGetCopyright"
+            []char: header "ttf.h"
+            []char: signature "extern const char * ttfGetCopyright ( ttf_t * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 90
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_ea56518d38e0bb4c:
+            []char: symbol "ttfGetDescent"
+            []char: header "ttf.h"
+            []char: signature "extern int ttfGetDescent ( ttf_t * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 91
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_486997861e5fab56:
+            []char: symbol "ttfGetExtents"
+            []char: header "ttf.h"
+            []char: signature "extern ttf_rect_t * ttfGetExtents ( ttf_t * font , float size , const char * s , ttf_rect_t * extents )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ttf_rect_t *"
+            size_t: line 92
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc"
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_757474180b249c6d:
+            []char: symbol "ttfGetFamily"
+            []char: header "ttf.h"
+            []char: signature "extern const char * ttfGetFamily ( ttf_t * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 93
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_67c414ed3a794da3:
+            []char: symbol "ttfGetItalicAngle"
+            []char: header "ttf.h"
+            []char: signature "extern float ttfGetItalicAngle ( ttf_t * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "float"
+            size_t: line 94
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_c1df1181096df88e:
+            []char: symbol "ttfGetMaxChar"
+            []char: header "ttf.h"
+            []char: signature "extern int ttfGetMaxChar ( ttf_t * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 95
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_80748c972ef52cd0:
+            []char: symbol "ttfGetMinChar"
+            []char: header "ttf.h"
+            []char: signature "extern int ttfGetMinChar ( ttf_t * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 96
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_2dc6f4ffcce21db2:
+            []char: symbol "ttfGetNumFonts"
+            []char: header "ttf.h"
+            []char: signature "extern size_t ttfGetNumFonts ( ttf_t * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 97
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_0fc0d18ddc682644:
+            []char: symbol "ttfGetPostScriptName"
+            []char: header "ttf.h"
+            []char: signature "extern const char * ttfGetPostScriptName ( ttf_t * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 98
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_5e93d65b5c61f2d6:
+            []char: symbol "ttfGetStretch"
+            []char: header "ttf.h"
+            []char: signature "extern ttf_stretch_t ttfGetStretch ( ttf_t * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ttf_stretch_t"
+            size_t: line 99
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_59d3d98e69266d4c:
+            []char: symbol "ttfGetStyle"
+            []char: header "ttf.h"
+            []char: signature "extern ttf_style_t ttfGetStyle ( ttf_t * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ttf_style_t"
+            size_t: line 100
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_fe09e61d9d12d481:
+            []char: symbol "ttfGetVersion"
+            []char: header "ttf.h"
+            []char: signature "extern const char * ttfGetVersion ( ttf_t * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 101
+            Aliases:
+                []char: item0 "lmx_pdf_extra_pdfio_readonly_char_dd6a2848c9"
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_58213007a1871420:
+            []char: symbol "ttfGetWeight"
+            []char: header "ttf.h"
+            []char: signature "extern ttf_weight_t ttfGetWeight ( ttf_t * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "ttf_weight_t"
+            size_t: line 103
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_50a773a03e338300:
+            []char: symbol "ttfGetWidth"
+            []char: header "ttf.h"
+            []char: signature "extern int ttfGetWidth ( ttf_t * font , int ch )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 102
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_46f241ec40a24c41:
+            []char: symbol "ttfGetXHeight"
+            []char: header "ttf.h"
+            []char: signature "extern int ttfGetXHeight ( ttf_t * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 104
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"
+        capi_977f09f213b685a7:
+            []char: symbol "ttfIsFixedPitch"
+            []char: header "ttf.h"
+            []char: signature "extern bool ttfIsFixedPitch ( ttf_t * font )"
+            []char: source "third_party/lmx_c99_compact/vendor/pdfio/ttf.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 105
+            Conditions:
+                []char: item0 "ifndef TTF_H"
+            Targets:
+                []char: item0 "LMX::pdfio"

@@ -1,0 +1,114 @@
+C99Help_storage_extra_tinycbor:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "storage_extra:tinycbor"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/storage_extra_tinycbor.lmx"
+    []char: methodGuide "help/storage_extra_tinycbor.md#method-capi_b4614a8ac8da2f6c"
+    Brief:
+        []char: title "TinyCBOR: encoded byte count"
+        []char: summary "A compact CBOR encoder and decoder with caller-supplied memory buffers and explicit error results."
+        []char: operation "Encode unsigned integer 24 and measure the resulting two-byte CBOR representation."
+        []char: nativeSymbol "cbor_encoder_get_buffer_size"
+        []char: cDeclaration "CBOR_INLINE_API size_t cbor_encoder_get_buffer_size ( const CborEncoder * encoder , const uint8_t * buffer )"
+        []char: nativeResult "size_t"
+        []char: resultModel "size_t"
+        []char: adapterResult "size_t"
+        []char: version "CMake project 7.2, library VERSION 0.7.2; pinned snapshot"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "TinyCBOR — длина закодированных данных"
+            []char: summary "Компактный кодер и декодер CBOR с буферами вызывающего и явными результатами ошибок."
+            []char: operation "Кодирование беззнакового целого 24 и измерение полученных двух байтов CBOR."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Check cbor_encode_uint returned CborNoError before querying the buffer size; the destination must not have overflowed."
+        []char: condition01 "The buffer remains caller-owned. The encoder and original buffer pointer must refer to the same live allocation."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_b4614a8ac8da2f6c"
+        []char: adapter "document\\binary\\cbor_encoder_get_buffer_size"
+        []char: call "document\\binary\\cbor_encoder_get_buffer_size"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "encoder"
+            []char: meaning "A CborEncoder initialized with an eight-byte destination and flags=0, after a successful cbor_encode_uint of 24."
+        argument01:
+            []char: name "buffer"
+            []char: meaning "The same original buffer pointer passed to cbor_encoder_init."
+    ---
+    Contracts:
+        ObserveBuffer02 :: (c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79: input0; c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f: input1; size_t: nativeResult; return: []u8)
+    ---
+    Examples:
+        usage:
+            c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79: encoder
+            c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f: buffer
+            return: size_t
+            run:
+                return: document\binary\cbor_encoder_get_buffer_size(encoder := encoder; buffer := buffer)
+    ---
+    Tests:
+        []char: file "storage_extra_tinycbor.help.lm2"
+        []char: entry "C99Help_storage_extra_tinycbor\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_storage_extra_tinycbor\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Encode unsigned integer 24 and measure the resulting two-byte CBOR representation."
+        observationBuffer02:
+            []char: argument "observeBuffer02"
+            []char: meaning "CBOR additional-information marker 24 followed by the byte value 24. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
+            []char: resultType "[]u8"
+            []char: expected "[24, 24]"
+        behavior:
+            c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79: encoder
+            c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f: buffer
+            @C99Help_storage_extra_tinycbor\Contracts\ObserveBuffer02: observeBuffer02
+            return: int
+            check:
+                throws: copy(@observeBuffer02\throws)
+                @C99Help_storage_extra_tinycbor\Contracts\ObserveBuffer02: savedBuffer02 observeBuffer02
+                c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79: input00_00 encoder
+                c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f: input00_01 buffer
+                size_t: actual00 C99Help_storage_extra_tinycbor\Examples\usage\run(encoder := input00_00; buffer := input00_01)
+                if: actual00 != (2)
+                    return: 0
+                []u8: observed0Buffer02 savedBuffer02(input0 := input00_00; input1 := input00_01; nativeResult := actual00)
+                if: length(observed0Buffer02) != 2
+                    return: 0
+                if: observed0Buffer02[0] != 24
+                    return: 0
+                if: observed0Buffer02[1] != 24
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            int: line 280
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for cbor_encoder_get_buffer_size."
+            []char: sha256 "4de3076ed4c09c81388a9e70387cc551c16b8312b2a4cae3014fcafb2cb37cff"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            int: line 280
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Subtracts the original buffer address from the current encoder pointer."
+            []char: sha256 "4de3076ed4c09c81388a9e70387cc551c16b8312b2a4cae3014fcafb2cb37cff"
+        upstream000:
+            []char: url "https://github.com/intel/tinycbor"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/intel/tinycbor/commit/56d325f6ed8f40d2ef136afcdf9183510a524549"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://codeload.github.com/intel/tinycbor/tar.gz/56d325f6ed8f40d2ef136afcdf9183510a524549"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

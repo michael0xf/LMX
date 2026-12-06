@@ -152,14 +152,14 @@ def main():
         # spelling checks and reached the output writes in --bindings-only.
         component = next(c for c in components if c.cid == "base:klib")
         isolated = build / "isolated"
-        for directory in ("catalog", "adapter_plans", "bindings"):
+        for directory in ("bindings/source/catalog", "bindings/source/plans", "bindings"):
             (isolated / directory).mkdir(parents=True, exist_ok=True)
         for name in ("schema.lmx", component.ci + ".lmx"):
-            shutil.copyfile(root / "catalog" / name, isolated / "catalog" / name)
-        plans = list(adapters._read_component(root / "adapter_plans" / (component.ci + ".lmx")))
+            shutil.copyfile(root / "bindings/source/catalog" / name, isolated / "bindings/source/catalog" / name)
+        plans = list(adapters._read_component(root / "bindings/source/plans" / (component.ci + ".lmx")))
         redirect = next(p for p in plans if p["adapter_mode"] == "typed_prepared_gate")
         redirect["prepared_binding_path"] = "C99Calls_base_klib\\different_entry"
-        (isolated / "adapter_plans" / (component.ci + ".lmx")).write_text(adapters.encode_component(component, plans))
+        (isolated / "bindings/source/plans" / (component.ci + ".lmx")).write_text(adapters.encode_component(component, plans))
         binding = isolated / "bindings/math.lm2"
         sentinel = b"existing generated CODE must remain unchanged\n"
         binding.write_bytes(sentinel)

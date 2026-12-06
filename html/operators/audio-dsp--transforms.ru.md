@@ -12,7 +12,7 @@ FFT переводит блок между временным и частотн�
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L4636) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
+| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L3835) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
 
 <a id="purpose-transforms"></a>
 ## Спектральные преобразования
@@ -31,31 +31,389 @@ FFT переводит блок между временным и частотн�
 | `_ascii`, `_peakval`, `_peakfreq` | Выходная строка и значения пика: уровень в dB и нормированная частота. |
 | `_ref`, `_div` | Опорный уровень и шаг шкалы ASCII в dB. |
 
-- [`audio\dsp\asgramcf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L15509) — Отключить автоматическое масштабирование отображения по оценке уровня шума.
-- [`audio\dsp\asgramcf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L15514) — Включить автоматическое масштабирование отображения по оценке уровня шума.
-- [`audio\dsp\asgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L15519) — Скопировать объект со всеми внутренними объектами и состоянием.
-- [`audio\dsp\asgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L20772) — Создать объект `asgram` размера `_nfft`.
-- [`audio\dsp\asgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L15524) — Удалить `asgram` и освободить всю внутреннюю память.
-- [`audio\dsp\asgramcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L8389) — Вычислить периодограмму текущего буфера и вернуть строку ASCII, максимальное значение и его частоту.
-- [`audio\dsp\asgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L15529) — Вычислить периодограмму текущего буфера и вывести её в стандартном формате в `stdout`.
-- [`audio\dsp\asgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L19823) — Добавить один отсчёт в `asgram`, выполнив внутреннее преобразование при необходимости.
-- [`audio\dsp\asgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L15534) — Сбросить внутреннее состояние `asgram`.
-- [`audio\dsp\asgramcf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L7715) — Задать десять символов отображения по возрастанию интенсивности.
-- [`audio\dsp\asgramcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L6606) — Задать масштаб и смещение спектрограммы в децибелах для отображения.
-- [`audio\dsp\asgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L9906) — Записать блок отсчётов в `asgram`, выполняя внутренние преобразования по необходимости.
-- [`audio\dsp\asgramf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L15539) — Отключить автоматическое масштабирование отображения по оценке уровня шума.
-- [`audio\dsp\asgramf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L15544) — Включить автоматическое масштабирование отображения по оценке уровня шума.
-- [`audio\dsp\asgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L15549) — Скопировать объект со всеми внутренними объектами и состоянием.
-- [`audio\dsp\asgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L20777) — Создать объект `asgram` размера `_nfft`.
-- [`audio\dsp\asgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L15554) — Удалить `asgram` и освободить всю внутреннюю память.
-- [`audio\dsp\asgramf_execute`](../../docs/core_catalog/bindings/audio.lm2#L8394) — Вычислить периодограмму текущего буфера и вернуть строку ASCII, максимальное значение и его частоту.
-- [`audio\dsp\asgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L15559) — Вычислить периодограмму текущего буфера и вывести её в стандартном формате в `stdout`.
-- [`audio\dsp\asgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L6474) — Добавить один отсчёт в `asgram`, выполнив внутреннее преобразование при необходимости.
-- [`audio\dsp\asgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L15564) — Сбросить внутреннее состояние `asgram`.
-- [`audio\dsp\asgramf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L7720) — Задать десять символов отображения по возрастанию интенсивности.
-- [`audio\dsp\asgramf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L6611) — Задать масштаб и смещение спектрограммы в децибелах для отображения.
-- [`audio\dsp\asgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L8913) — Записать блок отсчётов в `asgram`, выполняя внутренние преобразования по необходимости.
+- [`audio\dsp\asgramcf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L4155)
 
+  Disable automatic display scaling based on noise floor estimation
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramcf_autoscale_disable(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2377](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2377) · [liquid.h:2428](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2428)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_428ca2c7d43b819d).
+
+- [`audio\dsp\asgramcf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L4161)
+
+  Enable automatic display scaling based on noise floor estimation
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramcf_autoscale_enable(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2374](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2374) · [liquid.h:2428](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2428)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e87d8b230d85c91d).
+
+- [`audio\dsp\asgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4145)
+
+  Copy object including all internal objects and state
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramcf_copy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2365](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2365) · [liquid.h:2428](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2428)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b753a3c055cb6de2).
+
+- [`audio\dsp\asgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30491)
+
+  Create asgram object with size _nfft
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramcf_create(_nfft := input__nfft)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2361](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2361) · [liquid.h:2428](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2428)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f08c4af111f090c8).
+
+- [`audio\dsp\asgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4167)
+
+  Destroy asgram object, freeing all internally-allocated memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramcf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2368](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2368) · [liquid.h:2428](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2428)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e80207c2cf98e1d9).
+
+- [`audio\dsp\asgramcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12413)
+
+  Compute spectral periodogram output from current buffer contents and return the ascii character string to display along with the peak value and its frequency location
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramcf_execute(_q := input__q; _ascii := input__ascii; _peakval := input__peakval; _peakfreq := input__peakfreq)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2412](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2412) · [liquid.h:2428](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2428)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7fb065d737ce9a81).
+
+- [`audio\dsp\asgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L4173)
+
+  Compute spectral periodogram output from current buffer contents and print standard format to stdout
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramcf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2424](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2424) · [liquid.h:2428](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2428)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3eefc1b52e9dd21d).
+
+- [`audio\dsp\asgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L12352)
+
+  Push a single sample into the asgram object, executing internal transform as necessary.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramcf_push(_q := input__q; _x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2396](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2396) · [liquid.h:2428](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2428)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5d98526aa7228682).
+
+- [`audio\dsp\asgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4179)
+
+  Reset the internal state of the asgram object
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramcf_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2371](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2371) · [liquid.h:2428](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2428)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2b7304ebb311c7b6).
+
+- [`audio\dsp\asgramcf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L12365)
+
+  Set the display's 10 characters for output string starting from the weakest and ending with the strongest
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramcf_set_display(_q := input__q; _ascii := input__ascii)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2389](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2389) · [liquid.h:2428](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2428)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c5ea3bd5455f81e3).
+
+- [`audio\dsp\asgramcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12380)
+
+  Set the scale and offset for spectrogram in terms of dB for display purposes
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramcf_set_scale(_q := input__q; _ref := input__ref; _div := input__div)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2380](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2380) · [liquid.h:2428](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2428)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f8fa44d6ad9781d3).
+
+- [`audio\dsp\asgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L12395)
+
+  Write a block of samples to the asgram object, executing internal transforms as necessary.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramcf_write(_q := input__q; _x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2403](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2403) · [liquid.h:2428](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2428)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0d6c880f55645ce2).
+
+- [`audio\dsp\asgramf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L4200)
+
+  Disable automatic display scaling based on noise floor estimation
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramf_autoscale_disable(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2377](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2377) · [liquid.h:2433](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2433)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1dbb708d3c61d4ad).
+
+- [`audio\dsp\asgramf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L4206)
+
+  Enable automatic display scaling based on noise floor estimation
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramf_autoscale_enable(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2374](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2374) · [liquid.h:2433](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2433)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aa0ea775c6fbf8b8).
+
+- [`audio\dsp\asgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4190)
+
+  Copy object including all internal objects and state
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramf_copy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2365](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2365) · [liquid.h:2433](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2433)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e7d30974669dabfa).
+
+- [`audio\dsp\asgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L30501)
+
+  Create asgram object with size _nfft
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramf_create(_nfft := input__nfft)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2361](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2361) · [liquid.h:2433](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2433)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_41d6a48860aaa795).
+
+- [`audio\dsp\asgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4212)
+
+  Destroy asgram object, freeing all internally-allocated memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2368](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2368) · [liquid.h:2433](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2433)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_33693d269813584e).
+
+- [`audio\dsp\asgramf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12472)
+
+  Compute spectral periodogram output from current buffer contents and return the ascii character string to display along with the peak value and its frequency location
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramf_execute(_q := input__q; _ascii := input__ascii; _peakval := input__peakval; _peakfreq := input__peakfreq)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2412](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2412) · [liquid.h:2433](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2433)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_71b362e6ab8bc7bf).
+
+- [`audio\dsp\asgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L4218)
+
+  Compute spectral periodogram output from current buffer contents and print standard format to stdout
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2424](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2424) · [liquid.h:2433](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2433)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_55d8a1a693c52e28).
+
+- [`audio\dsp\asgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L12439)
+
+  Push a single sample into the asgram object, executing internal transform as necessary.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramf_push(_q := input__q; _x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2396](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2396) · [liquid.h:2433](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2433)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ac7ae770b40a648c).
+
+- [`audio\dsp\asgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4224)
+
+  Reset the internal state of the asgram object
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramf_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2371](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2371) · [liquid.h:2433](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2433)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9a0b89ff3962357b).
+
+- [`audio\dsp\asgramf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L12426)
+
+  Set the display's 10 characters for output string starting from the weakest and ending with the strongest
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramf_set_display(_q := input__q; _ascii := input__ascii)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2389](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2389) · [liquid.h:2433](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2433)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_105a320a62faabf4).
+
+- [`audio\dsp\asgramf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12454)
+
+  Set the scale and offset for spectrogram in terms of dB for display purposes
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramf_set_scale(_q := input__q; _ref := input__ref; _div := input__div)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2380](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2380) · [liquid.h:2433](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2433)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7b565ca63f1608c0).
+
+- [`audio\dsp\asgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L12487)
+
+  Write a block of samples to the asgram object, executing internal transforms as necessary.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\asgramf_write(_q := input__q; _x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2403](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2403) · [liquid.h:2433](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2433)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_50bb99f50c28e0e2).
 
 <a id="family-dsp-fft"></a>
 ### Преобразование Fourier
@@ -66,18 +424,177 @@ FFT переводит блок между временным и частотн�
 | `_n`, `_x`, `_y` | Длина преобразования и входной/выходной массивы соответствующего типа. |
 | `_dir`, `_type`, `_flags` | Направление FFT либо тип вещественного преобразования и флаги планирования. |
 
-- [`audio\dsp\fft_create_plan`](../../docs/core_catalog/bindings/audio.lm2#L14179) — Создать обычное одномерное комплексное преобразование.
-- [`audio\dsp\fft_create_plan_r2r_1d`](../../docs/core_catalog/bindings/audio.lm2#L14008) — Создать одномерное преобразование вещественных данных в вещественные.
-- [`audio\dsp\fft_destroy_plan`](../../docs/core_catalog/bindings/audio.lm2#L15223) — Удалить преобразование и освободить всю внутреннюю память.
-- [`audio\dsp\fft_execute`](../../docs/core_catalog/bindings/audio.lm2#L15228) — Преобразовать назначенный входной буфер и записать результат в назначенный выходной буфер.
-- [`audio\dsp\fft_free`](../../docs/core_catalog/bindings/audio.lm2#L20219) — Освободить одномерный массив, выделенный `fft_malloc`.
-- [`audio\dsp\fft_malloc`](../../docs/core_catalog/bindings/audio.lm2#L20686) — Выделить одномерный массив аналогично `malloc`.
-- [`audio\dsp\fft_print_plan`](../../docs/core_catalog/bindings/audio.lm2#L15233) — Вывести план преобразования и внутреннюю стратегию в `stdout`.
-- [`audio\dsp\fft_r2r_1d_run`](../../docs/core_catalog/bindings/audio.lm2#L14013) — Выполнить одномерное вещественное FFT на `n` точках, создав план внутри вызова.
-- [`audio\dsp\fft_run`](../../docs/core_catalog/bindings/audio.lm2#L14184) — Выполнить FFT на `n` точках, создав план внутри вызова.
-- [`audio\dsp\fft_shift`](../../docs/core_catalog/bindings/audio.lm2#L12735) — Выполнить FFT-сдвиг `_n` элементов за время `O(n)` с памятью `O(1)`.
-- [`audio\dsp\liquid_fftwf_cleanup_wrapper`](../../docs/core_catalog/bindings/audio.lm2#L14887) — Освободить постоянные данные планировщика FFTW, если используется эта библиотека.
+- [`audio\dsp\fft_create_plan`](../../docs/core_catalog/bindings/audio.lm2#L28129)
 
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fft_create_plan(_n := input__n; _x := input__x; _y := input__y; _dir := input__dir; _flags := input__flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2155](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2513b37350325117).
+
+- [`audio\dsp\fft_create_plan_r2r_1d`](../../docs/core_catalog/bindings/audio.lm2#L28323)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fft_create_plan_r2r_1d(_n := input__n; _x := input__x; _y := input__y; _type := input__type; _flags := input__flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2155](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_422888000bf8748f).
+
+- [`audio\dsp\fft_destroy_plan`](../../docs/core_catalog/bindings/audio.lm2#L5799)
+
+  Destroy transform and free all internally-allocated memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fft_destroy_plan(_p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2112](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2112) · [liquid.h:2155](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5bee5b53a0ec3e23).
+
+- [`audio\dsp\fft_execute`](../../docs/core_catalog/bindings/audio.lm2#L5805)
+
+  Run the transform on the assigned input buffer and write the result to the assigned output buffer.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fft_execute(_p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2120](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2120) · [liquid.h:2155](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7f706b2572b7504a).
+
+- [`audio\dsp\fft_free`](../../docs/core_catalog/bindings/audio.lm2#L29640)
+
+  Free the one-dimensional array allocated by fft_malloc.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fft_free(_x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2084](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2084) · [liquid.h:2155](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d0d630a56837f614).
+
+- [`audio\dsp\fft_malloc`](../../docs/core_catalog/bindings/audio.lm2#L30457)
+
+  Allocate a one-dimensional array similar to the ordinary malloc. The implementation may internally align the allocated memory to support some optimizations. Use the result as the input or output array argument to one of the fft_create* methods. As with the ordinary malloc, the result must be typecast to the proper type. Memory allocated by this function must be deallocated by fft_free and not by the ordinary free.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fft_malloc(_n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2074](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2074) · [liquid.h:2155](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5f7374fe37ea5957).
+
+- [`audio\dsp\fft_print_plan`](../../docs/core_catalog/bindings/audio.lm2#L5812)
+
+  Print transform plan and internal strategy to stdout. This includes information on the strategy for computing large transforms with many prime factors or with large prime factors.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fft_print_plan(_p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2115](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2115) · [liquid.h:2155](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0035b709d6aa36fb).
+
+- [`audio\dsp\fft_r2r_1d_run`](../../docs/core_catalog/bindings/audio.lm2#L28341)
+
+  Perform n-point real one-dimensional FFT allocating plan internally _nfft : fft size
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fft_r2r_1d_run(_n := input__n; _x := input__x; _y := input__y; _type := input__type; _flags := input__flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2136](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2136) · [liquid.h:2155](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d72c5790164a3ce9).
+
+- [`audio\dsp\fft_run`](../../docs/core_catalog/bindings/audio.lm2#L28147)
+
+  Perform n-point FFT allocating plan internally _nfft : fft size
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fft_run(_n := input__n; _x := input__x; _y := input__y; _dir := input__dir; _flags := input__flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2124](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2124) · [liquid.h:2155](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_50517e5f08d2ce7b).
+
+- [`audio\dsp\fft_shift`](../../docs/core_catalog/bindings/audio.lm2#L24661)
+
+  Perform _n-point FFT shift in O(n) time and O(1) memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fft_shift(_x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2148](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2148) · [liquid.h:2155](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_03287751a1c2f0f6).
+
+- [`audio\dsp\liquid_fftwf_cleanup_wrapper`](../../docs/core_catalog/bindings/audio.lm2#L29615)
+
+  If using fftw library (and not overridden with configuration), clean up planner's persistent data. This must be done outside any methods as fftw uses *static memory* in its planner which cannot be cleaned up if any other function or method in the calling process creates or uses an fftw plan.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_fftwf_cleanup_wrapper()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [fft_utilities.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fft/src/fft_utilities.c#L33) · [liquid.h:2157](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2157)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7068feb76556d86d).
 
 <a id="family-dsp-fftfilt"></a>
 ### Блочная фильтрация через FFT
@@ -89,34 +606,437 @@ FFT переводит блок между временным и частотн�
 | `_x`, `_y`, `_n` | Блоки входа и выхода по `_n` отсчётов; `_n` выбирается при создании FFT-фильтра. |
 | `_scale` | Множитель выходных отсчётов: значение для `set_scale`, место для результата `get_scale`. |
 
-- [`audio\dsp\fftfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L16324) — Скопировать объект со всеми внутренними объектами и состоянием.
-- [`audio\dsp\fftfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L13132) — Создать FIR-фильтр на основе FFT с внешними коэффициентами.
-- [`audio\dsp\fftfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L16329) — Удалить фильтр и освободить всю внутреннюю память.
-- [`audio\dsp\fftfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L9621) — Обработать блок с внутренними буфером и коэффициентами фильтра; `_x` и `_y` могут совпадать.
-- [`audio\dsp\fftfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L16334) — Получить длину массива внутренних коэффициентов фильтра.
-- [`audio\dsp\fftfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L9054) — Получить масштаб выходных данных фильтра.
-- [`audio\dsp\fftfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L16339) — Вывести сведения о фильтре в `stdout`.
-- [`audio\dsp\fftfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L16344) — Сбросить внутренний буфер фильтра.
-- [`audio\dsp\fftfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L19703) — Задать масштаб выходных данных фильтра.
-- [`audio\dsp\fftfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L16349) — Скопировать объект со всеми внутренними объектами и состоянием.
-- [`audio\dsp\fftfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L11857) — Создать FIR-фильтр на основе FFT с внешними коэффициентами.
-- [`audio\dsp\fftfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L16354) — Удалить фильтр и освободить всю внутреннюю память.
-- [`audio\dsp\fftfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L9626) — Обработать блок с внутренними буфером и коэффициентами фильтра; `_x` и `_y` могут совпадать.
-- [`audio\dsp\fftfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L16359) — Получить длину массива внутренних коэффициентов фильтра.
-- [`audio\dsp\fftfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L8008) — Получить масштаб выходных данных фильтра.
-- [`audio\dsp\fftfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L16364) — Вывести сведения о фильтре в `stdout`.
-- [`audio\dsp\fftfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L16369) — Сбросить внутренний буфер фильтра.
-- [`audio\dsp\fftfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L6272) — Задать масштаб выходных данных фильтра.
-- [`audio\dsp\fftfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L16374) — Скопировать объект со всеми внутренними объектами и состоянием.
-- [`audio\dsp\fftfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L11862) — Создать FIR-фильтр на основе FFT с внешними коэффициентами.
-- [`audio\dsp\fftfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L16379) — Удалить фильтр и освободить всю внутреннюю память.
-- [`audio\dsp\fftfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L8598) — Обработать блок с внутренними буфером и коэффициентами фильтра; `_x` и `_y` могут совпадать.
-- [`audio\dsp\fftfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L16384) — Получить длину массива внутренних коэффициентов фильтра.
-- [`audio\dsp\fftfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L8013) — Получить масштаб выходных данных фильтра.
-- [`audio\dsp\fftfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L16389) — Вывести сведения о фильтре в `stdout`.
-- [`audio\dsp\fftfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L16394) — Сбросить внутренний буфер фильтра.
-- [`audio\dsp\fftfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L6277) — Задать масштаб выходных данных фильтра.
+- [`audio\dsp\fftfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5670)
 
+  Copy object including all internal objects and state
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_cccf_copy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3830](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3830) · [liquid.h:3873](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3873)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0e693d1b0bd2e33e).
+
+- [`audio\dsp\fftfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25056)
+
+  Create FFT-based FIR filter using external coefficients
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_cccf_create(_h := input__h; _h_len := input__h_len; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3822](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3822) · [liquid.h:3873](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3873)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1ff90db47df193bc).
+
+- [`audio\dsp\fftfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5680)
+
+  Destroy filter object and free all internal memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_cccf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3833](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3833) · [liquid.h:3873](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3873)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_22adffb204c33061).
+
+- [`audio\dsp\fftfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14562)
+
+  Execute the filter on internal buffer and coefficients given a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3850](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3850) · [liquid.h:3873](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3873)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d748158db96e3c69).
+
+- [`audio\dsp\fftfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5702)
+
+  Get length of filter object's internal coefficients
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_cccf_get_length(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3860](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3860) · [liquid.h:3873](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3873)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e3b5ffac48ce8642).
+
+- [`audio\dsp\fftfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14546)
+
+  Get output scaling for filter
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_cccf_get_scale(_q := input__q; _scale := input__scale)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3846](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3846) · [liquid.h:3873](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3873)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_02c6d247dd9c2064).
+
+- [`audio\dsp\fftfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5686)
+
+  Print filter object information to stdout
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_cccf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3839](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3839) · [liquid.h:3873](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3873)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bb0c7d6ffa5bad38).
+
+- [`audio\dsp\fftfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5692)
+
+  Reset filter object's internal buffer
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_cccf_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3836](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3836) · [liquid.h:3873](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3873)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f22d6884c775a3f3).
+
+- [`audio\dsp\fftfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14533)
+
+  Set output scaling for filter
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_cccf_set_scale(_q := input__q; _scale := input__scale)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3842](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3842) · [liquid.h:3873](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3873)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f4edc6f91eeb8cc7).
+
+- [`audio\dsp\fftfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5713)
+
+  Copy object including all internal objects and state
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_crcf_copy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3830](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3830) · [liquid.h:3868](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3868)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_191644aafb0dd948).
+
+- [`audio\dsp\fftfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26793)
+
+  Create FFT-based FIR filter using external coefficients
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_crcf_create(_h := input__h; _h_len := input__h_len; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3822](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3822) · [liquid.h:3868](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3868)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_38c0ac07bf77ac4c).
+
+- [`audio\dsp\fftfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5723)
+
+  Destroy filter object and free all internal memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_crcf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3833](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3833) · [liquid.h:3868](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3868)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5c6f76b87cf4c0f5).
+
+- [`audio\dsp\fftfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14591)
+
+  Execute the filter on internal buffer and coefficients given a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3850](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3850) · [liquid.h:3868](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3868)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_29e05594493185c1).
+
+- [`audio\dsp\fftfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5745)
+
+  Get length of filter object's internal coefficients
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_crcf_get_length(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3860](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3860) · [liquid.h:3868](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3868)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8cf413be09735cc9).
+
+- [`audio\dsp\fftfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14604)
+
+  Get output scaling for filter
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_crcf_get_scale(_q := input__q; _scale := input__scale)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3846](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3846) · [liquid.h:3868](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3868)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e480641e0979e526).
+
+- [`audio\dsp\fftfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5729)
+
+  Print filter object information to stdout
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_crcf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3839](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3839) · [liquid.h:3868](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3868)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e05f5eaf7360bc8b).
+
+- [`audio\dsp\fftfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5735)
+
+  Reset filter object's internal buffer
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_crcf_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3836](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3836) · [liquid.h:3868](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3868)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_52218d85651defdb).
+
+- [`audio\dsp\fftfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14575)
+
+  Set output scaling for filter
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_crcf_set_scale(_q := input__q; _scale := input__scale)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3842](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3842) · [liquid.h:3868](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3868)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5b20502e0dca4f85).
+
+- [`audio\dsp\fftfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5756)
+
+  Copy object including all internal objects and state
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_rrrf_copy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3830](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3830) · [liquid.h:3863](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3863)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7f6b286de282662a).
+
+- [`audio\dsp\fftfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26807)
+
+  Create FFT-based FIR filter using external coefficients
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_rrrf_create(_h := input__h; _h_len := input__h_len; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3822](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3822) · [liquid.h:3863](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3863)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b1a715e55c4b3205).
+
+- [`audio\dsp\fftfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5766)
+
+  Destroy filter object and free all internal memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_rrrf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3833](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3833) · [liquid.h:3863](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3863)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9ff0d2e679deab40).
+
+- [`audio\dsp\fftfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14646)
+
+  Execute the filter on internal buffer and coefficients given a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_rrrf_execute(_q := input__q; _x := input__x; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3850](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3850) · [liquid.h:3863](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3863)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d7c095d63f01d121).
+
+- [`audio\dsp\fftfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5788)
+
+  Get length of filter object's internal coefficients
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_rrrf_get_length(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3860](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3860) · [liquid.h:3863](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3863)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_46dfce3a324c4bdc).
+
+- [`audio\dsp\fftfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14630)
+
+  Get output scaling for filter
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_rrrf_get_scale(_q := input__q; _scale := input__scale)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3846](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3846) · [liquid.h:3863](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3863)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d78d57271357559d).
+
+- [`audio\dsp\fftfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5772)
+
+  Print filter object information to stdout
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_rrrf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3839](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3839) · [liquid.h:3863](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3863)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87d0d504389c96c5).
+
+- [`audio\dsp\fftfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5778)
+
+  Reset filter object's internal buffer
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_rrrf_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3836](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3836) · [liquid.h:3863](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3863)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cc2ca9a46b1c7709).
+
+- [`audio\dsp\fftfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14617)
+
+  Set output scaling for filter
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\fftfilt_rrrf_set_scale(_q := input__q; _scale := input__scale)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:3842](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3842) · [liquid.h:3863](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3863)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c19a843cd2173d8f).
 
 <a id="family-dsp-spgram"></a>
 ### Оценка спектра
@@ -131,57 +1051,805 @@ FFT переводит блок между временным и частотн�
 | `_freq`, `_rate` | Центральная частота и частота дискретизации для подписей шкалы. |
 | `_filename` | Параметры вывода спектрограммы: имя файла, команды оформления, размер изображения и число сохраняемых временных срезов. |
 
-- [`audio\dsp\spgramcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L18914) — Сбросить внутреннее состояние, сохранив внутренний буфер.
-- [`audio\dsp\spgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L18919) — Скопировать объект со всеми внутренними объектами и состоянием.
-- [`audio\dsp\spgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L13849) — Создать периодограмму с полным набором параметров.
-- [`audio\dsp\spgramcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L20782) — Создать периодограмму с заданным размером преобразования, окном Kaiser–Bessel длины `_nfft/2` и шагом `_nfft/4`.
-- [`audio\dsp\spgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18924) — Удалить периодограмму и освободить всю внутреннюю память.
-- [`audio\dsp\spgramcf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L14255) — Оценить спектр входного сигнала с помощью временного объекта.
-- [`audio\dsp\spgramcf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L7836) — Выгрузить самостоятельный файл gnuplot со спектром; вернуть `0` при успехе, ненулевое значение при ошибке.
-- [`audio\dsp\spgramcf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L18929) — Получить ширину полосы фильтра накопления квадратов модулей независимых преобразований.
-- [`audio\dsp\spgramcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L18934) — Получить интервал между преобразованиями.
-- [`audio\dsp\spgramcf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L18939) — Получить размер преобразования FFT.
-- [`audio\dsp\spgramcf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L18944) — Получить число отсчётов, обработанных после сброса.
-- [`audio\dsp\spgramcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L18949) — Получить число отсчётов, обработанных с момента создания объекта.
-- [`audio\dsp\spgramcf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L18954) — Получить число преобразований после сброса.
-- [`audio\dsp\spgramcf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L18959) — Получить число преобразований с момента создания объекта.
-- [`audio\dsp\spgramcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L7971) — Вычислить периодограмму текущего буфера со сдвигом FFT и значениями в децибелах.
-- [`audio\dsp\spgramcf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L7976) — Вычислить периодограмму текущего буфера со сдвигом FFT и линейными значениями.
-- [`audio\dsp\spgramcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L18964) — Получить длину входного окна сглаживания.
-- [`audio\dsp\spgramcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L18969) — Получить тип окна оценки спектра.
-- [`audio\dsp\spgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L18974) — Вывести внутреннее состояние объекта в `stdout`.
-- [`audio\dsp\spgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L19893) — Добавить один отсчёт в объект, выполнив внутреннее преобразование при необходимости.
-- [`audio\dsp\spgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L18979) — Полностью вернуть объект в исходное состояние.
-- [`audio\dsp\spgramcf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L5656) — Задать ширину полосы фильтра накопления квадратов модулей независимых преобразований.
-- [`audio\dsp\spgramcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L6032) — Задать центральную частоту принятого сигнала.
-- [`audio\dsp\spgramcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L6210) — Задать частоту отсчётов принятого сигнала.
-- [`audio\dsp\spgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L9976) — Записать блок отсчётов в объект, выполняя внутреннее преобразование по необходимости.
-- [`audio\dsp\spgramf_clear`](../../docs/core_catalog/bindings/audio.lm2#L18984) — Сбросить внутреннее состояние, сохранив внутренний буфер.
-- [`audio\dsp\spgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L18989) — Скопировать объект со всеми внутренними объектами и состоянием.
-- [`audio\dsp\spgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L13854) — Создать периодограмму с полным набором параметров.
-- [`audio\dsp\spgramf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L20787) — Создать периодограмму с заданным размером преобразования, окном Kaiser–Bessel длины `_nfft/2` и шагом `_nfft/4`.
-- [`audio\dsp\spgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18994) — Удалить периодограмму и освободить всю внутреннюю память.
-- [`audio\dsp\spgramf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L14079) — Оценить спектр входного сигнала с помощью временного объекта.
-- [`audio\dsp\spgramf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L7841) — Выгрузить самостоятельный файл gnuplot со спектром; вернуть `0` при успехе, ненулевое значение при ошибке.
-- [`audio\dsp\spgramf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L18999) — Получить ширину полосы фильтра накопления квадратов модулей независимых преобразований.
-- [`audio\dsp\spgramf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L19004) — Получить интервал между преобразованиями.
-- [`audio\dsp\spgramf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L19009) — Получить размер преобразования FFT.
-- [`audio\dsp\spgramf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L19014) — Получить число отсчётов, обработанных после сброса.
-- [`audio\dsp\spgramf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L19019) — Получить число отсчётов, обработанных с момента создания объекта.
-- [`audio\dsp\spgramf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L19024) — Получить число преобразований после сброса.
-- [`audio\dsp\spgramf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L19029) — Получить число преобразований с момента создания объекта.
-- [`audio\dsp\spgramf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L7981) — Вычислить периодограмму текущего буфера со сдвигом FFT и значениями в децибелах.
-- [`audio\dsp\spgramf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L7986) — Вычислить периодограмму текущего буфера со сдвигом FFT и линейными значениями.
-- [`audio\dsp\spgramf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L19034) — Получить длину входного окна сглаживания.
-- [`audio\dsp\spgramf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L19039) — Получить тип окна оценки спектра.
-- [`audio\dsp\spgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L19044) — Вывести внутреннее состояние объекта в `stdout`.
-- [`audio\dsp\spgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L6519) — Добавить один отсчёт в объект, выполнив внутреннее преобразование при необходимости.
-- [`audio\dsp\spgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L19049) — Полностью вернуть объект в исходное состояние.
-- [`audio\dsp\spgramf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L5661) — Задать ширину полосы фильтра накопления квадратов модулей независимых преобразований.
-- [`audio\dsp\spgramf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L6037) — Задать центральную частоту принятого сигнала.
-- [`audio\dsp\spgramf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L6215) — Задать частоту отсчётов принятого сигнала.
-- [`audio\dsp\spgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L8948) — Записать блок отсчётов в объект, выполняя внутреннее преобразование по необходимости.
+- [`audio\dsp\spgramcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10359)
 
+  Clears the internal state of the object, but not the internal buffer
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_clear(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2215](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2215) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_01d57ca092fc6f0e).
+
+- [`audio\dsp\spgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10311)
+
+  Copy object including all internal objects and state
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_copy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2209](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2209) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c3db74b34e02afc3).
+
+- [`audio\dsp\spgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27986)
+
+  Create spgram object, fully defined
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_create(_nfft := input__nfft; _wtype := input__wtype; _window_len := input__window_len; _delay := input__delay)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2193](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2193) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_dea34966cf4c1cf8).
+
+- [`audio\dsp\spgramcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30512)
+
+  Create default spgram object of a particular transform size using the Kaiser-Bessel window (LIQUID_WINDOW_KAISER), a window length equal to _nfft/2, and a delay of _nfft/4
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_create_default(_nfft := input__nfft)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2203](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2203) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ce1b2f962390313e).
+
+- [`audio\dsp\spgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10365)
+
+  Destroy spgram object, freeing all internally-allocated memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2212](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2212) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8532e3db225085b8).
+
+- [`audio\dsp\spgramcf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L28253)
+
+  Estimate spectrum on input signal (create temporary object for convenience
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_estimate_psd(_nfft := input__nfft; _x := input__x; _n := input__n; _psd := input__psd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2322](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2322) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d980392f7cd8ddf1).
+
+- [`audio\dsp\spgramcf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L21588)
+
+  Export stand-alone gnuplot file for plotting output spectrum, returning 0 on success, anything other than 0 for failure
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_export_gnuplot(_q := input__q; _filename := input__filename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2315](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2315) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_72dc37234e9c51ce).
+
+- [`audio\dsp\spgramcf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L10349)
+
+  Get the filter bandwidth for accumulating independent transform squared magnitude outputs.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_get_alpha(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2243](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2243) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_71e4e72d4346e5a4).
+
+- [`audio\dsp\spgramcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10394)
+
+  Get delay between transforms
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_get_delay(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2267](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2267) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_105a9e4bfe694543).
+
+- [`audio\dsp\spgramcf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L10400)
+
+  Get transform (FFT) size
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_get_nfft(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2261](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2261) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ac8b3f0fbd33c658).
+
+- [`audio\dsp\spgramcf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L10321)
+
+  Get number of samples processed since reset
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_get_num_samples(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2273](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2273) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c3ca41acb082e711).
+
+- [`audio\dsp\spgramcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10327)
+
+  Get number of samples processed since object was created
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_get_num_samples_total(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2276](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2276) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d2bfac8ac4004515).
+
+- [`audio\dsp\spgramcf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L10333)
+
+  Get number of transforms processed since reset
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_get_num_transforms(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2279](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2279) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_738742fffe75dc10).
+
+- [`audio\dsp\spgramcf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L10339)
+
+  Get number of transforms processed since object was created
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_get_num_transforms_total(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2282](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2282) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_06d58b8ae5e4f00c).
+
+- [`audio\dsp\spgramcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L21658)
+
+  Compute spectral periodogram output (fft-shifted values in dB) from current buffer contents
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_get_psd(_q := input__q; _psd := input__psd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2308](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2308) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ebf4d6bb821cb066).
+
+- [`audio\dsp\spgramcf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L21665)
+
+  Compute spectral periodogram output (fft-shifted values, linear) from current buffer contents
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_get_psd_mag(_q := input__q; _psd := input__psd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2301](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2301) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_21e764c6d4d6474c).
+
+- [`audio\dsp\spgramcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10406)
+
+  Get length of input tapering window
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_get_window_len(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2264](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2264) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c61636140911f9d2).
+
+- [`audio\dsp\spgramcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10371)
+
+  Get window type used for spectral estimation
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_get_wtype(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2270](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2270) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5d232447288faaee).
+
+- [`audio\dsp\spgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10377)
+
+  Print internal state of the object to stdout
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2222](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2222) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8e77db3457087312).
+
+- [`audio\dsp\spgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L21574)
+
+  Push a single sample into the object, executing internal transform as necessary.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_push(_q := input__q; _x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2285](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2285) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_70773bad459c7c97).
+
+- [`audio\dsp\spgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10384)
+
+  Reset the object to its original state completely. This effectively executes the clear() method and then resets the internal buffer
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2218](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2218) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d3c15f587737a1bb).
+
+- [`audio\dsp\spgramcf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L21604)
+
+  Set the filter bandwidth for accumulating independent transform squared magnitude outputs. This is used to compute a running time-average power spectral density output. The value of _alpha determines how the power spectral estimate is accumulated across transforms and can range from 0 to 1 with a special case of -1 to accumulate infinitely. Setting _alpha to 0 minimizes the bandwidth and the PSD estimate will never update. Setting _alpha to 1 forces the object to always use the most recent spectral estimate. Setting _alpha to -1 is a special case to enable infinite spectral accumulation.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_set_alpha(_q := input__q; _alpha := input__alpha)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2225](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2225) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c3a778247cd285bf).
+
+- [`audio\dsp\spgramcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21617)
+
+  Set the center frequency of the received signal. This is for display purposes only when generating the output image.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_set_freq(_q := input__q; _freq := input__freq)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2247](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2247) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c365f3b5274c71ef).
+
+- [`audio\dsp\spgramcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21630)
+
+  Set the sample rate (frequency) of the received signal. This is for display purposes only when generating the output image.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_set_rate(_q := input__q; _rate := input__rate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2254](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2254) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eefc709c9c0c327a).
+
+- [`audio\dsp\spgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L21645)
+
+  Write a block of samples to the object, executing internal transform as necessary.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramcf_write(_q := input__q; _x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2292](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2292) · [liquid.h:2333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_66e9ab499b3a4d64).
+
+- [`audio\dsp\spgramf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10465)
+
+  Clears the internal state of the object, but not the internal buffer
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_clear(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2215](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2215) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_53d1cdeaef07da21).
+
+- [`audio\dsp\spgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10417)
+
+  Copy object including all internal objects and state
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_copy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2209](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2209) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1b1256c0474952b6).
+
+- [`audio\dsp\spgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L28002)
+
+  Create spgram object, fully defined
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_create(_nfft := input__nfft; _wtype := input__wtype; _window_len := input__window_len; _delay := input__delay)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2193](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2193) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6acc08ab12bbddf9).
+
+- [`audio\dsp\spgramf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30523)
+
+  Create default spgram object of a particular transform size using the Kaiser-Bessel window (LIQUID_WINDOW_KAISER), a window length equal to _nfft/2, and a delay of _nfft/4
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_create_default(_nfft := input__nfft)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2203](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2203) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a684c954ce9e4092).
+
+- [`audio\dsp\spgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10471)
+
+  Destroy spgram object, freeing all internally-allocated memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2212](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2212) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cb214a5523814c2b).
+
+- [`audio\dsp\spgramf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L28449)
+
+  Estimate spectrum on input signal (create temporary object for convenience
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_estimate_psd(_nfft := input__nfft; _x := input__x; _n := input__n; _psd := input__psd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2322](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2322) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_91f2271cdd6c93ce).
+
+- [`audio\dsp\spgramf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L21679)
+
+  Export stand-alone gnuplot file for plotting output spectrum, returning 0 on success, anything other than 0 for failure
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_export_gnuplot(_q := input__q; _filename := input__filename)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2315](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2315) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_459277fc7615c63f).
+
+- [`audio\dsp\spgramf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L10455)
+
+  Get the filter bandwidth for accumulating independent transform squared magnitude outputs.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_get_alpha(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2243](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2243) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9283bb64ec8399eb).
+
+- [`audio\dsp\spgramf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10500)
+
+  Get delay between transforms
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_get_delay(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2267](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2267) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c6d9e893d51a0dd5).
+
+- [`audio\dsp\spgramf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L10506)
+
+  Get transform (FFT) size
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_get_nfft(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2261](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2261) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5814761dd73f879d).
+
+- [`audio\dsp\spgramf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L10427)
+
+  Get number of samples processed since reset
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_get_num_samples(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2273](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2273) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_294db714bd6a5ab8).
+
+- [`audio\dsp\spgramf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10433)
+
+  Get number of samples processed since object was created
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_get_num_samples_total(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2276](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2276) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3f8918569d6a5d42).
+
+- [`audio\dsp\spgramf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L10439)
+
+  Get number of transforms processed since reset
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_get_num_transforms(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2279](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2279) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_336cdba750ba0491).
+
+- [`audio\dsp\spgramf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L10445)
+
+  Get number of transforms processed since object was created
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_get_num_transforms_total(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2282](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2282) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bf5488adb2045ef0).
+
+- [`audio\dsp\spgramf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L21746)
+
+  Compute spectral periodogram output (fft-shifted values in dB) from current buffer contents
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_get_psd(_q := input__q; _psd := input__psd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2308](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2308) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_da20570aab48b5b7).
+
+- [`audio\dsp\spgramf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L21753)
+
+  Compute spectral periodogram output (fft-shifted values, linear) from current buffer contents
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_get_psd_mag(_q := input__q; _psd := input__psd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2301](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2301) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a255ad34aef6236b).
+
+- [`audio\dsp\spgramf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10512)
+
+  Get length of input tapering window
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_get_window_len(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2264](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2264) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_38f904b866f1a039).
+
+- [`audio\dsp\spgramf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10477)
+
+  Get window type used for spectral estimation
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_get_wtype(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2270](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2270) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a2cc43138e901210).
+
+- [`audio\dsp\spgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L10483)
+
+  Print internal state of the object to stdout
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2222](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2222) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d811b1361521ba0b).
+
+- [`audio\dsp\spgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L21733)
+
+  Push a single sample into the object, executing internal transform as necessary.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_push(_q := input__q; _x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2285](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2285) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_404d8977051f863e).
+
+- [`audio\dsp\spgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10490)
+
+  Reset the object to its original state completely. This effectively executes the clear() method and then resets the internal buffer
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2218](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2218) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f38accd45df14b92).
+
+- [`audio\dsp\spgramf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L21695)
+
+  Set the filter bandwidth for accumulating independent transform squared magnitude outputs. This is used to compute a running time-average power spectral density output. The value of _alpha determines how the power spectral estimate is accumulated across transforms and can range from 0 to 1 with a special case of -1 to accumulate infinitely. Setting _alpha to 0 minimizes the bandwidth and the PSD estimate will never update. Setting _alpha to 1 forces the object to always use the most recent spectral estimate. Setting _alpha to -1 is a special case to enable infinite spectral accumulation.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_set_alpha(_q := input__q; _alpha := input__alpha)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2225](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2225) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_72c7d99a481faf59).
+
+- [`audio\dsp\spgramf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21708)
+
+  Set the center frequency of the received signal. This is for display purposes only when generating the output image.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_set_freq(_q := input__q; _freq := input__freq)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2247](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2247) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ff9e4e38d4ea72a1).
+
+- [`audio\dsp\spgramf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21721)
+
+  Set the sample rate (frequency) of the received signal. This is for display purposes only when generating the output image.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_set_rate(_q := input__q; _rate := input__rate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2254](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2254) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3b8a2ca2345f2cf1).
+
+- [`audio\dsp\spgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L21768)
+
+  Write a block of samples to the object, executing internal transform as necessary.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spgramf_write(_q := input__q; _x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2292](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2292) · [liquid.h:2338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2338)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_00b87f64af54de08).
 
 <a id="family-dsp-spwaterfall"></a>
 ### Спектр во времени
@@ -194,48 +1862,676 @@ FFT переводит блок между временным и частотн�
 | `_freq`, `_rate` | Центральная частота и частота дискретизации для подписей шкалы. |
 | `_base`, `_commands`, `_width`, `_height`, `_time` | Параметры вывода спектрограммы: имя файла, команды оформления, размер изображения и число сохраняемых временных срезов. |
 
-- [`audio\dsp\spwaterfallcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L19054) — Сбросить внутреннее состояние, сохранив внутренний буфер.
-- [`audio\dsp\spwaterfallcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L19059) — Скопировать объект со всеми внутренними объектами и состоянием.
-- [`audio\dsp\spwaterfallcf_create`](../../docs/core_catalog/bindings/audio.lm2#L13869) — Создать спектральную диаграмму с полным набором параметров.
-- [`audio\dsp\spwaterfallcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L20798) — Создать спектральную диаграмму с окном Kaiser–Bessel и параметрами по умолчанию.
-- [`audio\dsp\spwaterfallcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L19064) — Удалить спектральную диаграмму и освободить всю внутреннюю память.
-- [`audio\dsp\spwaterfallcf_export`](../../docs/core_catalog/bindings/audio.lm2#L7731) — Выгрузить набор файлов для построения графиков.
-- [`audio\dsp\spwaterfallcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L19069) — Получить интервал между преобразованиями оценки спектра.
-- [`audio\dsp\spwaterfallcf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L19074) — Получить размер FFT — число столбцов спектральной плотности мощности.
-- [`audio\dsp\spwaterfallcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L19079) — Получить число отсчётов, обработанных с момента создания объекта.
-- [`audio\dsp\spwaterfallcf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L19084) — Получить число накопленных FFT — число строк спектральной плотности мощности.
-- [`audio\dsp\spwaterfallcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L19089) — Получить спектральную плотность мощности размера `nfft × time`.
-- [`audio\dsp\spwaterfallcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L19094) — Получить длину окна оценки спектра.
-- [`audio\dsp\spwaterfallcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L19099) — Получить тип окна оценки спектра.
-- [`audio\dsp\spwaterfallcf_print`](../../docs/core_catalog/bindings/audio.lm2#L19104) — Вывести внутреннее состояние объекта в `stdout`.
-- [`audio\dsp\spwaterfallcf_push`](../../docs/core_catalog/bindings/audio.lm2#L19898) — Добавить один отсчёт в объект, выполнив внутреннее преобразование при необходимости.
-- [`audio\dsp\spwaterfallcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L19109) — Полностью вернуть объект в исходное состояние.
-- [`audio\dsp\spwaterfallcf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L7758) — Задать команды, выполняемые непосредственно перед `plot`.
-- [`audio\dsp\spwaterfallcf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L10778) — Задать размер области рисования.
-- [`audio\dsp\spwaterfallcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L6042) — Задать центральную частоту принятого сигнала.
-- [`audio\dsp\spwaterfallcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L6220) — Задать частоту отсчётов принятого сигнала.
-- [`audio\dsp\spwaterfallcf_write`](../../docs/core_catalog/bindings/audio.lm2#L9981) — Записать блок отсчётов в объект, выполняя внутреннее преобразование по необходимости.
-- [`audio\dsp\spwaterfallf_clear`](../../docs/core_catalog/bindings/audio.lm2#L19114) — Сбросить внутреннее состояние, сохранив внутренний буфер.
-- [`audio\dsp\spwaterfallf_copy`](../../docs/core_catalog/bindings/audio.lm2#L19119) — Скопировать объект со всеми внутренними объектами и состоянием.
-- [`audio\dsp\spwaterfallf_create`](../../docs/core_catalog/bindings/audio.lm2#L13874) — Создать спектральную диаграмму с полным набором параметров.
-- [`audio\dsp\spwaterfallf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L20803) — Создать спектральную диаграмму с окном Kaiser–Bessel и параметрами по умолчанию.
-- [`audio\dsp\spwaterfallf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L19124) — Удалить спектральную диаграмму и освободить всю внутреннюю память.
-- [`audio\dsp\spwaterfallf_export`](../../docs/core_catalog/bindings/audio.lm2#L7736) — Выгрузить набор файлов для построения графиков.
-- [`audio\dsp\spwaterfallf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L19129) — Получить интервал между преобразованиями оценки спектра.
-- [`audio\dsp\spwaterfallf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L19134) — Получить размер FFT — число столбцов спектральной плотности мощности.
-- [`audio\dsp\spwaterfallf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L19139) — Получить число отсчётов, обработанных с момента создания объекта.
-- [`audio\dsp\spwaterfallf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L19144) — Получить число накопленных FFT — число строк спектральной плотности мощности.
-- [`audio\dsp\spwaterfallf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L19149) — Получить спектральную плотность мощности размера `nfft × time`.
-- [`audio\dsp\spwaterfallf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L19154) — Получить длину окна оценки спектра.
-- [`audio\dsp\spwaterfallf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L19159) — Получить тип окна оценки спектра.
-- [`audio\dsp\spwaterfallf_print`](../../docs/core_catalog/bindings/audio.lm2#L19164) — Вывести внутреннее состояние объекта в `stdout`.
-- [`audio\dsp\spwaterfallf_push`](../../docs/core_catalog/bindings/audio.lm2#L6524) — Добавить один отсчёт в объект, выполнив внутреннее преобразование при необходимости.
-- [`audio\dsp\spwaterfallf_reset`](../../docs/core_catalog/bindings/audio.lm2#L19169) — Полностью вернуть объект в исходное состояние.
-- [`audio\dsp\spwaterfallf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L7763) — Задать команды, выполняемые непосредственно перед `plot`.
-- [`audio\dsp\spwaterfallf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L10783) — Задать размер области рисования.
-- [`audio\dsp\spwaterfallf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L6047) — Задать центральную частоту принятого сигнала.
-- [`audio\dsp\spwaterfallf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L6225) — Задать частоту отсчётов принятого сигнала.
-- [`audio\dsp\spwaterfallf_write`](../../docs/core_catalog/bindings/audio.lm2#L8953) — Записать блок отсчётов в объект, выполняя внутреннее преобразование по необходимости.
+- [`audio\dsp\spwaterfallcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10553)
 
+  Clears the internal state of the object, but not the internal buffer
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_clear(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2480](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2480) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aa695aa70faf842e).
+
+- [`audio\dsp\spwaterfallcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10523)
+
+  Copy object including all internal objects and state
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_copy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2474](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2474) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_db966a30738ee074).
+
+- [`audio\dsp\spwaterfallcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28021)
+
+  Create spwaterfall object, fully defined
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_create(_nfft := input__nfft; _wtype := input__wtype; _window_len := input__window_len; _delay := input__delay; _time := input__time)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2456](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2456) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fe1ba1d2fa0d30f1).
+
+- [`audio\dsp\spwaterfallcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30469)
+
+  Create default spwaterfall object (Kaiser-Bessel window)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_create_default(_nfft := input__nfft; _time := input__time)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2468](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2468) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0a9451a6cc887e07).
+
+- [`audio\dsp\spwaterfallcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10559)
+
+  Destroy spwaterfall object, freeing all internally-allocated memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2477](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2477) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_df5458cd22320585).
+
+- [`audio\dsp\spwaterfallcf_export`](../../docs/core_catalog/bindings/audio.lm2#L21794)
+
+  Export set of files for plotting
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_export(_q := input__q; _base := input__base)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2556](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2556) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f8302632e9739349).
+
+- [`audio\dsp\spwaterfallcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10588)
+
+  Get delay between transforms used in spectral estimation
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_get_delay(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2502](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2502) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5bccf116635d7b23).
+
+- [`audio\dsp\spwaterfallcf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L10594)
+
+  Get FFT size (columns in PSD output)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_get_num_freq(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2493](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2493) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_214b82c6796f8fc6).
+
+- [`audio\dsp\spwaterfallcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10543)
+
+  Get number of samples processed since object was created
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_get_num_samples_total(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2490](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2490) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_45f4c7fb46b5b621).
+
+- [`audio\dsp\spwaterfallcf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L10600)
+
+  Get number of accumulated FFTs (rows in PSD output)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_get_num_time(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2496](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2496) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2ff4b52f349bbe3f).
+
+- [`audio\dsp\spwaterfallcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L10533)
+
+  Get power spectral density (PSD), size: nfft x time
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_get_psd(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2508](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2508) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_25b128b1b174af49).
+
+- [`audio\dsp\spwaterfallcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10606)
+
+  Get window length used in spectral estimation
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_get_window_len(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2499](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2499) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a23fc6ae1c0ed948).
+
+- [`audio\dsp\spwaterfallcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10565)
+
+  Get window type used in spectral estimation
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_get_wtype(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2505](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2505) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bfb3946a6e919f71).
+
+- [`audio\dsp\spwaterfallcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10571)
+
+  Print internal state of the object to stdout
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2487](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2487) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ab556dbfac7d0e64).
+
+- [`audio\dsp\spwaterfallcf_push`](../../docs/core_catalog/bindings/audio.lm2#L21781)
+
+  Push a single sample into the object, executing internal transform as necessary.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_push(_q := input__q; _x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2540](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2540) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_597a80c52dbf4348).
+
+- [`audio\dsp\spwaterfallcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10578)
+
+  Reset the object to its original state completely. This effectively executes the clear() method and then resets the internal buffer
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2483](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2483) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a702741dc04d2a8a).
+
+- [`audio\dsp\spwaterfallcf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L21806)
+
+  Set commands for executing directly before 'plot' statement.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_set_commands(_q := input__q; _commands := input__commands)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2534](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2534) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d5bd0548b7b31bd3).
+
+- [`audio\dsp\spwaterfallcf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L21863)
+
+  Set the canvas size. This is for display purposes only when generating the output image.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_set_dims(_q := input__q; _width := input__width; _height := input__height)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2525](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2525) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3184edecb43f0192).
+
+- [`audio\dsp\spwaterfallcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21820)
+
+  Set the center frequency of the received signal. This is for display purposes only when generating the output image.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_set_freq(_q := input__q; _freq := input__freq)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2511](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2511) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1418d7612d579519).
+
+- [`audio\dsp\spwaterfallcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21833)
+
+  Set the sample rate (frequency) of the received signal. This is for display purposes only when generating the output image.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_set_rate(_q := input__q; _rate := input__rate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2518](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2518) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c3d035ff1c452fab).
+
+- [`audio\dsp\spwaterfallcf_write`](../../docs/core_catalog/bindings/audio.lm2#L21848)
+
+  Write a block of samples to the object, executing internal transform as necessary.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallcf_write(_q := input__q; _x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2547](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2547) · [liquid.h:2563](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2563)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_90c997c5d9dc5835).
+
+- [`audio\dsp\spwaterfallf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10647)
+
+  Clears the internal state of the object, but not the internal buffer
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_clear(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2480](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2480) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eaf57cd9984a5bd7).
+
+- [`audio\dsp\spwaterfallf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10617)
+
+  Copy object including all internal objects and state
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_copy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2474](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2474) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_07e32b6cd61376d8).
+
+- [`audio\dsp\spwaterfallf_create`](../../docs/core_catalog/bindings/audio.lm2#L28039)
+
+  Create spwaterfall object, fully defined
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_create(_nfft := input__nfft; _wtype := input__wtype; _window_len := input__window_len; _delay := input__delay; _time := input__time)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2456](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2456) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_65971249dcc76731).
+
+- [`audio\dsp\spwaterfallf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30481)
+
+  Create default spwaterfall object (Kaiser-Bessel window)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_create_default(_nfft := input__nfft; _time := input__time)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2468](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2468) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_354a93103c6175f2).
+
+- [`audio\dsp\spwaterfallf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10653)
+
+  Destroy spwaterfall object, freeing all internally-allocated memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2477](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2477) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c45ca892b61a4c38).
+
+- [`audio\dsp\spwaterfallf_export`](../../docs/core_catalog/bindings/audio.lm2#L21876)
+
+  Export set of files for plotting
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_export(_q := input__q; _base := input__base)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2556](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2556) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d1826826a9e04553).
+
+- [`audio\dsp\spwaterfallf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10682)
+
+  Get delay between transforms used in spectral estimation
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_get_delay(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2502](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2502) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2ad83922a0057e6d).
+
+- [`audio\dsp\spwaterfallf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L10688)
+
+  Get FFT size (columns in PSD output)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2493](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2493) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b0db5670f139b53f).
+
+- [`audio\dsp\spwaterfallf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10637)
+
+  Get number of samples processed since object was created
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_get_num_samples_total(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2490](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2490) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_09bce4a3982425ab).
+
+- [`audio\dsp\spwaterfallf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L10694)
+
+  Get number of accumulated FFTs (rows in PSD output)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_get_num_time(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2496](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2496) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6da609505bda31e1).
+
+- [`audio\dsp\spwaterfallf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L10627)
+
+  Get power spectral density (PSD), size: nfft x time
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_get_psd(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2508](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2508) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2cdf5b58ceaea65d).
+
+- [`audio\dsp\spwaterfallf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10700)
+
+  Get window length used in spectral estimation
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_get_window_len(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2499](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2499) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6ab6cd14982b15cd).
+
+- [`audio\dsp\spwaterfallf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10659)
+
+  Get window type used in spectral estimation
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_get_wtype(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2505](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2505) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f2f5c75a3f6bc867).
+
+- [`audio\dsp\spwaterfallf_print`](../../docs/core_catalog/bindings/audio.lm2#L10665)
+
+  Print internal state of the object to stdout
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2487](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2487) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2067373f1d8bf1ba).
+
+- [`audio\dsp\spwaterfallf_push`](../../docs/core_catalog/bindings/audio.lm2#L21927)
+
+  Push a single sample into the object, executing internal transform as necessary.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_push(_q := input__q; _x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2540](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2540) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_94193981ade9ddcf).
+
+- [`audio\dsp\spwaterfallf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10672)
+
+  Reset the object to its original state completely. This effectively executes the clear() method and then resets the internal buffer
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2483](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2483) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_992f9b298fbb7144).
+
+- [`audio\dsp\spwaterfallf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L21888)
+
+  Set commands for executing directly before 'plot' statement.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_set_commands(_q := input__q; _commands := input__commands)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2534](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2534) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ac940a2fcb0c658c).
+
+- [`audio\dsp\spwaterfallf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L21957)
+
+  Set the canvas size. This is for display purposes only when generating the output image.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_set_dims(_q := input__q; _width := input__width; _height := input__height)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2525](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2525) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_849244f5dd243a73).
+
+- [`audio\dsp\spwaterfallf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21902)
+
+  Set the center frequency of the received signal. This is for display purposes only when generating the output image.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_set_freq(_q := input__q; _freq := input__freq)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2511](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2511) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e29a38e6b1fefab0).
+
+- [`audio\dsp\spwaterfallf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21915)
+
+  Set the sample rate (frequency) of the received signal. This is for display purposes only when generating the output image.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_set_rate(_q := input__q; _rate := input__rate)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2518](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2518) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5c632846911db041).
+
+- [`audio\dsp\spwaterfallf_write`](../../docs/core_catalog/bindings/audio.lm2#L21942)
+
+  Write a block of samples to the object, executing internal transform as necessary.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\spwaterfallf_write(_q := input__q; _x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:2547](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2547) · [liquid.h:2568](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2568)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_44c9f9f77d924e18).
 
 [Все группы операторов](../operators.ru.md) · [Обработка сигналов](audio-dsp.ru.md)

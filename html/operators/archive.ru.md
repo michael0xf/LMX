@@ -31,6 +31,6 @@ CompressionCapacity:
         return: archive\compressBound(inputSize := inputSize)
 ```
 
-Вызов `CompressionCapacity\run(inputSize := 257)` возвращает `274`. Оба случая приведены в [LMX-примере и проверках](../../docs/core_catalog/bindings/systems_lz4.help.lmx); [операции сжатия](archive--compression.ru.md) описаны отдельно.
+Вызов `CompressionCapacity\run(inputSize := 257)` возвращает `274`. Оба случая приведены в [LMX-примере и проверках](../../docs/core_catalog/bindings/systems_lz4.help.lm2); [операции сжатия](archive--compression.ru.md) описаны отдельно.
 
 [Все группы операторов](../operators.ru.md)

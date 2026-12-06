@@ -10,7 +10,7 @@ Group: `image\svg`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LibSVGTiny | [Help](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L87040) | Parse a supported SVG subset into a diagram of paths, text and colors with explicit diagram ownership. |
+| LibSVGTiny | [Help](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L70800) | Parse a supported SVG subset into a diagram of paths, text and colors with explicit diagram ownership. |
 
 <a id="purpose-operations"></a>
 ## Parsing SVG into vector shapes
@@ -26,32 +26,81 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
 | `buffer`, `size` | SVG source bytes and length. |
 | `url` | Document base URL. |
 
-- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L87061)
-- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L87072)
-- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L87051)
+- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L70839)
+
+  Create a new svgtiny_diagram structure.
+
+  **Call shape:**
+
+  ```lm2
+  image\svg\libsvgtiny\svgtiny_create()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Source: [svgtiny.c:1297](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1297) · [svgtiny.h:66](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L66)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.md#method-capi_6cf4d2e35be6982c).
+
+- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L70808)
+
+  Free all memory used by a diagram.
+
+  **Call shape:**
+
+  ```lm2
+  image\svg\libsvgtiny\svgtiny_free(svg := input_svg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [svgtiny.c:1353](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1353) · [svgtiny.h:70](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L70)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.md#method-capi_352a1c0fb5fe6ac7).
+
+- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L70829)
+
+  Parse a block of memory into a svgtiny_diagram.
+
+  **Call shape:**
+
+  ```lm2
+  image\svg\libsvgtiny\svgtiny_parse(diagram := input_diagram; buffer := input_buffer; size := input_size; url := input_url; width := input_width; height := input_height)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [svgtiny.c:1310](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1310) · [svgtiny.h:67](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L67)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.md#method-capi_58bd4a7e8160fa7a).
 
 <a id="example-capi_58bd4a7e8160fa7a"></a>
-### Example: `image\svg\svgtiny_parse`
+### Call template: `image\svg\svgtiny_parse`
 
 Parse one rectangle in a 16 by 8 SVG and obtain one shape.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        c.lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_5da323e60f: diagram
+        c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: buffer
+        size_t: size
+        c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: url
+        int: width
+        int: height
+        return: c.svgtiny_code
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: image\svg\libsvgtiny\prepared\svgtiny_parse(request := activeRequest)
+            return: image\svg\svgtiny_parse(diagram := diagram; buffer := buffer; size := size; url := url; width := width; height := height)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
 | `diagram` | Fresh diagram from svgtiny_create; require non-null before parsing. |
-| `buffer` | Exactly the 108 ASCII bytes: <svg xmlns=" width="16" height="8"><rect x="0" y="0" width="4" height="2"/></svg> |
+| `buffer` | Exactly the 108 ASCII bytes: <svg xmlns="http://www.w3.org/2000/svg" width="16" height="8"><rect x="0" y="0" width="4" height="2"/></svg> |
 | `size` | `108` — Actual SVG byte count, excluding any NUL. |
 | `url` | NUL-terminated fixture identifier "lmx-test.svg"; the retained implementation does not fetch this URL. |
 | `width` | `16` — Viewport fallback width. |
@@ -61,8 +110,16 @@ Conditions of this example:
 
 - Admit the svgtiny_code enum projection and release the diagram with svgtiny_free after observing its shapes.
 
-The example check expects: `0`.
+The check expects the native result: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx#L72) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx#L108)
+The check observes the result and output data:
 
-[All operator groups](../operators.en.md)
+| Observation | Expected |
+| --- | --- |
+| Observe diagram.shape_count after successful parsing. | `1` |
+| Observe diagram.width. | `16` |
+| Observe diagram.height. | `8` |
+
+[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L76) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L112)
+
+Test execution status: `NOT_RUN`.

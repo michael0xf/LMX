@@ -12,7 +12,7 @@ L-BFGS минимизирует функцию нескольких переме
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libLBFGS | [Справка](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L44561) | Минимизация дифференцируемой функции через синхронную функцию вычисления значения и градиента. |
+| libLBFGS | [Справка](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L34917) | Минимизация дифференцируемой функции через синхронную функцию вычисления значения и градиента. |
 
 <a id="purpose-operations"></a>
 ## Минимизация и поиск оптимума
@@ -25,47 +25,136 @@ L-BFGS минимизирует функцию нескольких переме
 | `param`, `ptr_fx` | Параметры остановки/поиска шага и место для итогового значения функции. |
 | `err` | Код завершения для получения текстового описания. |
 
-- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L44594) — Запустить оптимизацию L-BFGS.
-- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L44615) — Освободить массив переменных.
-- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L44577) — Выделить массив переменных.
-- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L44605) — Инициализировать параметры L-BFGS значениями по умолчанию.
-- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L44567) — Получить строковое описание кода результата `lbfgs()`.
+- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L34973)
+
+  Start a L-BFGS optimization.
+
+  **Результат:** int         The status code. This function returns zero if the
+  minimization process terminates without an error. A
+  non-zero value indicates an error.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\optimize\liblbfgs\lbfgs(n := input_n; x := input_x; ptr_fx := input_ptr_fx; proc_evaluate := input_proc_evaluate; proc_progress := input_proc_progress; instance := input_instance; param := input_param)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lbfgs.h:440](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L440) · [lbfgs.h:477](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L477)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_3269b6dba5e31cab).
+
+- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L34993)
+
+  Free an array of variables.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\optimize\liblbfgs\lbfgs_free(x := input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lbfgs.h:510](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L510) · [lbfgs.h:516](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L516)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_1dc3cc24d811870c).
+
+- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L34936)
+
+  Allocate an array for variables.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\optimize\liblbfgs\lbfgs_malloc(n := input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lbfgs.h:497](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L497) · [lbfgs.h:508](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L508)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_8e3faacc08ad183c).
+
+- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L34983)
+
+  Initialize L-BFGS parameters to the default values.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\optimize\liblbfgs\lbfgs_parameter_init(param := input_param)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lbfgs.h:487](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L487) · [lbfgs.h:495](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L495)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_e3835af35a545eca).
+
+- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L34926)
+
+  Get string description of an lbfgs() return code.
+
+  **Форма вызова:**
+
+  ```lm2
+  math\optimize\liblbfgs\lbfgs_strerror(err := input_err)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [lbfgs.h:518](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L518) · [lbfgs.h:523](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L523)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_e8f10d24b8998dfb).
 
 <a id="example-capi_3269b6dba5e31cab"></a>
-### Пример: `math\optimize\lbfgs`
+### Шаблон вызова: `math\optimize\lbfgs`
 
 Распознавание нулевого вектора как минимума sum(x[i]*x[i]) с возвратом LBFGS_ALREADY_MINIMIZED.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        int: n
+        @c.lbfgsfloatval_t: x
+        @c.lbfgsfloatval_t: ptr_fx
+        c.lbfgs_evaluate_t: proc_evaluate
+        c.lbfgs_progress_t: proc_progress
+        @: instance
+        @c.lbfgs_parameter_t: param
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: math\optimize\liblbfgs\prepared\lbfgs(request := activeRequest)
+            return: math\optimize\lbfgs(n := n; x := x; ptr_fx := ptr_fx; proc_evaluate := proc_evaluate; proc_progress := proc_progress; instance := instance; param := param)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `n` | `16` — Число переменных, соответствующее также используемым правилам выравнивания и количества элементов SSE. |
-| `x` | Шестнадцать нулевых значений `lbfgsfloatval_t`, выделенных через `lbfgs_malloc` с сохранением требуемого выравнивания. |
-| `ptr_fx` | Доступный для записи `lbfgsfloatval_t`, установленный в контрольное значение. |
-| `proc_evaluate` | Допустимый синхронный callback возвращает `sum(x[i]*x[i])` и записывает `g[i] = 2*x[i]` для всех `n` элементов. Возвращаемое значение вычисляется без асинхронного обмена Message. |
-| `proc_progress` | Допустимый нулевой callback прогресса; уведомления о ходе работы не запрашиваются. |
-| `instance` | Допустимый нулевой указатель пользовательских данных; указанной целевой функции внешнее состояние не нужно. |
-| `param` | Живая структура параметров, инициализированная через `lbfgs_parameter_init` с сохранением `epsilon` по умолчанию и `orthantwise_c = 0`. |
+| `n` | `16` — Number of variables, also compatible with the retained SSE alignment/count rules. |
+| `x` | Sixteen zero lbfgsfloatval_t values allocated with lbfgs_malloc and kept suitably aligned. |
+| `ptr_fx` | Writable lbfgsfloatval_t initialized to a sentinel. |
+| `proc_evaluate` | Admitted synchronous callback returning sum(x[i]*x[i]) and writing g[i]=2*x[i] for all n entries; no asynchronous Message exchange is used to produce its return. |
+| `proc_progress` | Admitted null progress callback; no progress notifications are requested. |
+| `instance` | Admitted null user pointer; the stated objective needs no external state. |
+| `param` | Live parameter struct initialized with lbfgs_parameter_init, leaving default epsilon and orthantwise_c=0. |
 
-Условия примера:
+Условия этого примера:
 
-- Во всех буферах и callback используйте фактически настроенное представление `lbfgsfloatval_t`. Освободите `x` через `lbfgs_free`.
+- Use the actual configured lbfgsfloatval_t representation in all buffers and callbacks; release x with lbfgs_free.
 
-В проверке примера ожидается: `2`.
+Проверка ожидает нативный результат: `2`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx#L70) · [Тест на LMX](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx#L91)
+Проверка наблюдает результат и выходные данные:
 
+| Наблюдение | Ожидается |
+| --- | --- |
+| Observe ptr_fx through a projection for configured lbfgsfloatval_t; the retained default is double. | `0.0` |
 
-[Все группы операторов](../operators.ru.md)
+[Пример LMX](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2#L76) · [Проверка LMX](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2#L101)
+
+Статус исполнения проверок: `NOT_RUN`.

@@ -1,0 +1,79 @@
+C99Native_knowledge_extra_liblbfgs:
+    []char: component "knowledge_extra:liblbfgs"
+    Types:
+        lmx_knowledge_extra_liblbfgs_readonly_char_61d0ffc747:
+            []char: source "const char *"
+            []char: role "result"
+    Entries:
+        capi_3269b6dba5e31cab:
+            []char: symbol "lbfgs"
+            []char: header "lbfgs.h"
+            []char: signature "int lbfgs ( int n , lbfgsfloatval_t * x , lbfgsfloatval_t * ptr_fx , lbfgs_evaluate_t proc_evaluate , lbfgs_progress_t proc_progress , void * instance , lbfgs_parameter_t * param )"
+            []char: source "third_party/lmx_c99_compact/vendor/liblbfgs/include/lbfgs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 477
+            Conditions:
+                []char: item0 "ifndef __LBFGS_H__"
+            Targets:
+                []char: item0 "LMX::lbfgs"
+        capi_1dc3cc24d811870c:
+            []char: symbol "lbfgs_free"
+            []char: header "lbfgs.h"
+            []char: signature "void lbfgs_free ( lbfgsfloatval_t * x )"
+            []char: source "third_party/lmx_c99_compact/vendor/liblbfgs/include/lbfgs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 516
+            Conditions:
+                []char: item0 "ifndef __LBFGS_H__"
+            Targets:
+                []char: item0 "LMX::lbfgs"
+        capi_8e3faacc08ad183c:
+            []char: symbol "lbfgs_malloc"
+            []char: header "lbfgs.h"
+            []char: signature "lbfgsfloatval_t * lbfgs_malloc ( int n )"
+            []char: source "third_party/lmx_c99_compact/vendor/liblbfgs/include/lbfgs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "lbfgsfloatval_t *"
+            size_t: line 508
+            Conditions:
+                []char: item0 "ifndef __LBFGS_H__"
+            Targets:
+                []char: item0 "LMX::lbfgs"
+        capi_e3835af35a545eca:
+            []char: symbol "lbfgs_parameter_init"
+            []char: header "lbfgs.h"
+            []char: signature "void lbfgs_parameter_init ( lbfgs_parameter_t * param )"
+            []char: source "third_party/lmx_c99_compact/vendor/liblbfgs/include/lbfgs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 495
+            Conditions:
+                []char: item0 "ifndef __LBFGS_H__"
+            Targets:
+                []char: item0 "LMX::lbfgs"
+        capi_e8f10d24b8998dfb:
+            []char: symbol "lbfgs_strerror"
+            []char: header "lbfgs.h"
+            []char: signature "const char * lbfgs_strerror ( int err )"
+            []char: source "third_party/lmx_c99_compact/vendor/liblbfgs/include/lbfgs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "const char *"
+            size_t: line 523
+            Aliases:
+                []char: item0 "lmx_knowledge_extra_liblbfgs_readonly_char_61d0ffc747"
+            Conditions:
+                []char: item0 "ifndef __LBFGS_H__"
+            Targets:
+                []char: item0 "LMX::lbfgs"

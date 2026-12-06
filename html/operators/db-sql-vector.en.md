@@ -10,7 +10,7 @@ Group: `db\sql\vector`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| sqlite-vec | [Help](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L33705) | Adds vector functions and the vec0/vec_each virtual-table modules to an SQLite connection. |
+| sqlite-vec | [Help](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L26070) | Adds vector functions and the vec0/vec_each virtual-table modules to an SQLite connection. |
 
 <a id="purpose-operations"></a>
 ## Vector search in SQL
@@ -21,33 +21,73 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 | --- | --- |
 | `db`, `pzErrMsg`, `pApi` | The SQLite connection in which to register the extension, error-message storage and the API table SQLite supplies to the entry point. |
 
-- [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L33713)
-- [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L33718)
-- [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L33723)
+- [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L26082)
+
+  **Call shape:**
+
+  ```lm2
+  db\sql\vector\sqlite_vec\sqlite3_vec_init(db := input_db; pzErrMsg := input_pzErrMsg; pApi := input_pApi)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sqlite-vec.h:34](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.h#L34)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#method-capi_ed587c8c4b279f1f).
+
+- [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L26089)
+
+  **Call shape:**
+
+  ```lm2
+  db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(db := input_db; pzErrMsg := input_pzErrMsg; pApi := input_pApi)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sqlite-vec.c:10149](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10149)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#method-capi_5cbd69000ecd14bb).
+
+- [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L26096)
+
+  **Call shape:**
+
+  ```lm2
+  db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(db := input_db; pzErrMsg := input_pzErrMsg; pApi := input_pApi)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [sqlite-vec.c:10167](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10167)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#method-capi_76a7ef813c7b5a8c).
 
 <a id="example-capi_ed587c8c4b279f1f"></a>
-### Example: `db\sql\vector\sqlite3_vec_init`
+### Call template: `db\sql\vector\sqlite3_vec_init`
 
 Register sqlite-vec on a fresh in-memory SQLite connection and verify native SQLITE_OK.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        @c.sqlite3: db
+        @@char: pzErrMsg
+        c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2: pApi
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: db\sql\vector\sqlite_vec\prepared\sqlite3_vec_init(request := activeRequest)
+            return: db\sql\vector\sqlite3_vec_init(db := db; pzErrMsg := pzErrMsg; pApi := pApi)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
-| `arg_db` | A successfully opened, fixture-owned SQLite :memory: connection. |
-| `arg_pzErrMsg` | A writable char* error-output slot initialized to NULL. |
-| `arg_pApi` | The valid SQLite extension API table for a dynamically loaded extension, or NULL only in the matching SQLITE_CORE static-link profile. |
+| `db` | A successfully opened, fixture-owned SQLite :memory: connection. |
+| `pzErrMsg` | A writable char* error-output slot initialized to NULL. |
+| `pApi` | The valid SQLite extension API table for a dynamically loaded extension, or NULL only in the matching SQLITE_CORE static-link profile. |
 
 Conditions of this example:
 
@@ -55,8 +95,14 @@ Conditions of this example:
 - After registration, the fixture also prepares and executes SELECT vec_distance_l2('[0,0]','[3,4]') through the SQLite adapter.
 - SQLite retains registered function/module implementations until the connection closes. Free any allocated initialization error message with sqlite3_free.
 
-The example check expects: `0`.
+The check expects the native result: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx#L59) · [LMX test](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx#L80)
+The check observes the result and output data:
 
-[All operator groups](../operators.en.md)
+| Observation | Expected |
+| --- | --- |
+| After successful registration, execute SELECT vec_distance_l2('[0,0]', '[3,4]') synchronously on the SAME admitted SQLite connection and return its actual scalar result. Finalize the statement on both success and failure; propagate query failures. Do not return a precomputed distance. | `5.0` |
+
+[LMX example](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L61) · [LMX test](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L82)
+
+Test execution status: `NOT_RUN`.

@@ -1,0 +1,81 @@
+C99Help_numeric_extra_pcg_c:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "numeric_extra:pcg-c"
+    []char: revision "2026-12-06"
+    []char: adapterFile "random.lm2"
+    []char: nativeFile "native/numeric_extra_pcg_c.lmx"
+    []char: methodGuide "help/numeric_extra_pcg_c.md#method-capi_29228789d5154372"
+    Brief:
+        []char: title "PCG C: deterministic output permutation"
+        []char: summary "PCG provides reproducible state-based generators and explicit output permutations; deterministic test inputs do not depend on a clock or global seed."
+        []char: operation "Apply the pinned 32-bit RXS-M-XS output permutation to the fixed state 42."
+        []char: nativeSymbol "pcg_output_rxs_m_xs_32_32"
+        []char: cDeclaration "inline uint32_t pcg_output_rxs_m_xs_32_32 ( uint32_t state )"
+        []char: nativeResult "uint32_t"
+        []char: resultModel "c.uint32_t"
+        []char: adapterResult "c.uint32_t"
+        []char: version "snapshot 83252d9c23df"
+        []char: license "Apache-2.0 OR MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "PCG C — детерминированное преобразование выхода"
+            []char: summary "Воспроизводимые генераторы с явным состоянием и преобразованиями выходных значений. Заданные тестовые состояния не зависят от часов или глобального seed."
+            []char: operation "Применение 32-битного выходного преобразования RXS-M-XS к состоянию 42."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        []char: entry "capi_29228789d5154372"
+        []char: adapter "random\\pcg_output_rxs_m_xs_32_32"
+        []char: call "random\\pcg_output_rxs_m_xs_32_32"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "state"
+            []char: meaning "The uint32_t input state for the output permutation; this function does not mutate a generator."
+            []char: valueNotation "42"
+    ---
+    Examples:
+        usage:
+            c.uint32_t: state
+            return: c.uint32_t
+            run:
+                return: random\pcg_output_rxs_m_xs_32_32(state := state)
+    ---
+    Tests:
+        []char: file "numeric_extra_pcg_c.help.lm2"
+        []char: entry "C99Help_numeric_extra_pcg_c\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_numeric_extra_pcg_c\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Apply the pinned 32-bit RXS-M-XS output permutation to the fixed state 42."
+        behavior:
+            c.uint32_t: state
+            return: int
+            check:
+                c.uint32_t: input00_00 state
+                c.uint32_t: actual00 C99Help_numeric_extra_pcg_c\Examples\usage\run(state := input00_00)
+                if: actual00 != (2522215345)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
+            int: line 182
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for pcg_output_rxs_m_xs_32_32."
+            []char: sha256 "d0fad6e1818868e565299859da9539073d63ea0c18101974f863b2abffdd546d"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
+            int: line 182
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Uses a state-dependent shift, uint32_t multiplication by 277803737, and final xor-shift."
+            []char: sha256 "d0fad6e1818868e565299859da9539073d63ea0c18101974f863b2abffdd546d"
+        upstream000:
+            []char: url "https://codeload.github.com/imneme/pcg-c/tar.gz/83252d9c23df9c82ecb42210afed61a7b42402d7"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

@@ -1,0 +1,104 @@
+C99Help_text_hash_extra_libunibreak:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "text_hash_extra:libunibreak"
+    []char: revision "2026-12-06"
+    []char: adapterFile "text.lm2"
+    []char: nativeFile "native/text_hash_extra_libunibreak.lmx"
+    []char: methodGuide "help/text_hash_extra_libunibreak.md#method-capi_2478e5bc67112c89"
+    Brief:
+        []char: title "libunibreak: adjacent-letter line break"
+        []char: summary "Unicode line, word and grapheme breaking helpers expose break classes rather than inserting bytes into text."
+        []char: operation "Check that a line break is prohibited between the two ordinary Latin letters a and b."
+        []char: nativeSymbol "is_line_breakable"
+        []char: cDeclaration "int is_line_breakable ( utf32_t char1 , utf32_t char2 , const char * lang )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "8.0"
+        []char: license "Zlib AND Unicode-3.0"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "libunibreak — перенос между буквами"
+            []char: summary "Определение Unicode-границ строк, слов и графем. Операции возвращают классы границ без вставки байтов в текст."
+            []char: operation "Проверка запрета переноса между обычными латинскими буквами a и b."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Use this pairwise helper only for the simple two-letter case. Context-sensitive sequences should use set_linebreaks_utf8/utf16/utf32 over the full text."
+    ---
+    Fixture:
+        []char: entry "capi_2478e5bc67112c89"
+        []char: adapter "text\\unicode\\is_line_breakable"
+        []char: call "text\\unicode\\is_line_breakable"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "char1"
+            []char: meaning "First Unicode scalar value, U+0061."
+            []char: valueNotation "97"
+        argument01:
+            []char: name "char2"
+            []char: meaning "Second Unicode scalar value, U+0062."
+            []char: valueNotation "98"
+        argument02:
+            []char: name "lang"
+            []char: meaning "An admitted null language pointer for the default Unicode behavior."
+    ---
+    Examples:
+        usage:
+            c.utf32_t: char1
+            c.utf32_t: char2
+            c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b: lang
+            return: int
+            run:
+                return: text\unicode\is_line_breakable(char1 := char1; char2 := char2; lang := lang)
+    ---
+    Tests:
+        []char: file "text_hash_extra_libunibreak.help.lm2"
+        []char: entry "C99Help_text_hash_extra_libunibreak\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_text_hash_extra_libunibreak\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Check that a line break is prohibited between the two ordinary Latin letters a and b."
+        behavior:
+            c.utf32_t: char1
+            c.utf32_t: char2
+            c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b: lang
+            return: int
+            check:
+                c.utf32_t: input00_00 char1
+                c.utf32_t: input00_01 char2
+                c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b: input00_02 lang
+                int: actual00 C99Help_text_hash_extra_libunibreak\Examples\usage\run(char1 := input00_00; char2 := input00_01; lang := input00_02)
+                if: actual00 != (2)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libunibreak/src/linebreak.h"
+            int: line 76
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for is_line_breakable."
+            []char: sha256 "394d9879d87d6a9930a42a9256c0b732417bbac30d051138b1a0da7c18347538"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libunibreak/src/linebreak.h"
+            int: line 61
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Defines the no-break result as 2."
+            []char: sha256 "394d9879d87d6a9930a42a9256c0b732417bbac30d051138b1a0da7c18347538"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libunibreak/src/linebreak.c"
+            int: line 1656
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Runs the full UTF-32 breaker on the two characters and returns the first boundary classification."
+            []char: sha256 "35fa884d87b37105cc541b4cfd085935f0262b8c472532edfb659fe37b9cc51e"
+        upstream000:
+            []char: url "https://github.com/adah1972/libunibreak"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://codeload.github.com/adah1972/libunibreak/tar.gz/refs/tags/libunibreak_8_0"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

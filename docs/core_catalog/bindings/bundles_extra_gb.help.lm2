@@ -1,0 +1,79 @@
+C99Help_bundles_extra_gb:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "bundles_extra:gb"
+    []char: revision "2026-12-06"
+    []char: adapterFile "os.lm2"
+    []char: nativeFile "native/bundles_extra_gb.lmx"
+    []char: methodGuide "help/bundles_extra_gb.md#method-capi_c74dca6e262e96e0"
+    Brief:
+        []char: title "gb utility library"
+        []char: summary "C utilities covering memory, strings, containers and platform services. Use the exact platform profile and each returned allocation owner."
+        []char: operation "Convert the ASCII letter A to its lowercase code point."
+        []char: nativeSymbol "gb_char_to_lower"
+        []char: cDeclaration "GB_DEF char gb_char_to_lower ( char c )"
+        []char: nativeResult "char"
+        []char: resultModel "char"
+        []char: adapterResult "char"
+        []char: version "gb.h 0.33 + gb_ini.h 0.93"
+        []char: license "Public domain"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "gb — утилиты"
+            []char: summary "C-утилиты памяти, строк, контейнеров и платформенных служб. Учитываются точный профиль платформы и владелец каждой выделенной области."
+            []char: operation "Преобразование ASCII-буквы A в код строчной буквы."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "This fixture uses the ASCII execution character set of the supported build profile."
+    ---
+    Fixture:
+        []char: entry "capi_c74dca6e262e96e0"
+        []char: adapter "os\\char_to_lower"
+        []char: call "os\\char_to_lower"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "c"
+            []char: meaning "The native char value 65, ASCII A."
+            []char: valueNotation "65"
+    ---
+    Examples:
+        usage:
+            char: c
+            return: char
+            run:
+                return: os\char_to_lower(c := c)
+    ---
+    Tests:
+        []char: file "bundles_extra_gb.help.lm2"
+        []char: entry "C99Help_bundles_extra_gb\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_bundles_extra_gb\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Convert the ASCII letter A to its lowercase code point."
+        behavior:
+            char: c
+            return: int
+            check:
+                char: input00_00 c
+                char: actual00 C99Help_bundles_extra_gb\Examples\usage\run(c := input00_00)
+                if: actual00 != (97)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/gb/gb.h"
+            int: line 6003
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "For A..Z returns a+(c-A), hence 65 maps 97 on the selected ASCII platform profile."
+            []char: sha256 "dd69c3d4a726349f36a0273087eabf22be0e36ea5a427f53de1d82346465513c"
+        upstream000:
+            []char: url "https://github.com/gingerBill/gb/tree/52a3a542ef6d398d541d5083aa878598189425ef"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://codeload.github.com/gingerBill/gb/tar.gz/52a3a542ef6d398d541d5083aa878598189425ef"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

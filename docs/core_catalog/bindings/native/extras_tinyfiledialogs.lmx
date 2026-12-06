@@ -1,0 +1,429 @@
+C99Native_extras_tinyfiledialogs:
+    []char: component "extras:tinyfiledialogs"
+    Types:
+        lmx_extras_tinyfiledialogs_char_const_6c240ac963:
+            []char: source "char const *"
+            []char: role "parameter"
+        lmx_extras_tinyfiledialogs_char_const_78016cf6b0:
+            []char: source "char const *"
+            []char: role "result"
+        lmx_extras_tinyfiledialogs_char_readonly_const_65b8f0a84a:
+            []char: source "char const * const *"
+            []char: role "parameter"
+        lmx_extras_tinyfiledialogs_unsigned_char_3_fa1e07b7b1:
+            []char: source "unsigned char [ 3 ]"
+            []char: role "parameter"
+        lmx_extras_tinyfiledialogs_unsigned_char_readonly_3_d24c71477d:
+            []char: source "unsigned char const [ 3 ]"
+            []char: role "parameter"
+        lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee:
+            []char: source "wchar_t const *"
+            []char: role "parameter"
+        lmx_extras_tinyfiledialogs_wchar_t_readonly_const_e6ed2b7c8a:
+            []char: source "wchar_t const * const *"
+            []char: role "parameter"
+    Entries:
+        capi_b0dfe54c34813926:
+            []char: symbol "tinyfd_beep"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "void tinyfd_beep ( void )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 132
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_e09d422fd0a1f36f:
+            []char: symbol "tinyfd_colorChooser"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "char * tinyfd_colorChooser ( char const * aTitle , char const * aDefaultHexRGB , unsigned char const aDefaultRGB [ 3 ] , unsigned char aoResultRGB [ 3 ] )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 177
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_char_const_6c240ac963"
+                []char: item1 "lmx_extras_tinyfiledialogs_unsigned_char_readonly_3_d24c71477d"
+                []char: item2 "lmx_extras_tinyfiledialogs_unsigned_char_3_fa1e07b7b1"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_21a08e64e3f97f8b:
+            []char: symbol "tinyfd_colorChooserW"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "wchar_t * tinyfd_colorChooserW ( wchar_t const * aTitle , wchar_t const * aDefaultHexRGB , unsigned char const aDefaultRGB [ 3 ] , unsigned char aoResultRGB [ 3 ] )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "wchar_t *"
+            size_t: line 240
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee"
+                []char: item1 "lmx_extras_tinyfiledialogs_unsigned_char_readonly_3_d24c71477d"
+                []char: item2 "lmx_extras_tinyfiledialogs_unsigned_char_3_fa1e07b7b1"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+                []char: item1 "ifdef _WIN32"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_2f500e747cc363d4:
+            []char: symbol "tinyfd_getGlobalChar"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "char const * tinyfd_getGlobalChar ( char const * aCharVariableName )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char const *"
+            size_t: line 91
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_char_const_6c240ac963"
+                []char: item1 "lmx_extras_tinyfiledialogs_char_const_78016cf6b0"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_5ac89950768b6cae:
+            []char: symbol "tinyfd_getGlobalInt"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "int tinyfd_getGlobalInt ( char const * aIntVariableName )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 92
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_char_const_6c240ac963"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_bcc1bd1be52c7ed5:
+            []char: symbol "tinyfd_inputBox"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "char * tinyfd_inputBox ( char const * aTitle , char const * aMessage , char const * aDefaultInput )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 148
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_char_const_6c240ac963"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_4353dd9aa618a7a4:
+            []char: symbol "tinyfd_inputBoxW"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "wchar_t * tinyfd_inputBoxW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aDefaultInput )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "wchar_t *"
+            size_t: line 208
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+                []char: item1 "ifdef _WIN32"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_20fbeff760ac15fe:
+            []char: symbol "tinyfd_mbcsTo16"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "wchar_t * tinyfd_mbcsTo16 ( char const * aMbcsString )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "wchar_t *"
+            size_t: line 81
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_char_const_6c240ac963"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+                []char: item1 "ifdef _WIN32"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_2c675eb71d39ace1:
+            []char: symbol "tinyfd_mbcsTo8"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "char * tinyfd_mbcsTo8 ( char const * aMbcsString )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 82
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_char_const_6c240ac963"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+                []char: item1 "ifdef _WIN32"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_02ea26d88014973f:
+            []char: symbol "tinyfd_messageBox"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "int tinyfd_messageBox ( char const * aTitle , char const * aMessage , char const * aDialogType , char const * aIconType , int aDefaultButton )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 140
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_char_const_6c240ac963"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_f5ec86f33f5034dc:
+            []char: symbol "tinyfd_messageBoxW"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "int tinyfd_messageBoxW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aDialogType , wchar_t const * aIconType , int aDefaultButton )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 199
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+                []char: item1 "ifdef _WIN32"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_e012504a5eed87b3:
+            []char: symbol "tinyfd_notifyPopup"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "int tinyfd_notifyPopup ( char const * aTitle , char const * aMessage , char const * aIconType )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 134
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_char_const_6c240ac963"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_d760b37f9c1e3d0a:
+            []char: symbol "tinyfd_notifyPopupW"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "int tinyfd_notifyPopupW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aIconType )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 193
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+                []char: item1 "ifdef _WIN32"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_41c6386fe1198ce8:
+            []char: symbol "tinyfd_openFileDialog"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "char * tinyfd_openFileDialog ( char const * aTitle , char const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , char const * const * aFilterPatterns , char const * aSingleFilterDescription , int aAllowMultipleSelects )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 162
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_char_const_6c240ac963"
+                []char: item1 "lmx_extras_tinyfiledialogs_char_readonly_const_65b8f0a84a"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_333133fe17df35b0:
+            []char: symbol "tinyfd_openFileDialogW"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "wchar_t * tinyfd_openFileDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , wchar_t const * const * aFilterPatterns , wchar_t const * aSingleFilterDescription , int aAllowMultipleSelects )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "wchar_t *"
+            size_t: line 223
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee"
+                []char: item1 "lmx_extras_tinyfiledialogs_wchar_t_readonly_const_e6ed2b7c8a"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+                []char: item1 "ifdef _WIN32"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_e20e409a0e200ba2:
+            []char: symbol "tinyfd_saveFileDialog"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "char * tinyfd_saveFileDialog ( char const * aTitle , char const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , char const * const * aFilterPatterns , char const * aSingleFilterDescription )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 154
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_char_const_6c240ac963"
+                []char: item1 "lmx_extras_tinyfiledialogs_char_readonly_const_65b8f0a84a"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_29af67c2bc7f1e25:
+            []char: symbol "tinyfd_saveFileDialogW"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "wchar_t * tinyfd_saveFileDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , wchar_t const * const * aFilterPatterns , wchar_t const * aSingleFilterDescription )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "wchar_t *"
+            size_t: line 214
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee"
+                []char: item1 "lmx_extras_tinyfiledialogs_wchar_t_readonly_const_e6ed2b7c8a"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+                []char: item1 "ifdef _WIN32"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_b64f9f1d81d3e561:
+            []char: symbol "tinyfd_selectFolderDialog"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "char * tinyfd_selectFolderDialog ( char const * aTitle , char const * aDefaultPath )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 172
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_char_const_6c240ac963"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_36a58701e7a7ff56:
+            []char: symbol "tinyfd_selectFolderDialogW"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "wchar_t * tinyfd_selectFolderDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPath )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "wchar_t *"
+            size_t: line 234
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+                []char: item1 "ifdef _WIN32"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_320c029b6afce95d:
+            []char: symbol "tinyfd_setGlobalInt"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "int tinyfd_setGlobalInt ( char const * aIntVariableName , int aValue )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 93
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_char_const_6c240ac963"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_9747372ede1a9e45:
+            []char: symbol "tinyfd_utf16to8"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "char * tinyfd_utf16to8 ( wchar_t const * aUtf16string )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 84
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+                []char: item1 "ifdef _WIN32"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_fc4e34a691923208:
+            []char: symbol "tinyfd_utf16toMbcs"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "char * tinyfd_utf16toMbcs ( wchar_t const * aUtf16string )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 80
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+                []char: item1 "ifdef _WIN32"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_a20e1a759424b96a:
+            []char: symbol "tinyfd_utf8to16"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "wchar_t * tinyfd_utf8to16 ( char const * aUtf8string )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "wchar_t *"
+            size_t: line 83
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_char_const_6c240ac963"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+                []char: item1 "ifdef _WIN32"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"
+        capi_a2874539e7fd246d:
+            []char: symbol "tinyfd_utf8toMbcs"
+            []char: header "tinyfiledialogs.h"
+            []char: signature "char * tinyfd_utf8toMbcs ( char const * aUtf8string )"
+            []char: source "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "char *"
+            size_t: line 79
+            Aliases:
+                []char: item0 "lmx_extras_tinyfiledialogs_char_const_6c240ac963"
+            Conditions:
+                []char: item0 "ifndef TINYFILEDIALOGS_H"
+                []char: item1 "ifdef _WIN32"
+            Targets:
+                []char: item0 "LMX::tinyfiledialogs"

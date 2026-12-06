@@ -12,26 +12,38 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L4636) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
+| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L3835) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
 
 <a id="adapter-examples"></a>
 ## Примеры адаптеров на LMX
 
-- [Умножение матриц через `MatrixNativePrepared\liquidFloatMul`](../../docs/core_catalog/signatures/examples/usage.lm2#L42)
+### Шаблон нативного умножения матриц
 
-### Общая сигнатура подготовленного матричного вызова
+Здесь используется `matrixf_mul` из liquid-dsp. Вызывающий подготавливает три нативных буфера `float` и удерживает их до возврата.
 
-Аргумент `request` содержит подготовленные нативные аргументы матричного умножения. Сигнатура `Prepared` описывает вызов, а указатель `@MatrixNativePrepared\liquidFloatMul` выбирает конкретный метод.
+| Аргументы | Смысл |
+| --- | --- |
+| `x` | Входная матрица `rows × inner` элементов. |
+| `y` | Входная матрица `inner × columns` элементов. |
+| `z` | Отдельный изменяемый буфер для `rows × columns` элементов результата. |
+| `rows`, `inner`, `columns` | Размеры матриц в элементах; общая размерность совпадает по построению вызова. |
 
-```lmx
-PreparedSignatureExample:
-    @BridgeData\CallRequest: request
-    return: @BridgeData\CallResult
+```lm2
+MatrixProduct:
+    @float: x
+    @float: y
+    @float: z
+    unsigned: rows
+    unsigned: inner
+    unsigned: columns
+    return: int
     run:
-        throws: BridgeLowerError
-        @C99MatrixSignatures\Prepared: multiply @MatrixNativePrepared\liquidFloatMul
-        return: multiply(request := request)
+        return: audio\dsp\liquid_dsp\matrixf_mul(_x := x; _rx := rows; _cx := inner; _y := y; _ry := inner; _cy := columns; _z := z; _rz := rows; _cz := columns)
 ```
+
+Шаблон передаёт указатели и размеры непосредственно в DATA адаптера и возвращает его нативный `int`; буферы здесь не выделяются. Статус исполнения: `NOT_RUN`.
+
+[`audio\dsp\liquid_dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L27108) · [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87521c170ed40a54).
 
 <a id="purpose-vector-math"></a>
 ## Векторные и матричные вычисления
@@ -47,46 +59,627 @@ PreparedSignatureExample:
 | `_y` | Место для одного скалярного или комплексного результата произведения. |
 | `_select` | Выбор реализации вычисления скалярного произведения. |
 
-- [`audio\dsp\dotprod_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L15959) — Скопировать объект со всеми внутренними объектами и состоянием.
-- [`audio\dsp\dotprod_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L12714) — Создать объект скалярного произведения векторов.
-- [`audio\dsp\dotprod_cccf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L12719) — Создать объект скалярного произведения с обратным порядком коэффициентов.
-- [`audio\dsp\dotprod_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L15964) — Удалить объект скалярного произведения и освободить всю внутреннюю память.
-- [`audio\dsp\dotprod_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L9611) — Вычислить скалярное произведение для входного массива.
-- [`audio\dsp\dotprod_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L15969) — Вывести внутренние данные объекта скалярного произведения в стандартный вывод.
-- [`audio\dsp\dotprod_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L9879)
-- [`audio\dsp\dotprod_cccf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L9884)
-- [`audio\dsp\dotprod_cccf_run`](../../docs/core_catalog/bindings/audio.lm2#L12589) — Вычислить скалярное произведение без создания объекта.
-- [`audio\dsp\dotprod_cccf_run4`](../../docs/core_catalog/bindings/audio.lm2#L12594)
-- [`audio\dsp\dotprod_cccf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L19770) — Выбрать способ выполнения во время работы.
-- [`audio\dsp\dotprod_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L15974) — Скопировать объект со всеми внутренними объектами и состоянием.
-- [`audio\dsp\dotprod_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L11338) — Создать объект скалярного произведения векторов.
-- [`audio\dsp\dotprod_crcf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L11343) — Создать объект скалярного произведения с обратным порядком коэффициентов.
-- [`audio\dsp\dotprod_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L15979) — Удалить объект скалярного произведения и освободить всю внутреннюю память.
-- [`audio\dsp\dotprod_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L9616) — Вычислить скалярное произведение для входного массива.
-- [`audio\dsp\dotprod_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L15984) — Вывести внутренние данные объекта скалярного произведения в стандартный вывод.
-- [`audio\dsp\dotprod_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L8876)
-- [`audio\dsp\dotprod_crcf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L8881)
-- [`audio\dsp\dotprod_crcf_run`](../../docs/core_catalog/bindings/audio.lm2#L11257) — Вычислить скалярное произведение без создания объекта.
-- [`audio\dsp\dotprod_crcf_run4`](../../docs/core_catalog/bindings/audio.lm2#L11262)
-- [`audio\dsp\dotprod_crcf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L19775) — Выбрать способ выполнения во время работы.
-- [`audio\dsp\dotprod_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L15989) — Скопировать объект со всеми внутренними объектами и состоянием.
-- [`audio\dsp\dotprod_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L11348) — Создать объект скалярного произведения векторов.
-- [`audio\dsp\dotprod_rrrf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L11353) — Создать объект скалярного произведения с обратным порядком коэффициентов.
-- [`audio\dsp\dotprod_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L15994) — Удалить объект скалярного произведения и освободить всю внутреннюю память.
-- [`audio\dsp\dotprod_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L8593) — Вычислить скалярное произведение для входного массива.
-- [`audio\dsp\dotprod_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L15999) — Вывести внутренние данные объекта скалярного произведения в стандартный вывод.
-- [`audio\dsp\dotprod_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L8886)
-- [`audio\dsp\dotprod_rrrf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L8891)
-- [`audio\dsp\dotprod_rrrf_run`](../../docs/core_catalog/bindings/audio.lm2#L11202) — Вычислить скалярное произведение без создания объекта.
-- [`audio\dsp\dotprod_rrrf_run4`](../../docs/core_catalog/bindings/audio.lm2#L11207)
-- [`audio\dsp\dotprod_rrrf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L19780) — Выбрать способ выполнения во время работы.
-- [`audio\dsp\liquid_bdotprod`](../../docs/core_catalog/bindings/audio.lm2#L21009) — Вычислить двоичное скалярное произведение двух целых чисел.
-- [`audio\dsp\liquid_bdotprod_uint16`](../../docs/core_catalog/bindings/audio.lm2#L20280) — Вычислить двоичные скалярные произведения 16-битных слов.
-- [`audio\dsp\liquid_bdotprod_uint32`](../../docs/core_catalog/bindings/audio.lm2#L20307) — Вычислить двоичные скалярные произведения 32-битных слов.
-- [`audio\dsp\liquid_bdotprod_uint8`](../../docs/core_catalog/bindings/audio.lm2#L20319) — Вычислить двоичные скалярные произведения 8-битных слов.
-- [`audio\dsp\liquid_sumsqcf`](../../docs/core_catalog/bindings/audio.lm2#L12724)
-- [`audio\dsp\liquid_sumsqf`](../../docs/core_catalog/bindings/audio.lm2#L11358)
+- [`audio\dsp\dotprod_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5024)
 
+  Copy object including all internal objects and state
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_cccf_copy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1378](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1378) · [liquid.h:1409](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1409)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_16df1114383b8a79).
+
+- [`audio\dsp\dotprod_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24619)
+
+  Create vector dot product object
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_cccf_create(_v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1345](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1345) · [liquid.h:1409](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1409)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1840aa0da0d828df).
+
+- [`audio\dsp\dotprod_cccf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L24626)
+
+  Create vector dot product object with time-reversed coefficients
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_cccf_create_rev(_v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1351](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1351) · [liquid.h:1409](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1409)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4b5e517f46d0f72e).
+
+- [`audio\dsp\dotprod_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5034)
+
+  Destroy dotprod object, freeing all internal memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_cccf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1381](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1381) · [liquid.h:1409](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1409)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b6e015e7c706ab4b).
+
+- [`audio\dsp\dotprod_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13374)
+
+  Execute dot product on an input array
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1396](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1396) · [liquid.h:1409](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1409)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8361ba040c1555a4).
+
+- [`audio\dsp\dotprod_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5040)
+
+  Print dotprod object internals to standard output
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_cccf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1384](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1384) · [liquid.h:1409](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1409)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eb5999d1b628cdac).
+
+- [`audio\dsp\dotprod_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13390)
+
+  Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_cccf_recreate(_q := input__q; _v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1357](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1357) · [liquid.h:1409](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1409)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9eb97515cfbed8f0).
+
+- [`audio\dsp\dotprod_cccf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L13400)
+
+  Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked. Filter coefficients are stored in reverse order.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_cccf_recreate_rev(_q := input__q; _v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1367](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1367) · [liquid.h:1409](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1409)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_33073f3205bfebe1).
+
+- [`audio\dsp\dotprod_cccf_run`](../../docs/core_catalog/bindings/audio.lm2#L24445)
+
+  Run dot product without creating object. This is less efficient than creating the object as it is an unoptimized portable implementation that doesn't take advantage of processor extensions. It is meant to provide a baseline for performance comparison and a convenient way to invoke a dot product operation when fast operation is not necessary.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_cccf_run(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1318](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1318) · [liquid.h:1409](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1409)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_979b227a12150fa8).
+
+- [`audio\dsp\dotprod_cccf_run4`](../../docs/core_catalog/bindings/audio.lm2#L24455)
+
+  This provides the same unoptimized operation as the 'run()' method above, but with the loop unrolled by a factor of 4. It is marginally faster than 'run()' without unrolling the loop.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_cccf_run4(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1333) · [liquid.h:1409](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1409)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_40a580315d5c6e74).
+
+- [`audio\dsp\dotprod_cccf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L13359)
+
+  Select runtime execution method. This is set automatically during object creation; however pulling this to a public method allows the user to override automatic selection and simplifies internal testing.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_cccf_runtime_select(_q := input__q; _select := input__select)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1387](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1387) · [liquid.h:1409](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1409)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b616cdacc792dcba).
+
+- [`audio\dsp\dotprod_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5051)
+
+  Copy object including all internal objects and state
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_crcf_copy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1378](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1378) · [liquid.h:1414](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1414)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0032745630d27d54).
+
+- [`audio\dsp\dotprod_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26349)
+
+  Create vector dot product object
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_crcf_create(_v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1345](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1345) · [liquid.h:1414](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1414)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ef6d869a62afc307).
+
+- [`audio\dsp\dotprod_crcf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L26356)
+
+  Create vector dot product object with time-reversed coefficients
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_crcf_create_rev(_v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1351](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1351) · [liquid.h:1414](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1414)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f0b5ef877b6b0997).
+
+- [`audio\dsp\dotprod_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5061)
+
+  Destroy dotprod object, freeing all internal memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_crcf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dotprod_crcf.av.c:163](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_crcf.av.c#L163) · [liquid.h:1381](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1381)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4e8e6bc4b05a633b).
+
+- [`audio\dsp\dotprod_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13429)
+
+  Execute dot product on an input array
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1396](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1396) · [liquid.h:1414](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1414)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f8e2fee70fa7e729).
+
+- [`audio\dsp\dotprod_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5067)
+
+  Print dotprod object internals to standard output
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_crcf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dotprod_crcf.av.c:176](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_crcf.av.c#L176) · [liquid.h:1384](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1384)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9233f959dd955eaf).
+
+- [`audio\dsp\dotprod_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13445)
+
+  Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_crcf_recreate(_q := input__q; _v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dotprod_crcf.av.c:143](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_crcf.av.c#L143) · [liquid.h:1357](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1357)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3f8915aa98a9e6c6).
+
+- [`audio\dsp\dotprod_crcf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L13455)
+
+  Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked. Filter coefficients are stored in reverse order.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_crcf_recreate_rev(_q := input__q; _v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dotprod_crcf.av.c:153](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_crcf.av.c#L153) · [liquid.h:1367](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1367)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9d97e342ae911170).
+
+- [`audio\dsp\dotprod_crcf_run`](../../docs/core_catalog/bindings/audio.lm2#L26000)
+
+  Run dot product without creating object. This is less efficient than creating the object as it is an unoptimized portable implementation that doesn't take advantage of processor extensions. It is meant to provide a baseline for performance comparison and a convenient way to invoke a dot product operation when fast operation is not necessary.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_crcf_run(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1318](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1318) · [liquid.h:1414](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1414)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1e960950f551d829).
+
+- [`audio\dsp\dotprod_crcf_run4`](../../docs/core_catalog/bindings/audio.lm2#L26010)
+
+  This provides the same unoptimized operation as the 'run()' method above, but with the loop unrolled by a factor of 4. It is marginally faster than 'run()' without unrolling the loop.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_crcf_run4(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1333) · [liquid.h:1414](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1414)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2ef32b98218276df).
+
+- [`audio\dsp\dotprod_crcf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L13414)
+
+  Select runtime execution method. This is set automatically during object creation; however pulling this to a public method allows the user to override automatic selection and simplifies internal testing.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_crcf_runtime_select(_q := input__q; _select := input__select)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1387](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1387) · [liquid.h:1414](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1414)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eba4b0b00f45d77b).
+
+- [`audio\dsp\dotprod_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5078)
+
+  Copy object including all internal objects and state
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_rrrf_copy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1378](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1378) · [liquid.h:1404](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1404)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9e4e75e441f82f02).
+
+- [`audio\dsp\dotprod_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26368)
+
+  Create vector dot product object
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_rrrf_create(_v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1345](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1345) · [liquid.h:1404](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1404)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d295cb8a00e0ea5a).
+
+- [`audio\dsp\dotprod_rrrf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L26375)
+
+  Create vector dot product object with time-reversed coefficients
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_rrrf_create_rev(_v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1351](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1351) · [liquid.h:1404](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1404)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e705c36ff6dbbef6).
+
+- [`audio\dsp\dotprod_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5088)
+
+  Destroy dotprod object, freeing all internal memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_rrrf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dotprod_rrrf.av.c:158](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_rrrf.av.c#L158) · [liquid.h:1381](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1381)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9bff66a4df54e604).
+
+- [`audio\dsp\dotprod_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13484)
+
+  Execute dot product on an input array
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_rrrf_execute(_q := input__q; _x := input__x; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dotprod_rrrf.av.c:181](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_rrrf.av.c#L181) · [liquid.h:1396](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1396)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87056c5558d16768).
+
+- [`audio\dsp\dotprod_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5094)
+
+  Print dotprod object internals to standard output
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_rrrf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dotprod_rrrf.av.c:171](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_rrrf.av.c#L171) · [liquid.h:1384](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1384)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f28f782731669b4d).
+
+- [`audio\dsp\dotprod_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13500)
+
+  Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_rrrf_recreate(_q := input__q; _v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dotprod_rrrf.av.c:138](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_rrrf.av.c#L138) · [liquid.h:1357](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1357)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6859450607f3560e).
+
+- [`audio\dsp\dotprod_rrrf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L13510)
+
+  Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked. Filter coefficients are stored in reverse order.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_rrrf_recreate_rev(_q := input__q; _v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dotprod_rrrf.av.c:148](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_rrrf.av.c#L148) · [liquid.h:1367](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1367)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a5c9352b7995f355).
+
+- [`audio\dsp\dotprod_rrrf_run`](../../docs/core_catalog/bindings/audio.lm2#L26199)
+
+  Run dot product without creating object. This is less efficient than creating the object as it is an unoptimized portable implementation that doesn't take advantage of processor extensions. It is meant to provide a baseline for performance comparison and a convenient way to invoke a dot product operation when fast operation is not necessary.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_rrrf_run(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dotprod_rrrf.av.c:34](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_rrrf.av.c#L34) · [liquid.h:1318](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1318)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_17e2ef6d4be10e1c).
+
+- [`audio\dsp\dotprod_rrrf_run4`](../../docs/core_catalog/bindings/audio.lm2#L26209)
+
+  This provides the same unoptimized operation as the 'run()' method above, but with the loop unrolled by a factor of 4. It is marginally faster than 'run()' without unrolling the loop.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_rrrf_run4(_v := input__v; _x := input__x; _n := input__n; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dotprod_rrrf.av.c:54](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_rrrf.av.c#L54) · [liquid.h:1333](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1333)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9ff2a63206b27bc4).
+
+- [`audio\dsp\dotprod_rrrf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L13469)
+
+  Select runtime execution method. This is set automatically during object creation; however pulling this to a public method allows the user to override automatic selection and simplifies internal testing.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\dotprod_rrrf_runtime_select(_q := input__q; _select := input__select)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1387](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1387) · [liquid.h:1404](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1404)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_78d09da735df6c4f).
+
+- [`audio\dsp\liquid_bdotprod`](../../docs/core_catalog/bindings/audio.lm2#L30803)
+
+  compute binary dot-product between two integers
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_bdotprod(_x := input__x; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [byte_utilities.c:101](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/byte_utilities.c#L101) · [liquid.h:10894](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10894)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_09a6e609b2a7237b).
+
+- [`audio\dsp\liquid_bdotprod_uint16`](../../docs/core_catalog/bindings/audio.lm2#L11217)
+
+  compute binary dot products on 16-bit words
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_bdotprod_uint16(_x := input__x; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [byte_utilities.c:114](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/byte_utilities.c#L114) · [liquid.h:10901](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10901)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_18630e5c9d395cf2).
+
+- [`audio\dsp\liquid_bdotprod_uint32`](../../docs/core_catalog/bindings/audio.lm2#L11246)
+
+  compute binary dot products on 32-bit words
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_bdotprod_uint32(_x := input__x; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [byte_utilities.c:120](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/byte_utilities.c#L120) · [liquid.h:10904](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10904)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e52df5fd3a811ba8).
+
+- [`audio\dsp\liquid_bdotprod_uint8`](../../docs/core_catalog/bindings/audio.lm2#L11275)
+
+  compute binary dot products on 8-bit words
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_bdotprod_uint8(_x := input__x; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [byte_utilities.c:108](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/byte_utilities.c#L108) · [liquid.h:10898](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10898)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_865ac4845101a6c2).
+
+- [`audio\dsp\liquid_sumsqcf`](../../docs/core_catalog/bindings/audio.lm2#L24637)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_sumsqcf(_v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1426](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1426)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87b9825e8babf609).
+
+- [`audio\dsp\liquid_sumsqf`](../../docs/core_catalog/bindings/audio.lm2#L26387)
+
+  sum squared methods
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_sumsqf(_v := input__v; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:1419](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1419) · [liquid.h:1423](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1423)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a66b900dca35d11c).
 
 <a id="family-dsp-vector"></a>
 ### Векторные операции
@@ -98,32 +691,369 @@ PreparedSignatureExample:
 | `_c`, `_a`, `_b` | Скалярный множитель, добавка или ограничивающие значения. |
 | `_theta` | Угол поворота комплексных отсчётов в радианах. |
 
-- [`audio\dsp\liquid_compare_float`](../../docs/core_catalog/bindings/audio.lm2#L20067) — Сравнить два значения `float`, например для `qsort`.
-- [`audio\dsp\liquid_vectorcf_abs`](../../docs/core_catalog/bindings/audio.lm2#L12911) — Вычислить модуль каждого элемента: `y[i] = \|x[i]\|`.
-- [`audio\dsp\liquid_vectorcf_add`](../../docs/core_catalog/bindings/audio.lm2#L12625) — Сложить элементы попарно: `z[i] = x[i] + y[i]`.
-- [`audio\dsp\liquid_vectorcf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L12863) — Прибавить скаляр к каждому элементу: `y[i] = x[i] + c`.
-- [`audio\dsp\liquid_vectorcf_carg`](../../docs/core_catalog/bindings/audio.lm2#L12899) — Вычислить фазу каждого элемента: `theta[i] = arg(x[i])`.
-- [`audio\dsp\liquid_vectorcf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L11844) — Вычислить комплексное вращение фазы: `x[i] = exp(j theta[i])`.
-- [`audio\dsp\liquid_vectorcf_init`](../../docs/core_catalog/bindings/audio.lm2#L9759) — Заполнить вектор скаляром: `x[i] = c`.
-- [`audio\dsp\liquid_vectorcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L12630) — Перемножить элементы попарно: `z[i] = x[i] * y[i]`.
-- [`audio\dsp\liquid_vectorcf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L12868) — Умножить каждый элемент на скаляр: `y[i] = x[i] * c`.
-- [`audio\dsp\liquid_vectorcf_norm`](../../docs/core_catalog/bindings/audio.lm2#L12740) — Вычислить норму l₂: `sqrt(sum(\|x\|²))`.
-- [`audio\dsp\liquid_vectorcf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L13119) — Нормировать вектор по норме l₂: `y[i] = x[i]/norm(x)`.
-- [`audio\dsp\liquid_vectorcf_pnorm`](../../docs/core_catalog/bindings/audio.lm2#L12768) — Вычислить норму lₚ: `sum(\|x\|ᵖ)^(1/p)`.
-- [`audio\dsp\liquid_vectorcf_sumsq`](../../docs/core_catalog/bindings/audio.lm2#L12745) — Вычислить сумму квадратов модулей: `sum(\|x\|²)`.
-- [`audio\dsp\liquid_vectorf_abs`](../../docs/core_catalog/bindings/audio.lm2#L11636) — Вычислить модуль каждого элемента: `y[i] = \|x[i]\|`.
-- [`audio\dsp\liquid_vectorf_add`](../../docs/core_catalog/bindings/audio.lm2#L11238) — Сложить элементы попарно: `z[i] = x[i] + y[i]`.
-- [`audio\dsp\liquid_vectorf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L11469) — Прибавить скаляр к каждому элементу: `y[i] = x[i] + c`.
-- [`audio\dsp\liquid_vectorf_carg`](../../docs/core_catalog/bindings/audio.lm2#L11607) — Вычислить фазу каждого элемента: `theta[i] = arg(x[i])`.
-- [`audio\dsp\liquid_vectorf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L11595) — Вычислить комплексное вращение фазы: `x[i] = exp(j theta[i])`.
-- [`audio\dsp\liquid_vectorf_init`](../../docs/core_catalog/bindings/audio.lm2#L5137) — Заполнить вектор скаляром: `x[i] = c`.
-- [`audio\dsp\liquid_vectorf_mul`](../../docs/core_catalog/bindings/audio.lm2#L11243) — Перемножить элементы попарно: `z[i] = x[i] * y[i]`.
-- [`audio\dsp\liquid_vectorf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L11474) — Умножить каждый элемент на скаляр: `y[i] = x[i] * c`.
-- [`audio\dsp\liquid_vectorf_norm`](../../docs/core_catalog/bindings/audio.lm2#L11390) — Вычислить норму l₂: `sqrt(sum(\|x\|²))`.
-- [`audio\dsp\liquid_vectorf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L11641) — Нормировать вектор по норме l₂: `y[i] = x[i]/norm(x)`.
-- [`audio\dsp\liquid_vectorf_pnorm`](../../docs/core_catalog/bindings/audio.lm2#L11455) — Вычислить норму lₚ: `sum(\|x\|ᵖ)^(1/p)`.
-- [`audio\dsp\liquid_vectorf_sumsq`](../../docs/core_catalog/bindings/audio.lm2#L11395) — Вычислить сумму квадратов модулей: `sum(\|x\|²)`.
+- [`audio\dsp\liquid_compare_float`](../../docs/core_catalog/bindings/audio.lm2#L7983)
 
+  compare two values (e.g. qsort), single-precision float
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_compare_float(_a := input__a; _b := input__b)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utility.c:69](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/utility.c#L69) · [liquid.h:11005](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11005)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9121422902cac25e).
+
+- [`audio\dsp\liquid_vectorcf_abs`](../../docs/core_catalog/bindings/audio.lm2#L25041)
+
+  Compute absolute value of each element: y[i] = |x[i]|
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorcf_abs(_x := input__x; _n := input__n; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:11069](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11069) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bd5653cc988c683b).
+
+- [`audio\dsp\liquid_vectorcf_add`](../../docs/core_catalog/bindings/audio.lm2#L24486)
+
+  Add each element pointwise: z[i] = x[i] + y[i]
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorcf_add(_x := input__x; _y := input__y; _n := input__n; _z := input__z)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:11035](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11035) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8b6341e8910f27c1).
+
+- [`audio\dsp\liquid_vectorcf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L24699)
+
+  Add scalar to each element: y[i] = x[i] + c
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorcf_addscalar(_x := input__x; _n := input__n; _c := input__c; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:11041](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11041) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_781d34dbc0d3cb06).
+
+- [`audio\dsp\liquid_vectorcf_carg`](../../docs/core_catalog/bindings/audio.lm2#L25028)
+
+  Compute angle of each element: theta[i] = arg{ x[i] }
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorcf_carg(_x := input__x; _n := input__n; _theta := input__theta)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:11064](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11064) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_94d4002bc95c88d1).
+
+- [`audio\dsp\liquid_vectorcf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L26542)
+
+  Compute complex phase rotation: x[i] = exp{j theta[i]}
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorcf_cexpj(_theta := input__theta; _n := input__n; _x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:11059](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11059) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_49ac8f4b1ab95aaf).
+
+- [`audio\dsp\liquid_vectorcf_init`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b0bb096e16acb95b)
+
+  Initialize vector with scalar: x[i] = c (scalar)
+
+  **Форма вызова:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+
+  Источник: [liquid.h:11030](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11030) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b0bb096e16acb95b).
+
+- [`audio\dsp\liquid_vectorcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L24495)
+
+  Multiply each element pointwise: z[i] = x[i] * y[i]
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorcf_mul(_x := input__x; _y := input__y; _n := input__n; _z := input__z)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:11047](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11047) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ed74104fefa79e68).
+
+- [`audio\dsp\liquid_vectorcf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L24708)
+
+  Multiply each element with scalar: y[i] = x[i] * c
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorcf_mulscalar(_x := input__x; _n := input__n; _c := input__c; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:11053](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11053) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5a3570462ca467e6).
+
+- [`audio\dsp\liquid_vectorcf_norm`](../../docs/core_catalog/bindings/audio.lm2#L24649)
+
+  Compute l-2 norm: sqrt{ sum{ |x|^2 } }
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorcf_norm(_x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:11078](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11078) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d1cf4ca3c91befaf).
+
+- [`audio\dsp\liquid_vectorcf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L24894)
+
+  Scale vector elements by l-2 norm: y[i] = x[i]/norm(x)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorcf_normalize(_x := input__x; _n := input__n; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:11087](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11087) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_de4128be233ea05d).
+
+- [`audio\dsp\liquid_vectorcf_pnorm`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0e38ab058af05a89)
+
+  Compute l-p norm: { sum{ |x|^p } }^(1/p)
+
+  **Форма вызова:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+
+  Источник: [liquid.h:11082](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11082) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0e38ab058af05a89).
+
+- [`audio\dsp\liquid_vectorcf_sumsq`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4a4efd7a166ac5e4)
+
+  Compute sum of squares: sum{ |x|^2 }
+
+  **Форма вызова:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+
+  Источник: [liquid.h:11074](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11074) · [liquid.h:11093](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11093)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4a4efd7a166ac5e4).
+
+- [`audio\dsp\liquid_vectorf_abs`](../../docs/core_catalog/bindings/audio.lm2#L26627)
+
+  Compute absolute value of each element: y[i] = |x[i]|
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorf_abs(_x := input__x; _n := input__n; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:11069](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11069) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ebeec61c07fb2ebf).
+
+- [`audio\dsp\liquid_vectorf_add`](../../docs/core_catalog/bindings/audio.lm2#L26240)
+
+  Add each element pointwise: z[i] = x[i] + y[i]
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorf_add(_x := input__x; _y := input__y; _n := input__n; _z := input__z)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:11035](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11035) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_48270a75d9ad3854).
+
+- [`audio\dsp\liquid_vectorf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L26473)
+
+  Add scalar to each element: y[i] = x[i] + c
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorf_addscalar(_x := input__x; _n := input__n; _c := input__c; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:11041](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11041) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5a72f24db67ad1bb).
+
+- [`audio\dsp\liquid_vectorf_carg`](../../docs/core_catalog/bindings/audio.lm2#L26600)
+
+  Compute angle of each element: theta[i] = arg{ x[i] }
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorf_carg(_x := input__x; _n := input__n; _theta := input__theta)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:11064](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11064) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fcc577c7b14c1103).
+
+- [`audio\dsp\liquid_vectorf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L26587)
+
+  Compute complex phase rotation: x[i] = exp{j theta[i]}
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorf_cexpj(_theta := input__theta; _n := input__n; _x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:11059](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11059) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_33fafbad0159dd81).
+
+- [`audio\dsp\liquid_vectorf_init`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a8644c103975aab8)
+
+  Initialize vector with scalar: x[i] = c (scalar)
+
+  **Форма вызова:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+
+  Источник: [liquid.h:11030](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11030) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a8644c103975aab8).
+
+- [`audio\dsp\liquid_vectorf_mul`](../../docs/core_catalog/bindings/audio.lm2#L26249)
+
+  Multiply each element pointwise: z[i] = x[i] * y[i]
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorf_mul(_x := input__x; _y := input__y; _n := input__n; _z := input__z)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [vectorf_mul.avx.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/vector/src/vectorf_mul.avx.c#L23) · [liquid.h:11047](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11047)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a3ea0357c334a08d).
+
+- [`audio\dsp\liquid_vectorf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L26482)
+
+  Multiply each element with scalar: y[i] = x[i] * c
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorf_mulscalar(_x := input__x; _n := input__n; _c := input__c; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [vectorf_mul.avx.c:62](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/vector/src/vectorf_mul.avx.c#L62) · [liquid.h:11053](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11053)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5dfa8bdf4f503c6f).
+
+- [`audio\dsp\liquid_vectorf_norm`](../../docs/core_catalog/bindings/audio.lm2#L26399)
+
+  Compute l-2 norm: sqrt{ sum{ |x|^2 } }
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorf_norm(_x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:11078](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11078) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4678e89c9d02f646).
+
+- [`audio\dsp\liquid_vectorf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L26635)
+
+  Scale vector elements by l-2 norm: y[i] = x[i]/norm(x)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vectorf_normalize(_x := input__x; _n := input__n; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:11087](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11087) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0e61095eec668d64).
+
+- [`audio\dsp\liquid_vectorf_pnorm`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7ef07890663f7be8)
+
+  Compute l-p norm: { sum{ |x|^p } }^(1/p)
+
+  **Форма вызова:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+
+  Источник: [liquid.h:11082](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11082) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7ef07890663f7be8).
+
+- [`audio\dsp\liquid_vectorf_sumsq`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_97972fa471d7d59d)
+
+  Compute sum of squares: sum{ |x|^2 }
+
+  **Форма вызова:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+
+  Источник: [liquid.h:11074](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11074) · [liquid.h:11092](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11092)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_97972fa471d7d59d).
 
 <a id="family-audio-log"></a>
 ### Диагностика
@@ -133,8 +1063,21 @@ PreparedSignatureExample:
 | `_q` | Объект обработки с текущими настройками и историей; `copy` получает исходный объект, `reset` сбрасывает его состояние. |
 | `_level`, `_file`, `_line`, `_format`, `_ap` | Уровень, исходная позиция, формат и подготовленный список аргументов сообщения. |
 
-- [`audio\dsp\liquid_vlog`](../../docs/core_catalog/bindings/audio.lm2#L7213) — Добавить сообщение с переменным числом аргументов в журнал.
+- [`audio\dsp\liquid_vlog`](../../docs/core_catalog/bindings/audio.lm2#L18239)
 
+  append a log message to the logger with variable arguments
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\liquid_vlog(_q := input__q; _level := input__level; _file := input__file; _line := input__line; _format := input__format; _ap := input__ap)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [logging.c:779](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/logging.c#L779) · [liquid.h:507](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L507)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7816f04ef38903c7).
 
 <a id="family-dsp-matrix-real"></a>
 ### Плотные вещественные матрицы
@@ -146,94 +1089,1397 @@ PreparedSignatureExample:
 | `_A`, `_b`, `_n`, `_opts` | Коэффициенты квадратной системы размера `_n`, правая часть и настройки решателя. |
 | `_l`, `_u`, `_p` | Выходные нижний/верхний треугольные множители и перестановка для разложения. |
 
-- [`audio\dsp\matrix_add`](../../docs/core_catalog/bindings/audio.lm2#L10960) — Поэлементно сложить матрицы `X` и `Y`, записав результат в `Z`.
-- [`audio\dsp\matrix_aug`](../../docs/core_catalog/bindings/audio.lm2#L12175) — Объединить матрицы `X` и `Y`, сохранив результат в `Z`.
-- [`audio\dsp\matrix_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L11656) — Решить систему линейных уравнений методом сопряжённых градиентов.
-- [`audio\dsp\matrix_chol`](../../docs/core_catalog/bindings/audio.lm2#L11549) — Вычислить разложение Cholesky симметричной или эрмитовой положительно определённой матрицы.
-- [`audio\dsp\matrix_det`](../../docs/core_catalog/bindings/audio.lm2#L11967) — Вычислить определитель квадратной матрицы `X`.
-- [`audio\dsp\matrix_div`](../../docs/core_catalog/bindings/audio.lm2#L10925) — Решить `X = Y Z` относительно `Z` для квадратных матриц размера `n`.
-- [`audio\dsp\matrix_eye`](../../docs/core_catalog/bindings/audio.lm2#L11400) — Создать единичную квадратную матрицу размера `n`.
-- [`audio\dsp\matrix_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L11972) — Выполнить исключение Gauss–Jordan для матрицы `X`.
-- [`audio\dsp\matrix_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L12204) — Ортонормировать векторы алгоритмом Gram–Schmidt.
-- [`audio\dsp\matrix_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L11977) — Выполнить эрмитово сопряжение матрицы `X` на месте.
-- [`audio\dsp\matrix_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L12222) — Вычислить `Xᴴ X` для матрицы размера `m × n`.
-- [`audio\dsp\matrix_inv`](../../docs/core_catalog/bindings/audio.lm2#L11982) — Вычислить обратную квадратную матрицу `X`.
-- [`audio\dsp\matrix_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L11661) — Решить систему `n` линейных уравнений `A x = b`.
-- [`audio\dsp\matrix_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L12076) — Выполнить разложение L/U/P методом Crout.
-- [`audio\dsp\matrix_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L12081) — Выполнить разложение L/U/P методом Doolittle.
-- [`audio\dsp\matrix_mul`](../../docs/core_catalog/bindings/audio.lm2#L12180) — Перемножить матрицы `X` и `Y`, записав результат в `Z`.
-- [`audio\dsp\matrix_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L12258) — Вычислить `X Xᴴ` для матрицы размера `m × n`.
-- [`audio\dsp\matrix_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L12276) — Вычислить `X Xᵀ` для матрицы размера `m × n`.
-- [`audio\dsp\matrix_ones`](../../docs/core_catalog/bindings/audio.lm2#L11987) — Создать матрицу размера `n`, заполненную единицами.
-- [`audio\dsp\matrix_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L10965) — Поэлементно разделить матрицы: `Z[i,j] = X[i,j] / Y[i,j]`.
-- [`audio\dsp\matrix_pivot`](../../docs/core_catalog/bindings/audio.lm2#L12341) — Выполнить преобразование с опорным элементом `X[i,j]`.
-- [`audio\dsp\matrix_pmul`](../../docs/core_catalog/bindings/audio.lm2#L10970) — Поэлементно перемножить матрицы: `Z[i,j] = X[i,j] * Y[i,j]`.
-- [`audio\dsp\matrix_print`](../../docs/core_catalog/bindings/audio.lm2#L11992) — Вывести массив как матрицу в `stdout`.
-- [`audio\dsp\matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L12123) — Выполнить QR-разложение алгоритмом Gram–Schmidt: `A = Q R`.
-- [`audio\dsp\matrix_sub`](../../docs/core_catalog/bindings/audio.lm2#L10975) — Поэлементно вычесть матрицы: `Z[i,j] = X[i,j] - Y[i,j]`.
-- [`audio\dsp\matrix_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L12360) — Поменять местами строки `_r1` и `_r2` матрицы `X`.
-- [`audio\dsp\matrix_trans`](../../docs/core_catalog/bindings/audio.lm2#L11997) — Транспонировать матрицу `X` на месте.
-- [`audio\dsp\matrix_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L12240) — Вычислить `Xᵀ X` для матрицы размера `m × n`.
-- [`audio\dsp\matrix_zeros`](../../docs/core_catalog/bindings/audio.lm2#L12002) — Создать нулевую матрицу размера `n`.
-- [`audio\dsp\matrixc_add`](../../docs/core_catalog/bindings/audio.lm2#L12522) — Поэлементно сложить матрицы `X` и `Y`, записав результат в `Z`.
-- [`audio\dsp\matrixc_aug`](../../docs/core_catalog/bindings/audio.lm2#L13238) — Объединить матрицы `X` и `Y`, сохранив результат в `Z`.
-- [`audio\dsp\matrixc_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L12959) — Решить систему линейных уравнений методом сопряжённых градиентов.
-- [`audio\dsp\matrixc_chol`](../../docs/core_catalog/bindings/audio.lm2#L13024) — Вычислить разложение Cholesky симметричной или эрмитовой положительно определённой матрицы.
-- [`audio\dsp\matrixc_det`](../../docs/core_catalog/bindings/audio.lm2#L13144) — Вычислить определитель квадратной матрицы `X`.
-- [`audio\dsp\matrixc_div`](../../docs/core_catalog/bindings/audio.lm2#L12467) — Решить `X = Y Z` относительно `Z` для квадратных матриц размера `n`.
-- [`audio\dsp\matrixc_eye`](../../docs/core_catalog/bindings/audio.lm2#L12750) — Создать единичную квадратную матрицу размера `n`.
-- [`audio\dsp\matrixc_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L13149) — Выполнить исключение Gauss–Jordan для матрицы `X`.
-- [`audio\dsp\matrixc_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L13318) — Ортонормировать векторы алгоритмом Gram–Schmidt.
-- [`audio\dsp\matrixc_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L13154) — Выполнить эрмитово сопряжение матрицы `X` на месте.
-- [`audio\dsp\matrixc_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L13336) — Вычислить `Xᴴ X` для матрицы размера `m × n`.
-- [`audio\dsp\matrixc_inv`](../../docs/core_catalog/bindings/audio.lm2#L13159) — Вычислить обратную квадратную матрицу `X`.
-- [`audio\dsp\matrixc_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L12964) — Решить систему `n` линейных уравнений `A x = b`.
-- [`audio\dsp\matrixc_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L13269) — Выполнить разложение L/U/P методом Crout.
-- [`audio\dsp\matrixc_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L13274) — Выполнить разложение L/U/P методом Doolittle.
-- [`audio\dsp\matrixc_mul`](../../docs/core_catalog/bindings/audio.lm2#L13243) — Перемножить матрицы `X` и `Y`, записав результат в `Z`.
-- [`audio\dsp\matrixc_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L13372) — Вычислить `X Xᴴ` для матрицы размера `m × n`.
-- [`audio\dsp\matrixc_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L13390) — Вычислить `X Xᵀ` для матрицы размера `m × n`.
-- [`audio\dsp\matrixc_ones`](../../docs/core_catalog/bindings/audio.lm2#L13164) — Создать матрицу размера `n`, заполненную единицами.
-- [`audio\dsp\matrixc_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L12527) — Поэлементно разделить матрицы: `Z[i,j] = X[i,j] / Y[i,j]`.
-- [`audio\dsp\matrixc_pivot`](../../docs/core_catalog/bindings/audio.lm2#L13410) — Выполнить преобразование с опорным элементом `X[i,j]`.
-- [`audio\dsp\matrixc_pmul`](../../docs/core_catalog/bindings/audio.lm2#L12532) — Поэлементно перемножить матрицы: `Z[i,j] = X[i,j] * Y[i,j]`.
-- [`audio\dsp\matrixc_print`](../../docs/core_catalog/bindings/audio.lm2#L13169) — Вывести массив как матрицу в `stdout`.
-- [`audio\dsp\matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L13299) — Выполнить QR-разложение алгоритмом Gram–Schmidt: `A = Q R`.
-- [`audio\dsp\matrixc_sub`](../../docs/core_catalog/bindings/audio.lm2#L12537) — Поэлементно вычесть матрицы: `Z[i,j] = X[i,j] - Y[i,j]`.
-- [`audio\dsp\matrixc_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L13429) — Поменять местами строки `_r1` и `_r2` матрицы `X`.
-- [`audio\dsp\matrixc_trans`](../../docs/core_catalog/bindings/audio.lm2#L13174) — Транспонировать матрицу `X` на месте.
-- [`audio\dsp\matrixc_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L13354) — Вычислить `Xᵀ X` для матрицы размера `m × n`.
-- [`audio\dsp\matrixc_zeros`](../../docs/core_catalog/bindings/audio.lm2#L13179) — Создать нулевую матрицу размера `n`.
-- [`audio\dsp\matrixf_add`](../../docs/core_catalog/bindings/audio.lm2#L10980) — Поэлементно сложить матрицы `X` и `Y`, записав результат в `Z`.
-- [`audio\dsp\matrixf_aug`](../../docs/core_catalog/bindings/audio.lm2#L12185) — Объединить матрицы `X` и `Y`, сохранив результат в `Z`.
-- [`audio\dsp\matrixf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L11666) — Решить систему линейных уравнений методом сопряжённых градиентов.
-- [`audio\dsp\matrixf_chol`](../../docs/core_catalog/bindings/audio.lm2#L11554) — Вычислить разложение Cholesky симметричной или эрмитовой положительно определённой матрицы.
-- [`audio\dsp\matrixf_det`](../../docs/core_catalog/bindings/audio.lm2#L12007) — Вычислить определитель квадратной матрицы `X`.
-- [`audio\dsp\matrixf_div`](../../docs/core_catalog/bindings/audio.lm2#L10930) — Решить `X = Y Z` относительно `Z` для квадратных матриц размера `n`.
-- [`audio\dsp\matrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L11405) — Создать единичную квадратную матрицу размера `n`.
-- [`audio\dsp\matrixf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L12012) — Выполнить исключение Gauss–Jordan для матрицы `X`.
-- [`audio\dsp\matrixf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L12209) — Ортонормировать векторы алгоритмом Gram–Schmidt.
-- [`audio\dsp\matrixf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L12017) — Выполнить эрмитово сопряжение матрицы `X` на месте.
-- [`audio\dsp\matrixf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L12227) — Вычислить `Xᴴ X` для матрицы размера `m × n`.
-- [`audio\dsp\matrixf_inv`](../../docs/core_catalog/bindings/audio.lm2#L12022) — Вычислить обратную квадратную матрицу `X`.
-- [`audio\dsp\matrixf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L11671) — Решить систему `n` линейных уравнений `A x = b`.
-- [`audio\dsp\matrixf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L12086) — Выполнить разложение L/U/P методом Crout.
-- [`audio\dsp\matrixf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L12091) — Выполнить разложение L/U/P методом Doolittle.
-- [`audio\dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L12190) — Перемножить матрицы `X` и `Y`, записав результат в `Z`.
-- [`audio\dsp\matrixf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L12263) — Вычислить `X Xᴴ` для матрицы размера `m × n`.
-- [`audio\dsp\matrixf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L12281) — Вычислить `X Xᵀ` для матрицы размера `m × n`.
-- [`audio\dsp\matrixf_ones`](../../docs/core_catalog/bindings/audio.lm2#L12027) — Создать матрицу размера `n`, заполненную единицами.
-- [`audio\dsp\matrixf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L10985) — Поэлементно разделить матрицы: `Z[i,j] = X[i,j] / Y[i,j]`.
-- [`audio\dsp\matrixf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L12346) — Выполнить преобразование с опорным элементом `X[i,j]`.
-- [`audio\dsp\matrixf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L10990) — Поэлементно перемножить матрицы: `Z[i,j] = X[i,j] * Y[i,j]`.
-- [`audio\dsp\matrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L12032) — Вывести массив как матрицу в `stdout`.
-- [`audio\dsp\matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L12128) — Выполнить QR-разложение алгоритмом Gram–Schmidt: `A = Q R`.
-- [`audio\dsp\matrixf_sub`](../../docs/core_catalog/bindings/audio.lm2#L10995) — Поэлементно вычесть матрицы: `Z[i,j] = X[i,j] - Y[i,j]`.
-- [`audio\dsp\matrixf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L12365) — Поменять местами строки `_r1` и `_r2` матрицы `X`.
-- [`audio\dsp\matrixf_trans`](../../docs/core_catalog/bindings/audio.lm2#L12037) — Транспонировать матрицу `X` на месте.
-- [`audio\dsp\matrixf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L12245) — Вычислить `Xᵀ X` для матрицы размера `m × n`.
-- [`audio\dsp\matrixf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L12042) — Создать нулевую матрицу размера `n`.
+- [`audio\dsp\matrix_add`](../../docs/core_catalog/bindings/audio.lm2#L25418)
 
+  Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\). That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_add(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8250](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8250) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_54464142d746be0b).
+
+- [`audio\dsp\matrix_aug`](../../docs/core_catalog/bindings/audio.lm2#L25902)
+
+  Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\) NOTE: _rz = _rx = _ry, _rx = _ry, and _cz = _cx + _cy
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_aug(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8406](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8406) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7d686bf44992b7d6).
+
+- [`audio\dsp\matrix_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L25632)
+
+  Solve linear system of equations using conjugate gradient method.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_cgsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8496](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8496) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cee4b1914f291825).
+
+- [`audio\dsp\matrix_chol`](../../docs/core_catalog/bindings/audio.lm2#L25583)
+
+  Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_chol(_a := input__a; _n := input__n; _l := input__l)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8562](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8562) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b25736fd29780de7).
+
+- [`audio\dsp\matrix_det`](../../docs/core_catalog/bindings/audio.lm2#L25678)
+
+  Compute the determinant of a square matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_det(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8337](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8337) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_275e59b6d458e644).
+
+- [`audio\dsp\matrix_div`](../../docs/core_catalog/bindings/audio.lm2#L25397)
+
+  Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_div(_x := input__x; _y := input__y; _z := input__z; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8326](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8326) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_77c553f7b090b5b3).
+
+- [`audio\dsp\matrix_eye`](../../docs/core_catalog/bindings/audio.lm2#L25537)
+
+  Generate the identity square matrix of size \(n\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_eye(_x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8430](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8430) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_83a9d221ea2e64ab).
+
+- [`audio\dsp\matrix_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L25692)
+
+  Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_gjelim(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8452](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8452) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0d49e4b65a8a5891).
+
+- [`audio\dsp\matrix_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25757)
+
+  Perform orthonormalization using the Gram-Schmidt algorithm
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_gramschmidt(_A := input__A; _r := input__r; _c := input__c; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8536](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8536) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e110ba7761635e8c).
+
+- [`audio\dsp\matrix_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25700)
+
+  Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_hermitian(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8353](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8353) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6ba7f0c2c5023831).
+
+- [`audio\dsp\matrix_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L25773)
+
+  Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_hermitian_mul(_x := input__x; _m := input__m; _n := input__n; _xHx := input__xHx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8394](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8394) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f09900be6d119dfc).
+
+- [`audio\dsp\matrix_inv`](../../docs/core_catalog/bindings/audio.lm2#L25708)
+
+  Compute the inverse of a square matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_inv(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8422](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8422) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f4b4e2baf0467e1b).
+
+- [`audio\dsp\matrix_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L25642)
+
+  Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_linsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8484](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8484) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6e7b679af76fcbe8).
+
+- [`audio\dsp\matrix_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L25863)
+
+  Perform L/U/P decomposition using Crout's method
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_ludecomp_crout(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8508](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8508) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_40f3cf52a5e1fbd3).
+
+- [`audio\dsp\matrix_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L25874)
+
+  Perform L/U/P decomposition, Doolittle's method
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_ludecomp_doolittle(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8522](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8522) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f892a67023096289).
+
+- [`audio\dsp\matrix_mul`](../../docs/core_catalog/bindings/audio.lm2#L25917)
+
+  Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\). NOTE: _rz = _rx, _cz = _cy, and _cx = _ry
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_mul(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8310](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8310) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f7da86d9a23845db).
+
+- [`audio\dsp\matrix_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25805)
+
+  Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_mul_hermitian(_x := input__x; _m := input__m; _n := input__n; _xxH := input__xxH)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8383](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8383) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5ae939da9a9bada6).
+
+- [`audio\dsp\matrix_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L25821)
+
+  Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_mul_transpose(_x := input__x; _m := input__m; _n := input__n; _xxT := input__xxT)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8361](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8361) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ffec1aca72e6e39e).
+
+- [`audio\dsp\matrix_ones`](../../docs/core_catalog/bindings/audio.lm2#L25716)
+
+  Generate the all-ones matrix of size \(n\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_ones(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8436](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8436) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3b82b7fbbed7fe41).
+
+- [`audio\dsp\matrix_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L25430)
+
+  Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_pdiv(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8295](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8295) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9303a2a0bd25df00).
+
+- [`audio\dsp\matrix_pivot`](../../docs/core_catalog/bindings/audio.lm2#L25936)
+
+  Pivot on element \(\vec{X}_{i,j}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_pivot(_x := input__x; _r := input__r; _c := input__c; _i := input__i; _j := input__j)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8460](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8460) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fedd017d9e428bec).
+
+- [`audio\dsp\matrix_pmul`](../../docs/core_catalog/bindings/audio.lm2#L25442)
+
+  Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_pmul(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8280](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8280) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_372cdcc67fb59b91).
+
+- [`audio\dsp\matrix_print`](../../docs/core_catalog/bindings/audio.lm2#L25724)
+
+  Print array as matrix to stdout
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_print(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8242](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8242) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_456525146de2a45a).
+
+- [`audio\dsp\matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25842)
+
+  Perform Q/R decomposition using the Gram-Schmidt algorithm such that \( \vec{A} = \vec{Q} \vec{R} \) and \( \vec{Q}^T \vec{Q} = \vec{I}_n \) and \(\vec{R\}\) is a diagonal \(m \times m\) matrix NOTE: all matrices are square
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_qrdecomp_gramschmidt(_a := input__a; _m := input__m; _n := input__n; _q := input__q; _r := input__r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8546](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8546) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f66d44f000861fa8).
+
+- [`audio\dsp\matrix_sub`](../../docs/core_catalog/bindings/audio.lm2#L25454)
+
+  Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_sub(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8265](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8265) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ee78711518f7084a).
+
+- [`audio\dsp\matrix_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L25954)
+
+  Swap rows _r1 and _r2 of matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_swaprows(_x := input__x; _r := input__r; _c := input__c; _r1 := input__r1; _r2 := input__r2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8472](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8472) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_893e6947463f6256).
+
+- [`audio\dsp\matrix_trans`](../../docs/core_catalog/bindings/audio.lm2#L25732)
+
+  Compute the in-place transpose of the matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_trans(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8345](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8345) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5a467724517213f7).
+
+- [`audio\dsp\matrix_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L25789)
+
+  Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_transpose_mul(_x := input__x; _m := input__m; _n := input__n; _xTx := input__xTx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8372](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8372) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_be8756c1f5f64743).
+
+- [`audio\dsp\matrix_zeros`](../../docs/core_catalog/bindings/audio.lm2#L25740)
+
+  Generate the all-zeros matrix of size \(n\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrix_zeros(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8444](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8444) · [liquid.h:8578](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8578)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d1fcf848f8f1174d).
+
+- [`audio\dsp\matrixc_add`](../../docs/core_catalog/bindings/audio.lm2#L23666)
+
+  Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\). That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_add(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8250](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8250) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8270dab30131d625).
+
+- [`audio\dsp\matrixc_aug`](../../docs/core_catalog/bindings/audio.lm2#L24032)
+
+  Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\) NOTE: _rz = _rx = _ry, _rx = _ry, and _cz = _cx + _cy
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_aug(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8406](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8406) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ae79ab88286b53f2).
+
+- [`audio\dsp\matrixc_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L23857)
+
+  Solve linear system of equations using conjugate gradient method.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_cgsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8496](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8496) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1facc4a600332ddb).
+
+- [`audio\dsp\matrixc_chol`](../../docs/core_catalog/bindings/audio.lm2#L23883)
+
+  Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_chol(_a := input__a; _n := input__n; _l := input__l)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8562](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8562) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_af6e525a65c118dc).
+
+- [`audio\dsp\matrixc_det`](../../docs/core_catalog/bindings/audio.lm2#L23942)
+
+  Compute the determinant of a square matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_det(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8337](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8337) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_dab45e2cb5c36bc8).
+
+- [`audio\dsp\matrixc_div`](../../docs/core_catalog/bindings/audio.lm2#L23719)
+
+  Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_div(_x := input__x; _y := input__y; _z := input__z; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8326](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8326) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f4087956fb5a971f).
+
+- [`audio\dsp\matrixc_eye`](../../docs/core_catalog/bindings/audio.lm2#L23802)
+
+  Generate the identity square matrix of size \(n\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_eye(_x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8430](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8430) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7cd63aa22e6d1d68).
+
+- [`audio\dsp\matrixc_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L23956)
+
+  Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_gjelim(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8452](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8452) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_474603aeeb9be99e).
+
+- [`audio\dsp\matrixc_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L24117)
+
+  Perform orthonormalization using the Gram-Schmidt algorithm
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_gramschmidt(_A := input__A; _r := input__r; _c := input__c; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8536](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8536) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_424e5a062f7b1320).
+
+- [`audio\dsp\matrixc_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L23964)
+
+  Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_hermitian(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8353](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8353) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_83f1b9dc71e6c2b8).
+
+- [`audio\dsp\matrixc_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L24133)
+
+  Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_hermitian_mul(_x := input__x; _m := input__m; _n := input__n; _xHx := input__xHx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8394](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8394) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_93bb39d6ceba58a6).
+
+- [`audio\dsp\matrixc_inv`](../../docs/core_catalog/bindings/audio.lm2#L23972)
+
+  Compute the inverse of a square matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_inv(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8422](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8422) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_55953d0dadbe7c13).
+
+- [`audio\dsp\matrixc_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L23867)
+
+  Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_linsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8484](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8484) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c1351b8ce2e39422).
+
+- [`audio\dsp\matrixc_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L24068)
+
+  Perform L/U/P decomposition using Crout's method
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_ludecomp_crout(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8508](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8508) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0b4ce95a194257b8).
+
+- [`audio\dsp\matrixc_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L24079)
+
+  Perform L/U/P decomposition, Doolittle's method
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_ludecomp_doolittle(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8522](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8522) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f31c1a8b1dc3284c).
+
+- [`audio\dsp\matrixc_mul`](../../docs/core_catalog/bindings/audio.lm2#L24047)
+
+  Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\). NOTE: _rz = _rx, _cz = _cy, and _cx = _ry
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_mul(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8310](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8310) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_67d2368662684c08).
+
+- [`audio\dsp\matrixc_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L24165)
+
+  Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_mul_hermitian(_x := input__x; _m := input__m; _n := input__n; _xxH := input__xxH)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8383](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8383) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e0787d116d6e2627).
+
+- [`audio\dsp\matrixc_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L24181)
+
+  Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_mul_transpose(_x := input__x; _m := input__m; _n := input__n; _xxT := input__xxT)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8361](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8361) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a1414a4be3666664).
+
+- [`audio\dsp\matrixc_ones`](../../docs/core_catalog/bindings/audio.lm2#L23980)
+
+  Generate the all-ones matrix of size \(n\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_ones(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8436](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8436) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c44fc2c07111a00f).
+
+- [`audio\dsp\matrixc_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L23678)
+
+  Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_pdiv(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8295](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8295) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ae9144f525a37f44).
+
+- [`audio\dsp\matrixc_pivot`](../../docs/core_catalog/bindings/audio.lm2#L24200)
+
+  Pivot on element \(\vec{X}_{i,j}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_pivot(_x := input__x; _r := input__r; _c := input__c; _i := input__i; _j := input__j)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8460](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8460) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3271e53fa21c7d70).
+
+- [`audio\dsp\matrixc_pmul`](../../docs/core_catalog/bindings/audio.lm2#L23690)
+
+  Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_pmul(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8280](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8280) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_714ba7c1d778672a).
+
+- [`audio\dsp\matrixc_print`](../../docs/core_catalog/bindings/audio.lm2#L23988)
+
+  Print array as matrix to stdout
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_print(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8242](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8242) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_74030588e78fb5a5).
+
+- [`audio\dsp\matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L24100)
+
+  Perform Q/R decomposition using the Gram-Schmidt algorithm such that \( \vec{A} = \vec{Q} \vec{R} \) and \( \vec{Q}^T \vec{Q} = \vec{I}_n \) and \(\vec{R\}\) is a diagonal \(m \times m\) matrix NOTE: all matrices are square
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_qrdecomp_gramschmidt(_a := input__a; _m := input__m; _n := input__n; _q := input__q; _r := input__r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8546](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8546) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4f85826402a8461a).
+
+- [`audio\dsp\matrixc_sub`](../../docs/core_catalog/bindings/audio.lm2#L23702)
+
+  Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_sub(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8265](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8265) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_225ac6c4f8f00655).
+
+- [`audio\dsp\matrixc_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L24218)
+
+  Swap rows _r1 and _r2 of matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_swaprows(_x := input__x; _r := input__r; _c := input__c; _r1 := input__r1; _r2 := input__r2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8472](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8472) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9c5c6ccaecb10701).
+
+- [`audio\dsp\matrixc_trans`](../../docs/core_catalog/bindings/audio.lm2#L23996)
+
+  Compute the in-place transpose of the matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_trans(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8345](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8345) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c698c194561361db).
+
+- [`audio\dsp\matrixc_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L24149)
+
+  Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_transpose_mul(_x := input__x; _m := input__m; _n := input__n; _xTx := input__xTx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8372](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8372) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_57d6965e56c78b3d).
+
+- [`audio\dsp\matrixc_zeros`](../../docs/core_catalog/bindings/audio.lm2#L24004)
+
+  Generate the all-zeros matrix of size \(n\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixc_zeros(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8444](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8444) · [liquid.h:8581](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ffe3ed2062a8e7ad).
+
+- [`audio\dsp\matrixf_add`](../../docs/core_catalog/bindings/audio.lm2#L26067)
+
+  Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\). That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_add(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8250](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8250) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0ac2d74b0dcc123b).
+
+- [`audio\dsp\matrixf_aug`](../../docs/core_catalog/bindings/audio.lm2#L27093)
+
+  Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\) NOTE: _rz = _rx = _ry, _rx = _ry, and _cz = _cx + _cy
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_aug(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8406](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8406) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_faebb9dba3ac5ba4).
+
+- [`audio\dsp\matrixf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L26670)
+
+  Solve linear system of equations using conjugate gradient method.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_cgsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8496](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8496) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b2cb4660495fa62c).
+
+- [`audio\dsp\matrixf_chol`](../../docs/core_catalog/bindings/audio.lm2#L26558)
+
+  Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_chol(_a := input__a; _n := input__n; _l := input__l)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8562](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8562) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_161f9ed06a5a5dc2).
+
+- [`audio\dsp\matrixf_det`](../../docs/core_catalog/bindings/audio.lm2#L26835)
+
+  Compute the determinant of a square matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_det(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8337](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8337) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a19c979deb90f7fb).
+
+- [`audio\dsp\matrixf_div`](../../docs/core_catalog/bindings/audio.lm2#L26046)
+
+  Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_div(_x := input__x; _y := input__y; _z := input__z; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8326](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8326) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_37a11dd1133c2953).
+
+- [`audio\dsp\matrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L26411)
+
+  Generate the identity square matrix of size \(n\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_eye(_x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8430](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8430) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8bee327f37a5bc6e).
+
+- [`audio\dsp\matrixf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L26849)
+
+  Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_gjelim(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8452](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8452) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_010b11ef36d54aa6).
+
+- [`audio\dsp\matrixf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L26914)
+
+  Perform orthonormalization using the Gram-Schmidt algorithm
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_gramschmidt(_A := input__A; _r := input__r; _c := input__c; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8536](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8536) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cb1ae5451a6c93ad).
+
+- [`audio\dsp\matrixf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L26857)
+
+  Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_hermitian(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8353](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8353) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_112a18910136784b).
+
+- [`audio\dsp\matrixf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L26930)
+
+  Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_hermitian_mul(_x := input__x; _m := input__m; _n := input__n; _xHx := input__xHx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8394](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8394) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b884ae9613635a05).
+
+- [`audio\dsp\matrixf_inv`](../../docs/core_catalog/bindings/audio.lm2#L26865)
+
+  Compute the inverse of a square matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_inv(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8422](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8422) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4ade29b8d2f82910).
+
+- [`audio\dsp\matrixf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L26680)
+
+  Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_linsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8484](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8484) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c104110be70d6fe6).
+
+- [`audio\dsp\matrixf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L27054)
+
+  Perform L/U/P decomposition using Crout's method
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_ludecomp_crout(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8508](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8508) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_603a45281c305d22).
+
+- [`audio\dsp\matrixf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L27065)
+
+  Perform L/U/P decomposition, Doolittle's method
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_ludecomp_doolittle(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8522](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8522) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_64a8c78ebfcd1e99).
+
+- [`audio\dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L27108)
+
+  Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\). NOTE: _rz = _rx, _cz = _cy, and _cx = _ry
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_mul(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8310](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8310) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87521c170ed40a54).
+
+- [`audio\dsp\matrixf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L26962)
+
+  Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_mul_hermitian(_x := input__x; _m := input__m; _n := input__n; _xxH := input__xxH)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8383](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8383) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_617222a9ff42f4af).
+
+- [`audio\dsp\matrixf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L26978)
+
+  Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_mul_transpose(_x := input__x; _m := input__m; _n := input__n; _xxT := input__xxT)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8361](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8361) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4b1728a238459221).
+
+- [`audio\dsp\matrixf_ones`](../../docs/core_catalog/bindings/audio.lm2#L26873)
+
+  Generate the all-ones matrix of size \(n\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_ones(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8436](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8436) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f45ab0a56e206cc1).
+
+- [`audio\dsp\matrixf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L26079)
+
+  Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_pdiv(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8295](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8295) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4da8c59793c4bc37).
+
+- [`audio\dsp\matrixf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L27127)
+
+  Pivot on element \(\vec{X}_{i,j}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_pivot(_x := input__x; _r := input__r; _c := input__c; _i := input__i; _j := input__j)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8460](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8460) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4b4dbf5084ae2dbc).
+
+- [`audio\dsp\matrixf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L26091)
+
+  Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_pmul(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8280](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8280) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_04ad95e0ce082cd5).
+
+- [`audio\dsp\matrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L26881)
+
+  Print array as matrix to stdout
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_print(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8242](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8242) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1fb5f6b05255f0fe).
+
+- [`audio\dsp\matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L26999)
+
+  Perform Q/R decomposition using the Gram-Schmidt algorithm such that \( \vec{A} = \vec{Q} \vec{R} \) and \( \vec{Q}^T \vec{Q} = \vec{I}_n \) and \(\vec{R\}\) is a diagonal \(m \times m\) matrix NOTE: all matrices are square
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_qrdecomp_gramschmidt(_a := input__a; _m := input__m; _n := input__n; _q := input__q; _r := input__r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8546](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8546) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2b4789db6bcda72a).
+
+- [`audio\dsp\matrixf_sub`](../../docs/core_catalog/bindings/audio.lm2#L26103)
+
+  Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_sub(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8265](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8265) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5d78966d4c41bec8).
+
+- [`audio\dsp\matrixf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L27145)
+
+  Swap rows _r1 and _r2 of matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_swaprows(_x := input__x; _r := input__r; _c := input__c; _r1 := input__r1; _r2 := input__r2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8472](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8472) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_03a24f038e1182a9).
+
+- [`audio\dsp\matrixf_trans`](../../docs/core_catalog/bindings/audio.lm2#L26889)
+
+  Compute the in-place transpose of the matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_trans(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8345](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8345) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_81b40cd27a01b698).
+
+- [`audio\dsp\matrixf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L26946)
+
+  Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_transpose_mul(_x := input__x; _m := input__m; _n := input__n; _xTx := input__xTx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8372](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8372) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7680d6edef7e79f7).
+
+- [`audio\dsp\matrixf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L26897)
+
+  Generate the all-zeros matrix of size \(n\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixf_zeros(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8444](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8444) · [liquid.h:8577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8577)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7f39e0c555a55828).
 
 <a id="family-dsp-matrix-complex"></a>
 ### Плотные комплексные матрицы
@@ -245,36 +2491,469 @@ PreparedSignatureExample:
 | `_A`, `_b`, `_n`, `_opts` | Коэффициенты квадратной системы размера `_n`, правая часть и настройки решателя. |
 | `_l`, `_u`, `_p` | Выходные нижний/верхний треугольные множители и перестановка для разложения. |
 
-- [`audio\dsp\matrixcf_add`](../../docs/core_catalog/bindings/audio.lm2#L12542) — Поэлементно сложить матрицы `X` и `Y`, записав результат в `Z`.
-- [`audio\dsp\matrixcf_aug`](../../docs/core_catalog/bindings/audio.lm2#L13248) — Объединить матрицы `X` и `Y`, сохранив результат в `Z`.
-- [`audio\dsp\matrixcf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L12969) — Решить систему линейных уравнений методом сопряжённых градиентов.
-- [`audio\dsp\matrixcf_chol`](../../docs/core_catalog/bindings/audio.lm2#L13029) — Вычислить разложение Cholesky симметричной или эрмитовой положительно определённой матрицы.
-- [`audio\dsp\matrixcf_det`](../../docs/core_catalog/bindings/audio.lm2#L13184) — Вычислить определитель квадратной матрицы `X`.
-- [`audio\dsp\matrixcf_div`](../../docs/core_catalog/bindings/audio.lm2#L12472) — Решить `X = Y Z` относительно `Z` для квадратных матриц размера `n`.
-- [`audio\dsp\matrixcf_eye`](../../docs/core_catalog/bindings/audio.lm2#L12755) — Создать единичную квадратную матрицу размера `n`.
-- [`audio\dsp\matrixcf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L13189) — Выполнить исключение Gauss–Jordan для матрицы `X`.
-- [`audio\dsp\matrixcf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L13323) — Ортонормировать векторы алгоритмом Gram–Schmidt.
-- [`audio\dsp\matrixcf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L13194) — Выполнить эрмитово сопряжение матрицы `X` на месте.
-- [`audio\dsp\matrixcf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L13341) — Вычислить `Xᴴ X` для матрицы размера `m × n`.
-- [`audio\dsp\matrixcf_inv`](../../docs/core_catalog/bindings/audio.lm2#L13199) — Вычислить обратную квадратную матрицу `X`.
-- [`audio\dsp\matrixcf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L12974) — Решить систему `n` линейных уравнений `A x = b`.
-- [`audio\dsp\matrixcf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L13279) — Выполнить разложение L/U/P методом Crout.
-- [`audio\dsp\matrixcf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L13284) — Выполнить разложение L/U/P методом Doolittle.
-- [`audio\dsp\matrixcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L13253) — Перемножить матрицы `X` и `Y`, записав результат в `Z`.
-- [`audio\dsp\matrixcf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L13377) — Вычислить `X Xᴴ` для матрицы размера `m × n`.
-- [`audio\dsp\matrixcf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L13395) — Вычислить `X Xᵀ` для матрицы размера `m × n`.
-- [`audio\dsp\matrixcf_ones`](../../docs/core_catalog/bindings/audio.lm2#L13204) — Создать матрицу размера `n`, заполненную единицами.
-- [`audio\dsp\matrixcf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L12547) — Поэлементно разделить матрицы: `Z[i,j] = X[i,j] / Y[i,j]`.
-- [`audio\dsp\matrixcf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L13415) — Выполнить преобразование с опорным элементом `X[i,j]`.
-- [`audio\dsp\matrixcf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L12552) — Поэлементно перемножить матрицы: `Z[i,j] = X[i,j] * Y[i,j]`.
-- [`audio\dsp\matrixcf_print`](../../docs/core_catalog/bindings/audio.lm2#L13209) — Вывести массив как матрицу в `stdout`.
-- [`audio\dsp\matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L13304) — Выполнить QR-разложение алгоритмом Gram–Schmidt: `A = Q R`.
-- [`audio\dsp\matrixcf_sub`](../../docs/core_catalog/bindings/audio.lm2#L12557) — Поэлементно вычесть матрицы: `Z[i,j] = X[i,j] - Y[i,j]`.
-- [`audio\dsp\matrixcf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L13434) — Поменять местами строки `_r1` и `_r2` матрицы `X`.
-- [`audio\dsp\matrixcf_trans`](../../docs/core_catalog/bindings/audio.lm2#L13214) — Транспонировать матрицу `X` на месте.
-- [`audio\dsp\matrixcf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L13359) — Вычислить `Xᵀ X` для матрицы размера `m × n`.
-- [`audio\dsp\matrixcf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L13219) — Создать нулевую матрицу размера `n`.
+- [`audio\dsp\matrixcf_add`](../../docs/core_catalog/bindings/audio.lm2#L24286)
 
+  Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\). That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_add(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8250](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8250) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1199e78b589a246d).
+
+- [`audio\dsp\matrixcf_aug`](../../docs/core_catalog/bindings/audio.lm2#L25160)
+
+  Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\) NOTE: _rz = _rx = _ry, _rx = _ry, and _cz = _cx + _cy
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_aug(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8406](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8406) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_344705fa8146be57).
+
+- [`audio\dsp\matrixcf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L24913)
+
+  Solve linear system of equations using conjugate gradient method.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_cgsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8496](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8496) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_48f337d506b2d836).
+
+- [`audio\dsp\matrixcf_chol`](../../docs/core_catalog/bindings/audio.lm2#L24837)
+
+  Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_chol(_a := input__a; _n := input__n; _l := input__l)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8562](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8562) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4d98902c7b94b546).
+
+- [`audio\dsp\matrixcf_det`](../../docs/core_catalog/bindings/audio.lm2#L25070)
+
+  Compute the determinant of a square matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_det(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8337](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8337) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_48612305da25cd1b).
+
+- [`audio\dsp\matrixcf_div`](../../docs/core_catalog/bindings/audio.lm2#L24246)
+
+  Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_div(_x := input__x; _y := input__y; _z := input__z; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8326](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8326) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c5f6a6a0e5ec27ae).
+
+- [`audio\dsp\matrixcf_eye`](../../docs/core_catalog/bindings/audio.lm2#L24668)
+
+  Generate the identity square matrix of size \(n\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_eye(_x := input__x; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8430](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8430) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bd014f0618f5aa3c).
+
+- [`audio\dsp\matrixcf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L25084)
+
+  Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_gjelim(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8452](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8452) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_be75e8908ae65210).
+
+- [`audio\dsp\matrixcf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25245)
+
+  Perform orthonormalization using the Gram-Schmidt algorithm
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_gramschmidt(_A := input__A; _r := input__r; _c := input__c; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8536](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8536) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8b24dfdda1a86bc8).
+
+- [`audio\dsp\matrixcf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25092)
+
+  Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_hermitian(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8353](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8353) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d8dd7fe3c46e2d91).
+
+- [`audio\dsp\matrixcf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L25261)
+
+  Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_hermitian_mul(_x := input__x; _m := input__m; _n := input__n; _xHx := input__xHx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8394](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8394) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5c570e7fe646f459).
+
+- [`audio\dsp\matrixcf_inv`](../../docs/core_catalog/bindings/audio.lm2#L25100)
+
+  Compute the inverse of a square matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_inv(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8422](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8422) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_99134ada36a24ae0).
+
+- [`audio\dsp\matrixcf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L24923)
+
+  Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_linsolve(_A := input__A; _n := input__n; _b := input__b; _x := input__x; _opts := input__opts)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8484](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8484) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_37f0b004b0488dc1).
+
+- [`audio\dsp\matrixcf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L25217)
+
+  Perform L/U/P decomposition using Crout's method
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_ludecomp_crout(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8508](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8508) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2f110efaed94e8a5).
+
+- [`audio\dsp\matrixcf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L25228)
+
+  Perform L/U/P decomposition, Doolittle's method
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_ludecomp_doolittle(_x := input__x; _rx := input__rx; _cx := input__cx; _l := input__l; _u := input__u; _p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8522](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8522) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f62811ee96a05f14).
+
+- [`audio\dsp\matrixcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L25175)
+
+  Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\). NOTE: _rz = _rx, _cz = _cy, and _cx = _ry
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_mul(_x := input__x; _rx := input__rx; _cx := input__cx; _y := input__y; _ry := input__ry; _cy := input__cy; _z := input__z; _rz := input__rz; _cz := input__cz)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8310](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8310) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_edcdcde08c9ff7da).
+
+- [`audio\dsp\matrixcf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L25293)
+
+  Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_mul_hermitian(_x := input__x; _m := input__m; _n := input__n; _xxH := input__xxH)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8383](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8383) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c95c0465f3731922).
+
+- [`audio\dsp\matrixcf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L25309)
+
+  Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_mul_transpose(_x := input__x; _m := input__m; _n := input__n; _xxT := input__xxT)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8361](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8361) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_63aec61ead08fb3a).
+
+- [`audio\dsp\matrixcf_ones`](../../docs/core_catalog/bindings/audio.lm2#L25108)
+
+  Generate the all-ones matrix of size \(n\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_ones(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8436](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8436) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ec45c1b49c5ce163).
+
+- [`audio\dsp\matrixcf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L24298)
+
+  Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_pdiv(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8295](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8295) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_631b3cdbae9dbe3b).
+
+- [`audio\dsp\matrixcf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L25328)
+
+  Pivot on element \(\vec{X}_{i,j}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_pivot(_x := input__x; _r := input__r; _c := input__c; _i := input__i; _j := input__j)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8460](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8460) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a53148b2c6fbf85d).
+
+- [`audio\dsp\matrixcf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L24310)
+
+  Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_pmul(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8280](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8280) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f8161fb55ae580d2).
+
+- [`audio\dsp\matrixcf_print`](../../docs/core_catalog/bindings/audio.lm2#L25116)
+
+  Print array as matrix to stdout
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_print(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8242](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8242) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6095a1968d7cf7f9).
+
+- [`audio\dsp\matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L25196)
+
+  Perform Q/R decomposition using the Gram-Schmidt algorithm such that \( \vec{A} = \vec{Q} \vec{R} \) and \( \vec{Q}^T \vec{Q} = \vec{I}_n \) and \(\vec{R\}\) is a diagonal \(m \times m\) matrix NOTE: all matrices are square
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_qrdecomp_gramschmidt(_a := input__a; _m := input__m; _n := input__n; _q := input__q; _r := input__r)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8546](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8546) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3d3c14d7615305f8).
+
+- [`audio\dsp\matrixcf_sub`](../../docs/core_catalog/bindings/audio.lm2#L24322)
+
+  Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_sub(_x := input__x; _y := input__y; _z := input__z; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8265](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8265) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_82481dbcbbf53fed).
+
+- [`audio\dsp\matrixcf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L25346)
+
+  Swap rows _r1 and _r2 of matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_swaprows(_x := input__x; _r := input__r; _c := input__c; _r1 := input__r1; _r2 := input__r2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8472](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8472) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_285a09891566887a).
+
+- [`audio\dsp\matrixcf_trans`](../../docs/core_catalog/bindings/audio.lm2#L25124)
+
+  Compute the in-place transpose of the matrix \(\vec{X}\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_trans(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8345](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8345) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e7fb3578f2bf1f43).
+
+- [`audio\dsp\matrixcf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L25277)
+
+  Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_transpose_mul(_x := input__x; _m := input__m; _n := input__n; _xTx := input__xTx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8372](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8372) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_72fb0d8a790e98cd).
+
+- [`audio\dsp\matrixcf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L25132)
+
+  Generate the all-zeros matrix of size \(n\)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\matrixcf_zeros(_x := input__x; _r := input__r; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8444](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8444) · [liquid.h:8580](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_50fd403890c9778d).
 
 <a id="family-dsp-polynomial"></a>
 ### Полиномы
@@ -286,39 +2965,493 @@ PreparedSignatureExample:
 | `_w`, `_roots` | Барицентрические веса либо выходной массив `_k−1` корней. |
 | `_a`, `_b`, `_c`, `_order_a`, `_order_b` | Множимые полиномы с указанными порядками и массив коэффициентов результата. |
 
-- [`audio\dsp\poly_findroots`](../../docs/core_catalog/bindings/audio.lm2#L11827) — Найти комплексные корни полинома.
-- [`audio\dsp\poly_findroots_bairstow`](../../docs/core_catalog/bindings/audio.lm2#L11800) — Найти комплексные корни полинома методом Bairstow.
-- [`audio\dsp\poly_fit`](../../docs/core_catalog/bindings/audio.lm2#L11136) — Подобрать полином по данным методом наименьших квадратов.
-- [`audio\dsp\poly_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L11220) — Построить точный интерполяционный полином Lagrange по набору данных.
-- [`audio\dsp\poly_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L11619) — Построить интерполяционный полином Lagrange в барицентрической форме.
-- [`audio\dsp\poly_mul`](../../docs/core_catalog/bindings/audio.lm2#L11714) — Перемножить полиномы `a` и `b`; длина массива коэффициентов результата равна `length(a) + length(b) - 1`.
-- [`audio\dsp\poly_val`](../../docs/core_catalog/bindings/audio.lm2#L11418) — Вычислить полином `_p` в точке `_x`.
-- [`audio\dsp\poly_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L10945) — Выполнить интерполяцию Lagrange с барицентрическими весами.
-- [`audio\dsp\polyc_findroots`](../../docs/core_catalog/bindings/audio.lm2#L13068) — Найти комплексные корни полинома.
-- [`audio\dsp\polyc_findroots_bairstow`](../../docs/core_catalog/bindings/audio.lm2#L13041) — Найти комплексные корни полинома методом Bairstow.
-- [`audio\dsp\polyc_fit`](../../docs/core_catalog/bindings/audio.lm2#L12392) — Подобрать полином по данным методом наименьших квадратов.
-- [`audio\dsp\polyc_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L12607) — Построить точный интерполяционный полином Lagrange по набору данных.
-- [`audio\dsp\polyc_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L13102) — Построить интерполяционный полином Lagrange в барицентрической форме.
-- [`audio\dsp\polyc_mul`](../../docs/core_catalog/bindings/audio.lm2#L12989) — Перемножить полиномы `a` и `b`; длина массива коэффициентов результата равна `length(a) + length(b) - 1`.
-- [`audio\dsp\polyc_val`](../../docs/core_catalog/bindings/audio.lm2#L12881) — Вычислить полином `_p` в точке `_x`.
-- [`audio\dsp\polyc_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L12487) — Выполнить интерполяцию Lagrange с барицентрическими весами.
-- [`audio\dsp\polycf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L13073) — Найти комплексные корни полинома.
-- [`audio\dsp\polycf_findroots_bairstow`](../../docs/core_catalog/bindings/audio.lm2#L13051) — Найти комплексные корни полинома методом Bairstow.
-- [`audio\dsp\polycf_fit`](../../docs/core_catalog/bindings/audio.lm2#L12397) — Подобрать полином по данным методом наименьших квадратов.
-- [`audio\dsp\polycf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L12612) — Построить точный интерполяционный полином Lagrange по набору данных.
-- [`audio\dsp\polycf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L13107) — Построить интерполяционный полином Lagrange в барицентрической форме.
-- [`audio\dsp\polycf_mul`](../../docs/core_catalog/bindings/audio.lm2#L12994) — Перемножить полиномы `a` и `b`; длина массива коэффициентов результата равна `length(a) + length(b) - 1`.
-- [`audio\dsp\polycf_val`](../../docs/core_catalog/bindings/audio.lm2#L12886) — Вычислить полином `_p` в точке `_x`.
-- [`audio\dsp\polycf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L12492) — Выполнить интерполяцию Lagrange с барицентрическими весами.
-- [`audio\dsp\polyf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L11832) — Найти комплексные корни полинома.
-- [`audio\dsp\polyf_findroots_bairstow`](../../docs/core_catalog/bindings/audio.lm2#L11810) — Найти комплексные корни полинома методом Bairstow.
-- [`audio\dsp\polyf_fit`](../../docs/core_catalog/bindings/audio.lm2#L11141) — Подобрать полином по данным методом наименьших квадратов.
-- [`audio\dsp\polyf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L11225) — Построить точный интерполяционный полином Lagrange по набору данных.
-- [`audio\dsp\polyf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L11624) — Построить интерполяционный полином Lagrange в барицентрической форме.
-- [`audio\dsp\polyf_mul`](../../docs/core_catalog/bindings/audio.lm2#L11719) — Перемножить полиномы `a` и `b`; длина массива коэффициентов результата равна `length(a) + length(b) - 1`.
-- [`audio\dsp\polyf_val`](../../docs/core_catalog/bindings/audio.lm2#L11443) — Вычислить полином `_p` в точке `_x`.
-- [`audio\dsp\polyf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L11010) — Выполнить интерполяцию Lagrange с барицентрическими весами.
+- [`audio\dsp\poly_findroots`](../../docs/core_catalog/bindings/audio.lm2#L25567)
 
+  Find the complex roots of a polynomial. _p : polynomial coefficients, [size: _n x 1] _k : polynomial length
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\poly_findroots(_poly := input__poly; _n := input__n; _roots := input__roots)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8114](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8114) · [liquid.h:8156](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8156)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2f576b3ea87632e0).
+
+- [`audio\dsp\poly_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_809342120ac699ce)
+
+  Find the complex roots of the polynomial using Bairstow's method.
+
+  **Форма вызова:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+
+  Источник: [liquid.h:8131](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8131) · [liquid.h:8156](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8156)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_809342120ac699ce).
+
+- [`audio\dsp\poly_fit`](../../docs/core_catalog/bindings/audio.lm2#L25524)
+
+  Perform least-squares polynomial fit on data set
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\poly_fit(_x := input__x; _y := input__y; _n := input__n; _p := input__p; _k := input__k)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8011](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8011) · [liquid.h:8156](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8156)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd5b1d45060f4a21).
+
+- [`audio\dsp\poly_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L25505)
+
+  Perform Lagrange polynomial exact fit on data set
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\poly_fit_lagrange(_x := input__x; _y := input__y; _n := input__n; _p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8023](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8023) · [liquid.h:8156](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8156)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_036f868b93a35203).
+
+- [`audio\dsp\poly_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L25613)
+
+  Compute Lagrange polynomial fit in the barycentric form.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\poly_fit_lagrange_barycentric(_x := input__x; _n := input__n; _w := input__w)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8044](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8044) · [liquid.h:8156](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8156)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1650ad6935fb1bf0).
+
+- [`audio\dsp\poly_mul`](../../docs/core_catalog/bindings/audio.lm2#L25663)
+
+  Expand the multiplication of two polynomials \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) where order(c) = order(a) + order(b) + 1 and therefore length(c) = length(a) + length(b) - 1
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\poly_mul(_a := input__a; _order_a := input__order_a; _b := input__b; _order_b := input__order_b; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8139](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8139) · [liquid.h:8156](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8156)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ac1fed1f493bb0fc).
+
+- [`audio\dsp\poly_val`](../../docs/core_catalog/bindings/audio.lm2#L25552)
+
+  Evaluate polynomial _p at value _x
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\poly_val(_p := input__p; _k := input__k; _x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8003](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8003) · [liquid.h:8156](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8156)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_43017aeaa47925be).
+
+- [`audio\dsp\poly_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L25380)
+
+  Perform Lagrange polynomial interpolation using the barycentric form of the weights.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\poly_val_lagrange_barycentric(_x := input__x; _y := input__y; _w := input__w; _x0 := input__x0; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8052](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8052) · [liquid.h:8156](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8156)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ff0ae96918722192).
+
+- [`audio\dsp\polyc_findroots`](../../docs/core_catalog/bindings/audio.lm2#L23897)
+
+  Find the complex roots of a polynomial. _p : polynomial coefficients, [size: _n x 1] _k : polynomial length
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polyc_findroots(_poly := input__poly; _n := input__n; _roots := input__roots)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8114](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8114) · [liquid.h:8164](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8164)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0f239ea60204cfff).
+
+- [`audio\dsp\polyc_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9dc111f7a461d871)
+
+  Find the complex roots of the polynomial using Bairstow's method.
+
+  **Форма вызова:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+
+  Источник: [liquid.h:8131](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8131) · [liquid.h:8164](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8164)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9dc111f7a461d871).
+
+- [`audio\dsp\polyc_fit`](../../docs/core_catalog/bindings/audio.lm2#L23789)
+
+  Perform least-squares polynomial fit on data set
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polyc_fit(_x := input__x; _y := input__y; _n := input__n; _p := input__p; _k := input__k)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8011](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8011) · [liquid.h:8164](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8164)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d885bda9c32de807).
+
+- [`audio\dsp\polyc_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L23753)
+
+  Perform Lagrange polynomial exact fit on data set
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polyc_fit_lagrange(_x := input__x; _y := input__y; _n := input__n; _p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8023](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8023) · [liquid.h:8164](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8164)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_37030a40ee66ec68).
+
+- [`audio\dsp\polyc_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L23927)
+
+  Compute Lagrange polynomial fit in the barycentric form.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polyc_fit_lagrange_barycentric(_x := input__x; _n := input__n; _w := input__w)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8044](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8044) · [liquid.h:8164](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8164)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0ae61c8b1fd9b617).
+
+- [`audio\dsp\polyc_mul`](../../docs/core_catalog/bindings/audio.lm2#L23838)
+
+  Expand the multiplication of two polynomials \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) where order(c) = order(a) + order(b) + 1 and therefore length(c) = length(a) + length(b) - 1
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polyc_mul(_a := input__a; _order_a := input__order_a; _b := input__b; _order_b := input__order_b; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8139](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8139) · [liquid.h:8164](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8164)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_59e6d02b775be6b9).
+
+- [`audio\dsp\polyc_val`](../../docs/core_catalog/bindings/audio.lm2#L23817)
+
+  Evaluate polynomial _p at value _x
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polyc_val(_p := input__p; _k := input__k; _x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8003](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8003) · [liquid.h:8164](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8164)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_10cd2ea244a3f13d).
+
+- [`audio\dsp\polyc_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L23645)
+
+  Perform Lagrange polynomial interpolation using the barycentric form of the weights.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polyc_val_lagrange_barycentric(_x := input__x; _y := input__y; _w := input__w; _x0 := input__x0; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8052](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8052) · [liquid.h:8164](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8164)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d3b9eee1387ed3a3).
+
+- [`audio\dsp\polycf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L24851)
+
+  Find the complex roots of a polynomial. _p : polynomial coefficients, [size: _n x 1] _k : polynomial length
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polycf_findroots(_poly := input__poly; _n := input__n; _roots := input__roots)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8114](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8114) · [liquid.h:8168](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8168)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2ccf30ed172ca587).
+
+- [`audio\dsp\polycf_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_117a5fcd194c62d6)
+
+  Find the complex roots of the polynomial using Bairstow's method.
+
+  **Форма вызова:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+
+  Источник: [liquid.h:8131](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8131) · [liquid.h:8168](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8168)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_117a5fcd194c62d6).
+
+- [`audio\dsp\polycf_fit`](../../docs/core_catalog/bindings/audio.lm2#L24388)
+
+  Perform least-squares polynomial fit on data set
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polycf_fit(_x := input__x; _y := input__y; _n := input__n; _p := input__p; _k := input__k)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8011](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8011) · [liquid.h:8168](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8168)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8d9223843401eeb1).
+
+- [`audio\dsp\polycf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L24471)
+
+  Perform Lagrange polynomial exact fit on data set
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polycf_fit_lagrange(_x := input__x; _y := input__y; _n := input__n; _p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8023](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8023) · [liquid.h:8168](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8168)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9f1c4cf1e7a0cc04).
+
+- [`audio\dsp\polycf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L24881)
+
+  Compute Lagrange polynomial fit in the barycentric form.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polycf_fit_lagrange_barycentric(_x := input__x; _n := input__n; _w := input__w)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8044](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8044) · [liquid.h:8168](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8168)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b9444b83676434cc).
+
+- [`audio\dsp\polycf_mul`](../../docs/core_catalog/bindings/audio.lm2#L24944)
+
+  Expand the multiplication of two polynomials \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) where order(c) = order(a) + order(b) + 1 and therefore length(c) = length(a) + length(b) - 1
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polycf_mul(_a := input__a; _order_a := input__order_a; _b := input__b; _order_b := input__order_b; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8139](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8139) · [liquid.h:8168](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8168)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cabf675dd9b10c5b).
+
+- [`audio\dsp\polycf_val`](../../docs/core_catalog/bindings/audio.lm2#L24683)
+
+  Evaluate polynomial _p at value _x
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polycf_val(_p := input__p; _k := input__k; _x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8003](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8003) · [liquid.h:8168](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8168)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a7d2644cf478e213).
+
+- [`audio\dsp\polycf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L24265)
+
+  Perform Lagrange polynomial interpolation using the barycentric form of the weights.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polycf_val_lagrange_barycentric(_x := input__x; _y := input__y; _w := input__w; _x0 := input__x0; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8052](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8052) · [liquid.h:8168](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8168)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1837eb1b7c4a8a16).
+
+- [`audio\dsp\polyf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L26529)
+
+  Find the complex roots of a polynomial. _p : polynomial coefficients, [size: _n x 1] _k : polynomial length
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polyf_findroots(_poly := input__poly; _n := input__n; _roots := input__roots)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8114](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8114) · [liquid.h:8160](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8160)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7d4e935a3d8c9142).
+
+- [`audio\dsp\polyf_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1fa607c128c66e8e)
+
+  Find the complex roots of the polynomial using Bairstow's method.
+
+  **Форма вызова:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+
+  Источник: [liquid.h:8131](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8131) · [liquid.h:8160](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8160)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1fa607c128c66e8e).
+
+- [`audio\dsp\polyf_fit`](../../docs/core_catalog/bindings/audio.lm2#L26268)
+
+  Perform least-squares polynomial fit on data set
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polyf_fit(_x := input__x; _y := input__y; _n := input__n; _p := input__p; _k := input__k)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8011](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8011) · [liquid.h:8160](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8160)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e8e11cb4effe24f2).
+
+- [`audio\dsp\polyf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L26225)
+
+  Perform Lagrange polynomial exact fit on data set
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polyf_fit_lagrange(_x := input__x; _y := input__y; _n := input__n; _p := input__p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8023](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8023) · [liquid.h:8160](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8160)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_923019241c376bac).
+
+- [`audio\dsp\polyf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L26614)
+
+  Compute Lagrange polynomial fit in the barycentric form.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polyf_fit_lagrange_barycentric(_x := input__x; _n := input__n; _w := input__w)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8044](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8044) · [liquid.h:8160](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8160)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd502b9c925a006c).
+
+- [`audio\dsp\polyf_mul`](../../docs/core_catalog/bindings/audio.lm2#L26778)
+
+  Expand the multiplication of two polynomials \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) where order(c) = order(a) + order(b) + 1 and therefore length(c) = length(a) + length(b) - 1
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polyf_mul(_a := input__a; _order_a := input__order_a; _b := input__b; _order_b := input__order_b; _c := input__c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8139](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8139) · [liquid.h:8160](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8160)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7d4d77a5214ed0fc).
+
+- [`audio\dsp\polyf_val`](../../docs/core_catalog/bindings/audio.lm2#L26440)
+
+  Evaluate polynomial _p at value _x
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polyf_val(_p := input__p; _k := input__k; _x := input__x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8003](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8003) · [liquid.h:8160](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8160)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e9dcec2ee6af086c).
+
+- [`audio\dsp\polyf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L26029)
+
+  Perform Lagrange polynomial interpolation using the barycentric form of the weights.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\polyf_val_lagrange_barycentric(_x := input__x; _y := input__y; _w := input__w; _x0 := input__x0; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8052](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8052) · [liquid.h:8160](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8160)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ff5ec97ec5ee673a).
 
 <a id="family-dsp-smatrix"></a>
 ### Разреженные матрицы
@@ -330,53 +3463,756 @@ PreparedSignatureExample:
 | `_v` | Значение записываемого элемента разреженной матрицы. |
 | `_x`, `_y`, `_z`, `_A` | Матрицы или векторы выбранной операции: `_z` — результат бинарных матричных операций, `_y` — выход произведения с вектором. |
 
-- [`audio\dsp\smatrixb_clear`](../../docs/core_catalog/bindings/audio.lm2#L18824) — Обнулить элементы, сохранив выделенную память.
-- [`audio\dsp\smatrixb_create`](../../docs/core_catalog/bindings/audio.lm2#L20635) — Создать нулевую разреженную матрицу `M × N`.
-- [`audio\dsp\smatrixb_create_array`](../../docs/core_catalog/bindings/audio.lm2#L11945) — Создать разреженную матрицу `M × N` из массива.
-- [`audio\dsp\smatrixb_delete`](../../docs/core_catalog/bindings/audio.lm2#L10685) — Удалить элемент по индексу и освободить его память.
-- [`audio\dsp\smatrixb_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18829) — Удалить объект и освободить всю внутреннюю память.
-- [`audio\dsp\smatrixb_eye`](../../docs/core_catalog/bindings/audio.lm2#L18834) — Сделать матрицу единичной: установить диагональные элементы в `1`, остальные — в `0`.
-- [`audio\dsp\smatrixb_get`](../../docs/core_catalog/bindings/audio.lm2#L10690) — Получить элемент матрицы по строке и столбцу.
-- [`audio\dsp\smatrixb_insert`](../../docs/core_catalog/bindings/audio.lm2#L10880) — Вставить элемент по индексу, выделив память при необходимости.
-- [`audio\dsp\smatrixb_isset`](../../docs/core_catalog/bindings/audio.lm2#L10695) — Проверить, задано ли значение и выделена ли для него память.
-- [`audio\dsp\smatrixb_mul`](../../docs/core_catalog/bindings/audio.lm2#L19970) — Перемножить разреженные матрицы: `Z = X Y`.
-- [`audio\dsp\smatrixb_mulf`](../../docs/core_catalog/bindings/audio.lm2#L8777) — Умножить разреженную двоичную матрицу на матрицу с плавающей точкой.
-- [`audio\dsp\smatrixb_print`](../../docs/core_catalog/bindings/audio.lm2#L18839) — Вывести разреженную матрицу в компактном виде в `stdout`.
-- [`audio\dsp\smatrixb_reset`](../../docs/core_catalog/bindings/audio.lm2#L18849) — Обнулить элементы и освободить память.
-- [`audio\dsp\smatrixb_set`](../../docs/core_catalog/bindings/audio.lm2#L10885) — Записать элемент матрицы по строке и столбцу, выделив память при необходимости.
-- [`audio\dsp\smatrixb_size`](../../docs/core_catalog/bindings/audio.lm2#L8477) — Получить число строк и столбцов разреженной матрицы.
-- [`audio\dsp\smatrixb_vmul`](../../docs/core_catalog/bindings/audio.lm2#L8638) — Умножить разреженную матрицу на вектор.
-- [`audio\dsp\smatrixb_vmulf`](../../docs/core_catalog/bindings/audio.lm2#L8643) — Умножить разреженную двоичную матрицу на вектор с плавающей точкой.
-- [`audio\dsp\smatrixf_clear`](../../docs/core_catalog/bindings/audio.lm2#L18854) — Обнулить элементы, сохранив выделенную память.
-- [`audio\dsp\smatrixf_create`](../../docs/core_catalog/bindings/audio.lm2#L20640) — Создать нулевую разреженную матрицу `M × N`.
-- [`audio\dsp\smatrixf_create_array`](../../docs/core_catalog/bindings/audio.lm2#L11950) — Создать разреженную матрицу `M × N` из массива.
-- [`audio\dsp\smatrixf_delete`](../../docs/core_catalog/bindings/audio.lm2#L10700) — Удалить элемент по индексу и освободить его память.
-- [`audio\dsp\smatrixf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18859) — Удалить объект и освободить всю внутреннюю память.
-- [`audio\dsp\smatrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L18864) — Сделать матрицу единичной: установить диагональные элементы в `1`, остальные — в `0`.
-- [`audio\dsp\smatrixf_get`](../../docs/core_catalog/bindings/audio.lm2#L10705) — Получить элемент матрицы по строке и столбцу.
-- [`audio\dsp\smatrixf_insert`](../../docs/core_catalog/bindings/audio.lm2#L10797) — Вставить элемент по индексу, выделив память при необходимости.
-- [`audio\dsp\smatrixf_isset`](../../docs/core_catalog/bindings/audio.lm2#L10710) — Проверить, задано ли значение и выделена ли для него память.
-- [`audio\dsp\smatrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L19975) — Перемножить разреженные матрицы: `Z = X Y`.
-- [`audio\dsp\smatrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L18869) — Вывести разреженную матрицу в компактном виде в `stdout`.
-- [`audio\dsp\smatrixf_reset`](../../docs/core_catalog/bindings/audio.lm2#L18879) — Обнулить элементы и освободить память.
-- [`audio\dsp\smatrixf_set`](../../docs/core_catalog/bindings/audio.lm2#L10802) — Записать элемент матрицы по строке и столбцу, выделив память при необходимости.
-- [`audio\dsp\smatrixf_size`](../../docs/core_catalog/bindings/audio.lm2#L8482) — Получить число строк и столбцов разреженной матрицы.
-- [`audio\dsp\smatrixf_vmul`](../../docs/core_catalog/bindings/audio.lm2#L8648) — Умножить разреженную матрицу на вектор.
-- [`audio\dsp\smatrixi_clear`](../../docs/core_catalog/bindings/audio.lm2#L18884) — Обнулить элементы, сохранив выделенную память.
-- [`audio\dsp\smatrixi_create`](../../docs/core_catalog/bindings/audio.lm2#L20645) — Создать нулевую разреженную матрицу `M × N`.
-- [`audio\dsp\smatrixi_create_array`](../../docs/core_catalog/bindings/audio.lm2#L11955) — Создать разреженную матрицу `M × N` из массива.
-- [`audio\dsp\smatrixi_delete`](../../docs/core_catalog/bindings/audio.lm2#L10715) — Удалить элемент по индексу и освободить его память.
-- [`audio\dsp\smatrixi_destroy`](../../docs/core_catalog/bindings/audio.lm2#L18889) — Удалить объект и освободить всю внутреннюю память.
-- [`audio\dsp\smatrixi_eye`](../../docs/core_catalog/bindings/audio.lm2#L18894) — Сделать матрицу единичной: установить диагональные элементы в `1`, остальные — в `0`.
-- [`audio\dsp\smatrixi_get`](../../docs/core_catalog/bindings/audio.lm2#L10720) — Получить элемент матрицы по строке и столбцу.
-- [`audio\dsp\smatrixi_insert`](../../docs/core_catalog/bindings/audio.lm2#L10861) — Вставить элемент по индексу, выделив память при необходимости.
-- [`audio\dsp\smatrixi_isset`](../../docs/core_catalog/bindings/audio.lm2#L10725) — Проверить, задано ли значение и выделена ли для него память.
-- [`audio\dsp\smatrixi_mul`](../../docs/core_catalog/bindings/audio.lm2#L19980) — Перемножить разреженные матрицы: `Z = X Y`.
-- [`audio\dsp\smatrixi_print`](../../docs/core_catalog/bindings/audio.lm2#L18899) — Вывести разреженную матрицу в компактном виде в `stdout`.
-- [`audio\dsp\smatrixi_reset`](../../docs/core_catalog/bindings/audio.lm2#L18909) — Обнулить элементы и освободить память.
-- [`audio\dsp\smatrixi_set`](../../docs/core_catalog/bindings/audio.lm2#L10866) — Записать элемент матрицы по строке и столбцу, выделив память при необходимости.
-- [`audio\dsp\smatrixi_size`](../../docs/core_catalog/bindings/audio.lm2#L8487) — Получить число строк и столбцов разреженной матрицы.
-- [`audio\dsp\smatrixi_vmul`](../../docs/core_catalog/bindings/audio.lm2#L8653) — Умножить разреженную матрицу на вектор.
+- [`audio\dsp\smatrixb_clear`](../../docs/core_catalog/bindings/audio.lm2#L10143)
 
+  Zero all elements and retain allocated memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixb_clear(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8628](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8628) · [liquid.h:8699](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e7c5a778653cc24c).
+
+- [`audio\dsp\smatrixb_create`](../../docs/core_catalog/bindings/audio.lm2#L30216)
+
+  Create \(M \times N\) sparse matrix, initialized with zeros
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixb_create(_m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8597](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8597) · [liquid.h:8699](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0182e72f5048510c).
+
+- [`audio\dsp\smatrixb_create_array`](../../docs/core_catalog/bindings/audio.lm2#L18662)
+
+  Create \(M \times N\) sparse matrix, initialized on array
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixb_create_array(_x := input__x; _m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8603](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8603) · [liquid.h:8699](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b3c588ae3cb6d786).
+
+- [`audio\dsp\smatrixb_delete`](../../docs/core_catalog/bindings/audio.lm2#L21341)
+
+  Delete an element at index, freeing memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixb_delete(_q := input__q; _m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8652](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8652) · [liquid.h:8699](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a7daf54773f282a7).
+
+- [`audio\dsp\smatrixb_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10149)
+
+  Destroy object, freeing all internal memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixb_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8611](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8611) · [liquid.h:8699](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ab26e166cb604331).
+
+- [`audio\dsp\smatrixb_eye`](../../docs/core_catalog/bindings/audio.lm2#L10156)
+
+  Initialize to identity matrix; set all diagonal elements to 1, all others to 0. This is done with both square and non-square matrices.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixb_eye(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8679](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8679) · [liquid.h:8699](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4b12f6bc836f4773).
+
+- [`audio\dsp\smatrixb_get`](../../docs/core_catalog/bindings/audio.lm2#L21327)
+
+  Get the value from matrix at specified row and column
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixb_get(_q := input__q; _m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8671](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8671) · [liquid.h:8699](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_82124228f6ad1c45).
+
+- [`audio\dsp\smatrixb_insert`](../../docs/core_catalog/bindings/audio.lm2#L21366)
+
+  Insert an element at index, allocating memory as necessary
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixb_insert(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8642](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8642) · [liquid.h:8699](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_510fd53c524602a4).
+
+- [`audio\dsp\smatrixb_isset`](../../docs/core_catalog/bindings/audio.lm2#L21349)
+
+  Determine if value has been set (allocated memory)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixb_isset(_q := input__q; _m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8634](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8634) · [liquid.h:8699](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ba5a95e1b2e6b514).
+
+- [`audio\dsp\smatrixb_mul`](../../docs/core_catalog/bindings/audio.lm2#L10188)
+
+  Multiply two sparse matrices, \( \vec{Z} = \vec{X} \vec{Y} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixb_mul(_x := input__x; _y := input__y; _z := input__z)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8683](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8683) · [liquid.h:8699](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e319bc16af95a957).
+
+- [`audio\dsp\smatrixb_mulf`](../../docs/core_catalog/bindings/audio.lm2#L21312)
+
+  smatrix cross methods
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixb_mulf(_A := input__A; _x := input__x; _mx := input__mx; _nx := input__nx; _y := input__y; _my := input__my; _ny := input__ny)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [smatrixb.c:51](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/matrix/src/smatrixb.c#L51) · [liquid.h:8703](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8703)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e83531e0e63cdff3).
+
+- [`audio\dsp\smatrixb_print`](../../docs/core_catalog/bindings/audio.lm2#L10162)
+
+  Print sparse matrix in compact form to stdout
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixb_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8614](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8614) · [liquid.h:8699](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bb6bcc2ab788476a).
+
+- [`audio\dsp\smatrixb_reset`](../../docs/core_catalog/bindings/audio.lm2#L10174)
+
+  Zero all elements and clear memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixb_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8631](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8631) · [liquid.h:8699](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e426dfb98f9d626d).
+
+- [`audio\dsp\smatrixb_set`](../../docs/core_catalog/bindings/audio.lm2#L21375)
+
+  Set the value in matrix at specified row and column, allocating memory if needed
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixb_set(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8660](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8660) · [liquid.h:8699](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_80f1fb90bff5e4e6).
+
+- [`audio\dsp\smatrixb_size`](../../docs/core_catalog/bindings/audio.lm2#L21274)
+
+  Get size of sparse matrix (number of rows and columns)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixb_size(_q := input__q; _m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8620](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8620) · [liquid.h:8699](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a2a8b7d1bfef5641).
+
+- [`audio\dsp\smatrixb_vmul`](../../docs/core_catalog/bindings/audio.lm2#L21259)
+
+  Multiply sparse matrix by vector
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixb_vmul(_q := input__q; _x := input__x; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8691](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8691) · [liquid.h:8699](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8699)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ca61a76027ce187a).
+
+- [`audio\dsp\smatrixb_vmulf`](../../docs/core_catalog/bindings/audio.lm2#L21289)
+
+  multiply sparse binary matrix by floating-point vector
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixb_vmulf(_q := input__q; _x := input__x; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [smatrixb.c:92](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/matrix/src/smatrixb.c#L92) · [liquid.h:8719](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8719)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_753999ae9ac5ecaf).
+
+- [`audio\dsp\smatrixf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10199)
+
+  Zero all elements and retain allocated memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixf_clear(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8628](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8628) · [liquid.h:8700](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8700)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_dcb1cc4f78a4782c).
+
+- [`audio\dsp\smatrixf_create`](../../docs/core_catalog/bindings/audio.lm2#L30228)
+
+  Create \(M \times N\) sparse matrix, initialized with zeros
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixf_create(_m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8597](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8597) · [liquid.h:8700](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8700)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f0761970ee4e2413).
+
+- [`audio\dsp\smatrixf_create_array`](../../docs/core_catalog/bindings/audio.lm2#L26821)
+
+  Create \(M \times N\) sparse matrix, initialized on array
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixf_create_array(_x := input__x; _m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8603](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8603) · [liquid.h:8700](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8700)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e16a7d29b2a01ee4).
+
+- [`audio\dsp\smatrixf_delete`](../../docs/core_catalog/bindings/audio.lm2#L21434)
+
+  Delete an element at index, freeing memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixf_delete(_q := input__q; _m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8652](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8652) · [liquid.h:8700](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8700)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6c5ecd1e6d156e0b).
+
+- [`audio\dsp\smatrixf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10205)
+
+  Destroy object, freeing all internal memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixf_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8611](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8611) · [liquid.h:8700](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8700)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_86ad3355cc3c36e6).
+
+- [`audio\dsp\smatrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L10212)
+
+  Initialize to identity matrix; set all diagonal elements to 1, all others to 0. This is done with both square and non-square matrices.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixf_eye(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8679](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8679) · [liquid.h:8700](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8700)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_644190645869b92f).
+
+- [`audio\dsp\smatrixf_get`](../../docs/core_catalog/bindings/audio.lm2#L21420)
+
+  Get the value from matrix at specified row and column
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixf_get(_q := input__q; _m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8671](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8671) · [liquid.h:8700](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8700)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a4ef8b11d5030aca).
+
+- [`audio\dsp\smatrixf_insert`](../../docs/core_catalog/bindings/audio.lm2#L21459)
+
+  Insert an element at index, allocating memory as necessary
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixf_insert(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8642](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8642) · [liquid.h:8700](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8700)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cff0817c1690102e).
+
+- [`audio\dsp\smatrixf_isset`](../../docs/core_catalog/bindings/audio.lm2#L21442)
+
+  Determine if value has been set (allocated memory)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixf_isset(_q := input__q; _m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8634](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8634) · [liquid.h:8700](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8700)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_da91c52dcc479ff2).
+
+- [`audio\dsp\smatrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L10244)
+
+  Multiply two sparse matrices, \( \vec{Z} = \vec{X} \vec{Y} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixf_mul(_x := input__x; _y := input__y; _z := input__z)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8683](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8683) · [liquid.h:8700](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8700)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5beb434ac33243f9).
+
+- [`audio\dsp\smatrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L10218)
+
+  Print sparse matrix in compact form to stdout
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixf_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8614](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8614) · [liquid.h:8700](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8700)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6eb3f640b5efda54).
+
+- [`audio\dsp\smatrixf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10230)
+
+  Zero all elements and clear memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixf_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8631](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8631) · [liquid.h:8700](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8700)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eb0a4772bd381253).
+
+- [`audio\dsp\smatrixf_set`](../../docs/core_catalog/bindings/audio.lm2#L21468)
+
+  Set the value in matrix at specified row and column, allocating memory if needed
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixf_set(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8660](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8660) · [liquid.h:8700](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8700)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3251d28d68f9f2a6).
+
+- [`audio\dsp\smatrixf_size`](../../docs/core_catalog/bindings/audio.lm2#L21390)
+
+  Get size of sparse matrix (number of rows and columns)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixf_size(_q := input__q; _m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8620](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8620) · [liquid.h:8700](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8700)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_59834059c01a684d).
+
+- [`audio\dsp\smatrixf_vmul`](../../docs/core_catalog/bindings/audio.lm2#L21405)
+
+  Multiply sparse matrix by vector
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixf_vmul(_q := input__q; _x := input__x; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8691](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8691) · [liquid.h:8700](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8700)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4e5f89fc45fc3e7f).
+
+- [`audio\dsp\smatrixi_clear`](../../docs/core_catalog/bindings/audio.lm2#L10255)
+
+  Zero all elements and retain allocated memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixi_clear(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8628](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8628) · [liquid.h:8701](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8701)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e69ba1d94ab516d7).
+
+- [`audio\dsp\smatrixi_create`](../../docs/core_catalog/bindings/audio.lm2#L30240)
+
+  Create \(M \times N\) sparse matrix, initialized with zeros
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixi_create(_m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8597](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8597) · [liquid.h:8701](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8701)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd0cd7c49521cf0e).
+
+- [`audio\dsp\smatrixi_create_array`](../../docs/core_catalog/bindings/audio.lm2#L18326)
+
+  Create \(M \times N\) sparse matrix, initialized on array
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixi_create_array(_x := input__x; _m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8603](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8603) · [liquid.h:8701](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8701)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3ca74b94f7684e58).
+
+- [`audio\dsp\smatrixi_delete`](../../docs/core_catalog/bindings/audio.lm2#L21527)
+
+  Delete an element at index, freeing memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixi_delete(_q := input__q; _m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8652](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8652) · [liquid.h:8701](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8701)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6b3d96e2feae023c).
+
+- [`audio\dsp\smatrixi_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10261)
+
+  Destroy object, freeing all internal memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixi_destroy(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8611](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8611) · [liquid.h:8701](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8701)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7d67baeb7ff6b684).
+
+- [`audio\dsp\smatrixi_eye`](../../docs/core_catalog/bindings/audio.lm2#L10268)
+
+  Initialize to identity matrix; set all diagonal elements to 1, all others to 0. This is done with both square and non-square matrices.
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixi_eye(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8679](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8679) · [liquid.h:8701](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8701)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4082ed9d59270220).
+
+- [`audio\dsp\smatrixi_get`](../../docs/core_catalog/bindings/audio.lm2#L21513)
+
+  Get the value from matrix at specified row and column
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixi_get(_q := input__q; _m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8671](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8671) · [liquid.h:8701](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8701)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_99ceefbb75ec262c).
+
+- [`audio\dsp\smatrixi_insert`](../../docs/core_catalog/bindings/audio.lm2#L21552)
+
+  Insert an element at index, allocating memory as necessary
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixi_insert(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8642](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8642) · [liquid.h:8701](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8701)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_30f725042406ed90).
+
+- [`audio\dsp\smatrixi_isset`](../../docs/core_catalog/bindings/audio.lm2#L21535)
+
+  Determine if value has been set (allocated memory)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixi_isset(_q := input__q; _m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8634](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8634) · [liquid.h:8701](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8701)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_12334db9bca0662f).
+
+- [`audio\dsp\smatrixi_mul`](../../docs/core_catalog/bindings/audio.lm2#L10300)
+
+  Multiply two sparse matrices, \( \vec{Z} = \vec{X} \vec{Y} \)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixi_mul(_x := input__x; _y := input__y; _z := input__z)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8683](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8683) · [liquid.h:8701](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8701)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3e742b0a9a313458).
+
+- [`audio\dsp\smatrixi_print`](../../docs/core_catalog/bindings/audio.lm2#L10274)
+
+  Print sparse matrix in compact form to stdout
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixi_print(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8614](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8614) · [liquid.h:8701](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8701)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ad96efa4344e1347).
+
+- [`audio\dsp\smatrixi_reset`](../../docs/core_catalog/bindings/audio.lm2#L10286)
+
+  Zero all elements and clear memory
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixi_reset(_q := input__q)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8631](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8631) · [liquid.h:8701](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8701)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2d152273abea0dc6).
+
+- [`audio\dsp\smatrixi_set`](../../docs/core_catalog/bindings/audio.lm2#L21561)
+
+  Set the value in matrix at specified row and column, allocating memory if needed
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixi_set(_q := input__q; _m := input__m; _n := input__n; _v := input__v)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8660](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8660) · [liquid.h:8701](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8701)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_54814f358358cd53).
+
+- [`audio\dsp\smatrixi_size`](../../docs/core_catalog/bindings/audio.lm2#L21498)
+
+  Get size of sparse matrix (number of rows and columns)
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixi_size(_q := input__q; _m := input__m; _n := input__n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8620](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8620) · [liquid.h:8701](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8701)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a9a939ce779f6445).
+
+- [`audio\dsp\smatrixi_vmul`](../../docs/core_catalog/bindings/audio.lm2#L21483)
+
+  Multiply sparse matrix by vector
+
+  **Форма вызова:**
+
+  ```lm2
+  audio\dsp\liquid_dsp\smatrixi_vmul(_q := input__q; _x := input__x; _y := input__y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [liquid.h:8691](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8691) · [liquid.h:8701](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8701)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_536fbb851b9804ae).
 
 [Все группы операторов](../operators.ru.md) · [Обработка сигналов](audio-dsp.ru.md)

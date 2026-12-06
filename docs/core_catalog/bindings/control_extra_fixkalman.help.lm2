@@ -1,0 +1,156 @@
+C99Help_control_extra_fixkalman:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "control_extra:fixkalman"
+    []char: revision "2026-12-06"
+    []char: adapterFile "math.lm2"
+    []char: nativeFile "native/control_extra_fixkalman.lmx"
+    []char: methodGuide "help/control_extra_fixkalman.md#method-capi_a9346de9013bf90a"
+    Brief:
+        []char: title "fixkalman fixed-point filtering"
+        []char: summary "Fixed-point Kalman filters with caller-owned matrices and explicit state dimensions. Getter pointers borrow matrix storage inside the filter and must not be freed independently."
+        []char: operation "Obtain the borrowed two-by-one state-vector matrix of an initialized filter."
+        []char: nativeSymbol "kalman_get_state_vector"
+        []char: cDeclaration "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_vector ( kalman16_t * kf )"
+        []char: nativeResult "LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 *"
+        []char: resultModel "c.lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540"
+        []char: adapterResult "c.lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540"
+        []char: version "snapshot fda184f12e42"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "fixkalman — фильтр Калмана"
+            []char: summary "Фильтр Калмана с фиксированной точкой, матрицами вызывающего и явными размерностями состояния. Полученные указатели ссылаются на матрицы внутри фильтра и отдельно не освобождаются."
+            []char: operation "Получение заимствованной матрицы вектора состояния 2 × 1 инициализированного фильтра."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Keep the filter alive; the returned pointer aliases kf.x and is not an allocated matrix copy. Admit mf16 layout and compare both alias identity and the two zero entries."
+        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+    ---
+    Fixture:
+        []char: entry "capi_a9346de9013bf90a"
+        []char: adapter "math\\filter\\kalman_get_state_vector"
+        []char: call "math\\filter\\kalman_get_state_vector"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "kf"
+            []char: meaning "A live kalman16_t initialized for 2 states and 1 input; x has rows 2, columns 1, errors 0 and both fixed-point entries zero."
+    ---
+    Contracts:
+        ObserveAliasesStateVector :: (@c.kalman16_t: input0; c.lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540: nativeResult; return: int)
+        ObserveMatrixRows :: (@c.kalman16_t: input0; c.lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540: nativeResult; return: unsigned)
+        ObserveMatrixColumns :: (@c.kalman16_t: input0; c.lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540: nativeResult; return: unsigned)
+        ObserveMatrixErrors :: (@c.kalman16_t: input0; c.lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540: nativeResult; return: unsigned)
+        ObserveFirstRawFixedValue :: (@c.kalman16_t: input0; c.lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540: nativeResult; return: i32)
+        ObserveSecondRawFixedValue :: (@c.kalman16_t: input0; c.lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540: nativeResult; return: i32)
+    ---
+    Examples:
+        usage:
+            @c.kalman16_t: kf
+            return: c.lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540
+            run:
+                return: math\filter\kalman_get_state_vector(kf := kf)
+    ---
+    Tests:
+        []char: file "control_extra_fixkalman.help.lm2"
+        []char: entry "C99Help_control_extra_fixkalman\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_control_extra_fixkalman\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Obtain the borrowed two-by-one state-vector matrix of an initialized filter."
+        observationAliasesStateVector:
+            []char: argument "observeAliasesStateVector"
+            []char: meaning "Return 1 exactly when the returned native pointer aliases the kf.x subobject of the same initialized input filter. Preserve its borrowed lifetime."
+            []char: resultType "int"
+            []char: expected "1"
+        observationMatrixRows:
+            []char: argument "observeMatrixRows"
+            []char: meaning "Read rows from the returned matrix through its admitted native layout."
+            []char: resultType "unsigned"
+            []char: expected "2"
+        observationMatrixColumns:
+            []char: argument "observeMatrixColumns"
+            []char: meaning "Read columns from the returned matrix through its admitted native layout."
+            []char: resultType "unsigned"
+            []char: expected "1"
+        observationMatrixErrors:
+            []char: argument "observeMatrixErrors"
+            []char: meaning "Read the matrix error flags through the admitted native layout."
+            []char: resultType "unsigned"
+            []char: expected "0"
+        observationFirstRawFixedValue:
+            []char: argument "observeFirstRawFixedValue"
+            []char: meaning "Read the first state coordinate as its raw Q16.16 signed value."
+            []char: resultType "i32"
+            []char: expected "0"
+        observationSecondRawFixedValue:
+            []char: argument "observeSecondRawFixedValue"
+            []char: meaning "Read the second state coordinate as its raw Q16.16 signed value."
+            []char: resultType "i32"
+            []char: expected "0"
+        behavior:
+            @c.kalman16_t: kf
+            @C99Help_control_extra_fixkalman\Contracts\ObserveAliasesStateVector: observeAliasesStateVector
+            @C99Help_control_extra_fixkalman\Contracts\ObserveMatrixRows: observeMatrixRows
+            @C99Help_control_extra_fixkalman\Contracts\ObserveMatrixColumns: observeMatrixColumns
+            @C99Help_control_extra_fixkalman\Contracts\ObserveMatrixErrors: observeMatrixErrors
+            @C99Help_control_extra_fixkalman\Contracts\ObserveFirstRawFixedValue: observeFirstRawFixedValue
+            @C99Help_control_extra_fixkalman\Contracts\ObserveSecondRawFixedValue: observeSecondRawFixedValue
+            return: int
+            check:
+                throws: copy(@observeAliasesStateVector\throws) copy(@observeMatrixRows\throws) copy(@observeMatrixColumns\throws) copy(@observeMatrixErrors\throws) copy(@observeFirstRawFixedValue\throws) copy(@observeSecondRawFixedValue\throws)
+                @C99Help_control_extra_fixkalman\Contracts\ObserveAliasesStateVector: savedAliasesStateVector observeAliasesStateVector
+                @C99Help_control_extra_fixkalman\Contracts\ObserveMatrixRows: savedMatrixRows observeMatrixRows
+                @C99Help_control_extra_fixkalman\Contracts\ObserveMatrixColumns: savedMatrixColumns observeMatrixColumns
+                @C99Help_control_extra_fixkalman\Contracts\ObserveMatrixErrors: savedMatrixErrors observeMatrixErrors
+                @C99Help_control_extra_fixkalman\Contracts\ObserveFirstRawFixedValue: savedFirstRawFixedValue observeFirstRawFixedValue
+                @C99Help_control_extra_fixkalman\Contracts\ObserveSecondRawFixedValue: savedSecondRawFixedValue observeSecondRawFixedValue
+                @c.kalman16_t: input00_00 kf
+                c.lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540: actual00 C99Help_control_extra_fixkalman\Examples\usage\run(kf := input00_00)
+                int: observed0AliasesStateVector savedAliasesStateVector(input0 := input00_00; nativeResult := actual00)
+                if: observed0AliasesStateVector != (1)
+                    return: 0
+                unsigned: observed0MatrixRows savedMatrixRows(input0 := input00_00; nativeResult := actual00)
+                if: observed0MatrixRows != (2)
+                    return: 0
+                unsigned: observed0MatrixColumns savedMatrixColumns(input0 := input00_00; nativeResult := actual00)
+                if: observed0MatrixColumns != (1)
+                    return: 0
+                unsigned: observed0MatrixErrors savedMatrixErrors(input0 := input00_00; nativeResult := actual00)
+                if: observed0MatrixErrors != (0)
+                    return: 0
+                i32: observed0FirstRawFixedValue savedFirstRawFixedValue(input0 := input00_00; nativeResult := actual00)
+                if: observed0FirstRawFixedValue != (0)
+                    return: 0
+                i32: observed0SecondRawFixedValue savedSecondRawFixedValue(input0 := input00_00; nativeResult := actual00)
+                if: observed0SecondRawFixedValue != (0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            int: line 278
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Getter returns &(kf->x)."
+            []char: sha256 "74340a90523c4fdb172c6b5dab1078bab672c88642b21259e8cfec9a255da348"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.c"
+            int: line 330
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Initialization sets x to num_states by 1, clears errors and fills the matrix with zero."
+            []char: sha256 "61853c6c6b1e0d4e7ac903e17d9ae420a7413fe680f246369cdb3e3855795c16"
+        upstream000:
+            []char: url "https://github.com/sunsided/libfixkalman"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/sunsided/libfixkalman/commit/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://codeload.github.com/sunsided/libfixkalman/tar.gz/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

@@ -1,0 +1,108 @@
+C99Help_storage_extra_qcbor:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "storage_extra:qcbor"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/storage_extra_qcbor.lmx"
+    []char: methodGuide "help/storage_extra_qcbor.md#method-capi_d5ae757195ca7bc1"
+    Brief:
+        []char: title "QCBOR: preserve an unrecognized tag"
+        []char: summary "CBOR decoding preserves unsupported semantic tags so the application can interpret them without losing the payload."
+        []char: operation "Decode CBOR bytes D9 03 E8 01 and recover tag number 1000 from the integer item 1."
+        []char: nativeSymbol "QCBORDecode_GetNthTag"
+        []char: cDeclaration "uint64_t QCBORDecode_GetNthTag ( QCBORDecodeContext * pCtx , const QCBORItem * pItem , uint32_t uIndex )"
+        []char: nativeResult "uint64_t"
+        []char: resultModel "c.uint64_t"
+        []char: adapterResult "c.uint64_t"
+        []char: version "1.7.0 header/CMake version at pinned snapshot"
+        []char: license "BSD-3-Clause"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "QCBOR — сохранение неизвестного тега"
+            []char: summary "Декодирование CBOR сохраняет неподдерживаемые семантические теги вместе с данными для последующей обработки приложением."
+            []char: operation "Декодирование CBOR D9 03 E8 01 и получение тега 1000 целочисленного элемента 1."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Tag support must be enabled; do not compile this test with QCBOR_DISABLE_TAGS."
+        []char: condition01 "Keep the decode context and decoded item paired; large tag values can be mapped through context-owned state."
+        []char: condition02 "The fixture owns the context, item and encoded bytes. Finish decoding and release any configured string allocator after the assertion."
+    ---
+    Fixture:
+        []char: entry "capi_d5ae757195ca7bc1"
+        []char: adapter "document\\binary\\QCBORDecode_GetNthTag"
+        []char: call "document\\binary\\QCBORDecode_GetNthTag"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "pCtx"
+            []char: meaning "A live QCBORDecodeContext initialized for normal decoding over bytes 0xd9,0x03,0xe8,0x01, after one successful QCBORDecode_GetNext."
+        argument01:
+            []char: name "pItem"
+            []char: meaning "The successfully decoded QCBORItem carrying integer value 1 and its unprocessed tag."
+        argument02:
+            []char: name "uIndex"
+            []char: meaning "Index of the innermost retained tag."
+            []char: valueNotation "0"
+    ---
+    Examples:
+        usage:
+            @c.QCBORDecodeContext: pCtx
+            c.lmx_storage_extra_qcbor_readonly_QCBORItem_ce5ac15546: pItem
+            c.uint32_t: uIndex
+            return: c.uint64_t
+            run:
+                return: document\binary\QCBORDecode_GetNthTag(pCtx := pCtx; pItem := pItem; uIndex := uIndex)
+    ---
+    Tests:
+        []char: file "storage_extra_qcbor.help.lm2"
+        []char: entry "C99Help_storage_extra_qcbor\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_storage_extra_qcbor\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Decode CBOR bytes D9 03 E8 01 and recover tag number 1000 from the integer item 1."
+        behavior:
+            @c.QCBORDecodeContext: pCtx
+            c.lmx_storage_extra_qcbor_readonly_QCBORItem_ce5ac15546: pItem
+            c.uint32_t: uIndex
+            return: int
+            check:
+                @c.QCBORDecodeContext: input00_00 pCtx
+                c.lmx_storage_extra_qcbor_readonly_QCBORItem_ce5ac15546: input00_01 pItem
+                c.uint32_t: input00_02 uIndex
+                c.uint64_t: actual00 C99Help_storage_extra_qcbor\Examples\usage\run(pCtx := input00_00; pItem := input00_01; uIndex := input00_02)
+                if: actual00 != (1000)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_decode.h"
+            int: line 1163
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for QCBORDecode_GetNthTag."
+            []char: sha256 "4cca66c1e8b3cbcc18841e785e29e57a36838d346867702f3925168d406f20fc"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_decode.h"
+            int: line 1139
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Unsupported tags are stored on the item; access them with QCBORDecode_GetNthTag."
+            []char: sha256 "4cca66c1e8b3cbcc18841e785e29e57a36838d346867702f3925168d406f20fc"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/qcbor/src/qcbor_decode.c"
+            int: line 2902
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Maps the selected tag entry back to its full 64-bit tag number."
+            []char: sha256 "f54855ad369f5d062008931698586850121651dd612b578248ab094f7cb114e6"
+        upstream000:
+            []char: url "https://github.com/laurencelundblade/QCBOR"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/laurencelundblade/QCBOR/commit/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://codeload.github.com/laurencelundblade/QCBOR/tar.gz/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

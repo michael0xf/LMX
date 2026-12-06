@@ -12,7 +12,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libtess2 | [Help](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/geo.lm2#L6297) | Polygon tessellation produces vertices and element indices for contours under a selected winding rule. |
+| libtess2 | [Help](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/geo.lm2#L4644) | Polygon tessellation produces vertices and element indices for contours under a selected winding rule. |
 
 <a id="purpose-projection"></a>
 ## Contours and tessellation output
@@ -27,48 +27,216 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 | `vertexSize`, `normal` | Output vertex coordinate count (2/3) and plane normal; a null pointer requests normal calculation. |
 | `option`, `value` | Algorithm option and 0/1 to disable/enable it. |
 
-- [`geo\tessellation\tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L6336) — tessAddContour() - Adds a contour to be tesselated.
-- [`geo\tessellation\tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L6357) — tessDeleteTess() - Deletes a tesselator.
-- [`geo\tessellation\tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L6362) — tessGetElementCount() - Returns number of elements in the the tesselated output.
-- [`geo\tessellation\tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L6367) — tessGetElements() - Returns pointer to the first element.
-- [`geo\tessellation\tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L6372)
-- [`geo\tessellation\tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L6377) — tessGetVertexCount() - Returns number of vertices in the tesselated output.
-- [`geo\tessellation\tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L6382) — tessGetVertexIndices() - Returns pointer to first vertex index.
-- [`geo\tessellation\tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L6387) — tessGetVertices() - Returns pointer to first coordinate of first vertex.
-- [`geo\tessellation\tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L6347) — tessNewTess() - Creates a new tesselator.
-- [`geo\tessellation\tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L6305) — tessSetOption() - Toggles optional tessellation parameters
-- [`geo\tessellation\tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L6321) — tessTesselate() - tesselate contours.
+- [`geo\tessellation\tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L4663)
+
+  tessAddContour() - Adds a contour to be tesselated. The type of the vertex coordinates is assumed to be TESSreal. Parameters: tess - pointer to tesselator object. size - number of coordinates per vertex. Must be 2 or 3. pointer - pointer to the first coordinate of the first vertex in the array. stride - defines offset in bytes between consecutive vertices. count - number of vertices in contour.
+
+  **Call shape:**
+
+  ```lm2
+  geo\tessellation\libtess2\tessAddContour(tess := input_tess; size := input_size; pointer := input_pointer; stride := input_stride; count := input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tesselator.h:200](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L200) · [tesselator.h:208](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L208)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_978eb2430789b8f5).
+
+- [`geo\tessellation\tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L4780)
+
+  tessDeleteTess() - Deletes a tesselator. Parameters: tess - pointer to tesselator object to be deleted.
+
+  **Call shape:**
+
+  ```lm2
+  geo\tessellation\libtess2\tessDeleteTess(tess := input_tess)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tesselator.h:195](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L195) · [tesselator.h:198](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L198)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_5e43d201f0e80eea).
+
+- [`geo\tessellation\tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L4765)
+
+  tessGetElementCount() - Returns number of elements in the the tesselated output.
+
+  **Call shape:**
+
+  ```lm2
+  geo\tessellation\libtess2\tessGetElementCount(tess := input_tess)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tesselator.h:241](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L241) · [tesselator.h:242](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L242)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_91d3e09bf582cb8b).
+
+- [`geo\tessellation\tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L4737)
+
+  tessGetElements() - Returns pointer to the first element.
+
+  **Call shape:**
+
+  ```lm2
+  geo\tessellation\libtess2\tessGetElements(tess := input_tess)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tesselator.h:244](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L244) · [tesselator.h:245](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L245)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_79947d17440aa25a).
+
+- [`geo\tessellation\tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L4727)
+
+  Return the success or failure status. If tessTesselate fails (or will fail, e.g. after invalid data is passed to tessAddContour), this can indicate more specifically why. It can also be checked after tessAddContour to see whether to bail out early.
+
+  **Call shape:**
+
+  ```lm2
+  geo\tessellation\libtess2\tessGetStatus(tess := input_tess)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tesselator.h:253](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L253) · [tesselator.h:257](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L257)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_491fe1e976dbd214).
+
+- [`geo\tessellation\tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L4771)
+
+  tessGetVertexCount() - Returns number of vertices in the tesselated output.
+
+  **Call shape:**
+
+  ```lm2
+  geo\tessellation\libtess2\tessGetVertexCount(tess := input_tess)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tesselator.h:229](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L229) · [tesselator.h:230](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L230)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_26428dc780dcabde).
+
+- [`geo\tessellation\tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L4745)
+
+  tessGetVertexIndices() - Returns pointer to first vertex index. Vertex indices can be used to map the generated vertices to the original vertices. Every point added using tessAddContour() will get a new index starting at 0. New vertices generated at the intersections of segments are assigned value TESS_UNDEF.
+
+  **Call shape:**
+
+  ```lm2
+  geo\tessellation\libtess2\tessGetVertexIndices(tess := input_tess)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tesselator.h:235](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L235) · [tesselator.h:239](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L239)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_23b1ed6ae05fe9de).
+
+- [`geo\tessellation\tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L4755)
+
+  tessGetVertices() - Returns pointer to first coordinate of first vertex.
+
+  **Call shape:**
+
+  ```lm2
+  geo\tessellation\libtess2\tessGetVertices(tess := input_tess)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tesselator.h:232](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L232) · [tesselator.h:233](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L233)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_837d0492d29616a5).
+
+- [`geo\tessellation\tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L4714)
+
+  Example use:
+
+  **Result:** new tesselator object.
+
+  **Call shape:**
+
+  ```lm2
+  geo\tessellation\libtess2\tessNewTess(alloc := input_alloc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tesselator.h:180](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L180) · [tesselator.h:193](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L193)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_0523c7767eee8e2b).
+
+- [`geo\tessellation\tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L4678)
+
+  tessSetOption() - Toggles optional tessellation parameters Parameters: option - one of TessOption value - 1 if enabled, 0 if disabled.
+
+  **Call shape:**
+
+  ```lm2
+  geo\tessellation\libtess2\tessSetOption(tess := input_tess; option := input_option; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tesselator.h:210](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L210) · [tesselator.h:214](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L214)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_62ed488404da0ee2).
+
+- [`geo\tessellation\tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L4702)
+
+  tessTesselate() - tesselate contours. Parameters: tess - pointer to tesselator object. windingRule - winding rules used for tesselation, must be one of TessWindingRule. elementType - defines the tesselation result element type, must be one of TessElementType. polySize - defines maximum vertices per polygons if output is polygons. vertexSize - defines the number of coordinates in tesselation result vertex, must be 2 or 3. normal - defines the normal of the input contours, of null the normal is calculated automatically.
+
+  **Result:** 1 if succeed, 0 if failed (tessGetStatus can be used after to get a more
+  specific failure status)
+
+  **Call shape:**
+
+  ```lm2
+  geo\tessellation\libtess2\tessTesselate(tess := input_tess; windingRule := input_windingRule; elementType := input_elementType; polySize := input_polySize; vertexSize := input_vertexSize; normal := input_normal)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Source: [tesselator.h:216](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L216) · [tesselator.h:227](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L227)
+
+  [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_c8e1f5868b0f5b0f).
 
 <a id="example-capi_91d3e09bf582cb8b"></a>
-### Example: `geo\tessellation\tessGetElementCount`
+### Call template: `geo\tessellation\tessGetElementCount`
 
 Tessellate the triangle (0,0), (1,0), (0,1) and count one triangular element.
 
-```lmx
+The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        @c.TESStesselator: tess
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: geo\tessellation\libtess2\prepared\tessGetElementCount(request := activeRequest)
+            return: geo\tessellation\tessGetElementCount(tess := tess)
 ```
 
-The prepared request contains these native arguments:
+Native inputs of this example:
 
 | Argument | Value and meaning |
 | --- | --- |
-| `arg_tess` | A live TESStesselator after tessAddContour with the three two-dimensional vertices and a successful tessTesselate using TESS_WINDING_ODD, TESS_POLYGONS, polySize=3 and vertexSize=2. |
+| `tess` | A live TESStesselator after tessAddContour with the three two-dimensional vertices and a successful tessTesselate using TESS_WINDING_ODD, TESS_POLYGONS, polySize=3 and vertexSize=2. |
 
 Conditions of this example:
 
 - Create the tessellator successfully and check tessTesselate returned 1 before reading output counts. Use the selected TESSreal layout and correct vertex stride.
 - The tessellator owns generated vertex and index arrays. Keep it live while reading results and destroy it with tessDeleteTess.
 
-The example check expects: `1`.
+The check expects the native result: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lmx#L47) · [LMX test](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lmx#L63)
+[LMX example](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2#L60)
 
-
-[All operator groups](../operators.en.md)
+Test execution status: `NOT_RUN`.

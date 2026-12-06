@@ -1,0 +1,563 @@
+C99Native_control_extra_libcanard:
+    []char: component "control_extra:libcanard"
+    Types:
+        lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e:
+            []char: source "canard_subscription_t * const"
+            []char: role "parameter"
+        lmx_control_extra_libcanard_canard_t_const_ba47eaac1e:
+            []char: source "canard_t * const"
+            []char: role "parameter"
+        lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f:
+            []char: source "const canard_bytes_chain_t"
+            []char: role "parameter"
+        lmx_control_extra_libcanard_readonly_canard_bytes_t_41ae134ab4:
+            []char: source "const canard_bytes_t"
+            []char: role "parameter"
+        lmx_control_extra_libcanard_readonly_canard_kind_t_db54b4b7a1:
+            []char: source "const canard_kind_t"
+            []char: role "parameter"
+        lmx_control_extra_libcanard_readonly_canard_mem_set_t_f0af50971f:
+            []char: source "const canard_mem_set_t"
+            []char: role "parameter"
+        lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212:
+            []char: source "const canard_prio_t"
+            []char: role "parameter"
+        lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75:
+            []char: source "const canard_subscription_vtable_t * const"
+            []char: role "parameter"
+        lmx_control_extra_libcanard_readonly_canard_t_const_0d396a06e1:
+            []char: source "const canard_t * const"
+            []char: role "parameter"
+        lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78:
+            []char: source "const canard_us_t"
+            []char: role "parameter"
+        lmx_control_extra_libcanard_readonly_canard_vtable_t_const_ec5f78cca5:
+            []char: source "const canard_vtable_t * const"
+            []char: role "parameter"
+        lmx_control_extra_libcanard_readonly_size_t_b7f507d32c:
+            []char: source "const size_t"
+            []char: role "parameter"
+        lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1:
+            []char: source "const uint16_t"
+            []char: role "parameter"
+        lmx_control_extra_libcanard_readonly_uint32_t_1bf8506097:
+            []char: source "const uint32_t"
+            []char: role "parameter"
+        lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315:
+            []char: source "const uint64_t"
+            []char: role "parameter"
+        lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49:
+            []char: source "const uint_least8_t"
+            []char: role "parameter"
+        lmx_control_extra_libcanard_void_const_e48d8ade70:
+            []char: source "void * const"
+            []char: role "parameter"
+    Entries:
+        capi_6517eaa0e95eb228:
+            []char: symbol "canard_destroy"
+            []char: header "canard.h"
+            []char: signature "void canard_destroy ( canard_t * const self )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 402
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_73fbbec55f05cc4f:
+            []char: symbol "canard_find_subscription"
+            []char: header "canard.h"
+            []char: signature "canard_subscription_t * canard_find_subscription ( const canard_t * const self , const canard_kind_t kind , const uint16_t port_id )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "canard_subscription_t *"
+            size_t: line 542
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_readonly_canard_t_const_0d396a06e1"
+                []char: item1 "lmx_control_extra_libcanard_readonly_canard_kind_t_db54b4b7a1"
+                []char: item2 "lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_458b5233f44f5823:
+            []char: symbol "canard_ingest_frame"
+            []char: header "canard.h"
+            []char: signature "bool canard_ingest_frame ( canard_t * const self , const canard_us_t timestamp , const uint_least8_t iface_index , const uint32_t extended_can_id , const canard_bytes_t can_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 429
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78"
+                []char: item2 "lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49"
+                []char: item3 "lmx_control_extra_libcanard_readonly_uint32_t_1bf8506097"
+                []char: item4 "lmx_control_extra_libcanard_readonly_canard_bytes_t_41ae134ab4"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_0429dec83766e5b5:
+            []char: symbol "canard_kind_version"
+            []char: header "canard.h"
+            []char: signature "static inline uint_least8_t canard_kind_version ( const canard_kind_t kind )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_least8_t"
+            size_t: line 107
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_readonly_canard_kind_t_db54b4b7a1"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_076a70152a96d111:
+            []char: symbol "canard_new"
+            []char: header "canard.h"
+            []char: signature "bool canard_new ( canard_t * const self , const canard_vtable_t * const vtable , const canard_mem_set_t memory , const uint_least8_t iface_bitmap , const size_t tx_queue_capacity , const uint64_t prng_seed , const size_t filter_count )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 391
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_readonly_canard_vtable_t_const_ec5f78cca5"
+                []char: item2 "lmx_control_extra_libcanard_readonly_canard_mem_set_t_f0af50971f"
+                []char: item3 "lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49"
+                []char: item4 "lmx_control_extra_libcanard_readonly_size_t_b7f507d32c"
+                []char: item5 "lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_f2b5fba630c4bf1f:
+            []char: symbol "canard_pending_ifaces"
+            []char: header "canard.h"
+            []char: signature "uint_least8_t canard_pending_ifaces ( const canard_t * const self )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint_least8_t"
+            size_t: line 420
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_readonly_canard_t_const_0d396a06e1"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_0fa886432a59bebe:
+            []char: symbol "canard_poll"
+            []char: header "canard.h"
+            []char: signature "void canard_poll ( canard_t * const self , const uint_least8_t tx_ready_iface_bitmap )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 417
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_8a00fee45bf17b3d:
+            []char: symbol "canard_publish_13b"
+            []char: header "canard.h"
+            []char: signature "bool canard_publish_13b ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t subject_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 465
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78"
+                []char: item2 "lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49"
+                []char: item3 "lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212"
+                []char: item4 "lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1"
+                []char: item5 "lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f"
+                []char: item6 "lmx_control_extra_libcanard_void_const_e48d8ade70"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_e58831eb81f471a7:
+            []char: symbol "canard_publish_16b"
+            []char: header "canard.h"
+            []char: signature "bool canard_publish_16b ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t subject_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 457
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78"
+                []char: item2 "lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49"
+                []char: item3 "lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212"
+                []char: item4 "lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1"
+                []char: item5 "lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f"
+                []char: item6 "lmx_control_extra_libcanard_void_const_e48d8ade70"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_e3ddba7cf40ddc84:
+            []char: symbol "canard_refcount_dec"
+            []char: header "canard.h"
+            []char: signature "void canard_refcount_dec ( canard_t * const self , const canard_bytes_t obj )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 442
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_readonly_canard_bytes_t_41ae134ab4"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_e575c723ba17d47c:
+            []char: symbol "canard_refcount_inc"
+            []char: header "canard.h"
+            []char: signature "void canard_refcount_inc ( const canard_bytes_t obj )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 438
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_readonly_canard_bytes_t_41ae134ab4"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_f80451e2c334d396:
+            []char: symbol "canard_request"
+            []char: header "canard.h"
+            []char: signature "bool canard_request ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint16_t service_id , const uint_least8_t server_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 475
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78"
+                []char: item2 "lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212"
+                []char: item3 "lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1"
+                []char: item4 "lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49"
+                []char: item5 "lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f"
+                []char: item6 "lmx_control_extra_libcanard_void_const_e48d8ade70"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_ad6fb6be0c2e7b5c:
+            []char: symbol "canard_respond"
+            []char: header "canard.h"
+            []char: signature "bool canard_respond ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint16_t service_id , const uint_least8_t client_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 485
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78"
+                []char: item2 "lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212"
+                []char: item3 "lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1"
+                []char: item4 "lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49"
+                []char: item5 "lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f"
+                []char: item6 "lmx_control_extra_libcanard_void_const_e48d8ade70"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_746362f4d7058aec:
+            []char: symbol "canard_set_node_id"
+            []char: header "canard.h"
+            []char: signature "bool canard_set_node_id ( canard_t * const self , const uint_least8_t node_id )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 409
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_429562ab10d6ee24:
+            []char: symbol "canard_subscribe_13b"
+            []char: header "canard.h"
+            []char: signature "canard_subscription_t * canard_subscribe_13b ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t subject_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "canard_subscription_t *"
+            size_t: line 510
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e"
+                []char: item2 "lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1"
+                []char: item3 "lmx_control_extra_libcanard_readonly_size_t_b7f507d32c"
+                []char: item4 "lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78"
+                []char: item5 "lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_9818ddd012a577a6:
+            []char: symbol "canard_subscribe_16b"
+            []char: header "canard.h"
+            []char: signature "canard_subscription_t * canard_subscribe_16b ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t subject_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "canard_subscription_t *"
+            size_t: line 504
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e"
+                []char: item2 "lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1"
+                []char: item3 "lmx_control_extra_libcanard_readonly_size_t_b7f507d32c"
+                []char: item4 "lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78"
+                []char: item5 "lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_33b0b9606b7943bd:
+            []char: symbol "canard_subscribe_request"
+            []char: header "canard.h"
+            []char: signature "canard_subscription_t * canard_subscribe_request ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t service_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "canard_subscription_t *"
+            size_t: line 523
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e"
+                []char: item2 "lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1"
+                []char: item3 "lmx_control_extra_libcanard_readonly_size_t_b7f507d32c"
+                []char: item4 "lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78"
+                []char: item5 "lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_9b821bbc59d88c26:
+            []char: symbol "canard_subscribe_response"
+            []char: header "canard.h"
+            []char: signature "canard_subscription_t * canard_subscribe_response ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t service_id , const size_t extent , const canard_subscription_vtable_t * const vtable )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "canard_subscription_t *"
+            size_t: line 534
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e"
+                []char: item2 "lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1"
+                []char: item3 "lmx_control_extra_libcanard_readonly_size_t_b7f507d32c"
+                []char: item4 "lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_273567bd55378b53:
+            []char: symbol "canard_unsubscribe"
+            []char: header "canard.h"
+            []char: signature "void canard_unsubscribe ( canard_t * const self , canard_subscription_t * const subscription )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 548
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_15f79afcd27ddaef:
+            []char: symbol "canard_v0_crc_seed_from_data_type_signature"
+            []char: header "canard.h"
+            []char: signature "uint16_t canard_v0_crc_seed_from_data_type_signature ( const uint64_t data_type_signature )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "uint16_t"
+            size_t: line 657
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_27e9f985243c6dff:
+            []char: symbol "canard_v0_publish"
+            []char: header "canard.h"
+            []char: signature "bool canard_v0_publish ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t data_type_id , const uint16_t crc_seed , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 587
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78"
+                []char: item2 "lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49"
+                []char: item3 "lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212"
+                []char: item4 "lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1"
+                []char: item5 "lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f"
+                []char: item6 "lmx_control_extra_libcanard_void_const_e48d8ade70"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_83b69a62541fde90:
+            []char: symbol "canard_v0_request"
+            []char: header "canard.h"
+            []char: signature "bool canard_v0_request ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint_least8_t data_type_id , const uint16_t crc_seed , const uint_least8_t server_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 599
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78"
+                []char: item2 "lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212"
+                []char: item3 "lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49"
+                []char: item4 "lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1"
+                []char: item5 "lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f"
+                []char: item6 "lmx_control_extra_libcanard_void_const_e48d8ade70"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_c407748969543ebf:
+            []char: symbol "canard_v0_respond"
+            []char: header "canard.h"
+            []char: signature "bool canard_v0_respond ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint_least8_t data_type_id , const uint16_t crc_seed , const uint_least8_t client_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "bool"
+            size_t: line 611
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78"
+                []char: item2 "lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212"
+                []char: item3 "lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49"
+                []char: item4 "lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1"
+                []char: item5 "lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f"
+                []char: item6 "lmx_control_extra_libcanard_void_const_e48d8ade70"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_e5d59546f2ec7acf:
+            []char: symbol "canard_v0_subscribe"
+            []char: header "canard.h"
+            []char: signature "canard_subscription_t * canard_v0_subscribe ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "canard_subscription_t *"
+            size_t: line 625
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e"
+                []char: item2 "lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1"
+                []char: item3 "lmx_control_extra_libcanard_readonly_size_t_b7f507d32c"
+                []char: item4 "lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78"
+                []char: item5 "lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_73faa8fb783953bc:
+            []char: symbol "canard_v0_subscribe_request"
+            []char: header "canard.h"
+            []char: signature "canard_subscription_t * canard_v0_subscribe_request ( canard_t * const self , canard_subscription_t * const subscription , const uint_least8_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "canard_subscription_t *"
+            size_t: line 636
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e"
+                []char: item2 "lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49"
+                []char: item3 "lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1"
+                []char: item4 "lmx_control_extra_libcanard_readonly_size_t_b7f507d32c"
+                []char: item5 "lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78"
+                []char: item6 "lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"
+        capi_842d7fafd0c42c74:
+            []char: symbol "canard_v0_subscribe_response"
+            []char: header "canard.h"
+            []char: signature "canard_subscription_t * canard_v0_subscribe_response ( canard_t * const self , canard_subscription_t * const subscription , const uint_least8_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_subscription_vtable_t * const vtable )"
+            []char: source "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "canard_subscription_t *"
+            size_t: line 648
+            Aliases:
+                []char: item0 "lmx_control_extra_libcanard_canard_t_const_ba47eaac1e"
+                []char: item1 "lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e"
+                []char: item2 "lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49"
+                []char: item3 "lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1"
+                []char: item4 "lmx_control_extra_libcanard_readonly_size_t_b7f507d32c"
+                []char: item5 "lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75"
+            Conditions:
+                []char: item0 "ifndef CANARD_H_INCLUDED"
+            Targets:
+                []char: item0 "LMX::canard"

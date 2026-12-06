@@ -1,0 +1,104 @@
+C99Help_scientific_formats_pnetcdf:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "scientific_formats:pnetcdf"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/scientific_formats_pnetcdf.lmx"
+    []char: methodGuide "help/scientific_formats_pnetcdf.md#method-capi_8896a1fa5c62cfff"
+    Brief:
+        []char: title "PnetCDF: missing-variable lookup"
+        []char: summary "Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles."
+        []char: operation "Query a missing variable in a valid empty PnetCDF dataset and check NC_ENOTVAR."
+        []char: nativeSymbol "ncmpi_inq_varid"
+        []char: cDeclaration "PNETCDF_PUBLIC_API int ncmpi_inq_varid ( int ncid , const char * name , int * varidp )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "1.15.1"
+        []char: license "NetCDF-style permissive PnetCDF license AND MIT AND Unicode data notice (embedded utf8proc)"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "PnetCDF — поиск отсутствующей переменной"
+            []char: summary "Параллельный NetCDF предоставляет метаданные научных массивов и ввод-вывод через файловые дескрипторы с поддержкой MPI."
+            []char: operation "Запрос отсутствующей переменной в корректном пустом наборе PnetCDF с проверкой NC_ENOTVAR."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Initialize the admitted MPI runtime and create/open an isolated fixture with MPI_COMM_SELF or a coordinated single-rank test."
+        []char: condition01 "The file creation and close follow MPI collective requirements; the metadata query is run only after a valid file ID has been obtained."
+        []char: condition02 "The fixture owns the dataset and MPI lifetime. Close the dataset before finalizing MPI."
+    ---
+    Fixture:
+        []char: entry "capi_8896a1fa5c62cfff"
+        []char: adapter "document\\netcdf\\ncmpi_inq_varid"
+        []char: call "document\\netcdf\\ncmpi_inq_varid"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "ncid"
+            []char: meaning "An open PnetCDF file ID for an empty dataset prepared by the fixture."
+        argument01:
+            []char: name "name"
+            []char: meaning "A readable NUL-terminated missing_variable name."
+        argument02:
+            []char: name "varidp"
+            []char: meaning "A writable int slot whose value is ignored on the expected error."
+    ---
+    Examples:
+        usage:
+            int: ncid
+            c.lmx_scientific_formats_pnetcdf_readonly_char_c98bdefef8: name
+            @int: varidp
+            return: int
+            run:
+                return: document\netcdf\ncmpi_inq_varid(ncid := ncid; name := name; varidp := varidp)
+    ---
+    Tests:
+        []char: file "scientific_formats_pnetcdf.help.lm2"
+        []char: entry "C99Help_scientific_formats_pnetcdf\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_scientific_formats_pnetcdf\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Query a missing variable in a valid empty PnetCDF dataset and check NC_ENOTVAR."
+        behavior:
+            int: ncid
+            c.lmx_scientific_formats_pnetcdf_readonly_char_c98bdefef8: name
+            @int: varidp
+            return: int
+            check:
+                int: input00_00 ncid
+                c.lmx_scientific_formats_pnetcdf_readonly_char_c98bdefef8: input00_01 name
+                @int: input00_02 varidp
+                int: actual00 C99Help_scientific_formats_pnetcdf\Examples\usage\run(ncid := input00_00; name := input00_01; varidp := input00_02)
+                if: actual00 != (-49)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in"
+            int: line 879
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for ncmpi_inq_varid."
+            []char: sha256 "427dc594903d0d27fdcc4aaac42f33f1e2c7e34872761eb532590089410c3ddf"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in"
+            int: line 454
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Defines the missing-variable result -49."
+            []char: sha256 "427dc594903d0d27fdcc4aaac42f33f1e2c7e34872761eb532590089410c3ddf"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c"
+            int: line 289
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Validates the dataset and name before dispatching the lookup."
+            []char: sha256 "1a7e80d241e6b7b2f9649d439481ca883cb7fd5339da4409ffa36b83c4b53cc1"
+        upstream000:
+            []char: url "https://parallel-netcdf.github.io/Release/pnetcdf-1.15.1.tar.gz"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://parallel-netcdf.github.io/"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

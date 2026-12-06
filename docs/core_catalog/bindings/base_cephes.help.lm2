@@ -1,0 +1,84 @@
+C99Help_base_cephes:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "base:cephes"
+    []char: revision "2026-12-06"
+    []char: adapterFile "math.lm2"
+    []char: nativeFile "native/base_cephes.lmx"
+    []char: methodGuide "help/base_cephes.md#method-capi_24f08cafb8396540"
+    Brief:
+        []char: title "Cephes special functions"
+        []char: summary "Real-valued elementary, probability and special functions through the collection namespace. Respect each function domain and numerical error behavior."
+        []char: operation "Evaluate the odd error function at zero."
+        []char: nativeSymbol "lmx_cephes_erf"
+        []char: cDeclaration "extern double lmx_cephes_erf ( double x )"
+        []char: nativeResult "double"
+        []char: resultModel "double"
+        []char: adapterResult "double"
+        []char: version "Netlib Cephes double suite (release 2.8-era sources; primary archives verified 2026-11-25)"
+        []char: license "LicenseRef-Cephes-Netlib"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Cephes — специальные функции"
+            []char: summary "Вещественные элементарные, вероятностные и специальные функции в пространстве имён коллекции. Для каждой функции учитываются область определения и численные ошибки."
+            []char: operation "Вычисление нечётной функции ошибок в нуле."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+    ---
+    Fixture:
+        []char: entry "capi_24f08cafb8396540"
+        []char: adapter "math\\erf"
+        []char: call "math\\erf"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+    ---
+    Examples:
+        usage:
+            double: x 0.0
+            return: double
+            run:
+                return: math\erf(x := x)
+    ---
+    Tests:
+        []char: file "base_cephes.help.lm2"
+        []char: entry "C99Help_base_cephes\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_base_cephes\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Evaluate the odd error function at zero."
+        behavior:
+            return: int
+            check:
+                double: input00_00 0.0
+                double: actual00 C99Help_base_cephes\Examples\usage\run(x := input00_00)
+                if: actual00 != (0.0)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cephes/cprob/ndtr.c"
+            int: line 513
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "erf(x) evaluates x times a rational polynomial near zero, giving erf(0)=0."
+            []char: sha256 "19f69c9bb809941b3b781e649380d87a658ecde895483e88dabc86f9369a834e"
+        upstream000:
+            []char: url "https://codeload.github.com/jeremybarnes/cephes/tar.gz/60f27df395b8322c2da22c83751a2366b82d50d1"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/jeremybarnes/cephes"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream002:
+            []char: url "https://netlib.org/cephes/bessel.tgz"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream003:
+            []char: url "https://netlib.org/cephes/cprob.tgz"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream004:
+            []char: url "https://netlib.org/cephes/cmath.tgz"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream005:
+            []char: url "https://netlib.org/cephes/misc.tgz"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

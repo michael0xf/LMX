@@ -1,0 +1,85 @@
+C99Help_platform_extra_apr_util:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "platform_extra:apr_util"
+    []char: revision "2026-12-06"
+    []char: adapterFile "document.lm2"
+    []char: nativeFile "native/platform_extra_apr_util.lmx"
+    []char: methodGuide "help/platform_extra_apr_util.md#method-capi_4995926417c4fdcd"
+    Brief:
+        []char: title "APR-util: Base64 buffer capacity"
+        []char: summary "Companion utilities for APR include Base64 encoding with explicit destination sizing."
+        []char: operation "Calculate the destination capacity needed to Base64-encode three input bytes."
+        []char: nativeSymbol "apr_base64_encode_len"
+        []char: cDeclaration "APU_DECLARE ( int ) apr_base64_encode_len ( int len )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "1.6.6"
+        []char: license "Apache-2.0; bundled permissive notices retained"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "APR-util — ёмкость буфера Base64"
+            []char: summary "Дополнительные утилиты APR, включая Base64 с явным расчётом выходного буфера."
+            []char: operation "Вычисление выходной ёмкости для кодирования трёх байтов в Base64."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "The result includes the destination NUL: three bytes produce four Base64 characters plus one terminator."
+    ---
+    Fixture:
+        []char: entry "capi_4995926417c4fdcd"
+        []char: adapter "document\\binary\\base64_encode_len"
+        []char: call "document\\binary\\base64_encode_len"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "len"
+            []char: meaning "Input byte length, excluding any source NUL terminator."
+            []char: valueNotation "3"
+    ---
+    Examples:
+        usage:
+            int: len
+            return: int
+            run:
+                return: document\binary\base64_encode_len(len := len)
+    ---
+    Tests:
+        []char: file "platform_extra_apr_util.help.lm2"
+        []char: entry "C99Help_platform_extra_apr_util\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_platform_extra_apr_util\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Calculate the destination capacity needed to Base64-encode three input bytes."
+        behavior:
+            int: len
+            return: int
+            check:
+                int: input00_00 len
+                int: actual00 C99Help_platform_extra_apr_util\Examples\usage\run(len := input00_00)
+                if: actual00 != (5)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/apr-util/include/apr_base64.h"
+            int: line 60
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for apr_base64_encode_len."
+            []char: sha256 "8e786a3ef63b7921e264da50b5dc37a6589d220a2d252dad0c372b8e172d349a"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/apr-util/encoding/apr_base64.c"
+            int: line 209
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "The retained formula is ((len+2)/3*4)+1."
+            []char: sha256 "61484e81a6d8dd06a9d61fb2589d484ec543ebd29e0a70ed75e3009ad3027c3a"
+        upstream000:
+            []char: url "https://downloads.apache.org/apr/apr-util-1.6.6.tar.gz"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://apr.apache.org/"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

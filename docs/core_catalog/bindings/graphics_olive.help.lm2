@@ -1,0 +1,91 @@
+C99Help_graphics_olive:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "graphics:olive"
+    []char: revision "2026-12-06"
+    []char: adapterFile "image.lm2"
+    []char: nativeFile "native/graphics_olive.lmx"
+    []char: methodGuide "help/graphics_olive.md#method-capi_72a92ba9e6bc5650"
+    Brief:
+        []char: title "Software canvas bounds"
+        []char: summary "Draw into caller-owned pixel canvases with explicit width, height and row stride."
+        []char: operation "The last valid coordinate (1,2) is inside a 2 by 3 canvas."
+        []char: nativeSymbol "olivec_in_bounds"
+        []char: cDeclaration "static inline bool olivec_in_bounds ( Olivec_Canvas oc , int x , int y )"
+        []char: nativeResult "bool"
+        []char: resultModel "c.bool"
+        []char: adapterResult "c.bool"
+        []char: version "e2a3edb585ea"
+        []char: license "MIT"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Границы программного холста"
+            []char: summary "Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки."
+            []char: operation "Проверка, что последняя допустимая координата (1,2) находится внутри холста 2 × 3."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+    ---
+    Fixture:
+        []char: entry "capi_72a92ba9e6bc5650"
+        []char: adapter "image\\olivec_in_bounds"
+        []char: call "image\\olivec_in_bounds"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "oc"
+            []char: meaning "By-value Olivec_Canvas for a live 2x3 pixel buffer with a valid stride; admit its native struct layout."
+        argument01:
+            []char: name "x"
+            []char: meaning "Horizontal pixel coordinate."
+            []char: valueNotation "1"
+        argument02:
+            []char: name "y"
+            []char: meaning "Vertical pixel coordinate."
+            []char: valueNotation "2"
+    ---
+    Examples:
+        usage:
+            c.Olivec_Canvas: oc
+            int: x
+            int: y
+            return: c.bool
+            run:
+                return: image\olivec_in_bounds(oc := oc; x := x; y := y)
+    ---
+    Tests:
+        []char: file "graphics_olive.help.lm2"
+        []char: entry "C99Help_graphics_olive\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_graphics_olive\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "The last valid coordinate (1,2) is inside a 2 by 3 canvas."
+        behavior:
+            c.Olivec_Canvas: oc
+            int: x
+            int: y
+            return: int
+            check:
+                c.Olivec_Canvas: input00_00 oc
+                int: input00_01 x
+                int: input00_02 y
+                c.bool: actual00 C99Help_graphics_olive\Examples\usage\run(oc := input00_00; x := input00_01; y := input00_02)
+                if: actual00 != (1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/olive/olive.c"
+            int: line 638
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Bounds are inclusive at zero and exclusive at width and height."
+            []char: sha256 "14887c5f712082ad02d173c45a01f55a5a7813dab1894cea37083f7712517b3d"
+        upstream000:
+            []char: url "https://codeload.github.com/tsoding/olive.c/tar.gz/e2a3edb585ea643717f4f0d7f927ee83c9ec472c"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://github.com/tsoding/olive.c"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

@@ -1,8 +1,8 @@
 # bundles_extra:gb
 
-[Первичный LMX-каталог](../catalog/bundles_extra_gb.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Исходные декларации](../bindings/source/catalog/bundles_extra_gb.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\config](../bindings/document.lm2#L27164) · [fs](../bindings/fs.lm2#L2257) · [hash](../bindings/hash.lm2#L449) · [os](../bindings/os.lm2#L2139) · [os\memory](../bindings/os.lm2#L5129) · [os\path](../bindings/os.lm2#L7158) · [os\thread](../bindings/os.lm2#L12324) · [os\time](../bindings/os.lm2#L15291) · [random](../bindings/random.lm2#L301) · [seq](../bindings/seq.lm2#L2424) · [text](../bindings/text.lm2#L3361) · [text\unicode](../bindings/text.lm2#L10096).
+Адаптеры: [document\config](../bindings/document.lm2#L21187) · [fs](../bindings/fs.lm2#L1674) · [hash](../bindings/hash.lm2#L413) · [os](../bindings/os.lm2#L1564) · [os\memory](../bindings/os.lm2#L3702) · [os\path](../bindings/os.lm2#L5202) · [os\thread](../bindings/os.lm2#L9022) · [os\time](../bindings/os.lm2#L11343) · [random](../bindings/random.lm2#L225) · [seq](../bindings/seq.lm2#L2022) · [text](../bindings/text.lm2#L2955) · [text\unicode](../bindings/text.lm2#L8579).
 
 Версия: `gb.h 0.33 + gb_ini.h 0.93`.
 Записей: **585**; кандидатов вызова: **294**; scalar prototypes: **0**.
@@ -18,9 +18,8 @@ CMake: `LMX::gb`.
 | static_inline | 11 |
 | template | 15 |
 
-Имена легко искать в секции `Entries`; первый элемент вложенного `spec` даёт индекс полной C-сигнатуры в `Signatures` (таблицы сгруппированы по 32 записи; формула поиска описана в формате). Все исходные позиции и варианты сохранены. Компонентные таблицы являются DATA, а не аргументами callable. Статус LMX runtime: `NOT_RUN`.
+[Справка по методам](../bindings/help/bundles_extra_gb.md) содержит аргументы, описание, форму вызова и источники. Методы используют точные нативные типы и непосредственно вызывают `c.*`; исходная опись служит генерации и проверке происхождения. Доступность выбранного C-заголовка, профиля и реализации проверяется при сборке потребителя. Статус полного исполнения LMX: `NOT_RUN`.
 
-Для одной функции: `python3 tools/build_c_catalog.py --catalog-root . --emit-shim <capi_id> --shim-output /tmp/lmx_one.c` (из `docs/core_catalog`).
 
 ## Типизированные черновики 2026-11-29
 

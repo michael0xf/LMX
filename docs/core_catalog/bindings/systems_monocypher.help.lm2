@@ -1,0 +1,94 @@
+C99Help_systems_monocypher:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "systems:monocypher"
+    []char: revision "2026-12-06"
+    []char: adapterFile "crypto.lm2"
+    []char: nativeFile "native/systems_monocypher.lmx"
+    []char: methodGuide "help/systems_monocypher.md#method-capi_4413cc7f1b85b981"
+    Brief:
+        []char: title "Monocypher: fixed-length verification"
+        []char: summary "Cryptographic primitives include constant-time equality checks for fixed-size authenticators."
+        []char: operation "Compare two 16-byte values differing in one byte and check the mismatch result -1."
+        []char: nativeSymbol "crypto_verify16"
+        []char: cDeclaration "int crypto_verify16 ( const uint8_t a [ 16 ] , const uint8_t b [ 16 ] )"
+        []char: nativeResult "int"
+        []char: resultModel "int"
+        []char: adapterResult "int"
+        []char: version "4.0.3"
+        []char: license "BSD-2-Clause OR CC0-1.0"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Monocypher — проверка фиксированной длины"
+            []char: summary "Криптографические операции, включая сравнение аутентификаторов фиксированного размера за постоянное время."
+            []char: operation "Сравнение двух 16-байтовых значений с различием в одном байте и проверка результата -1."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "Both regions contain at least 16 readable bytes; no C-string terminator semantics apply."
+        []char: condition01 "Both inputs are borrowed read-only; the comparison retains no pointer."
+    ---
+    Fixture:
+        []char: entry "capi_4413cc7f1b85b981"
+        []char: adapter "crypto\\crypto_verify16"
+        []char: call "crypto\\crypto_verify16"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "a"
+            []char: meaning "A readable 16-byte all-zero array."
+        argument01:
+            []char: name "b"
+            []char: meaning "A readable 16-byte array whose first byte is 1 and whose remaining bytes are zero."
+    ---
+    Examples:
+        usage:
+            c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962: a
+            c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962: b
+            return: int
+            run:
+                return: crypto\crypto_verify16(a := a; b := b)
+    ---
+    Tests:
+        []char: file "systems_monocypher.help.lm2"
+        []char: entry "C99Help_systems_monocypher\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_systems_monocypher\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Compare two 16-byte values differing in one byte and check the mismatch result -1."
+        behavior:
+            c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962: a
+            c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962: b
+            return: int
+            check:
+                c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962: input00_00 a
+                c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962: input00_01 b
+                int: actual00 C99Help_systems_monocypher\Examples\usage\run(a := input00_00; b := input00_01)
+                if: actual00 != (-1)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h"
+            int: line 70
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for crypto_verify16."
+            []char: sha256 "fcaf6ed771358bb4f40fba016f6518ae86ec02b1b877d2cc35ad92d3a26fd7b3"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.c"
+            int: line 144
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Maps nonzero differences to exactly -1 and equal data to zero."
+            []char: sha256 "f1f838cdd483bdebe0df0ff5c5ed60535e496f769c6a2f933ac4c0b114207123"
+        local002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.c"
+            int: line 160
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "ORs differences over all 16 bytes and applies the constant-time result mapping."
+            []char: sha256 "f1f838cdd483bdebe0df0ff5c5ed60535e496f769c6a2f933ac4c0b114207123"
+        upstream000:
+            []char: url "https://codeload.github.com/LoupVaillant/Monocypher/tar.gz/4.0.3"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

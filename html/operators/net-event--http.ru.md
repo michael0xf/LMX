@@ -12,7 +12,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Libevent | [Справка](../../docs/core_catalog/bindings/network_extra_libevent.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L10863) | Переносимая обработка событий и буферный ввод-вывод. evbuffer владеет очередью байтов независимо от сокета. |
+| Libevent | [Справка](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L7762) | Переносимая обработка событий и буферный ввод-вывод. evbuffer владеет очередью байтов независимо от сокета. |
 
 <a id="purpose-http"></a>
 ## HTTP-серверы и запросы
@@ -29,40 +29,578 @@ HTTP-сервер связывает адрес прослушивания с о
 | `cb`, `arg`, `cb_arg`, `function`, `argument` | Set_cb/gencb устанавливает обработчик запросов; bevcb создаёт bufferevent. Chunk callback сообщает отправку части ответа. Foreach вызывает function с argument для listeners. |
 | `methods`, `content_type`, `flags`, `max_body_size`, `timeout_in_secs`, `tv` | Methods — маска разрешённых HTTP-методов, content_type — MIME type по умолчанию. Max_body_size ограничивает байты тела, flags — режим сервера. Timeout задаётся секундами либо timeval. |
 
-- [`net\event\evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L11877) — Настроить HTTP-сервер на приём соединений через указанный сокет.
-- [`net\event\evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L11882) — Принять сокет как `evhttp_accept_socket()` и вернуть дескриптор для обращения к нему.
-- [`net\event\evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L14424) — Добавить псевдоним сервера в объект HTTP.
-- [`net\event\evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L14474) — Добавить виртуальный хост HTTP-серверу.
-- [`net\event\evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L14462) — Привязать HTTP-сервер к `evconnlistener` и получить `evhttp_bound_socket`.
-- [`net\event\evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L12436) — Привязать HTTP-сервер к указанным адресу и порту.
-- [`net\event\evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L12441) — Привязать сокет как `evhttp_bind_socket()` и вернуть дескриптор для обращения к нему.
-- [`net\event\evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L13839) — Получить исходный файловый дескриптор из `evhttp_bound_socket`.
-- [`net\event\evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L13829)
-- [`net\event\evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L14440) — Остановить приём HTTP-соединений через указанный сокет.
-- [`net\event\evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L13530) — Удалить callback указанного URI.
-- [`net\event\evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L11656) — Применить функцию из первого аргумента ко всем `evhttp_bound_sockets`, связанным с `http`.
-- [`net\event\evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L14413) — Освободить ранее созданный HTTP-сервер.
-- [`net\event\evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L13580) — Создать HTTP-сервер.
-- [`net\event\evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L14906)
-- [`net\event\evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L14911) — Извлечь аргументы из части запроса HTTP URI.
-- [`net\event\evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L14429) — Удалить псевдоним сервера из объекта HTTP.
-- [`net\event\evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L14496) — Удалить виртуальный хост HTTP-сервера.
-- [`net\event\evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L11393) — Отправить клиенту сообщение об ошибке в HTML.
-- [`net\event\evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L11452) — Отправить клиенту HTML-ответ.
-- [`net\event\evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L14727) — Отправить очередную часть продолжающегося ответа с передачей по частям.
-- [`net\event\evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L12678) — Отправить очередную часть продолжающегося ответа с передачей по частям.
-- [`net\event\evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L14701) — Завершить ответ с передачей по частям и при необходимости освободить запрос.
-- [`net\event\evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L11381) — Начать ответ с `Transfer-Encoding: chunked`.
-- [`net\event\evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L11915) — Задать HTTP-методы, запросы с которыми сервер принимает и передаёт пользовательским callback.
-- [`net\event\evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L11639) — Задать callback создания `bufferevent` для соединений объекта `evhttp`.
-- [`net\event\evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12691) — Задать callback указанного URI.
-- [`net\event\evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L14451) — Задать значение заголовка `Content-Type`, используемое, если заголовок не указан.
-- [`net\event\evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L11213) — Задать флаги соединения HTTP-сервера.
-- [`net\event\evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L11644) — Задать callback запросов, не обработанных специализированными callback.
-- [`net\event\evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L11893)
-- [`net\event\evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L11224) — Задать тайм-аут HTTP-запроса.
-- [`net\event\evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L14485) — Задать тайм-аут HTTP-запроса.
-- [`net\event\evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L11736)
+- [`net\event\evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L12060)
+
+  Makes an HTTP server accept connections on the specified socket.
+
+  **Результат:** 0 on success, -1 on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_accept_socket(http := input_http; fd := input_fd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L117) · [http.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L134)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5c55989ab83d6f48).
+
+- [`net\event\evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L12047)
+
+  Like evhttp_accept_socket(), but returns a handle for referencing the socket.
+
+  **Результат:** Handle for the socket on success, NULL on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_accept_socket_with_handle(http := input_http; fd := input_fd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L136) · [http.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L147)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5bb74b73b35094a2).
+
+- [`net\event\evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L12173)
+
+  Add a server alias to an http object. The http object can be a virtual host or the main server.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_add_server_alias(http := input_http; alias := input_alias)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L338) · [http.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L347)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2bd6e4f6532a56b5).
+
+- [`net\event\evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L12101)
+
+  Adds a virtual host to the http server.
+
+  **Результат:** 0 on success, -1 on failure
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_add_virtual_host(http := input_http; pattern := input_pattern; vhost := input_vhost)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L301) · [http.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L324)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bde3e99fb7c38eaa).
+
+- [`net\event\evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L12129)
+
+  The most low-level evhttp_bind/accept method: takes an evconnlistener, and returns an evhttp_bound_socket. The listener will be freed when the bound socket is freed.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_bind_listener(http := input_http; listener := input_listener)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L149) · [http.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L155)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eabf091a57387b23).
+
+- [`net\event\evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L12238)
+
+  Binds an HTTP server on the specified address and port.
+
+  **Результат:** 0 on success, -1 on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_bind_socket(http := input_http; address := input_address; port := input_port)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L88) · [http.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L101)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ca643d15856b170c).
+
+- [`net\event\evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L12223)
+
+  Like evhttp_bind_socket(), but returns a handle for referencing the socket.
+
+  **Результат:** Handle for the socket on success, NULL on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_bind_socket_with_handle(http := input_http; address := input_address; port := input_port)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L103) · [http.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L115)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a2a01e26d3708aa8).
+
+- [`net\event\evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L8945)
+
+  Get the raw file descriptor referenced by an evhttp_bound_socket.
+
+  **Результат:** the file descriptor used by the bound socket
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_bound_socket_get_fd(bound_socket := input_bound_socket)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L197) · [http.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L205)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d025311c594369c3).
+
+- [`net\event\evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L8955)
+
+  Return the listener used to implement a bound socket.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_bound_socket_get_listener(bound := input_bound)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L157) · [http.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L161)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c2a93e7f95d112a7).
+
+- [`net\event\evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L12072)
+
+  Makes an HTTP server stop accepting connections on the specified socket
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_del_accept_socket(http := input_http; bound_socket := input_bound_socket)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L177) · [http.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L195)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_30afa1f6ae05543a).
+
+- [`net\event\evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L12161)
+
+  Removes the callback for a specified URI
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_del_cb(arg1 := input_arg1; arg2 := input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L264) · [http.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L266)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1f3cd0042ad3460d).
+
+- [`net\event\evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L12278)
+
+  Applies the function specified in the first argument to all evhttp_bound_sockets associated with "http". The user must not attempt to free or remove any connections, sockets or listeners in the callback "function".
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_foreach_bound_socket(http := input_http; function := input_function; argument := input_argument)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L164) · [http.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L175)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c26ff7340a8e52d5).
+
+- [`net\event\evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L8909)
+
+  Free the previously created HTTP server.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_free(http := input_http)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L207) · [http.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L216)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a1c4b0d22b097ff1).
+
+- [`net\event\evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L8841)
+
+  Create a new HTTP server.
+
+  **Результат:** a pointer to a newly initialized evhttp server structure or NULL
+  on error
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_new(base := input_base)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L77) · [http.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L86)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_572f1648d8ca40a0).
+
+- [`net\event\evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L9416)
+
+  Helper function to parse out arguments in a query.
+
+  **Результат:** 0 on success, -1 on failure
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_parse_query(uri := input_uri; headers := input_headers)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L967) · [http.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L987)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2f15a2a0fee8a0fd).
+
+- [`net\event\evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L9424)
+
+  Helper function to parse out arguments from the query portion of an HTTP URI.
+
+  **Результат:** 0 on success, -1 on failure
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_parse_query_str(uri := input_uri; headers := input_headers)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L989) · [http.h:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1007)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f00fc103fd28b9a5).
+
+- [`net\event\evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L12180)
+
+  Remove a server alias from an http object.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_remove_server_alias(http := input_http; alias := input_alias)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L349) · [http.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L357)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f873a67c69bb23c7).
+
+- [`net\event\evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L8922)
+
+  Removes a virtual host from the http server.
+
+  **Результат:** 0 on success, -1 on failure
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_remove_virtual_host(http := input_http; vhost := input_vhost)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L327) · [http.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L336)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d307ed394366d75a).
+
+- [`net\event\evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L12478)
+
+  Send an HTML error message to the client.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_send_error(req := input_req; error := input_error; reason := input_reason)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.c:2962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L2962) · [http.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L392)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f7ca4e19496bb2a3).
+
+- [`net\event\evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L12537)
+
+  Send an HTML reply to the client.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_send_reply(req := input_req; code := input_code; reason := input_reason; databuf := input_databuf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L404) · [http.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L418)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ce9357ef813eeca1).
+
+- [`net\event\evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L12549)
+
+  Send another data chunk as part of an ongoing chunked reply.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_send_reply_chunk(req := input_req; databuf := input_databuf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L441) · [http.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L453)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6b835b94b91ad8ca).
+
+- [`net\event\evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L12506)
+
+  Send another data chunk as part of an ongoing chunked reply.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_send_reply_chunk_with_cb(arg1 := input_arg1; arg2 := input_arg2; cb := input_cb; arg := input_arg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L456) · [http.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L470)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d9e629ddcc3bd2c2).
+
+- [`net\event\evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L9105)
+
+  Complete a chunked reply, freeing the request as appropriate.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_send_reply_end(req := input_req)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L473) · [http.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L479)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cc453a7502d3306f).
+
+- [`net\event\evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L12464)
+
+  Initiate a reply that uses Transfer-Encoding chunked.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_send_reply_start(req := input_req; code := input_code; reason := input_reason)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L423) · [http.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L438)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0b514b3eebfc27a8).
+
+- [`net\event\evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L12033)
+
+  Sets the what HTTP methods are supported in requests accepted by this server, and passed to user callbacks.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_set_allowed_methods(http := input_http; methods := input_methods)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L237) · [http.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L249)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e82a6e52f1b029bd).
+
+- [`net\event\evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L12207)
+
+  Set a callback used to create new bufferevents for connections to a given evhttp object.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_set_bevcb(http := input_http; cb := input_cb; arg := input_arg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L283) · [http.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L298)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a859ef4368d5f671).
+
+- [`net\event\evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12148)
+
+  Set a callback for a specified URI
+
+  **Результат:** 0 on success, -1 if the callback existed already, -2 on failure
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_set_cb(http := input_http; path := input_path; cb := input_cb; cb_arg := input_cb_arg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L251) · [http.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L261)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_97eb7b36643214ec).
+
+- [`net\event\evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L12192)
+
+  Set the value to use for the Content-Type header when none was provided. If the content type string is NULL, the Content-Type header will not be automatically added.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_set_default_content_type(http := input_http; content_type := input_content_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L225) · [http.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L234)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2d1f2062c011cdc9).
+
+- [`net\event\evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12252)
+
+  Set connection flags for HTTP server.
+
+  **Результат:** 0 on success, otherwise non zero (for example if flag doesn't
+  supported).
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_set_flags(http := input_http; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L380) · [http.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L388)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5bee38a79ea80d33).
+
+- [`net\event\evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L12115)
+
+  Set a callback for all requests that are not caught by specific callbacks
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_set_gencb(http := input_http; cb := input_cb; arg := input_arg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L268) · [http.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L280)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e09ff1a1d859d314).
+
+- [`net\event\evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L12010)
+
+  XXX Document.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_set_max_body_size(http := input_http; max_body_size := input_max_body_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L221) · [http.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L223)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e0a60e7e1a88893c).
+
+- [`net\event\evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12263)
+
+  Set the timeout for an HTTP request.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_set_timeout(http := input_http; timeout_in_secs := input_timeout_in_secs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L359) · [http.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L366)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_65418e68c6f93782).
+
+- [`net\event\evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L12084)
+
+  Set the timeout for an HTTP request.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_set_timeout_tv(http := input_http; tv := input_tv)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L368) · [http.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L375)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_41f9e215b852c997).
+
+- [`net\event\evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L9402)
+
+  Start an HTTP server on the specified address and port
+
+  **Результат:** a pointer to a newly initialized evhttp server structure
+  or NULL on error
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_start(address := input_address; port := input_port)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.c:3872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L3872) · [http_compat.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http_compat.h#L52)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a77bb545a0e13832).
 
 ### URL и заголовки
 
@@ -74,42 +612,600 @@ HTTP-сервер связывает адрес прослушивания с о
 | `uri`, `source_uri`, `str`, `html`, `flags`, `fragment`, `host`, `path`, `port`, `query`, `scheme`, `userinfo` | Parse читает source_uri и создаёт URI object; setters записывают соответствующие части. Encode/decode читает текст uri/str, htmlescape — html. Flags управляет обработкой URI. |
 | `buf`, `limit`, `decode_plus`, `size_out`, `size`, `space_to_plus` | Join записывает URI в buf ёмкостью limit байтов. Decode_plus разрешает преобразование «+» в пробел; size_out получает длину результата. Encode читает size байтов и при space_to_plus кодирует пробел как «+». |
 
-- [`net\event\evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L14393) — Добавить заголовок к существующему списку заголовков.
-- [`net\event\evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L14365) — Удалить все заголовки из списка.
-- [`net\event\evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L11855)
-- [`net\event\evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L14844)
-- [`net\event\evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L14779) — Закодировать строку для включения в URI.
-- [`net\event\evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L14376) — Найти значение заголовка.
-- [`net\event\evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L14403) — Экранировать специальные символы строки сущностями HTML.
-- [`net\event\evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L14381) — Удалить заголовок из списка.
-- [`net\event\evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L14646)
-- [`net\event\evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L14661)
-- [`net\event\evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L14671)
-- [`net\event\evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L14686)
-- [`net\event\evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L11493) — Зарегистрировать callback дополнительного разбора заголовков запроса.
-- [`net\event\evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L11904)
-- [`net\event\evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L14849) — Освободить всю память разобранного URI.
-- [`net\event\evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L14854)
-- [`net\event\evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L14859)
-- [`net\event\evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L14864)
-- [`net\event\evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L14869)
-- [`net\event\evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L14874)
-- [`net\event\evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L14879)
-- [`net\event\evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L14884)
-- [`net\event\evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L12850) — Соединить разобранные части URI в URI-reference.
-- [`net\event\evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L13239)
-- [`net\event\evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L14757) — Эквивалент `evhttp_uri_parse_with_flags(source_uri, 0)`.
-- [`net\event\evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L13152) — Разобрать URI-reference по RFC3986.
-- [`net\event\evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13163) — Изменить флаги указанного URI.
-- [`net\event\evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L14895) — Задать фрагмент `evhttp_uri` либо очистить его при `fragment == NULL`.
-- [`net\event\evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L14922) — Задать узел `evhttp_uri` либо очистить его при `host == NULL`.
-- [`net\event\evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L14933) — Задать путь `evhttp_uri` либо очистить его при `path == NULL`.
-- [`net\event\evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L11279) — Задать порт `evhttp_uri` либо очистить его при `port == -1`.
-- [`net\event\evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L14944) — Задать часть запроса `evhttp_uri` либо очистить её при `query == NULL`.
-- [`net\event\evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L14955) — Задать схему `evhttp_uri` либо очистить её при `scheme == NULL`.
-- [`net\event\evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L14966) — Задать `userinfo` в `evhttp_uri` или очистить его, если `userinfo==NULL`.
-- [`net\event\evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L11405) — Декодировать строку с URI-экранированием или параметр HTTP.
-- [`net\event\evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L11952) — Кодировать URI как `evhttp_encode_uri`; при неотрицательном `size` использовать ровно `size` байтов строки.
+- [`net\event\evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L12727)
+
+  Adds a header to a list of existing headers.
+
+  **Результат:** 0 on success, -1  otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_add_header(headers := input_headers; key := input_key; value := input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L877) · [http.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L887)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a9bcb9001b826de8).
+
+- [`net\event\evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L9125)
+
+  Removes all headers from the header list.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_clear_headers(headers := input_headers)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L889) · [http.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L895)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c8d397bf731d9387).
+
+- [`net\event\evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L12299)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_set_max_headers_size(evcon := input_evcon; new_max_headers_size := input_new_max_headers_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L705)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ba1410d6e7124574).
+
+- [`net\event\evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L7960)
+
+  Helper function to sort of decode a URI-encoded string. Unlike evhttp_uridecode, it decodes all plus characters that appear _after_ the first question mark character, but no plusses that occur before. This is not a good way to decode URIs in whole or in part.
+
+  **Результат:** a newly allocated unencoded URI or NULL on failure
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_decode_uri(uri := input_uri)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.c:3369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L3369) · [http.h:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L931)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_aca1b0c41c18e394).
+
+- [`net\event\evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L7947)
+
+  Helper function to encode a string for inclusion in a URI. All characters are replaced by their hex-escaped (%22) equivalents, except for characters explicitly unreserved by RFC3986 -- that is, ASCII alphanumeric characters, hyphen, dot, underscore, and tilde.
+
+  **Результат:** a newly allocated URI-encoded string or NULL on failure
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_encode_uri(str := input_str)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L900) · [http.h:912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L912)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7c8a493b0c15e0d6).
+
+- [`net\event\evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L9630)
+
+  Finds the value belonging to a header.
+
+  **Результат:** a pointer to the value for the header or NULL if the header
+  could not be found.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_find_header(headers := input_headers; key := input_key)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L853) · [http.h:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L863)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e69be39f4123204a).
+
+- [`net\event\evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L7900)
+
+  Escape HTML character entities in a string.
+
+  **Результат:** an escaped HTML string or NULL on error
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_htmlescape(html := input_html)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.c:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L262) · [http.h:1009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1009)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4ab9d71eac35d880).
+
+- [`net\event\evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L12711)
+
+  Removes a header from a list of existing headers.
+
+  **Результат:** 0 if the header was removed, -1  otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_remove_header(headers := input_headers; key := input_key)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.c:1961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L1961) · [http.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L866)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fb1a937be8260ae5).
+
+- [`net\event\evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L8149)
+
+  Returns the request URI (parsed)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_get_evhttp_uri(req := input_req)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L820) · [http.h:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L822)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c29a56ba008f85b1).
+
+- [`net\event\evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L9062)
+
+  Returns the input headers
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_get_input_headers(req := input_req)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.c:4355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4355) · [http.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L832)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_70426f64163af811).
+
+- [`net\event\evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L9068)
+
+  Returns the output headers
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_get_output_headers(req := input_req)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.c:4361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4361) · [http.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L835)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ea263fd03fca2bf0).
+
+- [`net\event\evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L8139)
+
+  Returns the request URI
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_get_uri(req := input_req)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.c:4281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4281) · [http.h:817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L817)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_31fd7fe4a4d98f33).
+
+- [`net\event\evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L12576)
+
+  Register callback for additional parsing of request headers.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_set_header_cb(arg1 := input_arg1; cb := input_cb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L559) · [http.h:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L566)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_dde82ef222567dd0).
+
+- [`net\event\evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L12021)
+
+  XXX Document.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_set_max_headers_size(http := input_http; max_headers_size := input_max_headers_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L218) · [http.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L220)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0bd1651f57b30cb7).
+
+- [`net\event\evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L9115)
+
+  Free all memory allocated for a parsed uri. Only use this for URIs generated by evhttp_uri_parse.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_free(uri := input_uri)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1162) · [http.h:1170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1170)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d5b4aa672cefdbaa).
+
+- [`net\event\evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L8169)
+
+  Return the fragment part of an evhttp_uri (excluding the leading "#"), or NULL if it has no fragment set
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_get_fragment(uri := input_uri)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1070) · [http.h:1073](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1073)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2945dc244802ed8d).
+
+- [`net\event\evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L8177)
+
+  Return the host part of an evhttp_uri, or NULL if it has no host set. The host may either be a regular hostname (conforming to the RFC 3986 "regname" production), or an IPv4 address, or the empty string, or a bracketed IPv6 address, or a bracketed 'IP-Future' address.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_get_host(uri := input_uri)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1046) · [http.h:1059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1059)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6dbd4c370c500b40).
+
+- [`net\event\evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L8183)
+
+  Return the path part of an evhttp_uri, or NULL if it has no path set
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_get_path(uri := input_uri)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1063) · [http.h:1065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1065)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8c22f772b9cd6324).
+
+- [`net\event\evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L8212)
+
+  Return the port part of an evhttp_uri, or -1 if there is no port set.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_get_port(uri := input_uri)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1060) · [http.h:1062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1062)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_584bc9543b27f114).
+
+- [`net\event\evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L8189)
+
+  Return the query part of an evhttp_uri (excluding the leading "?"), or NULL if it has no query set
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_get_query(uri := input_uri)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1066) · [http.h:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1069)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b9de77590c65db88).
+
+- [`net\event\evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L8196)
+
+  Return the scheme of an evhttp_uri, or NULL if there is no scheme has been set and the evhttp_uri contains a Relative-Ref.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_get_scheme(uri := input_uri)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1036) · [http.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1039)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_275ad9585942f592).
+
+- [`net\event\evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L8202)
+
+  Return the userinfo part of an evhttp_uri, or NULL if it has no userinfo set.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_get_userinfo(uri := input_uri)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1040) · [http.h:1045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1045)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6b7d430b789b8bb9).
+
+- [`net\event\evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L12685)
+
+  Join together the uri parts from parsed data to form a URI-Reference.
+
+  **Результат:** an joined uri as string or NULL on error
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_join(uri := input_uri; buf := input_buf; limit := input_limit)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1172) · [http.h:1186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1186)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_11e6c46eaa259ebc).
+
+- [`net\event\evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L13337)
+
+  Return a new empty evhttp_uri with no fields set.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_new()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  Источник: [http.h:1023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1023) · [http.h:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1027)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c3055195b88196ac).
+
+- [`net\event\evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L7921)
+
+  Alias for evhttp_uri_parse_with_flags(source_uri, 0)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_parse(source_uri := input_source_uri)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1158) · [http.h:1160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1160)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9194d51498631c40).
+
+- [`net\event\evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L9577)
+
+  Helper function to parse a URI-Reference as specified by RFC3986.
+
+  **Результат:** uri container to hold parsed data, or NULL if there is error
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_parse_with_flags(source_uri := input_source_uri; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1106) · [http.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1141)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3e8b8c34c2a5ef50).
+
+- [`net\event\evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12697)
+
+  Changes the flags set on a given URI. See EVHTTP_URI_* for a list of flags.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_set_flags(uri := input_uri; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1029) · [http.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1034)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_95e8edce9deafbc9).
+
+- [`net\event\evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L12590)
+
+  Set the fragment of an evhttp_uri, or clear the fragment if fragment==NULL. The fragment should not include a leading "#". Returns 0 on success, -1 if fragment is not well-formed.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_set_fragment(uri := input_uri; fragment := input_fragment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1100) · [http.h:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1104)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c8592880e75d0027).
+
+- [`net\event\evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L12603)
+
+  Set the host of an evhttp_uri, or clear the host if host==NULL. Returns 0 on success, -1 if host is not well-formed.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_set_host(uri := input_uri; host := input_host)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1083) · [http.h:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1086)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_32a14deeb59b959d).
+
+- [`net\event\evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L12616)
+
+  Set the path of an evhttp_uri, or clear the path if path==NULL. Returns 0 on success, -1 if path is not well-formed.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_set_path(uri := input_uri; path := input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1091) · [http.h:1094](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1094)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_63284acaba0f8d5d).
+
+- [`net\event\evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L12669)
+
+  Set the port of an evhttp_uri, or clear the port if port==-1. Returns 0 on success, -1 if port is not well-formed.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_set_port(uri := input_uri; port := input_port)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1087) · [http.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1090)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0db2fd4182333b1e).
+
+- [`net\event\evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L12629)
+
+  Set the query of an evhttp_uri, or clear the query if query==NULL. The query should not include a leading "?". Returns 0 on success, -1 if query is not well-formed.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_set_query(uri := input_uri; query := input_query)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1095) · [http.h:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1099)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fe2099d9698240ab).
+
+- [`net\event\evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L12642)
+
+  Set the scheme of an evhttp_uri, or clear the scheme if scheme==NULL. Returns 0 on success, -1 if scheme is not well-formed.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_set_scheme(uri := input_uri; scheme := input_scheme)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1075) · [http.h:1078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1078)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_913eed7aff7d782a).
+
+- [`net\event\evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L12655)
+
+  Set the userinfo of an evhttp_uri, or clear the userinfo if userinfo==NULL. Returns 0 on success, -1 if userinfo is not well-formed.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uri_set_userinfo(uri := input_uri; userinfo := input_userinfo)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:1079](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1079) · [http.h:1082](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1082)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_55ef37ee5d4da2b6).
+
+- [`net\event\evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L9536)
+
+  Helper function to decode a URI-escaped string or HTTP parameter.
+
+  **Результат:** a newly allocated unencoded URI or NULL on failure
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uridecode(uri := input_uri; decode_plus := input_decode_plus; size_out := input_size_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L948) · [http.h:964](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L964)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d3fad805c50bd30e).
+
+- [`net\event\evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L9375)
+
+  As evhttp_encode_uri, but if 'size' is nonnegative, treat the string as being 'size' bytes long. This allows you to encode strings that may contain 0-valued bytes.
+
+  **Результат:** a newly allocate URI-encoded string, or NULL on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_uriencode(str := input_str; size := input_size; space_to_plus := input_space_to_plus)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.c:3271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L3271) · [http.h:914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L914)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_552fcee1a0970684).
 
 ### Объекты соединения и запроса
 
@@ -121,42 +1217,605 @@ HTTP-сервер связывает адрес прослушивания с о
 | `req`, `type`, `uri`, `cb`, `arg`, `cbarg`, `cb_arg` | Req — запрос, type/uri задаёт HTTP-метод и путь. Cb с arg/cbarg/cb_arg обрабатывает завершение запроса, chunk, ошибку или закрытие соединения — по setter. |
 | `tv`, `timeout_in_secs`, `retry_max`, `new_max_body_size` | Timeout задаётся timeval либо целыми секундами. Initial_retry_tv задаёт исходную задержку повтора, retry_max — предел повторов. New_max_body_size ограничивает тело в байтах. |
 
-- [`net\event\evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L14621) — Отменить ожидающий HTTP-запрос.
-- [`net\event\evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L12543) — Создать объект соединения для HTTP-запросов.
-- [`net\event\evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L12528) — Создать объект соединения для HTTP-запросов.
-- [`net\event\evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L14238) — Освободить HTTP-соединение.
-- [`net\event\evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L14243) — Отказаться от владения указанным объектом соединения.
-- [`net\event\evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L14248) — Получить удалённый адрес соединения из `getpeername()` или сервера имён.
-- [`net\event\evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L14626)
-- [`net\event\evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L14253)
-- [`net\event\evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L14281) — Получить удалённые адрес и порт соединения.
-- [`net\event\evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L14258)
-- [`net\event\evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L11731)
-- [`net\event\evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L14292)
-- [`net\event\evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L11627) — Задать callback закрытия соединения.
-- [`net\event\evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L11158) — Задать предпочитаемое семейство адресов для DNS-запросов.
-- [`net\event\evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L11169)
-- [`net\event\evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L14303) — Задать задержку перед повторной отправкой запросов через это соединение.
-- [`net\event\evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L14269) — Задать локальный IP-адрес для HTTP-соединений.
-- [`net\event\evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L11866) — Задать локальный порт для HTTP-соединений.
-- [`net\event\evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L11844)
-- [`net\event\evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L11180) — Задать максимальное число повторов для соединения; `-1` разрешает неограниченные повторы.
-- [`net\event\evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L11191) — Задать тайм-аут событий этого соединения в секундах.
-- [`net\event\evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L14308) — Задать тайм-аут событий этого соединения.
-- [`net\event\evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L12571) — Выполнить HTTP-запрос по указанному соединению.
-- [`net\event\evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L14631) — Освободить объект запроса и удалить связанные события.
-- [`net\event\evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L14636)
-- [`net\event\evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L14641)
-- [`net\event\evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L14651)
-- [`net\event\evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L14656)
-- [`net\event\evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L14666)
-- [`net\event\evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L14676)
-- [`net\event\evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L14681)
-- [`net\event\evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L14691)
-- [`net\event\evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L10977) — Создать объект запроса для последующего заполнения параметрами.
-- [`net\event\evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L14696) — Принять владение объектом запроса.
-- [`net\event\evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L11488) — Включить доставку частей ответа запрашивающей стороне.
-- [`net\event\evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L11477) — Задать callback ошибок.
-- [`net\event\evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L11680) — Задать callback завершения запроса функции `evhttp_send_*`.
+- [`net\event\evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L9087)
+
+  Cancels a pending HTTP request.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_cancel_request(req := input_req)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L796) · [http.h:810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L810)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_dd8499459c0f7981).
+
+- [`net\event\evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L11720)
+
+  Create and return a connection object that can be used to for making HTTP requests. The connection object tries to resolve address and establish the connection when it is given an http request object.
+
+  **Результат:** an evhttp_connection object that can be used for making requests or
+  NULL on error
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_base_bufferevent_new(base := input_base; dnsbase := input_dnsbase; bev := input_bev; address := input_address; port := input_port)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L507) · [http.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L524)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_93388c2d02ca7f83).
+
+- [`net\event\evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L11740)
+
+  Create and return a connection object that can be used to for making HTTP requests. The connection object tries to resolve address and establish the connection when it is given an http request object.
+
+  **Результат:** an evhttp_connection object that can be used for making requests or
+  NULL on error
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_base_new(base := input_base; dnsbase := input_dnsbase; address := input_address; port := input_port)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L631) · [http.h:645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L645)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b1371f0f91385957).
+
+- [`net\event\evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L8997)
+
+  Frees an http connection
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_free(evcon := input_evcon)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.c:1225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L1225) · [http.h:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L712)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_dfc597a067da642c).
+
+- [`net\event\evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L9003)
+
+  Disowns a given connection object
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_free_on_completion(evcon := input_evcon)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L716) · [http.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L722)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6e39fed00f6fbf29).
+
+- [`net\event\evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L8968)
+
+  Get the remote address associated with this connection. extracted from getpeername() OR from nameserver.
+
+  **Результат:** NULL if getpeername() return non success,
+  or connection is not connected,
+  otherwise it return pointer to struct sockaddr_storage
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_get_addr(evcon := input_evcon)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L768) · [http.h:776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L776)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bea85a12ccce48b0).
+
+- [`net\event\evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L9013)
+
+  Returns the underlying event_base for this connection
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_get_base(req := input_req)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L698) · [http.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L702)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b82018826c2951d6).
+
+- [`net\event\evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L8978)
+
+  Return the bufferevent that an evhttp_connection is using.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_get_bufferevent(evcon := input_evcon)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L527) · [http.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L531)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7ee680783acce6ab).
+
+- [`net\event\evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L12384)
+
+  Get the remote address and port associated with this connection.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_get_peer(evcon := input_evcon; address := input_address; port := input_port)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L763) · [http.h:765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L765)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8aad19b3b26eaf43).
+
+- [`net\event\evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L8988)
+
+  Return the HTTP server associated with this connection, or NULL.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_get_server(evcon := input_evcon)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L533) · [http.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L537)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_002082a19f16e198).
+
+- [`net\event\evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L9389)
+
+  A connection object that can be used to for making HTTP requests. The connection object tries to establish the connection when it is given an http request object.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_new(address := input_address; port := input_port)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.c:2528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L2528) · [http_compat.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http_compat.h#L65)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a226a6613f60cb53).
+
+- [`net\event\evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L12415)
+
+  Associates an event base with the connection - can only be called on a freshly created connection object that has not been used yet.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_set_base(evcon := input_evcon; base := input_base)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http_compat.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http_compat.h#L76) · [http_compat.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http_compat.h#L83)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_454bed15c66250e1).
+
+- [`net\event\evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L12450)
+
+  Set a callback for connection close.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_set_closecb(evcon := input_evcon; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L758) · [http.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L760)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_efeeccb38c2a0cf7).
+
+- [`net\event\evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L12323)
+
+  Set family hint for DNS requests.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_set_family(evcon := input_evcon; family := input_family)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L649) · [http.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L653)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_895c80bc392058f9).
+
+- [`net\event\evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12336)
+
+  Set connection flags.
+
+  **Результат:** 0 on success, otherwise non zero (for example if flag doesn't
+  supported).
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_set_flags(evcon := input_evcon; flags := input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L666) · [http.h:674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L674)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b82ff23275d63f4c).
+
+- [`net\event\evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L12429)
+
+  Sets the delay before retrying requests on this connection. This is only used if evhttp_connection_set_retries is used to make the number of retries at least one. Each retry after the first is twice as long as the one before it.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_set_initial_retry_tv(evcon := input_evcon; tv := input_tv)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L745) · [http.h:750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L750)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_357fefcb26579f06).
+
+- [`net\event\evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L12370)
+
+  sets the ip address from which http connections are made
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_set_local_address(evcon := input_evcon; address := input_address)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L724) · [http.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L726)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_35271eff872f1dc9).
+
+- [`net\event\evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L12311)
+
+  sets the local port from which http connections are made
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_set_local_port(evcon := input_evcon; port := input_port)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L729) · [http.h:731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L731)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0399a7df95b2ea8f).
+
+- [`net\event\evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L12289)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_set_max_body_size(evcon := input_evcon; new_max_body_size := input_new_max_body_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L709)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1d8a18a8801fe72a).
+
+- [`net\event\evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L12347)
+
+  Sets the retry limit for this connection - -1 repeats indefinitely
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_set_retries(evcon := input_evcon; retry_max := input_retry_max)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L753) · [http.h:755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L755)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0800f58d49cee447).
+
+- [`net\event\evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12358)
+
+  Sets the timeout in seconds for events related to this connection
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_set_timeout(evcon := input_evcon; timeout_in_secs := input_timeout_in_secs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L734) · [http.h:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L736)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f92bcee24dbc9359).
+
+- [`net\event\evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L12436)
+
+  Sets the timeout for events related to this connection. Takes a struct timeval.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_connection_set_timeout_tv(evcon := input_evcon; tv := input_tv)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L739) · [http.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L742)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_dcb9ed19dc55d4f7).
+
+- [`net\event\evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L12402)
+
+  Make an HTTP request over the specified connection.
+
+  **Результат:** 0 on success, -1 on failure
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_make_request(evcon := input_evcon; req := input_req; type := input_type; uri := input_uri)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.c:2807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L2807) · [http.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L778)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6955299b877232a1).
+
+- [`net\event\evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L9093)
+
+  Frees the request object and removes associated events.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_free(req := input_req)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L627) · [http.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L629)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_01da5910a3d4e38f).
+
+- [`net\event\evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L8124)
+
+  Returns the request command
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_get_command(req := input_req)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L823) · [http.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L825)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_43b8199b89b4be7e).
+
+- [`net\event\evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L9052)
+
+  Returns the connection object associated with the request or NULL
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_get_connection(req := input_req)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L689) · [http.h:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L696)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_01e221f9c5152015).
+
+- [`net\event\evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L9026)
+
+  Returns the host associated with the request. If a client sends an absolute URI, the host part of that is preferred. Otherwise, the input headers are searched for a Host: header. NULL is returned if no absolute URI or Host: header is provided.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_get_host(req := input_req)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L844) · [http.h:849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L849)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cfb17dc50d213332).
+
+- [`net\event\evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L9036)
+
+  Returns the input buffer
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_get_input_buffer(req := input_req)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.c:4367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4367) · [http.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L838)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4016acbccf745e1a).
+
+- [`net\event\evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L9042)
+
+  Returns the output buffer
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_get_output_buffer(req := input_req)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.c:4373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4373) · [http.h:841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L841)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4e94d138804d657e).
+
+- [`net\event\evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L8158)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_get_response_code(req := input_req)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L828)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f5b1db26f13cd9cc).
+
+- [`net\event\evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L8133)
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_get_response_code_line(req := input_req)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L830)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_152274f7869665cd).
+
+- [`net\event\evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L9078)
+
+  Returns 1 if the request is owned by the user
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_is_owned(req := input_req)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L685) · [http.h:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L687)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eb45204751b91773).
+
+- [`net\event\evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L12974)
+
+  Creates a new request object that needs to be filled in with the request parameters. The callback is executed when the request completed or an error occurred.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_new(cb := input_cb; arg := input_arg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.c:4140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4140) · [http.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L539)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eeac49bf6df4d820).
+
+- [`net\event\evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L9099)
+
+  Takes ownership of the request object
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_own(req := input_req)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L677) · [http.h:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L683)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2c53daff04bab4c5).
+
+- [`net\event\evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L12563)
+
+  Enable delivery of chunks to requestor.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_set_chunked_cb(arg1 := input_arg1; cb := input_cb)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L548) · [http.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L556)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0664615b530cd24e).
+
+- [`net\event\evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L12490)
+
+  Set a callback for errors
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_set_error_cb(arg1 := input_arg1; arg2 := input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L600) · [http.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L608)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ec08f0282f0c5a54).
+
+- [`net\event\evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L12521)
+
+  Set a callback to be called on request completion of evhttp_send_* function.
+
+  **Форма вызова:**
+
+  ```lm2
+  net\event\libevent\evhttp_request_set_on_complete_cb(req := input_req; cb := input_cb; cb_arg := input_cb_arg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [http.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L611) · [http.h:624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L624)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_01f61cd6724b1a3a).
 
 [Все группы операторов](../operators.ru.md) · [Сетевые события](net-event.ru.md)

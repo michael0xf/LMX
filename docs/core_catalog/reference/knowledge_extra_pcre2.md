@@ -1,8 +1,8 @@
 # knowledge_extra:pcre2
 
-[Первичный LMX-каталог](../catalog/knowledge_extra_pcre2.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Исходные декларации](../bindings/source/catalog/knowledge_extra_pcre2.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [text\regex](../bindings/text.lm2#L4411).
+Адаптеры: [text\regex](../bindings/text.lm2#L3631).
 
 Версия: `10.49`.
 Записей: **255**; кандидатов вызова: **241**; scalar prototypes: **0**.
@@ -17,9 +17,8 @@ CMake: `LMX::pcre2`, `LMX::pcre2_posix`.
 | function | 241 |
 | function_macro | 3 |
 
-Имена легко искать в секции `Entries`; первый элемент вложенного `spec` даёт индекс полной C-сигнатуры в `Signatures` (таблицы сгруппированы по 32 записи; формула поиска описана в формате). Все исходные позиции и варианты сохранены. Компонентные таблицы являются DATA, а не аргументами callable. Статус LMX runtime: `NOT_RUN`.
+[Справка по методам](../bindings/help/knowledge_extra_pcre2.md) содержит аргументы, описание, форму вызова и источники. Методы используют точные нативные типы и непосредственно вызывают `c.*`; исходная опись служит генерации и проверке происхождения. Доступность выбранного C-заголовка, профиля и реализации проверяется при сборке потребителя. Статус полного исполнения LMX: `NOT_RUN`.
 
-Для одной функции: `python3 tools/build_c_catalog.py --catalog-root . --emit-shim <capi_id> --shim-output /tmp/lmx_one.c` (из `docs/core_catalog`).
 
 ## Типизированные черновики 2026-11-29
 

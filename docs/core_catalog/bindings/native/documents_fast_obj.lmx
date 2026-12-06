@@ -1,0 +1,57 @@
+C99Native_documents_fast_obj:
+    []char: component "documents:fast_obj"
+    Types:
+        lmx_documents_fast_obj_readonly_char_e97410b82a:
+            []char: source "const char *"
+            []char: role "parameter"
+        lmx_documents_fast_obj_readonly_fastObjCallbacks_8af222888f:
+            []char: source "const fastObjCallbacks *"
+            []char: role "parameter"
+    Entries:
+        capi_9b483bfca972ec7c:
+            []char: symbol "fast_obj_destroy"
+            []char: header "fast_obj.h"
+            []char: signature "void fast_obj_destroy ( fastObjMesh * mesh )"
+            []char: source "third_party/lmx_c99_compact/vendor/fast_obj/fast_obj.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 177
+            Conditions:
+                []char: item0 "ifndef FAST_OBJ_HDR"
+            Targets:
+                []char: item0 "LMX::fast_obj"
+        capi_41fe1c6e5be4d9fe:
+            []char: symbol "fast_obj_read"
+            []char: header "fast_obj.h"
+            []char: signature "fastObjMesh * fast_obj_read ( const char * path )"
+            []char: source "third_party/lmx_c99_compact/vendor/fast_obj/fast_obj.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fastObjMesh *"
+            size_t: line 175
+            Aliases:
+                []char: item0 "lmx_documents_fast_obj_readonly_char_e97410b82a"
+            Conditions:
+                []char: item0 "ifndef FAST_OBJ_HDR"
+            Targets:
+                []char: item0 "LMX::fast_obj"
+        capi_5849ffce6b154bdf:
+            []char: symbol "fast_obj_read_with_callbacks"
+            []char: header "fast_obj.h"
+            []char: signature "fastObjMesh * fast_obj_read_with_callbacks ( const char * path , const fastObjCallbacks * callbacks , void * user_data )"
+            []char: source "third_party/lmx_c99_compact/vendor/fast_obj/fast_obj.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "fastObjMesh *"
+            size_t: line 176
+            Aliases:
+                []char: item0 "lmx_documents_fast_obj_readonly_char_e97410b82a"
+                []char: item1 "lmx_documents_fast_obj_readonly_fastObjCallbacks_8af222888f"
+            Conditions:
+                []char: item0 "ifndef FAST_OBJ_HDR"
+            Targets:
+                []char: item0 "LMX::fast_obj"

@@ -1,0 +1,84 @@
+C99Help_network_extra_mdns:
+    int: formatVersion 2
+    []char: language "en"
+    []char: component "network_extra:mdns"
+    []char: revision "2026-12-06"
+    []char: adapterFile "net.lm2"
+    []char: nativeFile "native/network_extra_mdns.lmx"
+    []char: methodGuide "help/network_extra_mdns.md#method-capi_37a84d2fbf02d1ca"
+    Brief:
+        []char: title "mdns: decode a wire integer"
+        []char: summary "Multicast DNS packet helpers use network byte order and provide unaligned-safe fixed-width reads."
+        []char: operation "Decode the two DNS wire bytes 0x12, 0x34 as the integer 4660."
+        []char: nativeSymbol "mdns_ntohs"
+        []char: cDeclaration "static inline uint16_t mdns_ntohs ( const void * data )"
+        []char: nativeResult "uint16_t"
+        []char: resultModel "c.uint16_t"
+        []char: adapterResult "c.uint16_t"
+        []char: version "snapshot a569c4759bd4"
+        []char: license "Unlicense"
+        []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "mdns — чтение целого из пакета"
+            []char: summary "Операции пакетов Multicast DNS используют сетевой порядок байтов и безопасно читают значения фиксированной ширины без требования выравнивания."
+            []char: operation "Чтение DNS-байтов 0x12, 0x34 как целого 4660."
+    ---
+    Requirements:
+        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char: condition00 "The input region remains readable for the call and is not retained or modified."
+    ---
+    Fixture:
+        []char: entry "capi_37a84d2fbf02d1ca"
+        []char: adapter "net\\discovery\\mdns_ntohs"
+        []char: call "net\\discovery\\mdns_ntohs"
+        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        argument00:
+            []char: name "data"
+            []char: meaning "An admitted readable two-byte region containing 18 then 52; this pointer need not be aligned to uint16_t."
+    ---
+    Examples:
+        usage:
+            c.lmx_network_extra_mdns_readonly_void_1a744a92d1: data
+            return: c.uint16_t
+            run:
+                return: net\discovery\mdns_ntohs(data := data)
+    ---
+    Tests:
+        []char: file "network_extra_mdns.help.lm2"
+        []char: entry "C99Help_network_extra_mdns\\Tests\\behavior\\check"
+        []char: exampleEntry "C99Help_network_extra_mdns\\Examples\\usage\\run"
+        []char: status "NOT_RUN"
+        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        []char: oracle "Decode the two DNS wire bytes 0x12, 0x34 as the integer 4660."
+        behavior:
+            c.lmx_network_extra_mdns_readonly_void_1a744a92d1: data
+            return: int
+            check:
+                c.lmx_network_extra_mdns_readonly_void_1a744a92d1: input00_00 data
+                c.uint16_t: actual00 C99Help_network_extra_mdns\Examples\usage\run(data := input00_00)
+                if: actual00 != (4660)
+                    return: 0
+                return: 1
+    ---
+    Sources:
+        local000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            int: line 359
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Pinned declaration for mdns_ntohs."
+            []char: sha256 "e4ea21d627178f6b5501a608aceccd0cd6ac4e9f20922d42c0de140468479405"
+        local001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            int: line 359
+            []char: role "Source of this example and its expected behavior; not the LMX test entry."
+            []char: note "Copies two bytes into an aligned uint16_t before ntohs; the result is host-endian 0x1234."
+            []char: sha256 "e4ea21d627178f6b5501a608aceccd0cd6ac4e9f20922d42c0de140468479405"
+        upstream000:
+            []char: url "https://github.com/mjansson/mdns"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        upstream001:
+            []char: url "https://codeload.github.com/mjansson/mdns/tar.gz/a569c4759bd47e0f2a7bfc4d4c19620445782806"
+            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

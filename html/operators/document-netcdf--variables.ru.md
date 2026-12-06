@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L75714) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
-| PnetCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L84068) | Параллельный NetCDF предоставляет метаданные научных массивов и ввод-вывод через файловые дескрипторы с поддержкой MPI. |
+| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L63547) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
+| PnetCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L72604) | Параллельный NetCDF предоставляет метаданные научных массивов и ввод-вывод через файловые дескрипторы с поддержкой MPI. |
 
 <a id="purpose-variables"></a>
 ## Описание переменных
@@ -28,94 +28,514 @@
 | `dimidsp`, `ndims`, `ndimsp`, `dimids` | Измерение и его длина; переменная получает массив dimids из ndims элементов. Include_parents включает измерения родительских групп в запрос. |
 | `varidp`, `dimidsp`, `xtypep`, `ndimsp`, `nattsp`, `nvars`, `varids` | Результаты поиска/описания переменной: ID, тип, размерности и число атрибутов; varids/nvars возвращают перечень переменных. |
 
-- [`document\netcdf\NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L76141)
-- [`document\netcdf\NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L79160)
-- [`document\netcdf\NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L77125)
-- [`document\netcdf\cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L85588)
-- [`document\netcdf\nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L79165)
-- [`document\netcdf\nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L78466)
-- [`document\netcdf\nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L79309)
-- [`document\netcdf\nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L79345)
-- [`document\netcdf\nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L77135)
-- [`document\netcdf\nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L77162)
-- [`document\netcdf\nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L77174)
-- [`document\netcdf\nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L77268)
-- [`document\netcdf\nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L77140)
-- [`document\netcdf\ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L89731)
-- [`document\netcdf\ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L88668)
-- [`document\netcdf\ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L89814)
-- [`document\netcdf\ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L84949)
-- [`document\netcdf\ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L84966)
-- [`document\netcdf\ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L84978)
-- [`document\netcdf\ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L85129)
-- [`document\netcdf\ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L84954)
+- [`document\netcdf\NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70831)
+
+  Not implemented for a dispatch table.
+
+  **Результат:** ::NC_ENOTNC4 Not implemented for a dispatch table.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\NC_NOTNC4_inq_varids(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dnotnc4.c:659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L659) · [netcdf_dispatch.h.in:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L227)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_869a5ee4046bb2bc).
+
+- [`document\netcdf\NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L64744)
+
+  Not allowed for read-only access.
+
+  **Результат:** ::NC_EPERM Not allowed.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\NC_RO_def_var(ncid := input_ncid; name := input_name; xtype := input_xtype; ndims := input_ndims; dimidsp := input_dimidsp; varidp := input_varidp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dreadonly.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L100) · [netcdf_dispatch.h.in:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L176)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a9ce9e32baddc26f).
+
+- [`document\netcdf\NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66510)
+
+  Not allowed for read-only access.
+
+  **Результат:** ::NC_EPERM Not allowed.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\NC_RO_rename_var(ncid := input_ncid; varid := input_varid; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dreadonly.c:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L138) · [netcdf_dispatch.h.in:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L178)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7eb0ebe92b787783).
+
+- [`document\netcdf\cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L86268)
+
+  Returns the metadata of a variable, specified by its ID, 'varid'. The returned metadata includes the variable's name, external netCDF data type, number of dimensions, and a pointer to an arrays storing all the dimension IDs. Note users should not alter the contents pointed by arguments 'name' and 'dimids'.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\pnetcdf\cdl_hdr_inq_var(hid := input_hid; varid := input_varid; name := input_name; xtype := input_xtype; ndims := input_ndims; dimids := input_dimids)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [cdl_header_parser.c:955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/cdl_header_parser.c#L955) · [pnetcdf.h.in:4596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L4596)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_470e3e63720d5a08).
+
+- [`document\netcdf\nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L64766)
+
+  Begin _var
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTINDEFINE Not in define mode.
+  ::NC_ESTRICTNC3 Attempting netcdf-4 operation on strict nc3 netcdf-4 file.
+  ::NC_EMAXVARS NC_MAX_VARS exceeded [Not enforced after 4.5.0]
+  ::NC_EBADTYPE Bad type.
+  ::NC_EINVAL Invalid input.
+  ::NC_ENAMEINUSE Name already in use.
+  ::NC_EPERM Attempt to create object in read-only file.
+
+  **Пример из документации:**
+
+  ```c
+     #include <netcdf.h>
+     ...
+     int  status;
+     int  ncid;
+     int  lat_dim, lon_dim, time_dim;
+     int  rh_id;
+     int  rh_dimids[3];
+     ...
+     status = nc_create("foo.nc", NC_NOCLOBBER, &ncid);
+     if (status != NC_NOERR) handle_error(status);
+     ...
+
+     status = nc_def_dim(ncid, "lat", 5L, &lat_dim);
+     if (status != NC_NOERR) handle_error(status);
+     status = nc_def_dim(ncid, "lon", 10L, &lon_dim);
+     if (status != NC_NOERR) handle_error(status);
+     status = nc_def_dim(ncid, "time", NC_UNLIMITED, &time_dim);
+     if (status != NC_NOERR) handle_error(status);
+     ...
+
+     rh_dimids[0] = time_dim;
+     rh_dimids[1] = lat_dim;
+     rh_dimids[2] = lon_dim;
+     status = nc_def_var (ncid, "rh", NC_DOUBLE, 3, rh_dimids, &rh_id);
+     if (status != NC_NOERR) handle_error(status);
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Источник: [dvar.c:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L141) · [netcdf.h:1239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1239)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d37cf70c99e74823).
+
+- [`document\netcdf\nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L69946)
+
+  nc_inq_var_example_id_query_2 Example (find ID of a variable)
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+
+  **Пример из документации:**
+
+  ```c
+       #include <netcdf.h>
+          ...
+       int  status
+       int  ncid;
+       int  rh_id;
+       nc_type rh_type;
+       int rh_ndims;
+       int  rh_dimids[NC_MAX_VAR_DIMS];
+       int rh_natts
+          ...
+       status = nc_open ("foo.nc", NC_NOWRITE, &ncid);
+       if (status != NC_NOERR) handle_error(status);
+          ...
+       status = nc_inq_varid (ncid, "rh", &rh_id);
+       if (status != NC_NOERR) handle_error(status);
+       status = nc_inq_var (ncid, rh_id, 0, &rh_type, &rh_ndims, rh_dimids,
+                            &rh_natts);
+       if (status != NC_NOERR) handle_error(status);
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Источник: [dvarinq.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L68) · [netcdf.h:1246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1246)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a3cc35a377878e4b).
+
+- [`document\netcdf\nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L64983)
+
+  nc_inq_varid_example_id_query Example (find ID of a variable)
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+
+  **Пример из документации:**
+
+  ```c
+       #include <netcdf.h>
+          ...
+       int  status, ncid, rh_id;
+          ...
+       status = nc_open("foo.nc", NC_NOWRITE, &ncid);
+       if (status != NC_NOERR) handle_error(status);
+          ...
+       status = nc_inq_varid (ncid, "rh", &rh_id);
+       if (status != NC_NOERR) handle_error(status);
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Источник: [dvarinq.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L22) · [netcdf.h:1250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1250)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f5aee3a7923cf9c6).
+
+- [`document\netcdf\nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L70914)
+
+  Get a list of ids for all the variables in a group.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_varids(ncid := input_ncid; nvars := input_nvars; varids := input_varids)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dgroup.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dgroup.c#L197) · [netcdf.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L701)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e6386adb2874c50f).
+
+- [`document\netcdf\nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L69904)
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_varname(ncid := input_ncid; varid := input_varid; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dvarinq.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L137) · [netcdf.h:1253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1253)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5c55614b1020eda2).
+
+- [`document\netcdf\nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L70120)
+
+  Learn how many attributes are associated with a variable.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_varnatts(ncid := input_ncid; varid := input_varid; nattsp := input_nattsp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dvarinq.c:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L231) · [netcdf.h:1265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1265)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1990d8bde4ea7808).
+
+- [`document\netcdf\nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L70136)
+
+  Learn how many dimensions are associated with a variable.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_varndims(ncid := input_ncid; varid := input_varid; ndimsp := input_ndimsp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dvarinq.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L184) · [netcdf.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1259)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_04ab56fc199fc37d).
+
+- [`document\netcdf\nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L69841)
+
+  Learn the type of a variable.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_vartype(ncid := input_ncid; varid := input_varid; xtypep := input_xtypep)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dvarinq.c:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L162) · [netcdf.h:1256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1256)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0e95e65422892144).
+
+- [`document\netcdf\nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L66534)
+
+  Rename a variable.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+  ::NC_EBADNAME Bad name.
+  ::NC_EMAXNAME Name is too long.
+  ::NC_ENAMEINUSE Name in use.
+  ::NC_ENOMEM Out of memory.
+
+  **Пример из документации:**
+
+  ```c
+     #include <netcdf.h>
+     ...
+     int  status;
+     int  ncid;
+     int  rh_id;
+     ...
+     status = nc_open("foo.nc", NC_WRITE, &ncid);
+     if (status != NC_NOERR) handle_error(status);
+     ...
+     status = nc_redef(ncid);
+     if (status != NC_NOERR) handle_error(status);
+     status = nc_inq_varid (ncid, "rh", &rh_id);
+     if (status != NC_NOERR) handle_error(status);
+     status = nc_rename_var (ncid, rh_id, "rel_hum");
+     if (status != NC_NOERR) handle_error(status);
+     status = nc_enddef(ncid);
+     if (status != NC_NOERR) handle_error(status);
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Источник: [dvar.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L890) · [netcdf.h:1268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1268)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8ed84bddddd0cca2).
+
+- [`document\netcdf\ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L72819)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\pnetcdf\ncmpi_def_var(ncid := input_ncid; name := input_name; xtype := input_xtype; ndims := input_ndims; dimidsp := input_dimidsp; varidp := input_varidp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [pnetcdf.h.in:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L814)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ddb1e0d510fe79c9).
+
+- [`document\netcdf\ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L82042)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\pnetcdf\ncmpi_inq_var(ncid := input_ncid; varid := input_varid; name := input_name; xtypep := input_xtypep; ndimsp := input_ndimsp; dimidsp := input_dimidsp; nattsp := input_nattsp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [pnetcdf.h.in:875](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L875)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_85dd51e689f17e90).
+
+- [`document\netcdf\ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L72863)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\pnetcdf\ncmpi_inq_varid(ncid := input_ncid; name := input_name; varidp := input_varidp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [pnetcdf.h.in:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L879)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8896a1fa5c62cfff).
+
+- [`document\netcdf\ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L82004)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\pnetcdf\ncmpi_inq_varname(ncid := input_ncid; varid := input_varid; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [pnetcdf.h.in:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L882)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_98a0a6e0c507d8c0).
+
+- [`document\netcdf\ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L82206)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\pnetcdf\ncmpi_inq_varnatts(ncid := input_ncid; varid := input_varid; nattsp := input_nattsp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [pnetcdf.h.in:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L894)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a6567e217ce48677).
+
+- [`document\netcdf\ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L82219)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\pnetcdf\ncmpi_inq_varndims(ncid := input_ncid; varid := input_varid; ndimsp := input_ndimsp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [pnetcdf.h.in:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L888)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_0fbac260f3f9b604).
+
+- [`document\netcdf\ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L81920)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\pnetcdf\ncmpi_inq_vartype(ncid := input_ncid; varid := input_varid; xtypep := input_xtypep)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [pnetcdf.h.in:885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L885)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_12b108fcce8b74a9).
+
+- [`document\netcdf\ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L79244)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\pnetcdf\ncmpi_rename_var(ncid := input_ncid; varid := input_varid; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [pnetcdf.h.in:821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L821)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_00f17b2dec580ede).
 
 <a id="example-capi_f5aee3a7923cf9c6"></a>
-#### Пример: `document\netcdf\nc_inq_varid`
+#### Шаблон вызова: `document\netcdf\nc_inq_varid`
 
 Поиск отсутствующего имени в корректном пустом наборе данных с проверкой NC_ENOTVAR.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        int: ncid
+        c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1: name
+        @int: varidp
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: document\netcdf\netcdf\prepared\nc_inq_varid(request := activeRequest)
+            return: document\netcdf\nc_inq_varid(ncid := ncid; name := name; varidp := varidp)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_ncid` | Открытый набор данных NetCDF, принадлежащий примеру и не содержащий переменных. |
-| `arg_name` | Доступная для чтения строка `missing_variable` с завершающим NUL. |
-| `arg_varidp` | Доступная для записи выходная ячейка нативного `int`; при статусе `NC_ENOTVAR` её значение не используется. |
+| `ncid` | An open, fixture-owned NetCDF dataset containing no variables. |
+| `name` | A readable NUL-terminated string named missing_variable. |
+| `varidp` | A writable native int output slot; do not consume its value when the status is NC_ENOTVAR. |
 
-Условия примера:
+Условия этого примера:
 
-- Используйте новый набор без записи на диск, если это поддерживается, либо изолированный временный набор. Перед поиском проверьте успешность создания.
-- Набор данных должен оставаться открытым до завершения запроса. После проверки закройте его через `nc_close`.
+- Use a fresh diskless dataset where supported, or an isolated temporary dataset; verify creation before the lookup.
+- Keep the dataset open through the native call and close it with nc_close after the test.
 
-В проверке примера ожидается: `-49`.
+Проверка ожидает нативный результат: `-49`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx#L57) · [Тест на LMX](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx#L73)
+[Пример LMX](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2#L59) · [Проверка LMX](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2#L74)
+
+Статус исполнения проверок: `NOT_RUN`.
 
 <a id="example-capi_8896a1fa5c62cfff"></a>
-#### Пример: `document\netcdf\ncmpi_inq_varid`
+#### Шаблон вызова: `document\netcdf\ncmpi_inq_varid`
 
 Запрос отсутствующей переменной в корректном пустом наборе PnetCDF с проверкой NC_ENOTVAR.
 
-```lmx
+Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+
+```lm2
 Examples:
     usage:
-        @BridgeData\CallRequest: request
-        return: @BridgeData\CallResult
+        int: ncid
+        c.lmx_scientific_formats_pnetcdf_readonly_char_c98bdefef8: name
+        @int: varidp
+        return: int
         run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: document\netcdf\pnetcdf\prepared\ncmpi_inq_varid(request := activeRequest)
+            return: document\netcdf\ncmpi_inq_varid(ncid := ncid; name := name; varidp := varidp)
 ```
 
-Подготовленный request содержит следующие нативные аргументы:
+Нативные входы этого примера:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_ncid` | Идентификатор открытого файла PnetCDF для пустого набора данных, подготовленного примером. |
-| `arg_name` | Доступное для чтения имя `missing_variable` с завершающим NUL. |
-| `arg_varidp` | Доступная для записи ячейка `int`; её значение игнорируется при ожидаемой ошибке. |
+| `ncid` | An open PnetCDF file ID for an empty dataset prepared by the fixture. |
+| `name` | A readable NUL-terminated missing_variable name. |
+| `varidp` | A writable int slot whose value is ignored on the expected error. |
 
-Условия примера:
+Условия этого примера:
 
-- Инициализируйте подключённый runtime MPI и создайте или откройте изолированный набор через `MPI_COMM_SELF` либо согласованную проверку с одним процессом MPI.
-- Создание и закрытие файла соблюдают требования коллективных операций MPI. Запрос метаданных выполняется только после получения корректного идентификатора файла.
-- Пример владеет набором данных и временем жизни MPI. Закройте набор до завершения MPI.
+- Initialize the admitted MPI runtime and create/open an isolated fixture with MPI_COMM_SELF or a coordinated single-rank test.
+- The file creation and close follow MPI collective requirements; the metadata query is run only after a valid file ID has been obtained.
+- The fixture owns the dataset and MPI lifetime. Close the dataset before finalizing MPI.
 
-В проверке примера ожидается: `-49`.
+Проверка ожидает нативный результат: `-49`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx#L54) · [Тест на LMX](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx#L70)
+[Пример LMX](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2#L71)
+
+Статус исполнения проверок: `NOT_RUN`.
 
 ### Размещение, заполнение и фильтры
 
@@ -127,55 +547,1200 @@ Examples:
 | `nparams`, `id`, `params`, `filterids`, `nfilters`, `size`, `nelems`, `preemption` | Ёмкость и число элементов chunk cache, политика вытеснения, выравнивание или фильтр с массивом параметров. Inq получает текущие настройки, set/def задаёт новые. |
 | `no_fill`, `fill_value`, `chunksizesp`, `storage`, `shuffle`, `deflate`, `deflate_level`, `endian` | Способ размещения и размеры chunk, заполнение, фильтры, порядок байтов и квантование. Fill_value имеет тип переменной. |
 
-- [`document\netcdf\NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L78303)
-- [`document\netcdf\NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L78936)
-- [`document\netcdf\NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L75824)
-- [`document\netcdf\NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L75759)
-- [`document\netcdf\NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L75722)
-- [`document\netcdf\NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L76019)
-- [`document\netcdf\NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L75727)
-- [`document\netcdf\NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L75745)
-- [`document\netcdf\NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L78308)
-- [`document\netcdf\NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L78941)
-- [`document\netcdf\NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L75900)
-- [`document\netcdf\NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L76004)
-- [`document\netcdf\NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L75732)
-- [`document\netcdf\NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L75829)
-- [`document\netcdf\nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L78891)
-- [`document\netcdf\nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L78977)
-- [`document\netcdf\nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L76710)
-- [`document\netcdf\nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L76814)
-- [`document\netcdf\nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L76769)
-- [`document\netcdf\nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L76686)
-- [`document\netcdf\nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L76801)
-- [`document\netcdf\nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L78961)
-- [`document\netcdf\nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L76698)
-- [`document\netcdf\nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L76754)
-- [`document\netcdf\nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L76741)
-- [`document\netcdf\nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L76715)
-- [`document\netcdf\nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L78906)
-- [`document\netcdf\nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L78450)
-- [`document\netcdf\nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L77959)
-- [`document\netcdf\nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L78365)
-- [`document\netcdf\nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L77694)
-- [`document\netcdf\nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L77019)
-- [`document\netcdf\nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L78326)
-- [`document\netcdf\nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L77661)
-- [`document\netcdf\nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L78313)
-- [`document\netcdf\nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L78946)
-- [`document\netcdf\nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L77031)
-- [`document\netcdf\nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L78352)
-- [`document\netcdf\nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L78339)
-- [`document\netcdf\nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L77964)
-- [`document\netcdf\nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L78921)
-- [`document\netcdf\nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L76727)
-- [`document\netcdf\ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L84153)
-- [`document\netcdf\ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L84739)
-- [`document\netcdf\ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L89651)
-- [`document\netcdf\ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L89656)
-- [`document\netcdf\ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L87741)
-- [`document\netcdf\ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L84990)
-- [`document\netcdf\ncvardef`](../../docs/core_catalog/bindings/document.lm2#L79144)
-- [`document\netcdf\ncvarid`](../../docs/core_catalog/bindings/document.lm2#L79061)
+- [`document\netcdf\NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70381)
+
+  No-op for filter inquiry. Reports zero filters.
+
+  **Результат:** ::NC_NOERR No error.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\NC_NOOP_inq_var_filter_ids(ncid := input_ncid; varid := input_varid; nfilters := input_nfilters; filterids := input_filterids)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dnotnc4.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L110) · [netcdf_dispatch.h.in:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L192)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_855542a0a7d4e68e).
+
+- [`document\netcdf\NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70513)
+
+  No-op for filter info inquiry. Always returns NC_ENOFILTER.
+
+  **Результат:** ::NC_ENOFILTER No filter defined.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\NC_NOOP_inq_var_filter_info(ncid := input_ncid; varid := input_varid; id := input_id; nparams := input_nparams; params := input_params)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dnotnc4.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L128) · [netcdf_dispatch.h.in:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L193)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1b166bce154036a1).
+
+- [`document\netcdf\NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69619)
+
+  Not implemented for a dispatch table.
+
+  **Результат:** ::NC_ENOTNC4 Not implemented for a dispatch table.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\NC_NOTNC4_def_var_chunking(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dnotnc4.c:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L515) · [netcdf_dispatch.h.in:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L216)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f6e0e3f51e5678df).
+
+- [`document\netcdf\NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L63693)
+
+  Not implemented for a dispatch table.
+
+  **Результат:** ::NC_ENOTNC4 Not implemented for a dispatch table.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\NC_NOTNC4_def_var_deflate(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dnotnc4.c:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L480) · [netcdf_dispatch.h.in:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L214)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_72097f93d3f1d6c9).
+
+- [`document\netcdf\NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63639)
+
+  Not implemented for a dispatch table.
+
+  **Результат:** ::NC_ENOTNC4 Not implemented for a dispatch table.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\NC_NOTNC4_def_var_endian(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dnotnc4.c:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L533) · [netcdf_dispatch.h.in:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L217)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_53ac984006016a4b).
+
+- [`document\netcdf\NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70558)
+
+  These functions are for dispatch layers that don't implement the enhanced model. They return NC_ENOTNC4.
+
+  **Результат:** ::NC_ENOTNC4 Not implemented for a dispatch table
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\NC_NOTNC4_def_var_filter(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dnotnc4.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L57) · [netcdf_dispatch.h.in:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L186)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b7ad7bba2cd8b6f9).
+
+- [`document\netcdf\NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63648)
+
+  Not implemented for a dispatch table.
+
+  **Результат:** ::NC_ENOTNC4 Not implemented for a dispatch table.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dnotnc4.c:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L499) · [netcdf_dispatch.h.in:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L215)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_72b8729ee81e3a99).
+
+- [`document\netcdf\NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63674)
+
+  Not implemented in some dispatch tables
+
+  **Результат:** ::NC_ENOTNC4 Not implemented for a dispatch table
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\NC_NOTNC4_def_var_quantize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dnotnc4.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L22) · [netcdf_dispatch.h.in:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L232)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4c844d6239b7445c).
+
+- [`document\netcdf\NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70391)
+
+  Not implemented for a dispatch table.
+
+  **Результат:** ::NC_ENOTNC4 Not a netCDF-4 file.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(ncid := input_ncid; varid := input_varid; nfilters := input_nfilters; filterids := input_filterids)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dnotnc4.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L75) · [netcdf_dispatch.h.in:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L190)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f0a90662feade137).
+
+- [`document\netcdf\NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70524)
+
+  Not implemented for a dispatch table.
+
+  **Результат:** ::NC_ENOTNC4 Not a netCDF-4 file.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(ncid := input_ncid; varid := input_varid; id := input_id; nparams := input_nparams; params := input_params)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dnotnc4.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L92) · [netcdf_dispatch.h.in:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L191)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7121ac3c167f796c).
+
+- [`document\netcdf\NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70174)
+
+  Not implemented in some dispatch tables
+
+  **Результат:** ::NC_ENOTNC4 Not implemented for a dispatch table
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\NC_NOTNC4_inq_var_quantize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dnotnc4.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L39) · [netcdf_dispatch.h.in:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L233)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_44e006f847da6eb3).
+
+- [`document\netcdf\NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70469)
+
+  Not implemented for a dispatch table.
+
+  **Результат:** ::NC_ENOTNC4 Not implemented for a dispatch table.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dnotnc4.c:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L442) · [netcdf_dispatch.h.in:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L218)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_653cf386f607aa5f).
+
+- [`document\netcdf\NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63657)
+
+  Not implemented for a dispatch table.
+
+  **Результат:** ::NC_ENOTNC4 Not implemented for a dispatch table.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\NC_NOTNC4_var_par_access(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dnotnc4.c:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L549) · [netcdf_dispatch.h.in:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L220)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1239948be6926fa9).
+
+- [`document\netcdf\NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69668)
+
+  Not allowed for classic model access.
+
+  **Результат:** ::NC_EPERM Not allowed.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\NC_RO_def_var_fill(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dreadonly.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L121) · [netcdf_dispatch.h.in:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L170)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_349173e1120e5b38).
+
+- [`document\netcdf\nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L63829)
+
+  This will copy a variable that is an array of primitive type and its attributes from one file to another, assuming dimensions in the output file are already defined and have same dimension IDs and length. However it doesn't work for copying netCDF-4 variables of type string or a user-defined type.
+
+  **Результат:** ::NC_NOERR No error.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_copy_var(ncid_in := input_ncid_in; varid := input_varid; ncid_out := input_ncid_out)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dcopy.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcopy.c#L253) · [netcdf.h:1271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1271)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d82a0b4864b355a5).
+
+- [`document\netcdf\nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70599)
+
+  Turn on blosc for a variable.
+
+  **Результат:** 0 for success, error code otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_var_blosc(ncid := input_ncid; varid := input_varid; subcompressor := input_subcompressor; level := input_level; blocksize := input_blocksize; addshuffle := input_addshuffle)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dfilter.c:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L374) · [netcdf_filter.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L110)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b09f7ce46d6e96a3).
+
+- [`document\netcdf\nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L63897)
+
+  Functions for accessing standardized filters
+
+  **Результат:** 0 for success, error code otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_var_bzip2(ncid := input_ncid; varid := input_varid; level := input_level)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dfilter.c:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L224) · [netcdf_filter.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L101)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9ead0530927b2205).
+
+- [`document\netcdf\nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L69650)
+
+  Define chunking for a variable. This must be done after nc_def_var and before nc_enddef.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ID.
+  ::NC_ENOTNC4 Not a netCDF-4 file.
+  ::NC_ELATEDEF This variable has already been the subject of
+  a nc_enddef call.  In netCDF-4 files nc_enddef will be called
+  automatically for any data read or write. Once nc_enddef has been
+  called after the nc_def_var call for a variable, it is impossible
+  to set the chunking for that variable.
+  ::NC_ENOTINDEFINE Not in define mode.  This is returned for
+  netCDF classic or 64-bit offset files, or for netCDF-4 files, when
+  they were created with ::NC_CLASSIC_MODEL flag by nc_create().
+  ::NC_EPERM Attempt to create object in read-only file.
+  ::NC_EBADCHUNK Returns if the chunk size specified for a
+  variable is larger than the length of the dimensions associated with
+  variable.
+  ::NC_EVARSIZE Compact storage attempted for variable bigger
+  than 64 KB.
+  ::NC_EINVAL Attempt to set contiguous or compact storage
+  for var with one or more unlimited dimensions, or chunking for a
+  scalar var.
+
+  **Пример из документации:**
+
+  ```c
+     printf("**** testing chunking...");
+     {
+     #define NDIMS5 1
+     #define DIM5_NAME "D5"
+     #define VAR_NAME5 "V5"
+     #define DIM5_LEN 1000
+
+     int dimids[NDIMS5], dimids_in[NDIMS5];
+     int varid;
+     int ndims, nvars, natts, unlimdimid;
+     nc_type xtype_in;
+     char name_in[NC_MAX_NAME + 1];
+     int data[DIM5_LEN], data_in[DIM5_LEN];
+     size_t chunksize[NDIMS5] = {5};
+     size_t chunksize_in[NDIMS5];
+     int storage_in;
+     int i, d;
+
+     for (i = 0; i < DIM5_LEN; i++)
+     data[i] = i;
+
+     if (nc_create(FILE_NAME, NC_NETCDF4, &ncid)) ERR;
+     if (nc_def_dim(ncid, DIM5_NAME, DIM5_LEN, &dimids[0])) ERR;
+     if (nc_def_var(ncid, VAR_NAME5, NC_INT, NDIMS5, dimids, &varid)) ERR;
+     if (nc_def_var_chunking(ncid, varid, NC_CHUNKED, chunksize)) ERR;
+     if (nc_put_var_int(ncid, varid, data)) ERR;
+
+     if (nc_inq_var_chunking(ncid, varid, &storage_in, chunksize_in)) ERR;
+     for (d = 0; d < NDIMS5; d++)
+     if (chunksize[d] != chunksize_in[d]) ERR;
+     if (storage_in != NC_CHUNKED) ERR;
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Источник: [dvar.c:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L620) · [netcdf.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L987)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_00e531642dc6ec99).
+
+- [`document\netcdf\nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L64004)
+
+  Set compression settings for a variable. Lower is faster, higher is better. Must be called after nc_def_var and before nc_enddef.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+  ::NC_ENOTNC4 Attempting netcdf-4 operation on file that is
+  not netCDF-4/HDF5.
+  ::NC_ESTRICTNC3 Attempting netcdf-4 operation on strict nc3
+  netcdf-4 file.
+  ::NC_ELATEDEF Too late to change settings for this variable.
+  ::NC_ENOTINDEFINE Not in define mode.
+  ::NC_EPERM File is read only.
+  ::NC_ESTRICTNC3 Attempting to create netCDF-4 type var in
+  classic model file
+  ::NC_EHDFERR Error returned by HDF5 layer.
+  ::NC_EINVAL Invalid input. Deflate can't be set unless
+  variable storage is NC_CHUNK.
+
+  **Пример из документации:**
+
+  ```c
+     #include <netcdf.h>
+     #define NDIMS 2
+     #define NX 6
+     #define NY 12
+
+     int ncid, x_dimid, y_dimid, varid;
+     int dimids[NDIMS];
+     int shuffle, deflate, deflate_level;
+     int data_out[NX][NY];
+     int x, y, retval;
+
+     shuffle = NC_SHUFFLE;
+     deflate = 1;
+     deflate_level = 1;
+     ...
+     if ((retval = nc_create(FILE_NAME, NC_NETCDF4, &ncid)))
+     ERR(retval);
+
+     if ((retval = nc_def_dim(ncid, "x", NX, &x_dimid)))
+     ERR(retval);
+     if ((retval = nc_def_dim(ncid, "y", NY, &y_dimid)))
+     ERR(retval);
+
+     dimids[0] = x_dimid;
+     dimids[1] = y_dimid;
+
+     if ((retval = nc_def_var(ncid, "data", NC_INT, NDIMS,
+     dimids, &varid)))
+     ERR(retval);
+
+     ...
+
+     if ((retval = nc_def_var_deflate(ncid, varid, shuffle, deflate,
+     deflate_level)))
+     ERR(retval);
+     ...
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Источник: [dvar.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L326) · [netcdf.h:959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L959)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4c58eea15c9cc8d5).
+
+- [`document\netcdf\nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L63863)
+
+  Define the endianness of a variable.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ID.
+  ::NC_ENOTNC4 Not a netCDF-4 file.
+  ::NC_ELATEDEF This variable has already been the subject of a
+  nc_enddef call. In netCDF-4 files nc_enddef will be called
+  automatically for any data read or write. Once nc_enddef has been
+  called after the nc_def_var call for a variable, it is impossible to
+  set the chunking for that variable.
+  ::NC_ENOTINDEFINE Not in define mode. This is returned for
+  netCDF classic or 64-bit offset files, or for netCDF-4 files, when
+  they were created with ::NC_CLASSIC_MODEL flag by nc_create().
+  ::NC_EPERM Attempt to create object in read-only file.
+
+  **Пример из документации:**
+
+  ```c
+     #define NDIMS4 1
+     #define DIM4_NAME "Joe"
+     #define VAR_NAME4 "Ed"
+     #define DIM4_LEN 10
+     {
+     int dimids[NDIMS4], dimids_in[NDIMS4];
+     int varid;
+     int ndims, nvars, natts, unlimdimid;
+     nc_type xtype_in;
+     char name_in[NC_MAX_NAME + 1];
+     int data[DIM4_LEN], data_in[DIM4_LEN];
+     int endian_in;
+     int i;
+
+     for (i = 0; i < DIM4_LEN; i++)
+     data[i] = i;
+
+     if (nc_create(FILE_NAME, NC_NETCDF4, &ncid)) ERR;
+     if (nc_def_dim(ncid, DIM4_NAME, DIM4_LEN, &dimids[0])) ERR;
+     if (dimids[0] != 0) ERR;
+     if (nc_def_var(ncid, VAR_NAME4, NC_INT, NDIMS4, dimids, &varid)) ERR;
+     if (nc_def_var_endian(ncid, varid, NC_ENDIAN_BIG)) ERR;
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Источник: [dvar.c:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L741) · [netcdf.h:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1005)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8c239c93b87a15a8).
+
+- [`document\netcdf\nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L69692)
+
+  Define fill value behavior for a variable. This must be done after nc_def_var and before nc_enddef.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ID.
+  ::NC_ENOTINDEFINE Not in define mode.  This is returned for
+  netCDF classic, 64-bit offset, or 64-bit data files, or for
+  netCDF-4 files, when they were created with ::NC_CLASSIC_MODEL flag by
+  nc_create().
+  ::NC_EPERM Attempt to create object in read-only file.
+  ::NC_ELATEDEF (NetCDF-4 only). Returned when user attempts
+  to set fill value after data are written.
+  ::NC_EGLOBAL Attempt to set fill value on NC_GLOBAL.
+
+  Warning: Using a vlen type as the fill value may lead to a memory
+  leak.
+
+  **Пример из документации:**
+
+  ```c
+     #define DIM7_LEN 2
+     #define DIM7_NAME "dim_7_from_Indiana"
+     #define VAR7_NAME "var_7_from_Idaho"
+     #define NDIMS 1
+     int dimids[NDIMS];
+     size_t index[NDIMS];
+     int varid;
+     int no_fill;
+     unsigned short ushort_data = 42, ushort_data_in, fill_value_in;
+
+     if (nc_create(FILE_NAME, NC_NETCDF4, &ncid)) ERR;
+     if (nc_def_dim(ncid, DIM7_NAME, DIM7_LEN, &dimids[0])) ERR;
+     if (nc_def_var(ncid, VAR7_NAME, NC_USHORT, NDIMS, dimids,
+     &varid)) ERR;
+     if (nc_def_var_fill(ncid, varid, 1, NULL)) ERR;
+
+     if (nc_inq_var_fill(ncid, varid, &no_fill, &fill_value_in)) ERR;
+     if (!no_fill) ERR;
+
+     index[0] = 1;
+     if (nc_put_var1_ushort(ncid, varid, index, &ushort_data)) ERR;
+
+     index[0] = 0;
+     if (nc_get_var1_ushort(ncid, varid, index, &ushort_data_in)) ERR;
+
+     if (nc_close(ncid)) ERR;
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Источник: [dvar.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L229) · [netcdf.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L996)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_362115b1a5bbb586).
+
+- [`document\netcdf\nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L70577)
+
+  Define a filter for a variable
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EINVAL Variable must be chunked.
+  ::NC_EBADID Bad ID.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_var_filter(ncid := input_ncid; varid := input_varid; id := input_id; nparams := input_nparams; parms := input_parms)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dfilter.c:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L108) · [netcdf.h:1013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1013)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c1bf7a7826c9acf8).
+
+- [`document\netcdf\nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L63881)
+
+  Set fletcher32 checksum for a var. This must be done after nc_def_var and before nc_enddef.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+  ::NC_ENOTNC4 Attempting netcdf-4 operation on file that is
+  not netCDF-4/HDF5.
+  ::NC_ESTRICTNC3 Attempting netcdf-4 operation on strict nc3
+  netcdf-4 file.
+  ::NC_ELATEDEF Too late to change settings for this variable.
+  ::NC_EINVAL Invalid input
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_var_fletcher32(ncid := input_ncid; varid := input_varid; fletcher32 := input_fletcher32)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dvar.c:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L574) · [netcdf.h:978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L978)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e621a9a185d11660).
+
+- [`document\netcdf\nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L63976)
+
+  Set quantization settings for a variable. Quantizing data improves later compression. Must be called after nc_def_var and before nc_enddef.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EGLOBAL Can't use ::NC_GLOBAL with this function.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+  ::NC_ENOTNC4 Attempting netcdf-4 operation on file that is
+  not netCDF-4/HDF5.
+  ::NC_ESTRICTNC3 Attempting netcdf-4 operation on strict nc3
+  netcdf-4 file.
+  ::NC_ELATEDEF Too late to change settings for this variable.
+  ::NC_EINVAL Invalid input.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_var_quantize(ncid := input_ncid; varid := input_varid; quantize_mode := input_quantize_mode; nsd := input_nsd)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dvar.c:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L471) · [netcdf.h:949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L949)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_161b8e5f04a4fa21).
+
+- [`document\netcdf\nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L63932)
+
+  Set szip compression for a variable.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+  ::NC_ENOTNC4 Attempting netcdf-4 operation on file that is
+  not netCDF-4/HDF5.
+  ::NC_ELATEDEF Too late to change settings for this variable.
+  ::NC_ENOTINDEFINE Not in define mode.
+  ::NC_EINVAL Invalid input, or zlib filter already applied
+  to this var.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_var_szip(ncid := input_ncid; varid := input_varid; options_mask := input_options_mask; pixels_per_block := input_pixels_per_block)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dvar.c:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L818) · [netcdf.h:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L970)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_40c8e1c80552f50c).
+
+- [`document\netcdf\nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L63909)
+
+  Note use of 'zstandard' instead of 'zstd'
+
+  **Результат:** 0 for success, error code otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_var_zstandard(ncid := input_ncid; varid := input_varid; level := input_level)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dfilter.c:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L293) · [netcdf_filter.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L106)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_eb7561ffadab822d).
+
+- [`document\netcdf\nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L65367)
+
+  Are two types equal?
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad `ncid`.
+  ::NC_EBADTYPE Bad type id.
+  ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
+  ::NC_EHDFERR An error was reported by the HDF5 layer. This
+  will occur if either of the types have not been committed to the file
+  (with an nc_enddef()).
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_type_equal(ncid1 := input_ncid1; typeid1 := input_typeid1; ncid2 := input_ncid2; typeid2 := input_typeid2; equal := input_equal)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dtype.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dtype.c#L42) · [netcdf.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L715)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1eb69ffc8bc03653).
+
+- [`document\netcdf\nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L70318)
+
+  Learn whether Blosc compression is on for a variable, and, if so, the settings.
+
+  **Результат:** 0 for success, error code otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_var_blosc(ncid := input_ncid; varid := input_varid; hasfilterp := input_hasfilterp; subcompressorp := input_subcompressorp; levelp := input_levelp; blocksizep := input_blocksizep; addshufflep := input_addshufflep)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dfilter.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L419) · [netcdf_filter.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L111)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2f6269c497998aeb).
+
+- [`document\netcdf\nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L70192)
+
+  Learn whether bzip2 compression is on for a variable, and, if so, the level setting.
+
+  **Результат:** 0 for success, error code otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_var_bzip2(ncid := input_ncid; varid := input_varid; hasfilterp := input_hasfilterp; levelp := input_levelp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dfilter.c:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L254) · [netcdf_filter.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L104)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5483fdcc1e1f077c).
+
+- [`document\netcdf\nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L70292)
+
+  Inq chunking stuff for a var.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTNC4 Not a netCDF-4 file.
+  ::NC_ENOTVAR Invalid variable ID.
+
+  **Пример из документации:**
+
+  ```c
+          printf("**** testing contiguous storage...");
+          {
+       #define NDIMS6 1
+       #define DIM6_NAME "D5"
+       #define VAR_NAME6 "V5"
+       #define DIM6_LEN 100
+
+             int dimids[NDIMS6], dimids_in[NDIMS6];
+             int varid;
+             int ndims, nvars, natts, unlimdimid;
+             nc_type xtype_in;
+             char name_in[NC_MAX_NAME + 1];
+             int data[DIM6_LEN], data_in[DIM6_LEN];
+             size_t chunksize_in[NDIMS6];
+             int storage_in;
+             int i, d;
+
+             for (i = 0; i < DIM6_LEN; i++)
+                data[i] = i;
+
+
+             if (nc_create(FILE_NAME, NC_NETCDF4, &ncid)) ERR;
+             if (nc_def_dim(ncid, DIM6_NAME, DIM6_LEN, &dimids[0])) ERR;
+             if (dimids[0] != 0) ERR;
+             if (nc_def_var(ncid, VAR_NAME6, NC_INT, NDIMS6, dimids, &varid)) ERR;
+             if (nc_def_var_chunking(ncid, varid, NC_CONTIGUOUS, NULL)) ERR;
+             if (nc_put_var_int(ncid, varid, data)) ERR;
+
+
+             if (nc_inq_var_chunking(ncid, 0, &storage_in, chunksize_in)) ERR;
+             if (storage_in != NC_CONTIGUOUS) ERR;
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Источник: [dvarinq.c:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L404) · [netcdf.h:992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L992)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7ab8a83265040399).
+
+- [`document\netcdf\nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70270)
+
+  Find out compression settings of a var.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_var_deflate(ncid := input_ncid; varid := input_varid; shufflep := input_shufflep; deflatep := input_deflatep; deflate_levelp := input_deflate_levelp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dvarinq.c:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L258) · [netcdf.h:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L965)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4962ac6426ecf82f).
+
+- [`document\netcdf\nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L70073)
+
+  Learn about the endianness of a variable.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_ENOTNC4 Not a netCDF-4 file.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_var_endian(ncid := input_ncid; varid := input_varid; endianp := input_endianp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dvarinq.c:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L561) · [netcdf.h:1009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1009)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b3efe86c7cca5d43).
+
+- [`document\netcdf\nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L70156)
+
+  Inq fill value setting for a var.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_var_fill(ncid := input_ncid; varid := input_varid; no_fill := input_no_fill; fill_valuep := input_fill_valuep)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dvarinq.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L478) · [netcdf.h:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1001)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e0465e3ca14fbd46).
+
+- [`document\netcdf\nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L69573)
+
+  Learn about the first filter on a variable
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_ENOTNC4 Not a netCDF-4 file.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_var_filter(ncid := input_ncid; varid := input_varid; idp := input_idp; nparams := input_nparams; params := input_params)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dfilter.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L139) · [netcdf.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1017)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7d52961a8446bde3).
+
+- [`document\netcdf\nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L70404)
+
+  As is usual, it is expected that this will be called twice: once to get the number of filters, and then a second time to read the ids
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_ENOTNC4 Not a netCDF-4 file.
+  ::NC_EBADID Bad ncid
+  ::NC_ENOTVAR Invalid variable ID.
+  ::NC_EINVAL Invalid arguments
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_var_filter_ids(ncid := input_ncid; varid := input_varid; nfilters := input_nfilters; filterids := input_filterids)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dfilter.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L39) · [netcdf_filter.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L84)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_98525674d546605c).
+
+- [`document\netcdf\nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L70538)
+
+  Learn about the filter with specified id wrt a variable
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_ENOTNC4 Not a netCDF-4 file.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+  ::NC_ENOFILTER Specified filter not defined for this variable.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_var_filter_info(ncid := input_ncid; varid := input_varid; id := input_id; nparams := input_nparams; params := input_params)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dfilter.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L71) · [netcdf_filter.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L88)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e797dd2c9b42b6b6).
+
+- [`document\netcdf\nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L70091)
+
+  Inquire about fletcher32 checksum for a var.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTNC4 Not a netCDF-4 file.
+  ::NC_ENOTVAR Invalid variable ID.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_var_fletcher32(ncid := input_ncid; varid := input_varid; fletcher32p := input_fletcher32p)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dvarinq.c:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L357) · [netcdf.h:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L983)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_25fcc724a31ca07e).
+
+- [`document\netcdf\nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L70245)
+
+  Find out quantization settings of a var.
+
+  **Результат:** 0 for success, error code otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_var_quantize(ncid := input_ncid; varid := input_varid; quantize_modep := input_quantize_modep; nsdp := input_nsdp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dvarinq.c:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L530) · [netcdf.h:955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L955)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0e1e778d135fb414).
+
+- [`document\netcdf\nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L70227)
+
+  Find out szip settings of a var.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+  ::NC_EFILTER Filter error.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_var_szip(ncid := input_ncid; varid := input_varid; options_maskp := input_options_maskp; pixels_per_blockp := input_pixels_per_blockp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dvarinq.c:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L687) · [netcdf.h:974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L974)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4ef6730158b17e47).
+
+- [`document\netcdf\nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L70204)
+
+  Learn whether Zstandard compression is on for a variable, and, if so, the level setting.
+
+  **Результат:** 0 for success, error code otherwise.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_var_zstandard(ncid := input_ncid; varid := input_varid; hasfilterp := input_hasfilterp; levelp := input_levelp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dfilter.c:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L331) · [netcdf_filter.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L108)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_33e3755842542838).
+
+- [`document\netcdf\nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70493)
+
+  Set the per-variable cache size, nelems, and preemption policy.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Bad ncid.
+  ::NC_ENOTVAR Invalid variable ID.
+  ::NC_ESTRICTNC3 Attempting netcdf-4 operation on strict nc3
+  netcdf-4 file.
+  ::NC_EINVAL Invalid input
+
+  **Пример из документации:**
+
+  ```c
+     printf("**** testing setting cache values for coordinate variables...");
+     {
+     #define RANK_1 1
+     #define DIM0_NAME "d0"
+     #define CACHE_SIZE 1000000
+     #define CACHE_NELEMS 1009
+     #define CACHE_PREEMPTION .90
+
+     int ncid, dimid, varid;
+     char name_in[NC_MAX_NAME + 1];
+
+     if (nc_create(FILE_NAME, NC_CLASSIC_MODEL|NC_NETCDF4, &ncid)) ERR;
+     if (nc_def_dim(ncid, DIM0_NAME, NC_UNLIMITED, &dimid)) ERR;
+     if (nc_def_var(ncid, DIM0_NAME, NC_DOUBLE, 1, &dimid, &varid)) ERR;
+     if (nc_set_var_chunk_cache(ncid, varid, CACHE_SIZE, CACHE_NELEMS, CACHE_PREEMPTION)) ERR;
+     if (nc_close(ncid)) ERR;
+
+     ...
+     }
+     SUMMARIZE_ERR;
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Источник: [dvar.c:1335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L1335) · [netcdf.h:1038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1038)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_da8bfe0e26c036f7).
+
+- [`document\netcdf\nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L63950)
+
+  Change a variable from independent (the default) to collective access.
+
+  **Результат:** ::NC_NOERR No error.
+  ::NC_EBADID Invalid ncid passed.
+  ::NC_ENOTVAR Invalid varid passed.
+  ::NC_ENOPAR File was not opened with nc_open_par/nc_create_par.
+  ::NC_EINVAL Invalid par_access specified, or attempt to set
+  filtered variable to independent access.
+
+  **Пример из документации:**
+
+  ```c
+  #define NY 10
+  #define NX 4
+
+      #include <mpi.h>
+      #include <netcdf.h>
+      #include <netcdf_par.h>
+          ...
+      char filename[128];
+      int err, ncid, cmode, varid, dimid, dimid[2], buf[NY][NX];
+      size_t global_ny, global_nx, start[2], count[2];
+          ...
+      global_ny = NY;
+      global_nx = NX * nprocs;
+          ...
+      cmode = NC_CLOBBER;
+      err = nc_create_par(filename, cmode, MPI_COMM_WORLD, MPI_INFO_NULL, &ncid); FATAL_ERR
+          ...
+      err = nc_def_dim(ncid, "Y", global_ny, &dimid[0]); ERR
+      err = nc_def_dim(ncid, "X", global_nx, &dimid[1]); ERR
+      err = nc_def_var(ncid, "var", NC_INT, 2, dimid, &varid); ERR
+          ...
+          ... set collective I/O globally (for all variables)
+      err = nc_var_par_access(ncid, NC_GLOBAL, NC_COLLECTIVE); ERR
+
+      err = nc_enddef(ncid); ERR
+          ...
+      start[0] = 0;
+      start[1] = NX * rank;
+      count[0] = NY;
+      count[1] = NX;
+
+      err = nc_put_vara_int(ncid, varid, start, count, &buf[0][0]); ERR
+
+  ```
+
+  Example included in the pinned source documentation; not executed here.
+
+  Источник: [dparallel.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dparallel.c#L292) · [netcdf_par.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L44)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_611929f078aaa144).
+
+- [`document\netcdf\ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L81752)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\pnetcdf\ncmpi_def_var_fill(ncid := input_ncid; varid := input_varid; no_fill := input_no_fill; fill_value := input_fill_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [pnetcdf.h.in:801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L801)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_98ad0ab0d042adb2).
+
+- [`document\netcdf\ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L72939)
+
+  this API is collective and can only be called in collective data mode
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\pnetcdf\ncmpi_fill_var_rec(ncid := input_ncid; varid := input_varid; recno := input_recno)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [variable.c:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c#L539) · [pnetcdf.h.in:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L804)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_2135a21b4726326f).
+
+- [`document\netcdf\ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L86485)
+
+  This is an independent subroutine.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(ncid := input_ncid; nvarsp := input_nvarsp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [file.c:2307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/file.c#L2307) · [pnetcdf.h.in:854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L854)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9390036dd809a723).
+
+- [`document\netcdf\ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L86492)
+
+  This is an independent subroutine.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\pnetcdf\ncmpi_inq_num_rec_vars(ncid := input_ncid; nvarsp := input_nvarsp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [file.c:2345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/file.c#L2345) · [pnetcdf.h.in:851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L851)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4c81b34e7c4b67b2).
+
+- [`document\netcdf\ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L86196)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\pnetcdf\ncmpi_inq_var_fill(ncid := input_ncid; varid := input_varid; no_fill := input_no_fill; fill_value := input_fill_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [pnetcdf.h.in:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L927)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_2bce5e1237e23352).
+
+- [`document\netcdf\ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L81869)
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\pnetcdf\ncmpi_inq_varoffset(ncid := input_ncid; varid := input_varid; offset := input_offset)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [pnetcdf.h.in:897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L897)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_58cbecb9e00a8ee3).
+
+- [`document\netcdf\ncvardef`](../../docs/core_catalog/bindings/document.lm2#L64722)
+
+  **Результат:** varid or -1 for failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\ncvardef(ncid := input_ncid; name := input_name; xtype := input_xtype; ndims := input_ndims; dimidsp := input_dimidsp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dv2i.c:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L840) · [netcdf.h:2104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2104)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ecce0d206bc512e6).
+
+- [`document\netcdf\ncvarid`](../../docs/core_catalog/bindings/document.lm2#L64689)
+
+  **Результат:** varid or -1 for failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  document\netcdf\netcdf\ncvarid(ncid := input_ncid; name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [dv2i.c:874](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L874) · [netcdf.h:2108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2108)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a2be2aa83bb08293).
 
 [Все группы операторов](../operators.ru.md) · [Многомерные научные данные](document-netcdf.ru.md)

@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2027) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L9314) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L1744) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L8992) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
 
 <a id="purpose-encoding"></a>
 ## Кодирование и разбор
@@ -32,24 +32,371 @@
 | `tag`, `tag_must_mask`, `tag_must_val`, `tag_may_mask`, `tag_may_val` | Ожидаемый тег; маски и значения задают обязательные и допускаемые теги при обходе последовательности. |
 | `cb`, `ctx` | Callback для найденных элементов и передаваемые ему пользовательские данные. |
 
-- [`crypto\mbedtls_asn1_find_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L11897) — Найти элемент `named_data` в последовательности или списке по OID.
-- [`crypto\mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L15673)
-- [`crypto\mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L15771) — Освободить все элементы списка `mbedtls_asn1_named_data`.
-- [`crypto\mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L15956) — Освободить элементы списка `mbedtls_asn1_named_data`, сохранив объекты по внутренним указателям.
-- [`crypto\mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L16218) — Прочитать последовательность ASN.1 `AlgorithmIdentifier`.
-- [`crypto\mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L16205) — Прочитать последовательность ASN.1 `AlgorithmIdentifier` с параметрами `NULL` или без параметров.
-- [`crypto\mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L16230) — Прочитать тег битовой строки ASN.1 и её значение.
-- [`crypto\mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L16242) — Прочитать тег битовой строки ASN.1 без неиспользуемых битов и её значение.
-- [`crypto\mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L16271) — Прочитать логический тег ASN.1 и его значение.
-- [`crypto\mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L16276) — Прочитать тег перечисления ASN.1 и его значение.
-- [`crypto\mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L16281) — Прочитать целочисленный тег ASN.1 и его значение.
-- [`crypto\mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L16247) — Получить длину элемента ASN.1.
-- [`crypto\mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L16193) — Прочитать целочисленный тег ASN.1 и его значение.
-- [`crypto\mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L10947) — Разобрать ASN.1 `SEQUENCE OF <tag>` на элементы.
-- [`crypto\mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L10960) — Получить тег и длину элемента.
-- [`crypto\mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L16399) — Освободить связный список последовательности ASN.1, включая первый элемент.
-- [`crypto\mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L12754) — Создать или найти элемент `named_data` по OID для записи в последовательность или список.
-- [`crypto\mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L12828) — Обойти контейнер ASN.1 `SEQUENCE`, вызывая callback для каждого элемента.
+- [`crypto\mbedtls_asn1_find_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L10609)
+
+  Find a specific named_data entry in a sequence or list based on the OID.
+
+  **Результат:** NULL if not found, or a pointer to the existing entry.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_find_named_data(list := input_list; oid := input_oid; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1.h:585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L585) · [asn1.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L595)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a8fa03a87f232825).
+
+- [`crypto\mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L20927)
+
+  Free a mbedtls_asn1_named_data entry
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_free_named_data(entry := input_entry)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L599) · [asn1.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L611)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6d5bea8b242b2231).
+
+- [`crypto\mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L21904)
+
+  Free all entries in a mbedtls_asn1_named_data list.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_free_named_data_list(head := input_head)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1.h:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L614) · [asn1.h:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L622)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8c9b7fd7edc29831).
+
+- [`crypto\mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L20937)
+
+  Free all shallow entries in a mbedtls_asn1_named_data list, but do not free internal pointer targets.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_free_named_data_list_shallow(name := input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1.h:624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L624) · [asn1.h:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L631)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_314a74a07d10da9f).
+
+- [`crypto\mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12433)
+
+  Retrieve an AlgorithmIdentifier ASN.1 sequence. Updates the pointer to immediately behind the full AlgorithmIdentifier.
+
+  **Результат:** 0 if successful or a specific ASN.1 or MPI error code.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_get_alg(p := input_p; end := input_end; alg := input_alg; params := input_params)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L546) · [asn1.h:562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L562)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d28b87d7ef15a641).
+
+- [`crypto\mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L12794)
+
+  Retrieve an AlgorithmIdentifier ASN.1 sequence with NULL or no params. Updates the pointer to immediately behind the full AlgorithmIdentifier.
+
+  **Результат:** 0 if successful or a specific ASN.1 or MPI error code.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_get_alg_null(p := input_p; end := input_end; alg := input_alg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1.h:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L566) · [asn1.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L581)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7df1da18cc68ac4f).
+
+- [`crypto\mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L12728)
+
+  Retrieve a bitstring ASN.1 tag and its value. Updates the pointer to immediately behind the full tag.
+
+  **Результат:** 0 if successful.
+  #MBEDTLS_ERR_ASN1_LENGTH_MISMATCH if the input contains
+  extra data after a valid BIT STRING.
+  An ASN.1 error code if the input does not start with
+  a valid ASN.1 BIT STRING.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_get_bitstring(p := input_p; end := input_end; bs := input_bs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L312) · [asn1.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L329)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d5bef2acae08c78a).
+
+- [`crypto\mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L12487)
+
+  Retrieve a bitstring ASN.1 tag without unused bits and its value. Updates the pointer to the beginning of the bit/octet string.
+
+  **Результат:** 0 if successful.
+  #MBEDTLS_ERR_ASN1_INVALID_DATA if the input starts with
+  a valid BIT STRING with a nonzero number of unused bits.
+  An ASN.1 error code if the input does not start with
+  a valid ASN.1 BIT STRING.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_get_bitstring_null(p := input_p; end := input_end; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1parse.c:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/asn1parse.c#L268) · [asn1.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L332)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_26dcec48bcc7861b).
+
+- [`crypto\mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L12674)
+
+  Retrieve a boolean ASN.1 tag and its value. Updates the pointer to immediately behind the full tag.
+
+  **Результат:** 0 if successful.
+  An ASN.1 error code if the input does not start with
+  a valid ASN.1 BOOLEAN.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_get_bool(p := input_p; end := input_end; val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L251) · [asn1.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L266)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ec2361df68e763cb).
+
+- [`crypto\mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L12685)
+
+  Retrieve an enumerated ASN.1 tag and its value. Updates the pointer to immediately behind the full tag.
+
+  **Результат:** 0 if successful.
+  An ASN.1 error code if the input does not start with
+  a valid ASN.1 ENUMERATED.
+  #MBEDTLS_ERR_ASN1_INVALID_LENGTH if the parsed value does
+  not fit in an `int.`
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_get_enum(p := input_p; end := input_end; val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L291) · [asn1.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L308)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_52b2099bf364df6c).
+
+- [`crypto\mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L12696)
+
+  Retrieve an integer ASN.1 tag and its value. Updates the pointer to immediately behind the full tag.
+
+  **Результат:** 0 if successful.
+  An ASN.1 error code if the input does not start with
+  a valid ASN.1 INTEGER.
+  #MBEDTLS_ERR_ASN1_INVALID_LENGTH if the parsed value does
+  not fit in an `int.`
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_get_int(p := input_p; end := input_end; val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L270) · [asn1.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L287)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a9de755443b8945e).
+
+- [`crypto\mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L12499)
+
+  Get the length of an ASN.1 element. Updates the pointer to immediately behind the length.
+
+  **Результат:** 0 if successful.
+  #MBEDTLS_ERR_ASN1_OUT_OF_DATA if the ASN.1 element
+  would end beyond `end.`
+  #MBEDTLS_ERR_ASN1_INVALID_LENGTH if the length is unparsable.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_get_len(p := input_p; end := input_end; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1parse.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/asn1parse.c#L25) · [asn1.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L202)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e01732b891deb179).
+
+- [`crypto\mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L12452)
+
+  Retrieve an integer ASN.1 tag and its value. Updates the pointer to immediately behind the full tag.
+
+  **Результат:** 0 if successful.
+  An ASN.1 error code if the input does not start with
+  a valid ASN.1 INTEGER.
+  #MBEDTLS_ERR_ASN1_INVALID_LENGTH if the parsed value does
+  not fit in an `int.`
+  An MPI error code if the parsed value is too large.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_get_mpi(p := input_p; end := input_end; X := input_X)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L523) · [asn1.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L541)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d9b893ab901685d9).
+
+- [`crypto\mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L12328)
+
+  Parses and splits an ASN.1 "SEQUENCE OF <tag>". Updates the pointer to immediately behind the full sequence tag.
+
+  **Результат:** 0 if successful.
+  #MBEDTLS_ERR_ASN1_LENGTH_MISMATCH if the input contains
+  extra data after a valid SEQUENCE OF `tag.`
+  #MBEDTLS_ERR_ASN1_UNEXPECTED_TAG if the input starts with
+  an ASN.1 SEQUENCE in which an element has a tag that
+  is different from `tag.`
+  #MBEDTLS_ERR_ASN1_ALLOC_FAILED if a memory allocation failed.
+  An ASN.1 error code if the input does not start with
+  a valid ASN.1 SEQUENCE.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_get_sequence_of(p := input_p; end := input_end; cur := input_cur; tag := input_tag)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1parse.c:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/asn1parse.c#L336) · [asn1.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L354)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a0161113dae0d593).
+
+- [`crypto\mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L12412)
+
+  Get the tag and length of the element. Check for the requested tag. Updates the pointer to immediately behind the tag and length.
+
+  **Результат:** 0 if successful.
+  #MBEDTLS_ERR_ASN1_UNEXPECTED_TAG if the data does not start
+  with the requested tag.
+  #MBEDTLS_ERR_ASN1_OUT_OF_DATA if the ASN.1 element
+  would end beyond `end.`
+  #MBEDTLS_ERR_ASN1_INVALID_LENGTH if the length is unparsable.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_get_tag(p := input_p; end := input_end; len := input_len; tag := input_tag)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L224) · [asn1.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L245)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_abd6a5a53c27d32c).
+
+- [`crypto\mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L20948)
+
+  Free a heap-allocated linked list presentation of an ASN.1 sequence, including the first element.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_sequence_free(seq := input_seq)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L405) · [asn1.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L426)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1b5ccad93a494b8b).
+
+- [`crypto\mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L20534)
+
+  Create or find a specific named_data entry for writing in a sequence or list based on the OID. If not already in there, a new entry is added to the head of the list. Warning: Destructive behaviour for the val data!
+
+  **Результат:** A pointer to the new / existing entry on success.
+  `NULL` if there was a memory allocation error.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_store_named_data(list := input_list; oid := input_oid; oid_len := input_oid_len; val := input_val; val_len := input_val_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L358) · [asn1write.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L379)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_019bd70f1832308e).
+
+- [`crypto\mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L12369)
+
+  Traverse an ASN.1 SEQUENCE container and call a callback for each entry.
+
+  **Результат:** `0` if successful the entire ASN.1 SEQUENCE
+  was traversed without parsing or callback errors.
+  #MBEDTLS_ERR_ASN1_LENGTH_MISMATCH if the input
+  contains extra data after a valid SEQUENCE
+  of elements with an accepted tag.
+  #MBEDTLS_ERR_ASN1_UNEXPECTED_TAG if the input starts
+  with an ASN.1 SEQUENCE in which an element has a tag
+  that is not accepted.
+  An ASN.1 error code if the input does not start with
+  a valid ASN.1 SEQUENCE.
+  A non-zero error code forwarded from the callback
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_traverse_sequence_of(p := input_p; end := input_end; tag_must_mask := input_tag_must_mask; tag_must_val := input_tag_must_val; tag_may_mask := input_tag_may_mask; tag_may_val := input_tag_may_val; cb := input_cb; ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1parse.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/asn1parse.c#L216) · [asn1.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L428)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bf390e65ba85e87c).
 
 ### Запись ASN.1
 
@@ -65,24 +412,347 @@
 
 Результат — число записанных байтов либо отрицательный код ошибки. Следующий вызов продолжает запись с обновлённого `p`.
 
-- [`crypto\mbedtls_asn1_write_algorithm_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L11446) — Записать последовательность `AlgorithmIdentifier` в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11157) — Записать последовательность `AlgorithmIdentifier` в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L11039) — Записать тег битовой строки `MBEDTLS_ASN1_BIT_STRING` и значение в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L10795) — Записать логический тег `MBEDTLS_ASN1_BOOLEAN` и значение в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L10807) — Записать тег перечисления `MBEDTLS_ASN1_ENUMERATED` и значение в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L11088) — Записать строку в формате ASN.1 с тегом `IA5String` (`MBEDTLS_ASN1_IA5_STRING`).
-- [`crypto\mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L10812) — Записать целочисленный тег `MBEDTLS_ASN1_INTEGER` и значение в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L12039) — Записать поле длины в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L16304) — Записать число произвольной точности с тегом `MBEDTLS_ASN1_INTEGER` в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L11044) — Записать тег именованной битовой строки `MBEDTLS_ASN1_BIT_STRING` и значение в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L16292) — Записать тег `NULL` (`MBEDTLS_ASN1_NULL`) без данных в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L11057) — Записать тег строки октетов `MBEDTLS_ASN1_OCTET_STRING` и значение в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L11075) — Записать тег OID (`MBEDTLS_ASN1_OID`) и данные в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L11093) — Записать строку в формате ASN.1 с тегом `PrintableString` (`MBEDTLS_ASN1_PRINTABLE_STRING`).
-- [`crypto\mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L11062) — Записать необработанные данные буфера.
-- [`crypto\mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L12810) — Записать тег ASN.1 в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L10827) — Записать строку в формате ASN.1 с заданным тегом кодировки.
-- [`crypto\mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L11098) — Записать строку UTF-8 в формате ASN.1 с тегом `UTF8String` (`MBEDTLS_ASN1_UTF8_STRING`).
+- [`crypto\mbedtls_asn1_write_algorithm_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L12389)
+
+  Write an AlgorithmIdentifier sequence in ASN.1 format.
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier(p := input_p; start := input_start; oid := input_oid; oid_len := input_oid_len; par_len := input_par_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L138) · [asn1write.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L153)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_209ce75bffb2db15).
+
+- [`crypto\mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12538)
+
+  Write an AlgorithmIdentifier sequence in ASN.1 format.
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier_ext(p := input_p; start := input_start; oid := input_oid; oid_len := input_oid_len; par_len := input_par_len; has_par := input_has_par)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L158) · [asn1write.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L174)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1dd86e00f0e62aa6).
+
+- [`crypto\mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L12263)
+
+  Write a bitstring tag (#MBEDTLS_ASN1_BIT_STRING) and value in ASN.1 format.
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_bitstring(p := input_p; start := input_start; buf := input_buf; bits := input_bits)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L302) · [asn1write.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L316)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_049f00d9df764666).
+
+- [`crypto\mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L12612)
+
+  Write a boolean tag (#MBEDTLS_ASN1_BOOLEAN) and value in ASN.1 format.
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_bool(p := input_p; start := input_start; boolean := input_boolean)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L179) · [asn1write.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L192)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2a42ad638c5939c7).
+
+- [`crypto\mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L12627)
+
+  Write an enum tag (#MBEDTLS_ASN1_ENUMERATED) and value in ASN.1 format.
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_enum(p := input_p; start := input_start; val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L211) · [asn1write.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L224)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8d7b893fdf773e2e).
+
+- [`crypto\mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L12574)
+
+  Write a string in ASN.1 format using the IA5String string encoding tag (#MBEDTLS_ASN1_IA5_STRING).
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_ia5_string(p := input_p; start := input_start; text := input_text; text_len := input_text_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L284) · [asn1write.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L299)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bc81f94eac8ec4fa).
+
+- [`crypto\mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L12636)
+
+  Write an int tag (#MBEDTLS_ASN1_INTEGER) and value in ASN.1 format.
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_int(p := input_p; start := input_start; val := input_val)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L195) · [asn1write.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L209)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7fe02abff3278861).
+
+- [`crypto\mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L12515)
+
+  Write a length field in ASN.1 format.
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_len(p := input_p; start := input_start; len := input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L41) · [asn1write.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L53)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b433f1b00a1f97c1).
+
+- [`crypto\mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L12468)
+
+  Write an arbitrary-precision number (#MBEDTLS_ASN1_INTEGER) in ASN.1 format.
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_mpi(p := input_p; start := input_start; X := input_X)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L89) · [asn1write.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L103)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_74b5929925d2d9f2).
+
+- [`crypto\mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L12273)
+
+  This function writes a named bitstring tag (#MBEDTLS_ASN1_BIT_STRING) and value in ASN.1 format.
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_named_bitstring(p := input_p; start := input_start; buf := input_buf; bits := input_bits)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L319) · [asn1write.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L336)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6367514b60f3be5b).
+
+- [`crypto\mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L12710)
+
+  Write a NULL tag (#MBEDTLS_ASN1_NULL) with zero data in ASN.1 format.
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_null(p := input_p; start := input_start)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L107) · [asn1write.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L119)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_02463a0423024ea2).
+
+- [`crypto\mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L12290)
+
+  Write an octet string tag (#MBEDTLS_ASN1_OCTET_STRING) and value in ASN.1 format.
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_octet_string(p := input_p; start := input_start; buf := input_buf; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L341) · [asn1write.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L355)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1ad0aa28cd5ed4d8).
+
+- [`crypto\mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L12556)
+
+  Write an OID tag (#MBEDTLS_ASN1_OID) and data in ASN.1 format.
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_oid(p := input_p; start := input_start; oid := input_oid; oid_len := input_oid_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L121) · [asn1write.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L135)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7d5ac4e3b7fb8c0e).
+
+- [`crypto\mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L12585)
+
+  Write a string in ASN.1 format using the PrintableString string encoding tag (#MBEDTLS_ASN1_PRINTABLE_STRING).
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_printable_string(p := input_p; start := input_start; text := input_text; text_len := input_text_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L247) · [asn1write.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L262)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8ed550740c13c556).
+
+- [`crypto\mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L12300)
+
+  Write raw buffer data.
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_raw_buffer(p := input_p; start := input_start; buf := input_buf; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L72) · [asn1write.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L85)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b970276e9e5e49fc).
+
+- [`crypto\mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L12760)
+
+  Write an ASN.1 tag in ASN.1 format.
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_tag(p := input_p; start := input_start; tag := input_tag)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L55) · [asn1write.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L67)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d8682c79d2e058ea).
+
+- [`crypto\mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L12657)
+
+  Write a string in ASN.1 format using a specific string encoding tag.
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_tagged_string(p := input_p; start := input_start; tag := input_tag; text := input_text; text_len := input_text_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L226) · [asn1write.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L243)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ac3214a2165f23fc).
+
+- [`crypto\mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L12596)
+
+  Write a UTF8 string in ASN.1 format using the UTF8String string encoding tag (#MBEDTLS_ASN1_UTF8_STRING).
+
+  **Результат:** The number of bytes written to `p` on success.
+  A negative error code on failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_asn1_write_utf8_string(p := input_p; start := input_start; text := input_text; text_len := input_text_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [asn1write.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L266) · [asn1write.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L281)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9aa234c4e33397a8).
 
 ### Текстовые и двоичные представления
 
@@ -99,36 +769,549 @@
 | `der_data`, `der_len`, `buf`, `buf_len`, `buflen` | DER-вход и длина для записи PEM; `buf` — выход, `buf_len` — ёмкость. `pem_get_buffer` возвращает внутренний буфер, а `buflen` получает его длину. Для вывода `oid` `buf` — текстовый выход. |
 | `verbose` | Включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_base64_decode`](../../docs/core_catalog/bindings/crypto.lm2#L13224) — Декодировать буфер Base64.
-- [`crypto\mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L13229) — Закодировать буфер в Base64.
-- [`crypto\mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L16594)
-- [`crypto\mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L11909) — Закодировать строку ASN.1 OID с десятичными числами через точку: например, `1.2.840.113549` в `\x2A\x86\x48\x86\xF7\x0D`.
-- [`crypto\mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L16088) — Получить короткое имя по OID атрибута X.509, например `CN` для X520 Common Name.
-- [`crypto\mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L15983) — Получить описание по OID политики сертификата.
-- [`crypto\mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L16015) — Преобразовать OID `NamedCurve` в идентификатор группы EC.
-- [`crypto\mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L16020) — Преобразовать OID `AlgorithmIdentifier` в идентификатор группы EC для кривых, кодируемых непосредственно на этом уровне.
-- [`crypto\mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L16031) — Получить `md_type` по OID хеш-алгоритма.
-- [`crypto\mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L13141) — Преобразовать ASN.1 OID в числовую строку: например, `\x2A\x86\x48\x86\xF7\x0D` в `1.2.840.113549`.
-- [`crypto\mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L9539) — Преобразовать идентификатор группы EC в OID `NamedCurve`.
-- [`crypto\mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L9544) — Преобразовать идентификатор группы EC в OID `AlgorithmIdentifier` для кривых, кодируемых непосредственно на этом уровне.
-- [`crypto\mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L9556) — Получить OID хеш-алгоритма по `md_type`.
-- [`crypto\mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L9568) — Получить OID `PublicKeyAlgorithm` по `pk_type`.
-- [`crypto\mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L9436) — Получить OID `SignatureAlgorithm` по `md_type` и `pk_type`.
-- [`crypto\mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L16077) — Получить `pk_type` по OID `PublicKeyAlgorithm`.
-- [`crypto\mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L16055) — Получить `md_type` и `pk_type` по OID `SignatureAlgorithm`.
-- [`crypto\mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L15993) — Получить описание по OID `SignatureAlgorithm`.
-- [`crypto\mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L16004) — Преобразовать OID расширения X.509 в локальные значения.
-- [`crypto\mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L15171) — Освободить память контекста PEM.
-- [`crypto\mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L15409) — Получить указатель на декодированные двоичные данные контекста PEM.
-- [`crypto\mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L15176)
-- [`crypto\mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L11463) — Прочитать данные PEM из буфера и сохранить результат в буферах заданного контекста.
-- [`crypto\mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L11512) — Преобразовать буфер DER в буфер PEM.
-- [`crypto\base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L3431)
-- [`crypto\base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L4974)
-- [`crypto\bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L3516)
-- [`crypto\bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L3501)
-- [`crypto\bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L3413)
-- [`crypto\hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L3487)
-- [`crypto\ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L2035)
+- [`crypto\mbedtls_base64_decode`](../../docs/core_catalog/bindings/crypto.lm2#L12232)
+
+  Decode a base64-formatted buffer
+
+  **Результат:** 0 if successful, MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL, or
+  MBEDTLS_ERR_BASE64_INVALID_CHARACTER if the input data is
+  not correct. *olen is always updated to reflect the amount
+  of data that has (or would have) been written.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_base64_decode(dst := input_dst; dlen := input_dlen; olen := input_olen; src := input_src; slen := input_slen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [base64.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/base64.h#L48) · [base64.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/base64.h#L65)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_64f8e213c87f1545).
+
+- [`crypto\mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L12245)
+
+  Encode a buffer into base64 format
+
+  **Результат:** 0 if successful, or MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL.
+  *olen is always updated to reflect the amount
+  of data that has (or would have) been written.
+  If that length cannot be represented, then no data is
+  written to the buffer and *olen is set to the maximum
+  length representable as a size_t.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_base64_encode(dst := input_dst; dlen := input_dlen; olen := input_olen; src := input_src; slen := input_slen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [base64.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/base64.h#L26) · [base64.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/base64.h#L45)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_55baa4e72d26a738).
+
+- [`crypto\mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10119)
+
+  Checkup routine
+
+  **Результат:** 0 if successful, or 1 if the test failed
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_base64_self_test(verbose := input_verbose)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [base64.c:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/base64.c#L274) · [base64.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/base64.h#L69)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8a9257ac33190176).
+
+- [`crypto\mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L14379)
+
+  Translate a string containing a dotted-decimal representation of an ASN.1 OID into its encoded form (e.g. "1.2.840.113549" into "\x2A\x86\x48\x86\xF7\x0D"). On success, this function allocates oid->buf from the heap. It must be freed by the caller using mbedtls_free().
+
+  **Результат:** 0 if successful
+  #MBEDTLS_ERR_ASN1_INVALID_DATA if `oid_str` does not
+  represent a valid OID
+  #MBEDTLS_ERR_ASN1_ALLOC_FAILED if the function fails to
+  allocate oid->buf
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_oid_from_numeric_string(oid := input_oid; oid_str := input_oid_str; size := input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [oid.c:1041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/oid.c#L1041) · [oid.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L498)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6364a6c70bd7babd).
+
+- [`crypto\mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L10412)
+
+  Translate an X.509 attribute type OID into the short name (e.g. the OID for an X520 Common Name into "CN")
+
+  **Результат:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_oid_get_attr_short_name(oid := input_oid; short_name := input_short_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [oid.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L527) · [oid.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L536)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f77a47511e6dec68).
+
+- [`crypto\mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L10383)
+
+  Translate certificate policies OID into description
+
+  **Результат:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_oid_get_certificate_policies(oid := input_oid; desc := input_desc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [oid.h:675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L675) · [oid.h:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L683)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_552f12b1117706bb).
+
+- [`crypto\mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L10529)
+
+  Translate NamedCurve OID into an EC group identifier
+
+  **Результат:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_oid_get_ec_grp(oid := input_oid; grp_id := input_grp_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [oid.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L561) · [oid.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L569)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_84c1ec87d474201e).
+
+- [`crypto\mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L10538)
+
+  Translate AlgorithmIdentifier OID into an EC group identifier, for curves that are directly encoded at this level
+
+  **Результат:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_oid_get_ec_grp_algid(oid := input_oid; grp_id := input_grp_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [oid.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L583) · [oid.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L592)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c112fb61b8a173cc).
+
+- [`crypto\mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10552)
+
+  Translate hash algorithm OID into md_type
+
+  **Результат:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_oid_get_md_alg(oid := input_oid; md_alg := input_md_alg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [oid.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L653) · [oid.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L661)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9aa8dd7ed681759c).
+
+- [`crypto\mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L20510)
+
+  Translate an ASN.1 OID into its numeric representation (e.g. "\x2A\x86\x48\x86\xF7\x0D" into "1.2.840.113549")
+
+  **Результат:** Length of the string written (excluding final NULL) or
+  MBEDTLS_ERR_OID_BUF_TOO_SMALL in case of error
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_oid_get_numeric_string(buf := input_buf; size := input_size; oid := input_oid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [oid.c:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/oid.c#L921) · [oid.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L485)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_24e946bc69923319).
+
+- [`crypto\mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L12852)
+
+  Translate EC group identifier into NamedCurve OID
+
+  **Результат:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp(grp_id := input_grp_id; oid := input_oid; olen := input_olen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [oid.h:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L571) · [oid.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L580)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bba7b195d54f33b3).
+
+- [`crypto\mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L12861)
+
+  Translate EC group identifier into AlgorithmIdentifier OID, for curves that are directly encoded at this level
+
+  **Результат:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp_algid(grp_id := input_grp_id; oid := input_oid; olen := input_olen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [oid.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L594) · [oid.h:604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L604)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_823b45cb8a8dc5d8).
+
+- [`crypto\mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L12955)
+
+  Translate md_type into hash algorithm OID
+
+  **Результат:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_oid_get_oid_by_md(md_alg := input_md_alg; oid := input_oid; olen := input_olen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [oid.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L685) · [oid.h:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L694)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7245eba0c6310acc).
+
+- [`crypto\mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12997)
+
+  Translate pk_type into PublicKeyAlgorithm OID
+
+  **Результат:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_oid_get_oid_by_pk_alg(pk_alg := input_pk_alg; oid := input_oid; olen := input_olen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [oid.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L548) · [oid.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L557)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b6ff0a4e7c60f98d).
+
+- [`crypto\mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L13043)
+
+  Translate md_type and pk_type into SignatureAlgorithm OID
+
+  **Результат:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_oid_get_oid_by_sig_alg(pk_alg := input_pk_alg; md_alg := input_md_alg; oid := input_oid; olen := input_olen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [oid.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L630) · [oid.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L640)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6cacabb1ef3a6150).
+
+- [`crypto\mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10579)
+
+  Translate PublicKeyAlgorithm OID into pk_type
+
+  **Результат:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_oid_get_pk_alg(oid := input_oid; pk_alg := input_pk_alg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [oid.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L538) · [oid.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L546)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1029407d261dba81).
+
+- [`crypto\mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10515)
+
+  Translate SignatureAlgorithm OID into md_type and pk_type
+
+  **Результат:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_oid_get_sig_alg(oid := input_oid; md_alg := input_md_alg; pk_alg := input_pk_alg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [oid.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L608) · [oid.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L617)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_313c34db2456f6d7).
+
+- [`crypto\mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L10399)
+
+  Translate SignatureAlgorithm OID into description
+
+  **Результат:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_oid_get_sig_alg_desc(oid := input_oid; desc := input_desc)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [oid.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L620) · [oid.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L628)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_78797d337e9797a4).
+
+- [`crypto\mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L10593)
+
+  Translate an X.509 extension OID into local values
+
+  **Результат:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_oid_get_x509_ext_type(oid := input_oid; ext_type := input_ext_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [oid.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L517) · [oid.h:525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L525)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_93f804da50dfeef5).
+
+- [`crypto\mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L21473)
+
+  PEM context memory freeing
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_pem_free(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [pem.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L116) · [pem.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L121)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_73f196956a5fb40e).
+
+- [`crypto\mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17984)
+
+  Get the pointer to the decoded binary data in a PEM context.
+
+  **Результат:** A pointer to the decoded binary data.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_pem_get_buffer(ctx := input_ctx; buflen := input_buflen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [pem.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L97) · [pem.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L109)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_91ea9cf608d93a84).
+
+- [`crypto\mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L21479)
+
+  PEM context setup
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_pem_init(ctx := input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [pem.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L59) · [pem.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L64)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a6b3b118aa44d6e0).
+
+- [`crypto\mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17969)
+
+  Read a buffer for PEM information and store the resulting data into the specified context buffers.
+
+  **Результат:** 0 on success, or a specific PEM error code
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_pem_read_buffer(ctx := input_ctx; header := input_header; footer := input_footer; data := input_data; pwd := input_pwd; pwdlen := input_pwdlen; use_len := input_use_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [pem.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L66) · [pem.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L92)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e9563e1b47771793).
+
+- [`crypto\mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L10369)
+
+  Write a buffer of PEM information from a DER encoded buffer.
+
+  **Результат:** `0` on success.
+  #MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL if `buf` isn't large
+  enough to hold the PEM buffer. In  this case, `*olen` holds
+  the required minimum size of `buf.`
+  Another PEM or BASE64 error code on other kinds of failure.
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_pem_write_buffer(header := input_header; footer := input_footer; der_data := input_der_data; der_len := input_der_len; buf := input_buf; buf_len := input_buf_len; olen := input_olen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [pem.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L125) · [pem.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L151)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_71fd5396efe61912).
+
+- [`crypto\base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L4737)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\base642bin(bin := input_bin; bin_maxlen := input_bin_maxlen; b64 := input_b64; b64_len := input_b64_len; ignore := input_ignore; bin_len := input_bin_len; b64_end := input_b64_end; variant := input_variant)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L98)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c6f8421c3e9b7cc4).
+
+- [`crypto\base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L2409)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\base64_encoded_len(bin_len := input_bin_len; variant := input_variant)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L91)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_877015e106ee25e7).
+
+- [`crypto\bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2201)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\bin2base64(b64 := input_b64; b64_maxlen := input_b64_maxlen; bin := input_bin; bin_len := input_bin_len; variant := input_variant)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L94)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_81e4990d27c77c73).
+
+- [`crypto\bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L2218)
+
+  Derived from original code by CodesInChaos
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\bin2hex(hex := input_hex; hex_maxlen := input_hex_maxlen; bin := input_bin; bin_len := input_bin_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [codecs.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/sodium/codecs.c#L13) · [utils.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L62)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7ee23b0a0163d6d9).
+
+- [`crypto\bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L5954)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\bin2ip(ip := input_ip; ip_maxlen := input_ip_maxlen; bin := input_bin)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L107)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_67d48b9107110418).
+
+- [`crypto\hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L4641)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\hex2bin(bin := input_bin; bin_maxlen := input_bin_maxlen; hex := input_hex; hex_len := input_hex_len; ignore := input_ignore; bin_len := input_bin_len; hex_end := input_hex_end)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L66)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c902136004ea86d1).
+
+- [`crypto\ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L2573)
+
+  **Форма вызова:**
+
+  ```lm2
+  crypto\libsodium\ip2bin(bin := input_bin; ip := input_ip; ip_len_ := input_ip_len_)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  Источник: [utils.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L103)
+
+  [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2d54bcb671634013).
 
 [Все группы операторов](../operators.ru.md) · [Криптография](crypto.ru.md)

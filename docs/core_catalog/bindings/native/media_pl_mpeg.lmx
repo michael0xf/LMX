@@ -1,0 +1,1247 @@
+C99Native_media_pl_mpeg:
+    []char: component "media:pl_mpeg"
+    Types:
+        lmx_media_pl_mpeg_readonly_char_d5993fb4ba:
+            []char: source "const char *"
+            []char: role "parameter"
+    Entries:
+        capi_069b75a031c88c74:
+            []char: symbol "plm_audio_create_with_buffer"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_audio_t * plm_audio_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_audio_t *"
+            size_t: line 762
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_95a5e52f740a3bf3:
+            []char: symbol "plm_audio_decode"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_samples_t * plm_audio_decode ( plm_audio_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_samples_t *"
+            size_t: line 808
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_053deaeba3faa106:
+            []char: symbol "plm_audio_destroy"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_audio_destroy ( plm_audio_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 767
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_11ef164780a01045:
+            []char: symbol "plm_audio_get_samplerate"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_audio_get_samplerate ( plm_audio_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 778
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_cb99f7a37620782f:
+            []char: symbol "plm_audio_get_time"
+            []char: header "pl_mpeg.h"
+            []char: signature "double plm_audio_get_time ( plm_audio_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 783
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_a3e0510b7b0e4cde:
+            []char: symbol "plm_audio_has_ended"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_audio_has_ended ( plm_audio_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 800
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_a3277ed03bad6044:
+            []char: symbol "plm_audio_has_header"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_audio_has_header ( plm_audio_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 773
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_10533d82417182c9:
+            []char: symbol "plm_audio_rewind"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_audio_rewind ( plm_audio_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 795
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_0fa71fd8d5709c4d:
+            []char: symbol "plm_audio_set_time"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_audio_set_time ( plm_audio_t * self , double time )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 790
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_a447e25b0efec4e4:
+            []char: symbol "plm_buffer_create_for_appending"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_buffer_t * plm_buffer_create_for_appending ( size_t initial_capacity )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_buffer_t *"
+            size_t: line 527
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_1976bae8d7aa807b:
+            []char: symbol "plm_buffer_create_with_callbacks"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_buffer_t * plm_buffer_create_with_callbacks ( plm_buffer_load_callback load_callback , plm_buffer_seek_callback seek_callback , plm_buffer_tell_callback tell_callback , size_t length , void * user )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_buffer_t *"
+            size_t: line 499
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_dd657ffc66c42088:
+            []char: symbol "plm_buffer_create_with_capacity"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_buffer_t * plm_buffer_create_with_capacity ( size_t capacity )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_buffer_t *"
+            size_t: line 519
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_b246fecd1b92d4d0:
+            []char: symbol "plm_buffer_create_with_file"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_buffer_t * plm_buffer_create_with_file ( FILE * fh , int close_when_done )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_buffer_t *"
+            size_t: line 489
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+                []char: item1 "ifndef PLM_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_ad3db3ce5a92323d:
+            []char: symbol "plm_buffer_create_with_filename"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_buffer_t * plm_buffer_create_with_filename ( const char * filename )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_buffer_t *"
+            size_t: line 483
+            Aliases:
+                []char: item0 "lmx_media_pl_mpeg_readonly_char_d5993fb4ba"
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+                []char: item1 "ifndef PLM_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_d6c4353762a6f289:
+            []char: symbol "plm_buffer_create_with_memory"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_buffer_t * plm_buffer_create_with_memory ( uint8_t * bytes , size_t length , int free_when_done )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_buffer_t *"
+            size_t: line 513
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_50787de5dbd19a09:
+            []char: symbol "plm_buffer_destroy"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_buffer_destroy ( plm_buffer_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 532
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_c159a44fbad96ea6:
+            []char: symbol "plm_buffer_get_remaining"
+            []char: header "pl_mpeg.h"
+            []char: signature "size_t plm_buffer_get_remaining ( plm_buffer_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 572
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_01d9d42dce989a2a:
+            []char: symbol "plm_buffer_get_size"
+            []char: header "pl_mpeg.h"
+            []char: signature "size_t plm_buffer_get_size ( plm_buffer_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 566
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_bdce68cb95f8b864:
+            []char: symbol "plm_buffer_has_ended"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_buffer_has_ended ( plm_buffer_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 578
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_7979f7ce9b96548a:
+            []char: symbol "plm_buffer_rewind"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_buffer_rewind ( plm_buffer_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 560
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_f09a8dfede7ffa01:
+            []char: symbol "plm_buffer_set_load_callback"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_buffer_set_load_callback ( plm_buffer_t * self , plm_buffer_load_callback fp , void * user )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 554
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_2c9400114d09370b:
+            []char: symbol "plm_buffer_signal_end"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_buffer_signal_end ( plm_buffer_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 549
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_a488ad56c0c1531f:
+            []char: symbol "plm_buffer_write"
+            []char: header "pl_mpeg.h"
+            []char: signature "size_t plm_buffer_write ( plm_buffer_t * self , uint8_t * bytes , size_t length )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "size_t"
+            size_t: line 541
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_2c17d8d8fba73a68:
+            []char: symbol "plm_create_with_buffer"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_t * plm_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_t *"
+            size_t: line 291
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_4040ce82df5de804:
+            []char: symbol "plm_create_with_file"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_t * plm_create_with_file ( FILE * fh , int close_when_done )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_t *"
+            size_t: line 274
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+                []char: item1 "ifndef PLM_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_182ac8f25fea5e32:
+            []char: symbol "plm_create_with_filename"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_t * plm_create_with_filename ( const char * filename )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_t *"
+            size_t: line 268
+            Aliases:
+                []char: item0 "lmx_media_pl_mpeg_readonly_char_d5993fb4ba"
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+                []char: item1 "ifndef PLM_NO_STDIO"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_f42e08836ef9cf52:
+            []char: symbol "plm_create_with_memory"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_t * plm_create_with_memory ( uint8_t * bytes , size_t length , int free_when_done )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_t *"
+            size_t: line 284
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_aa7d79717a64849e:
+            []char: symbol "plm_decode"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_decode ( plm_t * self , double seconds )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 422
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_1c6c3518f9407bc7:
+            []char: symbol "plm_decode_audio"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_samples_t * plm_decode_audio ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_samples_t *"
+            size_t: line 440
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_f4c6954f369e424b:
+            []char: symbol "plm_decode_video"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_frame_t * plm_decode_video ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_frame_t *"
+            size_t: line 431
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_f5a8a67966f42592:
+            []char: symbol "plm_demux_create"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_demux_t * plm_demux_create ( plm_buffer_t * buffer , int destroy_when_done )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_demux_t *"
+            size_t: line 600
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_220995e7c0276685:
+            []char: symbol "plm_demux_decode"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_packet_t * plm_demux_decode ( plm_demux_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_packet_t *"
+            size_t: line 667
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_d008ad1c504102dc:
+            []char: symbol "plm_demux_destroy"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_demux_destroy ( plm_demux_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 605
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_31e779aa19ca91b9:
+            []char: symbol "plm_demux_get_duration"
+            []char: header "pl_mpeg.h"
+            []char: signature "double plm_demux_get_duration ( plm_demux_t * self , int type )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 661
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_7c60ca4ad735e4e9:
+            []char: symbol "plm_demux_get_num_audio_streams"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_demux_get_num_audio_streams ( plm_demux_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 629
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_1a5a933363b88348:
+            []char: symbol "plm_demux_get_num_video_streams"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_demux_get_num_video_streams ( plm_demux_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 623
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_0daf4d70df4f7909:
+            []char: symbol "plm_demux_get_start_time"
+            []char: header "pl_mpeg.h"
+            []char: signature "double plm_demux_get_start_time ( plm_demux_t * self , int type )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 654
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_9c16ce7d8175f533:
+            []char: symbol "plm_demux_has_ended"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_demux_has_ended ( plm_demux_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 639
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_0532dca61ee4c304:
+            []char: symbol "plm_demux_has_headers"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_demux_has_headers ( plm_demux_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 611
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_967b052762243906:
+            []char: symbol "plm_demux_probe"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_demux_probe ( plm_demux_t * self , size_t probesize )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 617
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_0aa69290c982a0b9:
+            []char: symbol "plm_demux_rewind"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_demux_rewind ( plm_demux_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 634
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_90e1f437cf511582:
+            []char: symbol "plm_demux_seek"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_packet_t * plm_demux_seek ( plm_demux_t * self , double time , int type , int force_intra )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_packet_t *"
+            size_t: line 648
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_6922b3d0e9e7665f:
+            []char: symbol "plm_destroy"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_destroy ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 296
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_b1002f651a6d421f:
+            []char: symbol "plm_frame_to_abgr"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_frame_to_abgr ( plm_frame_t * frame , uint8_t * dest , int stride )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 752
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_2855ef61a6a164ea:
+            []char: symbol "plm_frame_to_argb"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_frame_to_argb ( plm_frame_t * frame , uint8_t * dest , int stride )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 751
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_69a55a427504b5d9:
+            []char: symbol "plm_frame_to_bgr"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_frame_to_bgr ( plm_frame_t * frame , uint8_t * dest , int stride )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 748
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_5008a17da6722f8b:
+            []char: symbol "plm_frame_to_bgra"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_frame_to_bgra ( plm_frame_t * frame , uint8_t * dest , int stride )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 750
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_28c98a79871b5fe4:
+            []char: symbol "plm_frame_to_rgb"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_frame_to_rgb ( plm_frame_t * frame , uint8_t * dest , int stride )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 747
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_1da46370362eaf4c:
+            []char: symbol "plm_frame_to_rgba"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_frame_to_rgba ( plm_frame_t * frame , uint8_t * dest , int stride )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 749
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_86e01681d18ff23f:
+            []char: symbol "plm_get_audio_enabled"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_get_audio_enabled ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 348
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_d1cacc8d060b0758:
+            []char: symbol "plm_get_audio_lead_time"
+            []char: header "pl_mpeg.h"
+            []char: signature "double plm_get_audio_lead_time ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 372
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_aee552ab05c45083:
+            []char: symbol "plm_get_duration"
+            []char: header "pl_mpeg.h"
+            []char: signature "double plm_get_duration ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 383
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_e102b3d5fc5245b0:
+            []char: symbol "plm_get_framerate"
+            []char: header "pl_mpeg.h"
+            []char: signature "double plm_get_framerate ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 343
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_28bb0608cd62b4c5:
+            []char: symbol "plm_get_height"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_get_height ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 337
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_86da7d4d60042602:
+            []char: symbol "plm_get_loop"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_get_loop ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 393
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_860b1a429f673c19:
+            []char: symbol "plm_get_num_audio_streams"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_get_num_audio_streams ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 354
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_ffb63fc99d8ef8fa:
+            []char: symbol "plm_get_num_video_streams"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_get_num_video_streams ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 331
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_90f78347d7f64958:
+            []char: symbol "plm_get_pixel_aspect_ratio"
+            []char: header "pl_mpeg.h"
+            []char: signature "double plm_get_pixel_aspect_ratio ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 338
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_785bb36ad875df54:
+            []char: symbol "plm_get_samplerate"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_get_samplerate ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 364
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_872744fe18a24380:
+            []char: symbol "plm_get_time"
+            []char: header "pl_mpeg.h"
+            []char: signature "double plm_get_time ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 378
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_f52200e7db50ceb2:
+            []char: symbol "plm_get_video_enabled"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_get_video_enabled ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 325
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_8f743c3fad5bb492:
+            []char: symbol "plm_get_width"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_get_width ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 336
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_e77be6bab6615cb1:
+            []char: symbol "plm_has_ended"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_has_ended ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 400
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_c1b3a46a4f36eec3:
+            []char: symbol "plm_has_headers"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_has_headers ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 305
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_7bc68a7c90d49306:
+            []char: symbol "plm_probe"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_probe ( plm_t * self , size_t probesize )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 320
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_f1c5281c45eeb337:
+            []char: symbol "plm_rewind"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_rewind ( plm_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 388
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_f2ba0036b618aae1:
+            []char: symbol "plm_seek"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_seek ( plm_t * self , double time , int seek_exact )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 456
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_14d9f1531c40c96c:
+            []char: symbol "plm_seek_frame"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_frame_t * plm_seek_frame ( plm_t * self , double time , int seek_exact )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_frame_t *"
+            size_t: line 463
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_977bdad319c83b6b:
+            []char: symbol "plm_set_audio_decode_callback"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_set_audio_decode_callback ( plm_t * self , plm_audio_decode_callback fp , void * user )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 414
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_1c202554890cedfe:
+            []char: symbol "plm_set_audio_enabled"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_set_audio_enabled ( plm_t * self , int enabled )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 349
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_e2adb93da36f5a9c:
+            []char: symbol "plm_set_audio_lead_time"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_set_audio_lead_time ( plm_t * self , double lead_time )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 373
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_863a59573d2ce816:
+            []char: symbol "plm_set_audio_stream"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_set_audio_stream ( plm_t * self , int stream_index )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 359
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_6244fb58bb4df129:
+            []char: symbol "plm_set_loop"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_set_loop ( plm_t * self , int loop )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 394
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_f3f3fd7d4a3f17e4:
+            []char: symbol "plm_set_video_decode_callback"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_set_video_decode_callback ( plm_t * self , plm_video_decode_callback fp , void * user )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 407
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_ae210cf1c115cc84:
+            []char: symbol "plm_set_video_enabled"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_set_video_enabled ( plm_t * self , int enabled )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 326
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_f49d2556caf8a110:
+            []char: symbol "plm_video_create_with_buffer"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_video_t * plm_video_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_video_t *"
+            size_t: line 678
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_290974573333634c:
+            []char: symbol "plm_video_decode"
+            []char: header "pl_mpeg.h"
+            []char: signature "plm_frame_t * plm_video_decode ( plm_video_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "plm_frame_t *"
+            size_t: line 737
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_82a6cf1cf026f9fe:
+            []char: symbol "plm_video_destroy"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_video_destroy ( plm_video_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 683
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_750e93cb9e6d0a73:
+            []char: symbol "plm_video_get_framerate"
+            []char: header "pl_mpeg.h"
+            []char: signature "double plm_video_get_framerate ( plm_video_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 694
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_5b181c63126b1116:
+            []char: symbol "plm_video_get_height"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_video_get_height ( plm_video_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 701
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_11c894d27c3636c3:
+            []char: symbol "plm_video_get_pixel_aspect_ratio"
+            []char: header "pl_mpeg.h"
+            []char: signature "double plm_video_get_pixel_aspect_ratio ( plm_video_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 695
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_c368a65c09b02a93:
+            []char: symbol "plm_video_get_time"
+            []char: header "pl_mpeg.h"
+            []char: signature "double plm_video_get_time ( plm_video_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "double"
+            size_t: line 713
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_5e7281fc5dd157e1:
+            []char: symbol "plm_video_get_width"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_video_get_width ( plm_video_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 700
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_dd869313f41fc605:
+            []char: symbol "plm_video_has_ended"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_video_has_ended ( plm_video_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 730
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_2ce0c28e8a03479c:
+            []char: symbol "plm_video_has_header"
+            []char: header "pl_mpeg.h"
+            []char: signature "int plm_video_has_header ( plm_video_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "int"
+            size_t: line 689
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_42fd88dd5c232240:
+            []char: symbol "plm_video_rewind"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_video_rewind ( plm_video_t * self )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 725
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_ef8a04937f5a9069:
+            []char: symbol "plm_video_set_no_delay"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_video_set_no_delay ( plm_video_t * self , int no_delay )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 708
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
+        capi_564dbdba3f98aa0b:
+            []char: symbol "plm_video_set_time"
+            []char: header "pl_mpeg.h"
+            []char: signature "void plm_video_set_time ( plm_video_t * self , double time )"
+            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            []char: availability "declared_source_profile_not_link_checked"
+            []char: status "DIRECT_C_SOURCE_NOT_RUN"
+            []char: resolution "retained_declaration"
+            []char: return_source "void"
+            size_t: line 720
+            Conditions:
+                []char: item0 "ifndef PL_MPEG_H"
+            Targets:
+                []char: item0 "LMX::pl_mpeg"
